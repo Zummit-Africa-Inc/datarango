@@ -33,6 +33,8 @@ export type StaffPermission =
   | "audit:events:view"
   | "flags:features:view"
   | "flags:features:manage"
+  | "security:platform:view"
+  | "security:platform:manage"
   | "staff:accounts:view"
   | "staff:accounts:manage"
   | "staff:roles:view"

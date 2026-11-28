@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import {
   Building2,
   ClipboardCheck,
@@ -12,10 +14,13 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import Link from "next/link";
-import { useState, type ReactNode } from "react";
 
+import { useDeadLetters } from "@/hooks/notifications";
 import { useStaffPermission } from "@datarango/auth";
+import { useStaffAccounts } from "@/hooks/people";
+import { formatMoney } from "@/hooks/operations";
+import { Notice } from "@/components/people-ui";
+import { useReviewQueue } from "@/hooks/review";
 import {
   Button,
   Skeleton,
@@ -24,8 +29,6 @@ import {
   type ChartWidget,
   type TableWidget,
 } from "@datarango/ui";
-
-import { Notice } from "@/components/people-ui";
 import {
   monthLabel,
   useAccountMetrics,
@@ -34,10 +37,6 @@ import {
   useTokenMetrics,
   type CurrencyAmount,
 } from "@/hooks/metrics";
-import { useDeadLetters } from "@/hooks/notifications";
-import { formatMoney } from "@/hooks/operations";
-import { useStaffAccounts } from "@/hooks/people";
-import { useReviewQueue } from "@/hooks/review";
 
 const RANGES = [6, 12, 24] as const;
 
@@ -385,9 +384,7 @@ export default function OverviewPage() {
         </div>
       )}
 
-      {stats.length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">{stats}</div>
-      )}
+      {stats.length > 0 && <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{stats}</div>}
 
       {charts.length > 0 && <div className="grid gap-6 lg:grid-cols-2">{charts}</div>}
 
