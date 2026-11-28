@@ -1,4 +1,5 @@
 import {
+  Bell,
   Compass,
   BarChart3,
   BookOpen,
@@ -20,6 +21,7 @@ import {
   ScrollText,
   Settings,
   Shield,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
   Trophy,
@@ -28,6 +30,8 @@ import {
   Wallet,
   type LucideIcon,
   Library,
+  LockKeyhole,
+  User,
 } from "lucide-react";
 
 export interface NavItem {
@@ -248,6 +252,13 @@ export const ADMIN_NAV: NavGroup[] = [
             permission: "notifications:deliveries:view",
           },
           {
+            label: "Security",
+            href: "/security",
+            icon: ShieldAlert,
+            keywords: ["sessions", "sign-up", "domains"],
+            permission: "security:platform:view",
+          },
+          {
             label: "Audit Log",
             href: "/audit",
             icon: ScrollText,
@@ -274,6 +285,18 @@ export const ADMIN_NAV: NavGroup[] = [
         icon: KeyRound,
         keywords: ["permissions"],
         permission: "staff:roles:view",
+      },
+      {
+        // Each staff member's own settings: no permission needed.
+        label: "Settings",
+        href: "/settings",
+        icon: Settings,
+        keywords: ["account", "profile", "me"],
+        children: [
+          { label: "Profile", href: "/settings/profile", icon: User },
+          { label: "Sign-in & sessions", href: "/settings/security", icon: LockKeyhole },
+          { label: "Notifications", href: "/settings/notifications", icon: Bell },
+        ],
       },
     ],
   },

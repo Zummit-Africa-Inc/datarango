@@ -73,6 +73,7 @@ const MODULE_TITLES: Record<string, string> = {
   notifications: "Notifications",
   audit: "Audit",
   flags: "Feature flags",
+  security: "Security",
   staff: "Staff",
 };
 
@@ -140,6 +141,45 @@ export interface StaffAccount {
   roles: StaffRoleRef[];
   /** Ids of segregation-of-duties rules their roles break between them (set before the rule existed). */
   conflicts: string[];
+  /** Set by staff managers. */
+  jobTitle: string | null;
+  /** Set by staff managers. */
+  department: string | null;
+  /** Theirs to set. */
+  phone: string | null;
+  /** IANA zone, theirs to set, e.g. "Africa/Lagos". */
+  timeZone: string | null;
+  /** Bound to a Trustaige identity (has signed in at least once). */
+  trustaigeLinked: boolean;
+  isSuperAdmin: boolean;
+  permissionCount: number;
+  invitedBy: { id: string; name: string } | null;
+  updatedAt: string | null;
+  emailChangedAt: string | null;
+  deactivatedAt: string | null;
+}
+
+/** The signed-in staff member's own account (`GET /staff/me`). */
+export interface StaffMe {
+  account: StaffAccount;
+  permissions: string[];
+  /** How long an admin session lasts (System › Security). */
+  sessionHours: number;
+  /** Their last "sign out everywhere", if any. */
+  sessionsRevokedAt: string | null;
+  /** Only a Super admin changes an email, their own included. */
+  canChangeOwnEmail: boolean;
+}
+
+export interface StaffProfileEdit {
+  accountId: string;
+  displayName: string;
+  jobTitle: string | null;
+  department: string | null;
+  phone: string | null;
+  timeZone: string | null;
+  /** Applied only for a Super admin; null leaves it. */
+  email: string | null;
 }
 
 export interface StaffRole {
@@ -162,6 +202,7 @@ export interface StaffInvite {
 const USERS = ["staff-users"];
 const ACCOUNTS = ["staff-accounts"];
 const ROLES = ["staff-roles"];
+const ME = ["staff-me"];
 
 export const usePlatformUsers = (
   options: {
@@ -251,6 +292,46 @@ export const useSetStaffActive = () =>
     (v) => `/staff/accounts/${v.accountId}/active`,
     { method: "PUT", invalidates: [ACCOUNTS], toast: { success: "Account updated" } },
   );
+
+/** A staff member's details. The email changes only when a Super admin sends it. */
+export const useUpdateStaffAccount = () =>
+  useApi.mutation<StaffProfileEdit, StaffAccount>((v) => `/staff/accounts/${v.accountId}`, {
+    method: "PUT",
+    invalidates: [ACCOUNTS, ME],
+    toast: { success: "Details saved" },
+  });
+
+export const useStaffMe = () => useApi.query<StaffMe>(ME, "/staff/me", { orgScoped: false });
+
+/** Your own name, phone and time zone. Never the email, title or department. */
+export const useUpdateMe = () =>
+  useApi.mutation<{ displayName: string; phone: string | null; timeZone: string | null }, StaffMe>(
+    "/staff/me",
+    { method: "PUT", invalidates: [ME, ACCOUNTS], toast: { success: "Profile saved" } },
+  );
+
+/** Ends every admin session of yours, this one included. */
+export const useSignOutEverywhere = () =>
+  useApi.mutation<Record<string, never>, StaffMe>("/staff/me/sign-out-everywhere", {
+    method: "POST",
+    invalidates: [ME],
+  });
+
+/** Local time in a zone, e.g. "14:05", or null for no or unknown zone. */
+export const localTime = (timeZone: string | null, now = new Date()) => {
+  if (!timeZone) return null;
+  try {
+    return now.toLocaleTimeString(undefined, { timeZone, hour: "2-digit", minute: "2-digit" });
+  } catch {
+    return null;
+  }
+};
+
+/** Zones offered in pickers: the browser's list where supported. */
+export const timeZones = (): string[] => {
+  const intl = Intl as unknown as { supportedValuesOf?: (key: string) => string[] };
+  return intl.supportedValuesOf?.("timeZone") ?? ["Africa/Lagos", "Europe/London", "UTC"];
+};
 
 export const useCreateRole = () =>
   useApi.mutation<{ name: string; description: string; permissions: string[] }, StaffRole>(

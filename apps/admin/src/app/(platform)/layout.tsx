@@ -6,25 +6,7 @@ import { usePathname } from "next/navigation";
 import { useAuthStatus, useIsStaff, useUser } from "@datarango/auth";
 import { ADMIN_NAV, AppShell, Loader, filterNav } from "@datarango/ui";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
-
-/**
- * Ends the staff session on accounts and this app's tokens, then Trustaige's
- * session too (TRUSTAIGE.md §6.3), so the next person at this browser has to
- * sign in rather than finishing silently on someone else's session.
- */
-const signOut = async () => {
-  const res = await fetch(`${API_URL}/auth/staff/logout`, {
-    method: "POST",
-    credentials: "include",
-  }).catch(() => null);
-  const body = res?.ok
-    ? ((await res.json().catch(() => null)) as { endSessionUrl?: string | null } | null)
-    : null;
-  // Not auth.signOut(): it navigates to "/" itself, racing the redirect below.
-  await fetch("/api/auth/signout", { method: "POST" }).catch(() => undefined);
-  window.location.assign(body?.endSessionUrl || "/signin");
-};
+import { signOut } from "@/lib/sign-out";
 
 /** Staff shell. A non-staff session (which accounts shouldn't issue here) gets an explanation, not the app. */
 export default function PlatformLayout({ children }: { children: React.ReactNode }) {
@@ -86,6 +68,7 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
         avatarUrl: user?.avatarUrl,
         role: "Staff",
       }}
+      settingsHref="/settings/profile"
       onSignOut={signOut}
     >
       {children}
