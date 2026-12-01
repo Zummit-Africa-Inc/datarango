@@ -15,7 +15,9 @@ export interface ChartWidget extends WidgetBase {
   chartType: "bar" | "line" | "area" | "pie" | "donut";
   data: {
     labels: string[];
-    series: { name: string; data: number[] }[];
+    /** Optional colour per label, e.g. `{ Paid: "var(--success)" }`. Colours pie/donut slices and bars. */
+    colors?: Record<string, string>;
+    series: { name: string; data: number[]; color?: string }[];
   };
 }
 

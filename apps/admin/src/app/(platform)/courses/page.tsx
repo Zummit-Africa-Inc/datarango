@@ -101,7 +101,7 @@ const CourseList = ({ canManage }: { canManage: boolean }) => {
     c.owner === "platform"
       ? "Datarango"
       : c.owner === "organisation"
-        ? (orgName.get(c.orgId!) ?? "Organisation")
+        ? (orgName.get(c.orgId!) ?? "Organization")
         : (creatorName.get(c.creatorId!) ?? "Creator");
 
   return (

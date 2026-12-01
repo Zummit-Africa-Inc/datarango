@@ -122,8 +122,8 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
         void submit().catch(() => undefined);
       }}
     >
-      <FormSection title="Organisation and owner">
-        <Field label="Organisation name" htmlFor="org-name">
+      <FormSection title="Organization and owner">
+        <Field label="Organization name" htmlFor="org-name">
           <Input id="org-name" value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
         <Field

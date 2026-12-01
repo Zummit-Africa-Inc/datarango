@@ -50,7 +50,7 @@ export interface OrgSwitcherProps {
   collapsed?: boolean;
 }
 
-/** Org switcher for the sidebar footer (B2B). A single org renders as a plain label. */
+/** Org switcher for the sidebar top (B2B). A single org renders as a plain label. */
 export const OrgSwitcher = ({ current, tenants, onChange, collapsed }: OrgSwitcherProps) => {
   const body = (
     <>

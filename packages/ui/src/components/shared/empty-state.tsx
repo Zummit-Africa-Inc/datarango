@@ -7,9 +7,11 @@ import { cn } from "../../lib";
 export interface EmptyStateProps {
   icon: LucideIcon;
   title: string;
-  hint?: string;
-  action?: ReactNode;
+  variant?: "inline" | "panel";
   accent?: AccentToken;
+  action?: ReactNode;
+  description?: string;
+  hint?: string;
   className?: string;
 }
 
@@ -21,23 +23,34 @@ export const EmptyState = ({
   action,
   accent = "violet",
   className,
-}: EmptyStateProps) => (
-  <div
-    className={cn(
-      "flex flex-col items-center justify-center gap-3 px-6 py-12 text-center",
-      className,
-    )}
-  >
-    <span
+  variant = "panel",
+}: EmptyStateProps) => {
+  if (variant === "inline") {
+    return (
+      <div className="">
+        <div className=""></div>
+      </div>
+    );
+  }
+
+  return (
+    <div
       className={cn(
-        "mb-1 inline-flex size-14 items-center justify-center rounded-full",
-        ACCENT_CLASSES[accent].soft,
+        "flex flex-col items-center justify-center gap-3 px-6 py-12 text-center",
+        className,
       )}
     >
-      <Icon aria-hidden="true" className="size-6" />
-    </span>
-    <p className="font-display text-foreground text-base font-semibold">{title}</p>
-    {hint && <p className="text-foreground-muted max-w-sm text-sm">{hint}</p>}
-    {action && <div className="mt-2">{action}</div>}
-  </div>
-);
+      <span
+        className={cn(
+          "mb-1 inline-flex size-14 items-center justify-center rounded-full",
+          ACCENT_CLASSES[accent].soft,
+        )}
+      >
+        <Icon aria-hidden="true" className="size-6" />
+      </span>
+      <p className="font-display text-foreground text-base font-semibold">{title}</p>
+      {hint && <p className="text-foreground-muted max-w-sm text-sm">{hint}</p>}
+      {action && <div className="mt-2">{action}</div>}
+    </div>
+  );
+};

@@ -257,7 +257,7 @@ const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose
               )}
               {c.status === "open" && (
                 <DropdownMenuItem variant="destructive" onSelect={onClose}>
-                  Close for good
+                  Close Competition
                 </DropdownMenuItem>
               )}
             </DropdownMenuContent>

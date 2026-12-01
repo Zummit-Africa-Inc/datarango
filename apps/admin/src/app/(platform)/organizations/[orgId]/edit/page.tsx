@@ -38,7 +38,7 @@ export default function EditOrganizationPage() {
       ) : isLoading ? (
         <Skeleton skeleton="page" />
       ) : !data ? (
-        <Notice title="Organisation not found" body="No organisation has that id." />
+        <Notice title="Organization not found" body="No organisation has that id." />
       ) : (
         <EditForm key={data.org.id} org={data.org} />
       )}

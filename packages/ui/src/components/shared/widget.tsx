@@ -1,5 +1,7 @@
 "use client";
 
+import { RefreshCw, X } from "lucide-react";
+import Image from "next/image";
 import {
   Area,
   AreaChart,
@@ -10,10 +12,10 @@ import {
   LineChart,
   Pie,
   PieChart,
+  Rectangle,
   XAxis,
+  type BarShapeProps,
 } from "recharts";
-import { RefreshCw, X } from "lucide-react";
-import Image from "next/image";
 
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
@@ -62,14 +64,22 @@ function chartConfigFrom(series: ChartWidget["data"]["series"]): ChartConfig {
 /** Pie and donut slices take the chart palette in order; bars and lines colour by series. */
 const sliceColor = (i: number) => `var(--chart-${(i % 5) + 1})`;
 
+/** A label's own colour when the widget sets one, otherwise the palette slot. */
+const labelColor = (widget: ChartWidget, label: string, i: number) =>
+  widget.data.colors?.[label] ?? sliceColor(i);
+
 /** A pie has no axis to read, so its slices are named underneath. */
 function SliceLegend({ widget }: { widget: ChartWidget }) {
   const values = widget.data.series[0]?.data ?? [];
+
   return (
     <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
       {widget.data.labels.map((label, i) => (
         <li key={label} className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-xs" style={{ background: sliceColor(i) }} />
+          <span
+            className="size-2.5 rounded-xs"
+            style={{ background: labelColor(widget, label, i) }}
+          />
           <span className="text-foreground-muted">{label}</span>
           <span className="tabular-nums">{values[i] ?? 0}</span>
         </li>
@@ -117,7 +127,18 @@ function ChartPlot({ widget }: { widget: ChartWidget }) {
           <XAxis dataKey="label" tickLine={false} axisLine={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
           {series.map((s) => (
-            <Bar key={s.name} dataKey={s.name} fill={`var(--color-${s.name})`} radius={4} />
+            <Bar
+              key={s.name}
+              dataKey={s.name}
+              fill={`var(--color-${s.name})`}
+              radius={4}
+              shape={(props: BarShapeProps) => (
+                <Rectangle
+                  {...props}
+                  fill={widget.data.colors?.[String(props.payload?.label)] ?? props.fill}
+                />
+              )}
+            />
           ))}
         </BarChart>
       ) : widget.chartType === "area" ? (
@@ -138,10 +159,13 @@ function ChartPlot({ widget }: { widget: ChartWidget }) {
         <PieChart>
           <ChartTooltip content={<ChartTooltipContent nameKey="label" hideLabel />} />
           <Pie
-            data={rows.map((row, i) => ({ ...row, fill: sliceColor(i) }))}
+            data={rows.map((row, i) => ({
+              ...row,
+              fill: labelColor(widget, String(row.label), i),
+            }))}
             dataKey={series[0]?.name ?? "value"}
             nameKey="label"
-            innerRadius={widget.chartType === "donut" ? 60 : 0}
+            innerRadius={widget.chartType === "donut" ? 75 : 0}
           />
         </PieChart>
       ) : (

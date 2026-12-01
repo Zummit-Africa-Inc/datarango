@@ -77,7 +77,7 @@ const UserDetail = ({ userId }: { userId: string }) => {
             )}
             {!user.emailVerified && <Badge tone="warning">Email not verified</Badge>}
             <Badge appearance="outline" tone="neutral">
-              {user.kind === "organisation" ? "Organisation member" : "Individual"}
+              {user.kind === "organisation" ? "Organization member" : "Individual"}
             </Badge>
           </div>
         </div>

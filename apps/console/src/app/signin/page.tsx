@@ -8,7 +8,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:4000";
 
 /**
- * Organisation sign-in. Asks for the work email first, so people whose
+ * Organization sign-in. Asks for the work email first, so people whose
  * organisation federates go straight to their identity provider; everyone
  * else continues with a password.
  */

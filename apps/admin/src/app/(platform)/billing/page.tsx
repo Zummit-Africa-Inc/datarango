@@ -204,7 +204,7 @@ const Row = ({
 }) => {
   const isOrg = !!sub.orgId;
   const href = isOrg ? `/billing/${sub.orgId}` : linkUser ? `/users/${sub.userId}` : null;
-  const label = name ?? (isOrg ? "Organisation" : "Individual");
+  const label = name ?? (isOrg ? "Organization" : "Individual");
 
   return (
     <TableRow>
@@ -213,14 +213,14 @@ const Row = ({
           <Link href={href} className="block hover:underline">
             <span className="text-ink block font-medium">{label}</span>
             <span className="text-muted-foreground block text-xs">
-              {isOrg ? "Organisation" : "Individual"}
+              {isOrg ? "Organization" : "Individual"}
             </span>
           </Link>
         ) : (
           <>
             <span className="text-ink block font-medium">{label}</span>
             <span className="text-muted-foreground block text-xs">
-              {isOrg ? "Organisation" : "Individual"}
+              {isOrg ? "Organization" : "Individual"}
             </span>
           </>
         )}

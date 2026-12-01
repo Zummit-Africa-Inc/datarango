@@ -104,7 +104,7 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
                 value:
                   course.owner === "organisation" && course.orgId && canSeeOrgs ? (
                     <Link href={`/organizations/${course.orgId}`} className="hover:underline">
-                      Organisation
+                      Organization
                     </Link>
                   ) : (
                     COURSE_OWNER_LABEL[course.owner]

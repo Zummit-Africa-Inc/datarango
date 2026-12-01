@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { AlertTriangle, Check, CreditCard, Minus, Plus, Receipt, Users } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  formatInvoiceNumber,
   Input,
   Label,
   ListToolbar,
@@ -23,7 +25,6 @@ import {
   TabsList,
   TabsTrigger,
 } from "@datarango/ui";
-
 import {
   formatDate,
   formatMoney,
@@ -546,6 +547,7 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
 
 const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: boolean }) => {
   const pay = usePayInvoice();
+  const router = useRouter();
   const [status, setStatus] = useState<string[]>([]);
   const rows = invoices.filter((i) => status.length === 0 || status.includes(i.status));
 
@@ -596,9 +598,13 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
           </TableHeader>
           <TableBody>
             {rows.map((invoice) => (
-              <TableRow key={invoice.id}>
+              <TableRow
+                className="cursor-pointer"
+                key={invoice.id}
+                onClick={() => router.push(`/billing/invoices/${invoice.id}`)}
+              >
                 <TableCell className="mono-data whitespace-nowrap">
-                  DR-{String(invoice.number).padStart(6, "0")}
+                  {formatInvoiceNumber(invoice.number)}
                 </TableCell>
                 <TableCell className="whitespace-nowrap">
                   {formatDate(invoice.periodStart)} – {formatDate(invoice.periodEnd)}

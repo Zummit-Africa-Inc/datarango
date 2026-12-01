@@ -1,12 +1,15 @@
 "use client";
 
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, Search, type LucideIcon } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 import { findActiveHref, type NavGroup, type NavItem } from "../../../config/nav";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../../ui/tooltip";
+import { useCommandPalette } from "./command-palette";
 import { cn } from "../../../lib";
+import { Logo } from "../logo";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,9 +17,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "../../ui/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../../ui/tooltip";
-import { Logo } from "../logo";
-import { useCommandPalette } from "./command-palette";
 
 export interface SidebarPrimaryAction {
   label: string;
@@ -27,15 +27,17 @@ export interface SidebarPrimaryAction {
 }
 
 export interface AppSidebarProps {
-  nav: NavGroup[];
+  collapsed: boolean;
   homeHref: string;
+  nav: NavGroup[];
+  /** User card, rendered at the bottom. Receive the collapsed state. */
+  footer?: (collapsed: boolean) => ReactNode;
+  onCollapsedChange?: (collapsed: boolean) => void;
+  /** Org switcher, rendered at the top. Receive the collapsed state. */
+  orgSwitch?: (collapsed: boolean) => ReactNode;
   /** Product name beside the logo ("Studio", "Console", "Admin"). */
   product?: string;
   primaryAction?: SidebarPrimaryAction;
-  /** Org switcher and user card, rendered at the bottom. Receive the collapsed state. */
-  footer?: (collapsed: boolean) => ReactNode;
-  collapsed: boolean;
-  onCollapsedChange?: (collapsed: boolean) => void;
   /** Mobile sheet: always expanded, no collapse button. */
   variant?: "rail" | "sheet";
 }
@@ -230,6 +232,7 @@ export const AppSidebar = ({
   product,
   primaryAction,
   footer,
+  orgSwitch,
   collapsed,
   onCollapsedChange,
   variant = "rail",
@@ -316,6 +319,7 @@ export const AppSidebar = ({
       </div>
 
       <div className={cn("space-y-2 pb-3", collapsed ? "px-3" : "px-4")}>
+        {orgSwitch?.(collapsed)}
         {isRail && collapsed && (
           <RailTooltip label="Expand sidebar">
             <button

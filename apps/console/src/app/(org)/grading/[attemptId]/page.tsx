@@ -1,16 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useParams } from "next/navigation";
-import Link from "next/link";
 import { ArrowLeft, CheckCircle2, XCircle } from "lucide-react";
+import { useParams } from "next/navigation";
+import { useMemo, useState } from "react";
+import Link from "next/link";
 
-import { useActiveOrg, usePermission } from "@datarango/auth";
-import { Badge, Button, PageLayout, Skeleton } from "@datarango/ui";
-
-import { GradingAnswerRow } from "@/components/grading-answer";
-import { memberLabel, useOrgMembers } from "@/hooks/orgs";
 import { useOrgGradeAnswer, useOrgGradingAttempt, type GradeAnswerResult } from "@/hooks/grading";
+import { Badge, Button, PageLayout, Skeleton } from "@datarango/ui";
+import { GradingAnswerRow } from "@/components/grading-answer";
+import { useActiveOrg, usePermission } from "@datarango/auth";
+import { memberLabel, useOrgMembers } from "@/hooks/orgs";
 
 /**
  * One member's submission, opened for marking.

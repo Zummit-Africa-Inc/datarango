@@ -36,7 +36,7 @@ export default function OrganizationPage() {
   const canView = useStaffPermission("orgs:organizations:view");
 
   return (
-    <PageLayout title="Organisation" subtitle="Members and status.">
+    <PageLayout title="Organization" subtitle="Members and status.">
       <Link
         href="/organizations"
         className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
@@ -66,7 +66,7 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
 
   if (isLoading) return <Skeleton skeleton="page" />;
   if (!data) {
-    return <Notice title="Organisation not found" body={error?.message ?? "No org has that id."} />;
+    return <Notice title="Organization not found" body={error?.message ?? "No org has that id."} />;
   }
 
   const { org, members } = data;
