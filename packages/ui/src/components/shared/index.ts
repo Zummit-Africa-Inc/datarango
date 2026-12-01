@@ -36,3 +36,4 @@ export * from "./catalogue-media";
 export * from "./price";
 export * from "./auth-layout";
 export * from "./sign-in-form";
+export * from "./invite-accept";
