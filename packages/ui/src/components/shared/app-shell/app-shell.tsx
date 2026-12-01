@@ -1,15 +1,15 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
-import type { NavGroup } from "../../../config/nav";
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from "../../ui/sheet";
-import { TooltipProvider } from "../../ui/tooltip";
-import { AppSidebar, type SidebarPrimaryAction } from "./app-sidebar";
 import { CommandPaletteProvider, type PaletteCommandGroup } from "./command-palette";
-import { TopBar } from "./top-bar";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "../../ui/sheet";
+import { AppSidebar, type SidebarPrimaryAction } from "./app-sidebar";
 import { UserCard, type UserMenuProps } from "./user-menu";
+import type { NavGroup } from "../../../config/nav";
+import { TooltipProvider } from "../../ui/tooltip";
+import { TopBar } from "./top-bar";
 
 const COLLAPSED_KEY = "datarango.sidebar.collapsed";
 
@@ -18,7 +18,7 @@ export interface AppShellProps extends UserMenuProps {
   homeHref: string;
   product?: string;
   primaryAction?: SidebarPrimaryAction;
-  /** Org switcher, rendered above the user card. */
+  /** Org switcher, rendered at the top of the sidebar. */
   orgSwitcher?: (collapsed: boolean) => ReactNode;
   overviewPaths?: string[];
   greeting?: { title: string; subtitle?: string };
@@ -78,14 +78,11 @@ export const AppShell = ({
     }
   };
 
-  const footer = (isCollapsed: boolean) => (
-    <>
-      {orgSwitcher?.(isCollapsed)}
-      <UserCard collapsed={isCollapsed} {...userMenu} />
-    </>
-  );
+  const orgSwitch = (isCollapsed: boolean) => <>{orgSwitcher?.(isCollapsed)}</>;
 
-  const sidebarProps = { nav, homeHref, product, primaryAction, footer };
+  const footer = (isCollapsed: boolean) => <UserCard collapsed={isCollapsed} {...userMenu} />;
+
+  const sidebarProps = { nav, homeHref, product, primaryAction, footer, orgSwitch };
 
   return (
     <TooltipProvider>

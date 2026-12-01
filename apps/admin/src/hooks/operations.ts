@@ -130,7 +130,7 @@ export const usePlatformOrg = (orgId: string, enabled = true) =>
 export const useSetOrgSuspended = () =>
   useApi.mutation<{ orgId: string; suspended: boolean }, PlatformOrg>(
     (v) => `/staff/orgs/${v.orgId}/suspended`,
-    { method: "PUT", invalidates: [ORGS], toast: { success: "Organisation updated" } },
+    { method: "PUT", invalidates: [ORGS], toast: { success: "Organization updated" } },
   );
 
 /** Creates an org owned by an existing user; staff can't create the user. */
@@ -147,7 +147,7 @@ export const useUpdateOrg = () =>
   >((v) => `/staff/orgs/${v.orgId}`, {
     method: "PUT",
     invalidates: [ORGS],
-    toast: { success: "Organisation saved" },
+    toast: { success: "Organization saved" },
   });
 
 // ── Billing (economy) ────────────────────────────────────────────────────────

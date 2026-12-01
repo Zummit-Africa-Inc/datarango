@@ -51,7 +51,7 @@ export default function OrgBillingPage() {
   const canView = useStaffPermission("billing:organization:view");
 
   return (
-    <PageLayout title="Organisation billing" subtitle="Subscription, negotiated price and history.">
+    <PageLayout title="Organization billing" subtitle="Subscription, negotiated price and history.">
       <Link
         href="/billing"
         className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
@@ -88,7 +88,7 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
   return (
     <div className="space-y-6">
       <div className="border-hairline bg-card rounded-xs border p-5">
-        <p className="font-heading text-ink text-xl">{org?.org.name ?? "Organisation"}</p>
+        <p className="font-heading text-ink text-xl">{org?.org.name ?? "Organization"}</p>
         <p className="text-muted-foreground font-mono text-xs">{orgId}</p>
       </div>
 

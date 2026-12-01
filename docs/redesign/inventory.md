@@ -90,7 +90,7 @@ No Storybook exists; §3's "both themes side by side" preview is the web route `
 | `/grading`, `/grading/[attemptId]` | Grading queue                  |
 | `/billing`                         | Billing ▸ Seats · Invoices     |
 | `/ai`                              | Settings ▸ AI providers (BYOK) |
-| `/settings`                        | Settings ▸ Organisation · SSO  |
+| `/settings`                        | Settings ▸ Organization · SSO  |
 
 ### admin (platform)
 

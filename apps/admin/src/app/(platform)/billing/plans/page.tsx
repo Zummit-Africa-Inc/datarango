@@ -156,7 +156,7 @@ const PriceBookView = ({ canManage }: { canManage: boolean }) => {
         <div className="px-4 pt-4">
           <h2 className="text-ink text-sm font-medium">Enterprise seat bands</h2>
           <p className="text-muted-foreground text-sm">
-            Per-seat monthly prices by organisation size. A band with no price is quoted by sales.
+            Per-seat monthly prices by organization size. A band with no price is quoted by sales.
           </p>
         </div>
         <Table>

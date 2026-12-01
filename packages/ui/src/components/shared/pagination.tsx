@@ -13,13 +13,14 @@ interface Props {
   onPageChange: (page: number) => void;
   /** Shows a rows-per-page select when given. */
   onPageSizeChange?: (pageSize: number) => void;
+  className?: string;
   /** Noun for the count, e.g. "course" → "1–20 of 134 courses". */
   noun?: string;
   /** Plural when it isn't `noun` + "s" (quiz → quizzes). */
   plural?: string;
   /** Options for the size select. The current size is always included. */
   pageSizes?: number[];
-  className?: string;
+  showPageSizeChange?: boolean;
 }
 
 const PAGE_SIZES = [10, 20, 30, 50];

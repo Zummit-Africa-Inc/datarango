@@ -83,7 +83,7 @@ const OrgList = ({ canManage }: { canManage: boolean }) => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="min-w-56">Organisation</TableHead>
+                <TableHead className="min-w-56">Organization</TableHead>
                 <TableHead>Country</TableHead>
                 <TableHead>Members</TableHead>
                 <TableHead>Status</TableHead>

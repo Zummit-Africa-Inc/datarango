@@ -34,7 +34,7 @@ import {
 const PAGE = 50;
 
 /**
- * The platform audit log: every privileged action in every organisation, plus
+ * The platform audit log: every privileged action in every organization, plus
  * the platform-level ones. Read only; nobody can change it.
  */
 export default function AuditPage() {
@@ -129,10 +129,10 @@ const AuditLog = () => {
                       <span className="text-muted-foreground">Platform</span>
                     ) : canSeeOrgs ? (
                       <Link href={`/organizations/${e.orgId}`} className="hover:underline">
-                        Organisation
+                        Organization
                       </Link>
                     ) : (
-                      <span className="text-muted-foreground">Organisation</span>
+                      <span className="text-muted-foreground">Organization</span>
                     )}
                   </TableCell>
                 </TableRow>

@@ -1,11 +1,14 @@
 "use client";
 
+import { LucideIcon } from "lucide-react";
+
 import { cn } from "../../lib";
 
 interface Option {
   label: string;
   value: string;
   disabled?: boolean;
+  icon?: LucideIcon;
 }
 
 interface Props {

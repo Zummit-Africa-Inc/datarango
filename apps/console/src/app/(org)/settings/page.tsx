@@ -1,10 +1,11 @@
 "use client";
 
+import { useEffect, useState, type ReactNode } from "react";
 import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
+import { DomainsAndSso } from "@/components/org-sso-settings";
 import {
   Badge,
   Button,
@@ -27,7 +28,6 @@ import {
   readableOn,
   shadeScale,
 } from "@datarango/ui";
-
 import {
   Field,
   FormSection,
@@ -37,7 +37,6 @@ import {
   formatDate,
   formatRelative,
 } from "@/components/console-ui";
-import { DomainsAndSso } from "@/components/org-sso-settings";
 import {
   useOrgRoles,
   useOrgSettings,

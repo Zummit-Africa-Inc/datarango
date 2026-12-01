@@ -44,3 +44,7 @@ export function toCamelCase(str?: string) {
     .replace(/ /g, "")
     .replace(/^./, (str) => str.toLowerCase());
 }
+
+export function formatInvoiceNumber(invoiceNo: number) {
+  return `DR-${String(invoiceNo).padStart(6, "0")}`;
+}

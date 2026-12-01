@@ -21,7 +21,7 @@ export const COURSE_STATUS_LABEL: Record<CourseStatus, string> = {
 
 export const COURSE_OWNER_LABEL: Record<CourseOwner, string> = {
   platform: "Datarango",
-  organisation: "Organisation",
+  organisation: "Organization",
   creator: "Creator",
 };
 

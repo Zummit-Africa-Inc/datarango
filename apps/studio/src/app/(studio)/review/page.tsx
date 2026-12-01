@@ -1,16 +1,20 @@
 "use client";
 
-import { useMemo } from "react";
-import Link from "next/link";
 import { CheckCircle2, Clock, RotateCcw } from "lucide-react";
+import { useMemo, useState } from "react";
+import Link from "next/link";
 
-import { useInbox } from "@datarango/realtime";
-import { Button, PageLayout, Skeleton } from "@datarango/ui";
-
-import { CourseStatusBadge } from "@/components/course-status-badge";
 import { useMyCourses, useWithdrawFromReview, type Course } from "@/hooks/catalog";
+import { Button, PageLayout, Skeleton, TabList } from "@datarango/ui";
+import { CourseStatusBadge } from "@/components/course-status-badge";
+import { useInbox } from "@datarango/realtime";
 
 const PAGE_SIZE = 100;
+const REVIEW_STATUSES = [
+  { label: "Waiting on a Reviewer", value: "review", icon: Clock },
+  { label: "Needs Changes", value: "rejected", icon: RotateCcw },
+  { label: "Published", value: "published", icon: CheckCircle2 },
+];
 
 export default function ReviewStatusPage() {
   // One unpaged read rather than three filtered ones: this page is about the
@@ -18,6 +22,7 @@ export default function ReviewStatusPage() {
   // than a hundred of those has a different problem.
   const { data, isLoading } = useMyCourses({ pageSize: PAGE_SIZE });
   const courses = useMemo(() => data?.courses ?? [], [data]);
+  const [tab, setTab] = useState("review");
 
   // The creator's own inbox — the only place a rejection reason exists.
   const { items: inboxEntries } = useInbox();
@@ -55,7 +60,7 @@ export default function ReviewStatusPage() {
 
   return (
     <PageLayout
-      title="Review status"
+      title="Review Status"
       subtitle="Where your courses stand with the platform review team."
     >
       {isLoading ? (
@@ -73,6 +78,7 @@ export default function ReviewStatusPage() {
         </div>
       ) : (
         <div className="space-y-6">
+          <TabList activeTab={tab} onTabChange={setTab} tabs={REVIEW_STATUSES} />
           <Section
             title="Waiting on a reviewer"
             icon={Clock}
@@ -80,7 +86,6 @@ export default function ReviewStatusPage() {
             courses={inReview}
             renderAction={(course) => <WithdrawButton course={course} />}
           />
-
           <Section
             title="Needs changes"
             icon={RotateCcw}
