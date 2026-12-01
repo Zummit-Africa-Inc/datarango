@@ -4,7 +4,7 @@ import { BookOpen, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-import { useActiveOrg, usePermission } from "@datarango/auth";
+import { useActiveOrg, usePermission, usePermissionSomewhere } from "@datarango/auth";
 import {
   Badge,
   Button,
@@ -52,7 +52,7 @@ const STEPS = ["Course", "Members", "Review"];
 export default function NewAssignmentPage() {
   const { activeOrgId } = useActiveOrg();
   const orgId = activeOrgId ?? "";
-  const canAssign = usePermission("org.courses.assign");
+  const canAssign = usePermissionSomewhere("org.courses.assign");
   const canViewMembers = usePermission("org.members.view");
   const canSettings = usePermission("org.settings.manage");
 

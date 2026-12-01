@@ -4,7 +4,7 @@ import { ClipboardList } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-import { useActiveOrg, usePermission } from "@datarango/auth";
+import { useActiveOrg, usePermission, usePermissionSomewhere } from "@datarango/auth";
 import {
   Badge,
   Button,
@@ -30,7 +30,7 @@ import { useOrgAssignments } from "@/hooks/learning";
  */
 export default function AssignmentsPage() {
   const { activeOrgId } = useActiveOrg();
-  const canAssign = usePermission("org.courses.assign");
+  const canAssign = usePermissionSomewhere("org.courses.assign");
   const canViewMembers = usePermission("org.members.view");
 
   const { data, isLoading } = useOrgAssignments(canAssign || canViewMembers ? activeOrgId : null);

@@ -64,3 +64,17 @@ export const resolvePermissions = (membership: Membership | null): readonly stri
  */
 export const hasPermission = (membership: Membership | null, permission: string): boolean =>
   resolvePermissions(membership).includes(permission);
+
+/**
+ * True when the permission is held org-wide **or** on at least one course
+ * (`perm@course:<id>`, granted by an access policy). Use it to decide whether
+ * to show a page whose server side filters to the covered courses; keep
+ * `hasPermission` for anything that acts on the whole org.
+ *
+ * @example hasPermissionSomewhere(active, "org.courses.manage")
+ */
+export const hasPermissionSomewhere = (
+  membership: Membership | null,
+  permission: string,
+): boolean =>
+  resolvePermissions(membership).some((p) => p === permission || p.startsWith(`${permission}@`));

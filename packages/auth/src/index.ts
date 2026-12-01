@@ -16,6 +16,7 @@ export {
   ORG_PERMISSIONS,
   ORG_ROLE_PERMISSIONS,
   hasPermission,
+  hasPermissionSomewhere,
   resolvePermissions,
 } from "./permissions";
 export type { OrgPermission } from "./permissions";
@@ -29,6 +30,7 @@ export {
   useMemberships,
   useOrgRole,
   usePermission,
+  usePermissionSomewhere,
   useStaffPermission,
   useUser,
 } from "./hooks";

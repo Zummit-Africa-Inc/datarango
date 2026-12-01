@@ -4,7 +4,7 @@ import { BookOpen, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { useActiveOrg, usePermission, useUser } from "@datarango/auth";
+import { useActiveOrg, usePermissionSomewhere, useUser } from "@datarango/auth";
 import {
   Badge,
   Button,
@@ -35,7 +35,7 @@ import {
  */
 export default function OrgCoursesPage() {
   const { activeOrgId } = useActiveOrg();
-  const canManage = usePermission("org.courses.manage");
+  const canManage = usePermissionSomewhere("org.courses.manage");
   const user = useUser();
 
   const [search, setSearch] = useState("");
