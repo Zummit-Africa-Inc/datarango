@@ -13,17 +13,31 @@ import {
   DropdownMenuTrigger,
 } from "../../ui/dropdown-menu";
 
-const TenantMark = ({ tenant }: { tenant: Tenant }) => (
-  <span
-    aria-hidden="true"
-    className={cn(
-      "font-display grid size-8 shrink-0 place-items-center rounded-sm text-sm font-semibold",
-      ACCENT_CLASSES[accentFromKey(tenant.id)].tile,
-    )}
-  >
-    {tenant.name.charAt(0).toUpperCase()}
-  </span>
-);
+const TenantMark = ({ tenant }: { tenant: Tenant }) => {
+  if (tenant.logoUrl) {
+    return (
+      <img
+        src={tenant.logoUrl}
+        alt=""
+        aria-hidden="true"
+        className="border-border size-8 shrink-0 rounded-sm border object-contain"
+      />
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      style={tenant.brandColor ? { backgroundColor: tenant.brandColor, color: "#fff" } : undefined}
+      className={cn(
+        "font-display grid size-8 shrink-0 place-items-center rounded-sm text-sm font-semibold",
+        !tenant.brandColor && ACCENT_CLASSES[accentFromKey(tenant.id)].tile,
+      )}
+    >
+      {tenant.name.charAt(0).toUpperCase()}
+    </span>
+  );
+};
 
 export interface OrgSwitcherProps {
   current: Tenant;
@@ -40,7 +54,7 @@ export const OrgSwitcher = ({ current, tenants, onChange, collapsed }: OrgSwitch
       {!collapsed && (
         <span className="min-w-0 flex-1 text-left">
           <span className="text-foreground block truncate text-sm font-medium">{current.name}</span>
-          <span className="text-foreground-muted block truncate text-xs">Organisation</span>
+          <span className="text-foreground-muted block truncate text-xs">Organization</span>
         </span>
       )}
     </>
@@ -63,7 +77,7 @@ export const OrgSwitcher = ({ current, tenants, onChange, collapsed }: OrgSwitch
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={`Switch organisation, current: ${current.name}`}
+          aria-label={`Switch organization, current: ${current.name}`}
           className={cn(
             base,
             "hover:bg-muted focus-visible:ring-ring data-[state=open]:bg-muted focus-visible:ring-2",
@@ -77,7 +91,7 @@ export const OrgSwitcher = ({ current, tenants, onChange, collapsed }: OrgSwitch
       </DropdownMenuTrigger>
       <DropdownMenuContent side="top" align="start" className="w-60">
         <DropdownMenuLabel className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
-          Organisations
+          Organizations
         </DropdownMenuLabel>
         {tenants.map((tenant) => (
           <DropdownMenuItem key={tenant.id} onSelect={() => onChange(tenant)} className="gap-3">
