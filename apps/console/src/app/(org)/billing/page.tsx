@@ -4,7 +4,25 @@ import { useEffect, useState } from "react";
 import { AlertTriangle, Check, CreditCard, Minus, Plus, Receipt, Users } from "lucide-react";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
-import { Badge, Button, Input, Label, PageLayout, Skeleton, Statistics } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  Input,
+  Label,
+  ListToolbar,
+  PageLayout,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@datarango/ui";
 
 import {
   formatDate,
@@ -51,9 +69,9 @@ export default function BillingPage() {
 
   if (!activeOrgId) {
     return (
-      <PageLayout title="Billing" subtitle="Pick an organisation to see its billing.">
+      <PageLayout title="Billing" subtitle="Pick an organization to see its billing.">
         <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
-          No organisation selected.
+          No organization selected.
         </p>
       </PageLayout>
     );
@@ -61,7 +79,7 @@ export default function BillingPage() {
 
   if (!canView) {
     return (
-      <PageLayout title="Billing" subtitle="What this organisation is paying for.">
+      <PageLayout title="Billing" subtitle="What this organization is paying for.">
         <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
           <p className="text-ink font-medium">You can&apos;t see billing here</p>
           <p className="text-muted-foreground mt-1">
@@ -82,50 +100,171 @@ export default function BillingPage() {
       ) : (
         <>
           <StatusBanner subscription={subscription} invoices={invoices} canManage={canManage} />
+          <Tabs defaultValue="overview">
+            <TabsList>
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="invoices">
+                Invoices{invoices.length ? ` (${invoices.length})` : ""}
+              </TabsTrigger>
+              <TabsTrigger value="plan">Plan &amp; payment</TabsTrigger>
+            </TabsList>
 
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <Statistics
-              label="Licensed seats"
-              value={String(seats?.licensed ?? subscription.licensedSeats)}
-              icon={Users}
-              description={
-                seats?.pendingLicensed != null
-                  ? `${seats.pendingLicensed} from ${formatDate(seats.renewsOn)}`
-                  : undefined
-              }
-            />
-            <Statistics
-              label="In use"
-              value={String(seats?.consumed ?? subscription.consumedSeats)}
-              description={`${seats?.available ?? 0} available`}
-            />
-            <Statistics
-              label="Plan"
-              value={subscription.planName}
-              icon={CreditCard}
-              description={`${formatMoney(subscription.unitAmountMinor, subscription.currency)} per seat / ${subscription.interval === "yearly" ? "year" : "month"}`}
-            />
-            <Statistics
-              label="Renews"
-              value={formatDate(subscription.currentPeriodEnd)}
-              description={
-                seats ? formatMoney(seats.renewalAmountMinor, seats.currency) : undefined
-              }
-            />
-          </div>
+            <TabsContent value="overview" className="mt-5 space-y-4">
+              <Summary subscription={subscription} seats={seats} invoices={invoices} />
+              {seats && <SeatControl canManage={canManage} seats={seats} />}
+            </TabsContent>
 
-          {seats && <SeatControl canManage={canManage} seats={seats} />}
+            <TabsContent value="invoices" className="mt-5 space-y-4">
+              <InvoiceList canManage={canManage} invoices={invoices} />
+            </TabsContent>
 
-          <InvoiceList canManage={canManage} invoices={invoices} />
-
-          <PaymentMethods />
-
-          {canManage && !subscription.cancelAtPeriodEnd && <CancelCard />}
+            <TabsContent value="plan" className="mt-5 space-y-4">
+              <PlanDetails subscription={subscription} />
+              <PaymentMethods />
+              {canManage && !subscription.cancelAtPeriodEnd && <CancelCard />}
+            </TabsContent>
+          </Tabs>
         </>
       )}
     </PageLayout>
   );
 }
+
+const STATUS_LABEL: Record<Subscription["status"], string> = {
+  active: "Active",
+  pastDue: "Payment overdue",
+  suspended: "Suspended",
+  cancelled: "Cancelled",
+};
+
+const perPeriod = (subscription: Subscription) =>
+  `${subscription.kind === "perSeat" ? "per seat / " : ""}${subscription.interval === "yearly" ? "year" : "month"}`;
+
+/** The three things people check first: the plan, seat use, and what's due next. */
+const Summary = ({
+  subscription,
+  seats,
+  invoices,
+}: {
+  subscription: Subscription;
+  seats: SeatLedger | null;
+  invoices: Invoice[];
+}) => {
+  const licensed = seats?.licensed ?? subscription.licensedSeats;
+  const used = seats?.consumed ?? subscription.consumedSeats;
+  const share = licensed > 0 ? Math.min(100, Math.round((used / licensed) * 100)) : 0;
+  const due = invoices.filter((i) => i.status === "open" || i.status === "uncollectible");
+  const dueTotal = due.reduce((sum, i) => sum + i.totalMinor, 0);
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-3">
+      <section className="border-hairline bg-card rounded-xs border p-5">
+        <p className="text-muted-foreground flex items-center gap-2 text-xs">
+          <CreditCard className="size-3.5" /> Plan
+        </p>
+        <p className="font-heading text-ink mt-2 text-xl">{subscription.planName}</p>
+        <p className="text-muted-foreground mt-1 text-sm">
+          {formatMoney(subscription.unitAmountMinor, subscription.currency)}{" "}
+          {perPeriod(subscription)}
+        </p>
+        <Badge
+          className="mt-3"
+          appearance="soft"
+          tone={
+            subscription.status === "active"
+              ? "success"
+              : subscription.status === "pastDue"
+                ? "warning"
+                : "danger"
+          }
+        >
+          {subscription.cancelAtPeriodEnd
+            ? "Ends at period end"
+            : STATUS_LABEL[subscription.status]}
+        </Badge>
+      </section>
+
+      <section className="border-hairline bg-card rounded-xs border p-5">
+        <p className="text-muted-foreground flex items-center gap-2 text-xs">
+          <Users className="size-3.5" /> Seats
+        </p>
+        <p className="font-heading text-ink mt-2 text-xl">
+          {used} <span className="text-muted-foreground text-base">of {licensed} in use</span>
+        </p>
+        <div
+          className="bg-muted mt-3 h-2 overflow-hidden rounded-full"
+          role="meter"
+          aria-valuemin={0}
+          aria-valuemax={licensed}
+          aria-valuenow={used}
+          aria-label="Seats in use"
+        >
+          <div
+            className={`h-full rounded-full ${share >= 90 ? "bg-warning-solid" : "bg-primary"}`}
+            style={{ width: `${share}%` }}
+          />
+        </div>
+        <p className="text-muted-foreground mt-2 text-xs">
+          {seats ? `${seats.available} free for new members` : ""}
+          {seats?.pendingLicensed != null &&
+            ` · ${seats.pendingLicensed} from ${formatDate(seats.renewsOn)}`}
+        </p>
+      </section>
+
+      <section className="border-hairline bg-card rounded-xs border p-5">
+        <p className="text-muted-foreground flex items-center gap-2 text-xs">
+          <Receipt className="size-3.5" /> {due.length ? "Amount due" : "Next renewal"}
+        </p>
+        <p className="font-heading text-ink mt-2 text-xl">
+          {due.length
+            ? formatMoney(dueTotal, due[0]!.currency)
+            : seats
+              ? formatMoney(seats.renewalAmountMinor, seats.currency)
+              : formatDate(subscription.currentPeriodEnd)}
+        </p>
+        <p className="text-muted-foreground mt-1 text-sm">
+          {due.length
+            ? `${due.length} unpaid ${due.length === 1 ? "invoice" : "invoices"}`
+            : subscription.cancelAtPeriodEnd
+              ? `Ends ${formatDate(subscription.currentPeriodEnd)}`
+              : `Renews ${formatDate(subscription.currentPeriodEnd)}`}
+        </p>
+      </section>
+    </div>
+  );
+};
+
+const PlanDetails = ({ subscription }: { subscription: Subscription }) => (
+  <section className="border-hairline bg-card rounded-xs border p-5">
+    <h2 className="text-ink text-sm font-medium">Current plan</h2>
+    <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <dt className="text-muted-foreground text-xs">Plan</dt>
+        <dd className="text-ink mt-0.5">{subscription.planName}</dd>
+      </div>
+      <div>
+        <dt className="text-muted-foreground text-xs">Price</dt>
+        <dd className="text-ink mt-0.5">
+          {formatMoney(subscription.unitAmountMinor, subscription.currency)}{" "}
+          {perPeriod(subscription)}
+        </dd>
+      </div>
+      <div>
+        <dt className="text-muted-foreground text-xs">This period</dt>
+        <dd className="text-ink mt-0.5">
+          {formatDate(subscription.currentPeriodStart)} –{" "}
+          {formatDate(subscription.currentPeriodEnd)}
+        </dd>
+      </div>
+      <div>
+        <dt className="text-muted-foreground text-xs">Billed</dt>
+        <dd className="text-ink mt-0.5">
+          {subscription.interval === "yearly" ? "Yearly" : "Monthly"}
+        </dd>
+      </div>
+    </dl>
+  </section>
+);
 
 /**
  * The dunning banner.
@@ -170,11 +309,11 @@ const StatusBanner = ({
   return (
     <div
       className={`rounded-xs border px-4 py-3 text-sm ${
-        suspended ? "border-red-300 bg-red-50" : "border-amber-300 bg-amber-50"
+        suspended ? "border-danger/40 bg-danger-soft" : "border-warning/40 bg-warning-soft"
       }`}
     >
       <p className="text-ink flex items-center gap-2 font-medium">
-        <AlertTriangle className={`size-4 ${suspended ? "text-red-600" : "text-amber-600"}`} />
+        <AlertTriangle className={`size-4 ${suspended ? "text-danger" : "text-warning"}`} />
         {suspended ? "Subscription suspended" : "Payment didn't go through"}
       </p>
       <p className="text-muted-foreground mt-1">
@@ -220,7 +359,7 @@ const NoSubscription = ({ canManage }: { canManage: boolean }) => {
   return (
     <>
       <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-        <p className="text-ink font-medium">This organisation is on the free tier</p>
+        <p className="text-ink font-medium">This organization is on the free tier</p>
         <p className="text-muted-foreground mt-1">
           Members can join and learn freely. A paid plan licenses seats — a seat is consumed per
           active membership, and joiners take a free one whenever the org has spare capacity.
@@ -318,10 +457,10 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
   const belowConsumed = valid && next < seats.consumed;
 
   return (
-    <div className="border-hairline bg-card rounded-xs border p-4">
+    <div className="border-hairline bg-card rounded-xs border p-5">
       <div className="mb-3 flex items-center gap-2">
         <Users className="text-muted-foreground size-4" strokeWidth={1.5} />
-        <h2 className="font-heading text-ink text-sm font-medium">Seats</h2>
+        <h2 className="text-ink text-sm font-medium">Change seats</h2>
         <span className="text-muted-foreground text-xs">
           {seats.consumed} of {seats.licensed} in use
         </span>
@@ -369,7 +508,7 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
 
           <p className="text-muted-foreground mt-2 text-xs">
             {belowConsumed ? (
-              <span className="text-red-600">
+              <span className="text-danger">
                 {seats.consumed} seat{seats.consumed === 1 ? " is" : "s are"} in use. Remove members
                 before reducing below that.
               </span>
@@ -407,48 +546,96 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
 
 const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: boolean }) => {
   const pay = usePayInvoice();
+  const [status, setStatus] = useState<string[]>([]);
+  const rows = invoices.filter((i) => status.length === 0 || status.includes(i.status));
+
+  if (invoices.length === 0) {
+    return (
+      <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+        <Receipt className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
+        <p className="font-heading text-ink mt-3 text-lg">No invoices yet</p>
+        <p className="text-muted-foreground mt-1 text-sm">The first one is issued at renewal.</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="border-hairline bg-card rounded-xs border">
-      <h2 className="border-hairline text-ink flex items-center gap-2 border-b px-4 py-3 text-sm font-medium">
-        <Receipt className="text-muted-foreground size-4" strokeWidth={1.5} />
-        Invoices
-      </h2>
-
-      {invoices.length === 0 ? (
-        <p className="text-muted-foreground px-4 py-8 text-center text-sm">No invoices yet.</p>
-      ) : (
-        <ul>
-          {invoices.map((invoice) => (
-            <li
-              className="border-hairline flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0"
-              key={invoice.id}
-            >
-              <code className="text-muted-foreground font-code shrink-0 text-xs">
-                DR-{String(invoice.number).padStart(6, "0")}
-              </code>
-              <span className="text-ink min-w-0 flex-1 truncate">
-                {formatDate(invoice.periodStart)} – {formatDate(invoice.periodEnd)}
-              </span>
-              <InvoiceBadge status={invoice.status} />
-              <span className="text-ink mono-data shrink-0 font-medium">
-                {formatMoney(invoice.totalMinor, invoice.currency)}
-              </span>
-              {canManage && (invoice.status === "open" || invoice.status === "uncollectible") && (
-                <Button
-                  disabled={pay.isPending}
-                  onClick={() => pay.mutate({ invoiceId: invoice.id })}
-                  size="sm"
-                  variant="outline"
-                >
-                  Pay
-                </Button>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <>
+      <ListToolbar
+        filters={[
+          {
+            key: "status",
+            label: "Status",
+            options: [
+              { value: "open", label: "Due" },
+              { value: "uncollectible", label: "Unpaid" },
+              { value: "paid", label: "Paid" },
+              { value: "noCharge", label: "No charge" },
+              { value: "void", label: "Void" },
+            ],
+            value: status,
+            multiple: true,
+            onChange: setStatus,
+          },
+        ]}
+      />
+      <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Invoice</TableHead>
+              <TableHead className="min-w-48">Period</TableHead>
+              <TableHead>Issued</TableHead>
+              <TableHead>Due</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Amount</TableHead>
+              <TableHead>
+                <span className="sr-only">Actions</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map((invoice) => (
+              <TableRow key={invoice.id}>
+                <TableCell className="mono-data whitespace-nowrap">
+                  DR-{String(invoice.number).padStart(6, "0")}
+                </TableCell>
+                <TableCell className="whitespace-nowrap">
+                  {formatDate(invoice.periodStart)} – {formatDate(invoice.periodEnd)}
+                </TableCell>
+                <TableCell className="text-muted-foreground whitespace-nowrap">
+                  {formatDate(invoice.issuedAt)}
+                </TableCell>
+                <TableCell className="text-muted-foreground whitespace-nowrap">
+                  {invoice.paidAt
+                    ? `Paid ${formatDate(invoice.paidAt)}`
+                    : formatDate(invoice.dueOn)}
+                </TableCell>
+                <TableCell>
+                  <InvoiceBadge status={invoice.status} />
+                </TableCell>
+                <TableCell className="text-ink mono-data text-right font-medium whitespace-nowrap">
+                  {formatMoney(invoice.totalMinor, invoice.currency)}
+                </TableCell>
+                <TableCell className="text-right">
+                  {canManage &&
+                    (invoice.status === "open" || invoice.status === "uncollectible") && (
+                      <Button
+                        disabled={pay.isPending}
+                        onClick={() => pay.mutate({ invoiceId: invoice.id })}
+                        size="sm"
+                        variant="outline"
+                      >
+                        Pay
+                      </Button>
+                    )}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </>
   );
 };
 
@@ -503,8 +690,8 @@ const CancelCard = () => {
   const [confirming, setConfirming] = useState(false);
 
   return (
-    <div className="border-hairline bg-card rounded-xs border p-4">
-      <h2 className="font-heading text-ink text-sm font-medium">Cancel subscription</h2>
+    <div className="border-hairline bg-card rounded-xs border p-5">
+      <h2 className="text-ink text-sm font-medium">Cancel subscription</h2>
       <p className="text-muted-foreground mt-1 text-xs">
         Cancelling stops the next renewal. This period is already paid for, so members keep their
         seats and their access until {""}

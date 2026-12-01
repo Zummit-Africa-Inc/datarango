@@ -1,43 +1,82 @@
 "use client";
 
-import { AlertTriangle, Check, CheckCircle2, Copy, Globe, ShieldCheck, Trash2 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
-import { Badge, Button, Input, Label, PageLayout, Skeleton, Switch } from "@datarango/ui";
-
-import { useOrgRoles } from "@/hooks/orgs";
 import {
-  useAddOrgDomain,
-  useDeleteOrgSso,
-  useOrgDomains,
-  useOrgSso,
-  useRemoveOrgDomain,
-  useSetOrgSsoEnabled,
-  useUpsertOrgSso,
-  useVerifyOrgDomain,
-  type OrgDomain,
-} from "@/hooks/sso";
+  Badge,
+  Button,
+  Input,
+  PageLayout,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Skeleton,
+  Switch,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+} from "@datarango/ui";
 
+import {
+  Field,
+  FormSection,
+  Notice,
+  Permission,
+  ToggleRow,
+  formatDate,
+  formatRelative,
+} from "@/components/console-ui";
+import { DomainsAndSso } from "@/components/org-sso-settings";
+import {
+  useOrgRoles,
+  useOrgSettings,
+  useUpdateOrgSettings,
+  type OrgSettings,
+  type OrgSettingsEdit,
+} from "@/hooks/orgs";
+
+const TABS = [
+  { value: "general", label: "General" },
+  { value: "branding", label: "Branding" },
+  { value: "security", label: "Security" },
+  { value: "notifications", label: "Notifications" },
+  { value: "policy", label: "Policy" },
+  { value: "courses", label: "Courses" },
+] as const;
+
+const SIZES = ["1–10", "11–50", "51–200", "201–1,000", "1,001–5,000", "5,000+"];
+const INDUSTRIES = [
+  "Education",
+  "Financial services",
+  "Government",
+  "Healthcare",
+  "Manufacturing",
+  "Non-profit",
+  "Retail",
+  "Technology",
+  "Telecoms",
+  "Other",
+];
+
+/** Organization settings, one tab per area. Each tab saves on its own. */
 export default function SettingsPage() {
   const { activeOrgId } = useActiveOrg();
-
-  // Checked before rendering rather than letting the calls 403: every one of
-  // these operations is gated on the same permission server-side, so a manager
-  // without it would otherwise get a screen of error toasts.
   const canManage = usePermission("org.settings.manage");
   const orgId = canManage ? activeOrgId : null;
-
-  const { data: domains, isLoading: domainsLoading } = useOrgDomains(orgId);
-  const { data: sso, isLoading: ssoLoading } = useOrgSso(orgId);
+  const { data: settings, isLoading } = useOrgSettings(orgId);
   const { data: roles } = useOrgRoles(orgId);
 
   if (!activeOrgId) {
     return (
       <PageLayout title="Settings" subtitle="Pick an organization to manage its settings.">
-        <p className="text-muted-foreground text-sm">
-          You&apos;re in your personal context. Switch to an organization to configure it.
-        </p>
+        <Notice title="No organization selected" body="Switch to an organization first." />
       </PageLayout>
     );
   }
@@ -45,365 +84,580 @@ export default function SettingsPage() {
   if (!canManage) {
     return (
       <PageLayout title="Settings" subtitle="Organization settings">
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <ShieldCheck className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="text-ink font-heading mt-3 text-lg">You don&apos;t manage this org</p>
-          <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">
-            Domain and single sign-on settings need the{" "}
-            <span className="mono-data text-ink">org.settings.manage</span> permission. An owner can
-            grant it from Roles.
-          </p>
-        </div>
+        <Notice
+          icon={<ShieldCheck className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
+          title="You don't manage this organization"
+          body={
+            <>
+              Settings need <Permission name="org.settings.manage" />. An owner can grant it from
+              Roles.
+            </>
+          }
+        />
       </PageLayout>
     );
   }
 
+  const facts = settings?.facts;
+
   return (
     <PageLayout
       title="Settings"
-      subtitle="Domains and single sign-on for this organization."
-      actions={[
-        sso ? (
-          <Badge key="sso" variant={sso.enabled ? "success" : "outline"}>
-            {sso.enabled ? "SSO on" : "SSO off"}
-          </Badge>
-        ) : null,
-      ].filter(Boolean)}
+      subtitle={
+        facts?.updatedAt
+          ? `Last changed ${formatRelative(facts.updatedAt)}${facts.updatedBy ? ` by ${facts.updatedBy}` : ""}.`
+          : "How this organization looks, who can join, and what it emails."
+      }
     >
-      {domainsLoading || ssoLoading ? (
+      {isLoading || !settings ? (
         <Skeleton skeleton="page" />
       ) : (
-        <div className="space-y-6">
-          <DomainsSection orgId={activeOrgId} domains={domains ?? []} />
-          <SsoSection
-            orgId={activeOrgId}
-            hasVerifiedDomain={(domains ?? []).some((d) => d.verified)}
-            roles={(roles ?? []).map((r) => r.name)}
-          />
-        </div>
+        <Tabs defaultValue="general">
+          <TabsList className="flex-wrap">
+            {TABS.map((t) => (
+              <TabsTrigger key={t.value} value={t.value}>
+                {t.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          <TabsContent value="general" className="mt-5 space-y-4">
+            <GeneralTab orgId={activeOrgId} settings={settings} />
+          </TabsContent>
+          <TabsContent value="branding" className="mt-5 space-y-4">
+            <BrandingTab orgId={activeOrgId} settings={settings} />
+          </TabsContent>
+          <TabsContent value="security" className="mt-5 space-y-4">
+            <SecurityTab orgId={activeOrgId} settings={settings} />
+            <DomainsAndSso orgId={activeOrgId} roles={(roles ?? []).map((r) => r.name)} />
+          </TabsContent>
+          <TabsContent value="notifications" className="mt-5 space-y-4">
+            <NotificationsTab orgId={activeOrgId} settings={settings} />
+          </TabsContent>
+          <TabsContent value="policy" className="mt-5 space-y-4">
+            <PolicyTab orgId={activeOrgId} settings={settings} />
+          </TabsContent>
+          <TabsContent value="courses" className="mt-5 space-y-4">
+            <CoursesTab orgId={activeOrgId} settings={settings} />
+          </TabsContent>
+        </Tabs>
       )}
     </PageLayout>
   );
 }
 
-/* --------------------------------- domains -------------------------------- */
+type Section = Exclude<keyof OrgSettings, "facts">;
 
-const DomainsSection = ({ orgId, domains }: { orgId: string; domains: OrgDomain[] }) => {
-  const [value, setValue] = useState("");
-  const add = useAddOrgDomain(orgId);
+/**
+ * A draft of one section, seeded from the server and re-seeded when it
+ * changes, with a save that sends only that section.
+ */
+const useSection = <K extends Section>(orgId: string, settings: OrgSettings, key: K) => {
+  const update = useUpdateOrgSettings(orgId);
+  const saved = settings[key];
+  const [draft, setDraft] = useState(saved);
+  useEffect(() => setDraft(saved), [saved]);
 
-  const submit = () => {
-    const domain = value.trim().toLowerCase();
-    if (!domain) return;
-    add.mutate({ domain }, { onSuccess: () => setValue("") });
-  };
+  const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
+  const set = <F extends keyof OrgSettings[K]>(field: F, value: OrgSettings[K][F]) =>
+    setDraft((d) => ({ ...d, [field]: value }));
+  const save = () => update.mutate({ [key]: draft } as OrgSettingsEdit);
+  const reset = () => setDraft(saved);
 
-  return (
-    <section className="border-hairline bg-card rounded-xs border p-4">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h2 className="font-heading text-ink text-lg">Domains</h2>
-          <p className="text-muted-foreground mt-1 max-w-prose text-sm">
-            Claim the domains your people&apos;s email addresses use, then prove you control each
-            one with a DNS record. Single sign-on matches a sign-in to this organization through
-            these — an unverified domain routes nobody.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-end gap-2">
-        <div className="min-w-56 flex-1">
-          <Label htmlFor="domain">Add a domain</Label>
-          <Input
-            id="domain"
-            placeholder="acme.com"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && submit()}
-          />
-        </div>
-        <Button disabled={!value.trim() || add.isPending} onClick={submit}>
-          {add.isPending ? "Claiming…" : "Claim"}
-        </Button>
-      </div>
-
-      {domains.length === 0 ? (
-        <p className="text-muted-foreground mt-4 text-sm">No domains claimed yet.</p>
-      ) : (
-        <ul className="mt-4 space-y-3">
-          {domains.map((domain) => (
-            <DomainRow key={domain.id} orgId={orgId} domain={domain} />
-          ))}
-        </ul>
-      )}
-    </section>
-  );
+  return { draft, set, save, reset, dirty, pending: update.isPending };
 };
 
-const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
-  const verify = useVerifyOrgDomain(orgId);
-  const remove = useRemoveOrgDomain(orgId);
-
-  // Inline rather than a toast: the confirmation belongs next to the value you
-  // just copied, and a DNS record is something you paste immediately.
-  const [copied, setCopied] = useState<"host" | "value" | null>(null);
-
-  const copy = async (text: string, which: "host" | "value") => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(which);
-      setTimeout(() => setCopied((c) => (c === which ? null : c)), 1500);
-    } catch {
-      // Clipboard access can be refused (insecure origin, permissions). The
-      // value stays selectable on screen, so this is not worth an error toast.
-    }
-  };
-
-  return (
-    <li className="border-hairline rounded-xs border p-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <Globe className="text-muted-foreground size-4 shrink-0" />
-        <span className="mono-data text-ink min-w-0 flex-1 truncate text-sm">{domain.domain}</span>
-        {domain.verified ? (
-          <Badge variant="success">
-            <CheckCircle2 className="size-3" />
-            Verified
-          </Badge>
-        ) : (
-          <Badge variant="outline">Pending</Badge>
-        )}
-        {!domain.verified && (
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={verify.isPending}
-            onClick={() => verify.mutate({ domainId: domain.id })}
-          >
-            {verify.isPending ? "Checking…" : "Check DNS"}
-          </Button>
-        )}
-        <Button
-          size="sm"
-          variant="ghost"
-          disabled={remove.isPending}
-          onClick={() => remove.mutate({ domainId: domain.id })}
-          aria-label={`Remove ${domain.domain}`}
-        >
-          <Trash2 className="size-3.5" />
-        </Button>
-      </div>
-
-      {/* Shown after verification too, not just before: when SSO stops working
-          this is the first thing to check, and hiding it would mean an admin
-          has to guess what record we look for. */}
-      <div className="bg-muted/40 mt-3 space-y-2 rounded-xs p-3 text-xs">
-        <p className="text-muted-foreground">
-          Publish this TXT record, then press Check DNS. It can take a few minutes to propagate.
-        </p>
-        <div className="flex items-center gap-2">
-          <span className="text-muted-foreground w-12 shrink-0">Host</span>
-          <span className="mono-data text-ink min-w-0 flex-1 truncate">{domain.txtHost}</span>
-          <Button
-            size="sm"
-            variant="ghost"
-            aria-label="Copy host"
-            onClick={() => copy(domain.txtHost, "host")}
-          >
-            {copied === "host" ? <Check className="size-3" /> : <Copy className="size-3" />}
-          </Button>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="text-muted-foreground w-12 shrink-0">Value</span>
-          <span className="mono-data text-ink min-w-0 flex-1 truncate">{domain.txtRecord}</span>
-          <Button
-            size="sm"
-            variant="ghost"
-            aria-label="Copy value"
-            onClick={() => copy(domain.txtRecord, "value")}
-          >
-            {copied === "value" ? <Check className="size-3" /> : <Copy className="size-3" />}
-          </Button>
-        </div>
-      </div>
-
-      {verify.error && (
-        <p className="text-error mt-2 text-xs">
-          {verify.error.message} — the record isn&apos;t visible to us yet.
-        </p>
-      )}
-    </li>
-  );
-};
-
-/* ----------------------------------- sso ---------------------------------- */
-
-const SsoSection = ({
-  orgId,
-  hasVerifiedDomain,
-  roles,
+const SaveBar = ({
+  dirty,
+  pending,
+  onSave,
+  onReset,
+  disabled,
 }: {
-  orgId: string;
-  hasVerifiedDomain: boolean;
-  roles: string[];
-}) => {
-  const { data: sso } = useOrgSso(orgId);
-  const upsert = useUpsertOrgSso(orgId);
-  const setEnabled = useSetOrgSsoEnabled(orgId);
-  const remove = useDeleteOrgSso(orgId);
+  dirty: boolean;
+  pending: boolean;
+  onSave: () => void;
+  onReset: () => void;
+  disabled?: boolean;
+}) => (
+  <div className="flex items-center justify-end gap-2">
+    {dirty && <span className="text-muted-foreground mr-auto text-sm">Unsaved changes</span>}
+    <Button variant="ghost" disabled={!dirty || pending} onClick={onReset}>
+      Discard
+    </Button>
+    <Button disabled={!dirty || pending || disabled} onClick={onSave}>
+      {pending ? "Saving…" : "Save changes"}
+    </Button>
+  </div>
+);
 
-  const [authority, setAuthority] = useState("");
-  const [clientId, setClientId] = useState("");
-  const [clientSecret, setClientSecret] = useState("");
-  const [defaultRole, setDefaultRole] = useState("member");
+const blank = (v: string) => (v.trim() === "" ? null : v);
 
-  // Seed the form from the server once it arrives, and re-seed if it changes
-  // underneath (another admin saving). The secret is never seeded — no route
-  // returns one — which is exactly why blank has to mean "keep".
-  useEffect(() => {
-    if (!sso) return;
-    setAuthority(sso.authority);
-    setClientId(sso.clientId);
-    setDefaultRole(sso.defaultRole);
-  }, [sso]);
+/* --------------------------------- general -------------------------------- */
 
-  const roleOptions = useMemo(
-    () => (roles.length > 0 ? roles : ["member", "admin", "owner"]),
-    [roles],
-  );
-
-  const isCreate = !sso;
-  const secretRequired = isCreate || !sso?.hasSecret;
-  const canSave =
-    authority.trim().length > 0 &&
-    clientId.trim().length > 0 &&
-    (!secretRequired || clientSecret.trim().length > 0);
-
-  const save = () => {
-    upsert.mutate(
-      {
-        authority: authority.trim(),
-        clientId: clientId.trim(),
-        // Blank is omitted rather than sent: the server reads absent/empty as
-        // "keep the stored secret", and sending "" on an update would be the
-        // same thing said less clearly.
-        clientSecret: clientSecret.trim() || undefined,
-        defaultRole,
-      },
-      { onSuccess: () => setClientSecret("") },
-    );
-  };
+const GeneralTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings }) => {
+  const s = useSection(orgId, settings, "general");
+  const d = s.draft;
+  const text = (field: Exclude<keyof typeof d, "name">) => ({
+    value: d[field] ?? "",
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      s.set(field, blank(e.target.value)),
+  });
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-4">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h2 className="font-heading text-ink text-lg">Single sign-on</h2>
-          <p className="text-muted-foreground mt-1 max-w-prose text-sm">
-            Federate sign-in to your own identity provider over OpenID Connect. People whose email
-            matches a verified domain above are sent to your IdP instead of entering a password
-            here, and are provisioned into this organization on first sign-in.
-          </p>
-        </div>
-        {sso && (
-          <div className="flex shrink-0 items-center gap-2">
-            <Label htmlFor="sso-enabled" className="text-sm">
-              {sso.enabled ? "Enabled" : "Disabled"}
-            </Label>
-            <Switch
-              id="sso-enabled"
-              checked={sso.enabled}
-              disabled={setEnabled.isPending}
-              onCheckedChange={(enabled) => setEnabled.mutate({ enabled })}
+    <>
+      <FormSection title="Organization" description="How the organization appears to members.">
+        <Field label="Name" htmlFor="g-name">
+          <Input id="g-name" value={d.name} onChange={(e) => s.set("name", e.target.value)} />
+        </Field>
+        <Field label="Website" htmlFor="g-web">
+          <Input id="g-web" placeholder="https://acme.com" {...text("website")} />
+        </Field>
+        <Field label="Industry">
+          <Select value={d.industry ?? ""} onValueChange={(v) => s.set("industry", v || null)}>
+            <SelectTrigger className="w-full" aria-label="Industry">
+              <SelectValue placeholder="Choose one" />
+            </SelectTrigger>
+            <SelectContent>
+              {INDUSTRIES.map((i) => (
+                <SelectItem key={i} value={i}>
+                  {i}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field label="Size">
+          <Select value={d.size ?? ""} onValueChange={(v) => s.set("size", v || null)}>
+            <SelectTrigger className="w-full" aria-label="Size">
+              <SelectValue placeholder="Number of people" />
+            </SelectTrigger>
+            <SelectContent>
+              {SIZES.map((i) => (
+                <SelectItem key={i} value={i}>
+                  {i} people
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      </FormSection>
+
+      <FormSection
+        title="Contact and billing details"
+        description="Used on invoices and by our support team."
+      >
+        <Field label="Billing email" htmlFor="g-bill">
+          <Input
+            id="g-bill"
+            type="email"
+            placeholder="finance@acme.com"
+            {...text("billingEmail")}
+          />
+        </Field>
+        <Field label="Phone" htmlFor="g-phone">
+          <Input id="g-phone" type="tel" {...text("phone")} />
+        </Field>
+        <Field label="Country" htmlFor="g-country" hint="Two-letter code, for example NG or GB.">
+          <Input
+            id="g-country"
+            maxLength={2}
+            className="uppercase"
+            value={d.country ?? ""}
+            onChange={(e) => s.set("country", blank(e.target.value.toUpperCase()))}
+          />
+        </Field>
+        <Field label="Tax ID" htmlFor="g-tax">
+          <Input id="g-tax" {...text("taxId")} />
+        </Field>
+        <Field label="Address" htmlFor="g-address" span="full">
+          <Textarea id="g-address" className="min-h-20" {...text("address")} />
+        </Field>
+      </FormSection>
+
+      <FormSection title="About" cols={3}>
+        <Fact label="Short name" value={settings.facts.slug} mono />
+        <Fact label="Created" value={formatDate(settings.facts.createdAt)} />
+        <Fact label="Active members" value={String(settings.facts.activeMembers)} />
+      </FormSection>
+
+      <SaveBar
+        dirty={s.dirty}
+        pending={s.pending}
+        onSave={s.save}
+        onReset={s.reset}
+        disabled={!d.name.trim()}
+      />
+    </>
+  );
+};
+
+const Fact = ({ label, value, mono }: { label: string; value: ReactNode; mono?: boolean }) => (
+  <div>
+    <p className="text-muted-foreground text-xs">{label}</p>
+    <p className={mono ? "mono-data text-ink mt-0.5 text-sm" : "text-ink mt-0.5 text-sm"}>
+      {value}
+    </p>
+  </div>
+);
+
+/* -------------------------------- branding -------------------------------- */
+
+const HEX = /^#[0-9a-fA-F]{6}$/;
+
+const BrandingTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings }) => {
+  const s = useSection(orgId, settings, "branding");
+  const { logoUrl, brandColor } = s.draft;
+  const logoValid = !logoUrl || logoUrl.startsWith("https://");
+  const colorValid = !brandColor || HEX.test(brandColor);
+  const name = settings.general.name;
+
+  return (
+    <>
+      <FormSection
+        title="Logo and color"
+        description="Shown in the console's organization switcher and on invitation pages."
+      >
+        <Field
+          label="Logo URL"
+          htmlFor="b-logo"
+          hint={logoValid ? "An https image link, ideally square." : "Must start with https://"}
+        >
+          <Input
+            id="b-logo"
+            placeholder="https://acme.com/logo.png"
+            value={logoUrl ?? ""}
+            aria-invalid={!logoValid || undefined}
+            onChange={(e) => s.set("logoUrl", blank(e.target.value))}
+          />
+        </Field>
+        <Field
+          label="Brand color"
+          htmlFor="b-color"
+          hint={colorValid ? "Used for your mark when there's no logo." : "Use #rrggbb."}
+        >
+          <div className="flex gap-2">
+            <input
+              type="color"
+              aria-label="Pick a color"
+              className="border-hairline h-10 w-12 shrink-0 cursor-pointer rounded-xs border bg-transparent p-1"
+              value={brandColor && HEX.test(brandColor) ? brandColor : "#3b5bdb"}
+              onChange={(e) => s.set("brandColor", e.target.value)}
+            />
+            <Input
+              id="b-color"
+              placeholder="#3b5bdb"
+              value={brandColor ?? ""}
+              aria-invalid={!colorValid || undefined}
+              onChange={(e) => s.set("brandColor", blank(e.target.value))}
             />
           </div>
-        )}
-      </div>
+        </Field>
+      </FormSection>
 
-      {!hasVerifiedDomain && (
-        <div className="border-hairline bg-muted/40 mt-4 flex gap-3 rounded-xs border p-3">
-          <AlertTriangle className="text-muted-foreground mt-0.5 size-4 shrink-0" />
-          <p className="text-muted-foreground text-sm">
-            No verified domain yet. You can save a connection now, but nobody will be routed to it
-            until at least one domain above is verified — matching an email to this organization is
-            what the verification proves.
-          </p>
+      <FormSection title="Preview" cols={1}>
+        <div className="flex items-center gap-3">
+          {logoUrl && logoValid ? (
+            // eslint-disable-next-line @next/next/no-img-element -- any https host the org chooses
+            <img
+              src={logoUrl}
+              alt=""
+              className="border-hairline size-10 rounded-sm border object-contain"
+            />
+          ) : (
+            <span
+              className="bg-muted text-ink grid size-10 place-items-center rounded-sm font-semibold"
+              style={
+                brandColor && colorValid
+                  ? { backgroundColor: brandColor, color: "#fff" }
+                  : undefined
+              }
+            >
+              {name.charAt(0).toUpperCase()}
+            </span>
+          )}
+          <div>
+            <p className="text-ink text-sm font-medium">{name}</p>
+            <p className="text-muted-foreground text-xs">Organization</p>
+          </div>
         </div>
+      </FormSection>
+
+      <SaveBar
+        dirty={s.dirty}
+        pending={s.pending}
+        onSave={s.save}
+        onReset={s.reset}
+        disabled={!logoValid || !colorValid}
+      />
+    </>
+  );
+};
+
+/* -------------------------------- security -------------------------------- */
+
+const SecurityTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings }) => {
+  const s = useSection(orgId, settings, "security");
+  const { facts } = settings;
+  const d = s.draft;
+  const expiryValid =
+    Number.isInteger(d.inviteExpiryDays) &&
+    d.inviteExpiryDays >= facts.minInviteExpiryDays &&
+    d.inviteExpiryDays <= facts.maxInviteExpiryDays;
+
+  return (
+    <>
+      <FormSection
+        title="Joining"
+        description="Who can be invited, and for how long an invitation works."
+      >
+        <ToggleRow
+          title="Only invite people from verified domains"
+          description={
+            facts.verifiedDomains > 0
+              ? `Invitations must go to an address at one of your ${facts.verifiedDomains} verified ${facts.verifiedDomains === 1 ? "domain" : "domains"}.`
+              : "Verify a domain below first."
+          }
+          control={
+            <Switch
+              aria-label="Only invite people from verified domains"
+              checked={d.invitesVerifiedDomainsOnly}
+              disabled={facts.verifiedDomains === 0 && !d.invitesVerifiedDomainsOnly}
+              onCheckedChange={(v) => s.set("invitesVerifiedDomainsOnly", v)}
+            />
+          }
+        />
+        <Field
+          label="Invitations expire after (days)"
+          htmlFor="s-expiry"
+          hint={`Between ${facts.minInviteExpiryDays} and ${facts.maxInviteExpiryDays} days. Applies to new invitations.`}
+        >
+          <Input
+            id="s-expiry"
+            type="number"
+            min={facts.minInviteExpiryDays}
+            max={facts.maxInviteExpiryDays}
+            className="max-w-32"
+            value={d.inviteExpiryDays}
+            aria-invalid={!expiryValid || undefined}
+            onChange={(e) => s.set("inviteExpiryDays", Number(e.target.value))}
+          />
+        </Field>
+      </FormSection>
+
+      <FormSection title="Sign-in" cols={1}>
+        <ToggleRow
+          title="Require single sign-on"
+          description={
+            facts.ssoEnabled
+              ? "Members with an address at your verified domains must sign in through your identity provider. Passwords and social sign-in are refused for them."
+              : "Set up and turn on single sign-on below first."
+          }
+          control={
+            <Switch
+              aria-label="Require single sign-on"
+              checked={d.requireSso}
+              disabled={!facts.ssoEnabled && !d.requireSso}
+              onCheckedChange={(v) => s.set("requireSso", v)}
+            />
+          }
+        />
+      </FormSection>
+
+      <SaveBar
+        dirty={s.dirty}
+        pending={s.pending}
+        onSave={s.save}
+        onReset={s.reset}
+        disabled={!expiryValid}
+      />
+    </>
+  );
+};
+
+/* ------------------------------ notifications ----------------------------- */
+
+const NotificationsTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings }) => {
+  const s = useSection(orgId, settings, "notifications");
+  const d = s.draft;
+  const row = (field: keyof typeof d, title: string, description: string) => (
+    <ToggleRow
+      title={title}
+      description={description}
+      control={
+        <Switch aria-label={title} checked={d[field]} onCheckedChange={(v) => s.set(field, v)} />
+      }
+    />
+  );
+
+  return (
+    <>
+      <FormSection title="Invitations" cols={1}>
+        {row(
+          "sendInviteEmails",
+          "Email invitations",
+          "Send each invitation by email. When off, you share the link yourself from Members.",
+        )}
+      </FormSection>
+      <FormSection
+        title="Owners and admins"
+        description="Sent to everyone with the owner or admin role."
+        cols={1}
+      >
+        <div className="divide-hairline divide-y">
+          {row("notifyAdminsOnJoin", "Someone joins", "When a person accepts an invitation.")}
+          {row(
+            "notifyAdminsOnLeave",
+            "Someone is removed",
+            "When a member is removed from the organization.",
+          )}
+        </div>
+      </FormSection>
+      <FormSection title="Members" cols={1}>
+        {row(
+          "notifyMemberOnRoleChange",
+          "Their role changes",
+          "Tell a member when their role is changed.",
+        )}
+      </FormSection>
+      <SaveBar dirty={s.dirty} pending={s.pending} onSave={s.save} onReset={s.reset} />
+    </>
+  );
+};
+
+/* --------------------------------- policy --------------------------------- */
+
+const POLICY_MAX = 10_000;
+
+const PolicyTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings }) => {
+  const s = useSection(orgId, settings, "policy");
+  const d = s.draft;
+  const { facts } = settings;
+  const hasPolicy = !!d.policyText?.trim() || !!d.policyUrl?.trim();
+  const urlValid = !d.policyUrl || d.policyUrl.startsWith("https://");
+  const tooLong = (d.policyText?.length ?? 0) > POLICY_MAX;
+
+  return (
+    <>
+      <FormSection
+        title="Acceptable use policy"
+        description="What members agree to when they join. Write it here, link to it, or both."
+        cols={1}
+      >
+        <Field
+          label="Policy text"
+          htmlFor="p-text"
+          hint={`${(d.policyText?.length ?? 0).toLocaleString()} / ${POLICY_MAX.toLocaleString()} characters`}
+        >
+          <Textarea
+            id="p-text"
+            className="min-h-56"
+            placeholder="Be respectful. Don't share assessment answers. Your progress is visible to managers."
+            value={d.policyText ?? ""}
+            aria-invalid={tooLong || undefined}
+            onChange={(e) => s.set("policyText", blank(e.target.value))}
+          />
+        </Field>
+        <Field
+          label="Or link to it"
+          htmlFor="p-url"
+          hint={urlValid ? undefined : "Must start with https://"}
+        >
+          <Input
+            id="p-url"
+            placeholder="https://acme.com/policies/learning"
+            value={d.policyUrl ?? ""}
+            aria-invalid={!urlValid || undefined}
+            onChange={(e) => s.set("policyUrl", blank(e.target.value))}
+          />
+        </Field>
+        <ToggleRow
+          title="Require acceptance to join"
+          description={
+            hasPolicy
+              ? "People must tick that they accept the policy before their invitation goes through."
+              : "Add the policy text or a link first."
+          }
+          control={
+            <Switch
+              aria-label="Require acceptance to join"
+              checked={d.requirePolicyAcceptance}
+              disabled={!hasPolicy && !d.requirePolicyAcceptance}
+              onCheckedChange={(v) => s.set("requirePolicyAcceptance", v)}
+            />
+          }
+        />
+      </FormSection>
+
+      {facts.policyUpdatedAt && (
+        <FormSection title="Acceptance" cols={3}>
+          <Fact label="Last updated" value={formatDate(facts.policyUpdatedAt)} />
+          <Fact
+            label="Accepted by"
+            value={`${facts.membersAcceptedPolicy} of ${facts.activeMembers} members`}
+          />
+          <Fact
+            label="Status"
+            value={
+              settings.policy.requirePolicyAcceptance ? (
+                <Badge appearance="soft" tone="success">
+                  Required to join
+                </Badge>
+              ) : (
+                <Badge appearance="outline" tone="neutral">
+                  Not required
+                </Badge>
+              )
+            }
+          />
+        </FormSection>
       )}
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <div>
-          <Label htmlFor="authority">Issuer URL</Label>
-          <Input
-            id="authority"
-            placeholder="https://login.microsoftonline.com/<tenant>/v2.0"
-            value={authority}
-            onChange={(e) => setAuthority(e.target.value)}
-          />
-          <p className="text-muted-foreground mt-1 text-xs">
-            We read your IdP&apos;s discovery document and signing keys from here.
-          </p>
-        </div>
-        <div>
-          <Label htmlFor="clientId">Client ID</Label>
-          <Input
-            id="clientId"
-            value={clientId}
-            onChange={(e) => setClientId(e.target.value)}
-            placeholder="The application you registered for Datarango"
-          />
-        </div>
-        <div>
-          <Label htmlFor="clientSecret">Client secret</Label>
-          <Input
-            id="clientSecret"
-            type="password"
-            autoComplete="off"
-            value={clientSecret}
-            onChange={(e) => setClientSecret(e.target.value)}
-            placeholder={secretRequired ? "Required" : "Leave blank to keep the stored secret"}
-          />
-          <p className="text-muted-foreground mt-1 text-xs">
-            {secretRequired
-              ? "Stored encrypted and never shown again."
-              : "A secret is stored. Leave this blank unless you're rotating it."}
-          </p>
-        </div>
-        <div>
-          <Label htmlFor="defaultRole">Role for new members</Label>
-          <select
-            id="defaultRole"
-            className="border-hairline bg-card focus-visible:ring-ring h-9 w-full rounded-xs border px-3 text-sm focus-visible:ring-1 focus-visible:outline-none"
-            value={defaultRole}
-            onChange={(e) => setDefaultRole(e.target.value)}
-          >
-            {roleOptions.map((role) => (
-              <option key={role} value={role}>
-                {role}
-              </option>
-            ))}
-          </select>
-          <p className="text-muted-foreground mt-1 text-xs">
-            Applied when somebody signs in through your IdP for the first time.
-          </p>
-        </div>
-      </div>
+      <SaveBar
+        dirty={s.dirty}
+        pending={s.pending}
+        onSave={s.save}
+        onReset={s.reset}
+        disabled={!urlValid || tooLong || (d.requirePolicyAcceptance && !hasPolicy)}
+      />
+    </>
+  );
+};
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <Button disabled={!canSave || upsert.isPending} onClick={save}>
-          {upsert.isPending ? "Saving…" : isCreate ? "Save connection" : "Save changes"}
-        </Button>
-        {sso && (
-          <Button
-            variant="ghost"
-            disabled={remove.isPending}
-            onClick={() => remove.mutate()}
-            className="text-error"
-          >
-            <Trash2 className="size-3.5" />
-            Remove connection
+/* --------------------------------- courses -------------------------------- */
+
+const CoursesTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings }) => {
+  const s = useSection(orgId, settings, "courses");
+  return (
+    <>
+      <FormSection
+        title="Your organization's courses"
+        description="Courses made for your members only. They publish without Datarango review and never appear in the public catalogue."
+        cols={1}
+        action={
+          <Button asChild variant="outline" size="sm">
+            <Link href="/courses">Manage courses</Link>
           </Button>
-        )}
-      </div>
-    </section>
+        }
+      >
+        <p className="text-muted-foreground text-sm">
+          Anyone with <Permission name="org.courses.manage" /> can create and publish them.
+          Instructors, managers and admins have it by default.
+        </p>
+      </FormSection>
+      <FormSection title="Datarango catalogue" cols={1}>
+        <ToggleRow
+          title="Assign courses from the Datarango catalogue"
+          description="When off, assignments offer only your organization's own courses."
+          control={
+            <Switch
+              aria-label="Assign courses from the Datarango catalogue"
+              checked={s.draft.allowPlatformCourses}
+              onCheckedChange={(v) => s.set("allowPlatformCourses", v)}
+            />
+          }
+        />
+      </FormSection>
+      <SaveBar dirty={s.dirty} pending={s.pending} onSave={s.save} onReset={s.reset} />
+    </>
   );
 };

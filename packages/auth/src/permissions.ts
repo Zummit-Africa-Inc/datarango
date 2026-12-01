@@ -11,6 +11,7 @@ export const ORG_PERMISSIONS = [
   "org.members.manage",
   "org.roles.manage",
   "org.courses.assign",
+  "org.courses.manage",
   "org.reports.view",
   "org.competitions.manage",
   "org.rewards.manage",
@@ -32,10 +33,11 @@ export const ORG_ROLE_PERMISSIONS: Record<string, readonly OrgPermission[]> = {
     "org.members.view",
     "org.members.invite",
     "org.courses.assign",
+    "org.courses.manage",
     "org.reports.view",
     "org.competitions.manage",
   ],
-  instructor: ["org.reports.view", "org.grading.grade"],
+  instructor: ["org.courses.manage", "org.reports.view", "org.grading.grade"],
   member: [],
 };
 

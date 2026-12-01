@@ -1,12 +1,35 @@
 "use client";
 
+import { Lock, MoreHorizontal, Trophy } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Lock, Trophy } from "lucide-react";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
-import { Badge, Button, PageLayout, Skeleton } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  ListToolbar,
+  PageLayout,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@datarango/ui";
 
-import { CreateCompetitionDialog } from "@/components/create-competition-dialog";
+import { Notice, Permission, formatDate, matches } from "@/components/console-ui";
 import {
   HIGHER_IS_BETTER,
   METRIC_LABEL,
@@ -17,252 +40,259 @@ import {
   type Competition,
 } from "@/hooks/arena";
 
+type Row = Competition & { yours: boolean };
+
 /**
- * Org-private competitions.
- *
- * `/competitions` was in the console nav and 404'd — the same shape `/settings`,
- * `/assignments`, `/progress` and `/grading` each had before they were built.
- *
- * The org half of arena is enforced by one thing: the `X-Org-Id` header this
- * app's API client sends. The gateway proves membership before stamping it,
- * `create_competition` records whatever org it was given, and the RLS discover
- * policy admits non-draft rows that are public **or** match the caller's org.
- * So "private" here is a database policy, not a filter this page applies — and
- * the page says so rather than implying it is doing the hiding.
+ * The org's competitions as one table: the ones you run (which you can open
+ * and close) and the others this org can see. Private means the database only
+ * shows it to this org's members.
  */
 export default function CompetitionsPage() {
   const { activeOrgId } = useActiveOrg();
-  // Gated before rendering rather than by letting the call 403 — the server
-  // enforces the same permission on org-scoped creation, so this is the two
-  // halves agreeing rather than the UI being the only thing in the way.
   const canManage = usePermission("org.competitions.manage");
 
   const { data: mine, isLoading } = useMyCompetitions();
   const { data: visible } = useOrgDiscoverable();
 
-  const myCompetitions = useMemo(() => mine?.competitions ?? [], [mine]);
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState<string[]>([]);
+  const [scope, setScope] = useState<string[]>([]);
+  const [closing, setClosing] = useState<Competition | null>(null);
 
-  // Competitions this org can see that the caller does not own — another
-  // member's private competition, or a public one. Listed separately because
-  // they are not manageable here: arena scopes ownership to a person, so only
-  // their creator can open or close them.
-  const othersVisible = useMemo(() => {
-    const ownIds = new Set(myCompetitions.map((c) => c.id));
-    return (visible?.competitions ?? []).filter((c) => !ownIds.has(c.id));
-  }, [visible, myCompetitions]);
-
-  const orgPrivate = myCompetitions.filter((c) => c.orgId);
-  const publicOnes = myCompetitions.filter((c) => !c.orgId);
+  const rows: Row[] = useMemo(() => {
+    const own = (mine?.competitions ?? []).map((c) => ({ ...c, yours: true }));
+    const ids = new Set(own.map((c) => c.id));
+    const others = (visible?.competitions ?? [])
+      .filter((c) => !ids.has(c.id))
+      .map((c) => ({ ...c, yours: false }));
+    return [...own, ...others];
+  }, [mine, visible]);
 
   if (!activeOrgId) {
     return (
-      <PageLayout title="Competitions" subtitle="Pick an organisation to manage its competitions.">
-        <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
-          No organisation selected.
-        </p>
+      <PageLayout title="Competitions" subtitle="Pick an organization to see its competitions.">
+        <Notice title="No organization selected" body="Switch to an organization first." />
       </PageLayout>
     );
   }
 
+  const shown = rows.filter(
+    (c) =>
+      matches(search, c.title, c.summary) &&
+      (status.length === 0 || status.includes(c.status)) &&
+      (scope.length === 0 ||
+        scope.includes(c.orgId ? "private" : "public") ||
+        (scope.includes("yours") && c.yours)),
+  );
+
   return (
     <PageLayout
       title="Competitions"
-      subtitle="Run a private competition for your members, on any published dataset."
-      actions={canManage ? [<CreateCompetitionDialog key="create" />] : []}
+      subtitle="Private competitions for your members, on any published dataset."
+      actions={
+        canManage
+          ? [
+              <Button key="new" asChild>
+                <Link href="/competitions/new">New competition</Link>
+              </Button>,
+            ]
+          : []
+      }
     >
-      <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-        <p className="text-ink font-medium">
-          {canManage
-            ? "Anything you create here is private to this org"
-            : "You can see this org's competitions but not run one"}
+      {!canManage && (
+        <p className="text-muted-foreground text-sm">
+          You can enter these but not run one. Running competitions needs{" "}
+          <Permission name="org.competitions.manage" />.
         </p>
-        <p className="text-muted-foreground mt-1">
-          {canManage ? (
-            <>
-              Members discover it; everyone else gets nothing — enforced by a row-level policy in
-              the database rather than by a filter on this page. Competitions are owned by the
-              person who creates them, so another member&apos;s private competition shows below but
-              can only be opened or closed by them.
-            </>
-          ) : (
-            <>
-              Running a competition in this organisation&apos;s name needs the{" "}
-              <code className="font-code text-xs">org.competitions.manage</code> permission — ask an
-              owner or admin. You can still enter any competition listed here.
-            </>
-          )}
-        </p>
-      </div>
+      )}
+
+      <ListToolbar
+        search={{ value: search, onChange: setSearch, placeholder: "Search competitions…" }}
+        filters={[
+          {
+            key: "status",
+            label: "Status",
+            options: [
+              { value: "draft", label: "Draft" },
+              { value: "open", label: "Open" },
+              { value: "closed", label: "Closed" },
+            ],
+            value: status,
+            multiple: true,
+            onChange: setStatus,
+          },
+          {
+            key: "scope",
+            label: "Visibility",
+            options: [
+              { value: "private", label: "Private to this org" },
+              { value: "public", label: "Public" },
+              { value: "yours", label: "Run by you" },
+            ],
+            value: scope,
+            multiple: true,
+            onChange: setScope,
+          },
+        ]}
+        onClearAll={() => {
+          setSearch("");
+          setStatus([]);
+          setScope([]);
+        }}
+      />
 
       {isLoading ? (
-        <Skeleton skeleton="table" rows={4} columns={4} />
+        <Skeleton skeleton="table" rows={5} columns={5} />
+      ) : shown.length === 0 ? (
+        <Notice
+          icon={<Trophy className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
+          title={rows.length === 0 ? "No competitions yet" : "No competitions match"}
+          body={
+            rows.length === 0
+              ? "Create one to challenge your members on a dataset."
+              : "Try a different search or clear the filters."
+          }
+          action={
+            rows.length === 0 && canManage ? (
+              <Button asChild>
+                <Link href="/competitions/new">New competition</Link>
+              </Button>
+            ) : undefined
+          }
+        />
       ) : (
-        <>
-          <Section
-            title="Private to this org"
-            empty="You haven't created a private competition yet."
-            competitions={orgPrivate}
-            manageable
-          />
-          {publicOnes.length > 0 && (
-            <Section
-              title="Public competitions you own"
-              hint="Created without an org context — visible to everyone on the platform."
-              empty=""
-              competitions={publicOnes}
-              manageable
-            />
-          )}
-          {othersVisible.length > 0 && (
-            <Section
-              title="Also visible to this org"
-              hint="Public competitions, plus private ones created by other members."
-              empty=""
-              competitions={othersVisible}
-              manageable={false}
-            />
-          )}
-        </>
+        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="min-w-64">Competition</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Scoring</TableHead>
+                <TableHead>Ends</TableHead>
+                <TableHead>Visibility</TableHead>
+                <TableHead>
+                  <span className="sr-only">Actions</span>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {shown.map((c) => (
+                <CompetitionRow key={c.id} competition={c} onClose={() => setClosing(c)} />
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
+
+      {closing && <CloseDialog competition={closing} onDone={() => setClosing(null)} />}
     </PageLayout>
   );
 }
 
-const Section = ({
-  title,
-  hint,
-  empty,
-  competitions,
-  manageable,
-}: {
-  title: string;
-  hint?: string;
-  empty: string;
-  competitions: Competition[];
-  manageable: boolean;
-}) => (
-  <section>
-    <div className="mb-3">
-      <h2 className="font-heading text-ink text-lg">{title}</h2>
-      {hint && <p className="text-muted-foreground mt-0.5 text-sm">{hint}</p>}
-    </div>
-    {competitions.length === 0 ? (
-      <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
-        {empty}
-      </p>
-    ) : (
-      <ul className="border-hairline bg-card rounded-xs border">
-        {competitions.map((competition) => (
-          <CompetitionRow key={competition.id} competition={competition} manageable={manageable} />
-        ))}
-      </ul>
-    )}
-  </section>
-);
+const StatusBadge = ({ status }: { status: Competition["status"] }) =>
+  status === "open" ? (
+    <Badge appearance="soft" tone="success">
+      Open
+    </Badge>
+  ) : status === "closed" ? (
+    <Badge appearance="outline" tone="neutral">
+      Closed
+    </Badge>
+  ) : (
+    <Badge appearance="soft" tone="neutral">
+      Draft
+    </Badge>
+  );
 
-const CompetitionRow = ({
-  competition,
-  manageable,
-}: {
-  competition: Competition;
-  manageable: boolean;
-}) => {
-  const open = useOpenCompetition(competition.id);
-  const close = useCloseCompetition(competition.id);
-  const [confirmingClose, setConfirmingClose] = useState(false);
-
-  const endsInFuture = !!competition.endsAt && new Date(competition.endsAt) > new Date();
-  // Mirrors the server's own precondition so the reason arrives before the
-  // refusal: opening needs an end date in the future.
-  const canOpen = competition.status === "draft" && endsInFuture;
+const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose: () => void }) => {
+  const open = useOpenCompetition(c.id);
+  const endsInFuture = !!c.endsAt && new Date(c.endsAt) > new Date();
+  const canOpen = c.status === "draft" && endsInFuture;
 
   return (
-    <li className="border-hairline border-b px-4 py-3 last:border-b-0">
-      <div className="flex flex-wrap items-center gap-3">
-        {competition.orgId ? (
-          <Lock
-            className="text-muted-foreground size-4 shrink-0"
-            aria-label="Private to this org"
-          />
-        ) : (
-          <Trophy className="text-muted-foreground size-4 shrink-0" aria-label="Public" />
+    <TableRow>
+      <TableCell>
+        <p className="text-ink font-medium">{c.title}</p>
+        {c.summary && (
+          <p className="text-muted-foreground mt-0.5 line-clamp-1 max-w-md text-xs">{c.summary}</p>
         )}
-        <span className="text-ink min-w-0 flex-1 truncate font-medium">{competition.title}</span>
-
-        <Badge
-          variant={
-            competition.status === "open"
-              ? "success"
-              : competition.status === "closed"
-                ? "outline"
-                : "ghost"
-          }
-        >
-          {competition.status}
-        </Badge>
-
-        <span className="text-muted-foreground shrink-0 text-xs">
-          {METRIC_LABEL[competition.metric]}
-          {/* Stated with the metric, because a board that sorts one way and a
-              label that reads the other is how somebody concludes they are
-              winning while losing. */}
-          <span className="ml-1 opacity-70">
-            {HIGHER_IS_BETTER[competition.metric] ? "higher is better" : "lower is better"}
-          </span>
+      </TableCell>
+      <TableCell>
+        <StatusBadge status={c.status} />
+      </TableCell>
+      <TableCell className="text-xs whitespace-nowrap">
+        <span className="text-ink">{METRIC_LABEL[c.metric]}</span>
+        <span className="text-muted-foreground block">
+          {HIGHER_IS_BETTER[c.metric] ? "Higher is better" : "Lower is better"}
         </span>
-
-        {competition.tokenRewardTotal > 0 && (
-          <span className="text-muted-foreground mono-data shrink-0 text-xs">
-            {competition.tokenRewardTotal.toLocaleString()} · top{" "}
-            {competition.tokenRewardPlacements}
-          </span>
+      </TableCell>
+      <TableCell className="text-muted-foreground whitespace-nowrap">
+        {c.endsAt ? formatDate(c.endsAt) : "Not set"}
+      </TableCell>
+      <TableCell className="text-xs whitespace-nowrap">
+        <span className="text-ink flex items-center gap-1.5">
+          {c.orgId ? <Lock className="size-3.5" /> : <Trophy className="size-3.5" />}
+          {c.orgId ? "Private" : "Public"}
+        </span>
+        <span className="text-muted-foreground">
+          {c.yours ? "Run by you" : "Run by another member"}
+        </span>
+      </TableCell>
+      <TableCell className="text-right">
+        {c.yours && c.status !== "closed" && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button size="icon-sm" variant="ghost" aria-label={`Actions for ${c.title}`}>
+                <MoreHorizontal className="size-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              {c.status === "draft" && (
+                <DropdownMenuItem
+                  disabled={!canOpen || open.isPending}
+                  onSelect={() => open.mutate()}
+                >
+                  {canOpen ? "Open to entries" : "Open (needs a future end date)"}
+                </DropdownMenuItem>
+              )}
+              {c.status === "open" && (
+                <DropdownMenuItem variant="destructive" onSelect={onClose}>
+                  Close for good
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
+      </TableCell>
+    </TableRow>
+  );
+};
 
-        {manageable && competition.status === "draft" && (
-          <Button
-            size="sm"
-            disabled={!canOpen || open.isPending}
-            title={canOpen ? undefined : "Set an end date in the future before opening."}
-            onClick={() => open.mutate()}
-          >
-            {open.isPending ? "Opening…" : "Open"}
+/** Closing is final: there's no reopen, and the leaderboard becomes the record. */
+const CloseDialog = ({ competition, onDone }: { competition: Competition; onDone: () => void }) => {
+  const close = useCloseCompetition(competition.id);
+  return (
+    <Dialog open onOpenChange={(o) => !o && onDone()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Close {competition.title}?</DialogTitle>
+          <DialogDescription>
+            Entries stop and the leaderboard becomes final. A closed competition can&apos;t reopen.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button variant="ghost" onClick={onDone}>
+            Keep it open
           </Button>
-        )}
-
-        {manageable &&
-          competition.status === "open" &&
-          (confirmingClose ? (
-            // Inline confirm rather than a browser dialog, and worth confirming:
-            // closing is final. There is no reopen — a leaderboard that could be
-            // reopened would move the finish line under people who trained for
-            // the old one.
-            <span className="flex shrink-0 items-center gap-2">
-              <span className="text-muted-foreground text-xs">Close for good?</span>
-              <Button size="sm" variant="ghost" onClick={() => setConfirmingClose(false)}>
-                Cancel
-              </Button>
-              <Button size="sm" disabled={close.isPending} onClick={() => close.mutate()}>
-                {close.isPending ? "Closing…" : "Close"}
-              </Button>
-            </span>
-          ) : (
-            <Button size="sm" variant="outline" onClick={() => setConfirmingClose(true)}>
-              Close
-            </Button>
-          ))}
-      </div>
-
-      {competition.summary && (
-        <p className="text-muted-foreground mt-1 line-clamp-2 pl-7 text-sm">
-          {competition.summary}
-        </p>
-      )}
-
-      {competition.status === "draft" && !endsInFuture && manageable && (
-        <p className="text-muted-foreground mt-1 pl-7 text-xs">
-          Needs an end date in the future before it can open.
-        </p>
-      )}
-    </li>
+          <Button
+            variant="destructive"
+            disabled={close.isPending}
+            onClick={() => close.mutate(undefined, { onSuccess: onDone })}
+          >
+            {close.isPending ? "Closing…" : "Close competition"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };

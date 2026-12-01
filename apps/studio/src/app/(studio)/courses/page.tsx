@@ -1,9 +1,11 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 import {
+  Badge,
   CatalogueThumbnail,
   ListToolbar,
   PageLayout,
@@ -15,7 +17,7 @@ import {
 
 import { CourseStatusBadge } from "@/components/course-status-badge";
 import { CreateCourseDialog } from "@/components/create-course-dialog";
-import { useMyCourses, type CourseStatus } from "@/hooks/catalog";
+import { useMyCourses, useMyOrgs, type CourseStatus } from "@/hooks/catalog";
 
 const PAGE_SIZE = 20;
 
@@ -54,11 +56,22 @@ const CourseList = () => {
   const courses = data?.courses ?? [];
   const total = data?.total ?? 0;
 
+  // The console's "Create in Studio" opens the dialog with its org chosen.
+  const search = useSearchParams();
+  const { data: orgs } = useMyOrgs();
+  const orgNames = useMemo(() => new Map((orgs ?? []).map((o) => [o.id, o.name])), [orgs]);
+
   return (
     <PageLayout
       title="Courses"
       subtitle="Everything you're authoring."
-      actions={[<CreateCourseDialog key="create" />]}
+      actions={[
+        <CreateCourseDialog
+          key="create"
+          defaultOpen={search.get("new") === "1"}
+          defaultOrgId={search.get("org") ?? undefined}
+        />,
+      ]}
     >
       <ListToolbar
         filters={[
@@ -109,6 +122,11 @@ const CourseList = () => {
                 <div className="min-w-0">
                   <p className="text-foreground truncate font-medium">{course.title}</p>
                   <p className="text-foreground-muted truncate font-mono text-xs">{course.slug}</p>
+                  {course.orgId && (
+                    <Badge className="mt-1" size="sm" appearance="soft" tone="primary">
+                      {orgNames.get(course.orgId) ?? "Organization"} only
+                    </Badge>
+                  )}
                 </div>
               </div>
               <CourseStatusBadge status={course.status} />

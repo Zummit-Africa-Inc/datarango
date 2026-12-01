@@ -156,6 +156,45 @@ export interface CreateCourseInput {
   imageUrl?: string;
 }
 
+/** An org the author belongs to, with their permissions there (from accounts). */
+export interface AuthorOrg {
+  id: string;
+  name: string;
+  slug: string;
+  role: string;
+  permissions?: string[] | null;
+}
+
+/** The author's orgs. User-scoped, not org-scoped. */
+export const useMyOrgs = () =>
+  useApi.query<AuthorOrg[]>(["studio-my-orgs"], "/orgs", { orgScoped: false });
+
+/** Orgs where the author may make and publish the org's own courses. */
+export const useCourseOwnerOrgs = () => {
+  const { data } = useMyOrgs();
+  return (data ?? []).filter((o) => o.permissions?.includes("org.courses.manage"));
+};
+
+/**
+ * Creates a course owned by an org, for its members only. The org comes from
+ * the path; the gateway checks membership and org.courses.manage.
+ */
+export const useCreateOrgCourse = () =>
+  useApi.mutation<
+    Omit<CreateCourseInput, "prices" | "creatorRevenueShareBps"> & { orgId: string },
+    Course
+  >((v) => `/learning/catalog/orgs/${v.orgId}/courses`, {
+    invalidates: [COURSES],
+    toast: { success: "Course created" },
+  });
+
+/** Publishes an org course straight to that org's members. No platform review. */
+export const usePublishOrgCourse = (courseId: string, orgId: string) =>
+  useApi.mutation<void, Course>(`/learning/catalog/orgs/${orgId}/courses/${courseId}/publish`, {
+    invalidates: [COURSES, courseTreeKey(courseId)],
+    toast: { success: "Published to your organization" },
+  });
+
 export const useCreateCourse = () =>
   useApi.mutation<CreateCourseInput, Course>("/learning/catalog/courses", {
     invalidates: [COURSES],

@@ -14,10 +14,17 @@ import {
   DialogTrigger,
   Input,
   Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Textarea,
 } from "@datarango/ui";
 
-import { useCreateCourse } from "@/hooks/catalog";
+import { useCourseOwnerOrgs, useCreateCourse, useCreateOrgCourse } from "@/hooks/catalog";
+
+const PERSONAL = "personal";
 
 /** Lowercases, strips punctuation and collapses runs of spaces into hyphens. */
 const slugify = (value: string) =>
@@ -28,11 +35,27 @@ const slugify = (value: string) =>
     .replace(/\s+/g, "-")
     .slice(0, 120);
 
-export const CreateCourseDialog = ({ trigger }: { trigger?: ReactNode } = {}) => {
+/**
+ * New course. When the author can make courses for an organization, they
+ * choose the owner: themselves (reviewed, then public) or that organization
+ * (published straight to its members, never public).
+ */
+export const CreateCourseDialog = ({
+  trigger,
+  defaultOpen = false,
+  defaultOrgId,
+}: { trigger?: ReactNode; defaultOpen?: boolean; defaultOrgId?: string } = {}) => {
   const router = useRouter();
   const create = useCreateCourse();
+  const createForOrg = useCreateOrgCourse();
+  const orgs = useCourseOwnerOrgs();
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
+  const [owner, setOwner] = useState(defaultOrgId ?? PERSONAL);
+  // The requested org may not be one the author can make courses for.
+  const ownerValid = owner === PERSONAL || orgs.some((o) => o.id === owner);
+  const effectiveOwner = ownerValid ? owner : PERSONAL;
+  const ownerOrg = orgs.find((o) => o.id === effectiveOwner);
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
   // Tracked separately so a creator who edits the slug isn't fighting the
@@ -50,29 +73,29 @@ export const CreateCourseDialog = ({ trigger }: { trigger?: ReactNode } = {}) =>
     setSlug("");
     setSlugTouched(false);
     setImageUrl("");
+    setOwner(PERSONAL);
   };
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSubmit) return;
 
-    create.mutate(
-      {
-        slug: effectiveSlug,
-        title: title.trim(),
-        summary: summary.trim(),
-        prices: [],
-        creatorRevenueShareBps: 0,
-        ...(imageUrl.trim() ? { imageUrl: imageUrl.trim() } : {}),
+    const done = {
+      onSuccess: (course: { id: string }) => {
+        setOpen(false);
+        reset();
+        router.push(`/courses/${course.id}`);
       },
-      {
-        onSuccess: (course) => {
-          setOpen(false);
-          reset();
-          router.push(`/courses/${course.id}`);
-        },
-      },
-    );
+    };
+    const base = {
+      slug: effectiveSlug,
+      title: title.trim(),
+      summary: summary.trim(),
+      ...(imageUrl.trim() ? { imageUrl: imageUrl.trim() } : {}),
+    };
+
+    if (ownerOrg) createForOrg.mutate({ ...base, orgId: ownerOrg.id }, done);
+    else create.mutate({ ...base, prices: [], creatorRevenueShareBps: 0 }, done);
   };
 
   return (
@@ -94,6 +117,30 @@ export const CreateCourseDialog = ({ trigger }: { trigger?: ReactNode } = {}) =>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
+            {orgs.length > 0 && (
+              <div className="space-y-1.5">
+                <Label htmlFor="course-owner">Who it&apos;s for</Label>
+                <Select value={effectiveOwner} onValueChange={setOwner}>
+                  <SelectTrigger id="course-owner" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={PERSONAL}>Everyone on Datarango (reviewed)</SelectItem>
+                    {orgs.map((o) => (
+                      <SelectItem key={o.id} value={o.id}>
+                        {o.name} members only
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <p className="text-muted-foreground text-xs">
+                  {ownerOrg
+                    ? `Publishes straight to ${ownerOrg.name}'s members, with no review. It never appears in the public catalogue and is free to them.`
+                    : "Reviewed by Datarango before it's published to the catalogue."}
+                </p>
+              </div>
+            )}
+
             <div className="space-y-1.5">
               <Label htmlFor="course-title">Title</Label>
               <Input
@@ -148,8 +195,11 @@ export const CreateCourseDialog = ({ trigger }: { trigger?: ReactNode } = {}) =>
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit" disabled={!canSubmit || create.isPending}>
-              {create.isPending ? "Creating…" : "Create course"}
+            <Button
+              type="submit"
+              disabled={!canSubmit || create.isPending || createForOrg.isPending}
+            >
+              {create.isPending || createForOrg.isPending ? "Creating…" : "Create course"}
             </Button>
           </DialogFooter>
         </form>

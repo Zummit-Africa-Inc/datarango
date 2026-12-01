@@ -34,6 +34,8 @@ import {
   useCourseTree,
   useRemoveModule,
   useReorderModules,
+  useMyOrgs,
+  usePublishOrgCourse,
   useSubmitForReview,
   useUpdateCourse,
   useWithdrawFromReview,
@@ -457,6 +459,10 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
   const courseId = tree.course.id;
   const submit = useSubmitForReview(courseId);
   const withdraw = useWithdrawFromReview(courseId);
+  const orgId = tree.course.orgId;
+  const publishToOrg = usePublishOrgCourse(courseId, orgId ?? "");
+  const { data: orgs } = useMyOrgs();
+  const orgName = orgs?.find((o) => o.id === orgId)?.name ?? "your organization";
   const status = tree.course.status;
 
   const checks: { label: string; ok: boolean; required: boolean; step: StepId }[] = [
@@ -497,8 +503,12 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
   return (
     <div className="space-y-6">
       <StepHeading
-        title="Review & submit"
-        hint="A reviewer approving the course is what publishes it. You'll be notified either way, and a rejection comes with a reason."
+        title={orgId ? "Check & publish" : "Review & submit"}
+        hint={
+          orgId
+            ? `This course is for ${orgName}'s members only. Publishing makes it available to them straight away, with no Datarango review, and it can then be assigned from the console.`
+            : "A reviewer approving the course is what publishes it. You'll be notified either way, and a rejection comes with a reason."
+        }
       />
 
       <ul className="border-border bg-card divide-border divide-y rounded-lg border">
@@ -541,6 +551,14 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
             {withdraw.isPending ? "Withdrawing…" : "Withdraw to draft"}
           </Button>
         </div>
+      ) : status === "draft" && orgId ? (
+        <Button
+          size="lg"
+          disabled={!canSubmit || publishToOrg.isPending}
+          onClick={() => publishToOrg.mutate()}
+        >
+          {publishToOrg.isPending ? "Publishing…" : `Publish to ${orgName}`}
+        </Button>
       ) : status === "draft" ? (
         <Button size="lg" disabled={!canSubmit || submit.isPending} onClick={() => submit.mutate()}>
           {submit.isPending ? "Submitting…" : "Submit for review"}
