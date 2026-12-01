@@ -45,7 +45,14 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
   }, [status, pathname]);
 
   const tenants: Tenant[] = useMemo(
-    () => (orgs ?? []).map((o) => ({ id: o.id, name: o.name, slug: o.slug })),
+    () =>
+      (orgs ?? []).map((o) => ({
+        id: o.id,
+        name: o.name,
+        slug: o.slug,
+        logoUrl: o.logoUrl ?? undefined,
+        brandColor: o.brandColor ?? undefined,
+      })),
     [orgs],
   );
 
@@ -86,7 +93,7 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
         />
       )}
       overviewPaths={["/overview"]}
-      greeting={{ title: activeTenant.name, subtitle: "Organisation dashboard" }}
+      greeting={{ title: activeTenant.name, subtitle: "Organization dashboard" }}
       searchPlaceholder="Search console…"
       user={{
         name: user?.name ?? "…",

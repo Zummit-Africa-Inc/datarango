@@ -153,6 +153,7 @@ export const ORG_NAV: NavGroup[] = [
         href: "/learning",
         icon: BookOpen,
         children: [
+          { label: "Courses", href: "/courses", permission: "org.courses.manage" },
           { label: "Assignments", href: "/assignments", permission: "org.courses.assign" },
           {
             label: "Competitions",
@@ -182,10 +183,10 @@ export const ORG_NAV: NavGroup[] = [
         icon: Settings,
         children: [
           {
-            label: "Organisation",
+            label: "Organization",
             href: "/settings",
             permission: "org.settings.manage",
-            keywords: ["sso", "domains"],
+            keywords: ["sso", "domains", "branding", "policy", "security", "notifications"],
           },
           {
             label: "AI providers",
@@ -207,7 +208,7 @@ export const ADMIN_NAV: NavGroup[] = [
       { label: "Overview", href: "/overview", icon: LayoutDashboard },
       { label: "Users", href: "/users", icon: Users, permission: "users:accounts:view" },
       {
-        label: "Organisations",
+        label: "Organizations",
         href: "/organizations",
         icon: Building2,
         permission: "orgs:organizations:view",

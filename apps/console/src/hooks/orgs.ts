@@ -8,6 +8,10 @@ export interface OrgSummary {
   name: string;
   slug: string;
   role: string;
+  /** The caller's effective permissions in this org, resolved by accounts. */
+  permissions?: string[] | null;
+  logoUrl?: string | null;
+  brandColor?: string | null;
 }
 
 /**
@@ -46,6 +50,21 @@ export interface InviteInfo {
   role: string;
   token: string;
   expiresAt: string;
+  /** The link to share by hand. */
+  acceptUrl: string | null;
+  /** Whether we emailed it (the org's notification setting). */
+  emailed: boolean;
+}
+
+/** A pending invitation as the members screen lists it. No token: the link is the invitee's. */
+export interface PendingInvite {
+  id: string;
+  email: string;
+  role: string;
+  createdAt: string;
+  expiresAt: string;
+  expired: boolean;
+  invitedBy: string | null;
 }
 
 /** The orgs the signed-in user belongs to (user-scoped — not org-scoped cache). */
@@ -132,6 +151,7 @@ const PERMISSION_LABELS: Record<string, string> = {
   "org.members.manage": "Manage members",
   "org.roles.manage": "Manage roles",
   "org.courses.assign": "Assign courses",
+  "org.courses.manage": "Create and publish org courses",
   "org.reports.view": "View progress reports",
   "org.competitions.manage": "Run competitions",
   "org.rewards.manage": "Manage rewards",
@@ -151,10 +171,115 @@ export const permissionLabel = (permission: string) =>
 /** The group a permission belongs to, taken from its own namespace. */
 export const permissionGroup = (permission: string) => permission.split(".")[1] ?? "other";
 
+const invitesKey = (orgId: string) => ["org-invites", orgId];
+
+/** The success message depends on whether it was emailed, so the dialog says it. */
 export const useInviteMember = (orgId: string) =>
   useApi.mutation<{ email: string; role: string }, InviteInfo>(`/orgs/${orgId}/invites`, {
-    invalidates: [["org-members", orgId]],
-    toast: { success: "Invitation sent" },
+    invalidates: [["org-members", orgId], invitesKey(orgId)],
+  });
+
+export const useOrgInvites = (orgId: string | null) =>
+  useApi.query<PendingInvite[]>(invitesKey(orgId ?? ""), `/orgs/${orgId}/invites`, {
+    enabled: !!orgId,
+  });
+
+export const useRevokeInvite = (orgId: string) =>
+  useApi.mutation<{ inviteId: string }, unknown>((v) => `/orgs/${orgId}/invites/${v.inviteId}`, {
+    method: "DELETE",
+    invalidates: [invitesKey(orgId)],
+    toast: { success: "Invitation revoked" },
+  });
+
+/** A fresh link and expiry; the old link stops working. */
+export const useResendInvite = (orgId: string) =>
+  useApi.mutation<{ inviteId: string }, InviteInfo>(
+    (v) => `/orgs/${orgId}/invites/${v.inviteId}/resend`,
+    { invalidates: [invitesKey(orgId)], toast: { success: "Invitation sent again" } },
+  );
+
+/* -------------------------------- settings -------------------------------- */
+
+export interface OrgGeneralSettings {
+  name: string;
+  website: string | null;
+  industry: string | null;
+  size: string | null;
+  country: string | null;
+  billingEmail: string | null;
+  phone: string | null;
+  address: string | null;
+  taxId: string | null;
+}
+
+export interface OrgBrandingSettings {
+  logoUrl: string | null;
+  brandColor: string | null;
+}
+
+export interface OrgSecuritySettings {
+  invitesVerifiedDomainsOnly: boolean;
+  inviteExpiryDays: number;
+  requireSso: boolean;
+}
+
+export interface OrgNotificationSettings {
+  sendInviteEmails: boolean;
+  notifyAdminsOnJoin: boolean;
+  notifyAdminsOnLeave: boolean;
+  notifyMemberOnRoleChange: boolean;
+}
+
+export interface OrgPolicySettings {
+  policyText: string | null;
+  policyUrl: string | null;
+  requirePolicyAcceptance: boolean;
+}
+
+export interface OrgCourseSettings {
+  allowPlatformCourses: boolean;
+}
+
+export interface OrgSettingsFacts {
+  slug: string;
+  createdAt: string;
+  ssoEnabled: boolean;
+  verifiedDomains: number;
+  activeMembers: number;
+  membersAcceptedPolicy: number;
+  policyUpdatedAt: string | null;
+  updatedAt: string | null;
+  updatedBy: string | null;
+  minInviteExpiryDays: number;
+  maxInviteExpiryDays: number;
+}
+
+export interface OrgSettings {
+  general: OrgGeneralSettings;
+  branding: OrgBrandingSettings;
+  security: OrgSecuritySettings;
+  notifications: OrgNotificationSettings;
+  policy: OrgPolicySettings;
+  courses: OrgCourseSettings;
+  facts: OrgSettingsFacts;
+}
+
+/** A change to one or more sections; sections left out are kept. */
+export type OrgSettingsEdit = Partial<Omit<OrgSettings, "facts">>;
+
+const settingsKey = (orgId: string) => ["org-settings", orgId];
+
+export const useOrgSettings = (orgId: string | null) =>
+  useApi.query<OrgSettings>(settingsKey(orgId ?? ""), `/orgs/${orgId}/settings`, {
+    enabled: !!orgId,
+  });
+
+export const useUpdateOrgSettings = (orgId: string) =>
+  useApi.mutation<OrgSettingsEdit, OrgSettings>(`/orgs/${orgId}/settings`, {
+    method: "PUT",
+    // The org list carries the name and branding the shell shows.
+    invalidates: [settingsKey(orgId), ["orgs"]],
+    toast: { success: "Settings saved" },
   });
 
 export const useChangeMemberRole = (orgId: string) =>

@@ -138,6 +138,37 @@ export const useDiscoverCourses = (options: {
     },
   );
 
+const orgCoursesKey = (orgId: string) => ["org-courses", orgId];
+
+/**
+ * The org's own courses: every published one, plus the caller's own drafts.
+ * Org-scoped (the gateway resolves the org from the path and checks
+ * org.courses.manage or org.courses.assign).
+ */
+export const useOrgCourses = (
+  orgId: string | null,
+  options: { search?: string; status?: CourseStatus; pageSize?: number } = {},
+) =>
+  useApi.query<CourseList>(
+    [...orgCoursesKey(orgId ?? ""), options.search ?? "", options.status ?? "all"],
+    `/learning/catalog/orgs/${orgId}/courses`,
+    {
+      enabled: !!orgId,
+      params: {
+        search: options.search || undefined,
+        status: options.status,
+        pageSize: options.pageSize ?? 100,
+      },
+    },
+  );
+
+/** Publishes a draft straight to the org's members. No platform review. */
+export const usePublishOrgCourse = (orgId: string) =>
+  useApi.mutation<{ courseId: string }, Course>(
+    (v) => `/learning/catalog/orgs/${orgId}/courses/${v.courseId}/publish`,
+    { invalidates: [orgCoursesKey(orgId)], toast: { success: "Published to your members" } },
+  );
+
 export const useOrgAssignments = (orgId: string | null, courseId?: string) =>
   useApi.query<{ assignments: OrgAssignment[] }>(
     [...assignmentsKey(orgId ?? ""), courseId ?? "all"],
