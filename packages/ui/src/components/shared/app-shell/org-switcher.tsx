@@ -3,7 +3,7 @@
 import { Check, ChevronsUpDown } from "lucide-react";
 
 import { ACCENT_CLASSES, accentFromKey } from "../../../config/accents";
-import { cn } from "../../../lib";
+import { cn, readableOn } from "../../../lib";
 import type { Tenant } from "../../../types";
 import {
   DropdownMenu,
@@ -28,7 +28,11 @@ const TenantMark = ({ tenant }: { tenant: Tenant }) => {
   return (
     <span
       aria-hidden="true"
-      style={tenant.brandColor ? { backgroundColor: tenant.brandColor, color: "#fff" } : undefined}
+      style={
+        tenant.brandColor
+          ? { backgroundColor: tenant.brandColor, color: readableOn(tenant.brandColor) }
+          : undefined
+      }
       className={cn(
         "font-display grid size-8 shrink-0 place-items-center rounded-sm text-sm font-semibold",
         !tenant.brandColor && ACCENT_CLASSES[accentFromKey(tenant.id)].tile,

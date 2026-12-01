@@ -196,3 +196,42 @@ export const useOrgCourseReport = (orgId: string | null, courseId: string | null
     `/learning/enrollment/orgs/${orgId}/reports/courses/${courseId}`,
     { enabled: !!orgId && !!courseId },
   );
+
+export type OrgProgressStatus = "completed" | "inProgress" | "notStarted" | "notVisible";
+
+/** The dashboard's learning figures (mirrors learning's `OrgOverview`). */
+export interface OrgOverview {
+  assignments: number;
+  membersAssigned: number;
+  activeLearners30d: number;
+  activeLearnersPrior30d: number;
+  completed: number;
+  inProgress: number;
+  notStarted: number;
+  notVisible: number;
+  weeks: { weekStart: string; activeLearners: number; lessonsCompleted: number }[];
+  courses: {
+    courseId: string;
+    assigned: number;
+    completed: number;
+    inProgress: number;
+    notStarted: number;
+    notVisible: number;
+  }[];
+  recent: {
+    id: string;
+    courseId: string;
+    userId: string;
+    assignedBy: string;
+    assignedAt: string;
+    status: OrgProgressStatus;
+  }[];
+}
+
+/** One read for the dashboard. Needs org.reports.view, like the course report. */
+export const useOrgOverview = (orgId: string | null, weeks = 8) =>
+  useApi.query<OrgOverview>(
+    ["org-overview", orgId ?? "", String(weeks)],
+    `/learning/enrollment/orgs/${orgId}/overview`,
+    { enabled: !!orgId, params: { weeks } },
+  );

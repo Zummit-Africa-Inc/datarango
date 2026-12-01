@@ -21,7 +21,11 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  SHADE_STEPS,
   Textarea,
+  baseStepIndex,
+  readableOn,
+  shadeScale,
 } from "@datarango/ui";
 
 import {
@@ -306,16 +310,18 @@ const HEX = /^#[0-9a-fA-F]{6}$/;
 
 const BrandingTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings }) => {
   const s = useSection(orgId, settings, "branding");
-  const { logoUrl, brandColor } = s.draft;
+  const { logoUrl, primaryColor, secondaryColor } = s.draft;
   const logoValid = !logoUrl || logoUrl.startsWith("https://");
-  const colorValid = !brandColor || HEX.test(brandColor);
+  const primaryValid = !primaryColor || HEX.test(primaryColor);
+  const secondaryValid = !secondaryColor || HEX.test(secondaryColor);
   const name = settings.general.name;
 
   return (
     <>
       <FormSection
-        title="Logo and color"
+        title="Logo"
         description="Shown in the console's organization switcher and on invitation pages."
+        cols={1}
       >
         <Field
           label="Logo URL"
@@ -330,28 +336,28 @@ const BrandingTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings
             onChange={(e) => s.set("logoUrl", blank(e.target.value))}
           />
         </Field>
-        <Field
-          label="Brand color"
-          htmlFor="b-color"
-          hint={colorValid ? "Used for your mark when there's no logo." : "Use #rrggbb."}
-        >
-          <div className="flex gap-2">
-            <input
-              type="color"
-              aria-label="Pick a color"
-              className="border-hairline h-10 w-12 shrink-0 cursor-pointer rounded-xs border bg-transparent p-1"
-              value={brandColor && HEX.test(brandColor) ? brandColor : "#3b5bdb"}
-              onChange={(e) => s.set("brandColor", e.target.value)}
-            />
-            <Input
-              id="b-color"
-              placeholder="#3b5bdb"
-              value={brandColor ?? ""}
-              aria-invalid={!colorValid || undefined}
-              onChange={(e) => s.set("brandColor", blank(e.target.value))}
-            />
-          </div>
-        </Field>
+      </FormSection>
+
+      <FormSection
+        title="Colors"
+        description="Replace the console's colors for everyone in this organization. We build a full range of shades from each, for light and dark mode."
+      >
+        <ColorField
+          id="b-primary"
+          label="Primary color"
+          hint="Buttons, links, focus rings and highlights."
+          value={primaryColor}
+          valid={primaryValid}
+          onChange={(v) => s.set("primaryColor", v)}
+        />
+        <ColorField
+          id="b-secondary"
+          label="Secondary color"
+          hint="Accents and the second color in charts."
+          value={secondaryColor}
+          valid={secondaryValid}
+          onChange={(v) => s.set("secondaryColor", v)}
+        />
       </FormSection>
 
       <FormSection title="Preview" cols={1}>
@@ -367,8 +373,8 @@ const BrandingTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings
             <span
               className="bg-muted text-ink grid size-10 place-items-center rounded-sm font-semibold"
               style={
-                brandColor && colorValid
-                  ? { backgroundColor: brandColor, color: "#fff" }
+                primaryColor && primaryValid
+                  ? { backgroundColor: primaryColor, color: readableOn(primaryColor) }
                   : undefined
               }
             >
@@ -380,6 +386,13 @@ const BrandingTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings
             <p className="text-muted-foreground text-xs">Organization</p>
           </div>
         </div>
+        {primaryColor && primaryValid && <Swatches label="Primary" color={primaryColor} />}
+        {secondaryColor && secondaryValid && <Swatches label="Secondary" color={secondaryColor} />}
+        {!primaryColor && !secondaryColor && (
+          <p className="text-muted-foreground text-sm">
+            No colors set, so members see Datarango&apos;s default colors.
+          </p>
+        )}
       </FormSection>
 
       <SaveBar
@@ -387,9 +400,75 @@ const BrandingTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings
         pending={s.pending}
         onSave={s.save}
         onReset={s.reset}
-        disabled={!logoValid || !colorValid}
+        disabled={!logoValid || !primaryValid || !secondaryValid}
       />
     </>
+  );
+};
+
+const ColorField = ({
+  id,
+  label,
+  hint,
+  value,
+  valid,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  hint: string;
+  value: string | null;
+  valid: boolean;
+  onChange: (value: string | null) => void;
+}) => (
+  <Field label={label} htmlFor={id} hint={valid ? hint : "Use #rrggbb."}>
+    <div className="flex gap-2">
+      <input
+        type="color"
+        aria-label={`Pick the ${label.toLowerCase()}`}
+        className="border-hairline h-10 w-12 shrink-0 cursor-pointer rounded-xs border bg-transparent p-1"
+        value={value && HEX.test(value) ? value : "#3b5bdb"}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      <Input
+        id={id}
+        placeholder="Default"
+        value={value ?? ""}
+        aria-invalid={!valid || undefined}
+        onChange={(e) => onChange(blank(e.target.value))}
+      />
+      {value && (
+        <Button type="button" variant="ghost" onClick={() => onChange(null)}>
+          Reset
+        </Button>
+      )}
+    </div>
+  </Field>
+);
+
+/** The generated 50–950 scale, with the org's own color marked. */
+const Swatches = ({ label, color }: { label: string; color: string }) => {
+  const scale = shadeScale(color);
+  const own = SHADE_STEPS[baseStepIndex(color)];
+  return (
+    <div>
+      <p className="text-muted-foreground mb-1.5 text-xs">{label}</p>
+      <div className="grid grid-cols-11 overflow-hidden rounded-xs">
+        {SHADE_STEPS.map((step) => (
+          <div
+            key={step}
+            className="flex h-12 flex-col items-center justify-end pb-1"
+            style={{ backgroundColor: scale[step], color: readableOn(scale[step]) }}
+            title={`${step}: ${scale[step]}`}
+          >
+            <span className="font-mono text-[0.625rem]">
+              {step}
+              {step === own ? " •" : ""}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 };
 
