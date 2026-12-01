@@ -11,7 +11,8 @@ export interface OrgSummary {
   /** The caller's effective permissions in this org, resolved by accounts. */
   permissions?: string[] | null;
   logoUrl?: string | null;
-  brandColor?: string | null;
+  primaryColor?: string | null;
+  secondaryColor?: string | null;
 }
 
 /**
@@ -214,7 +215,8 @@ export interface OrgGeneralSettings {
 
 export interface OrgBrandingSettings {
   logoUrl: string | null;
-  brandColor: string | null;
+  primaryColor: string | null;
+  secondaryColor: string | null;
 }
 
 export interface OrgSecuritySettings {

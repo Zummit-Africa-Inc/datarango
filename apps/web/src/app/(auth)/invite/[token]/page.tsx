@@ -15,7 +15,8 @@ const auth = createAuthClient();
 interface InvitePreview {
   orgName: string;
   logoUrl: string | null;
-  brandColor: string | null;
+  primaryColor: string | null;
+  secondaryColor: string | null;
   role: string;
   email: string;
   emailMatches: boolean;
@@ -190,7 +191,9 @@ const OrgMark = ({ invite }: { invite: InvitePreview }) =>
   ) : (
     <span
       className="bg-muted text-foreground grid size-14 place-items-center rounded-md"
-      style={invite.brandColor ? { backgroundColor: invite.brandColor, color: "#fff" } : undefined}
+      style={
+        invite.primaryColor ? { backgroundColor: invite.primaryColor, color: "#fff" } : undefined
+      }
     >
       {invite.orgName ? (
         <span className="font-heading text-xl font-semibold">

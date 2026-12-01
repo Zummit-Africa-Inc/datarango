@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useLayoutEffect, useMemo } from "react";
 import { usePathname } from "next/navigation";
 
 import {
@@ -10,7 +10,16 @@ import {
   useAuthStatus,
   useUser,
 } from "@datarango/auth";
-import { AppShell, Loader, ORG_NAV, OrgSwitcher, filterNav, type Tenant } from "@datarango/ui";
+import {
+  AppShell,
+  Loader,
+  ORG_NAV,
+  OrgSwitcher,
+  applyBrandTheme,
+  clearBrandTheme,
+  filterNav,
+  type Tenant,
+} from "@datarango/ui";
 
 import { CreateFirstOrg } from "@/components/create-first-org";
 import { SuspendedOrgGate } from "@/components/suspended-org";
@@ -51,7 +60,7 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
         name: o.name,
         slug: o.slug,
         logoUrl: o.logoUrl ?? undefined,
-        brandColor: o.brandColor ?? undefined,
+        brandColor: o.primaryColor ?? undefined,
       })),
     [orgs],
   );
@@ -63,6 +72,18 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
       setOrgContext(orgs[0]!.id);
     }
   }, [orgs, activeOrgId, setOrgContext]);
+
+  // The active org's colors replace the app's. Applied before paint, and
+  // remembered so the next load can apply them before React starts (see the
+  // boot script in the root layout). An org without colors clears them.
+  const activeOrg = orgs?.find((o) => o.id === activeOrgId);
+  useLayoutEffect(() => {
+    if (!orgs) return;
+    applyBrandTheme(activeOrg?.id ?? null, {
+      primaryColor: activeOrg?.primaryColor,
+      secondaryColor: activeOrg?.secondaryColor,
+    });
+  }, [orgs, activeOrg?.id, activeOrg?.primaryColor, activeOrg?.secondaryColor]);
 
   const nav = useMemo(
     () => filterNav(ORG_NAV, (permission) => hasPermission(membership, permission)),
@@ -101,7 +122,10 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
         avatarUrl: user?.avatarUrl,
         role: membership ? (ROLE_LABELS[membership.role] ?? membership.role) : undefined,
       }}
-      onSignOut={() => auth.signOut()}
+      onSignOut={() => {
+        clearBrandTheme();
+        auth.signOut();
+      }}
     >
       <SuspendedOrgGate>{children}</SuspendedOrgGate>
     </AppShell>
