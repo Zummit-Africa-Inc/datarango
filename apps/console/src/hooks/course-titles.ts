@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 
-import { usePermission } from "@datarango/auth";
+import { usePermissionSomewhere } from "@datarango/auth";
 
 import { useDiscoverCourses, useOrgCourses } from "@/hooks/learning";
 
@@ -12,8 +12,8 @@ import { useDiscoverCourses, useOrgCourses } from "@/hooks/learning";
  */
 export const useCourseTitles = (orgId: string | null) => {
   // Both hooks always run; `||` would skip the second one on some renders.
-  const canAssign = usePermission("org.courses.assign");
-  const canManage = usePermission("org.courses.manage");
+  const canAssign = usePermissionSomewhere("org.courses.assign");
+  const canManage = usePermissionSomewhere("org.courses.manage");
   const { data: own } = useOrgCourses(canAssign || canManage ? orgId : null);
   const { data: catalogue } = useDiscoverCourses({ pageSize: 100 });
 

@@ -4,7 +4,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import type { Membership, OrgRole, SessionStatus, SessionUser, StaffPermission } from "./types";
 import { selectActiveMembership, useSessionStore } from "./store";
-import { hasPermission } from "./permissions";
+import { hasPermission, hasPermissionSomewhere } from "./permissions";
 
 /** Current session status: "loading" until the boot refresh resolves. */
 export const useAuthStatus = (): SessionStatus => useSessionStore((s) => s.status);
@@ -43,6 +43,10 @@ export const useActiveOrg = () =>
  */
 export const usePermission = (permission: string): boolean =>
   useSessionStore((s) => hasPermission(selectActiveMembership(s), permission));
+
+/** Like `usePermission`, but also true when an access policy grants it on some courses only. */
+export const usePermissionSomewhere = (permission: string): boolean =>
+  useSessionStore((s) => hasPermissionSomewhere(selectActiveMembership(s), permission));
 
 /** The role held in the active org context, or null in personal context. */
 export const useOrgRole = (): OrgRole | null =>

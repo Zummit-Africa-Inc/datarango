@@ -86,7 +86,7 @@ export default function RolesPage() {
   return (
     <PageLayout
       title="Roles & Permissions"
-      subtitle="What each role lets a member do. A member's access is exactly their role's permissions."
+      subtitle="What each role lets a member do. Access policies can add to or remove from a role's permissions."
       actions={
         canManage
           ? [

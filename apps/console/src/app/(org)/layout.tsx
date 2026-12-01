@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 import {
   createAuthClient,
-  hasPermission,
+  hasPermissionSomewhere,
   useActiveOrg,
   useAuthStatus,
   useUser,
@@ -86,7 +86,9 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
   }, [orgs, activeOrg?.id, activeOrg?.primaryColor, activeOrg?.secondaryColor]);
 
   const nav = useMemo(
-    () => filterNav(ORG_NAV, (permission) => hasPermission(membership, permission)),
+    // "Somewhere": a policy granting e.g. course management on a few courses
+    // still shows Courses; the server lists only the courses it covers.
+    () => filterNav(ORG_NAV, (permission) => hasPermissionSomewhere(membership, permission)),
     [membership],
   );
 

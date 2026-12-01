@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BookOpen, CheckCircle2, CircleDashed, EyeOff, Users } from "lucide-react";
 
-import { useActiveOrg, usePermission } from "@datarango/auth";
+import { useActiveOrg, usePermission, usePermissionSomewhere } from "@datarango/auth";
 import { Badge, Button, PageLayout, Skeleton, Statistics } from "@datarango/ui";
 
 import { memberLabel, useOrgMembers, type OrgMember } from "@/hooks/orgs";
@@ -20,7 +20,7 @@ type Bucket = "all" | "completed" | "inProgress" | "notStarted" | "notVisible";
 export default function ProgressPage() {
   const { activeOrgId } = useActiveOrg();
 
-  const canViewReports = usePermission("org.reports.view");
+  const canViewReports = usePermissionSomewhere("org.reports.view");
   const canViewMembers = usePermission("org.members.view");
 
   const [courseId, setCourseId] = useState<string | null>(null);
