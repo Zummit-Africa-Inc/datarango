@@ -11,10 +11,13 @@ import { SocialButtons } from "@/components/auth/social-buttons";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
-const SignInPrompt = () => (
+const SignInPrompt = ({ returnTo }: { returnTo: string | null }) => (
   <p className="text-muted-foreground mt-6 text-center text-sm">
     Already have an account?{" "}
-    <Link className="link before:bg-band text-foreground" href="/signin">
+    <Link
+      className="link before:bg-band text-foreground"
+      href={returnTo ? `/signin?returnTo=${encodeURIComponent(returnTo)}` : "/signin"}
+    >
       Sign in
     </Link>
   </p>
@@ -23,6 +26,9 @@ const SignInPrompt = () => (
 const Page = () => {
   const searchParams = useSearchParams();
   const intent = searchParams.get("intent");
+  // Signing up from an invitation goes back to it (it hands staff roles on to the console).
+  const invite = searchParams.get("invite");
+  const returnTo = invite ? `/invite/${encodeURIComponent(invite)}` : null;
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -57,11 +63,15 @@ const Page = () => {
     }).catch(() => null);
 
     if (!login?.ok) {
-      window.location.assign("/signin");
+      window.location.assign(
+        returnTo ? `/signin?returnTo=${encodeURIComponent(returnTo)}` : "/signin",
+      );
       return;
     }
 
-    window.location.assign("/api/auth/signin?returnTo=/dashboard");
+    window.location.assign(
+      `/api/auth/signin?returnTo=${encodeURIComponent(returnTo ?? "/dashboard")}`,
+    );
   };
 
   if (intent === "org") {
@@ -88,7 +98,7 @@ const Page = () => {
             Create organization
           </Button>
         </form>
-        <SignInPrompt />
+        <SignInPrompt returnTo={returnTo} />
       </AuthCard>
     );
   }
@@ -139,7 +149,7 @@ const Page = () => {
           {submitting ? "Creating account…" : "Create account"}
         </Button>
       </form>
-      <SignInPrompt />
+      <SignInPrompt returnTo={returnTo} />
     </AuthCard>
   );
 };
