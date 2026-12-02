@@ -4,6 +4,8 @@ import { useSessionStore } from "./store";
 interface AuthClientConfig {
   /** BFF mount point in the host app (default "/api/auth"). */
   basePath?: string;
+  /** The gateway, which holds the accounts sign-in cookie (default NEXT_PUBLIC_API_URL). */
+  apiUrl?: string;
 }
 
 interface RefreshResponse {
@@ -19,7 +21,10 @@ interface RefreshResponse {
  * @returns signIn / signOut / refresh actions.
  * @example const auth = createAuthClient(); await auth.refresh();
  */
-export const createAuthClient = ({ basePath = "/api/auth" }: AuthClientConfig = {}) => {
+export const createAuthClient = ({
+  basePath = "/api/auth",
+  apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080",
+}: AuthClientConfig = {}) => {
   let refreshing: Promise<string | null> | null = null;
 
   const refresh = (): Promise<string | null> => {
@@ -44,10 +49,20 @@ export const createAuthClient = ({ basePath = "/api/auth" }: AuthClientConfig = 
       window.location.assign(`${basePath}/signin${suffix}`);
     },
     /** Ends the session everywhere: BFF cookies, memory token, store. */
-    signOut: async (): Promise<void> => {
-      await fetch(`${basePath}/signout`, { method: "POST" }).catch(() => undefined);
+    /**
+     * Ends the app's session and the accounts sign-in behind it. Without the
+     * second, the next page that needs a session signs the person straight
+     * back in, so "sign out" and "switch account" would do nothing.
+     */
+    signOut: async (redirectTo = "/"): Promise<void> => {
+      await Promise.all([
+        fetch(`${basePath}/signout`, { method: "POST" }).catch(() => undefined),
+        fetch(`${apiUrl}/auth/logout`, { method: "POST", credentials: "include" }).catch(
+          () => undefined,
+        ),
+      ]);
       useSessionStore.getState().clearSession();
-      window.location.assign("/");
+      window.location.assign(redirectTo);
     },
     /** Silent refresh via the rotating refresh cookie; null when the session is gone. */
     refresh,

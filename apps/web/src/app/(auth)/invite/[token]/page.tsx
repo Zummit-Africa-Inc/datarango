@@ -1,56 +1,64 @@
 "use client";
 
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useParams, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 
-import { useApi } from "@datarango/api";
+import { getApi, useApi } from "@datarango/api";
 import { createAuthClient, useAuthStatus, useUser } from "@datarango/auth";
 import { InviteAccept, Loader, type AcceptedInvite, type InvitePreview } from "@datarango/ui";
 
 const auth = createAuthClient();
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
 /**
- * Accepting an organization invitation as a learner. Open to guests, who see
- * the invitation and sign in or sign up to accept. A staff role is accepted in
- * the console, so an invitation that belongs there is handed over to it.
+ * Accepting an organization invitation as a learner. Open to guests: they
+ * accept with a code emailed to the invited address. A staff role is
+ * accepted in the console, so an invitation that belongs there is handed over.
  */
 export default function InvitePage() {
   const { token } = useParams<{ token: string }>();
+  const params = useSearchParams();
   const status = useAuthStatus();
   const user = useUser();
-  const [joined, setJoined] = useState<AcceptedInvite | null>(null);
 
   const preview = useApi.query<InvitePreview>(
     ["invite-preview", token, user?.id ?? "guest"],
     `/invites/${token}`,
     { orgScoped: false, enabled: !!token && status !== "loading" },
   );
-  const accept = useApi.mutation<{ acceptPolicy: boolean }, AcceptedInvite>(
-    (v) => `/invites/${token}/accept${v.acceptPolicy ? "?acceptPolicy=true" : ""}`,
-    { toast: { error: false } },
-  );
 
   const elsewhere = otherApp(preview.data?.acceptUrl);
   useEffect(() => {
-    if (elsewhere) window.location.replace(elsewhere);
+    if (elsewhere) window.location.replace(`${elsewhere}${window.location.search}`);
   }, [elsewhere]);
 
   if (elsewhere) return <Loader />;
 
-  const here = `/invite/${token}`;
+  const welcome = params.get("welcome");
   return (
     <InviteAccept
+      token={token}
+      apiUrl={API_URL}
       preview={preview.data}
       loading={status === "loading" || preview.isLoading}
       invalid={!!preview.error}
-      joined={joined}
-      accepting={accept.isPending}
-      acceptError={accept.error?.message}
-      onAccept={(acceptPolicy) => accept.mutate({ acceptPolicy }, { onSuccess: setJoined })}
+      signedIn={status === "authenticated"}
       signedInEmail={user?.email}
-      onSwitchAccount={() => auth.signOut()}
-      signInHref={`/signin?returnTo=${encodeURIComponent(here)}`}
-      signUpHref={`/signup?invite=${encodeURIComponent(token)}`}
+      onSwitchAccount={() => auth.signOut(`/invite/${token}`)}
+      signInHref={`/signin?returnTo=${encodeURIComponent(`/invite/${token}`)}`}
+      joinSignedIn={(acceptPolicy) =>
+        getApi().post<AcceptedInvite>(
+          `/invites/${token}/accept${acceptPolicy ? "?acceptPolicy=true" : ""}`,
+        )
+      }
+      setPassword={(password) => getApi().post<void>("/auth/password/set", { password })}
+      finishSignIn={(path) =>
+        window.location.assign(`/api/auth/signin?returnTo=${encodeURIComponent(path)}`)
+      }
+      welcome={welcome ? { orgId: welcome, offerPassword: params.get("pw") === "1" } : null}
+      autoAccept={
+        params.get("accept") === "1" ? { acceptPolicy: params.get("policy") === "1" } : null
+      }
       homeHref="/dashboard"
       homeLabel="Go to your dashboard"
       done={{
