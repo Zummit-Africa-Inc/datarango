@@ -5,6 +5,7 @@ import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
+import { useTabParam } from "@/hooks/use-tab-param";
 import { DomainsAndSso } from "@/components/org-sso-settings";
 import {
   Badge,
@@ -69,8 +70,11 @@ const INDUSTRIES = [
 ];
 
 /** Organization settings, one tab per area. Each tab saves on its own. */
+const TAB_VALUES = TABS.map((t) => t.value);
+
 export default function SettingsPage() {
   const { activeOrgId } = useActiveOrg();
+  const [tab, setTab] = useTabParam(TAB_VALUES, "general");
   const canManage = usePermission("org.settings.manage");
   const orgId = canManage ? activeOrgId : null;
   const { data: settings, isLoading } = useOrgSettings(orgId);
@@ -115,7 +119,7 @@ export default function SettingsPage() {
       {isLoading || !settings ? (
         <Skeleton skeleton="page" />
       ) : (
-        <Tabs defaultValue="general">
+        <Tabs value={tab} onValueChange={setTab}>
           <TabsList className="flex-wrap">
             {TABS.map((t) => (
               <TabsTrigger key={t.value} value={t.value}>

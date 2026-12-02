@@ -36,6 +36,7 @@ import {
   TabsTrigger,
 } from "@datarango/ui";
 
+import { useTabParam } from "@/hooks/use-tab-param";
 import {
   Notice,
   Permission,
@@ -58,8 +59,11 @@ import {
   type PendingInvite,
 } from "@/hooks/orgs";
 
+const MEMBER_TABS = ["members", "invites"] as const;
+
 export default function MembersPage() {
   const { activeOrgId } = useActiveOrg();
+  const [tab, setTab] = useTabParam(MEMBER_TABS, "members");
   const canView = usePermission("org.members.view");
   const canInvite = usePermission("org.members.invite");
   const canManage = usePermission("org.members.manage");
@@ -110,7 +114,7 @@ export default function MembersPage() {
           : []
       }
     >
-      <Tabs defaultValue="members">
+      <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           <TabsTrigger value="members">
             Members{members ? ` (${members.filter((m) => m.active).length})` : ""}
