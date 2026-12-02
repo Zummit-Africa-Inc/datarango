@@ -235,3 +235,64 @@ export const useOrgOverview = (orgId: string | null, weeks = 8) =>
     `/learning/enrollment/orgs/${orgId}/overview`,
     { enabled: !!orgId, params: { weeks } },
   );
+
+/** Activity in one 30-day period. */
+export interface OrgReportPeriod {
+  activeLearners: number;
+  lessonsCompleted: number;
+  completions: number;
+}
+
+/** Everything the Reports page charts (mirrors learning's `OrgReports`). */
+export interface OrgReports {
+  summary: {
+    assignments: number;
+    membersAssigned: number;
+    courses: number;
+    completed: number;
+    inProgress: number;
+    notStarted: number;
+    notVisible: number;
+    /** Null until something is measurable; "not visible" is left out. */
+    completionRate: number | null;
+    averageProgress: number | null;
+    medianDaysToComplete: number | null;
+    current: OrgReportPeriod;
+    previous: OrgReportPeriod;
+  };
+  weeks: {
+    weekStart: string;
+    activeLearners: number;
+    lessonsCompleted: number;
+    completions: number;
+    assigned: number;
+  }[];
+  progressBands: { label: string; count: number }[];
+  courses: {
+    courseId: string;
+    assigned: number;
+    completed: number;
+    inProgress: number;
+    notStarted: number;
+    notVisible: number;
+    completionRate: number | null;
+    averageProgress: number | null;
+    lastActivityAt: string | null;
+  }[];
+  weekdays: { day: string; lessonsCompleted: number }[];
+  stalled: { userId: string; courseId: string; percentComplete: number; lastActivityAt: string }[];
+  topLearners: {
+    userId: string;
+    lessonsCompleted30d: number;
+    coursesCompleted: number;
+    coursesAssigned: number;
+  }[];
+  generatedAt: string;
+}
+
+export const useOrgReports = (orgId: string | null, weeks = 12) =>
+  useApi.query<OrgReports>(
+    ["org-reports", orgId ?? "", String(weeks)],
+    `/learning/enrollment/orgs/${orgId}/reports`,
+    { enabled: !!orgId, params: { weeks } },
+  );
