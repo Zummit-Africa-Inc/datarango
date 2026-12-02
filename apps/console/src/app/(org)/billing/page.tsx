@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Check, CreditCard, Minus, Plus, Receipt, Users } from "lucide-react";
+import { AlertTriangle, CreditCard, Minus, Plus, Receipt, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -25,6 +25,8 @@ import {
   TabsList,
   TabsTrigger,
 } from "@datarango/ui";
+import { InvoiceBadge } from "@/components/invoice-badge";
+import { useTabParam } from "@/hooks/use-tab-param";
 import {
   formatDate,
   formatMoney,
@@ -55,8 +57,11 @@ import {
  * The read-only fallback is deliberate rather than a blank refusal — somebody
  * without manage can still need to know what the org is paying.
  */
+const BILLING_TABS = ["overview", "invoices", "plan"] as const;
+
 export default function BillingPage() {
   const { activeOrgId } = useActiveOrg();
+  const [tab, setTab] = useTabParam(BILLING_TABS, "overview");
   const canView = usePermission("org.billing.view");
   const canManage = usePermission("org.billing.manage");
 
@@ -101,7 +106,7 @@ export default function BillingPage() {
       ) : (
         <>
           <StatusBanner subscription={subscription} invoices={invoices} canManage={canManage} />
-          <Tabs defaultValue="overview">
+          <Tabs value={tab} onValueChange={setTab}>
             <TabsList>
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="invoices">
@@ -628,7 +633,10 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
                     (invoice.status === "open" || invoice.status === "uncollectible") && (
                       <Button
                         disabled={pay.isPending}
-                        onClick={() => pay.mutate({ invoiceId: invoice.id })}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          pay.mutate({ invoiceId: invoice.id });
+                        }}
                         size="sm"
                         variant="outline"
                       >
@@ -642,28 +650,6 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
         </Table>
       </div>
     </>
-  );
-};
-
-const InvoiceBadge = ({ status }: { status: Invoice["status"] }) => {
-  // `noCharge` is a zero invoice, which the free tier produces every period. It
-  // reads as "nothing to pay" rather than as a failure, because it isn't one.
-  const label: Record<Invoice["status"], string> = {
-    open: "Due",
-    paid: "Paid",
-    uncollectible: "Unpaid",
-    void: "Void",
-    noCharge: "No charge",
-  };
-
-  const variant =
-    status === "paid" ? "success" : status === "uncollectible" ? "destructive" : "outline";
-
-  return (
-    <Badge variant={variant}>
-      {status === "paid" && <Check className="mr-1 size-3" />}
-      {label[status]}
-    </Badge>
   );
 };
 

@@ -17,7 +17,8 @@ import { Notice, Permission, formatRelative } from "@/components/console-ui";
 import { formatMoney, useSeatLedger } from "@/hooks/billing";
 import { useCourseTitles } from "@/hooks/course-titles";
 import { memberLabel, useOrgInvites, useOrgMembers } from "@/hooks/orgs";
-import { useOrgOverview, type OrgProgressStatus } from "@/hooks/learning";
+import { useOrgOverview, useOrgReports, type OrgProgressStatus } from "@/hooks/learning";
+import { reportWidgets } from "@/components/report-widgets";
 
 const STATUS_LABEL: Record<OrgProgressStatus, string> = {
   completed: "Completed",
@@ -25,11 +26,6 @@ const STATUS_LABEL: Record<OrgProgressStatus, string> = {
   notStarted: "Not started",
   notVisible: "Not visible",
 };
-
-const short = (title: string) => (title.length > 18 ? `${title.slice(0, 17)}…` : title);
-
-const weekLabel = (iso: string) =>
-  new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
 
 /**
  * The org dashboard, on live data. Each panel needs its own permission
@@ -50,6 +46,7 @@ export default function OverviewPage() {
   const { data: overview, isLoading: overviewLoading } = useOrgOverview(
     canReports ? activeOrgId : null,
   );
+  const { data: reports } = useOrgReports(canReports ? activeOrgId : null, 12);
   const titles = useCourseTitles(activeOrgId);
 
   const byUser = useMemo(() => new Map((members ?? []).map((m) => [m.userId, m])), [members]);
@@ -70,23 +67,6 @@ export default function OverviewPage() {
     overview && visible > 0 ? Math.round((overview.completed / visible) * 100) : null;
   const learnerDelta = overview ? overview.activeLearners30d - overview.activeLearnersPrior30d : 0;
 
-  const activityWidget: ChartWidget | null = overview
-    ? {
-        id: "active-learners",
-        name: "Active learners per week",
-        type: "data",
-        dataType: "chart",
-        chartType: "area",
-        data: {
-          labels: overview.weeks.map((w) => weekLabel(w.weekStart)),
-          series: [
-            { name: "Learners", data: overview.weeks.map((w) => w.activeLearners) },
-            { name: "Lessons completed", data: overview.weeks.map((w) => w.lessonsCompleted) },
-          ],
-        },
-      }
-    : null;
-
   const seatWidget: ChartWidget | null = seats
     ? {
         id: "seats",
@@ -101,24 +81,9 @@ export default function OverviewPage() {
       }
     : null;
 
-  const courseWidget: ChartWidget | null =
-    overview && overview.courses.length > 0
-      ? {
-          id: "courses",
-          name: "Progress by course",
-          type: "data",
-          dataType: "chart",
-          chartType: "bar",
-          data: {
-            labels: overview.courses.map((c) => short(titles.get(c.courseId) ?? "Course")),
-            series: [
-              { name: "Completed", data: overview.courses.map((c) => c.completed) },
-              { name: "In progress", data: overview.courses.map((c) => c.inProgress) },
-              { name: "Not started", data: overview.courses.map((c) => c.notStarted) },
-            ],
-          },
-        }
-      : null;
+  const charts = reports
+    ? reportWidgets(reports, (id) => titles.get(id) ?? "Course", nameOf)
+    : null;
 
   const recentWidget: TableWidget | null =
     overview && overview.recent.length > 0
@@ -230,19 +195,42 @@ export default function OverviewPage() {
         />
       ) : (
         <>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {activityWidget && (
-              <WidgetRenderer
-                className={seatWidget ? "lg:col-span-2" : "lg:col-span-3"}
-                widget={activityWidget}
-              />
-            )}
-            {seatWidget && <WidgetRenderer widget={seatWidget} />}
-          </div>
-          <div className="grid gap-6 lg:grid-cols-2">
-            {courseWidget && <WidgetRenderer widget={courseWidget} />}
-            {recentWidget && <WidgetRenderer widget={recentWidget} />}
-          </div>
+          {charts ? (
+            <>
+              <div className={`grid gap-6 ${seatWidget ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
+                <WidgetRenderer widget={charts.learners} />
+                <WidgetRenderer widget={charts.lessons} />
+                {seatWidget && <WidgetRenderer widget={seatWidget} />}
+              </div>
+              <div className="grid gap-6 lg:grid-cols-3">
+                <WidgetRenderer widget={charts.status} />
+                <WidgetRenderer widget={charts.bands} />
+                <WidgetRenderer widget={charts.weekdays} />
+              </div>
+              <div className="grid gap-6 lg:grid-cols-2">
+                {charts.courses && <WidgetRenderer widget={charts.courses} />}
+                {recentWidget && <WidgetRenderer widget={recentWidget} />}
+              </div>
+              {(reports!.stalled.length > 0 || reports!.topLearners.length > 0) && (
+                <div className="grid gap-6 lg:grid-cols-2">
+                  {reports!.stalled.length > 0 && <WidgetRenderer widget={charts.stalled} />}
+                  {reports!.topLearners.length > 0 && (
+                    <WidgetRenderer widget={charts.topLearners} />
+                  )}
+                </div>
+              )}
+              <p className="text-sm">
+                <Link href="/progress" className="text-ink underline underline-offset-2">
+                  Open the full reports
+                </Link>{" "}
+                <span className="text-muted-foreground">
+                  for every course, other time ranges and each member&apos;s progress.
+                </span>
+              </p>
+            </>
+          ) : (
+            <Skeleton skeleton="page" />
+          )}
           {overview && overview.notVisible > 0 && (
             <p className="text-muted-foreground text-xs">
               {overview.notVisible} assignment{overview.notVisible === 1 ? " is" : "s are"} for

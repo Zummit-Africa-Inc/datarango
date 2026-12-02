@@ -24,6 +24,7 @@ import {
   cn,
 } from "@datarango/ui";
 
+import { useTabParam } from "@/hooks/use-tab-param";
 import {
   BackButton,
   FormSection,
@@ -44,6 +45,8 @@ import {
 } from "@/hooks/learning";
 
 const STEPS = ["Course", "Members", "Review"];
+
+const SOURCES = ["org", "catalogue"] as const;
 
 /**
  * Assign a course in three steps: pick the course (the org's own or the
@@ -239,7 +242,7 @@ const CourseStep = ({
   selected: Course | null;
   onSelect: (course: Course) => void;
 }) => {
-  const [source, setSource] = useState<"org" | "catalogue">("org");
+  const [source, setSource] = useTabParam(SOURCES, "org", "source");
   const [search, setSearch] = useState("");
   const own = useOrgCourses(source === "org" ? orgId : null, { search, status: "published" });
   const catalogue = useDiscoverCourses({ search, pageSize: 50 });
@@ -253,7 +256,7 @@ const CourseStep = ({
       cols={1}
       action={
         allowCatalogue ? (
-          <Tabs value={source} onValueChange={(v) => setSource(v as "org" | "catalogue")}>
+          <Tabs value={source} onValueChange={setSource}>
             <TabsList>
               <TabsTrigger value="org">Your organization</TabsTrigger>
               <TabsTrigger value="catalogue">Datarango catalogue</TabsTrigger>
