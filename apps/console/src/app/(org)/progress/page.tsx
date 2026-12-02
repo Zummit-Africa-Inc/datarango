@@ -14,6 +14,8 @@ import {
   type OrgMemberProgress,
 } from "@/hooks/learning";
 
+import { OrgReportsPanel } from "./org-reports";
+
 /** The buckets the server already counts, reused as the filter. */
 type Bucket = "all" | "completed" | "inProgress" | "notStarted" | "notVisible";
 
@@ -88,7 +90,7 @@ export default function ProgressPage() {
 
   if (!canViewReports) {
     return (
-      <PageLayout title="Progress" subtitle="How your members are doing on assigned courses.">
+      <PageLayout title="Reports" subtitle="How your members are doing on assigned courses.">
         <Notice title="You don't have access to progress reporting">
           Reading how members are doing needs the <Code>org.reports.view</Code> permission. It is
           deliberately separate from <Code>org.courses.assign</Code> — putting a course in front of
@@ -101,9 +103,17 @@ export default function ProgressPage() {
 
   return (
     <PageLayout
-      title="Progress"
+      title="Reports"
       subtitle="How your members are doing on the courses this organization assigned."
     >
+      {activeOrgId && assignedCourses.length > 0 && (
+        <OrgReportsPanel orgId={activeOrgId} members={byUserId} />
+      )}
+
+      {assignedCourses.length > 0 && (
+        <h2 className="font-heading text-ink pt-4 text-lg">By course</h2>
+      )}
+
       {assignmentsLoading ? (
         <Skeleton skeleton="table" rows={3} columns={2} />
       ) : assignedCourses.length === 0 ? (

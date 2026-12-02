@@ -57,9 +57,16 @@ function StatisticsBody({ widget }: { widget: StatisticsWidget }) {
 
 function chartConfigFrom(series: ChartWidget["data"]["series"]): ChartConfig {
   return Object.fromEntries(
-    series.map((s, i) => [s.name, { label: s.name, color: `var(--chart-${(i % 5) + 1})` }]),
+    series.map((s, i) => [s.name, { label: s.name, color: seriesColor(s, i) }]),
   );
 }
+
+/**
+ * A series' own colour, else its palette slot. Used directly rather than through
+ * `--color-<name>`: a name with a space ("In progress") is not a valid custom property.
+ */
+const seriesColor = (s: ChartWidget["data"]["series"][number], i: number) =>
+  s.color ?? `var(--chart-${(i % 5) + 1})`;
 
 /** Pie and donut slices take the chart palette in order; bars and lines colour by series. */
 const sliceColor = (i: number) => `var(--chart-${(i % 5) + 1})`;
@@ -98,7 +105,7 @@ function ChartBody({ widget }: { widget: ChartWidget }) {
         <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
           {widget.data.series.map((s, i) => (
             <li key={s.name} className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-xs" style={{ background: sliceColor(i) }} />
+              <span className="size-2.5 rounded-xs" style={{ background: seriesColor(s, i) }} />
               <span className="text-foreground-muted">{s.name}</span>
             </li>
           ))}
@@ -126,11 +133,11 @@ function ChartPlot({ widget }: { widget: ChartWidget }) {
           <CartesianGrid vertical={false} />
           <XAxis dataKey="label" tickLine={false} axisLine={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          {series.map((s) => (
+          {series.map((s, i) => (
             <Bar
               key={s.name}
               dataKey={s.name}
-              fill={`var(--color-${s.name})`}
+              fill={seriesColor(s, i)}
               radius={4}
               shape={(props: BarShapeProps) => (
                 <Rectangle
@@ -146,12 +153,12 @@ function ChartPlot({ widget }: { widget: ChartWidget }) {
           <CartesianGrid vertical={false} />
           <XAxis dataKey="label" tickLine={false} axisLine={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          {series.map((s) => (
+          {series.map((s, i) => (
             <Area
               key={s.name}
               dataKey={s.name}
-              fill={`var(--color-${s.name})`}
-              stroke={`var(--color-${s.name})`}
+              fill={seriesColor(s, i)}
+              stroke={seriesColor(s, i)}
             />
           ))}
         </AreaChart>
@@ -173,8 +180,8 @@ function ChartPlot({ widget }: { widget: ChartWidget }) {
           <CartesianGrid vertical={false} />
           <XAxis dataKey="label" tickLine={false} axisLine={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          {series.map((s) => (
-            <Line key={s.name} dataKey={s.name} stroke={`var(--color-${s.name})`} dot={false} />
+          {series.map((s, i) => (
+            <Line key={s.name} dataKey={s.name} stroke={seriesColor(s, i)} dot={false} />
           ))}
         </LineChart>
       )}
