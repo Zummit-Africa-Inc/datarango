@@ -1,6 +1,15 @@
 "use client";
 
 import { useApi } from "@datarango/api";
+import {
+  ORG_NAME_MAX,
+  ORG_NAME_MIN,
+  normalizeOrgName,
+  orgNameKey,
+  orgNameStatus,
+  useDebounce,
+  type OrgNameCheck,
+} from "@datarango/ui";
 
 /**
  * Organisations, billing and the audit log for the admin app. Each service
@@ -132,6 +141,36 @@ export const useSetOrgSuspended = () =>
     (v) => `/staff/orgs/${v.orgId}/suspended`,
     { method: "PUT", invalidates: [ORGS], toast: { success: "Organization updated" } },
   );
+
+/**
+ * Checks an organization name against every other org while it is typed
+ * (debounced). Names are the same when they slugify the same, so
+ * "LAGOS DATA SCHOOL" and "lagos data school" clash. `currentName` is the
+ * org's own name when renaming, which it may keep or re-case.
+ */
+export const useOrgNameCheck = (
+  name: string,
+  options: { orgId?: string; currentName?: string } = {},
+) => {
+  const debounced = useDebounce(normalizeOrgName(name), 350);
+  const skip =
+    debounced.length < ORG_NAME_MIN ||
+    debounced.length > ORG_NAME_MAX ||
+    (options.currentName !== undefined &&
+      orgNameKey(options.currentName) === orgNameKey(debounced));
+  const { data, isFetching } = useApi.query<OrgNameCheck>(
+    ["org-name-check", orgNameKey(debounced), options.orgId ?? ""],
+    "/staff/orgs/name-check",
+    { orgScoped: false, enabled: !skip, params: { name: debounced, orgId: options.orgId } },
+  );
+  return orgNameStatus({
+    name,
+    currentName: options.currentName,
+    checked: data,
+    checkedFor: data?.name ?? "",
+    loading: isFetching,
+  });
+};
 
 /** Creates an org owned by an existing user; staff can't create the user. */
 export const useCreateOrg = () =>

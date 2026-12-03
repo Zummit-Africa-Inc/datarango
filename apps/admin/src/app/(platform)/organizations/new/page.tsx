@@ -9,6 +9,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Button,
   Input,
+  OrgNameHint,
   PageLayout,
   Select,
   SelectContent,
@@ -16,6 +17,8 @@ import {
   SelectTrigger,
   SelectValue,
   Switch,
+  normalizeOrgName,
+  orgNameOk,
   toast,
 } from "@datarango/ui";
 
@@ -27,6 +30,7 @@ import {
   formatMoney,
   useBillingPlans,
   useCreateOrg,
+  useOrgNameCheck,
   useSubscribeOrg,
   type OrgProfile,
 } from "@/hooks/operations";
@@ -82,15 +86,16 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
   const seatCount = Number.parseInt(seats, 10);
   const billing = canBill && billNow;
 
+  const nameStatus = useOrgNameCheck(name);
   const valid =
-    name.trim().length >= 2 &&
+    orgNameOk(nameStatus) &&
     EMAIL.test(ownerEmail.trim()) &&
     (!billing || (!!plan && seatCount > 0));
   const busy = create.isPending || subscribe.isPending;
 
   const submit = async () => {
     const org = await create.mutateAsync({
-      name: name.trim(),
+      name: normalizeOrgName(name),
       ownerEmail: ownerEmail.trim(),
       profile,
       allowPlatformCourses,
@@ -123,8 +128,17 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
       }}
     >
       <FormSection title="Organization and owner">
-        <Field label="Organization name" htmlFor="org-name">
-          <Input id="org-name" value={name} onChange={(e) => setName(e.target.value)} />
+        <Field
+          label="Organization name"
+          htmlFor="org-name"
+          hint={<OrgNameHint name={name} status={nameStatus} />}
+        >
+          <Input
+            id="org-name"
+            value={name}
+            aria-invalid={nameStatus.state === "taken" || nameStatus.state === "invalid"}
+            onChange={(e) => setName(e.target.value)}
+          />
         </Field>
         <Field
           label="Owner's email"

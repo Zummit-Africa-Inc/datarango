@@ -12,6 +12,9 @@ import {
   Button,
   CountrySelect,
   Input,
+  OrgNameHint,
+  normalizeOrgName,
+  orgNameOk,
   PageLayout,
   Select,
   SelectContent,
@@ -40,6 +43,7 @@ import {
   formatRelative,
 } from "@/components/console-ui";
 import {
+  useOrgNameCheck,
   useOrgRoles,
   useOrgSettings,
   useUpdateOrgSettings,
@@ -205,6 +209,7 @@ const blank = (v: string) => (v.trim() === "" ? null : v);
 const GeneralTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings }) => {
   const s = useSection(orgId, settings, "general");
   const d = s.draft;
+  const nameStatus = useOrgNameCheck(d.name, { orgId, currentName: settings.general.name });
   const text = (field: Exclude<keyof typeof d, "name">) => ({
     value: d[field] ?? "",
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -214,8 +219,18 @@ const GeneralTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings 
   return (
     <>
       <FormSection title="Organization" description="How the organization appears to members.">
-        <Field label="Name" htmlFor="g-name">
-          <Input id="g-name" value={d.name} onChange={(e) => s.set("name", e.target.value)} />
+        <Field
+          label="Name"
+          htmlFor="g-name"
+          hint={<OrgNameHint name={d.name} status={nameStatus} />}
+        >
+          <Input
+            id="g-name"
+            value={d.name}
+            aria-invalid={nameStatus.state === "taken" || nameStatus.state === "invalid"}
+            onChange={(e) => s.set("name", e.target.value)}
+            onBlur={() => s.set("name", normalizeOrgName(d.name))}
+          />
         </Field>
         <Field label="Website" htmlFor="g-web">
           <Input id="g-web" placeholder="https://acme.com" {...text("website")} />
@@ -291,7 +306,7 @@ const GeneralTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings 
         pending={s.pending}
         onSave={s.save}
         onReset={s.reset}
-        disabled={!d.name.trim()}
+        disabled={!orgNameOk(nameStatus)}
       />
     </>
   );
