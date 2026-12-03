@@ -1,11 +1,14 @@
 "use client";
 
 import {
+  AppWindow,
   BookOpen,
   Check,
   Clapperboard,
   FileQuestion,
   FileText,
+  NotebookPen,
+  Presentation,
   Users,
   Volume2,
 } from "lucide-react";
@@ -19,11 +22,22 @@ const KIND_META: Record<LessonKind, { label: string; plural: string; icon: typeo
   text: { label: "reading", plural: "readings", icon: FileText },
   audio: { label: "audio lesson", plural: "audio lessons", icon: Volume2 },
   quiz: { label: "quiz", plural: "quizzes", icon: FileQuestion },
+  notebook: { label: "notebook", plural: "notebooks", icon: NotebookPen },
+  slides: { label: "slide deck", plural: "slide decks", icon: Presentation },
+  external: { label: "external resource", plural: "external resources", icon: AppWindow },
 };
 
 // Order the breakdown reads in, rather than whatever order the kinds happen to
 // appear in the course.
-const KIND_ORDER: LessonKind[] = ["video", "text", "audio", "quiz"];
+const KIND_ORDER: LessonKind[] = [
+  "video",
+  "text",
+  "audio",
+  "slides",
+  "notebook",
+  "external",
+  "quiz",
+];
 
 /**
  * Where Continue goes: the first lesson not yet completed, in the same order

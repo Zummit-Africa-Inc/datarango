@@ -1,6 +1,15 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Check, CircleAlert, ImageUp, Plus, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  CircleAlert,
+  GripVertical,
+  ImageUp,
+  Lock,
+  Plus,
+} from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
@@ -24,10 +33,10 @@ import {
 import { SaveIndicator } from "@/components/builder/save-indicator";
 import { CourseCover } from "@/components/course-cover";
 import { CourseOverviewEditor } from "@/components/course-overview-editor";
-import { CoursePriceEditor } from "@/components/course-price";
+import { CoursePricing } from "@/components/course-pricing";
 import { CourseStatusBadge } from "@/components/course-status-badge";
 import { InlineEdit } from "@/components/inline-edit";
-import { ModuleCard } from "@/components/module-card";
+import { ModuleEditor } from "@/components/module-editor";
 import { SortableItem, SortableList } from "@/components/sortable";
 import {
   useAddModule,
@@ -41,6 +50,7 @@ import {
   useWithdrawFromReview,
   type CourseTree,
 } from "@/hooks/catalog";
+import { formatDuration } from "@/lib/media-platforms";
 
 const STEPS = [
   { id: "overview", label: "Overview" },
@@ -51,7 +61,7 @@ const STEPS = [
 ] as const;
 type StepId = (typeof STEPS)[number]["id"];
 
-/** Course builder in focus mode (§7.6). Every edit saves as it happens. */
+/** Course builder, inside the studio shell, using the full width. */
 export default function CourseBuilderPage() {
   return (
     <Suspense fallback={<Loader />}>
@@ -95,88 +105,89 @@ const CourseBuilder = () => {
   const frozen = tree.course.status === "published";
 
   return (
-    <>
-      <header className="border-border bg-background shrink-0 border-b">
-        <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
-          <Button asChild variant="ghost" size="icon" aria-label="Close builder">
+    <div className="space-y-6">
+      <header className="space-y-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button asChild variant="ghost" size="icon" aria-label="Back to courses">
             <Link href="/courses">
-              <X className="size-5" />
+              <ArrowLeft className="size-5" />
             </Link>
           </Button>
           <div className="min-w-0 flex-1">
-            <p className="text-foreground truncate text-sm font-semibold">{tree.course.title}</p>
+            <h1 className="font-display text-foreground truncate text-xl font-semibold tracking-tight">
+              {tree.course.title}
+            </h1>
             <p className="text-foreground-muted text-xs">
-              Step {stepIndex + 1} · {step.label}
+              Step {stepIndex + 1} of {STEPS.length} · {step.label}
             </p>
           </div>
           <div className="hidden sm:block">
             <SaveIndicator />
           </div>
           <CourseStatusBadge status={tree.course.status} />
-          {nextStep && (
-            <span className="text-foreground-muted hidden text-sm lg:inline">
-              Next: {nextStep.label}
-            </span>
-          )}
           {prevStep && (
-            <Button
-              variant="outline"
-              className="hidden sm:inline-flex"
-              onClick={() => go(prevStep.id)}
-            >
+            <Button variant="outline" onClick={() => go(prevStep.id)}>
               <ArrowLeft className="size-4" />
               Back
             </Button>
           )}
           {nextStep && (
             <Button onClick={() => go(nextStep.id)}>
-              Continue
+              {nextStep.label}
               <ArrowRight className="size-4" />
             </Button>
           )}
         </div>
-        <nav aria-label="Builder steps" className="flex gap-1 px-4 pb-2 sm:px-6">
+        <nav
+          aria-label="Builder steps"
+          className="border-border flex gap-1 overflow-x-auto border-b"
+        >
           {STEPS.map((s, i) => (
             <button
               key={s.id}
               type="button"
               onClick={() => go(s.id)}
               aria-current={s.id === step.id ? "step" : undefined}
-              aria-label={`Step ${i + 1}: ${s.label}`}
-              title={s.label}
               className={cn(
-                "focus-visible:ring-ring h-1.5 flex-1 rounded-full outline-none focus-visible:ring-2",
-                i <= stepIndex ? "bg-primary" : "bg-muted",
+                "-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm transition-colors",
+                s.id === step.id
+                  ? "border-primary text-foreground font-medium"
+                  : "text-foreground-muted hover:text-foreground border-transparent",
               )}
-            />
+            >
+              <span
+                className={cn(
+                  "grid size-5 place-items-center rounded-full text-[0.6875rem] tabular-nums",
+                  i < stepIndex
+                    ? "bg-primary text-primary-foreground"
+                    : s.id === step.id
+                      ? "bg-primary-soft text-primary"
+                      : "bg-muted text-foreground-muted",
+                )}
+              >
+                {i < stepIndex ? <Check className="size-3" /> : i + 1}
+              </span>
+              {s.label}
+            </button>
           ))}
         </nav>
       </header>
 
-      <main id="main" className="min-h-0 flex-1 overflow-y-auto">
-        <div
-          className={cn(
-            "mx-auto w-full space-y-6 px-4 py-8 sm:px-6",
-            step.id === "overview" ? "max-w-3xl" : "max-w-5xl",
-          )}
-        >
-          {frozen && (
-            <Notice title="Published, so the structure is fixed">
-              Modules, lessons and the title can&apos;t change on a published course. Changing them
-              means a new version. The description and the token price stay editable: they only
-              affect the next learner, and every published version keeps its own copy.
-            </Notice>
-          )}
-          {step.id === "overview" && (
-            <OverviewStep tree={tree} frozen={frozen} onMedia={() => go("media")} />
-          )}
-          {step.id === "curriculum" && <CurriculumStep tree={tree} frozen={frozen} />}
-          {step.id === "pricing" && <PricingStep tree={tree} />}
-          {step.id === "media" && <MediaStep tree={tree} frozen={frozen} />}
-          {step.id === "review" && <ReviewStep tree={tree} onGo={go} />}
-        </div>
-      </main>
-    </>
+      {frozen && (
+        <Notice title="Published, so the structure is fixed">
+          Modules, items and the title can&apos;t change on a published course. Changing them means
+          a new version. The description and the price stay editable: they only affect the next
+          learner, and every published version keeps its own copy.
+        </Notice>
+      )}
+      {step.id === "overview" && (
+        <OverviewStep tree={tree} frozen={frozen} onMedia={() => go("media")} />
+      )}
+      {step.id === "curriculum" && <CurriculumStep tree={tree} frozen={frozen} />}
+      {step.id === "pricing" && <PricingStep tree={tree} />}
+      {step.id === "media" && <MediaStep tree={tree} frozen={frozen} />}
+      {step.id === "review" && <ReviewStep tree={tree} onGo={go} />}
+    </div>
   );
 };
 
@@ -209,8 +220,49 @@ const OverviewStep = ({
   const { course } = tree;
 
   return (
-    <div className="space-y-8">
-      <div>
+    <div className="grid gap-8 xl:grid-cols-3">
+      <div className="space-y-6 xl:col-span-2">
+        <section className="border-border bg-card space-y-5 rounded-lg border p-5">
+          <div className="grid gap-5 lg:grid-cols-2">
+            <div className="space-y-1.5">
+              <p className="text-foreground text-sm font-medium">Title</p>
+              {frozen ? (
+                <p className="font-display text-foreground text-2xl font-semibold tracking-tight">
+                  {course.title}
+                </p>
+              ) : (
+                <InlineEdit
+                  ariaLabel="Course title"
+                  value={course.title}
+                  onCommit={(title) => update.mutate({ title })}
+                  className="font-display text-2xl font-semibold tracking-tight"
+                />
+              )}
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-foreground text-sm font-medium">One-line summary</p>
+              {frozen ? (
+                <p className="text-foreground-muted">{course.summary}</p>
+              ) : (
+                <InlineEdit
+                  ariaLabel="One-line summary"
+                  value={course.summary || "Add a one-line summary"}
+                  onCommit={(summary) => update.mutate({ summary })}
+                  className="text-foreground-muted"
+                />
+              )}
+            </div>
+          </div>
+        </section>
+        <section className="border-border bg-card rounded-lg border p-5">
+          <CourseOverviewEditor course={course} />
+        </section>
+      </div>
+
+      <aside className="space-y-4">
+        <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+          Cover
+        </p>
         <CatalogueCover id={course.id} title={course.title} imageUrl={course.imageUrl} iconTile>
           <Button
             size="sm"
@@ -223,38 +275,15 @@ const OverviewStep = ({
           </Button>
         </CatalogueCover>
         {!course.imageUrl && (
-          <p className="text-foreground-muted mt-12 text-xs">
+          <p className="text-foreground-muted pt-8 text-xs">
             Using a generated cover. Upload your own on the Media step.
           </p>
         )}
-      </div>
-
-      <div className="space-y-2">
-        {frozen ? (
-          <h1 className="font-display text-foreground text-3xl font-semibold tracking-tight">
-            {course.title}
-          </h1>
-        ) : (
-          <InlineEdit
-            ariaLabel="Course title"
-            value={course.title}
-            onCommit={(title) => update.mutate({ title })}
-            className="font-display text-3xl font-semibold tracking-tight"
-          />
-        )}
-        {frozen ? (
-          <p className="text-foreground-muted">{course.summary}</p>
-        ) : (
-          <InlineEdit
-            ariaLabel="One-line summary"
-            value={course.summary || "Add a one-line summary"}
-            onCommit={(summary) => update.mutate({ summary })}
-            className="text-foreground-muted"
-          />
-        )}
-      </div>
-
-      <CourseOverviewEditor course={course} />
+        <p className="text-foreground-subtle pt-2 text-xs font-medium tracking-[0.06em] uppercase">
+          Card preview
+        </p>
+        <PreviewCard tree={tree} />
+      </aside>
     </div>
   );
 };
@@ -268,6 +297,7 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
   const reorderModules = useReorderModules(courseId);
   const [newModuleTitle, setNewModuleTitle] = useState("");
   const [pendingOrder, setPendingOrder] = useState<string[] | null>(null);
+  const { params, set } = useListParams({ module: listParam.string() });
 
   // A pending drag order wins until the refetch lands; a changed module set
   // makes it stale, so the server list takes over.
@@ -278,7 +308,13 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
     return ordered.length === tree.modules.length ? ordered : tree.modules;
   }, [tree.modules, pendingOrder]);
 
+  const selectedIndex = Math.max(
+    0,
+    modules.findIndex((m) => m.id === params.module),
+  );
+  const selected = modules[selectedIndex];
   const missingExercise = modules.filter((m) => !m.exerciseId);
+  const totalSeconds = modules.reduce((sum, m) => sum + (m.durationSeconds ?? 0), 0);
 
   const reorder = (idsInOrder: string[]) => {
     setPendingOrder(idsInOrder);
@@ -294,17 +330,17 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
     if (!title) return;
     addModule.mutate(
       { title, summary: "", position: modules.length },
-      { onSuccess: () => setNewModuleTitle("") },
+      {
+        onSuccess: (m) => {
+          setNewModuleTitle("");
+          set({ module: m.id });
+        },
+      },
     );
   };
 
   return (
     <div className="space-y-6">
-      <StepHeading
-        title="Curriculum"
-        hint="Modules hold lessons. Drag to reorder. Every module ends in an exercise, which gates it."
-      />
-
       {modules.length > 0 && missingExercise.length > 0 && (
         <div
           role="status"
@@ -318,46 +354,109 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
         </div>
       )}
 
-      {modules.length === 0 ? (
-        <EmptyState
-          icon={Plus}
-          title="No modules yet"
-          hint="Add your first module to start laying out the course."
-        />
-      ) : (
-        <SortableList ids={modules.map((m) => m.id)} onReorder={reorder}>
-          {modules.map((module, index) => (
-            <SortableItem key={module.id} id={module.id}>
-              {(handle) => (
-                <ModuleCard
-                  courseId={courseId}
-                  module={module}
-                  index={index}
-                  handle={handle}
-                  frozen={frozen}
-                  onRemove={() => removeModule.mutate({ moduleId: module.id })}
-                />
-              )}
-            </SortableItem>
-          ))}
-        </SortableList>
-      )}
+      <div className="grid gap-6 lg:grid-cols-4">
+        <div className="min-w-0 lg:col-span-3">
+          {selected ? (
+            <ModuleEditor
+              key={selected.id}
+              courseId={courseId}
+              module={selected}
+              index={selectedIndex}
+              earlier={modules.slice(0, selectedIndex)}
+              frozen={frozen}
+              onRemove={() => {
+                removeModule.mutate({ moduleId: selected.id });
+                set({ module: "" });
+              }}
+            />
+          ) : (
+            <EmptyState
+              icon={Plus}
+              title="No modules yet"
+              hint="Add your first module on the right to start laying out the course."
+            />
+          )}
+        </div>
 
-      {!frozen && (
-        <form onSubmit={submitModule} className="flex items-center gap-2">
-          <Input
-            className="flex-1"
-            placeholder="Add a module…"
-            value={newModuleTitle}
-            onChange={(e) => setNewModuleTitle(e.target.value)}
-            aria-label="New module title"
-          />
-          <Button type="submit" disabled={!newModuleTitle.trim() || addModule.isPending}>
-            <Plus className="size-4" />
-            Add module
-          </Button>
-        </form>
-      )}
+        <aside className="lg:sticky lg:top-0 lg:self-start">
+          <div className="border-border bg-card rounded-lg border">
+            <div className="border-border flex items-baseline justify-between border-b px-4 py-3">
+              <p className="text-foreground text-sm font-semibold">Modules</p>
+              <p className="text-foreground-muted text-xs">
+                {modules.length} · {formatDuration(totalSeconds)}
+              </p>
+            </div>
+            {modules.length > 0 && (
+              <SortableList ids={modules.map((m) => m.id)} onReorder={reorder}>
+                {modules.map((module, index) => (
+                  <SortableItem key={module.id} id={module.id}>
+                    {(handle) => (
+                      <div
+                        className={cn(
+                          "border-border flex items-center gap-1 border-b px-2 py-2 last:border-b-0",
+                          module.id === selected?.id && "bg-primary-soft",
+                        )}
+                      >
+                        {!frozen && (
+                          <button
+                            type="button"
+                            className="text-foreground-muted hover:text-foreground cursor-grab rounded-sm p-1 active:cursor-grabbing"
+                            aria-label={`Reorder ${module.title}`}
+                            {...handle}
+                          >
+                            <GripVertical className="size-4" />
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => set({ module: module.id })}
+                          aria-current={module.id === selected?.id ? "true" : undefined}
+                          className="min-w-0 flex-1 px-1 text-left"
+                        >
+                          <span className="text-foreground flex items-center gap-1.5 text-sm font-medium">
+                            <span className="text-foreground-muted text-xs tabular-nums">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <span className="truncate">{module.title}</span>
+                          </span>
+                          <span className="text-foreground-muted flex items-center gap-1.5 text-xs">
+                            {module.lessons.length} item{module.lessons.length === 1 ? "" : "s"} ·{" "}
+                            {formatDuration(module.durationSeconds)}
+                            {module.prerequisiteModuleIds.length > 0 && <Lock className="size-3" />}
+                            {!module.exerciseId && <CircleAlert className="text-warning size-3" />}
+                          </span>
+                        </button>
+                      </div>
+                    )}
+                  </SortableItem>
+                ))}
+              </SortableList>
+            )}
+            {!frozen && (
+              <form onSubmit={submitModule} className="border-border space-y-2 border-t p-3">
+                <Input
+                  placeholder="New module title"
+                  value={newModuleTitle}
+                  onChange={(e) => setNewModuleTitle(e.target.value)}
+                  aria-label="New module title"
+                />
+                <Button
+                  type="submit"
+                  variant="outline"
+                  className="w-full"
+                  disabled={!newModuleTitle.trim() || addModule.isPending}
+                >
+                  <Plus className="size-4" />
+                  Add module
+                </Button>
+              </form>
+            )}
+          </div>
+          <p className="text-foreground-muted mt-2 px-1 text-xs">
+            Drag to reorder. A module can only require modules above it.
+          </p>
+        </aside>
+      </div>
     </div>
   );
 };
@@ -366,28 +465,20 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
 
 const PricingStep = ({ tree }: { tree: CourseTree }) => {
   return (
-    <div className="space-y-6">
-      <StepHeading
-        title="Pricing & access"
-        hint="Set what the course costs in tokens. A price applies to the next learner only."
-      />
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="space-y-4">
-          {/* Not gated on publishing: the price somebody already paid is copied
-              onto their redemption, so repricing can't restate history. */}
-          <CoursePriceEditor courseId={tree.course.id} />
-          <Notice title="Card payments">
-            Pricing in naira or dollars arrives with checkout. Until then a course is either free to
-            enrol or unlocked with tokens.
-          </Notice>
-        </div>
-        <div className="space-y-2">
-          <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
-            Card preview
-          </p>
-          <PreviewCard tree={tree} />
-        </div>
-      </div>
+    <div className="grid gap-8 xl:grid-cols-3">
+      <section className="border-border bg-card space-y-6 rounded-lg border p-5 xl:col-span-2">
+        <StepHeading
+          title="Pricing and access"
+          hint="Free, or one price that learners and organizations pay in cash or tokens. A new price applies to the next buyer only."
+        />
+        <CoursePricing course={tree.course} />
+      </section>
+      <aside className="space-y-2">
+        <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+          Card preview
+        </p>
+        <PreviewCard tree={tree} />
+      </aside>
     </div>
   );
 };

@@ -16,7 +16,16 @@ import { useApi } from "@datarango/api";
  */
 
 export type CourseStatus = "draft" | "review" | "published" | "archived";
-export type LessonKind = "video" | "text" | "audio" | "quiz";
+export type LessonKind = "text" | "video" | "audio" | "quiz" | "notebook" | "slides" | "external";
+
+/** A file attached to a lesson: a media-library asset (id) or a link (url). */
+export interface LessonAttachment {
+  id: string;
+  name: string;
+  url: string | null;
+  mimeType: string;
+  sizeBytes: number;
+}
 
 export interface Price {
   currency: string;
@@ -84,6 +93,25 @@ export interface Lesson {
   body: string;
   muxPlaybackId: string | null;
   muxAssetId: string | null;
+  videoUrl: string | null;
+  audioUrl: string | null;
+  /** upload, youtube, vimeo, loom, wistia, direct (video); upload, soundcloud, spotify, apple_podcasts, direct (audio). */
+  mediaPlatform: string | null;
+  mediaDurationSeconds: number | null;
+  notebookTemplateId: string | null;
+  slidesUrl: string | null;
+  slideCount: number | null;
+  externalUrl: string | null;
+  transcript: string | null;
+  attachments: LessonAttachment[];
+  quizId: string | null;
+  quizQuestionCount: number | null;
+  passScore: number | null;
+  isPreview: boolean;
+  isRequired: boolean;
+  /** Computed by the server from the kind and its content. */
+  durationSeconds: number;
+  updatedAt: string;
 }
 
 /** A module flattened with its lessons, as returned by get_course_tree. */
@@ -94,6 +122,62 @@ export interface CourseTreeModule {
   summary: string;
   exerciseId: string | null;
   lessons: Lesson[];
+  description: string | null;
+  objectives: string[];
+  /** Modules that must be complete first. Only earlier modules are accepted. */
+  prerequisiteModuleIds: string[];
+  isPreview: boolean;
+  unlockAfterDays: number | null;
+  requireAllRequiredItems: boolean;
+  exercisePassScore: number | null;
+  exerciseMaxAttempts: number | null;
+  rewardTokens: number | null;
+  rewardBadgeId: string | null;
+  /** Sum of the lessons' computed durations. */
+  durationSeconds: number;
+}
+
+/**
+ * Module fields the editor sends. Omit to leave alone; an empty string or
+ * empty list clears.
+ */
+export interface ModuleInput {
+  moduleId: string;
+  title?: string;
+  summary?: string;
+  description?: string;
+  objectives?: string[];
+  prerequisiteModuleIds?: string[];
+  isPreview?: boolean;
+  unlockAfterDays?: number;
+  requireAllRequiredItems?: boolean;
+  exerciseId?: string;
+  exercisePassScore?: number;
+  exerciseMaxAttempts?: number;
+  rewardTokens?: number;
+  rewardBadgeId?: string;
+}
+
+/** Lesson fields the editor sends; same omit/clear rules as ModuleInput. */
+export interface LessonFields {
+  kind?: LessonKind;
+  title?: string;
+  body?: string;
+  videoUrl?: string;
+  audioUrl?: string;
+  mediaPlatform?: string;
+  mediaDurationSeconds?: number;
+  notebookTemplateId?: string;
+  slidesUrl?: string;
+  slideCount?: number;
+  externalUrl?: string;
+  transcript?: string;
+  attachments?: LessonAttachment[];
+  quizId?: string;
+  quizQuestionCount?: number;
+  passScore?: number;
+  isPreview?: boolean;
+  isRequired?: boolean;
 }
 
 export interface CourseTree {
@@ -208,6 +292,8 @@ export const useUpdateCourse = (courseId: string) =>
       summary?: string;
       /** Empty string clears the cover; absent leaves it alone. */
       imageUrl?: string;
+      /** Empty list makes the course free; refused once published. */
+      prices?: Price[];
     },
     Course
   >(`/learning/catalog/courses/${courseId}`, {
@@ -286,10 +372,7 @@ export const useAddModule = (courseId: string) =>
   );
 
 export const useUpdateModule = (courseId: string) =>
-  useApi.mutation<
-    { moduleId: string; title?: string; summary?: string; exerciseId?: string },
-    CourseTreeModule
-  >((v) => `/learning/catalog/modules/${v.moduleId}`, {
+  useApi.mutation<ModuleInput, CourseTreeModule>((v) => `/learning/catalog/modules/${v.moduleId}`, {
     method: "PATCH",
     invalidates: [courseTreeKey(courseId)],
   });
@@ -315,7 +398,13 @@ export const useReorderModules = (courseId: string) =>
 
 export const useAddLesson = (courseId: string) =>
   useApi.mutation<
-    { moduleId: string; kind: LessonKind; title: string; body: string; position: number },
+    LessonFields & {
+      moduleId: string;
+      kind: LessonKind;
+      title: string;
+      body: string;
+      position: number;
+    },
     Lesson
   >((v) => `/learning/catalog/modules/${v.moduleId}/lessons`, {
     invalidates: [courseTreeKey(courseId)],
@@ -323,7 +412,7 @@ export const useAddLesson = (courseId: string) =>
   });
 
 export const useUpdateLesson = (courseId: string) =>
-  useApi.mutation<{ lessonId: string; title?: string; body?: string; kind?: LessonKind }, Lesson>(
+  useApi.mutation<LessonFields & { lessonId: string }, Lesson>(
     (v) => `/learning/catalog/lessons/${v.lessonId}`,
     { method: "PATCH", invalidates: [courseTreeKey(courseId)] },
   );

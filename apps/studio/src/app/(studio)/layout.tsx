@@ -36,14 +36,14 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
   return (
     <AppShell
       nav={CREATOR_NAV}
-      homeHref="/courses"
+      homeHref="/dashboard"
       product="Studio"
       primaryAction={{
         label: "New course",
         icon: Plus,
         wrap: (button) => <CreateCourseDialog trigger={button} />,
       }}
-      overviewPaths={["/courses"]}
+      overviewPaths={["/dashboard"]}
       greeting={{ title: "Studio", subtitle: "Author courses, quizzes and exercises" }}
       searchPlaceholder="Search studio…"
       user={{

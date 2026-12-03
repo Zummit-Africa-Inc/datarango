@@ -1,6 +1,15 @@
 "use client";
 
-import { BookOpen, CalendarDays, Coins, FileQuestion, Layers, Play, Sparkles } from "lucide-react";
+import {
+  BookOpen,
+  CalendarDays,
+  Coins,
+  CreditCard,
+  FileQuestion,
+  Layers,
+  Play,
+  Sparkles,
+} from "lucide-react";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -28,10 +37,12 @@ import {
 } from "@datarango/ui";
 
 import { CourseCard } from "@/components/learning/course-card";
+import { CreatorStrip, FavoriteButton } from "@/components/learning/creator";
 import { Discussions } from "@/components/learning/discussions";
 import { Overview, useResumeLesson } from "@/components/learning/overview";
 import { Resources } from "@/components/learning/resources";
 import { Syllabus } from "@/components/learning/syllabus";
+import { useBuyCourse } from "@/hooks/creators";
 import { useCoursePrice, useRedeemCourse, useWalletBalance } from "@/hooks/economy";
 import {
   useCourseProgress,
@@ -105,14 +116,18 @@ export default function CourseDetailPage() {
           {tree.course.summary && (
             <p className="text-foreground-muted mt-2 text-base">{tree.course.summary}</p>
           )}
-          <ul className="text-foreground-muted mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <ul className="text-foreground-muted mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             {meta.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-1.5">
                 <Icon aria-hidden="true" className="size-4" />
                 {label}
               </li>
             ))}
+            <li>
+              <FavoriteButton courseId={courseId} />
+            </li>
           </ul>
+          <CreatorStrip creatorId={tree.course.creatorId} />
         </div>
       </header>
 
@@ -216,15 +231,19 @@ const StudyCard = ({
 };
 
 /**
- * Not-enrolled rail (§6.4). Free → enrol. A token price → unlock with tokens,
- * confirmed first because it spends the learner's balance. A money price alone
- * → shown, but there is no checkout yet, so nothing pretends to sell it.
+ * Not-enrolled rail (§6.4). Free → enrol. Paid → buy with cash or unlock with
+ * tokens; both are confirmed first because both spend something, and either
+ * one enrolls the learner.
  */
 const PurchaseCard = ({ courseId, tree }: { courseId: string; tree: CourseTree }) => {
   const prices = parsePrices(tree.course.pricesJson);
   const pricing = prices ? pricingFromPrices(prices) : null;
   const { data: tokenPrice } = useCoursePrice(courseId);
   const tokens = tokenPrice?.price?.enabled ? tokenPrice.price.tokenPrice : undefined;
+  const cash =
+    tokenPrice?.price?.enabled && tokenPrice.price.amountMinor && tokenPrice.price.currency
+      ? { amountMinor: tokenPrice.price.amountMinor, currency: tokenPrice.price.currency }
+      : null;
   const enroll = useEnroll(courseId);
 
   // Free wins over a token price: the server enrols a free course without an entitlement.
@@ -254,12 +273,21 @@ const PurchaseCard = ({ courseId, tree }: { courseId: string; tree: CourseTree }
         >
           {enroll.isPending ? "Enrolling…" : "Start for free"}
         </Button>
-      ) : tokens !== undefined ? (
-        <UnlockWithTokens courseId={courseId} title={tree.course.title} tokens={tokens} />
+      ) : cash || tokens !== undefined ? (
+        <div className="space-y-2">
+          {cash && <BuyWithCash courseId={courseId} title={tree.course.title} {...cash} />}
+          {tokens !== undefined && (
+            <UnlockWithTokens
+              courseId={courseId}
+              title={tree.course.title}
+              tokens={tokens}
+              secondary={!!cash}
+            />
+          )}
+        </div>
       ) : (
         <p className="text-foreground-muted bg-muted/60 rounded-md p-3 text-sm">
-          Card payments aren&apos;t available yet. This course will open for purchase when checkout
-          launches.
+          This course isn&apos;t on sale right now.
         </p>
       )}
 
@@ -278,14 +306,77 @@ const PurchaseCard = ({ courseId, tree }: { courseId: string; tree: CourseTree }
   );
 };
 
+const SYMBOL: Record<string, string> = { NGN: "₦", USD: "$" };
+
+const formatCash = (amountMinor: number, currency: string) =>
+  `${SYMBOL[currency] ?? `${currency} `}${(amountMinor / 100).toLocaleString("en-GB", {
+    minimumFractionDigits: amountMinor % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+
+/** Buy with cash: charged through the payment provider, then enrolled straight away. */
+const BuyWithCash = ({
+  courseId,
+  title,
+  amountMinor,
+  currency,
+}: {
+  courseId: string;
+  title: string;
+  amountMinor: number;
+  currency: string;
+}) => {
+  const [open, setOpen] = useState(false);
+  const buy = useBuyCourse(courseId);
+  const price = formatCash(amountMinor, currency);
+
+  return (
+    <>
+      <Button size="lg" className="w-full" onClick={() => setOpen(true)}>
+        <CreditCard className="size-4" />
+        Buy for {price}
+      </Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Buy {title}?</DialogTitle>
+            <DialogDescription>
+              You&apos;ll be charged {price}, and the course opens for you as soon as the payment
+              goes through.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button
+              disabled={buy.isPending}
+              onClick={() =>
+                buy.mutate(
+                  { courseId, forOrganization: false },
+                  { onSuccess: () => setOpen(false) },
+                )
+              }
+            >
+              {buy.isPending ? "Paying…" : `Pay ${price}`}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};
+
 const UnlockWithTokens = ({
   courseId,
   title,
   tokens,
+  secondary,
 }: {
   courseId: string;
   title: string;
   tokens: number;
+  secondary?: boolean;
 }) => {
   const [open, setOpen] = useState(false);
   const { data: wallet } = useWalletBalance();
@@ -295,9 +386,15 @@ const UnlockWithTokens = ({
 
   return (
     <>
-      <Button size="lg" className="w-full" onClick={() => setOpen(true)} disabled={!wallet}>
+      <Button
+        size="lg"
+        variant={secondary ? "outline" : "default"}
+        className="w-full"
+        onClick={() => setOpen(true)}
+        disabled={!wallet}
+      >
         <Coins className="size-4" />
-        Unlock for {tokens.toLocaleString("en-GB")} tokens
+        {secondary ? "Or pay" : "Unlock for"} {tokens.toLocaleString("en-GB")} tokens
       </Button>
       {wallet && short && (
         <p className="text-foreground-muted text-xs">
