@@ -6,10 +6,14 @@ import { PageLayout, TabList, TabPanel, ThemeSelect } from "@datarango/ui";
 
 import { EmailStatus } from "@/components/settings/email-status";
 import { MfaSection } from "@/components/settings/mfa-section";
+import { PasswordSection } from "@/components/settings/password-section";
+import { ProfileForm } from "@/components/settings/profile-form";
+import { SessionsSection } from "@/components/settings/sessions-section";
 import { NotificationInbox } from "@/components/settings/notification-inbox";
 import { NotificationPreferences } from "@/components/settings/notification-preferences";
 
 const TABS = [
+  { label: "Profile", value: "profile" },
   { label: "Account", value: "account" },
   { label: "Appearance", value: "appearance" },
   { label: "Security", value: "security" },
@@ -18,7 +22,7 @@ const TABS = [
 ];
 
 export default function SettingsPage() {
-  const [activeTab, setActiveTab] = useState("account");
+  const [activeTab, setActiveTab] = useState("profile");
 
   // ?tab=notifications is where every email's unsubscribe link lands. Read
   // after mount rather than with useSearchParams, which would need a Suspense
@@ -29,7 +33,7 @@ export default function SettingsPage() {
   }, []);
 
   return (
-    <PageLayout title="Settings" subtitle="Manage your account and security.">
+    <PageLayout title="Settings" subtitle="Manage your profile, account and security.">
       <div className="space-y-6">
         <TabList activeTab={activeTab} onTabChange={setActiveTab} tabs={TABS} />
         <div>
@@ -39,8 +43,14 @@ export default function SettingsPage() {
             build stayed green — MFA enrolment in particular. ESLint's
             unused-export finding is what surfaced it.
           */}
+          <TabPanel selected={activeTab} value="profile">
+            <ProfileForm />
+          </TabPanel>
           <TabPanel selected={activeTab} value="account">
-            <EmailStatus />
+            <div className="space-y-6">
+              <EmailStatus />
+              <SessionsSection />
+            </div>
           </TabPanel>
           <TabPanel selected={activeTab} value="appearance">
             <section className="border-hairline rounded-xs border p-5">
@@ -52,7 +62,10 @@ export default function SettingsPage() {
             </section>
           </TabPanel>
           <TabPanel selected={activeTab} value="security">
-            <MfaSection />
+            <div className="space-y-6">
+              <PasswordSection />
+              <MfaSection />
+            </div>
           </TabPanel>
           <TabPanel selected={activeTab} value="billing">
             {/* No billing backend exists — economy's billing module has no
