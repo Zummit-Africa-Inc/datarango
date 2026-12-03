@@ -34,9 +34,29 @@ export interface CoursePrice {
   id: string;
   courseId: string;
   tokenPrice: number;
+  /** Set when the creator priced in cash; the token price is derived from it. */
+  currency: string | null;
+  amountMinor: number | null;
   enabled: boolean;
   updatedAt: string;
 }
+
+/** Minor units of each currency that one token is worth (NGN 500 = ₦5). */
+export const useTokenRates = () =>
+  useApi.query<{ rates: Record<string, number> }>(["token-rates"], "/economy/prices/rates", {
+    orgScoped: false,
+    staleTime: 60 * 60 * 1000,
+  });
+
+/** Tokens for a cash price, rounded up like the server does. */
+export const tokensFor = (
+  amountMinor: number,
+  currency: string,
+  rates?: Record<string, number>,
+) => {
+  const rate = rates?.[currency.toUpperCase()];
+  return rate && rate > 0 ? Math.ceil(amountMinor / rate) : null;
+};
 
 /**
  * What this quiz pays. `rule: null` means it pays nothing, which is a real
@@ -85,11 +105,11 @@ export const useCoursePrice = (courseId: string) =>
   );
 
 export const useUpsertCoursePrice = (courseId: string) =>
-  useApi.mutation<{ tokenPrice: number; enabled: boolean }, { price: CoursePrice }>(
-    `/economy/prices/${courseId}`,
-    {
-      method: "PUT",
-      invalidates: [["course-price", courseId]],
-      toast: { success: "Price saved." },
-    },
-  );
+  useApi.mutation<
+    { tokenPrice?: number; currency?: string; amountMinor?: number; enabled: boolean },
+    { price: CoursePrice }
+  >(`/economy/prices/${courseId}`, {
+    method: "PUT",
+    invalidates: [["course-price", courseId], ["catalog-courses"]],
+    toast: { success: "Price saved." },
+  });

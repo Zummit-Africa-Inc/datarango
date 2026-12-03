@@ -12,6 +12,9 @@ const KIND_LABEL: Record<LessonKind, string> = {
   text: "Reading",
   audio: "Audio",
   quiz: "Quiz",
+  notebook: "Notebook",
+  slides: "Slides",
+  external: "External",
 };
 
 /** Lessons left in a module. Zero when progress hasn't loaded — the exercise link is harmless. */
