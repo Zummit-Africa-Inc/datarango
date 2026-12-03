@@ -131,32 +131,15 @@ export const OrgReportsPanel = ({
 
       <div className="grid gap-6 lg:grid-cols-2">
         <WidgetRenderer widget={w.flow} />
-        {w.courses && <WidgetRenderer widget={w.courses} />}
+        <WidgetRenderer widget={w.courses} />
       </div>
 
-      {reports.courses.length > 0 && <WidgetRenderer widget={w.courseTable} />}
+      <WidgetRenderer widget={w.courseTable} />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {reports.stalled.length > 0 ? (
-          <WidgetRenderer widget={w.stalled} />
-        ) : (
-          <EmptyCard title="Stalled">Nobody in progress has gone quiet for 14 days.</EmptyCard>
-        )}
-        {reports.topLearners.length > 0 ? (
-          <WidgetRenderer widget={w.topLearners} />
-        ) : (
-          <EmptyCard title="Most active (30 days)">
-            No lessons completed in the last 30 days.
-          </EmptyCard>
-        )}
+        <WidgetRenderer widget={w.stalled} />
+        <WidgetRenderer widget={w.topLearners} />
       </div>
     </div>
   );
 };
-
-const EmptyCard = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="border-hairline bg-card rounded-xs border px-4 py-6 text-sm">
-    <p className="text-ink font-medium">{title}</p>
-    <p className="text-muted-foreground mt-1">{children}</p>
-  </div>
-);

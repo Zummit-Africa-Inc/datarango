@@ -126,66 +126,87 @@ function ChartPlot({ widget }: { widget: ChartWidget }) {
     return row;
   });
 
+  const empty = series.every((s) => s.data.every((v) => !v));
+  const isPie = widget.chartType === "pie" || widget.chartType === "donut";
+
   return (
-    <ChartContainer config={config} className="aspect-auto h-64 w-full">
-      {widget.chartType === "bar" ? (
-        <BarChart data={rows}>
-          <CartesianGrid vertical={false} />
-          <XAxis dataKey="label" tickLine={false} axisLine={false} />
-          <ChartTooltip content={<ChartTooltipContent />} />
-          {series.map((s, i) => (
-            <Bar
-              key={s.name}
-              dataKey={s.name}
-              fill={seriesColor(s, i)}
-              radius={4}
-              shape={(props: BarShapeProps) => (
-                <Rectangle
-                  {...props}
-                  fill={widget.data.colors?.[String(props.payload?.label)] ?? props.fill}
-                />
-              )}
+    <div className="relative">
+      <ChartContainer config={config} className="aspect-auto h-64 w-full">
+        {isPie && empty ? (
+          // Nothing to slice: a muted ring keeps the chart's shape instead of a blank card.
+          <PieChart>
+            <Pie
+              data={[{ label: "none", value: 1, fill: "var(--chart-muted)" }]}
+              dataKey="value"
+              nameKey="label"
+              innerRadius={widget.chartType === "donut" ? 75 : 0}
+              isAnimationActive={false}
             />
-          ))}
-        </BarChart>
-      ) : widget.chartType === "area" ? (
-        <AreaChart data={rows}>
-          <CartesianGrid vertical={false} />
-          <XAxis dataKey="label" tickLine={false} axisLine={false} />
-          <ChartTooltip content={<ChartTooltipContent />} />
-          {series.map((s, i) => (
-            <Area
-              key={s.name}
-              dataKey={s.name}
-              fill={seriesColor(s, i)}
-              stroke={seriesColor(s, i)}
+          </PieChart>
+        ) : widget.chartType === "bar" ? (
+          <BarChart data={rows}>
+            <CartesianGrid vertical={false} />
+            <XAxis dataKey="label" tickLine={false} axisLine={false} />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            {series.map((s, i) => (
+              <Bar
+                key={s.name}
+                dataKey={s.name}
+                fill={seriesColor(s, i)}
+                radius={4}
+                shape={(props: BarShapeProps) => (
+                  <Rectangle
+                    {...props}
+                    fill={widget.data.colors?.[String(props.payload?.label)] ?? props.fill}
+                  />
+                )}
+              />
+            ))}
+          </BarChart>
+        ) : widget.chartType === "area" ? (
+          <AreaChart data={rows}>
+            <CartesianGrid vertical={false} />
+            <XAxis dataKey="label" tickLine={false} axisLine={false} />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            {series.map((s, i) => (
+              <Area
+                key={s.name}
+                dataKey={s.name}
+                fill={seriesColor(s, i)}
+                stroke={seriesColor(s, i)}
+              />
+            ))}
+          </AreaChart>
+        ) : widget.chartType === "pie" || widget.chartType === "donut" ? (
+          <PieChart>
+            <ChartTooltip content={<ChartTooltipContent nameKey="label" hideLabel />} />
+            <Pie
+              data={rows.map((row, i) => ({
+                ...row,
+                fill: labelColor(widget, String(row.label), i),
+              }))}
+              dataKey={series[0]?.name ?? "value"}
+              nameKey="label"
+              innerRadius={widget.chartType === "donut" ? 75 : 0}
             />
-          ))}
-        </AreaChart>
-      ) : widget.chartType === "pie" || widget.chartType === "donut" ? (
-        <PieChart>
-          <ChartTooltip content={<ChartTooltipContent nameKey="label" hideLabel />} />
-          <Pie
-            data={rows.map((row, i) => ({
-              ...row,
-              fill: labelColor(widget, String(row.label), i),
-            }))}
-            dataKey={series[0]?.name ?? "value"}
-            nameKey="label"
-            innerRadius={widget.chartType === "donut" ? 75 : 0}
-          />
-        </PieChart>
-      ) : (
-        <LineChart data={rows}>
-          <CartesianGrid vertical={false} />
-          <XAxis dataKey="label" tickLine={false} axisLine={false} />
-          <ChartTooltip content={<ChartTooltipContent />} />
-          {series.map((s, i) => (
-            <Line key={s.name} dataKey={s.name} stroke={seriesColor(s, i)} dot={false} />
-          ))}
-        </LineChart>
+          </PieChart>
+        ) : (
+          <LineChart data={rows}>
+            <CartesianGrid vertical={false} />
+            <XAxis dataKey="label" tickLine={false} axisLine={false} />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            {series.map((s, i) => (
+              <Line key={s.name} dataKey={s.name} stroke={seriesColor(s, i)} dot={false} />
+            ))}
+          </LineChart>
+        )}
+      </ChartContainer>
+      {empty && widget.emptyMessage && (
+        <p className="text-muted-foreground pointer-events-none absolute inset-x-6 top-1/2 -translate-y-1/2 text-center text-xs">
+          {widget.emptyMessage}
+        </p>
       )}
-    </ChartContainer>
+    </div>
   );
 }
 
@@ -200,6 +221,16 @@ function TableBodyWidget({ widget }: { widget: TableWidget }) {
         </TableRow>
       </TableHeader>
       <TableBody>
+        {widget.rows.length === 0 && (
+          <TableRow>
+            <TableCell
+              colSpan={widget.columns.length}
+              className="text-muted-foreground py-6 text-center text-xs whitespace-normal"
+            >
+              {widget.emptyMessage ?? "Nothing here yet."}
+            </TableCell>
+          </TableRow>
+        )}
         {widget.rows.map((row, i) => (
           <TableRow key={i}>
             {widget.columns.map((col) => (

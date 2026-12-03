@@ -1,6 +1,11 @@
 interface WidgetBase {
   id: string;
   name: string;
+  /**
+   * Said over a chart whose values are all zero, or in a table with no rows,
+   * so an empty widget still tells the reader what will appear there.
+   */
+  emptyMessage?: string;
 }
 
 export interface StatisticsWidget extends WidgetBase {

@@ -179,22 +179,24 @@ export default function OverviewPage() {
             </>
           }
         />
-      ) : overview && overview.assignments === 0 ? (
-        <Notice
-          icon={<BookOpen className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-          title="Nothing assigned yet"
-          body={
-            <>
-              Charts fill in once members are learning.{" "}
-              <Link href="/assignments/new" className="text-ink underline underline-offset-2">
-                Assign a course
-              </Link>{" "}
-              to get started.
-            </>
-          }
-        />
       ) : (
         <>
+          {/* The charts still render below at zero, so it's clear what will fill in. */}
+          {overview && overview.assignments === 0 && (
+            <Notice
+              icon={<BookOpen className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
+              title="Nothing assigned yet"
+              body={
+                <>
+                  Charts fill in once members are learning.{" "}
+                  <Link href="/assignments/new" className="text-ink underline underline-offset-2">
+                    Assign a course
+                  </Link>{" "}
+                  to get started.
+                </>
+              }
+            />
+          )}
           {charts ? (
             <>
               <div className={`grid gap-6 ${seatWidget ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
@@ -208,7 +210,7 @@ export default function OverviewPage() {
                 <WidgetRenderer widget={charts.weekdays} />
               </div>
               <div className="grid gap-6 lg:grid-cols-2">
-                {charts.courses && <WidgetRenderer widget={charts.courses} />}
+                <WidgetRenderer widget={charts.courses} />
                 {recentWidget && <WidgetRenderer widget={recentWidget} />}
               </div>
               {(reports!.stalled.length > 0 || reports!.topLearners.length > 0) && (

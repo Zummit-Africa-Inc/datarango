@@ -106,13 +106,13 @@ export default function ProgressPage() {
       title="Reports"
       subtitle="How your members are doing on the courses this organization assigned."
     >
-      {activeOrgId && assignedCourses.length > 0 && (
-        <OrgReportsPanel orgId={activeOrgId} members={byUserId} />
-      )}
+      {/*
+        Always shown: with nothing assigned the charts sit at zero, which tells
+        a new organization what this page will report once members are learning.
+      */}
+      {activeOrgId && <OrgReportsPanel orgId={activeOrgId} members={byUserId} />}
 
-      {assignedCourses.length > 0 && (
-        <h2 className="font-heading text-ink pt-4 text-lg">By course</h2>
-      )}
+      <h2 className="font-heading text-ink pt-4 text-lg">By course</h2>
 
       {assignmentsLoading ? (
         <Skeleton skeleton="table" rows={3} columns={2} />
