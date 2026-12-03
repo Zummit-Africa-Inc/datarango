@@ -1,6 +1,15 @@
 "use client";
 
 import { useApi } from "@datarango/api";
+import {
+  ORG_NAME_MAX,
+  ORG_NAME_MIN,
+  normalizeOrgName,
+  orgNameKey,
+  orgNameStatus,
+  useDebounce,
+  type OrgNameCheck,
+} from "@datarango/ui";
 
 /** One org the caller belongs to (mirrors accounts' OrgSummary). */
 export interface OrgSummary {
@@ -82,6 +91,36 @@ export interface PendingInvite {
 /** The orgs the signed-in user belongs to (user-scoped — not org-scoped cache). */
 export const useMyOrgs = ({ enabled = true }: { enabled?: boolean } = {}) =>
   useApi.query<OrgSummary[]>(["orgs"], "/orgs", { orgScoped: false, enabled });
+
+/**
+ * Checks an organization name against every other org while it is typed
+ * (debounced). Names are the same when they slugify the same, so
+ * "LAGOS DATA SCHOOL" and "lagos data school" clash. `currentName` is the
+ * org's own name when renaming, which it may keep or re-case.
+ */
+export const useOrgNameCheck = (
+  name: string,
+  options: { orgId?: string; currentName?: string } = {},
+) => {
+  const debounced = useDebounce(normalizeOrgName(name), 350);
+  const skip =
+    debounced.length < ORG_NAME_MIN ||
+    debounced.length > ORG_NAME_MAX ||
+    (options.currentName !== undefined &&
+      orgNameKey(options.currentName) === orgNameKey(debounced));
+  const { data, isFetching } = useApi.query<OrgNameCheck>(
+    ["org-name-check", orgNameKey(debounced), options.orgId ?? ""],
+    "/orgs/name-check",
+    { orgScoped: false, enabled: !skip, params: { name: debounced, orgId: options.orgId } },
+  );
+  return orgNameStatus({
+    name,
+    currentName: options.currentName,
+    checked: data,
+    checkedFor: data?.name ?? "",
+    loading: isFetching,
+  });
+};
 
 export const useCreateOrg = () =>
   useApi.mutation<{ name: string }, OrgSummary>("/orgs", {

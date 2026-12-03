@@ -3,9 +3,9 @@
 import { useState } from "react";
 
 import { useActiveOrg } from "@datarango/auth";
-import { Button, Input, Logo } from "@datarango/ui";
+import { Button, Input, Logo, OrgNameHint, normalizeOrgName, orgNameOk } from "@datarango/ui";
 
-import { useCreateOrg } from "@/hooks/orgs";
+import { useCreateOrg, useOrgNameCheck } from "@/hooks/orgs";
 
 /**
  * Shown when the signed-in user belongs to no organization: create the first one
@@ -15,11 +15,15 @@ export const CreateFirstOrg = () => {
   const [name, setName] = useState("");
   const { setOrgContext } = useActiveOrg();
   const createOrg = useCreateOrg();
+  const status = useOrgNameCheck(name);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim().length < 2) return;
-    createOrg.mutate({ name: name.trim() }, { onSuccess: (org) => setOrgContext(org.id) });
+    if (!orgNameOk(status)) return;
+    createOrg.mutate(
+      { name: normalizeOrgName(name) },
+      { onSuccess: (org) => setOrgContext(org.id) },
+    );
   };
 
   return (
@@ -42,13 +46,15 @@ export const CreateFirstOrg = () => {
               autoFocus
               placeholder="Acme Academy"
               value={name}
+              aria-invalid={status.state === "taken" || status.state === "invalid"}
               onChange={(e) => setName(e.target.value)}
             />
+            <OrgNameHint name={name} status={status} />
           </div>
           <Button
             className="w-full"
             type="submit"
-            disabled={createOrg.isPending || name.trim().length < 2}
+            disabled={createOrg.isPending || !orgNameOk(status)}
           >
             {createOrg.isPending ? "Creating…" : "Create organization"}
           </Button>
