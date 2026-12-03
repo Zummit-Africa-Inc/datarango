@@ -9,6 +9,8 @@ export const ORG_PERMISSIONS = [
   "org.members.view",
   "org.members.invite",
   "org.members.manage",
+  "org.members.suspend",
+  "org.members.delete",
   "org.roles.manage",
   "org.courses.assign",
   "org.courses.manage",

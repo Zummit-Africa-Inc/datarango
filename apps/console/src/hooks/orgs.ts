@@ -28,10 +28,21 @@ export interface OrgMember {
   userId: string;
   role: string;
   joinedAt: string;
+  /** Still a member (not removed). A suspended member is still active. */
   active: boolean;
+  /** Suspended: still a member, but with no access until restored. */
+  suspended: boolean;
   displayName: string | null;
   email: string | null;
+  suspendedAt?: string | null;
+  removedAt?: string | null;
+  policyAcceptedAt?: string | null;
 }
+
+export type MemberStatus = "active" | "suspended" | "removed";
+
+export const memberStatus = (member: OrgMember): MemberStatus =>
+  !member.active ? "removed" : member.suspended ? "suspended" : "active";
 
 /** How to name a member in the UI, falling back to a short id. */
 export const memberLabel = (member: OrgMember) =>
@@ -149,7 +160,9 @@ export const useDeleteRole = (orgId: string) =>
 const PERMISSION_LABELS: Record<string, string> = {
   "org.members.view": "View members",
   "org.members.invite": "Invite members",
-  "org.members.manage": "Manage members",
+  "org.members.manage": "Edit members (change role)",
+  "org.members.suspend": "Suspend and restore members",
+  "org.members.delete": "Remove members",
   "org.roles.manage": "Manage roles",
   "org.courses.assign": "Assign courses",
   "org.courses.manage": "Create and publish org courses",
@@ -284,18 +297,51 @@ export const useUpdateOrgSettings = (orgId: string) =>
     toast: { success: "Settings saved" },
   });
 
+/** One member, for their own page. Needs `org.members.view`, like the list. */
+export const useOrgMember = (orgId: string | null, userId: string | null) =>
+  useApi.query<OrgMember>(
+    ["org-member", orgId ?? "", userId ?? ""],
+    `/orgs/${orgId}/members/${userId}`,
+    {
+      enabled: !!orgId && !!userId,
+    },
+  );
+
+// Every member write refreshes the list, the member's page and their access view.
+const memberKeys = (orgId: string) => [
+  ["org-members", orgId],
+  ["org-member", orgId],
+  ["member-access", orgId],
+];
+
+/** Needs `org.members.manage`. */
 export const useChangeMemberRole = (orgId: string) =>
   useApi.mutation<{ targetUserId: string; role: string }, OrgMember>(
     (v) => `/orgs/${orgId}/members/${v.targetUserId}/role`,
-    { method: "PUT", invalidates: [["org-members", orgId]], toast: { success: "Role updated" } },
+    { method: "PUT", invalidates: memberKeys(orgId), toast: { success: "Role updated" } },
   );
 
+/** Needs `org.members.suspend`. */
+export const useSuspendMember = (orgId: string) =>
+  useApi.mutation<{ targetUserId: string }, unknown>(
+    (v) => `/orgs/${orgId}/members/${v.targetUserId}/suspend`,
+    { invalidates: memberKeys(orgId), toast: { success: "Member suspended" } },
+  );
+
+/** Needs `org.members.suspend`. */
+export const useRestoreMember = (orgId: string) =>
+  useApi.mutation<{ targetUserId: string }, unknown>(
+    (v) => `/orgs/${orgId}/members/${v.targetUserId}/restore`,
+    { invalidates: memberKeys(orgId), toast: { success: "Member restored" } },
+  );
+
+/** Needs `org.members.delete`. */
 export const useDeactivateMember = (orgId: string) =>
   useApi.mutation<{ targetUserId: string }, unknown>(
     (v) => `/orgs/${orgId}/members/${v.targetUserId}`,
     {
       method: "DELETE",
-      invalidates: [["org-members", orgId]],
+      invalidates: memberKeys(orgId),
       toast: { success: "Member removed" },
     },
   );
