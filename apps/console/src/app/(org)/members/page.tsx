@@ -1,24 +1,23 @@
 "use client";
 
-import { MailX, MoreHorizontal, Users } from "lucide-react";
+import { Ban, Eye, MailX, MoreHorizontal, Pencil, RotateCcw, Trash2, Users } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { InviteMemberDialog } from "@/components/invite-member-dialog";
 import { useActiveOrg, usePermission } from "@datarango/auth";
+import { useTabParam } from "@/hooks/use-tab-param";
+import {
+  MemberActionDialog,
+  useMemberActionDialog,
+  useMemberActions,
+} from "@/components/member-actions";
 import {
   Badge,
   Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   ListToolbar,
@@ -35,8 +34,6 @@ import {
   TabsList,
   TabsTrigger,
 } from "@datarango/ui";
-
-import { useTabParam } from "@/hooks/use-tab-param";
 import {
   Notice,
   Permission,
@@ -45,11 +42,9 @@ import {
   matches,
   roleLabel,
 } from "@/components/console-ui";
-import { InviteMemberDialog } from "@/components/invite-member-dialog";
 import {
   memberLabel,
-  useChangeMemberRole,
-  useDeactivateMember,
+  memberStatus,
   useOrgInvites,
   useOrgMembers,
   useOrgRoles,
@@ -66,7 +61,6 @@ export default function MembersPage() {
   const [tab, setTab] = useTabParam(MEMBER_TABS, "members");
   const canView = usePermission("org.members.view");
   const canInvite = usePermission("org.members.invite");
-  const canManage = usePermission("org.members.manage");
 
   const { data: members, isLoading } = useOrgMembers(canView ? activeOrgId : null);
   const { data: invites } = useOrgInvites(canView || canInvite ? activeOrgId : null);
@@ -125,12 +119,7 @@ export default function MembersPage() {
           {isLoading ? (
             <Skeleton skeleton="table" rows={6} columns={5} />
           ) : (
-            <MemberTable
-              orgId={activeOrgId}
-              members={members ?? []}
-              roles={assignable}
-              canManage={canManage}
-            />
+            <MemberTable orgId={activeOrgId} members={members ?? []} />
           )}
         </TabsContent>
         <TabsContent value="invites" className="mt-4">
@@ -143,21 +132,11 @@ export default function MembersPage() {
 
 /* --------------------------------- members -------------------------------- */
 
-const MemberTable = ({
-  orgId,
-  members,
-  roles,
-  canManage,
-}: {
-  orgId: string;
-  members: OrgMember[];
-  roles: string[];
-  canManage: boolean;
-}) => {
+const MemberTable = ({ orgId, members }: { orgId: string; members: OrgMember[] }) => {
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<string[]>([]);
-  const [status, setStatus] = useState<string[]>(["active"]);
-  const [removing, setRemoving] = useState<OrgMember | null>(null);
+  const [status, setStatus] = useState<string[]>(["active", "suspended"]);
+  const [pending, setPending] = useMemberActionDialog();
 
   const roleOptions = useMemo(
     () =>
@@ -171,7 +150,7 @@ const MemberTable = ({
     (m) =>
       matches(search, m.displayName, m.email) &&
       (roleFilter.length === 0 || roleFilter.includes(m.role)) &&
-      (status.length === 0 || status.includes(m.active ? "active" : "inactive")),
+      (status.length === 0 || status.includes(memberStatus(m))),
   );
 
   return (
@@ -192,7 +171,8 @@ const MemberTable = ({
             label: "Status",
             options: [
               { value: "active", label: "Active" },
-              { value: "inactive", label: "Removed" },
+              { value: "suspended", label: "Suspended" },
+              { value: "removed", label: "Removed" },
             ],
             value: status,
             multiple: true,
@@ -233,11 +213,8 @@ const MemberTable = ({
               {rows.map((m) => (
                 <MemberRow
                   key={m.userId}
-                  orgId={orgId}
                   member={m}
-                  roles={roles}
-                  canManage={canManage}
-                  onRemove={() => setRemoving(m)}
+                  onAction={(action) => setPending({ member: m, action })}
                 />
               ))}
             </TableBody>
@@ -248,43 +225,51 @@ const MemberTable = ({
         {rows.length} of {members.length} {members.length === 1 ? "person" : "people"}
       </p>
 
-      {removing && (
-        <RemoveDialog orgId={orgId} member={removing} onClose={() => setRemoving(null)} />
+      {pending && (
+        <MemberActionDialog
+          orgId={orgId}
+          member={pending.member}
+          action={pending.action}
+          onClose={() => setPending(null)}
+        />
       )}
     </div>
   );
 };
 
+const STATUS_BADGE = {
+  active: { tone: "success", label: "Active" },
+  suspended: { tone: "warning", label: "Suspended" },
+  removed: { tone: "neutral", label: "Removed" },
+} as const;
+
 const MemberRow = ({
-  orgId,
   member,
-  roles,
-  canManage,
-  onRemove,
+  onAction,
 }: {
-  orgId: string;
   member: OrgMember;
-  roles: string[];
-  canManage: boolean;
-  onRemove: () => void;
+  onAction: (action: "suspend" | "restore" | "delete") => void;
 }) => {
-  const changeRole = useChangeMemberRole(orgId);
-  const editable = canManage && member.role !== "owner" && member.active;
+  const can = useMemberActions(member);
+  const href = `/members/${member.userId}`;
+  const badge = STATUS_BADGE[memberStatus(member)];
 
   return (
     <TableRow>
       <TableCell>
-        <div className="flex items-center gap-3">
+        <Link href={href} className="group flex items-center gap-3">
           <span className="bg-muted text-muted-foreground grid size-8 shrink-0 place-items-center rounded-full text-xs font-medium">
             {memberLabel(member).charAt(0).toUpperCase()}
           </span>
           <span className="min-w-0">
-            <span className="text-ink block truncate font-medium">{memberLabel(member)}</span>
+            <span className="text-ink block truncate font-medium group-hover:underline">
+              {memberLabel(member)}
+            </span>
             {member.displayName && member.email && (
               <span className="text-muted-foreground block truncate text-xs">{member.email}</span>
             )}
           </span>
-        </div>
+        </Link>
       </TableCell>
       <TableCell>
         <Badge
@@ -295,15 +280,9 @@ const MemberRow = ({
         </Badge>
       </TableCell>
       <TableCell>
-        {member.active ? (
-          <Badge appearance="soft" tone="success">
-            Active
-          </Badge>
-        ) : (
-          <Badge appearance="soft" tone="neutral">
-            Removed
-          </Badge>
-        )}
+        <Badge appearance="soft" tone={badge.tone}>
+          {badge.label}
+        </Badge>
       </TableCell>
       <TableCell
         className="text-muted-foreground whitespace-nowrap"
@@ -312,77 +291,56 @@ const MemberRow = ({
         {formatRelative(member.joinedAt)}
       </TableCell>
       <TableCell className="text-right">
-        {editable && (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                size="icon-sm"
-                variant="ghost"
-                aria-label={`Actions for ${memberLabel(member)}`}
-              >
-                <MoreHorizontal className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-52">
-              <DropdownMenuLabel>Change role</DropdownMenuLabel>
-              <DropdownMenuRadioGroup
-                value={member.role}
-                onValueChange={(role) =>
-                  role !== member.role && changeRole.mutate({ targetUserId: member.userId, role })
-                }
-              >
-                {[...new Set([member.role, ...roles])].map((r) => (
-                  <DropdownMenuRadioItem key={r} value={r}>
-                    {roleLabel(r)}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onSelect={onRemove}>
-                Remove from organization
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              aria-label={`Actions for ${memberLabel(member)}`}
+            >
+              <MoreHorizontal className="size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuItem asChild>
+              <Link href={href}>
+                <Eye className="size-4" />
+                View
+              </Link>
+            </DropdownMenuItem>
+            {can.edit && (
+              <DropdownMenuItem asChild>
+                <Link href={`${href}/edit`}>
+                  <Pencil className="size-4" />
+                  Edit
+                </Link>
               </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
+            )}
+            {can.suspend && (
+              <DropdownMenuItem onSelect={() => onAction("suspend")}>
+                <Ban className="size-4" />
+                Suspend
+              </DropdownMenuItem>
+            )}
+            {can.restore && (
+              <DropdownMenuItem onSelect={() => onAction("restore")}>
+                <RotateCcw className="size-4" />
+                Restore
+              </DropdownMenuItem>
+            )}
+            {can.delete && (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="destructive" onSelect={() => onAction("delete")}>
+                  <Trash2 className="size-4" />
+                  Delete
+                </DropdownMenuItem>
+              </>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </TableCell>
     </TableRow>
-  );
-};
-
-const RemoveDialog = ({
-  orgId,
-  member,
-  onClose,
-}: {
-  orgId: string;
-  member: OrgMember;
-  onClose: () => void;
-}) => {
-  const remove = useDeactivateMember(orgId);
-  return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Remove {memberLabel(member)}?</DialogTitle>
-          <DialogDescription>
-            They lose access to this organization and its courses straight away, and their seat is
-            freed. Their own learning history stays theirs. You can invite them again later.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button
-            variant="destructive"
-            disabled={remove.isPending}
-            onClick={() => remove.mutate({ targetUserId: member.userId }, { onSuccess: onClose })}
-          >
-            {remove.isPending ? "Removing…" : "Remove"}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
   );
 };
 
