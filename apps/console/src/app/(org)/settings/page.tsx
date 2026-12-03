@@ -10,6 +10,7 @@ import { DomainsAndSso } from "@/components/org-sso-settings";
 import {
   Badge,
   Button,
+  CountrySelect,
   Input,
   PageLayout,
   Select,
@@ -264,13 +265,11 @@ const GeneralTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings 
         <Field label="Phone" htmlFor="g-phone">
           <Input id="g-phone" type="tel" {...text("phone")} />
         </Field>
-        <Field label="Country" htmlFor="g-country" hint="Two-letter code, for example NG or GB.">
-          <Input
+        <Field label="Country" htmlFor="g-country">
+          <CountrySelect
             id="g-country"
-            maxLength={2}
-            className="uppercase"
-            value={d.country ?? ""}
-            onChange={(e) => s.set("country", blank(e.target.value.toUpperCase()))}
+            value={d.country}
+            onChange={(iso2) => s.set("country", iso2)}
           />
         </Field>
         <Field label="Tax ID" htmlFor="g-tax">
