@@ -24,7 +24,7 @@ const Page = () => (
     <Suspense fallback={<Loader />}>
       <SignInForm
         apiUrl={API_URL}
-        fallbackReturnTo="/courses"
+        fallbackReturnTo="/dashboard"
         footer={
           <>
             No account yet?{" "}

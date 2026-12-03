@@ -75,6 +75,9 @@ export interface CoursePrice {
   id: string;
   courseId: string;
   tokenPrice: number;
+  /** The cash price the token price was worked out from, when the creator set one. */
+  currency: string | null;
+  amountMinor: number | null;
   enabled: boolean;
   updatedAt: string;
 }

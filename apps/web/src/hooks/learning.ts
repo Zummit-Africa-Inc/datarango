@@ -15,7 +15,7 @@ import { getApi, useApi } from "@datarango/api";
  */
 
 export type CourseStatus = "draft" | "review" | "published" | "archived";
-export type LessonKind = "video" | "text" | "audio" | "quiz";
+export type LessonKind = "video" | "text" | "audio" | "quiz" | "notebook" | "slides" | "external";
 export type EnrollmentSource = "free" | "subscription" | "seat" | "payAsYouGo" | "token";
 
 export interface Course {
@@ -56,6 +56,25 @@ export interface Lesson {
   title: string;
   body: string;
   muxPlaybackId: string | null;
+  videoUrl?: string | null;
+  audioUrl?: string | null;
+  /** Where linked media lives: upload, youtube, vimeo, loom, wistia, soundcloud, spotify, apple_podcasts, direct. */
+  mediaPlatform?: string | null;
+  notebookTemplateId?: string | null;
+  slidesUrl?: string | null;
+  externalUrl?: string | null;
+  transcript?: string | null;
+  attachments?: {
+    id: string;
+    name: string;
+    url: string | null;
+    mimeType: string;
+    sizeBytes: number;
+  }[];
+  quizId?: string | null;
+  isPreview?: boolean;
+  isRequired?: boolean;
+  durationSeconds?: number;
 }
 
 export interface CourseTreeModule {

@@ -71,6 +71,7 @@ export const LEARNER_NAV: NavGroup[] = [
             href: "/dashboard/my-courses",
             keywords: ["enrolled", "progress"],
           },
+          { label: "Favorites", href: "/dashboard/favorites", keywords: ["saved", "wishlist"] },
           { label: "Certificates", href: "/dashboard/certificates" },
         ],
       },
@@ -118,6 +119,12 @@ export const CREATOR_NAV: NavGroup[] = [
   {
     items: [
       {
+        label: "Dashboard",
+        href: "/dashboard",
+        icon: LayoutDashboard,
+        keywords: ["analytics", "earnings", "stats"],
+      },
+      {
         label: "Content",
         href: "/content",
         icon: Layers,
@@ -129,7 +136,12 @@ export const CREATOR_NAV: NavGroup[] = [
         ],
       },
       { label: "Grading", href: "/grading", icon: ClipboardCheck, keywords: ["submissions"] },
-      { label: "Analytics", href: "/analytics", icon: BarChart3, disabled: true },
+      {
+        label: "Settings",
+        href: "/settings",
+        icon: Settings,
+        keywords: ["profile", "followers", "economy", "moderation", "password", "block"],
+      },
     ],
   },
 ];

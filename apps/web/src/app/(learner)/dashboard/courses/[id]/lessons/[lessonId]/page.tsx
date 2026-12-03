@@ -5,6 +5,7 @@ import MuxPlayer from "@mux/mux-player-react";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  AppWindow,
   ArrowLeft,
   ArrowRight,
   BookOpen,
@@ -15,8 +16,12 @@ import {
   FileQuestion,
   FileText,
   HelpCircle,
+  Link2,
   Lock,
+  NotebookPen,
+  Paperclip,
   Pause,
+  Presentation,
   Volume2,
 } from "lucide-react";
 
@@ -31,6 +36,7 @@ import {
   type Lesson,
   type ProgressSnapshot,
 } from "@/hooks/learning";
+import { embedUrl, slidesEmbedUrl } from "@/lib/media-embed";
 
 /** Course view (§7.4): the lesson in the main column, progress and curriculum in the rail. */
 export default function LessonPlayerPage() {
@@ -178,6 +184,9 @@ const KIND_ICON = {
   audio: Volume2,
   quiz: HelpCircle,
   text: FileText,
+  notebook: NotebookPen,
+  slides: Presentation,
+  external: AppWindow,
 } as const;
 
 /**
@@ -446,14 +455,26 @@ const LessonBody = ({
   if (lesson.kind === "quiz") {
     return (
       <QuizRunner
-        // The lesson body holds the quiz id for a quiz lesson.
-        quizId={lesson.body.trim()}
+        // Older quiz lessons kept the quiz id in the body.
+        quizId={lesson.quizId ?? lesson.body.trim()}
         context="lesson"
         courseId={courseId}
         courseVersionId={courseVersionId}
         lessonId={lesson.id}
       />
     );
+  }
+
+  if (
+    (lesson.kind === "video" || lesson.kind === "audio") &&
+    lesson.mediaPlatform &&
+    lesson.mediaPlatform !== "upload"
+  ) {
+    return <LinkedMedia lesson={lesson} />;
+  }
+
+  if (lesson.kind === "slides" || lesson.kind === "external" || lesson.kind === "notebook") {
+    return <ResourceLesson lesson={lesson} />;
   }
 
   if (lesson.kind === "video" || lesson.kind === "audio") {
@@ -501,18 +522,203 @@ const LessonBody = ({
             {lesson.body}
           </Markdown>
         )}
+        <Extras lesson={lesson} />
       </div>
     );
   }
 
   return (
-    <article className="border-border bg-card rounded-lg border p-6 sm:p-8">
-      {lesson.body ? (
-        // Creator bodies are untrusted input; Markdown has no raw-HTML pass.
-        <Markdown>{lesson.body}</Markdown>
+    <div className="space-y-4">
+      <article className="border-border bg-card rounded-lg border p-6 sm:p-8">
+        {lesson.body ? (
+          // Creator bodies are untrusted input; Markdown has no raw-HTML pass.
+          <Markdown>{lesson.body}</Markdown>
+        ) : (
+          <p className="text-foreground-muted text-sm">This lesson has no content yet.</p>
+        )}
+      </article>
+      <Extras lesson={lesson} />
+    </div>
+  );
+};
+
+/** A video or audio lesson hosted elsewhere, in that platform's player. */
+const LinkedMedia = ({ lesson }: { lesson: Lesson }) => {
+  const url = (lesson.kind === "audio" ? lesson.audioUrl : lesson.videoUrl) ?? "";
+  const platform = lesson.mediaPlatform ?? "direct";
+  const embed = embedUrl(platform, url);
+  const isVideo = lesson.kind === "video";
+
+  return (
+    <div className="space-y-4">
+      {!url ? (
+        <EmptyState
+          icon={isVideo ? Clapperboard : Volume2}
+          title={`${isVideo ? "Video" : "Audio"} isn't available yet`}
+          hint="The creator hasn't added the link."
+        />
+      ) : embed ? (
+        <div
+          className={cn(
+            "border-border overflow-hidden rounded-lg border bg-black",
+            isVideo ? "aspect-video" : platform === "spotify" ? "h-[232px]" : "h-44",
+          )}
+        >
+          <iframe
+            src={embed}
+            title={lesson.title}
+            className="size-full"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            loading="lazy"
+          />
+        </div>
+      ) : isVideo ? (
+        <video
+          src={url}
+          controls
+          preload="metadata"
+          className="border-border aspect-video w-full rounded-lg border bg-black"
+        />
       ) : (
-        <p className="text-foreground-muted text-sm">This lesson has no content yet.</p>
+        <audio src={url} controls preload="metadata" className="w-full" />
       )}
-    </article>
+      {lesson.body && (
+        <Markdown className="text-foreground-muted max-w-prose text-sm leading-relaxed">
+          {lesson.body}
+        </Markdown>
+      )}
+      <Extras lesson={lesson} />
+    </div>
+  );
+};
+
+/** Slides inline; an external page or a notebook opened from here. */
+const ResourceLesson = ({ lesson }: { lesson: Lesson }) => {
+  const deck =
+    lesson.kind === "slides" && lesson.slidesUrl ? slidesEmbedUrl(lesson.slidesUrl) : null;
+
+  return (
+    <div className="space-y-4">
+      {lesson.kind === "slides" &&
+        (deck ? (
+          <div className="border-border aspect-video overflow-hidden rounded-lg border bg-black">
+            <iframe
+              src={deck}
+              title={lesson.title}
+              className="size-full"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        ) : (
+          <EmptyState
+            icon={Presentation}
+            title="Slides aren't available yet"
+            hint="The creator hasn't added the deck."
+          />
+        ))}
+      {lesson.kind === "external" &&
+        (lesson.externalUrl ? (
+          <section className="border-border bg-card flex flex-wrap items-center gap-4 rounded-lg border p-5">
+            <AppWindow className="text-foreground-muted size-6 shrink-0" />
+            <div className="min-w-0 flex-1">
+              <p className="text-foreground text-sm font-medium">
+                This lesson happens on another site
+              </p>
+              <p className="text-foreground-muted truncate text-xs">
+                {new URL(lesson.externalUrl).hostname}
+              </p>
+            </div>
+            <Button asChild>
+              <a href={lesson.externalUrl} target="_blank" rel="noreferrer nofollow">
+                Open
+                <Link2 className="size-4" />
+              </a>
+            </Button>
+          </section>
+        ) : (
+          <EmptyState icon={AppWindow} title="Link not added yet" />
+        ))}
+      {lesson.kind === "notebook" && (
+        <section className="border-border bg-card flex flex-wrap items-center gap-4 rounded-lg border p-5">
+          <NotebookPen className="text-foreground-muted size-6 shrink-0" />
+          <div className="min-w-0 flex-1">
+            <p className="text-foreground text-sm font-medium">Hands-on notebook</p>
+            <p className="text-foreground-muted text-xs">
+              Work through it in your notebook workspace, then come back and mark it done.
+            </p>
+          </div>
+          <Button asChild>
+            <Link
+              href={
+                lesson.notebookTemplateId
+                  ? `/dashboard/notebooks?template=${lesson.notebookTemplateId}`
+                  : "/dashboard/notebooks"
+              }
+            >
+              Open notebooks
+            </Link>
+          </Button>
+        </section>
+      )}
+      {lesson.body && (
+        <article className="border-border bg-card rounded-lg border p-6 sm:p-8">
+          <Markdown>{lesson.body}</Markdown>
+        </article>
+      )}
+      <Extras lesson={lesson} />
+    </div>
+  );
+};
+
+/** Transcript and attachments, wherever the lesson has them. */
+const Extras = ({ lesson }: { lesson: Lesson }) => {
+  const links = (lesson.attachments ?? []).filter((a) => a.url);
+  const files = (lesson.attachments ?? []).filter((a) => !a.url);
+  if (!lesson.transcript && links.length === 0 && files.length === 0) return null;
+
+  return (
+    <div className="space-y-4">
+      {(links.length > 0 || files.length > 0) && (
+        <section className="border-border bg-card space-y-2 rounded-lg border p-4">
+          <h2 className="text-foreground flex items-center gap-2 text-sm font-semibold">
+            <Paperclip className="size-4" />
+            Resources
+          </h2>
+          <ul className="space-y-1.5 text-sm">
+            {links.map((a) => (
+              <li key={a.id}>
+                <a
+                  href={a.url!}
+                  target="_blank"
+                  rel="noreferrer nofollow"
+                  className="text-primary inline-flex items-center gap-1.5 underline-offset-2 hover:underline"
+                >
+                  <Link2 className="size-3.5" />
+                  {a.name}
+                </a>
+              </li>
+            ))}
+            {files.map((a) => (
+              <li key={a.id} className="text-foreground-muted inline-flex items-center gap-1.5">
+                <FileText className="size-3.5" />
+                {a.name}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {lesson.transcript && (
+        <details className="border-border bg-card rounded-lg border p-4">
+          <summary className="text-foreground cursor-pointer text-sm font-semibold">
+            Transcript
+          </summary>
+          <p className="text-foreground-muted mt-3 text-sm leading-relaxed whitespace-pre-line">
+            {lesson.transcript}
+          </p>
+        </details>
+      )}
+    </div>
   );
 };

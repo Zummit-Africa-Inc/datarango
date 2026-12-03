@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { Plus, X } from "lucide-react";
 
-import { Button, Input, Label, Markdown, Textarea } from "@datarango/ui";
+import { Button, Input, Label } from "@datarango/ui";
+
+import { MarkdownEditor } from "@/components/markdown-editor";
 
 import { useUpdateCourseOverview, type Course } from "@/hooks/catalog";
 
@@ -35,7 +37,6 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
   const [outcomes, setOutcomes] = useState<string[]>(course.learningOutcomes);
   const [prerequisites, setPrerequisites] = useState<string[]>(course.prerequisites);
   const [audience, setAudience] = useState(course.targetAudience ?? "");
-  const [mode, setMode] = useState<"write" | "preview">("write");
 
   // The tree refetches after every mutation, so a change made elsewhere (or a
   // server-side normalisation, like blank entries being dropped) has to win.
@@ -74,51 +75,20 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
   };
 
   return (
-    <form onSubmit={submit} className="border-hairline bg-card space-y-6 rounded-xs border p-4">
-      <div>
-        <div className="flex items-center justify-between gap-4">
-          <Label htmlFor="course-overview">Overview</Label>
-          <div className="bg-surface-strong inline-flex rounded-sm p-0.5">
-            {(["write", "preview"] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={
-                  m === mode
-                    ? "bg-card text-ink rounded-xs px-3 py-1 text-xs font-medium capitalize shadow-xs"
-                    : "text-muted-foreground hover:text-ink rounded-xs px-3 py-1 text-xs capitalize transition-colors"
-                }
-                onClick={() => setMode(m)}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
-        </div>
-        <p className="text-muted-foreground mt-1 text-xs">
-          What the course covers and who it&apos;s for, in markdown. This is the long read on the
-          course page — the summary above is the one line on a card.
+    <form onSubmit={submit} className="grid gap-x-8 gap-y-6 lg:grid-cols-2">
+      <div className="lg:col-span-2">
+        <Label htmlFor="course-overview">Overview</Label>
+        <p className="text-muted-foreground mt-1 mb-3 text-xs">
+          What the course covers and who it&apos;s for. This is the long read on the course page;
+          the summary is the one line on a card.
         </p>
-
-        {mode === "write" ? (
-          <Textarea
-            id="course-overview"
-            value={overview}
-            onChange={(e) => setOverview(e.target.value)}
-            placeholder={
-              "## What this course covers\n\nStart with the problem it solves.\n\n- how it's structured\n- what you'll build"
-            }
-            className="font-code mt-3 min-h-55 text-xs leading-relaxed"
-          />
-        ) : (
-          <div className="border-hairline bg-surface-strong/40 mt-3 max-h-70 overflow-y-auto overscroll-contain rounded-sm border p-4">
-            {overview.trim() ? (
-              <Markdown>{overview}</Markdown>
-            ) : (
-              <p className="text-muted-foreground text-sm">Nothing to preview yet.</p>
-            )}
-          </div>
-        )}
+        <MarkdownEditor
+          value={overview}
+          onChange={setOverview}
+          ariaLabel="Overview"
+          minHeight="14rem"
+          placeholder="Start with the problem the course solves, how it's structured, and what learners will build."
+        />
         <p
           className={`mt-1 text-xs ${tooLong ? "text-destructive" : "text-muted-foreground"}`}
           aria-live="polite"
@@ -147,7 +117,7 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
         onChange={setPrerequisites}
       />
 
-      <div>
+      <div className="lg:col-span-2">
         <Label htmlFor="target-audience">Who it&apos;s for</Label>
         <p className="text-muted-foreground mt-1 text-xs">
           One line naming the reader. Helps someone rule the course in or out quickly.
@@ -162,7 +132,7 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
         />
       </div>
 
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex items-center justify-end gap-3 lg:col-span-2">
         {overlong && (
           <p className="text-destructive text-xs">
             Each entry must be {MAX_ENTRY} characters or fewer.
@@ -183,7 +153,7 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
  * server drops them too, rather than rejecting the whole submission, so someone
  * who adds a row and changes their mind is not sent hunting for which one.
  */
-const BulletField = ({
+export const BulletField = ({
   id,
   label,
   hint,
@@ -191,6 +161,7 @@ const BulletField = ({
   max,
   entries,
   onChange,
+  maxEntry = MAX_ENTRY,
 }: {
   id: string;
   label: string;
@@ -199,6 +170,7 @@ const BulletField = ({
   max: number;
   entries: string[];
   onChange: (next: string[]) => void;
+  maxEntry?: number;
 }) => (
   <div>
     <div className="flex items-center justify-between gap-4">
@@ -218,7 +190,7 @@ const BulletField = ({
           <Input
             id={`${id}-${index}`}
             value={entry}
-            maxLength={MAX_ENTRY}
+            maxLength={maxEntry}
             onChange={(e) => onChange(entries.map((v, i) => (i === index ? e.target.value : v)))}
             aria-label={`${label} ${index + 1}`}
           />

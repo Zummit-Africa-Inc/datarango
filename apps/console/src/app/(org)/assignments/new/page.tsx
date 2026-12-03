@@ -25,6 +25,7 @@ import {
 } from "@datarango/ui";
 
 import { useTabParam } from "@/hooks/use-tab-param";
+import { OrgCoursePurchase } from "@/components/org-course-purchase";
 import {
   BackButton,
   FormSection,
@@ -317,6 +318,9 @@ const CourseStep = ({
             );
           })}
         </ul>
+      )}
+      {source === "catalogue" && selected && !selected.orgId && (
+        <OrgCoursePurchase courseId={selected.id} title={selected.title} />
       )}
     </FormSection>
   );

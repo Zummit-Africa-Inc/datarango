@@ -11,7 +11,13 @@ export const CoursePrice = ({ pricesJson }: { pricesJson: string }) => {
 };
 
 /** Catalogue card (§7.3): thumbnail, title, summary, then price — or "Enrolled" once the learner has access. */
-export const CourseCard = ({ course, enrolled }: { course: Course; enrolled: boolean }) => (
+export const CourseCard = ({
+  course,
+  enrolled,
+}: {
+  course: Pick<Course, "id" | "title" | "summary" | "imageUrl" | "pricesJson">;
+  enrolled: boolean;
+}) => (
   <Link
     href={`/dashboard/courses/${course.id}`}
     className="border-border bg-card hover:border-border-strong focus-visible:ring-ring group flex h-full flex-col overflow-hidden rounded-lg border transition-colors outline-none focus-visible:ring-2"
