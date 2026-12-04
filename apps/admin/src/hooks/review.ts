@@ -29,6 +29,16 @@ export interface ReviewQueueItem {
 /** Every kind the catalog stores. Keep in step with learning's `LessonKind`. */
 export type LessonKind = "text" | "video" | "audio" | "quiz" | "notebook" | "slides" | "external";
 
+export interface ReviewAttachment {
+  id: string;
+  name: string;
+  /** Null for an upload to the media library; the address for a link. */
+  url: string | null;
+  mimeType: string;
+  sizeBytes: number;
+}
+
+/** A lesson row as the creator saved it. */
 export interface ReviewLesson {
   id: string;
   moduleId: string;
@@ -41,10 +51,19 @@ export interface ReviewLesson {
   mediaPlatform?: string | null;
   videoUrl?: string | null;
   audioUrl?: string | null;
+  mediaDurationSeconds?: number | null;
   slidesUrl?: string | null;
+  slideCount?: number | null;
   externalUrl?: string | null;
   notebookTemplateId?: string | null;
   quizId?: string | null;
+  quizQuestionCount?: number | null;
+  passScore?: number | null;
+  transcript?: string | null;
+  attachments?: ReviewAttachment[];
+  isPreview?: boolean;
+  isRequired?: boolean;
+  durationSeconds?: number;
 }
 
 export interface ReviewModule {
@@ -52,7 +71,17 @@ export interface ReviewModule {
   position: number;
   title: string;
   summary: string;
+  description?: string | null;
+  objectives?: string[];
+  prerequisiteModuleIds?: string[];
+  isPreview?: boolean;
+  unlockAfterDays?: number | null;
+  requireAllRequiredItems?: boolean;
   exerciseId: string | null;
+  exercisePassScore?: number | null;
+  exerciseMaxAttempts?: number | null;
+  rewardTokens?: number | null;
+  durationSeconds?: number;
   lessons: ReviewLesson[];
 }
 
@@ -64,9 +93,26 @@ export interface ReviewCourseTree {
     summary: string;
     status: string;
     creatorId: string;
+    orgId?: string | null;
+    imageUrl?: string | null;
+    overview?: string | null;
+    learningOutcomes?: string[];
+    prerequisites?: string[];
+    targetAudience?: string | null;
+    pricesJson?: string;
+    updatedAt?: string;
   };
   version: { id: string; moduleCount: number } | null;
   modules: ReviewModule[];
+}
+
+/** The token side of a course's price, from the wallet (null when it has none). */
+export interface ReviewCoursePrice {
+  courseId: string;
+  tokenPrice: number;
+  currency: string | null;
+  amountMinor: number | null;
+  enabled: boolean;
 }
 
 const QUEUE = ["review-queue"];
@@ -96,6 +142,13 @@ export const useReviewCourseTree = (courseId: string | null) =>
     treeKey(courseId ?? ""),
     `/learning/review/courses/${courseId}/tree`,
     { orgScoped: false, enabled: !!courseId },
+  );
+
+export const useReviewCoursePrice = (courseId: string) =>
+  useApi.query<{ price: ReviewCoursePrice | null }>(
+    ["review-course-price", courseId],
+    `/economy/prices/${courseId}`,
+    { orgScoped: false },
   );
 
 /** Approving *is* publishing — there is no separate publish step. */
