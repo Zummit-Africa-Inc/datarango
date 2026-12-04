@@ -108,6 +108,43 @@ export interface PlatformUser {
 
 export type UserStatusFilter = "" | "active" | "suspended" | "unverified";
 
+/** How the directory splits user accounts. Staff accounts are separate altogether. */
+export type UserType = "learner" | "org_admin";
+
+/** An independent creator, from learning: their courses and how many enrolments they have. */
+export interface PlatformCreator {
+  creatorId: string;
+  /** Their public creator name, when they've set up a profile. */
+  displayName: string | null;
+  headline: string | null;
+  courses: number;
+  published: number;
+  inReview: number;
+  drafts: number;
+  enrolments: number;
+  since: string | null;
+  lastActiveAt: string | null;
+}
+
+export const usePlatformCreators = (options: {
+  query?: string;
+  page?: number;
+  pageSize?: number;
+}) =>
+  useApi.query<{ items: PlatformCreator[]; total: number; page: number; pageSize: number }>(
+    [
+      "staff-creators",
+      options.query ?? "",
+      String(options.page ?? 1),
+      String(options.pageSize ?? 25),
+    ],
+    "/staff/creators",
+    {
+      orgScoped: false,
+      params: { q: options.query || undefined, page: options.page, pageSize: options.pageSize },
+    },
+  );
+
 /** "Password, Google". */
 export const signInMethods = (user: PlatformUser) => {
   const methods = [
@@ -208,6 +245,8 @@ export const usePlatformUsers = (
   options: {
     query?: string;
     status?: UserStatusFilter;
+    /** Learners (no owner or admin role in any org) or org admins; omitted for everyone. */
+    type?: UserType;
     page?: number;
     pageSize?: number;
     /** Only these users (up to 100), e.g. to name the rows of another list. */
@@ -220,6 +259,7 @@ export const usePlatformUsers = (
       ...USERS,
       options.query ?? "",
       options.status ?? "",
+      options.type ?? "",
       String(options.page ?? 1),
       String(options.pageSize ?? 25),
       options.ids?.join(",") ?? "",
@@ -231,6 +271,7 @@ export const usePlatformUsers = (
       params: {
         q: options.query || undefined,
         status: options.status || undefined,
+        type: options.type,
         ids: options.ids?.length ? options.ids.join(",") : undefined,
         page: options.page,
         pageSize: options.pageSize,
