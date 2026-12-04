@@ -49,7 +49,11 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (status === "guest") {
-      window.location.assign(`/api/auth/signin?returnTo=${encodeURIComponent(pathname)}`);
+      // To this app's own sign-in page, not straight into the OIDC hand-off:
+      // with an accounts session from another app (say the learner site),
+      // authorize would sign the person in here without asking. The page
+      // always asks, then hands over silently once they've signed in.
+      window.location.assign(`/signin?returnTo=${encodeURIComponent(pathname)}`);
     }
   }, [status, pathname]);
 
