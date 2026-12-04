@@ -45,6 +45,11 @@ export interface Course {
   currentVersionId: string | null;
   createdAt: string;
   updatedAt: string;
+  /** Set when a published course was taken back to draft, until it is published again. */
+  unpublishedAt?: string | null;
+  /** Who took it down: the author, the owning organization, or Datarango staff. */
+  unpublishedByRole?: "creator" | "organization" | "staff" | null;
+  unpublishReason?: string | null;
   /**
    * Cover image, as an absolute http(s) URL, or null when the creator has set
    * none. Not a media-library asset id: that bucket is private and its GETs
@@ -362,6 +367,31 @@ export const useWithdrawFromReview = (courseId: string) =>
     invalidates: [COURSES, courseTreeKey(courseId), REVIEW],
     toast: { success: "Withdrawn — back to draft" },
   });
+
+export interface UnpublishCheck {
+  courseId: string;
+  published: boolean;
+  activeLearners: number;
+  completedLearners: number;
+}
+
+/** Who would lose the course if it were unpublished now. */
+export const useUnpublishCheck = (courseId: string, enabled: boolean) =>
+  useApi.query<UnpublishCheck>(
+    ["unpublish-check", courseId],
+    `/learning/catalog/courses/${courseId}/unpublish-check`,
+    { enabled, orgScoped: false, staleTime: 0 },
+  );
+
+/** Back to draft; the server refuses while anyone is part-way through. */
+export const useUnpublishCourse = (courseId: string) =>
+  useApi.mutation<{ reason?: string }, { course: Course; activeLearners: number }>(
+    `/learning/catalog/courses/${courseId}/unpublish`,
+    {
+      invalidates: [COURSES, courseTreeKey(courseId), ["unpublish-check", courseId]],
+      toast: { success: "Unpublished. The course is a draft again." },
+    },
+  );
 
 // ── Modules ────────────────────────────────────────────────────────────────
 

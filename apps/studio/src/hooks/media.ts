@@ -91,41 +91,179 @@ const MEDIA = ["platform-media"];
 /* --------------------------- client-side limits ---------------------------- */
 
 /**
- * A mirror of the server's `MediaLimits`, used only to fail fast in the picker.
+ * A mirror of the server's `MediaLimits.Types`, used only to fail fast in the
+ * picker and to tell people the caps up front.
  *
- * This is an affordance, not a control: the server re-checks the type against
- * its own allowlist before signing anything, and then checks what the store
- * *actually recorded* against what it ticketed. Telling somebody their 4 GB
- * file is too large before they spend an hour sending it is worth duplicating
- * three constants for; nothing here is load-bearing.
+ * This is an affordance, not a control: the server re-checks the type and its
+ * cap before signing anything, and then checks what the store *actually
+ * recorded* against what it ticketed. Telling somebody their file is too large
+ * before they spend an hour sending it is worth keeping this table in step.
  *
- * SVG is deliberately absent from the image list despite being an image — it is
- * a script-bearing format and the store echoes the content type on download.
+ * SVG is deliberately absent despite being an image: it is a script-bearing
+ * format and the store echoes the content type on download.
  */
-export const MEDIA_ACCEPT: Record<MediaKind, string[]> = {
-  image: ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"],
+const MB = 1024 * 1024;
+const GB = 1024 * MB;
+
+export interface MediaTypeLimit {
+  kind: MediaKind;
+  contentType: string;
+  maxBytes: number;
+  label: string;
+  /** File extensions, for the limits table. */
+  extensions: string;
+}
+
+export const MEDIA_TYPES: MediaTypeLimit[] = [
+  {
+    kind: "image",
+    contentType: "image/jpeg",
+    maxBytes: 10 * MB,
+    label: "JPEG image",
+    extensions: ".jpg, .jpeg",
+  },
+  {
+    kind: "image",
+    contentType: "image/png",
+    maxBytes: 10 * MB,
+    label: "PNG image",
+    extensions: ".png",
+  },
+  {
+    kind: "image",
+    contentType: "image/webp",
+    maxBytes: 10 * MB,
+    label: "WebP image",
+    extensions: ".webp",
+  },
+  {
+    kind: "image",
+    contentType: "image/avif",
+    maxBytes: 10 * MB,
+    label: "AVIF image",
+    extensions: ".avif",
+  },
+  { kind: "image", contentType: "image/gif", maxBytes: 15 * MB, label: "GIF", extensions: ".gif" },
   // Audio sits under `video` because that kind means "the provider transcodes
   // it", not "it is moving pictures" — Mux returns an ordinary playback id for
   // an audio-only asset, and an audio lesson plays it through the same field.
-  video: [
-    "video/mp4",
-    "video/quicktime",
-    "video/webm",
-    "video/x-matroska",
-    "audio/mpeg",
-    "audio/mp4",
-    "audio/aac",
-    "audio/wav",
-    "audio/ogg",
-  ],
-  file: ["application/pdf", "text/csv", "application/zip", "text/plain"],
+  {
+    kind: "video",
+    contentType: "video/mp4",
+    maxBytes: 5 * GB,
+    label: "MP4 video",
+    extensions: ".mp4",
+  },
+  {
+    kind: "video",
+    contentType: "video/quicktime",
+    maxBytes: 5 * GB,
+    label: "QuickTime video",
+    extensions: ".mov",
+  },
+  {
+    kind: "video",
+    contentType: "video/webm",
+    maxBytes: 5 * GB,
+    label: "WebM video",
+    extensions: ".webm",
+  },
+  {
+    kind: "video",
+    contentType: "video/x-matroska",
+    maxBytes: 5 * GB,
+    label: "MKV video",
+    extensions: ".mkv",
+  },
+  {
+    kind: "video",
+    contentType: "audio/mpeg",
+    maxBytes: 500 * MB,
+    label: "MP3 audio",
+    extensions: ".mp3",
+  },
+  {
+    kind: "video",
+    contentType: "audio/mp4",
+    maxBytes: 500 * MB,
+    label: "M4A audio",
+    extensions: ".m4a",
+  },
+  {
+    kind: "video",
+    contentType: "audio/aac",
+    maxBytes: 500 * MB,
+    label: "AAC audio",
+    extensions: ".aac",
+  },
+  {
+    kind: "video",
+    contentType: "audio/ogg",
+    maxBytes: 500 * MB,
+    label: "Ogg audio",
+    extensions: ".ogg",
+  },
+  {
+    kind: "video",
+    contentType: "audio/wav",
+    maxBytes: 1 * GB,
+    label: "WAV audio",
+    extensions: ".wav",
+  },
+  {
+    kind: "file",
+    contentType: "application/pdf",
+    maxBytes: 50 * MB,
+    label: "PDF",
+    extensions: ".pdf",
+  },
+  { kind: "file", contentType: "text/csv", maxBytes: 200 * MB, label: "CSV", extensions: ".csv" },
+  {
+    kind: "file",
+    contentType: "application/zip",
+    maxBytes: 200 * MB,
+    label: "ZIP archive",
+    extensions: ".zip",
+  },
+  {
+    kind: "file",
+    contentType: "text/plain",
+    maxBytes: 10 * MB,
+    label: "Text file",
+    extensions: ".txt",
+  },
+  {
+    kind: "file",
+    contentType: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    maxBytes: 100 * MB,
+    label: "PowerPoint",
+    extensions: ".pptx",
+  },
+  {
+    kind: "file",
+    contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    maxBytes: 25 * MB,
+    label: "Word document",
+    extensions: ".docx",
+  },
+  {
+    kind: "file",
+    contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    maxBytes: 50 * MB,
+    label: "Excel workbook",
+    extensions: ".xlsx",
+  },
+];
+
+export const MEDIA_ACCEPT: Record<MediaKind, string[]> = {
+  image: MEDIA_TYPES.filter((t) => t.kind === "image").map((t) => t.contentType),
+  video: MEDIA_TYPES.filter((t) => t.kind === "video").map((t) => t.contentType),
+  file: MEDIA_TYPES.filter((t) => t.kind === "file").map((t) => t.contentType),
 };
 
-export const MEDIA_MAX_BYTES: Record<MediaKind, number> = {
-  image: 10 * 1024 * 1024,
-  video: 5 * 1024 * 1024 * 1024,
-  file: 100 * 1024 * 1024,
-};
+/** The type's own cap, or undefined for a type that isn't accepted in the kind. */
+export const limitFor = (kind: MediaKind, contentType: string): MediaTypeLimit | undefined =>
+  MEDIA_TYPES.find((t) => t.kind === kind && t.contentType === contentType.trim().toLowerCase());
 
 /**
  * Which kind a content type belongs to, or null if no list claims it.
@@ -154,14 +292,15 @@ export const describeRejection = (kind: MediaKind, file: File): string | null =>
   if (!file.type) {
     return "The browser could not identify this file's type. Try re-saving it in a standard format.";
   }
-  if (!MEDIA_ACCEPT[kind].includes(file.type.toLowerCase())) {
+  const limit = limitFor(kind, file.type);
+  if (!limit) {
     return `${file.type} is not an accepted ${kind} type.`;
   }
   if (file.size <= 0) {
     return "This file is empty.";
   }
-  if (file.size > MEDIA_MAX_BYTES[kind]) {
-    return `${kind} uploads are limited to ${formatBytes(MEDIA_MAX_BYTES[kind])}.`;
+  if (file.size > limit.maxBytes) {
+    return `${limit.label} files are limited to ${formatBytes(limit.maxBytes)}; this one is ${formatBytes(file.size)}.`;
   }
   return null;
 };
@@ -255,6 +394,17 @@ export const useMediaLibrary = (options: { kind?: MediaKind; page?: number; page
       params: { kind: options.kind, page: options.page, pageSize: options.pageSize },
       refetchInterval: (data) => (data?.items.some(isSettling) ? POLL_MS : undefined),
     },
+  );
+
+/**
+ * Puts a ready video or audio from the library onto a lesson. The server
+ * announces it ready for the lesson and learning binds it a moment later,
+ * exactly as it binds a fresh upload, so the lesson refreshes shortly after.
+ */
+export const useAttachToLesson = () =>
+  useApi.mutation<{ assetId: string; attachedToKind: "lesson"; attachedToId: string }, MediaAsset>(
+    (v) => `/platform/media/${v.assetId}/attach`,
+    { invalidates: [MEDIA] },
   );
 
 /**

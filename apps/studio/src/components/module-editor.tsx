@@ -1,25 +1,31 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, GripVertical, Lock, Plus, Timer, Trash2 } from "lucide-react";
+import { ChevronDown, GripVertical, Library, Lock, Plus, Timer, Trash2 } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 
-import { Badge, Button, Checkbox, Input, Label, cn } from "@datarango/ui";
+import { getApi } from "@datarango/api";
+
+import { Badge, Button, Checkbox, Input, Label, cn, toast } from "@datarango/ui";
 
 import { BulletField } from "@/components/course-overview-editor";
 import { ExercisePicker } from "@/components/exercise-picker";
 import { LESSON_KINDS, LessonEditor, Toggle, kindInfo } from "@/components/lesson-editor";
 import { MarkdownEditor } from "@/components/markdown-editor";
+import { MediaLibraryPicker } from "@/components/media-library-picker";
 import { SortableItem, SortableList } from "@/components/sortable";
 import {
   useAddLesson,
   useRemoveLesson,
   useReorderLessons,
   useUpdateModule,
+  courseTreeKey,
   type CourseTreeModule,
   type LessonKind,
   type ModuleInput,
 } from "@/hooks/catalog";
 import { formatDuration } from "@/lib/media-platforms";
+import type { MediaAsset } from "@/hooks/media";
 
 interface Draft {
   title: string;
@@ -392,6 +398,60 @@ const ModuleItems = ({
   const [newKind, setNewKind] = useState<LessonKind>("text");
   const [newTitle, setNewTitle] = useState("");
   const [pendingOrder, setPendingOrder] = useState<string[] | null>(null);
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const queryClient = useQueryClient();
+
+  /**
+   * One item per picked recording, in the order picked: a video or audio
+   * item titled after the file, then the recording put onto it. The binding
+   * lands a moment later through the same event an upload uses.
+   */
+  const addFromLibrary = async (assets: MediaAsset[]) => {
+    setImporting(true);
+    const api = getApi();
+    let added = 0;
+    try {
+      for (const [i, asset] of assets.entries()) {
+        const kind: LessonKind = asset.contentType.startsWith("audio/") ? "audio" : "video";
+        const lesson = await api.post<{ id: string }>(
+          `/learning/catalog/modules/${module.id}/lessons`,
+          {
+            kind,
+            title: asset.fileName.replace(/\.[a-z0-9]+$/i, "").slice(0, 200) || "Untitled",
+            body: "",
+            position: lessons.length + i,
+            mediaPlatform: "upload",
+            mediaDurationSeconds: asset.durationSeconds
+              ? Math.round(asset.durationSeconds)
+              : undefined,
+          },
+        );
+        await api.post(`/platform/media/${asset.id}/attach`, {
+          attachedToKind: "lesson",
+          attachedToId: lesson.id,
+        });
+        added += 1;
+      }
+      toast.success(
+        added === 1 ? "Item added from your library" : `${added} items added from your library`,
+      );
+      setLibraryOpen(false);
+    } catch (error) {
+      toast.error(
+        `${added > 0 ? `Added ${added}, then stopped: ` : ""}${
+          error instanceof Error ? error.message : "Couldn't add from the library."
+        }`,
+      );
+    } finally {
+      setImporting(false);
+      const refresh = () =>
+        void queryClient.invalidateQueries({ queryKey: courseTreeKey(courseId) });
+      refresh();
+      setTimeout(refresh, 2000);
+      setTimeout(refresh, 6000);
+    }
+  };
 
   const lessons = useMemo(() => {
     if (!pendingOrder) return module.lessons;
@@ -547,6 +607,29 @@ const ModuleItems = ({
               Add {kindInfo(newKind).label.toLowerCase()}
             </Button>
           </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-foreground-muted text-xs">Already recorded it?</span>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              disabled={importing}
+              onClick={() => setLibraryOpen(true)}
+            >
+              <Library className="size-4" />
+              Add videos or audio from your library
+            </Button>
+          </div>
+          <MediaLibraryPicker
+            open={libraryOpen}
+            onOpenChange={setLibraryOpen}
+            filter="video-or-audio"
+            multiple
+            title="Add from your library"
+            confirmLabel="Add"
+            pending={importing}
+            onPick={(assets) => void addFromLibrary(assets)}
+          />
         </form>
       )}
     </section>

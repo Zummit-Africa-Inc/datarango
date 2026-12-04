@@ -108,3 +108,31 @@ export const useRejectCourse = () =>
     (v) => `/learning/review/courses/${v.courseId}/reject`,
     { invalidates: [QUEUE], toast: { success: "Sent back to the creator" } },
   );
+
+export interface UnpublishCheck {
+  courseId: string;
+  published: boolean;
+  activeLearners: number;
+  completedLearners: number;
+}
+
+/** Who a take-down would take the course from (creator:courses:view). */
+export const useStaffUnpublishCheck = (courseId: string, enabled: boolean) =>
+  useApi.query<UnpublishCheck>(
+    ["staff-unpublish-check", courseId],
+    `/learning/review/courses/${courseId}/unpublish-check`,
+    { enabled, staleTime: 0, orgScoped: false },
+  );
+
+/**
+ * Emergency take-down of any published course (creator:courses:approve):
+ * back to draft, gone from learners at once, and the author is told why.
+ */
+export const useStaffUnpublishCourse = () =>
+  useApi.mutation<
+    { courseId: string; reason: string },
+    { unpublished: boolean; courseId: string; activeLearners: number }
+  >((v) => `/learning/review/courses/${v.courseId}/unpublish`, {
+    invalidates: [["staff-courses"], QUEUE],
+    toast: { success: "Unpublished. The author has been told why." },
+  });

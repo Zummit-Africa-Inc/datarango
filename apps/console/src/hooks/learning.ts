@@ -169,6 +169,31 @@ export const usePublishOrgCourse = (orgId: string) =>
     { invalidates: [orgCoursesKey(orgId)], toast: { success: "Published to your members" } },
   );
 
+export interface UnpublishCheck {
+  courseId: string;
+  published: boolean;
+  activeLearners: number;
+  completedLearners: number;
+}
+
+/** Members part-way through (and finished) — who an unpublish would take the course from. */
+export const useOrgUnpublishCheck = (orgId: string, courseId: string, enabled: boolean) =>
+  useApi.query<UnpublishCheck>(
+    [...orgCoursesKey(orgId), "unpublish-check", courseId],
+    `/learning/catalog/orgs/${orgId}/courses/${courseId}/unpublish-check`,
+    { enabled, staleTime: 0 },
+  );
+
+/** Takes one of the org's courses back to draft; `force` lets it go while members are part-way through. */
+export const useOrgUnpublishCourse = (orgId: string) =>
+  useApi.mutation<
+    { courseId: string; reason: string; force: boolean },
+    { course: Course; activeLearners: number }
+  >((v) => `/learning/catalog/orgs/${orgId}/courses/${v.courseId}/unpublish`, {
+    invalidates: [orgCoursesKey(orgId)],
+    toast: { success: "Unpublished. The course is a draft again and its author was told." },
+  });
+
 export const useOrgAssignments = (orgId: string | null, courseId?: string) =>
   useApi.query<{ assignments: OrgAssignment[] }>(
     [...assignmentsKey(orgId ?? ""), courseId ?? "all"],

@@ -1,14 +1,20 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FileText, Link2, Paperclip, Trash2, Upload } from "lucide-react";
+import { FileText, Library, Link2, Paperclip, Trash2, Upload } from "lucide-react";
 
 import { uuidv7 } from "@datarango/api";
 import { Button, Input } from "@datarango/ui";
 
+import { MediaLibraryPicker } from "@/components/media-library-picker";
 import { UploadProgress } from "@/components/upload-progress";
 import type { LessonAttachment } from "@/hooks/catalog";
-import { MEDIA_ACCEPT, formatBytes, useMediaUpload } from "@/hooks/media";
+import { MEDIA_ACCEPT, MEDIA_TYPES, formatBytes, useMediaUpload } from "@/hooks/media";
+
+/** "PDF up to 50 MB, CSV up to 200 MB, …" from the same table the server enforces. */
+const FILE_CAPS = MEDIA_TYPES.filter((t) => t.kind === "file")
+  .map((t) => `${t.label} up to ${formatBytes(t.maxBytes)}`)
+  .join(", ");
 
 /**
  * Files that go with a lesson: uploads to the media library (PDF, CSV, ZIP,
@@ -28,6 +34,7 @@ export const AttachmentsField = ({
   const upload = useMediaUpload();
   const [linkName, setLinkName] = useState("");
   const [linkUrl, setLinkUrl] = useState("");
+  const [libraryOpen, setLibraryOpen] = useState(false);
 
   const addFile = async (file: File) => {
     const asset = await upload.start("file", file);
@@ -95,7 +102,7 @@ export const AttachmentsField = ({
 
       {!disabled && (
         <div className="grid gap-3 md:grid-cols-[auto_minmax(0,1fr)]">
-          <div>
+          <div className="flex gap-2">
             <Button
               type="button"
               variant="outline"
@@ -105,6 +112,10 @@ export const AttachmentsField = ({
             >
               <Upload className="size-4" />
               Upload file
+            </Button>
+            <Button type="button" variant="ghost" size="sm" onClick={() => setLibraryOpen(true)}>
+              <Library className="size-4" />
+              From library
             </Button>
             <input
               ref={input}
@@ -159,7 +170,31 @@ export const AttachmentsField = ({
         <UploadProgress fraction={upload.progress} onCancel={upload.cancel} />
       )}
       {upload.error && <p className="text-destructive text-xs">{upload.error}</p>}
-      <p className="text-foreground-muted text-xs">PDF, CSV, ZIP or text, up to 100 MB each.</p>
+      <p className="text-foreground-muted text-xs">{FILE_CAPS}.</p>
+      <MediaLibraryPicker
+        open={libraryOpen}
+        onOpenChange={setLibraryOpen}
+        filter="file"
+        multiple
+        title="Attach files from your library"
+        confirmLabel="Attach"
+        onPick={(assets) => {
+          const have = new Set(value.map((a) => a.id));
+          onChange([
+            ...value,
+            ...assets
+              .filter((a) => !have.has(a.id))
+              .map((a) => ({
+                id: a.id,
+                name: a.fileName,
+                url: null,
+                mimeType: a.contentType,
+                sizeBytes: a.sizeBytes ?? 0,
+              })),
+          ]);
+          setLibraryOpen(false);
+        }}
+      />
     </div>
   );
 };

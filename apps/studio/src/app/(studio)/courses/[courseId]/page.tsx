@@ -38,6 +38,7 @@ import { CourseStatusBadge } from "@/components/course-status-badge";
 import { InlineEdit } from "@/components/inline-edit";
 import { ModuleEditor } from "@/components/module-editor";
 import { SortableItem, SortableList } from "@/components/sortable";
+import { TakenDownNotice, UnpublishCourseButton } from "@/components/unpublish-course";
 import {
   useAddModule,
   useCourseTree,
@@ -173,11 +174,15 @@ const CourseBuilder = () => {
         </nav>
       </header>
 
+      <TakenDownNotice course={tree.course} />
       {frozen && (
-        <Notice title="Published, so the structure is fixed">
-          Modules, items and the title can&apos;t change on a published course. Changing them means
-          a new version. The description and the price stay editable: they only affect the next
-          learner, and every published version keeps its own copy.
+        <Notice
+          title="Published, so the structure is fixed"
+          action={<UnpublishCourseButton course={tree.course} />}
+        >
+          Modules, items and the title can&apos;t change on a published course. To change them,
+          unpublish it first: that&apos;s possible once nobody is part-way through. The description
+          and the price stay editable.
         </Notice>
       )}
       {step.id === "overview" && (
@@ -191,10 +196,21 @@ const CourseBuilder = () => {
   );
 };
 
-const Notice = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="border-border bg-muted/50 rounded-lg border px-4 py-3 text-sm">
-    <p className="text-foreground font-medium">{title}</p>
-    <p className="text-foreground-muted mt-1">{children}</p>
+const Notice = ({
+  title,
+  children,
+  action,
+}: {
+  title: string;
+  children: React.ReactNode;
+  action?: React.ReactNode;
+}) => (
+  <div className="border-border bg-muted/50 flex flex-wrap items-start gap-3 rounded-lg border px-4 py-3 text-sm">
+    <div className="min-w-0 flex-1">
+      <p className="text-foreground font-medium">{title}</p>
+      <p className="text-foreground-muted mt-1">{children}</p>
+    </div>
+    {action}
   </div>
 );
 
@@ -655,9 +671,12 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
           {submit.isPending ? "Submitting…" : "Submit for review"}
         </Button>
       ) : (
-        <p className="text-foreground-muted text-sm">
-          This course is {status}. Structural changes need a new version.
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-foreground-muted text-sm">
+            This course is {status}. To change its structure, unpublish it first.
+          </p>
+          {status === "published" && <UnpublishCourseButton course={tree.course} />}
+        </div>
       )}
     </div>
   );
