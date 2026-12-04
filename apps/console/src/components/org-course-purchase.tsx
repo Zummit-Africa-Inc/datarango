@@ -13,6 +13,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  toast,
 } from "@datarango/ui";
 
 import { Permission } from "@/components/console-ui";
@@ -36,6 +37,7 @@ export const OrgCoursePurchase = ({ courseId, title }: { courseId: string; title
   const { data: purchases } = useOrgCoursePurchases(canView);
   const buy = useBuyCourseForOrg();
   const [open, setOpen] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
 
   const price = priceData?.price;
   if (!price?.enabled || !price.amountMinor || !price.currency) return null;
@@ -83,15 +85,29 @@ export const OrgCoursePurchase = ({ courseId, title }: { courseId: string; title
                   <Button variant="outline">Cancel</Button>
                 </DialogClose>
                 <Button
-                  disabled={buy.isPending}
+                  disabled={buy.isPending || redirecting}
                   onClick={() =>
                     buy.mutate(
                       { courseId, forOrganization: true },
-                      { onSuccess: () => setOpen(false) },
+                      {
+                        onSuccess: (result) => {
+                          if (result.checkoutUrl) {
+                            setRedirecting(true);
+                            window.location.assign(result.checkoutUrl);
+                            return;
+                          }
+                          toast.success("Course bought. You can assign it to members now.");
+                          setOpen(false);
+                        },
+                      },
                     )
                   }
                 >
-                  {buy.isPending ? "Paying…" : `Pay ${amount}`}
+                  {redirecting
+                    ? "Opening the payment page…"
+                    : buy.isPending
+                      ? "Paying…"
+                      : `Pay ${amount}`}
                 </Button>
               </DialogFooter>
             </DialogContent>

@@ -104,12 +104,39 @@ export interface CoursePurchase {
   createdAt: string;
 }
 
-/** Charges the course's cash price and enrolls the buyer. */
+export interface PurchaseResult {
+  purchase: CoursePurchase;
+  enrolled: boolean;
+  /**
+   * Set when the buyer pays on the provider's page (Paystack for NGN). Send
+   * them there; nothing is charged or granted until they come back to
+   * `/dashboard/checkout/paystack` or Paystack's webhook lands.
+   */
+  checkoutUrl?: string | null;
+}
+
+/** Buys the course at its cash price: straight away, or via the provider's payment page. */
 export const useBuyCourse = (courseId: string) =>
-  useApi.mutation<
-    { courseId: string; forOrganization: boolean },
-    { purchase: CoursePurchase; enrolled: boolean }
-  >("/economy/billing/course-purchases", {
-    invalidates: [["learning-enrollments"], ["learning-progress", courseId], ["course-purchases"]],
-    toast: { success: "Purchase complete. The course is yours." },
-  });
+  useApi.mutation<{ courseId: string; forOrganization: boolean }, PurchaseResult>(
+    "/economy/billing/course-purchases",
+    {
+      invalidates: [
+        ["learning-enrollments"],
+        ["learning-progress", courseId],
+        ["course-purchases"],
+      ],
+    },
+  );
+
+/**
+ * Settles a purchase after the payment page sends the buyer back. The server
+ * asks Paystack what happened; the reference in the address is only a pointer.
+ */
+export const useConfirmCoursePurchase = () =>
+  useApi.mutation<{ reference: string }, PurchaseResult>(
+    "/economy/billing/course-purchases/confirm",
+    {
+      invalidates: [["learning-enrollments"], ["course-purchases"]],
+      toast: { error: false },
+    },
+  );
