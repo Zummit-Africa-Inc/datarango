@@ -127,7 +127,7 @@ export const MediaLibraryPicker = ({
           role="listbox"
           aria-multiselectable={multiple}
           aria-label="Library items"
-          className="border-border divide-border max-h-[24rem] divide-y overflow-y-auto rounded-md border"
+          className="border-border divide-border max-h-96 divide-y overflow-y-auto rounded-md border"
         >
           {isLoading ? (
             <li className="text-foreground-muted p-4 text-sm">Loading your library…</li>

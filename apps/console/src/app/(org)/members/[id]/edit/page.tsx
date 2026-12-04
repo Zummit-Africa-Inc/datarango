@@ -3,6 +3,7 @@
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
+import { useMemberActions } from "@/components/member-actions";
 import { useActiveOrg } from "@datarango/auth";
 import {
   Button,
@@ -14,7 +15,6 @@ import {
   SelectValue,
   Skeleton,
 } from "@datarango/ui";
-
 import {
   BackButton,
   Field,
@@ -23,7 +23,6 @@ import {
   Permission,
   roleLabel,
 } from "@/components/console-ui";
-import { useMemberActions } from "@/components/member-actions";
 import {
   memberLabel,
   permissionLabel,
