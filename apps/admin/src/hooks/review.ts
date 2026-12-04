@@ -26,7 +26,8 @@ export interface ReviewQueueItem {
   submittedAt: string;
 }
 
-export type LessonKind = "video" | "text" | "audio" | "quiz";
+/** Every kind the catalog stores. Keep in step with learning's `LessonKind`. */
+export type LessonKind = "text" | "video" | "audio" | "quiz" | "notebook" | "slides" | "external";
 
 export interface ReviewLesson {
   id: string;
@@ -36,6 +37,14 @@ export interface ReviewLesson {
   title: string;
   body: string;
   muxPlaybackId: string | null;
+  /** "upload" for a file in the media library, else the host of a link (youtube, vimeo, …). */
+  mediaPlatform?: string | null;
+  videoUrl?: string | null;
+  audioUrl?: string | null;
+  slidesUrl?: string | null;
+  externalUrl?: string | null;
+  notebookTemplateId?: string | null;
+  quizId?: string | null;
 }
 
 export interface ReviewModule {

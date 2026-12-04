@@ -1,7 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, Check, Clapperboard, FileText, HelpCircle, Volume2, X } from "lucide-react";
+import {
+  AppWindow,
+  ArrowLeft,
+  Check,
+  Clapperboard,
+  FileText,
+  HelpCircle,
+  NotebookPen,
+  Presentation,
+  Volume2,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 
 import { Badge, Button, PageLayout, Skeleton, Textarea } from "@datarango/ui";
 
@@ -10,14 +22,45 @@ import {
   useRejectCourse,
   useReviewCourseTree,
   type LessonKind,
+  type ReviewLesson,
   type ReviewQueueItem,
 } from "@/hooks/review";
 
-const LESSON_ICON: Record<LessonKind, React.ComponentType<{ className?: string }>> = {
-  video: Clapperboard,
-  audio: Volume2,
-  text: FileText,
-  quiz: HelpCircle,
+const LESSON_KIND: Record<LessonKind, { icon: LucideIcon; label: string }> = {
+  text: { icon: FileText, label: "Article" },
+  video: { icon: Clapperboard, label: "Video" },
+  audio: { icon: Volume2, label: "Audio" },
+  quiz: { icon: HelpCircle, label: "Quiz" },
+  notebook: { icon: NotebookPen, label: "Notebook" },
+  slides: { icon: Presentation, label: "Slides" },
+  external: { icon: AppWindow, label: "External" },
+};
+
+/**
+ * Looked up defensively: a kind the catalog gains before this page learns it
+ * must render as a plain item, not take the whole review down.
+ */
+const kindOf = (kind: string) =>
+  LESSON_KIND[kind as LessonKind] ?? { icon: FileText, label: kind || "Item" };
+
+/** What a learner would find missing, if anything. Linked media counts as attached. */
+const missingContent = (lesson: ReviewLesson): string | null => {
+  switch (lesson.kind) {
+    case "video":
+      return lesson.muxPlaybackId || lesson.videoUrl ? null : "No video attached";
+    case "audio":
+      return lesson.muxPlaybackId || lesson.audioUrl ? null : "No audio attached";
+    case "quiz":
+      return lesson.quizId ? null : "No quiz chosen";
+    case "slides":
+      return lesson.slidesUrl ? null : "No slides linked";
+    case "external":
+      return lesson.externalUrl ? null : "No link";
+    case "notebook":
+      return lesson.notebookTemplateId ? null : "No notebook";
+    default:
+      return null;
+  }
 };
 
 /**
@@ -157,18 +200,18 @@ export const ReviewCourseDetail = ({
                   <p className="text-muted-foreground py-1 text-xs">No lessons.</p>
                 ) : (
                   module.lessons.map((lesson) => {
-                    const Icon = LESSON_ICON[lesson.kind];
-                    const missingMedia =
-                      (lesson.kind === "video" || lesson.kind === "audio") && !lesson.muxPlaybackId;
+                    const { icon: Icon, label } = kindOf(lesson.kind);
+                    const missing = missingContent(lesson);
                     return (
                       <div key={lesson.id} className="flex items-center gap-3 py-1.5 text-sm">
                         <Icon className="text-muted-foreground size-3.5 shrink-0" />
                         <span className="text-ink min-w-0 flex-1 truncate">{lesson.title}</span>
+                        <span className="text-muted-foreground shrink-0 text-xs">{label}</span>
                         {/* Worth surfacing: a learner would reach this lesson
                             and find nothing to play. It does not block
                             publishing — the transcode may still be running — but
                             it is exactly the kind of thing a reviewer is for. */}
-                        {missingMedia && <Badge variant="warning">No {lesson.kind} attached</Badge>}
+                        {missing && <Badge variant="warning">{missing}</Badge>}
                       </div>
                     );
                   })

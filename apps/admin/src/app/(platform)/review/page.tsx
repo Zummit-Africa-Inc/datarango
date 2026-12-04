@@ -1,12 +1,26 @@
 "use client";
 
 import { ClipboardList } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
+import { useStaffPermission } from "@datarango/auth";
+import {
+  Badge,
+  Button,
+  PageLayout,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@datarango/ui";
+
+import { formatDate } from "@/components/people-ui";
 import { ReviewCourseDetail } from "@/components/review-course-detail";
 import { useReviewQueue, type ReviewQueueItem } from "@/hooks/review";
-import { Button, PageLayout, Skeleton } from "@datarango/ui";
-import { useStaffPermission } from "@datarango/auth";
 
 const PAGE_SIZE = 25;
 
@@ -17,6 +31,7 @@ export default function ReviewQueuePage() {
   // Checked before rendering rather than letting the call 403. Learning
   // re-checks courses.review on every decision.
   const canReview = useStaffPermission("creator:courses:approve");
+  const canSeeUsers = useStaffPermission("users:accounts:view");
 
   const { data, isLoading } = useReviewQueue({ page, pageSize: PAGE_SIZE });
   const items = data ?? [];
@@ -55,7 +70,7 @@ export default function ReviewQueuePage() {
       subtitle="Courses waiting on a platform decision. Approving publishes them."
     >
       {isLoading ? (
-        <Skeleton skeleton="table" rows={4} columns={3} />
+        <Skeleton skeleton="table" rows={4} columns={6} />
       ) : items.length === 0 ? (
         <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
           <ClipboardList className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
@@ -66,31 +81,31 @@ export default function ReviewQueuePage() {
           </p>
         </div>
       ) : (
-        <div className="border-hairline bg-card overflow-hidden rounded-xs border">
-          <div className="border-hairline text-muted-foreground grid grid-cols-[1fr_auto_auto_auto] gap-4 border-b px-4 py-2 text-xs font-medium uppercase">
-            <span>Course</span>
-            <span>Modules</span>
-            <span>Waiting since</span>
-            <span className="text-right">Action</span>
-          </div>
-          {items.map((item) => (
-            <div
-              key={item.courseId}
-              className="border-hairline grid grid-cols-[1fr_auto_auto_auto] items-center gap-4 border-b px-4 py-3 text-sm last:border-0"
-            >
-              <div className="min-w-0">
-                <p className="text-ink truncate font-medium">{item.title}</p>
-                <p className="text-muted-foreground truncate text-xs">
-                  {item.summary || "No summary."}
-                </p>
-              </div>
-              <span className="text-muted-foreground text-xs">{item.moduleCount}</span>
-              <span className="text-muted-foreground text-xs">{waitingFor(item.submittedAt)}</span>
-              <Button size="sm" onClick={() => setSelected(item)}>
-                Review
-              </Button>
-            </div>
-          ))}
+        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="min-w-64">Course</TableHead>
+                <TableHead>Creator</TableHead>
+                <TableHead className="text-right">Modules</TableHead>
+                <TableHead>Submitted</TableHead>
+                <TableHead>Waiting</TableHead>
+                <TableHead className="text-right">
+                  <span className="sr-only">Action</span>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {items.map((item) => (
+                <QueueRow
+                  key={item.courseId}
+                  item={item}
+                  linkCreator={canSeeUsers}
+                  onReview={() => setSelected(item)}
+                />
+              ))}
+            </TableBody>
+          </Table>
         </div>
       )}
 
@@ -122,6 +137,56 @@ export default function ReviewQueuePage() {
     </PageLayout>
   );
 }
+
+const QueueRow = ({
+  item,
+  linkCreator,
+  onReview,
+}: {
+  item: ReviewQueueItem;
+  linkCreator: boolean;
+  onReview: () => void;
+}) => {
+  const days = (Date.now() - new Date(item.submittedAt).getTime()) / 86_400_000;
+  return (
+    <TableRow>
+      <TableCell className="max-w-md">
+        <button type="button" onClick={onReview} className="block w-full text-left">
+          <span className="text-ink block truncate font-medium hover:underline">{item.title}</span>
+          <span className="text-muted-foreground block truncate text-xs">
+            {item.summary || "No summary."}
+          </span>
+        </button>
+      </TableCell>
+      <TableCell className="text-sm whitespace-nowrap">
+        {linkCreator ? (
+          <Link href={`/users/${item.creatorId}`} className="text-ink hover:underline">
+            View creator
+          </Link>
+        ) : (
+          <span className="text-muted-foreground font-mono text-xs">
+            {item.creatorId.slice(0, 8)}
+          </span>
+        )}
+      </TableCell>
+      <TableCell className="text-right text-sm tabular-nums">{item.moduleCount}</TableCell>
+      <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
+        {formatDate(item.submittedAt)}
+      </TableCell>
+      <TableCell className="whitespace-nowrap">
+        {/* A week in the queue is the thing a reviewer should notice first. */}
+        <Badge tone={days >= 7 ? "warning" : "neutral"} appearance="soft">
+          {waitingFor(item.submittedAt)}
+        </Badge>
+      </TableCell>
+      <TableCell className="text-right">
+        <Button size="sm" onClick={onReview}>
+          Review
+        </Button>
+      </TableCell>
+    </TableRow>
+  );
+};
 
 /**
  * How long this has been waiting.
