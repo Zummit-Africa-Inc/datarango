@@ -42,10 +42,26 @@ const COLUMNS = [
 ];
 
 const ROWS = [
-  { href: "https://linkedin.com/com/", label: "linkedin", icon: FacebookIcon },
-  { href: "https://twitter.com/@Datarango", label: "twitter", icon: TwitterIcon },
-  { href: "https://instagram.com/@Zummit-Africa", label: "instagram", icon: InstagramIcon },
-  { href: "https://youtube.com/", label: "youtube", icon: YouTubeIcon },
+  {
+    href: "https://www.linkedin.com/company/data-rango",
+    label: "linkedin",
+    icon: FacebookIcon,
+  },
+  {
+    href: "https://twitter.com/@Datarango",
+    label: "twitter",
+    icon: TwitterIcon,
+  },
+  {
+    href: "https://instagram.com/@Zummit-Africa",
+    label: "instagram",
+    icon: InstagramIcon,
+  },
+  {
+    href: "https://youtube.com/@zummitafrica3153?si=tkU612kwxduKuqBw",
+    label: "youtube",
+    icon: YouTubeIcon,
+  },
 ];
 
 /** The ink footer — the closing dark band of every marketing page. */
