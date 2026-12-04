@@ -237,7 +237,7 @@ export const ADMIN_NAV: NavGroup[] = [
             permission: "users:accounts:view",
           },
           {
-            label: "Org Admins",
+            label: "Organization Admins",
             href: "/org-admins",
             icon: Briefcase,
             keywords: ["owners", "organization admins"],
