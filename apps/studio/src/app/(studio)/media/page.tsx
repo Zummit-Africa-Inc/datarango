@@ -5,6 +5,7 @@ import { Download, FileText, Image as ImageIcon, Trash2, Video } from "lucide-re
 
 import { Button, PageLayout, Skeleton } from "@datarango/ui";
 
+import { MediaLimits } from "@/components/media-limits";
 import { MediaStatusBadge } from "@/components/media-status-badge";
 import { MediaUploadDialog } from "@/components/media-upload-dialog";
 import {
@@ -49,9 +50,10 @@ export default function MediaPage() {
   return (
     <PageLayout
       title="Media library"
-      subtitle="Everything you've uploaded. Video attached to a lesson binds to it automatically once it finishes transcoding."
+      subtitle="Everything you've uploaded. Add it to any course from the course builder: video and audio become items, files become attachments."
       actions={[<MediaUploadDialog key="upload" />]}
     >
+      <MediaLimits />
       <div className="flex flex-wrap items-center gap-2">
         {FILTERS.map((filter) => (
           <Button

@@ -88,6 +88,19 @@ export const notificationCopy = (entry: InboxEntry): NotificationCopy => {
       };
     }
 
+    case "course-unpublished": {
+      const courseId = text(payload, "courseId");
+      const title = text(payload, "title");
+      const reason = text(payload, "reason");
+      const who = text(payload, "by") === "staff" ? "Datarango" : "Your organization";
+      return {
+        title: `${who} unpublished ${title ?? "your course"}`,
+        // The reason verbatim, for the same reason a rejection carries one.
+        body: reason ?? undefined,
+        href: courseId ? `/courses/${courseId}` : "/courses",
+      };
+    }
+
     case "media-failed": {
       const error = text(payload, "error");
       return {

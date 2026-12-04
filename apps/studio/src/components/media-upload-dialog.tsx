@@ -97,7 +97,7 @@ export const MediaUploadDialog = ({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
             {description ??
-              "Images and files are stored directly. Video is sent to the transcoder and becomes playable a few minutes later."}
+              "Images and files are stored directly. Video and audio go to the transcoder and are playable a few minutes later. Each type has its own size limit: video up to 5 GB, audio up to 500 MB (WAV 1 GB), images up to 10 MB, PDFs up to 50 MB."}
           </DialogDescription>
         </DialogHeader>
 

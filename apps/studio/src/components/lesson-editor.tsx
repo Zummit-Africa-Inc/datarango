@@ -8,6 +8,7 @@ import {
   ExternalLink,
   FileQuestion,
   FileText,
+  Library,
   NotebookPen,
   Presentation,
   RefreshCw,
@@ -45,7 +46,8 @@ import {
   type LessonFields,
   type LessonKind,
 } from "@/hooks/catalog";
-import { MEDIA_ACCEPT, useMediaUpload } from "@/hooks/media";
+import { MEDIA_TYPES, formatBytes, useAttachToLesson, useMediaUpload } from "@/hooks/media";
+import { MediaLibraryPicker } from "@/components/media-library-picker";
 import {
   PLATFORMS,
   detectPlatform,
@@ -716,11 +718,28 @@ const MediaUpload = ({
 }) => {
   const input = useRef<HTMLInputElement>(null);
   const upload = useMediaUpload();
+  const attach = useAttachToLesson();
   const queryClient = useQueryClient();
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const [linking, setLinking] = useState(false);
   const attached = !!lesson.muxPlaybackId;
-  const accept = MEDIA_ACCEPT.video.filter((t) =>
-    t.startsWith(kind === "audio" ? "audio/" : "video/"),
+  const types = MEDIA_TYPES.filter((t) =>
+    t.contentType.startsWith(kind === "audio" ? "audio/" : "video/"),
   );
+  const accept = types.map((t) => t.contentType);
+  const largest = Math.max(...types.map((t) => t.maxBytes));
+
+  // The library item binds to the lesson through the same event a fresh
+  // upload does, a moment after the attach returns; refresh until it shows.
+  const refreshUntilBound = () => {
+    setLinking(true);
+    [1500, 4000, 9000].forEach((ms, i, all) =>
+      setTimeout(() => {
+        void queryClient.invalidateQueries({ queryKey: courseTreeKey(courseId) });
+        if (i === all.length - 1) setLinking(false);
+      }, ms),
+    );
+  };
 
   const pick = async (file: File) => {
     const local = URL.createObjectURL(file);
@@ -738,7 +757,11 @@ const MediaUpload = ({
   return (
     <div className="border-border space-y-3 rounded-md border border-dashed p-4">
       <div className="flex flex-wrap items-center gap-3">
-        {attached ? (
+        {linking && !attached ? (
+          <Badge tone="warning" appearance="soft">
+            Linking from your library…
+          </Badge>
+        ) : attached ? (
           <Badge tone="success" appearance="soft">
             {kind === "audio" ? "Audio" : "Video"} ready
           </Badge>
@@ -752,6 +775,16 @@ const MediaUpload = ({
           </Badge>
         )}
         <span className="flex-1" />
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          disabled={disabled || busy || attach.isPending}
+          onClick={() => setLibraryOpen(true)}
+        >
+          <Library className="size-4" />
+          From library
+        </Button>
         <Button
           type="button"
           size="sm"
@@ -777,9 +810,31 @@ const MediaUpload = ({
       {busy && <UploadProgress fraction={upload.progress} onCancel={upload.cancel} />}
       {upload.error && <p className="text-destructive text-xs">{upload.error}</p>}
       <p className="text-foreground-muted text-xs">
-        {kind === "audio" ? "MP3, M4A, AAC, WAV or OGG." : "MP4, MOV, WebM or MKV."} Up to 5 GB.
+        {kind === "audio"
+          ? "MP3, M4A, AAC or OGG up to 500 MB; WAV up to 1 GB."
+          : `MP4, MOV, WebM or MKV, up to ${formatBytes(largest)}.`}{" "}
         Save the item after choosing so its length is recorded.
       </p>
+      <MediaLibraryPicker
+        open={libraryOpen}
+        onOpenChange={setLibraryOpen}
+        filter={kind === "audio" ? "audio" : "video"}
+        title={kind === "audio" ? "Choose audio" : "Choose a video"}
+        pending={attach.isPending}
+        onPick={([asset]) => {
+          if (!asset) return;
+          attach.mutate(
+            { assetId: asset.id, attachedToKind: "lesson", attachedToId: lesson.id },
+            {
+              onSuccess: () => {
+                if (asset.durationSeconds) onMeasured(Math.round(asset.durationSeconds));
+                setLibraryOpen(false);
+                refreshUntilBound();
+              },
+            },
+          );
+        }}
+      />
     </div>
   );
 };

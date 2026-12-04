@@ -3,9 +3,17 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
-import { Badge, Button, PageLayout, PropertyList, Skeleton } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  PageLayout,
+  PropertyList,
+  Skeleton,
+  UnpublishCourseDialog,
+} from "@datarango/ui";
 
 import { Notice, formatDate } from "@/components/people-ui";
 import {
@@ -14,6 +22,7 @@ import {
   useStaffCourse,
   useSubmitCourse,
 } from "@/hooks/courses";
+import { useStaffUnpublishCheck, useStaffUnpublishCourse } from "@/hooks/review";
 
 /** One course: what it is, who owns it, and its outline. */
 export default function CoursePage() {
@@ -45,6 +54,10 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
   const canSeeOrgs = useStaffPermission("orgs:organizations:view");
   const { data, isLoading, error } = useStaffCourse(courseId);
   const submit = useSubmitCourse();
+  const canTakeDown = useStaffPermission("creator:courses:approve");
+  const [takingDown, setTakingDown] = useState(false);
+  const check = useStaffUnpublishCheck(courseId, takingDown);
+  const unpublish = useStaffUnpublishCourse();
 
   if (isLoading) return <Skeleton skeleton="page" />;
   if (!data)
@@ -69,6 +82,11 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
             </Badge>
           </div>
         </div>
+        {canTakeDown && course.status === "published" && (
+          <Button variant="destructive" onClick={() => setTakingDown(true)}>
+            Force unpublish
+          </Button>
+        )}
         {ours && canManage && (
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="secondary">
@@ -86,6 +104,22 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
           </div>
         )}
       </div>
+
+      <UnpublishCourseDialog
+        open={takingDown}
+        onOpenChange={setTakingDown}
+        title={course.title}
+        mode="staff"
+        check={check.data}
+        checking={check.isFetching}
+        pending={unpublish.isPending}
+        onConfirm={({ reason }) =>
+          unpublish.mutate(
+            { courseId: course.id, reason: reason ?? "" },
+            { onSuccess: () => setTakingDown(false) },
+          )
+        }
+      />
 
       {!ours && (
         <p className="text-muted-foreground text-sm">

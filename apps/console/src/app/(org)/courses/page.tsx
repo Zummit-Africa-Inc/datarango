@@ -17,12 +17,15 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  UnpublishCourseDialog,
 } from "@datarango/ui";
 
 import { Notice, Permission, formatRelative } from "@/components/console-ui";
 import { studioUrl } from "@/lib/studio-url";
 import {
   useOrgCourses,
+  useOrgUnpublishCheck,
+  useOrgUnpublishCourse,
   usePublishOrgCourse,
   type Course,
   type CourseStatus,
@@ -167,6 +170,9 @@ export default function OrgCoursesPage() {
 
 const CourseRow = ({ orgId, course, mine }: { orgId: string; course: Course; mine: boolean }) => {
   const publish = usePublishOrgCourse(orgId);
+  const [unpublishing, setUnpublishing] = useState(false);
+  const check = useOrgUnpublishCheck(orgId, course.id, unpublishing);
+  const unpublish = useOrgUnpublishCourse(orgId);
   return (
     <TableRow>
       <TableCell>
@@ -206,6 +212,11 @@ const CourseRow = ({ orgId, course, mine }: { orgId: string; course: Course; min
               {publish.isPending ? "Publishing…" : "Publish"}
             </Button>
           )}
+          {course.status === "published" && (
+            <Button size="sm" variant="ghost" onClick={() => setUnpublishing(true)}>
+              Unpublish
+            </Button>
+          )}
           {mine && (
             <Button size="sm" variant="ghost" asChild>
               <a href={studioUrl(`/courses/${course.id}`)} target="_blank" rel="noreferrer">
@@ -214,6 +225,21 @@ const CourseRow = ({ orgId, course, mine }: { orgId: string; course: Course; min
             </Button>
           )}
         </div>
+        <UnpublishCourseDialog
+          open={unpublishing}
+          onOpenChange={setUnpublishing}
+          title={course.title}
+          mode="organization"
+          check={check.data}
+          checking={check.isFetching}
+          pending={unpublish.isPending}
+          onConfirm={({ reason, force }) =>
+            unpublish.mutate(
+              { courseId: course.id, reason: reason ?? "", force },
+              { onSuccess: () => setUnpublishing(false) },
+            )
+          }
+        />
       </TableCell>
     </TableRow>
   );

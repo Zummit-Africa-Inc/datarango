@@ -134,6 +134,10 @@ const describe = (entry: InboxEntry): string => {
       return `Your course ${text("title") ?? ""} needs changes${
         text("reason") ? `: ${text("reason")}` : "."
       }`.replace(/\s{2,}/g, " ");
+    case "course-unpublished":
+      return `${text("by") === "staff" ? "Datarango" : "Your organization"} unpublished your course ${
+        text("title") ?? ""
+      }${text("reason") ? `: ${text("reason")}` : "."}`.replace(/\s{2,}/g, " ");
     case "course-completed":
       return "You finished a course — nice work.";
     case "course-assigned":

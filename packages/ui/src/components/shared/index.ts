@@ -39,3 +39,4 @@ export * from "./price";
 export * from "./auth-layout";
 export * from "./sign-in-form";
 export * from "./invite-accept";
+export * from "./unpublish-course-dialog";
