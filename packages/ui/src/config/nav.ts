@@ -1,5 +1,7 @@
 import {
   Bell,
+  Briefcase,
+  PenTool,
   Compass,
   BarChart3,
   BookOpen,
@@ -219,7 +221,44 @@ export const ADMIN_NAV: NavGroup[] = [
   {
     items: [
       { label: "Overview", href: "/overview", icon: LayoutDashboard },
-      { label: "Users", href: "/users", icon: Users, permission: "users:accounts:view" },
+      {
+        // Each kind of person has its own list: people who learn, people who
+        // run an organization, people who publish courses, and our own staff.
+        label: "People",
+        href: "/people",
+        icon: Users,
+        keywords: ["users", "accounts"],
+        children: [
+          {
+            label: "Learners",
+            href: "/users",
+            icon: GraduationCap,
+            keywords: ["users", "students", "accounts"],
+            permission: "users:accounts:view",
+          },
+          {
+            label: "Org Admins",
+            href: "/org-admins",
+            icon: Briefcase,
+            keywords: ["owners", "organization admins"],
+            permission: "users:accounts:view",
+          },
+          {
+            label: "Creators",
+            href: "/creators",
+            icon: PenTool,
+            keywords: ["authors", "instructors"],
+            permission: "creator:courses:view",
+          },
+          {
+            label: "Staff",
+            href: "/staff",
+            icon: UserCog,
+            keywords: ["admins", "team", "invite"],
+            permission: "staff:accounts:view",
+          },
+        ],
+      },
       {
         label: "Organizations",
         href: "/organizations",
@@ -285,13 +324,6 @@ export const ADMIN_NAV: NavGroup[] = [
             permission: "flags:features:view",
           },
         ],
-      },
-      {
-        label: "Staff",
-        href: "/staff",
-        icon: UserCog,
-        keywords: ["admins", "team", "invite"],
-        permission: "staff:accounts:view",
       },
       {
         label: "Roles & Permissions",

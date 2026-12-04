@@ -2,7 +2,7 @@
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
@@ -31,15 +31,19 @@ import { signInMethods, usePlatformUser, useSetUserActive } from "@/hooks/people
 export default function UserPage() {
   const { userId } = useParams<{ userId: string }>();
   const canRead = useStaffPermission("users:accounts:view");
+  const router = useRouter();
 
   return (
     <PageLayout title="User" subtitle="Account details.">
-      <Link
-        href="/users"
+      {/* Learners, Org Admins and Creators all open this page, so go back to
+          whichever list it came from; a direct visit falls back to Learners. */}
+      <button
+        type="button"
+        onClick={() => (window.history.length > 1 ? router.back() : router.push("/users"))}
         className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
       >
-        <ArrowLeft className="size-4" /> All users
-      </Link>
+        <ArrowLeft className="size-4" /> Back
+      </button>
       {canRead ? (
         <UserDetail userId={userId} />
       ) : (
