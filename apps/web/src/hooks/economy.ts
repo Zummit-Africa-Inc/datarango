@@ -15,7 +15,12 @@ import { useApi } from "@datarango/api";
  */
 
 export type TransactionKind =
-  "reward" | "redemptionReserve" | "redemptionCommit" | "redemptionRelease" | "adjustment";
+  | "reward"
+  | "redemptionReserve"
+  | "redemptionCommit"
+  | "redemptionRelease"
+  | "adjustment"
+  | "purchase";
 
 export type RedemptionStatus = "reserved" | "committed" | "compensated";
 
@@ -88,7 +93,55 @@ export const TRANSACTION_LABELS: Record<TransactionKind, string> = {
   redemptionCommit: "Unlock settled",
   redemptionRelease: "Refunded",
   adjustment: "Adjustment",
+  purchase: "Bought",
 };
+
+// ── Buying tokens ───────────────────────────────────────────────────────────
+
+/** A fixed pack (PRICING.md §5.5). Only packs in a currency that can be paid are listed. */
+export interface TokenPack {
+  code: string;
+  currency: string;
+  tokens: number;
+  amountMinor: number;
+  /** Saving against the base rate in basis points (500 = 5%). */
+  discountBps: number;
+}
+
+export interface TokenPurchase {
+  id: string;
+  packCode: string;
+  tokens: number;
+  currency: string;
+  amountMinor: number;
+  status: "pending" | "paid" | "declined";
+  failureMessage: string | null;
+  createdAt: string;
+  completedAt: string | null;
+}
+
+export const useTokenPacks = () =>
+  useApi.query<{ packs: TokenPack[] }>(["token-packs"], "/economy/billing/token-packs", {
+    orgScoped: false,
+    staleTime: 5 * 60_000,
+  });
+
+/** Opens Paystack for a pack. The tokens arrive once the payment is confirmed. */
+export const useBuyTokens = () =>
+  useApi.mutation<
+    { packCode: string; currency: string },
+    { purchase: TokenPurchase; checkoutUrl: string | null }
+  >("/economy/billing/token-purchases");
+
+/** Settles a pack purchase on the return page; the server asks Paystack. */
+export const useConfirmTokenPurchase = () =>
+  useApi.mutation<{ reference: string }, { purchase: TokenPurchase }>(
+    "/economy/billing/token-purchases/confirm",
+    {
+      invalidates: [["wallet"], ["wallet-balance"], ["wallet-statement"]],
+      toast: { error: false },
+    },
+  );
 
 // ── The learner's wallet ────────────────────────────────────────────────────
 

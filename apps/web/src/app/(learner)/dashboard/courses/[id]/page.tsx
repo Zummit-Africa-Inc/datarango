@@ -37,6 +37,7 @@ import {
   toast,
 } from "@datarango/ui";
 
+import { BuyTokensDialog } from "@/components/buy-tokens-dialog";
 import { CourseCard } from "@/components/learning/course-card";
 import { CreatorStrip, FavoriteButton } from "@/components/learning/creator";
 import { Discussions } from "@/components/learning/discussions";
@@ -413,10 +414,13 @@ const UnlockWithTokens = ({
         {secondary ? "Or pay" : "Unlock for"} {tokens.toLocaleString("en-GB")} tokens
       </Button>
       {wallet && short && (
-        <p className="text-foreground-muted text-xs">
-          You have {balance.toLocaleString("en-GB")} tokens. Earn more by passing quizzes and
-          exercises.
-        </p>
+        <div className="space-y-2">
+          <p className="text-foreground-muted text-xs">
+            You have {balance.toLocaleString("en-GB")} tokens. Earn more by passing quizzes and
+            exercises, or buy a pack.
+          </p>
+          <BuyTokensDialog variant="outline" />
+        </div>
       )}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>

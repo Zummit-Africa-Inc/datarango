@@ -5,6 +5,7 @@ import { ArrowDownLeft, ArrowUpRight, Coins, Trophy, Undo2 } from "lucide-react"
 
 import { Badge, Button, PageLayout, Skeleton, Statistics } from "@datarango/ui";
 
+import { BuyTokensDialog } from "@/components/buy-tokens-dialog";
 import { useDiscoverCompetitions } from "@/hooks/arena";
 import {
   TRANSACTION_LABELS,
@@ -46,7 +47,11 @@ export default function WalletPage() {
     .reduce((sum, competition) => sum + competition.tokenRewardTotal, 0);
 
   return (
-    <PageLayout title="Wallet" subtitle="What you've earned, and what you've spent it on.">
+    <PageLayout
+      title="Wallet"
+      subtitle="What you've earned or bought, and what you've spent it on."
+      actions={[<BuyTokensDialog key="buy" />]}
+    >
       {isLoading ? (
         <Skeleton skeleton="page" />
       ) : (
@@ -56,7 +61,7 @@ export default function WalletPage() {
               label="Your balance"
               value={balance.toLocaleString()}
               icon={Coins}
-              description={balance === 0 ? "Pass a rewarded quiz to earn" : "tokens"}
+              description={balance === 0 ? "Earn them from quizzes, or buy a pack" : "tokens"}
             />
             <Statistics
               label="Earned all time"
@@ -78,12 +83,15 @@ export default function WalletPage() {
               <Coins className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
               <p className="font-heading text-ink mt-3 text-lg">Nothing in the wallet yet</p>
               <p className="text-muted-foreground mt-1 text-sm">
-                Tokens arrive when you pass a quiz its creator has attached a reward to. Spend them
-                to unlock courses.
+                Earn tokens by passing quizzes that carry a reward, or buy a pack. Spend them to
+                unlock courses.
               </p>
-              <Button asChild className="mt-6" variant="outline">
-                <Link href="/dashboard/courses">Browse courses</Link>
-              </Button>
+              <div className="mt-6 flex flex-wrap justify-center gap-2">
+                <BuyTokensDialog />
+                <Button asChild variant="outline">
+                  <Link href="/dashboard/courses">Browse courses</Link>
+                </Button>
+              </div>
             </div>
           ) : (
             <div className="border-hairline bg-card rounded-xs border">
