@@ -60,7 +60,7 @@ export default function PoliciesPage() {
 
   if (!activeOrgId || !canView) {
     return (
-      <PageLayout title="Access policies">
+      <PageLayout title="Access Policies">
         <Notice
           title="You can't see access policies"
           body={

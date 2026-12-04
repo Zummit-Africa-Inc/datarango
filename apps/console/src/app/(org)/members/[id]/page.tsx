@@ -1,13 +1,16 @@
 "use client";
 
 import { Ban, Pencil, RotateCcw, Trash2, Users } from "lucide-react";
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
+import Link from "next/link";
 
-import { useActiveOrg } from "@datarango/auth";
+import { memberLabel, memberStatus, permissionLabel, useOrgMember } from "@/hooks/orgs";
 import { Badge, Button, PageLayout, PropertyList, Skeleton } from "@datarango/ui";
-
+import { useCourseTitles } from "@/hooks/course-titles";
+import { useOrgAssignments } from "@/hooks/learning";
+import { useMemberAccess } from "@/hooks/policies";
+import { useActiveOrg } from "@datarango/auth";
 import {
   BackButton,
   FormSection,
@@ -22,10 +25,6 @@ import {
   useMemberActionDialog,
   useMemberActions,
 } from "@/components/member-actions";
-import { useCourseTitles } from "@/hooks/course-titles";
-import { useOrgAssignments } from "@/hooks/learning";
-import { memberLabel, memberStatus, permissionLabel, useOrgMember } from "@/hooks/orgs";
-import { useMemberAccess } from "@/hooks/policies";
 
 const STATUS = {
   active: { tone: "success", label: "Active" },

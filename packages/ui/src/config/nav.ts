@@ -158,7 +158,7 @@ export const ORG_NAV: NavGroup[] = [
         children: [
           { label: "Members", href: "/members", permission: "org.members.view" },
           { label: "Roles", href: "/roles", permission: "org.roles.manage" },
-          { label: "Access policies", href: "/policies", permission: "org.roles.manage" },
+          { label: "Access Policies", href: "/policies", permission: "org.roles.manage" },
         ],
       },
       {
@@ -200,12 +200,6 @@ export const ORG_NAV: NavGroup[] = [
             href: "/settings",
             permission: "org.settings.manage",
             keywords: ["sso", "domains", "branding", "policy", "security", "notifications"],
-          },
-          {
-            label: "IAM Policy",
-            href: "/iam-policy",
-            permission: "",
-            keywords: ["iam"],
           },
           {
             label: "AI Providers",
