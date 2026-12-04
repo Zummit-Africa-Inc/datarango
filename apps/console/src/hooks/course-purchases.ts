@@ -42,12 +42,22 @@ export const useOrgCoursePurchases = (enabled: boolean) =>
     enabled,
   });
 
+export interface PurchaseResult {
+  purchase: CoursePurchase;
+  /** Set when the payment happens on Paystack's page; send the admin there. */
+  checkoutUrl?: string | null;
+}
+
 /** Buys for the org in context; the server checks org.billing.manage. */
 export const useBuyCourseForOrg = () =>
-  useApi.mutation<{ courseId: string; forOrganization: true }, { purchase: CoursePurchase }>(
+  useApi.mutation<{ courseId: string; forOrganization: true }, PurchaseResult>(
     "/economy/billing/course-purchases",
-    {
-      invalidates: [PURCHASES],
-      toast: { success: "Course bought. You can assign it to members now." },
-    },
+    { invalidates: [PURCHASES] },
+  );
+
+/** Settles a purchase when Paystack sends the admin back to `/checkout/paystack`. */
+export const useConfirmOrgCoursePurchase = () =>
+  useApi.mutation<{ reference: string }, PurchaseResult>(
+    "/economy/billing/course-purchases/confirm",
+    { invalidates: [PURCHASES], toast: { error: false } },
   );

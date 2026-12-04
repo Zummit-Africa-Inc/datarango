@@ -34,6 +34,7 @@ import {
   TabsTrigger,
   parsePrices,
   pricingFromPrices,
+  toast,
 } from "@datarango/ui";
 
 import { CourseCard } from "@/components/learning/course-card";
@@ -327,6 +328,7 @@ const BuyWithCash = ({
   currency: string;
 }) => {
   const [open, setOpen] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
   const buy = useBuyCourse(courseId);
   const price = formatCash(amountMinor, currency);
 
@@ -350,15 +352,29 @@ const BuyWithCash = ({
               <Button variant="outline">Cancel</Button>
             </DialogClose>
             <Button
-              disabled={buy.isPending}
+              disabled={buy.isPending || redirecting}
               onClick={() =>
                 buy.mutate(
                   { courseId, forOrganization: false },
-                  { onSuccess: () => setOpen(false) },
+                  {
+                    onSuccess: (result) => {
+                      if (result.checkoutUrl) {
+                        setRedirecting(true);
+                        window.location.assign(result.checkoutUrl);
+                        return;
+                      }
+                      toast.success("Purchase complete. The course is yours.");
+                      setOpen(false);
+                    },
+                  },
                 )
               }
             >
-              {buy.isPending ? "Paying…" : `Pay ${price}`}
+              {redirecting
+                ? "Opening the payment page…"
+                : buy.isPending
+                  ? "Paying…"
+                  : `Pay ${price}`}
             </Button>
           </DialogFooter>
         </DialogContent>
