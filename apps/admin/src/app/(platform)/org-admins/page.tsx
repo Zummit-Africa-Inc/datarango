@@ -15,12 +15,12 @@ export default function OrgAdminsPage() {
   const canRead = useStaffPermission("users:accounts:view");
 
   return (
-    <PageLayout title="Org Admins" subtitle="People who own or administer an organization.">
+    <PageLayout title="Organization Admins" subtitle="People who own or administer an organization.">
       {canRead ? (
         <UserDirectory type="org_admin" />
       ) : (
         <Notice
-          title="You can't see org admins"
+          title="You can't see organization admins"
           body="The list shows people's email addresses, so it needs the users:accounts:view permission."
         />
       )}
