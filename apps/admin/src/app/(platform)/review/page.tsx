@@ -19,14 +19,12 @@ import {
 } from "@datarango/ui";
 
 import { formatDate } from "@/components/people-ui";
-import { ReviewCourseDetail } from "@/components/review-course-detail";
 import { useReviewQueue, type ReviewQueueItem } from "@/hooks/review";
 
 const PAGE_SIZE = 25;
 
 export default function ReviewQueuePage() {
   const [page, setPage] = useState(1);
-  const [selected, setSelected] = useState<ReviewQueueItem | null>(null);
 
   // Checked before rendering rather than letting the call 403. Learning
   // re-checks courses.review on every decision.
@@ -47,20 +45,6 @@ export default function ReviewQueuePage() {
           </p>
         </div>
       </PageLayout>
-    );
-  }
-
-  if (selected) {
-    return (
-      <ReviewCourseDetail
-        item={selected}
-        onDone={() => {
-          setSelected(null);
-          // Back to page 1: the decided course has left the queue, so the page
-          // the reviewer was on may no longer hold what it did.
-          setPage(1);
-        }}
-      />
     );
   }
 
@@ -97,12 +81,7 @@ export default function ReviewQueuePage() {
             </TableHeader>
             <TableBody>
               {items.map((item) => (
-                <QueueRow
-                  key={item.courseId}
-                  item={item}
-                  linkCreator={canSeeUsers}
-                  onReview={() => setSelected(item)}
-                />
+                <QueueRow key={item.courseId} item={item} linkCreator={canSeeUsers} />
               ))}
             </TableBody>
           </Table>
@@ -138,25 +117,17 @@ export default function ReviewQueuePage() {
   );
 }
 
-const QueueRow = ({
-  item,
-  linkCreator,
-  onReview,
-}: {
-  item: ReviewQueueItem;
-  linkCreator: boolean;
-  onReview: () => void;
-}) => {
+const QueueRow = ({ item, linkCreator }: { item: ReviewQueueItem; linkCreator: boolean }) => {
   const days = (Date.now() - new Date(item.submittedAt).getTime()) / 86_400_000;
   return (
     <TableRow>
       <TableCell className="max-w-md">
-        <button type="button" onClick={onReview} className="block w-full text-left">
+        <Link href={`/review/${item.courseId}`} className="block">
           <span className="text-ink block truncate font-medium hover:underline">{item.title}</span>
           <span className="text-muted-foreground block truncate text-xs">
             {item.summary || "No summary."}
           </span>
-        </button>
+        </Link>
       </TableCell>
       <TableCell className="text-sm whitespace-nowrap">
         {linkCreator ? (
@@ -180,8 +151,8 @@ const QueueRow = ({
         </Badge>
       </TableCell>
       <TableCell className="text-right">
-        <Button size="sm" onClick={onReview}>
-          Review
+        <Button size="sm" asChild>
+          <Link href={`/review/${item.courseId}`}>Review</Link>
         </Button>
       </TableCell>
     </TableRow>
