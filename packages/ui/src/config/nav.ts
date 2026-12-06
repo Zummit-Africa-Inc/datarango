@@ -109,6 +109,11 @@ export const LEARNER_NAV: NavGroup[] = [
           { label: "Badges", href: "/dashboard/achievements", keywords: ["achievements"] },
         ],
       },
+      {
+        label: "Notifications",
+        href: "/dashboard/notifications",
+        icon: Bell,
+      },
     ],
   },
   {

@@ -42,6 +42,22 @@ export const createAuthClient = ({
     return refreshing;
   };
 
+  const postWithTimeout = async (url: string, credentials = false): Promise<void> => {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 5_000);
+    try {
+      await fetch(url, {
+        method: "POST",
+        ...(credentials ? { credentials: "include" as const } : {}),
+        signal: controller.signal,
+      });
+    } catch {
+      // Local sign-out must still complete if a remote endpoint is unavailable.
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  };
+
   return {
     /** Redirects to the hosted sign-in flow, preserving the return location. */
     signIn: (returnTo?: string): void => {
@@ -55,13 +71,11 @@ export const createAuthClient = ({
      * back in, so "sign out" and "switch account" would do nothing.
      */
     signOut: async (redirectTo = "/"): Promise<void> => {
-      await Promise.all([
-        fetch(`${basePath}/signout`, { method: "POST" }).catch(() => undefined),
-        fetch(`${apiUrl}/auth/logout`, { method: "POST", credentials: "include" }).catch(
-          () => undefined,
-        ),
-      ]);
       useSessionStore.getState().clearSession();
+      await Promise.all([
+        postWithTimeout(`${basePath}/signout`),
+        postWithTimeout(`${apiUrl}/auth/logout`, true),
+      ]);
       window.location.assign(redirectTo);
     },
     /** Silent refresh via the rotating refresh cookie; null when the session is gone. */

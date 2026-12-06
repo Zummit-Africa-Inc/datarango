@@ -1,15 +1,15 @@
 "use client";
 
-import { ArrowLeft, Building2 } from "lucide-react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState, type ReactNode } from "react";
+import { ArrowLeft, Building2 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 
+import { AuthHeading, type AuthHeadingProps } from "./auth-layout";
+import { OtpInput } from "./otp-input";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
-import { AuthHeading, type AuthHeadingProps } from "./auth-layout";
-import { OtpInput } from "./otp-input";
 
 /**
  * What accounts and the auth BFF can send back as `?error=`. Rendering the

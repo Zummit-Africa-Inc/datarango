@@ -1,5 +1,7 @@
 "use client";
 
+import { useMemo } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   Award,
@@ -12,26 +14,11 @@ import {
   Play,
   Trophy,
 } from "lucide-react";
-import { useMemo } from "react";
-import Link from "next/link";
 
-import {
-  Badge,
-  Button,
-  CatalogueThumbnail,
-  EmptyState,
-  ProgressBar,
-  ProgressRing,
-  Shimmer,
-  StatCard,
-  UserAvatar,
-  cn,
-} from "@datarango/ui";
-
+import { useBadges, useLeaderboard, useStanding } from "@/hooks/economy";
+import { useMyAttempts, type QuizAttempt } from "@/hooks/assessment";
 import { CourseCard } from "@/components/learning/course-card";
 import { useDiscoverCompetitions } from "@/hooks/arena";
-import { useMyAttempts, type QuizAttempt } from "@/hooks/assessment";
-import { useBadges, useLeaderboard, useStanding } from "@/hooks/economy";
 import {
   useCourseProgress,
   useCourseTree,
@@ -40,6 +27,22 @@ import {
   useMyEnrollments,
   type Enrollment,
 } from "@/hooks/learning";
+import {
+  Badge,
+  Button,
+  CatalogueThumbnail,
+  ChartWidget,
+  EmptyState,
+  ProgressBar,
+  ProgressRing,
+  Shimmer,
+  Skeleton,
+  StatCard,
+  TableWidget,
+  UserAvatar,
+  WidgetRenderer,
+  cn,
+} from "@datarango/ui";
 
 const RECOMMENDED = 4;
 const RECENT_ATTEMPTS = 5;
@@ -146,6 +149,28 @@ export default function DashboardPage() {
             accent="violet"
           />
         </div>
+
+        {/* <div className="bg-card border-border flex flex-col gap-3 rounded-md border p-5 text-sm">
+          <Chart
+            key="analytics"
+            loading={false}
+            widget={{
+              id: "analytics",
+              name: "Learning Analytics",
+              type: "data",
+              dataType: "chart",
+              chartType: "bar",
+              data: {
+                labels: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+                series: [
+                  { name: "Courses", data: [] },
+                  { name: "Quizzes", data: [] },
+                  { name: "Lessons", data: [] },
+                ],
+              },
+            }}
+          />
+        </div> */}
 
         <div className={cn("grid gap-6", current && "lg:grid-cols-2")}>
           {current && (
@@ -508,3 +533,23 @@ const AttemptRow = ({ attempt }: { attempt: QuizAttempt }) => (
     )}
   </li>
 );
+
+const Chart = ({
+  widget,
+  loading,
+  empty,
+}: {
+  widget: ChartWidget | TableWidget | undefined;
+  loading: boolean;
+  empty?: string;
+}) =>
+  loading || !widget ? (
+    <Skeleton skeleton="widget" />
+  ) : empty ? (
+    <div className="border-border bg-card flex h-full min-h-64 flex-col rounded-md border p-5">
+      <p className="text-ink text-sm font-medium">{widget.name}</p>
+      <p className="text-muted-foreground m-auto text-sm">{empty}</p>
+    </div>
+  ) : (
+    <WidgetRenderer widget={widget} />
+  );

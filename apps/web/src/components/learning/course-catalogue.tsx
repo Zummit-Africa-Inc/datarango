@@ -1,9 +1,18 @@
 "use client";
 
 import { BookOpen, Search } from "lucide-react";
-import Link from "next/link";
 import { useMemo } from "react";
+import Link from "next/link";
 
+import { CourseCard, CoursePrice } from "@/components/learning/course-card";
+import {
+  useCourseProgress,
+  useCourseTree,
+  useDiscoverCourses,
+  useMyEnrollments,
+  type Course,
+  type Enrollment,
+} from "@/hooks/learning";
 import {
   Badge,
   Button,
@@ -20,16 +29,6 @@ import {
   listParam,
   useListParams,
 } from "@datarango/ui";
-
-import { CourseCard, CoursePrice } from "@/components/learning/course-card";
-import {
-  useCourseProgress,
-  useCourseTree,
-  useDiscoverCourses,
-  useMyEnrollments,
-  type Course,
-  type Enrollment,
-} from "@/hooks/learning";
 
 const TABS = ["all", "in-progress", "completed"] as const;
 type Tab = (typeof TABS)[number];

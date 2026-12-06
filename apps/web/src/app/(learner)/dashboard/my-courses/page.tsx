@@ -2,9 +2,8 @@
 
 import { Suspense } from "react";
 
-import { Skeleton } from "@datarango/ui";
-
 import { CourseCatalogue } from "@/components/learning/course-catalogue";
+import { Skeleton } from "@datarango/ui";
 
 export default function MyCoursesPage() {
   return (

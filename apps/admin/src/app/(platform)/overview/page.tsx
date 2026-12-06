@@ -144,7 +144,7 @@ export default function OverviewPage() {
       <Stat
         key="mrr"
         href="/billing"
-        label="Monthly recurring revenue"
+        label="Monthly Recurring Revenue"
         loading={billing.isLoading}
         text={b ? money(b.monthlyRecurring.slice(0, 1)) : undefined}
         hint={
@@ -178,7 +178,7 @@ export default function OverviewPage() {
               widget={
                 b && {
                   id: `revenue-${c}`,
-                  name: `Paid invoices · ${c}`,
+                  name: `Paid Invoices · ${c}`,
                   type: "data",
                   dataType: "chart",
                   chartType: "bar",
@@ -203,7 +203,7 @@ export default function OverviewPage() {
         widget={
           b && {
             id: "subscriptions",
-            name: "New subscriptions",
+            name: "New Subscriptions",
             type: "data",
             dataType: "chart",
             chartType: "bar",
@@ -224,7 +224,7 @@ export default function OverviewPage() {
         widget={
           b && {
             id: "plans",
-            name: "Live subscriptions by plan",
+            name: "Live Subscriptions by Plan",
             type: "data",
             dataType: "chart",
             chartType: "donut",
@@ -263,7 +263,7 @@ export default function OverviewPage() {
         widget={
           l && {
             id: "enrolments",
-            name: "Enrolments and completions",
+            name: "Enrolments and Completions",
             type: "data",
             dataType: "chart",
             chartType: "line",
@@ -283,7 +283,7 @@ export default function OverviewPage() {
         widget={
           l && {
             id: "courses",
-            name: `Courses by status · ${l.courses.total}`,
+            name: `Courses by Status · ${l.courses.total}`,
             type: "data",
             dataType: "chart",
             chartType: "donut",
@@ -313,7 +313,7 @@ export default function OverviewPage() {
       <Stat
         key="tokens"
         href="/rewards"
-        label="Tokens rewarded"
+        label="Tokens Rewarded"
         loading={tokens.isLoading}
         value={t?.tokensRewarded}
         hint={
@@ -332,7 +332,7 @@ export default function OverviewPage() {
         widget={
           t && {
             id: "tokens",
-            name: "Tokens rewarded and spent",
+            name: "Tokens Rewarded and Spent",
             type: "data",
             dataType: "chart",
             chartType: "bar",
@@ -358,7 +358,7 @@ export default function OverviewPage() {
       <Stat
         key="pastdue"
         href="/billing"
-        label="Past due or cancelling"
+        label="Past Due or Cancelling"
         loading={false}
         value={billing.data.pastDue + billing.data.cancellingAtPeriodEnd}
         hint={`${billing.data.pastDue} past due · ${billing.data.cancellingAtPeriodEnd} cancelling · ${money(billing.data.openInvoices)} unpaid`}

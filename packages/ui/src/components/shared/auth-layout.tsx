@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import type { ReactNode } from "react";
+import Link from "next/link";
 import {
   BadgeCheck,
   Blocks,
@@ -16,11 +16,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { Blob, DotGrid, Ring, Sparkle, type ShapeAccent } from "./shapes";
 import { ACCENT_CLASSES, type AccentToken } from "../../config/accents";
+import { ThemeToggle } from "./theme";
 import { cn } from "../../lib";
 import { Logo } from "./logo";
-import { Blob, DotGrid, Ring, Sparkle, type ShapeAccent } from "./shapes";
-import { ThemeToggle } from "./theme";
 
 /** Who a sign-in page is for. Each app has its own (§7.7). */
 export type AuthAudience = "learner" | "creator" | "org" | "admin";

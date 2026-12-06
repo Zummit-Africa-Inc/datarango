@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 
 import { PageLayout, TabList, TabPanel, ThemeSelect } from "@datarango/ui";
 
-import { EmailStatus } from "@/components/settings/email-status";
-import { MfaSection } from "@/components/settings/mfa-section";
-import { PasswordSection } from "@/components/settings/password-section";
-import { ProfileForm } from "@/components/settings/profile-form";
-import { SessionsSection } from "@/components/settings/sessions-section";
-import { NotificationInbox } from "@/components/settings/notification-inbox";
 import { NotificationPreferences } from "@/components/settings/notification-preferences";
+import { NotificationInbox } from "@/components/settings/notification-inbox";
+import { PasswordSection } from "@/components/settings/password-section";
+import { SessionsSection } from "@/components/settings/sessions-section";
+import { EmailStatus } from "@/components/settings/email-status";
+import { ProfileForm } from "@/components/settings/profile-form";
+import { MfaSection } from "@/components/settings/mfa-section";
 
 const TABS = [
   { label: "Profile", value: "profile" },
