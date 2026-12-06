@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 import {
   listParam,
   Maybe,
   Notification,
   PageLayout,
+  Skeleton,
   Tabs,
   TabsList,
   TabsTrigger,
@@ -34,19 +35,21 @@ export default function NotificationPage() {
   const { tab, page, size } = params;
 
   return (
-    <PageLayout title="Notifications" subtitle="">
-      <Tabs value={tab} onValueChange={(next) => set({ tab: next as Tab })}>
-        <TabsList>
-          {TABS.map((value) => (
-            <TabsTrigger key={value} value={value}>
-              {TAB_LABELS[value]}
-              {value !== "all" && (
-                <span className="text-foreground-subtle ml-1.5 font-mono text-xs">0</span>
-              )}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
-    </PageLayout>
+    <Suspense fallback={<Skeleton skeleton="list" count={6} />}>
+      <PageLayout title="Notifications" subtitle="">
+        <Tabs value={tab} onValueChange={(next) => set({ tab: next as Tab })}>
+          <TabsList>
+            {TABS.map((value) => (
+              <TabsTrigger key={value} value={value}>
+                {TAB_LABELS[value]}
+                {value !== "all" && (
+                  <span className="text-foreground-subtle ml-1.5 font-mono text-xs">0</span>
+                )}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      </PageLayout>
+    </Suspense>
   );
 }

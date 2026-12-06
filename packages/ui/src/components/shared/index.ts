@@ -5,7 +5,6 @@ export * from "./bread-crumb";
 export * from "./calendar";
 export * from "./data-table";
 export * from "./date-picker";
-export * from "./illustration";
 export * from "./kanban";
 export * from "./loader";
 export * from "./logo";
