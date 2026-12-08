@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, UserCheck, UserPlus } from "lucide-react";
+import { Globe, Heart, MapPin, UserCheck, UserPlus } from "lucide-react";
 
 import { Button, cn } from "@datarango/ui";
 
@@ -68,7 +68,7 @@ export const CreatorStrip = ({ creatorId }: { creatorId: string }) => {
   return (
     <div className="border-border mt-5 flex flex-wrap items-center gap-3 border-t pt-4">
       <Link
-        href={`/dashboard/creators/${creatorId}`}
+        href={`/dashboard/courses/creators/${creatorId}`}
         className="group flex min-w-0 items-center gap-3"
       >
         <CreatorAvatar page={page} />
@@ -84,6 +84,95 @@ export const CreatorStrip = ({ creatorId }: { creatorId: string }) => {
       </Link>
       <FollowButton page={page} size="sm" />
     </div>
+  );
+};
+
+/** The public links a creator can set, in the order they're shown. */
+export const CREATOR_LINKS = [
+  { key: "websiteUrl", label: "Website" },
+  { key: "linkedInUrl", label: "LinkedIn" },
+  { key: "twitterUrl", label: "X" },
+  { key: "githubUrl", label: "GitHub" },
+  { key: "youtubeUrl", label: "YouTube" },
+] as const;
+
+export const CreatorLinks = ({ profile }: { profile: CreatorPage["profile"] }) => {
+  const links = CREATOR_LINKS.flatMap((l) =>
+    profile?.[l.key] ? [{ ...l, href: profile[l.key]! }] : [],
+  );
+  if (links.length === 0) return null;
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {links.map((l) => (
+        <li key={l.key}>
+          <a
+            href={l.href}
+            target="_blank"
+            rel="noreferrer nofollow"
+            className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs"
+          >
+            <Globe className="size-3" />
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+/**
+ * "About the creator" on a course page: their public profile (headline, bio,
+ * location, links) as they set it in Studio, with a link to their page.
+ */
+export const CreatorCard = ({ creatorId }: { creatorId: string }) => {
+  const { data: page } = useCreatorPage(creatorId);
+  if (!page) return null;
+  const profile = page.profile;
+  const href = `/dashboard/courses/creators/${creatorId}`;
+  return (
+    <section className="border-border bg-card space-y-3 rounded-lg border p-5">
+      <h2 className="text-foreground-muted text-xs font-medium tracking-wide uppercase">
+        About the creator
+      </h2>
+      <Link href={href} className="group flex min-w-0 items-center gap-3">
+        <CreatorAvatar page={page} />
+        <span className="min-w-0">
+          <span className="text-foreground block truncate font-medium group-hover:underline group-hover:underline-offset-2">
+            {page.displayName}
+          </span>
+          {profile?.headline && (
+            <span className="text-foreground-muted block text-xs">{profile.headline}</span>
+          )}
+        </span>
+      </Link>
+      <p className="text-foreground-muted flex flex-wrap gap-x-3 gap-y-1 text-xs">
+        <span>
+          {page.followerCount.toLocaleString("en-US")} follower
+          {page.followerCount === 1 ? "" : "s"}
+        </span>
+        <span>
+          {page.courseCount} course{page.courseCount === 1 ? "" : "s"}
+        </span>
+        {profile?.location && (
+          <span className="flex items-center gap-1">
+            <MapPin className="size-3" />
+            {profile.location}
+          </span>
+        )}
+      </p>
+      {profile?.bio && (
+        <p className="text-foreground line-clamp-6 text-sm leading-relaxed whitespace-pre-line">
+          {profile.bio}
+        </p>
+      )}
+      <CreatorLinks profile={profile} />
+      <div className="flex flex-wrap gap-2">
+        <FollowButton page={page} size="sm" />
+        <Button asChild size="sm" variant="outline">
+          <Link href={href}>View profile</Link>
+        </Button>
+      </div>
+    </section>
   );
 };
 

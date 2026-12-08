@@ -43,7 +43,7 @@ export default function FavoritesPage() {
               <CourseCard course={f.course} enrolled={enrolled.has(f.course.id)} />
               <div className="flex items-center justify-between gap-2 text-xs">
                 <Link
-                  href={`/dashboard/creators/${f.creatorId}`}
+                  href={`/dashboard/courses/creators/${f.creatorId}`}
                   className="text-foreground-muted hover:text-foreground truncate"
                 >
                   by {f.creatorName}
