@@ -3,6 +3,7 @@ import {
   Briefcase,
   PenTool,
   Compass,
+  Database,
   BarChart3,
   BookOpen,
   Building2,
@@ -303,6 +304,20 @@ export const ADMIN_NAV: NavGroup[] = [
         icon: MessagesSquare,
         keywords: ["forum", "moderation", "threads"],
         permission: "learning:discussions:view",
+      },
+      {
+        label: "Datasets",
+        href: "/datasets",
+        icon: Database,
+        keywords: ["arena", "data"],
+        permission: "arena:datasets:view",
+      },
+      {
+        label: "Competitions",
+        href: "/competitions",
+        icon: Trophy,
+        keywords: ["arena", "challenges"],
+        permission: "arena:competitions:view",
       },
       {
         label: "Reward Rules",

@@ -1,0 +1,209 @@
+"use client";
+
+import { Database } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+import { useStaffPermission } from "@datarango/auth";
+import {
+  Badge,
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  PageLayout,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Textarea,
+} from "@datarango/ui";
+
+import { Field } from "@/components/form";
+import { Notice, formatDate } from "@/components/people-ui";
+import { slugify, useCreateDataset, useStaffDatasets } from "@/hooks/arena";
+
+/** Datarango's own datasets: the free platform datasets competitions are built on. */
+export default function DatasetsPage() {
+  const canView = useStaffPermission("arena:datasets:view");
+  const canManage = useStaffPermission("arena:datasets:manage");
+  const { data, isLoading } = useStaffDatasets(canView);
+  const [creating, setCreating] = useState(false);
+
+  if (!canView) {
+    return (
+      <PageLayout title="Datasets">
+        <Notice
+          title="You can't see datasets"
+          body="This needs the arena:datasets:view permission."
+        />
+      </PageLayout>
+    );
+  }
+
+  const datasets = data?.datasets ?? [];
+
+  return (
+    <PageLayout
+      title="Datasets"
+      subtitle="Datarango's own datasets. Publish a version to make it public and usable in competitions."
+      count={data?.total}
+      actions={
+        canManage
+          ? [
+              <Button key="new" onClick={() => setCreating(true)}>
+                New dataset
+              </Button>,
+            ]
+          : []
+      }
+    >
+      {isLoading ? (
+        <Skeleton skeleton="table" rows={5} columns={4} />
+      ) : datasets.length === 0 ? (
+        <Notice
+          icon={<Database className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
+          title="No datasets yet"
+          body="Create one, upload its files as a version, then publish it."
+        />
+      ) : (
+        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="min-w-64">Dataset</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>License</TableHead>
+                <TableHead className="text-right">Downloads</TableHead>
+                <TableHead>Updated</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {datasets.map((d) => (
+                <TableRow key={d.id}>
+                  <TableCell>
+                    <Link
+                      href={`/datasets/${d.id}`}
+                      className="text-ink font-medium hover:underline"
+                    >
+                      {d.title}
+                    </Link>
+                    <p className="text-muted-foreground mono-data text-xs">{d.slug}</p>
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      appearance="soft"
+                      tone={d.status === "published" ? "success" : "neutral"}
+                    >
+                      {d.status === "published" ? "Published" : "Draft"}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-muted-foreground text-sm">{d.license}</TableCell>
+                  <TableCell className="text-right tabular-nums">{d.downloadCount}</TableCell>
+                  <TableCell className="text-muted-foreground whitespace-nowrap">
+                    {formatDate(d.updatedAt)}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+
+      {creating && <NewDatasetDialog onClose={() => setCreating(false)} />}
+    </PageLayout>
+  );
+}
+
+const NewDatasetDialog = ({ onClose }: { onClose: () => void }) => {
+  const router = useRouter();
+  const create = useCreateDataset();
+  const [title, setTitle] = useState("");
+  const [slug, setSlug] = useState("");
+  const [slugTouched, setSlugTouched] = useState(false);
+  const [summary, setSummary] = useState("");
+  const [license, setLicense] = useState("CC0-1.0");
+  const [tags, setTags] = useState("");
+  const effectiveSlug = slugTouched ? slug : slugify(title);
+
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>New dataset</DialogTitle>
+          <DialogDescription>
+            Saved as a draft. Add its files as a version, then publish.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-4">
+          <Field label="Title" htmlFor="ds-title">
+            <Input id="ds-title" value={title} onChange={(e) => setTitle(e.target.value)} />
+          </Field>
+          <Field label="Link name" htmlFor="ds-slug" hint="Unique across Datarango.">
+            <Input
+              id="ds-slug"
+              value={effectiveSlug}
+              onChange={(e) => {
+                setSlugTouched(true);
+                setSlug(slugify(e.target.value));
+              }}
+            />
+          </Field>
+          <Field label="Summary" htmlFor="ds-summary">
+            <Textarea
+              id="ds-summary"
+              value={summary}
+              onChange={(e) => setSummary(e.target.value)}
+              placeholder="What's in it, and where it came from."
+            />
+          </Field>
+          <Field label="License" htmlFor="ds-license">
+            <Input id="ds-license" value={license} onChange={(e) => setLicense(e.target.value)} />
+          </Field>
+          <Field label="Tags" htmlFor="ds-tags" hint="Comma-separated.">
+            <Input
+              id="ds-tags"
+              value={tags}
+              onChange={(e) => setTags(e.target.value)}
+              placeholder="classification, finance"
+            />
+          </Field>
+        </div>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <Button
+            disabled={create.isPending || !title.trim() || !effectiveSlug || !license.trim()}
+            onClick={() =>
+              create.mutate(
+                {
+                  slug: effectiveSlug,
+                  title: title.trim(),
+                  summary: summary.trim(),
+                  license: license.trim(),
+                  tags: tags
+                    .split(",")
+                    .map((t) => t.trim().toLowerCase())
+                    .filter(Boolean),
+                },
+                { onSuccess: (r) => router.push(`/datasets/${r.dataset.id}`) },
+              )
+            }
+          >
+            {create.isPending ? "Creating…" : "Create dataset"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
