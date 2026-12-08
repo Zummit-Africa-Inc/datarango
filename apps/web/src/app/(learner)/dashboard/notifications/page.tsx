@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 
-import NotificationList from "@/components/notifications/notification-list";
+import { NotificationList } from "@/components/notifications/notification-list";
 import { Skeleton } from "@datarango/ui";
 
 export default function NotificationPage() {
