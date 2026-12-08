@@ -25,7 +25,13 @@ const nextConfig: NextConfig = {
     ? { watchOptions: { pollIntervalMs: Number(process.env.NEXT_WATCH_POLL_MS) } }
     : {}),
 
-  transpilePackages: ["@datarango/ui", "@datarango/api", "@datarango/auth", "@datarango/realtime"],
+  transpilePackages: [
+    "@datarango/forum",
+    "@datarango/ui",
+    "@datarango/api",
+    "@datarango/auth",
+    "@datarango/realtime",
+  ],
 };
 
 export default nextConfig;

@@ -20,6 +20,8 @@ export type StaffPermission =
   | "orgs:organizations:manage"
   | "learning:courses:view"
   | "learning:courses:manage"
+  | "learning:discussions:view"
+  | "learning:discussions:moderate"
   | "creator:courses:view"
   | "creator:courses:approve"
   | "billing:organization:view"

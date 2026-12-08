@@ -123,6 +123,13 @@ export const notificationCopy = (entry: InboxEntry): NotificationCopy => {
       };
     }
 
+    case "forum-reply":
+    case "forum-mention":
+    case "forum-thread":
+    case "forum-moderated":
+    case "forum-override":
+      return forumCopy(entry.template, payload);
+
     case "badge-earned": {
       const name = text(payload, "name");
       return {
@@ -134,5 +141,60 @@ export const notificationCopy = (entry: InboxEntry): NotificationCopy => {
 
     default:
       return { title: text(payload, "title") ?? text(payload, "message") ?? "New notification" };
+  }
+};
+
+const MODERATION_VERB: Record<string, string> = {
+  hide: "hid",
+  remove: "removed",
+  lock: "locked",
+  unhide: "restored",
+  restore: "restored",
+  unlock: "unlocked",
+  pin: "pinned",
+  unpin: "unpinned",
+  kick: "suspended you from posting in",
+  ban: "banned you from posting in",
+  lift: "lifted your restriction in",
+};
+
+/** Course forum notifications: each links to the thread on the course page. */
+const forumCopy = (template: string, payload: Record<string, unknown>): NotificationCopy => {
+  const courseId = text(payload, "courseId");
+  const threadId = text(payload, "threadId");
+  const course = text(payload, "courseTitle") ?? "your course";
+  const thread = text(payload, "threadTitle");
+  const actor = text(payload, "actorName") ?? "Someone";
+  const excerpt = text(payload, "excerpt");
+  const reason = text(payload, "reason");
+  const href = courseId
+    ? `/dashboard/courses/${courseId}?tab=discussion${threadId ? `&thread=${threadId}` : ""}`
+    : undefined;
+
+  switch (template) {
+    case "forum-reply":
+      return { title: `${actor} replied in “${thread ?? course}”`, body: excerpt, href };
+    case "forum-mention":
+      return { title: `${actor} mentioned you in “${thread ?? course}”`, body: excerpt, href };
+    case "forum-thread":
+      return { title: `New thread in ${course}: ${thread ?? "untitled"}`, body: excerpt, href };
+    case "forum-moderated": {
+      const action = text(payload, "action") ?? "";
+      const verb = MODERATION_VERB[action] ?? "moderated";
+      const what = ["kick", "ban", "lift"].includes(action)
+        ? `the ${course} discussion`
+        : `your post${thread ? ` in “${thread}”` : ""}`;
+      return {
+        title: `A moderator ${verb} ${what}`,
+        body: reason ? `Reason: ${reason}` : undefined,
+        href,
+      };
+    }
+    default:
+      return {
+        title: `Staff overrode a moderation decision in ${course}`,
+        body: reason ? `Reason: ${reason}` : undefined,
+        href,
+      };
   }
 };
