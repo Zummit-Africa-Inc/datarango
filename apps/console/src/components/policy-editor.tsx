@@ -15,9 +15,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  Tabs,
-  TabsList,
-  TabsTrigger,
+  TabList,
   Textarea,
 } from "@datarango/ui";
 
@@ -222,12 +220,16 @@ export const PolicyEditor = ({
         cols={1}
         description="Each statement allows or denies actions, across the organization or on chosen courses. A deny always wins, and owners are never affected."
         action={
-          <Tabs value={mode} onValueChange={switchMode}>
-            <TabsList>
-              <TabsTrigger value="visual">Visual</TabsTrigger>
-              <TabsTrigger value="json">JSON</TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <div>
+            <TabList
+              activeTab={mode}
+              onTabChange={switchMode}
+              tabs={[
+                { value: "visual", label: "Visual" },
+                { value: "json", label: "JSON" },
+              ]}
+            />
+          </div>
         }
       >
         {mode === "json" ? (

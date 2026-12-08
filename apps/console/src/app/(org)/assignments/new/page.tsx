@@ -12,15 +12,13 @@ import {
   ListToolbar,
   PageLayout,
   Skeleton,
+  TabList,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-  Tabs,
-  TabsList,
-  TabsTrigger,
   cn,
 } from "@datarango/ui";
 
@@ -257,12 +255,16 @@ const CourseStep = ({
       cols={1}
       action={
         allowCatalogue ? (
-          <Tabs value={source} onValueChange={setSource}>
-            <TabsList>
-              <TabsTrigger value="org">Your organization</TabsTrigger>
-              <TabsTrigger value="catalogue">Datarango catalogue</TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <div>
+            <TabList
+              activeTab={source}
+              onTabChange={setSource}
+              tabs={[
+                { value: "org", label: "Your organization" },
+                { value: "catalogue", label: "Datarango catalogue" },
+              ]}
+            />
+          </div>
         ) : undefined
       }
     >

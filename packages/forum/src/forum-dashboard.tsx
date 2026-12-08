@@ -10,17 +10,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import {
-  Badge,
-  Button,
-  EmptyState,
-  Skeleton,
-  StatCard,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@datarango/ui";
+import { Badge, Button, EmptyState, Skeleton, StatCard, TabList, TabPanel } from "@datarango/ui";
 
 import { CourseForum } from "./course-forum";
 import { ago } from "./forum-ui";
@@ -57,6 +47,7 @@ const ACTION: Record<string, string> = {
 export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
   const [course, setCourse] = useState<{ id: string; title: string } | null>(null);
   const [thread, setThread] = useState<string | null>(null);
+  const [tab, setTab] = useState("overview");
   const { data, isLoading, error } = useForumDashboard(scope);
 
   if (course) {
@@ -102,13 +93,17 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
   };
 
   return (
-    <Tabs defaultValue="overview">
-      <TabsList>
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="log">Moderation log</TabsTrigger>
-      </TabsList>
+    <div>
+      <TabList
+        activeTab={tab}
+        onTabChange={setTab}
+        tabs={[
+          { value: "overview", label: "Overview" },
+          { value: "log", label: "Moderation log" },
+        ]}
+      />
 
-      <TabsContent value="overview" className="space-y-6 pt-4">
+      <TabPanel selected={tab} value="overview" className="space-y-6 pt-4" animated={false}>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Threads" value={data.threads} icon={MessagesSquare} />
           <StatCard label="Replies" value={data.replies} icon={MessageSquare} />
@@ -218,12 +213,12 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
             <LogList entries={data.recentActions} />
           </section>
         </div>
-      </TabsContent>
+      </TabPanel>
 
-      <TabsContent value="log" className="pt-4">
+      <TabPanel selected={tab} value="log" className="pt-4" animated={false}>
         <FullLog scope={scope} />
-      </TabsContent>
-    </Tabs>
+      </TabPanel>
+    </div>
   );
 };
 

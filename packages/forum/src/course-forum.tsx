@@ -36,10 +36,8 @@ import {
   Input,
   Label,
   Skeleton,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+  TabList,
+  TabPanel,
   cn,
 } from "@datarango/ui";
 
@@ -129,6 +127,7 @@ const ForumHome = ({
   const [sort, setSort] = useState<"active" | "new">("active");
   const [page, setPage] = useState(1);
   const [composing, setComposing] = useState(false);
+  const [tab, setTab] = useState("threads");
 
   const { data, isLoading, error } = useThreads(courseId, {
     filter: filter === "all" ? undefined : filter,
@@ -275,22 +274,26 @@ const ForumHome = ({
   if (!viewer.canModerate || !moderatorTools) return list;
 
   return (
-    <Tabs defaultValue="threads">
-      <TabsList>
-        <TabsTrigger value="threads">Threads</TabsTrigger>
-        <TabsTrigger value="restrictions">Restrictions</TabsTrigger>
-        <TabsTrigger value="followers">Followers</TabsTrigger>
-      </TabsList>
-      <TabsContent value="threads" className="pt-4">
+    <div>
+      <TabList
+        activeTab={tab}
+        onTabChange={setTab}
+        tabs={[
+          { value: "threads", label: "Threads" },
+          { value: "restrictions", label: "Restrictions" },
+          { value: "followers", label: "Followers" },
+        ]}
+      />
+      <TabPanel selected={tab} value="threads" className="pt-4" animated={false}>
         {list}
-      </TabsContent>
-      <TabsContent value="restrictions" className="pt-4">
+      </TabPanel>
+      <TabPanel selected={tab} value="restrictions" className="pt-4" animated={false}>
         <Restrictions courseId={courseId} viewer={viewer} />
-      </TabsContent>
-      <TabsContent value="followers" className="pt-4">
+      </TabPanel>
+      <TabPanel selected={tab} value="followers" className="pt-4" animated={false}>
         <CourseFollowers courseId={courseId} />
-      </TabsContent>
-    </Tabs>
+      </TabPanel>
+    </div>
   );
 };
 
