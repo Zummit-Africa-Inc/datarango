@@ -2,16 +2,7 @@
 
 import { useState } from "react";
 
-import {
-  listParam,
-  Maybe,
-  Notification,
-  PageLayout,
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  useListParams,
-} from "@datarango/ui";
+import { listParam, PageLayout, Tabs, TabsList, TabsTrigger, useListParams } from "@datarango/ui";
 
 type Tab = "all" | "unread" | "read";
 const TABS: Tab[] = ["all", "unread", "read"];
@@ -23,15 +14,14 @@ const TAB_LABELS: Record<Tab, string> = {
 };
 
 export default function NotificationList() {
-  const [notification, setNotification] = useState<Maybe<Notification>>(null);
-  const [activeTab, setActiveTab] = useState<Tab>("all");
+  const [activeTab] = useState<Tab>("all");
 
   const { params, set } = useListParams({
     tab: listParam.oneOf(TABS, activeTab),
     page: listParam.number(1),
     size: listParam.number(12),
   });
-  const { tab, page, size } = params;
+  const { tab } = params;
 
   return (
     <PageLayout title="Notifications" subtitle="">
