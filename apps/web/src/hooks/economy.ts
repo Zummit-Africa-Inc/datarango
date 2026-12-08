@@ -270,6 +270,24 @@ export const useBadges = () =>
     { orgScoped: false },
   );
 
+/** One UTC day of activity, counted from the learner's XP awards. */
+export interface DailyActivity {
+  /** `yyyy-MM-dd`, UTC. */
+  day: string;
+  xp: number;
+  lessons: number;
+  quizzes: number;
+  courses: number;
+}
+
+/** The last seven UTC days, oldest first, zero-filled; `days` lists only the active ones. */
+export const useWeeklyActivity = () =>
+  useApi.query<{ days: string[]; daily?: DailyActivity[] }>(
+    ["progress-activity"],
+    "/economy/progress/activity",
+    { orgScoped: false },
+  );
+
 export const useLeaderboard = (take = 20) =>
   useApi.query<{ players: RankedPlayer[] }>(
     ["progress-leaderboard", String(take)],

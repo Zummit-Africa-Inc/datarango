@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Award,
   BookOpenCheck,
+  Activity,
   CalendarClock,
   CheckCircle2,
   FileBadge,
@@ -15,7 +16,13 @@ import {
   Trophy,
 } from "lucide-react";
 
-import { useBadges, useLeaderboard, useStanding } from "@/hooks/economy";
+import {
+  useBadges,
+  useLeaderboard,
+  useStanding,
+  useWeeklyActivity,
+  type DailyActivity,
+} from "@/hooks/economy";
 import { useMyAttempts, type QuizAttempt } from "@/hooks/assessment";
 import { CourseCard } from "@/components/learning/course-card";
 import { useDiscoverCompetitions } from "@/hooks/arena";
@@ -29,18 +36,15 @@ import {
 } from "@/hooks/learning";
 import {
   Badge,
+  BarChart,
   Button,
   CatalogueThumbnail,
-  ChartWidget,
   EmptyState,
   ProgressBar,
   ProgressRing,
   Shimmer,
-  Skeleton,
   StatCard,
-  TableWidget,
   UserAvatar,
-  WidgetRenderer,
   cn,
 } from "@datarango/ui";
 
@@ -150,27 +154,7 @@ export default function DashboardPage() {
           />
         </div>
 
-        {/* <div className="bg-card border-border flex flex-col gap-3 rounded-md border p-5 text-sm">
-          <Chart
-            key="analytics"
-            loading={false}
-            widget={{
-              id: "analytics",
-              name: "Learning Analytics",
-              type: "data",
-              dataType: "chart",
-              chartType: "bar",
-              data: {
-                labels: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
-                series: [
-                  { name: "Courses", data: [] },
-                  { name: "Quizzes", data: [] },
-                  { name: "Lessons", data: [] },
-                ],
-              },
-            }}
-          />
-        </div> */}
+        <WeeklyActivity />
 
         <div className={cn("grid gap-6", current && "lg:grid-cols-2")}>
           {current && (
@@ -534,22 +518,104 @@ const AttemptRow = ({ attempt }: { attempt: QuizAttempt }) => (
   </li>
 );
 
-const Chart = ({
-  widget,
-  loading,
-  empty,
-}: {
-  widget: ChartWidget | TableWidget | undefined;
-  loading: boolean;
-  empty?: string;
-}) =>
-  loading || !widget ? (
-    <Skeleton skeleton="widget" />
-  ) : empty ? (
-    <div className="border-border bg-card flex h-full min-h-64 flex-col rounded-md border p-5">
-      <p className="text-ink text-sm font-medium">{widget.name}</p>
-      <p className="text-muted-foreground m-auto text-sm">{empty}</p>
-    </div>
-  ) : (
-    <WidgetRenderer widget={widget} />
+const weekdayFormat = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" });
+
+/** Seven UTC days ending today, from the daily breakdown or, from an older API, the bare active days. */
+const lastSevenDays = (daily: DailyActivity[] | undefined, active: string[]): DailyActivity[] => {
+  if (daily && daily.length > 0) return daily.slice(-7);
+  const activeSet = new Set(active);
+  const today = new Date();
+  return Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(
+      Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - (6 - i)),
+    );
+    const day = date.toISOString().slice(0, 10);
+    return { day, xp: activeSet.has(day) ? 1 : 0, lessons: 0, quizzes: 0, courses: 0 };
+  });
+};
+
+/** XP earned per day over the last week, with the week's lesson and quiz counts. */
+const WeeklyActivity = () => {
+  const { data, isLoading } = useWeeklyActivity();
+  const week = useMemo(() => lastSevenDays(data?.daily, data?.days ?? []), [data]);
+  const hasBreakdown = !!data?.daily?.length;
+
+  const totals = week.reduce(
+    (sum, d) => ({
+      xp: sum.xp + d.xp,
+      lessons: sum.lessons + d.lessons,
+      quizzes: sum.quizzes + d.quizzes,
+      active: sum.active + (d.xp > 0 ? 1 : 0),
+    }),
+    { xp: 0, lessons: 0, quizzes: 0, active: 0 },
   );
+
+  const bars = week.map((d) => ({
+    label: weekdayFormat.format(new Date(`${d.day}T00:00:00Z`)),
+    value: d.xp,
+    inactive: d.xp === 0,
+  }));
+
+  return (
+    <section
+      aria-labelledby="weekly-activity"
+      className="border-border bg-card rounded-lg border p-5 sm:p-6"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <span className="bg-primary-soft text-primary-soft-foreground grid size-10 shrink-0 place-items-center rounded-md">
+            <Activity aria-hidden="true" className="size-5" />
+          </span>
+          <div>
+            <h2 id="weekly-activity" className="font-display text-foreground text-lg font-semibold">
+              Weekly activity
+            </h2>
+            <p className="text-foreground-muted text-sm">
+              {hasBreakdown ? "XP earned over the last 7 days" : "Days you learned this week"}
+            </p>
+          </div>
+        </div>
+        {hasBreakdown && (
+          <div className="text-right">
+            <p className="font-display text-foreground text-2xl leading-none font-semibold tabular-nums">
+              {totals.xp.toLocaleString("en-US")}
+            </p>
+            <p className="text-foreground-muted mt-1 text-xs">XP this week</p>
+          </div>
+        )}
+      </div>
+
+      {isLoading ? (
+        <Shimmer className="mt-5 h-44 rounded-md" />
+      ) : totals.active === 0 ? (
+        <p className="text-foreground-muted border-border mt-5 rounded-md border border-dashed px-4 py-12 text-center text-sm">
+          No activity in the last 7 days. Finish a lesson or pass a quiz to fill this in.
+        </p>
+      ) : (
+        <BarChart
+          data={bars}
+          highlightIndex={bars.length - 1}
+          height={176}
+          label="Weekly learning activity"
+          formatValue={(v) => (hasBreakdown ? `${v.toLocaleString("en-US")} XP` : "Active")}
+          className="mt-5"
+        />
+      )}
+
+      <dl className="border-border mt-5 grid grid-cols-3 gap-4 border-t pt-4">
+        {[
+          { label: "Active days", value: `${totals.active}/7` },
+          { label: "Lessons", value: hasBreakdown ? totals.lessons : "–" },
+          { label: "Quizzes passed", value: hasBreakdown ? totals.quizzes : "–" },
+        ].map((stat) => (
+          <div key={stat.label}>
+            <dt className="text-foreground-muted text-xs">{stat.label}</dt>
+            <dd className="font-display text-foreground mt-1 text-lg font-semibold tabular-nums">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+};

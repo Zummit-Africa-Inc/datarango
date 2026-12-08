@@ -6,7 +6,9 @@ import NotificationList from "@/components/notifications/notification-list";
 import { Skeleton } from "@datarango/ui";
 
 export default function NotificationPage() {
-  return <Suspense fallback={<Skeleton skeleton="list" count={6} />}>
-    <NotificationList />
-  </Suspense>;
+  return (
+    <Suspense fallback={<Skeleton skeleton="list" count={6} />}>
+      <NotificationList />
+    </Suspense>
+  );
 }
