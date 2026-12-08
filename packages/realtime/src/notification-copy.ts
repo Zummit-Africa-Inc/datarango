@@ -112,7 +112,27 @@ export const notificationCopy = (entry: InboxEntry): NotificationCopy => {
       };
     }
 
+    // The two gamification celebrations. Everything they say rides on the
+    // event (see the settings inbox's copy), so neither needs a lookup.
+    case "level-up": {
+      const level = payload.toLevel;
+      return {
+        title: typeof level === "number" ? `You reached level ${level}` : "You leveled up",
+        body: "Keep learning to unlock the next one.",
+        href: "/dashboard/achievements",
+      };
+    }
+
+    case "badge-earned": {
+      const name = text(payload, "name");
+      return {
+        title: name ? `Badge earned: ${name}` : "You earned a badge",
+        body: text(payload, "description"),
+        href: "/dashboard/achievements",
+      };
+    }
+
     default:
-      return { title: "New notification" };
+      return { title: text(payload, "title") ?? text(payload, "message") ?? "New notification" };
   }
 };
