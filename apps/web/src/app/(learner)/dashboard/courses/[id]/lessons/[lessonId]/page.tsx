@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import MuxPlayer from "@mux/mux-player-react";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -8,6 +8,7 @@ import {
   AppWindow,
   ArrowLeft,
   ArrowRight,
+  BadgeCheck,
   BookOpen,
   Check,
   CheckCircle2,
@@ -43,6 +44,7 @@ export default function LessonPlayerPage() {
   const params = useParams<{ id: string; lessonId: string }>();
   const courseId = params.id;
   const lessonId = params.lessonId;
+  const router = useRouter();
 
   const { data: tree, isLoading } = useCourseTree(courseId);
   const { data: enrollments } = useMyEnrollments();
@@ -112,6 +114,33 @@ export default function LessonPlayerPage() {
   }
 
   const moduleProgress = progress?.modules.find((m) => m.moduleId === current.moduleId);
+  const courseModule = tree.modules.find((m) => m.id === current.moduleId);
+  // A finished course is open for review: everything reads and plays, but
+  // nothing graded or recorded is offered again.
+  const courseDone = !!progress?.completed || !!enrollment.completedAt;
+  const lessonDone = completedLessonIds.has(current.lesson.id);
+  const isQuiz = current.lesson.kind === "quiz";
+
+  /**
+   * After a lesson is marked done, go straight on to what's next: the module's
+   * exercise once its lessons are all done and it isn't passed yet, otherwise
+   * the next lesson, otherwise back to the course.
+   */
+  const moveOn = (after: ProgressSnapshot) => {
+    const mp = after.modules.find((m) => m.moduleId === current.moduleId);
+    if (
+      courseModule?.exerciseId &&
+      mp &&
+      mp.lessonsCompleted >= mp.lessonsTotal &&
+      !mp.exercisePassed
+    ) {
+      router.push(`/dashboard/courses/${courseId}/modules/${current.moduleId}/exercise`);
+    } else if (next) {
+      router.push(`/dashboard/courses/${courseId}/lessons/${next.lesson.id}`);
+    } else {
+      router.push(`/dashboard/courses/${courseId}`);
+    }
+  };
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -132,19 +161,37 @@ export default function LessonPlayerPage() {
           </h1>
         </div>
 
+        {courseDone && (
+          <div className="border-border bg-success-soft text-success flex items-start gap-3 rounded-lg border p-4 text-sm">
+            <BadgeCheck className="mt-0.5 size-4 shrink-0" />
+            <p>
+              You&apos;ve completed this course. Watch, listen and read as much as you like; quizzes
+              and exercises are closed.
+            </p>
+          </div>
+        )}
+
         <LessonBody
+          key={current.lesson.id}
           lesson={current.lesson}
           courseId={courseId}
           courseVersionId={enrollment.courseVersionId}
+          quizClosed={isQuiz && (lessonDone || courseDone)}
+          courseDone={courseDone}
         />
         {/* A quiz lesson is completed by passing it, not by asserting you are
-            done with it: the runner's own submission advances progress. */}
-        {current.lesson.kind !== "quiz" && (
+            done with it: the runner's own submission advances progress. Its
+            footer appears once there's nothing left to do here. */}
+        {(!isQuiz || lessonDone || courseDone) && (
           <LessonFooter
             courseId={courseId}
-            completed={completedLessonIds.has(current.lesson.id)}
+            completed={lessonDone}
+            courseDone={courseDone}
+            isQuiz={isQuiz}
             pending={completeLesson.isPending}
-            onComplete={() => completeLesson.mutate({ lessonId: current.lesson.id })}
+            onComplete={() =>
+              completeLesson.mutate({ lessonId: current.lesson.id }, { onSuccess: moveOn })
+            }
             next={next}
             moduleId={current.moduleId}
             moduleLessonsDone={
@@ -367,6 +414,8 @@ const Curriculum = ({
 const LessonFooter = ({
   courseId,
   completed,
+  courseDone,
+  isQuiz,
   pending,
   onComplete,
   next,
@@ -377,6 +426,8 @@ const LessonFooter = ({
 }: {
   courseId: string;
   completed: boolean;
+  courseDone: boolean;
+  isQuiz: boolean;
   pending: boolean;
   onComplete: () => void;
   next: { lesson: Lesson } | undefined;
@@ -387,28 +438,33 @@ const LessonFooter = ({
 }) => {
   // The exercise is offered once the module's lessons are done: that is when it
   // becomes takeable. Offering it earlier would spend an attempt that couldn't count.
-  const offerExercise = hasExercise && moduleLessonsDone && !exercisePassed;
+  const offerExercise = !courseDone && hasExercise && moduleLessonsDone && !exercisePassed;
 
   return (
     <div className="border-border bg-card flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
       <div className="min-w-0">
-        {completed ? (
+        {courseDone ? (
+          <p className="text-foreground flex items-center gap-2 text-sm font-medium">
+            <BadgeCheck className="text-success size-4 shrink-0" />
+            Course complete · reviewing
+          </p>
+        ) : completed ? (
           <p className="text-foreground flex items-center gap-2 text-sm font-medium">
             <CheckCircle2 className="text-success size-4 shrink-0" />
-            Lesson complete
+            {isQuiz ? "Quiz passed · lesson complete" : "Lesson complete"}
           </p>
         ) : (
           <>
             <p className="text-foreground text-sm font-medium">Finished this lesson?</p>
             <p className="text-foreground-muted mt-1 text-sm">
-              Marking it done is what moves your progress. Nothing is recorded for you.
+              Marking it done records your progress and takes you to what&apos;s next.
             </p>
           </>
         )}
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        {!completed && (
+        {!completed && !courseDone && (
           <Button onClick={onComplete} disabled={pending}>
             {pending ? (
               "Saving…"
@@ -429,7 +485,10 @@ const LessonFooter = ({
           </Button>
         )}
         {next && (
-          <Button asChild variant={completed && !offerExercise ? "default" : "outline"}>
+          <Button
+            asChild
+            variant={(completed || courseDone) && !offerExercise ? "default" : "outline"}
+          >
             <Link href={`/dashboard/courses/${courseId}/lessons/${next.lesson.id}`}>
               Next lesson
               <ArrowRight className="size-3.5" />
@@ -447,14 +506,38 @@ const LessonBody = ({
   lesson,
   courseId,
   courseVersionId,
+  quizClosed,
+  courseDone,
 }: {
   lesson: Lesson;
   courseId: string;
   courseVersionId: string;
+  /** The quiz is passed or the course is finished: no further attempts. */
+  quizClosed: boolean;
+  courseDone: boolean;
 }) => {
+  // Set when an attempt is submitted on this visit, so the runner stays up to
+  // show its result even though the pass has just closed the quiz.
+  const [submitted, setSubmitted] = useState(false);
+
+  if (lesson.kind === "quiz" && quizClosed && !submitted) {
+    return (
+      <EmptyState
+        icon={courseDone ? Lock : CheckCircle2}
+        title={courseDone ? "Quizzes are closed" : "You've passed this quiz"}
+        hint={
+          courseDone
+            ? "You've completed this course, so its quizzes no longer take attempts."
+            : "The lesson is complete. Carry on with the next lesson."
+        }
+      />
+    );
+  }
+
   if (lesson.kind === "quiz") {
     return (
       <QuizRunner
+        onCompleted={() => setSubmitted(true)}
         // Older quiz lessons kept the quiz id in the body.
         quizId={lesson.quizId ?? lesson.body.trim()}
         context="lesson"

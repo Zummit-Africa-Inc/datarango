@@ -45,16 +45,53 @@ const KIND_ORDER: LessonKind[] = [
  * all-lessons-done and still incomplete, since module exercises are a separate
  * gate) it offers the first lesson for a re-read.
  */
-export const useResumeLesson = (
+/** Where "continue" should take a learner, in course order. */
+export type ResumeTarget =
+  | { kind: "lesson"; id: string; title: string; href: string }
+  | { kind: "exercise"; moduleId: string; title: string; href: string };
+
+/**
+ * The next piece of unfinished work: the first lesson not yet done, or — once
+ * a module's lessons are all done — that module's exercise if it isn't passed.
+ * Modules are walked in order, so an exercise blocking module 1 comes before
+ * lessons in module 2, which is the order completion actually needs.
+ *
+ * A finished course has nothing left, so it resumes at the first lesson for
+ * review. Falling back to the first lesson while an exercise is still owed was
+ * what sent learners round in a circle.
+ */
+export const useResumeTarget = (
+  courseId: string,
   tree: CourseTree | undefined,
   progress: ProgressSnapshot | undefined,
 ) =>
-  useMemo(() => {
-    const ordered = tree?.modules.flatMap((mod) => mod.lessons) ?? [];
-    if (!progress) return ordered[0];
+  useMemo<ResumeTarget | undefined>(() => {
+    const first = tree?.modules.flatMap((mod) => mod.lessons)[0];
+    const asLesson = (lesson: { id: string; title: string }): ResumeTarget => ({
+      kind: "lesson",
+      id: lesson.id,
+      title: lesson.title,
+      href: `/dashboard/courses/${courseId}/lessons/${lesson.id}`,
+    });
+    if (!tree || !first) return undefined;
+    if (!progress || progress.completed) return asLesson(first);
+
     const done = new Set(progress.modules.flatMap((m) => m.completedLessonIds));
-    return ordered.find((lesson) => !done.has(lesson.id)) ?? ordered[0];
-  }, [tree, progress]);
+    for (const mod of tree.modules) {
+      const lesson = mod.lessons.find((l) => !done.has(l.id));
+      if (lesson) return asLesson(lesson);
+      const passed = progress.modules.find((m) => m.moduleId === mod.id)?.exercisePassed;
+      if (mod.exerciseId && !passed) {
+        return {
+          kind: "exercise",
+          moduleId: mod.id,
+          title: `${mod.title}: exercise`,
+          href: `/dashboard/courses/${courseId}/modules/${mod.id}/exercise`,
+        };
+      }
+    }
+    return asLesson(first);
+  }, [courseId, tree, progress]);
 
 interface Props {
   tree: NoInfer<CourseTree>;
