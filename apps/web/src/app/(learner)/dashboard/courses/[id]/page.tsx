@@ -10,7 +10,7 @@ import {
   Play,
   Sparkles,
 } from "lucide-react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
@@ -65,6 +65,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 /** Course detail (§7.5) and, once enrolled, its home (§7.4 rail). */
 export default function CourseDetailPage() {
   const courseId = useParams().id as string;
+  const initialTab = useSearchParams().get("tab") ?? "overview";
   const { data: tree, isLoading } = useCourseTree(courseId);
   const { data: enrollments } = useMyEnrollments();
   const isEnrolled = (enrollments?.enrollments ?? []).some((e) => e.courseId === courseId);
@@ -134,7 +135,7 @@ export default function CourseDetailPage() {
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <Tabs defaultValue="overview" className="min-w-0">
+        <Tabs defaultValue={initialTab} className="min-w-0">
           <TabsList>
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="curriculum">Curriculum</TabsTrigger>
@@ -157,7 +158,7 @@ export default function CourseDetailPage() {
             <Resources />
           </TabsContent>
           <TabsContent value="discussion" className="pt-5">
-            <Discussions />
+            <Discussions courseId={courseId} />
           </TabsContent>
         </Tabs>
 

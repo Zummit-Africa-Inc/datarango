@@ -1,0 +1,31 @@
+{
+  "name": "@datarango/forum",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@datarango/api": "workspace:*",
+    "@datarango/ui": "workspace:*",
+    "@tanstack/react-query": "^5.0.0",
+    "date-fns": "^4.1.0",
+    "lucide-react": "^0.545.0"
+  },
+  "peerDependencies": {
+    "next": "^16.2.11",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "@datarango/config": "workspace:*",
+    "@types/react": "^19.2.0",
+    "next": "^16.2.11",
+    "react": "^19.2.0",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  }
+}

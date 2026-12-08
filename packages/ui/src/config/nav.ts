@@ -16,6 +16,7 @@ import {
   Images,
   LayoutDashboard,
   Medal,
+  MessagesSquare,
   Layers,
   ListChecks,
   MailWarning,
@@ -144,6 +145,12 @@ export const CREATOR_NAV: NavGroup[] = [
       },
       { label: "Grading", href: "/grading", icon: ClipboardCheck, keywords: ["submissions"] },
       {
+        label: "Discussions",
+        href: "/discussions",
+        icon: MessagesSquare,
+        keywords: ["forum", "threads", "moderation"],
+      },
+      {
         label: "Settings",
         href: "/settings",
         icon: Settings,
@@ -181,6 +188,12 @@ export const ORG_NAV: NavGroup[] = [
             permission: "org.competitions.manage",
           },
           { label: "Grading", href: "/grading", permission: "org.grading.grade" },
+          {
+            label: "Discussions",
+            href: "/discussions",
+            permission: "org.courses.manage",
+            keywords: ["forum", "moderation"],
+          },
         ],
       },
       {
@@ -283,6 +296,13 @@ export const ADMIN_NAV: NavGroup[] = [
         icon: Library,
         keywords: ["catalogue", "content"],
         permission: "learning:courses:view",
+      },
+      {
+        label: "Discussions",
+        href: "/discussions",
+        icon: MessagesSquare,
+        keywords: ["forum", "moderation", "threads"],
+        permission: "learning:discussions:view",
       },
       {
         label: "Reward Rules",

@@ -21,6 +21,12 @@ const ROWS: { category: string; label: string; detail: string; channels: Prefere
     channels: ["email", "inApp"],
   },
   {
+    category: "discussions",
+    label: "Course discussions",
+    detail: "Replies to threads you follow, mentions, and moderation of your posts.",
+    channels: ["inApp"],
+  },
+  {
     category: "gamification",
     label: "Levels and badges",
     detail: "When you level up or earn a badge.",
