@@ -300,20 +300,22 @@ const useEnrolledCourse = (enrollment: Enrollment) => {
     title: tree?.course.title ?? "Untitled course",
     summary: tree?.course.summary ?? "",
     imageUrl: tree?.course.imageUrl ?? null,
-    percent: enrollment.completedAt ? 100 : (progress?.percentComplete ?? 0),
+    // Finished means the enrolment says so, never a percentage that rounds to 100.
+    completed: !!enrollment.completedAt || !!progress?.completed,
+    percent: progress?.percentComplete ?? 0,
     href: `/dashboard/courses/${enrollment.courseId}`,
   };
 };
 
-const EnrolledStatus = ({ percent }: { percent: number }) =>
-  percent >= 100 ? (
+const EnrolledStatus = ({ percent, completed }: { percent: number; completed: boolean }) =>
+  completed ? (
     <Badge tone="success" appearance="soft">
       Completed
     </Badge>
   ) : percent === 0 ? (
     <span className="text-foreground-muted text-sm">Not started</span>
   ) : (
-    <ProgressRing value={percent} size={40} thickness={5} accent="lime" showValue />
+    <ProgressRing value={Math.min(percent, 99)} size={40} thickness={5} accent="lime" showValue />
   );
 
 const EnrolledCard = ({ enrollment }: { enrollment: Enrollment }) => {
@@ -337,9 +339,9 @@ const EnrolledCard = ({ enrollment }: { enrollment: Enrollment }) => {
         </p>
         <div className="mt-2 flex items-center justify-between gap-3">
           <span className="text-primary text-sm font-medium">
-            {course.percent >= 100 ? "Review" : course.percent > 0 ? "Continue" : "Start"}
+            {course.completed ? "Review" : course.percent > 0 ? "Continue" : "Start"}
           </span>
-          <EnrolledStatus percent={course.percent} />
+          <EnrolledStatus percent={course.percent} completed={course.completed} />
         </div>
       </div>
     </Link>
@@ -367,7 +369,7 @@ const EnrolledRow = ({ enrollment }: { enrollment: Enrollment }) => {
           </p>
         </div>
         <div className="shrink-0">
-          <EnrolledStatus percent={course.percent} />
+          <EnrolledStatus percent={course.percent} completed={course.completed} />
         </div>
       </Link>
     </li>
