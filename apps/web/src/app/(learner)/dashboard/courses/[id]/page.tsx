@@ -41,7 +41,7 @@ import { BuyTokensDialog } from "@/components/buy-tokens-dialog";
 import { CourseCard } from "@/components/learning/course-card";
 import { CreatorStrip, FavoriteButton } from "@/components/learning/creator";
 import { Discussions } from "@/components/learning/discussions";
-import { Overview, useResumeLesson } from "@/components/learning/overview";
+import { Overview, useResumeTarget } from "@/components/learning/overview";
 import { Resources } from "@/components/learning/resources";
 import { Syllabus } from "@/components/learning/syllabus";
 import { useBuyCourse } from "@/hooks/creators";
@@ -193,7 +193,7 @@ const StudyCard = ({
   tree: CourseTree;
   progress: ProgressSnapshot | undefined;
 }) => {
-  const resume = useResumeLesson(tree, progress);
+  const resume = useResumeTarget(courseId, tree, progress);
   const percent = progress?.percentComplete ?? 0;
   const done = progress?.completed ?? false;
   const message = done
@@ -216,9 +216,15 @@ const StudyCard = ({
       <div className="flex flex-col gap-2">
         {resume && (
           <Button asChild size="lg">
-            <Link href={`/dashboard/courses/${courseId}/lessons/${resume.id}`}>
+            <Link href={resume.href}>
               <Play className="size-4" />
-              {done ? "Open course" : percent > 0 ? "Continue learning" : "Start learning"}
+              {done
+                ? "Review course"
+                : resume.kind === "exercise"
+                  ? "Take the exercise"
+                  : percent > 0
+                    ? "Continue learning"
+                    : "Start learning"}
             </Link>
           </Button>
         )}

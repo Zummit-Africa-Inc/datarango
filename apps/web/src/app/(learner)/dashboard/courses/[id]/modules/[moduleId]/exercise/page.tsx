@@ -87,6 +87,9 @@ export default function ModuleExercisePage() {
     );
   }
 
+  const exercisePassed = !!moduleProgress?.exercisePassed;
+  const courseDone = !!progress?.completed || !!enrollment.completedAt;
+
   const firstUnfinished = courseModule.lessons.find(
     (lesson) => !moduleProgress?.completedLessonIds.includes(lesson.id),
   );
@@ -115,19 +118,25 @@ export default function ModuleExercisePage() {
         Course overview
       </Link>
 
-      {moduleProgress?.exercisePassed && (
-        <div className="border-hairline bg-card flex items-start gap-3 rounded-xs border p-4 text-sm">
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
-          <div>
-            <p className="text-ink font-medium">You&apos;ve already passed this exercise</p>
-            <p className="text-muted-foreground mt-1">
-              Retaking it can&apos;t take the pass away — the module stays complete either way.
-            </p>
-          </div>
+      {exercisePassed || courseDone ? (
+        // Done is done: a passed exercise (or anything in a finished course)
+        // takes no more attempts, and the server refuses them too. Offering a
+        // retake here only sent learners round in a circle.
+        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+          <CheckCircle2 className="text-success mx-auto size-8" strokeWidth={1.5} />
+          <p className="font-heading text-ink mt-3 text-lg">
+            {exercisePassed ? "You've passed this exercise" : "This exercise is closed"}
+          </p>
+          <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">
+            {courseDone
+              ? "You've completed this course, so its exercises no longer take attempts."
+              : "The module's exercise is done. Carry on with the course."}
+          </p>
+          <Button asChild className="mt-4">
+            <Link href={`/dashboard/courses/${courseId}`}>Back to the course</Link>
+          </Button>
         </div>
-      )}
-
-      {!lessonsDone ? (
+      ) : !lessonsDone ? (
         // Said before the quiz rather than after it: an attempt taken now still
         // costs an attempt against the limit, and would not complete the module.
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
