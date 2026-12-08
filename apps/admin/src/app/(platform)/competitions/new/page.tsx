@@ -1,0 +1,279 @@
+"use client";
+
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+
+import { useStaffPermission } from "@datarango/auth";
+import {
+  Button,
+  Input,
+  PageLayout,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Textarea,
+} from "@datarango/ui";
+
+import { Field, FormActions, FormSection } from "@/components/form";
+import { Notice } from "@/components/people-ui";
+import {
+  HIGHER_IS_BETTER,
+  METRICS,
+  METRIC_LABEL,
+  slugify,
+  useCreateCompetition,
+  useDatasetVersions,
+  useStaffDatasets,
+  type Metric,
+} from "@/hooks/arena";
+
+/**
+ * A Datarango competition, public to every learner once opened. It pins one
+ * published version of a platform dataset, so the problem can't change
+ * mid-run, and is saved as a draft.
+ */
+export default function NewCompetitionPage() {
+  const router = useRouter();
+  const canManage = useStaffPermission("arena:competitions:manage");
+  const canSeeDatasets = useStaffPermission("arena:datasets:view");
+  const { data: datasetList } = useStaffDatasets(canManage && canSeeDatasets);
+  const create = useCreateCompetition();
+
+  const [title, setTitle] = useState("");
+  const [slug, setSlug] = useState("");
+  const [slugTouched, setSlugTouched] = useState(false);
+  const [summary, setSummary] = useState("");
+  const [datasetId, setDatasetId] = useState("");
+  const [versionId, setVersionId] = useState("");
+  const [metric, setMetric] = useState<Metric>("accuracy");
+  const [startsAt, setStartsAt] = useState("");
+  const [endsAt, setEndsAt] = useState("");
+  const [maxPerDay, setMaxPerDay] = useState(5);
+  const [rewardTotal, setRewardTotal] = useState(0);
+  const [placements, setPlacements] = useState(3);
+
+  const { data: listing } = useDatasetVersions(datasetId);
+  const datasets = useMemo(
+    () => (datasetList?.datasets ?? []).filter((d) => d.status === "published"),
+    [datasetList],
+  );
+  const versions = useMemo(
+    () => (listing?.versions ?? []).filter((v) => v.status === "published"),
+    [listing],
+  );
+
+  if (!canManage) {
+    return (
+      <PageLayout title="New competition">
+        <Notice
+          title="You can't create competitions"
+          body="This needs the arena:competitions:manage permission."
+        />
+      </PageLayout>
+    );
+  }
+
+  const effectiveSlug = slugTouched ? slug : slugify(title);
+  const endsInFuture = !!endsAt && new Date(endsAt) > new Date();
+  const startsBeforeEnd = !startsAt || !endsAt || new Date(startsAt) < new Date(endsAt);
+  const valid =
+    title.trim().length > 0 &&
+    effectiveSlug.length > 0 &&
+    !!datasetId &&
+    !!versionId &&
+    maxPerDay >= 1 &&
+    (!endsAt || endsInFuture) &&
+    startsBeforeEnd;
+
+  return (
+    <PageLayout
+      title="New competition"
+      subtitle="Public to every learner once opened. Saved as a draft until then."
+      actions={[
+        <Button key="back" asChild variant="ghost">
+          <Link href="/competitions">
+            <ArrowLeft />
+            All competitions
+          </Link>
+        </Button>,
+      ]}
+    >
+      <FormSection title="Details" description="What competitors see first.">
+        <Field label="Title" htmlFor="c-title">
+          <Input id="c-title" value={title} onChange={(e) => setTitle(e.target.value)} />
+        </Field>
+        <Field label="Link name" htmlFor="c-slug" hint="Unique across Datarango.">
+          <Input
+            id="c-slug"
+            value={effectiveSlug}
+            onChange={(e) => {
+              setSlugTouched(true);
+              setSlug(slugify(e.target.value));
+            }}
+          />
+        </Field>
+        <Field label="Summary" htmlFor="c-summary" span="full">
+          <Textarea
+            id="c-summary"
+            className="min-h-28"
+            value={summary}
+            onChange={(e) => setSummary(e.target.value)}
+            placeholder="What competitors are predicting, and how it's judged."
+          />
+        </Field>
+      </FormSection>
+
+      <FormSection
+        title="Data and scoring"
+        description="Pins one published version of a Datarango dataset."
+        cols={3}
+      >
+        <Field
+          label="Dataset"
+          hint={
+            !canSeeDatasets
+              ? "Choosing a dataset needs arena:datasets:view."
+              : datasets.length === 0
+                ? "No published datasets yet."
+                : undefined
+          }
+        >
+          <Select
+            value={datasetId}
+            onValueChange={(v) => {
+              setDatasetId(v);
+              setVersionId("");
+            }}
+          >
+            <SelectTrigger className="w-full" aria-label="Dataset">
+              <SelectValue placeholder="Choose a dataset" />
+            </SelectTrigger>
+            <SelectContent>
+              {datasets.map((d) => (
+                <SelectItem key={d.id} value={d.id}>
+                  {d.title}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field label="Version">
+          <Select value={versionId} onValueChange={setVersionId} disabled={!datasetId}>
+            <SelectTrigger className="w-full" aria-label="Version">
+              <SelectValue placeholder={datasetId ? "Choose a version" : "Pick a dataset first"} />
+            </SelectTrigger>
+            <SelectContent>
+              {versions.map((v) => (
+                <SelectItem key={v.id} value={v.id}>
+                  v{v.number}
+                  {v.notes ? ` · ${v.notes}` : ""}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field label="Metric">
+          <Select value={metric} onValueChange={(v) => setMetric(v as Metric)}>
+            <SelectTrigger className="w-full" aria-label="Metric">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {METRICS.map((m) => (
+                <SelectItem key={m} value={m}>
+                  {METRIC_LABEL[m]} · {HIGHER_IS_BETTER[m] ? "higher" : "lower"} is better
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      </FormSection>
+
+      <FormSection title="Schedule and rules" cols={3}>
+        <Field label="Starts (optional)" htmlFor="c-starts">
+          <Input
+            id="c-starts"
+            type="datetime-local"
+            value={startsAt}
+            onChange={(e) => setStartsAt(e.target.value)}
+          />
+        </Field>
+        <Field
+          label="Ends"
+          htmlFor="c-ends"
+          hint={
+            endsAt && !endsInFuture
+              ? "Must be in the future."
+              : !startsBeforeEnd
+                ? "Must be after the start."
+                : "Needed before it can open."
+          }
+        >
+          <Input
+            id="c-ends"
+            type="datetime-local"
+            value={endsAt}
+            onChange={(e) => setEndsAt(e.target.value)}
+          />
+        </Field>
+        <Field label="Entries per person per day" htmlFor="c-limit">
+          <Input
+            id="c-limit"
+            type="number"
+            min={1}
+            value={maxPerDay}
+            onChange={(e) => setMaxPerDay(Math.max(1, Number(e.target.value) || 1))}
+          />
+        </Field>
+        <Field label="Reward tokens (total)" htmlFor="c-reward" hint="0 for none.">
+          <Input
+            id="c-reward"
+            type="number"
+            min={0}
+            value={rewardTotal}
+            onChange={(e) => setRewardTotal(Math.max(0, Number(e.target.value) || 0))}
+          />
+        </Field>
+        <Field label="Paying places" htmlFor="c-places">
+          <Input
+            id="c-places"
+            type="number"
+            min={1}
+            disabled={rewardTotal === 0}
+            value={placements}
+            onChange={(e) => setPlacements(Math.max(1, Number(e.target.value) || 1))}
+          />
+        </Field>
+      </FormSection>
+
+      <FormActions>
+        <Button
+          disabled={!valid || create.isPending}
+          onClick={() =>
+            create.mutate(
+              {
+                slug: effectiveSlug,
+                title: title.trim(),
+                summary: summary.trim(),
+                datasetId,
+                datasetVersionId: versionId,
+                metric,
+                startsAt: startsAt ? new Date(startsAt).toISOString() : null,
+                endsAt: endsAt ? new Date(endsAt).toISOString() : null,
+                maxSubmissionsPerDay: maxPerDay,
+                tokenRewardTotal: rewardTotal,
+                tokenRewardPlacements: rewardTotal > 0 ? placements : 0,
+              },
+              { onSuccess: () => router.push("/competitions") },
+            )
+          }
+        >
+          {create.isPending ? "Saving…" : "Save draft"}
+        </Button>
+      </FormActions>
+    </PageLayout>
+  );
+}
