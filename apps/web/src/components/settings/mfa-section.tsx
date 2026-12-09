@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { ApiError, getApi } from "@datarango/api";
 import { useUser } from "@datarango/auth";
-import { Button, OtpInput } from "@datarango/ui";
+import { Button, OtpInput, QrCode } from "@datarango/ui";
 
 interface Enrollment {
   secret: string;
@@ -98,8 +98,12 @@ export const MfaSection = () => {
 
       {stage === "setup" && enrollment && (
         <div className="space-y-4 border-t pt-4">
-          <div className="space-y-1.5">
-            <p className="text-sm font-medium">1. Add this secret to your authenticator app</p>
+          <div className="space-y-2">
+            <p className="text-sm font-medium">1. Scan this with your authenticator app</p>
+            <QrCode value={enrollment.provisioningUri} label="QR code for your authenticator app" />
+            <p className="text-muted-foreground text-xs">
+              Can&apos;t scan it? Enter this key instead:
+            </p>
             <code className="bg-muted block rounded-xs px-3 py-2 font-mono text-sm break-all">
               {enrollment.secret}
             </code>

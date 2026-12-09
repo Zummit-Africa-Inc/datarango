@@ -19,6 +19,7 @@ export * from "./skeleton";
 export * from "./sso-login";
 export * from "./statistics";
 export * from "./stepper";
+export * from "./qr-code";
 export * from "./tab-list";
 export * from "./tab-panel";
 export * from "./text-editor";
