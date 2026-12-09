@@ -1,4 +1,5 @@
 /* Datarango push service worker: shows a push and opens its link when clicked. */
+/* global self, URL */
 
 self.addEventListener("push", (event) => {
   let data = {};
