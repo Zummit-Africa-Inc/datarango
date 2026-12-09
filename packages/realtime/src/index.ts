@@ -18,3 +18,4 @@ export * from "./use-inbox";
 export * from "./use-notification-socket";
 export * from "./use-notification-toasts";
 export * from "./notification-bell";
+export * from "./web-push";

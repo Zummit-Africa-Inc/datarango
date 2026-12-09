@@ -1,5 +1,6 @@
 "use client";
 
+import { WebPushToggle } from "@datarango/realtime";
 import { Skeleton, Switch } from "@datarango/ui";
 
 import {
@@ -52,9 +53,13 @@ export const NotificationPreferences = () => {
   return (
     <div className="border-hairline bg-card rounded-xs border">
       <div className="border-hairline border-b px-4 py-3">
+        <WebPushToggle />
+      </div>
+      <div className="border-hairline border-b px-4 py-3">
         <p className="text-ink font-medium">What we send you</p>
         <p className="text-muted-foreground mt-0.5 text-sm">
-          Account security emails (sign-in verification, password resets) are always sent.
+          Security, system and billing notices are always sent: sign-in verification, password
+          resets, outages and invoices.
         </p>
       </div>
       {ROWS.map((row) => (
