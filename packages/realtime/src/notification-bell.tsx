@@ -62,7 +62,7 @@ export const NotificationBell = () => {
           )}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-125 p-0">
+      <PopoverContent align="end" className="min-w-125 p-0">
         <div className="flex items-center justify-between border-b px-4 py-3">
           <p className="font-heading text-sm">Notifications</p>
           {hasUnread && (

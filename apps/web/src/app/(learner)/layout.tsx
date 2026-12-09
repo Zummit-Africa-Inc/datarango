@@ -5,9 +5,8 @@ import { useRouter } from "next/navigation";
 import { Building2 } from "lucide-react";
 
 import { createAuthClient, useActiveOrg, useMemberships, useUser } from "@datarango/auth";
-import { NotificationBell, useNotificationToasts } from "@datarango/realtime";
 import { AppShell, DropdownMenuCheckboxItem, LEARNER_NAV } from "@datarango/ui";
-
+import { NotificationBell, useNotificationToasts } from "@datarango/realtime";
 import { TokenBalance } from "@/components/token-balance";
 
 const auth = createAuthClient();

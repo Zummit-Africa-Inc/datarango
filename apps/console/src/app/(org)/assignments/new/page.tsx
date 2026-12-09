@@ -385,7 +385,7 @@ const MemberStep = ({
       {members.length === 0 ? (
         <Notice title="No active members" body="Invite people from Members first." />
       ) : (
-        <div className="border-hairline max-h-[28rem] overflow-auto rounded-xs border">
+        <div className="border-hairline max-h-112 overflow-auto rounded-xs border">
           <Table>
             <TableHeader>
               <TableRow>
