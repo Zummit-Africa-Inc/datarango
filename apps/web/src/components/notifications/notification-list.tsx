@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Bell, Check, CheckCheck } from "lucide-react";
 
 import {
+  NOTIFICATION_CATEGORY_LABEL,
+  isLoud,
   notificationCopy,
   useInbox,
   useMarkAllNotificationsRead,
@@ -12,6 +14,7 @@ import {
   type InboxEntry,
 } from "@datarango/realtime";
 import {
+  Badge,
   Button,
   EmptyState,
   PageLayout,
@@ -172,10 +175,16 @@ function NotificationRow({
     <>
       <p className={unread ? "text-ink text-sm font-medium" : "text-ink text-sm"}>{copy.title}</p>
       {copy.body && <p className="text-muted-foreground mt-0.5 text-sm">{copy.body}</p>}
-      <p className="text-muted-foreground mt-1 text-xs">
+      <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-xs">
         <time dateTime={entry.createdAt} title={new Date(entry.createdAt).toLocaleString()}>
           {timeAgo(entry.createdAt)}
         </time>
+        <span>{NOTIFICATION_CATEGORY_LABEL[entry.category] ?? "General"}</span>
+        {isLoud(entry.priority) && (
+          <Badge appearance="soft" tone={entry.priority === "urgent" ? "danger" : "warning"}>
+            {entry.priority === "urgent" ? "Urgent" : "Important"}
+          </Badge>
+        )}
       </p>
     </>
   );

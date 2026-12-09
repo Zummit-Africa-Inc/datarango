@@ -1,6 +1,7 @@
 "use client";
 
 import { useApi } from "@datarango/api";
+import type { NotificationPriority } from "@datarango/realtime";
 
 /**
  * The in-app notification inbox.
@@ -20,6 +21,7 @@ export interface InboxEntry {
   /** Which notification this is — e.g. `course.published`. Drives the copy below. */
   template: string;
   category: string;
+  priority?: NotificationPriority;
   /** Template-specific fields. Shape varies by template, so it is read defensively. */
   payload: Record<string, unknown>;
   createdAt: string;

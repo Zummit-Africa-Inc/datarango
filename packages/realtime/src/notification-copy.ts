@@ -130,6 +130,17 @@ export const notificationCopy = (entry: InboxEntry): NotificationCopy => {
     case "forum-override":
       return forumCopy(entry.template, payload);
 
+    // Sent by Datarango staff from the admin dashboard.
+    case "broadcast": {
+      const link = text(payload, "link");
+      return {
+        title: text(payload, "title") ?? "Message from Datarango",
+        body: text(payload, "body"),
+        // Only our own pages or https links, never javascript: and the like.
+        href: link && (link.startsWith("/") || link.startsWith("https://")) ? link : undefined,
+      };
+    }
+
     case "badge-earned": {
       const name = text(payload, "name");
       return {
