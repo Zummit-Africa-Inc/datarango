@@ -15,6 +15,7 @@ import {
   UnpublishCourseDialog,
 } from "@datarango/ui";
 
+import { CourseOutline } from "@/components/course-content";
 import { Notice, formatDate } from "@/components/people-ui";
 import {
   COURSE_OWNER_LABEL,
@@ -194,27 +195,7 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
         <h2 className="text-ink mb-3 text-sm font-medium">
           Outline · {data.modules.length} modules, {lessonCount} lessons
         </h2>
-        {data.modules.length === 0 ? (
-          <p className="text-muted-foreground text-sm">No modules yet.</p>
-        ) : (
-          <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {data.modules.map((m) => (
-              <li key={m.id} className="border-hairline rounded-xs border p-3">
-                <p className="text-ink text-sm font-medium">
-                  {m.position + 1}. {m.title}
-                </p>
-                {m.summary && <p className="text-muted-foreground text-xs">{m.summary}</p>}
-                <ul className="mt-2 space-y-1 text-sm">
-                  {m.lessons.map((l) => (
-                    <li key={l.id} className="text-muted-foreground">
-                      {l.title}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        )}
+        <CourseOutline modules={data.modules} />
       </section>
     </div>
   );
