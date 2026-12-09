@@ -36,6 +36,8 @@ export type StaffPermission =
   | "rewards:rules:manage"
   | "notifications:deliveries:view"
   | "notifications:deliveries:retry"
+  | "notifications:broadcasts:view"
+  | "notifications:broadcasts:send"
   | "audit:events:view"
   | "flags:features:view"
   | "flags:features:manage"
