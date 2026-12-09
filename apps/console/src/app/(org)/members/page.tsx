@@ -23,16 +23,14 @@ import {
   ListToolbar,
   PageLayout,
   Skeleton,
+  TabList,
+  TabPanel,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
 } from "@datarango/ui";
 import {
   Notice,
@@ -108,24 +106,29 @@ export default function MembersPage() {
           : []
       }
     >
-      <Tabs value={tab} onValueChange={setTab}>
-        <TabsList>
-          <TabsTrigger value="members">
-            Members{members ? ` (${members.filter((m) => m.active).length})` : ""}
-          </TabsTrigger>
-          <TabsTrigger value="invites">Pending invitations ({pending.length})</TabsTrigger>
-        </TabsList>
-        <TabsContent value="members" className="mt-4">
+      <div>
+        <TabList
+          activeTab={tab}
+          onTabChange={setTab}
+          tabs={[
+            {
+              value: "members",
+              label: <>Members{members ? ` (${members.filter((m) => m.active).length})` : ""}</>,
+            },
+            { value: "invites", label: <>Pending invitations ({pending.length})</> },
+          ]}
+        />
+        <TabPanel selected={tab} value="members" className="mt-4" animated={false}>
           {isLoading ? (
             <Skeleton skeleton="table" rows={6} columns={5} />
           ) : (
             <MemberTable orgId={activeOrgId} members={members ?? []} />
           )}
-        </TabsContent>
-        <TabsContent value="invites" className="mt-4">
+        </TabPanel>
+        <TabPanel selected={tab} value="invites" className="mt-4" animated={false}>
           <InviteTable orgId={activeOrgId} invites={pending} canInvite={canInvite} />
-        </TabsContent>
-      </Tabs>
+        </TabPanel>
+      </div>
     </PageLayout>
   );
 }

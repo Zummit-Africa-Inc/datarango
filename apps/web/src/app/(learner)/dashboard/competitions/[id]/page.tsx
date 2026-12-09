@@ -21,16 +21,14 @@ import {
   Badge,
   Button,
   CatalogueCover,
-  cn,
   EmptyState,
   ProgressBar,
   PropertyList,
   Skeleton,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+  TabList,
+  TabPanel,
   UserAvatar,
+  cn,
 } from "@datarango/ui";
 
 import {
@@ -139,6 +137,7 @@ const submissionBadge = (status: SubmissionStatus) => {
 
 export default function CompetitionDetailPage() {
   const competitionId = useParams().id as string;
+  const [tab, setTab] = useState("leaderboard");
   const now = useNow();
   const user = useUser();
 
@@ -224,29 +223,38 @@ export default function CompetitionDetailPage() {
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <Tabs className="min-w-0" defaultValue="leaderboard">
-          <TabsList>
-            <TabsTrigger value="leaderboard">Leaderboard</TabsTrigger>
-            <TabsTrigger value="submissions">
-              Your submissions
-              {mine && mine.submissions.length > 0 && (
-                <span className="text-foreground-muted ml-1.5 font-mono text-xs">
-                  {mine.submissions.length}
-                </span>
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="rules">Rules</TabsTrigger>
-          </TabsList>
-          <TabsContent className="pt-5" value="leaderboard">
+        <div className="min-w-0">
+          <TabList
+            activeTab={tab}
+            onTabChange={setTab}
+            tabs={[
+              { value: "leaderboard", label: "Leaderboard" },
+              {
+                value: "submissions",
+                label: (
+                  <>
+                    Your submissions
+                    {mine && mine.submissions.length > 0 && (
+                      <span className="text-foreground-muted ml-1.5 font-mono text-xs">
+                        {mine.submissions.length}
+                      </span>
+                    )}
+                  </>
+                ),
+              },
+              { value: "rules", label: "Rules" },
+            ]}
+          />
+          <TabPanel selected={tab} value="leaderboard" className="pt-5" animated={false}>
             <LeaderboardPanel competition={competition} leaderboard={leaderboard} meId={user?.id} />
-          </TabsContent>
-          <TabsContent className="pt-5" value="submissions">
+          </TabPanel>
+          <TabPanel selected={tab} value="submissions" className="pt-5" animated={false}>
             <SubmissionsPanel joined={joined} mine={mine} open={isOpen} />
-          </TabsContent>
-          <TabsContent className="pt-5" value="rules">
+          </TabPanel>
+          <TabPanel selected={tab} value="rules" className="pt-5" animated={false}>
             <RulesPanel competition={competition} />
-          </TabsContent>
-        </Tabs>
+          </TabPanel>
+        </div>
 
         <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
           <ActionCard competition={competition} joined={joined} mine={mine} now={now} />

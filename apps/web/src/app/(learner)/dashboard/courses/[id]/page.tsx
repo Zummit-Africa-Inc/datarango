@@ -28,10 +28,8 @@ import {
   Price,
   Skeleton,
   SteppedProgress,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+  TabList,
+  TabPanel,
   parsePrices,
   pricingFromPrices,
   toast,
@@ -66,6 +64,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 export default function CourseDetailPage() {
   const courseId = useParams().id as string;
   const initialTab = useSearchParams().get("tab") ?? "overview";
+  const [tab, setTab] = useState(initialTab);
   const { data: tree, isLoading } = useCourseTree(courseId);
   const { data: enrollments } = useMyEnrollments();
   const isEnrolled = (enrollments?.enrollments ?? []).some((e) => e.courseId === courseId);
@@ -135,17 +134,21 @@ export default function CourseDetailPage() {
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <Tabs defaultValue={initialTab} className="min-w-0">
-          <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="curriculum">Curriculum</TabsTrigger>
-            <TabsTrigger value="resources">Resources</TabsTrigger>
-            <TabsTrigger value="discussion">Discussion</TabsTrigger>
-          </TabsList>
-          <TabsContent value="overview" className="pt-5">
+        <div className="min-w-0">
+          <TabList
+            activeTab={tab}
+            onTabChange={setTab}
+            tabs={[
+              { value: "overview", label: "Overview" },
+              { value: "curriculum", label: "Curriculum" },
+              { value: "resources", label: "Resources" },
+              { value: "discussion", label: "Discussion" },
+            ]}
+          />
+          <TabPanel selected={tab} value="overview" className="pt-5" animated={false}>
             <Overview tree={tree} />
-          </TabsContent>
-          <TabsContent value="curriculum" className="pt-5">
+          </TabPanel>
+          <TabPanel selected={tab} value="curriculum" className="pt-5" animated={false}>
             <Syllabus
               courseId={courseId}
               isEnrolled={isEnrolled}
@@ -153,14 +156,14 @@ export default function CourseDetailPage() {
               progress={progress}
               tree={tree}
             />
-          </TabsContent>
-          <TabsContent value="resources" className="pt-5">
+          </TabPanel>
+          <TabPanel selected={tab} value="resources" className="pt-5" animated={false}>
             <Resources />
-          </TabsContent>
-          <TabsContent value="discussion" className="pt-5">
+          </TabPanel>
+          <TabPanel selected={tab} value="discussion" className="pt-5" animated={false}>
             <Discussions courseId={courseId} />
-          </TabsContent>
-        </Tabs>
+          </TabPanel>
+        </div>
 
         <aside className="lg:sticky lg:top-6 lg:self-start">
           {isEnrolled ? (

@@ -13,9 +13,8 @@ import {
   CountrySelect,
   Input,
   OrgNameHint,
-  normalizeOrgName,
-  orgNameOk,
   PageLayout,
+  SHADE_STEPS,
   Select,
   SelectContent,
   SelectItem,
@@ -23,13 +22,12 @@ import {
   SelectValue,
   Skeleton,
   Switch,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  SHADE_STEPS,
+  TabList,
+  TabPanel,
   Textarea,
   baseStepIndex,
+  normalizeOrgName,
+  orgNameOk,
   readableOn,
   shadeScale,
 } from "@datarango/ui";
@@ -124,34 +122,38 @@ export default function SettingsPage() {
       {isLoading || !settings ? (
         <Skeleton skeleton="page" />
       ) : (
-        <Tabs value={tab} onValueChange={setTab}>
-          <TabsList className="flex-wrap">
-            {TABS.map((t) => (
-              <TabsTrigger key={t.value} value={t.value}>
-                {t.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <TabsContent value="general" className="mt-5 space-y-4">
+        <div>
+          <TabList
+            activeTab={tab}
+            onTabChange={setTab}
+            tabs={TABS.map((t) => ({ value: t.value, label: <>{t.label}</> }))}
+            tabListClassName="flex-wrap"
+          />
+          <TabPanel selected={tab} value="general" className="mt-5 space-y-4" animated={false}>
             <GeneralTab orgId={activeOrgId} settings={settings} />
-          </TabsContent>
-          <TabsContent value="branding" className="mt-5 space-y-4">
+          </TabPanel>
+          <TabPanel selected={tab} value="branding" className="mt-5 space-y-4" animated={false}>
             <BrandingTab orgId={activeOrgId} settings={settings} />
-          </TabsContent>
-          <TabsContent value="security" className="mt-5 space-y-4">
+          </TabPanel>
+          <TabPanel selected={tab} value="security" className="mt-5 space-y-4" animated={false}>
             <SecurityTab orgId={activeOrgId} settings={settings} />
             <DomainsAndSso orgId={activeOrgId} roles={(roles ?? []).map((r) => r.name)} />
-          </TabsContent>
-          <TabsContent value="notifications" className="mt-5 space-y-4">
+          </TabPanel>
+          <TabPanel
+            selected={tab}
+            value="notifications"
+            className="mt-5 space-y-4"
+            animated={false}
+          >
             <NotificationsTab orgId={activeOrgId} settings={settings} />
-          </TabsContent>
-          <TabsContent value="policy" className="mt-5 space-y-4">
+          </TabPanel>
+          <TabPanel selected={tab} value="policy" className="mt-5 space-y-4" animated={false}>
             <PolicyTab orgId={activeOrgId} settings={settings} />
-          </TabsContent>
-          <TabsContent value="courses" className="mt-5 space-y-4">
+          </TabPanel>
+          <TabPanel selected={tab} value="courses" className="mt-5 space-y-4" animated={false}>
             <CoursesTab orgId={activeOrgId} settings={settings} />
-          </TabsContent>
-        </Tabs>
+          </TabPanel>
+        </div>
       )}
     </PageLayout>
   );

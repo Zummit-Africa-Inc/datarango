@@ -14,12 +14,10 @@ import {
 import {
   Button,
   EmptyState,
-  listParam,
   PageLayout,
   Skeleton,
-  Tabs,
-  TabsList,
-  TabsTrigger,
+  TabList,
+  listParam,
   useListParams,
 } from "@datarango/ui";
 
@@ -84,20 +82,25 @@ export function NotificationList() {
           : []
       }
     >
-      <Tabs value={tab} onValueChange={(next) => set({ tab: next as Tab })}>
-        <TabsList>
-          {TABS.map((value) => (
-            <TabsTrigger key={value} value={value}>
-              {TAB_LABELS[value]}
-              {value === "unread" && unreadCount > 0 && (
-                <span className="text-foreground-subtle ml-1.5 font-mono text-xs">
-                  {unreadCount}
-                </span>
-              )}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      <div>
+        <TabList
+          activeTab={tab}
+          onTabChange={(next) => set({ tab: next as Tab })}
+          tabs={TABS.map((value) => ({
+            value: value,
+            label: (
+              <>
+                {TAB_LABELS[value]}
+                {value === "unread" && unreadCount > 0 && (
+                  <span className="text-foreground-subtle ml-1.5 font-mono text-xs">
+                    {unreadCount}
+                  </span>
+                )}
+              </>
+            ),
+          }))}
+        />
+      </div>
 
       <div className="mt-4">
         {inbox.isPending ? (

@@ -23,9 +23,7 @@ import {
   Pagination,
   ProgressRing,
   Skeleton,
-  Tabs,
-  TabsList,
-  TabsTrigger,
+  TabList,
   listParam,
   useListParams,
 } from "@datarango/ui";
@@ -77,20 +75,25 @@ export const CourseCatalogue = ({ defaultTab }: { defaultTab: Tab }) => {
           : "Courses you've enrolled in, and how far you've got."
       }
     >
-      <Tabs value={tab} onValueChange={(next) => set({ tab: next as Tab, q: "" })}>
-        <TabsList>
-          {TABS.map((value) => (
-            <TabsTrigger key={value} value={value}>
-              {TAB_LABELS[value]}
-              {value !== "all" && (
-                <span className="text-foreground-subtle ml-1.5 font-mono text-xs">
-                  {counts[value]}
-                </span>
-              )}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      <div>
+        <TabList
+          activeTab={tab}
+          onTabChange={(next) => set({ tab: next as Tab, q: "" })}
+          tabs={TABS.map((value) => ({
+            value: value,
+            label: (
+              <>
+                {TAB_LABELS[value]}
+                {value !== "all" && (
+                  <span className="text-foreground-subtle ml-1.5 font-mono text-xs">
+                    {counts[value]}
+                  </span>
+                )}
+              </>
+            ),
+          }))}
+        />
+      </div>
 
       <ListToolbar
         search={

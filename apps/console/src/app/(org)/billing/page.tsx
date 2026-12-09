@@ -8,22 +8,20 @@ import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Badge,
   Button,
-  formatInvoiceNumber,
   Input,
   Label,
   ListToolbar,
   PageLayout,
   Skeleton,
+  TabList,
+  TabPanel,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+  formatInvoiceNumber,
 } from "@datarango/ui";
 import { InvoiceBadge } from "@/components/invoice-badge";
 import { useTabParam } from "@/hooks/use-tab-param";
@@ -106,30 +104,35 @@ export default function BillingPage() {
       ) : (
         <>
           <StatusBanner subscription={subscription} invoices={invoices} canManage={canManage} />
-          <Tabs value={tab} onValueChange={setTab}>
-            <TabsList>
-              <TabsTrigger value="overview">Overview</TabsTrigger>
-              <TabsTrigger value="invoices">
-                Invoices{invoices.length ? ` (${invoices.length})` : ""}
-              </TabsTrigger>
-              <TabsTrigger value="plan">Plan &amp; payment</TabsTrigger>
-            </TabsList>
+          <div>
+            <TabList
+              activeTab={tab}
+              onTabChange={setTab}
+              tabs={[
+                { value: "overview", label: "Overview" },
+                {
+                  value: "invoices",
+                  label: <>Invoices{invoices.length ? ` (${invoices.length})` : ""}</>,
+                },
+                { value: "plan", label: "Plan & payment" },
+              ]}
+            />
 
-            <TabsContent value="overview" className="mt-5 space-y-4">
+            <TabPanel selected={tab} value="overview" className="mt-5 space-y-4" animated={false}>
               <Summary subscription={subscription} seats={seats} invoices={invoices} />
               {seats && <SeatControl canManage={canManage} seats={seats} />}
-            </TabsContent>
+            </TabPanel>
 
-            <TabsContent value="invoices" className="mt-5 space-y-4">
+            <TabPanel selected={tab} value="invoices" className="mt-5 space-y-4" animated={false}>
               <InvoiceList canManage={canManage} invoices={invoices} />
-            </TabsContent>
+            </TabPanel>
 
-            <TabsContent value="plan" className="mt-5 space-y-4">
+            <TabPanel selected={tab} value="plan" className="mt-5 space-y-4" animated={false}>
               <PlanDetails subscription={subscription} />
               <PaymentMethods />
               {canManage && !subscription.cancelAtPeriodEnd && <CancelCard />}
-            </TabsContent>
-          </Tabs>
+            </TabPanel>
+          </div>
         </>
       )}
     </PageLayout>
