@@ -21,6 +21,7 @@ import {
   Layers,
   ListChecks,
   MailWarning,
+  Megaphone,
   NotebookPen,
   ScrollText,
   Settings,
@@ -338,6 +339,13 @@ export const ADMIN_NAV: NavGroup[] = [
         href: "/system",
         icon: Shield,
         children: [
+          {
+            label: "Broadcasts",
+            href: "/broadcasts",
+            icon: Megaphone,
+            keywords: ["announce", "email", "push", "message"],
+            permission: "notifications:broadcasts:view",
+          },
           {
             label: "Notifications",
             href: "/notifications",
