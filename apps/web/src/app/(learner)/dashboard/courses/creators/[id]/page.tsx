@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Globe, MapPin, UserRound } from "lucide-react";
+import { BookOpen, MapPin, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
@@ -8,17 +8,9 @@ import { useMemo } from "react";
 import { Button, EmptyState, Skeleton } from "@datarango/ui";
 
 import { CourseCard } from "@/components/learning/course-card";
-import { CreatorAvatar, FollowButton } from "@/components/learning/creator";
+import { CreatorAvatar, CreatorLinks, FollowButton } from "@/components/learning/creator";
 import { useCreatorPage } from "@/hooks/creators";
 import { useMyEnrollments } from "@/hooks/learning";
-
-const LINKS = [
-  { key: "websiteUrl", label: "Website" },
-  { key: "linkedInUrl", label: "LinkedIn" },
-  { key: "twitterUrl", label: "X" },
-  { key: "githubUrl", label: "GitHub" },
-  { key: "youtubeUrl", label: "YouTube" },
-] as const;
 
 /** A creator's page: who they are, their published courses, and a follow button. */
 export default function CreatorPage() {
@@ -46,7 +38,6 @@ export default function CreatorPage() {
   }
 
   const profile = page.profile;
-  const links = LINKS.flatMap((l) => (profile?.[l.key] ? [{ ...l, href: profile[l.key]! }] : []));
 
   return (
     <div className="space-y-8">
@@ -82,23 +73,7 @@ export default function CreatorPage() {
               {profile.bio}
             </p>
           )}
-          {links.length > 0 && (
-            <ul className="flex flex-wrap gap-2">
-              {links.map((l) => (
-                <li key={l.key}>
-                  <a
-                    href={l.href}
-                    target="_blank"
-                    rel="noreferrer nofollow"
-                    className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs"
-                  >
-                    <Globe className="size-3" />
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <CreatorLinks profile={profile} />
         </div>
         <FollowButton page={page} />
       </header>

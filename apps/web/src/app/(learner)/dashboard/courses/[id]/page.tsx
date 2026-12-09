@@ -37,7 +37,7 @@ import {
 
 import { BuyTokensDialog } from "@/components/buy-tokens-dialog";
 import { CourseCard } from "@/components/learning/course-card";
-import { CreatorStrip, FavoriteButton } from "@/components/learning/creator";
+import { CreatorCard, CreatorStrip, FavoriteButton } from "@/components/learning/creator";
 import { Discussions } from "@/components/learning/discussions";
 import { Overview, useResumeTarget } from "@/components/learning/overview";
 import { Resources } from "@/components/learning/resources";
@@ -165,12 +165,13 @@ export default function CourseDetailPage() {
           </TabPanel>
         </div>
 
-        <aside className="lg:sticky lg:top-6 lg:self-start">
+        <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
           {isEnrolled ? (
             <StudyCard courseId={courseId} tree={tree} progress={progress} />
           ) : (
             <PurchaseCard courseId={courseId} tree={tree} />
           )}
+          <CreatorCard creatorId={tree.course.creatorId} />
         </aside>
       </div>
 

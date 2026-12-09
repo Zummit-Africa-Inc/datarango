@@ -35,6 +35,17 @@ const nextConfig: NextConfig = {
     "@datarango/realtime",
     "@datarango/notebook",
   ],
+
+  // Creator pages moved under courses; old links (emails, bookmarks) still land.
+  async redirects() {
+    return [
+      {
+        source: "/dashboard/creators/:id",
+        destination: "/dashboard/courses/creators/:id",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
