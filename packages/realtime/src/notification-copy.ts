@@ -136,8 +136,11 @@ export const notificationCopy = (entry: InboxEntry): NotificationCopy => {
       return {
         title: text(payload, "title") ?? "Message from Datarango",
         body: text(payload, "body"),
-        // Only our own pages or https links, never javascript: and the like.
-        href: link && (link.startsWith("/") || link.startsWith("https://")) ? link : undefined,
+        // Only our own pages or https links: never javascript:, and "//host" is another site.
+        href:
+          link && ((link.startsWith("/") && !link.startsWith("//")) || link.startsWith("https://"))
+            ? link
+            : undefined,
       };
     }
 
