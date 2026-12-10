@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { Globe, Heart, MapPin, UserCheck, UserPlus } from "lucide-react";
 
@@ -48,21 +49,23 @@ export const FollowButton = ({ page, size }: { page: CreatorPage; size?: "sm" | 
   const unfollow = useUnfollowCreator(page.creatorId);
   if (page.isSelf) return null;
   const busy = follow.isPending || unfollow.isPending;
+  const t = useTranslations("creator");
   return page.isFollowing ? (
     <Button size={size} variant="outline" disabled={busy} onClick={() => unfollow.mutate()}>
       <UserCheck className="size-4" />
-      Following
+      {t("following")}
     </Button>
   ) : (
     <Button size={size} disabled={busy || page.isBlocked} onClick={() => follow.mutate()}>
       <UserPlus className="size-4" />
-      Follow
+      {t("follow")}
     </Button>
   );
 };
 
 /** Who made the course, linking to their page, with a follow button. */
 export const CreatorStrip = ({ creatorId }: { creatorId: string }) => {
+  const t = useTranslations("creator");
   const { data: page } = useCreatorPage(creatorId);
   if (!page) return null;
   return (
@@ -78,7 +81,7 @@ export const CreatorStrip = ({ creatorId }: { creatorId: string }) => {
           </span>
           <span className="text-foreground-muted block truncate text-xs">
             {page.profile?.headline ??
-              `${page.followerCount.toLocaleString()} follower${page.followerCount === 1 ? "" : "s"} · ${page.courseCount} course${page.courseCount === 1 ? "" : "s"}`}
+              t("stats", { followers: page.followerCount, courses: page.courseCount })}
           </span>
         </span>
       </Link>
@@ -97,6 +100,7 @@ export const CREATOR_LINKS = [
 ] as const;
 
 export const CreatorLinks = ({ profile }: { profile: CreatorPage["profile"] }) => {
+  const t = useTranslations("creator");
   const links = CREATOR_LINKS.flatMap((l) =>
     profile?.[l.key] ? [{ ...l, href: profile[l.key]! }] : [],
   );
@@ -112,7 +116,7 @@ export const CreatorLinks = ({ profile }: { profile: CreatorPage["profile"] }) =
             className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs"
           >
             <Globe className="size-3" />
-            {l.label}
+            {l.key === "websiteUrl" ? t("website") : l.label}
           </a>
         </li>
       ))}
@@ -125,6 +129,7 @@ export const CreatorLinks = ({ profile }: { profile: CreatorPage["profile"] }) =
  * location, links) as they set it in Studio, with a link to their page.
  */
 export const CreatorCard = ({ creatorId }: { creatorId: string }) => {
+  const t = useTranslations("creator");
   const { data: page } = useCreatorPage(creatorId);
   if (!page) return null;
   const profile = page.profile;
@@ -132,7 +137,7 @@ export const CreatorCard = ({ creatorId }: { creatorId: string }) => {
   return (
     <section className="border-border bg-card space-y-3 rounded-lg border p-5">
       <h2 className="text-foreground-muted text-xs font-medium tracking-wide uppercase">
-        About the creator
+        {t("about")}
       </h2>
       <Link href={href} className="group flex min-w-0 items-center gap-3">
         <CreatorAvatar page={page} />
@@ -146,13 +151,8 @@ export const CreatorCard = ({ creatorId }: { creatorId: string }) => {
         </span>
       </Link>
       <p className="text-foreground-muted flex flex-wrap gap-x-3 gap-y-1 text-xs">
-        <span>
-          {page.followerCount.toLocaleString("en-US")} follower
-          {page.followerCount === 1 ? "" : "s"}
-        </span>
-        <span>
-          {page.courseCount} course{page.courseCount === 1 ? "" : "s"}
-        </span>
+        <span>{t("followers", { count: page.followerCount })}</span>
+        <span>{t("courses", { count: page.courseCount })}</span>
         {profile?.location && (
           <span className="flex items-center gap-1">
             <MapPin className="size-3" />
@@ -169,7 +169,7 @@ export const CreatorCard = ({ creatorId }: { creatorId: string }) => {
       <div className="flex flex-wrap gap-2">
         <FollowButton page={page} size="sm" />
         <Button asChild size="sm" variant="outline">
-          <Link href={href}>View profile</Link>
+          <Link href={href}>{t("viewProfile")}</Link>
         </Button>
       </div>
     </section>
@@ -187,6 +187,7 @@ export const FavoriteButton = ({
   const { data } = useFavoriteIds();
   const toggle = useToggleFavorite();
   const saved = (data?.courseIds ?? []).includes(courseId);
+  const t = useTranslations("creator");
   return (
     <Button
       variant="outline"
@@ -197,7 +198,7 @@ export const FavoriteButton = ({
       onClick={() => toggle.mutate({ courseId, favorite: !saved })}
     >
       <Heart className={cn("size-4", saved && "text-rose-solid fill-current")} />
-      {saved ? "Saved" : "Save"}
+      {saved ? t("saved") : t("save")}
     </Button>
   );
 };

@@ -87,15 +87,6 @@ export interface CoursePrice {
   updatedAt: string;
 }
 
-export const TRANSACTION_LABELS: Record<TransactionKind, string> = {
-  reward: "Earned",
-  redemptionReserve: "Unlock",
-  redemptionCommit: "Unlock settled",
-  redemptionRelease: "Refunded",
-  adjustment: "Adjustment",
-  purchase: "Bought",
-};
-
 // ── Buying tokens ───────────────────────────────────────────────────────────
 
 /** A fixed pack (PRICING.md §5.5). Only packs in a currency that can be paid are listed. */

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   AppWindow,
   BookOpen,
@@ -17,14 +18,14 @@ import { useMemo } from "react";
 import { Markdown } from "@datarango/ui";
 import type { CourseTree, LessonKind, ProgressSnapshot } from "@/hooks/learning";
 
-const KIND_META: Record<LessonKind, { label: string; plural: string; icon: typeof FileText }> = {
-  video: { label: "video", plural: "videos", icon: Clapperboard },
-  text: { label: "reading", plural: "readings", icon: FileText },
-  audio: { label: "audio lesson", plural: "audio lessons", icon: Volume2 },
-  quiz: { label: "quiz", plural: "quizzes", icon: FileQuestion },
-  notebook: { label: "notebook", plural: "notebooks", icon: NotebookPen },
-  slides: { label: "slide deck", plural: "slide decks", icon: Presentation },
-  external: { label: "external resource", plural: "external resources", icon: AppWindow },
+const KIND_ICON: Record<LessonKind, typeof FileText> = {
+  video: Clapperboard,
+  text: FileText,
+  audio: Volume2,
+  quiz: FileQuestion,
+  notebook: NotebookPen,
+  slides: Presentation,
+  external: AppWindow,
 };
 
 // Order the breakdown reads in, rather than whatever order the kinds happen to
@@ -98,6 +99,7 @@ interface Props {
 }
 
 export const Overview = ({ tree }: Props) => {
+  const t = useTranslations("overview");
   // Same flattening the lesson player uses, so "continue" lands on the lesson
   // its own next/previous navigation would agree with.
   const ordered = useMemo(() => tree.modules.flatMap((mod) => mod.lessons), [tree]);
@@ -121,7 +123,7 @@ export const Overview = ({ tree }: Props) => {
           page it always did rather than a row of empty headings. */}
       {course.learningOutcomes.length > 0 && (
         <div className="border-border bg-card rounded-lg border p-4">
-          <h3 className="text-foreground text-sm font-medium">What you&apos;ll learn</h3>
+          <h3 className="text-foreground text-sm font-medium">{t("outcomes")}</h3>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {course.learningOutcomes.map((outcome) => (
               <li className="flex items-start gap-2.5 text-sm" key={outcome}>
@@ -135,7 +137,7 @@ export const Overview = ({ tree }: Props) => {
 
       {course.overview && (
         <div className="border-border bg-card rounded-lg border p-4">
-          <h3 className="text-foreground text-sm font-medium">About this course</h3>
+          <h3 className="text-foreground text-sm font-medium">{t("about")}</h3>
           <div className="mt-3">
             <Markdown>{course.overview}</Markdown>
           </div>
@@ -146,7 +148,7 @@ export const Overview = ({ tree }: Props) => {
         <div className="grid gap-3 sm:grid-cols-2">
           {course.prerequisites.length > 0 && (
             <div className="border-border bg-card rounded-lg border p-4">
-              <h3 className="text-foreground text-sm font-medium">Before you start</h3>
+              <h3 className="text-foreground text-sm font-medium">{t("prerequisites")}</h3>
               <ul className="mt-3 space-y-2">
                 {course.prerequisites.map((prerequisite) => (
                   <li className="flex items-start gap-2.5 text-sm" key={prerequisite}>
@@ -159,7 +161,7 @@ export const Overview = ({ tree }: Props) => {
           )}
           {course.targetAudience && (
             <div className="border-border bg-card rounded-lg border p-4">
-              <h3 className="text-foreground text-sm font-medium">Who it&apos;s for</h3>
+              <h3 className="text-foreground text-sm font-medium">{t("audience")}</h3>
               <p className="text-foreground-muted mt-3 flex items-start gap-2.5 text-sm">
                 <Users className="text-foreground-muted mt-0.5 size-4 shrink-0" />
                 <span>{course.targetAudience}</span>
@@ -171,17 +173,19 @@ export const Overview = ({ tree }: Props) => {
 
       {ordered.length > 0 && (
         <div className="border-border bg-card rounded-lg border p-4">
-          <h3 className="text-foreground text-sm font-medium">What&apos;s inside</h3>
+          <h3 className="text-foreground text-sm font-medium">{t("inside")}</h3>
           <ul className="mt-3 space-y-2">
             {KIND_ORDER.filter((kind) => kindCounts.has(kind)).map((kind) => {
               const count = kindCounts.get(kind) ?? 0;
-              const { label, plural, icon: Icon } = KIND_META[kind];
+              const Icon = KIND_ICON[kind];
               return (
                 <li className="flex items-center gap-2.5 text-sm" key={kind}>
                   <Icon className="text-foreground-muted size-4 shrink-0" />
                   <span className="text-foreground-muted">
-                    <span className="text-foreground mono-data">{count}</span>{" "}
-                    {count === 1 ? label : plural}
+                    {t.rich(`kinds.${kind}`, {
+                      count,
+                      n: (chunks) => <span className="text-foreground mono-data">{chunks}</span>,
+                    })}
                   </span>
                 </li>
               );
@@ -190,8 +194,10 @@ export const Overview = ({ tree }: Props) => {
               <li className="flex items-center gap-2.5 text-sm">
                 <FileQuestion className="text-foreground-muted size-4 shrink-0" />
                 <span className="text-foreground-muted">
-                  <span className="text-foreground mono-data">{exerciseCount}</span> end-of-module{" "}
-                  {exerciseCount === 1 ? "exercise" : "exercises"}
+                  {t.rich("exercises", {
+                    count: exerciseCount,
+                    n: (chunks) => <span className="text-foreground mono-data">{chunks}</span>,
+                  })}
                 </span>
               </li>
             )}
@@ -201,7 +207,7 @@ export const Overview = ({ tree }: Props) => {
 
       {ordered.length === 0 && (
         <p className="text-foreground-muted border-border bg-card rounded-lg border px-4 py-8 text-center text-sm">
-          This course has no published lessons yet.
+          {t("empty")}
         </p>
       )}
     </div>
