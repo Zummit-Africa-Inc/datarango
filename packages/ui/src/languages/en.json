@@ -715,5 +715,228 @@
     "delete": "Delete",
     "rename": "Rename",
     "cellOutput": "Cell output"
+  },
+  "auth": {
+    "newHere": "New to Datarango?",
+    "createAnAccount": "Create an account",
+    "welcomeBack": "Welcome back",
+    "welcomeBackSubtitle": "Sign in to pick up where you stopped.",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "genericError": "Something went wrong. Please try again.",
+    "fullName": "Full name",
+    "fullNamePlaceholder": "Ada Obi",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "backToSignIn": "Back to sign in",
+    "continueWith": "Continue with {provider}",
+    "or": "or",
+    "org": {
+      "title": "Create your organization",
+      "subtitle": "Set up a workspace to train your team on real data work.",
+      "name": "Organization name",
+      "namePlaceholder": "Acme Academy",
+      "workEmail": "Work email",
+      "workEmailPlaceholder": "you@company.com",
+      "submit": "Create organization"
+    },
+    "signup": {
+      "title": "Create your account",
+      "subtitle": "Start learning free — run your first notebook in minutes.",
+      "submitting": "Creating account…",
+      "submit": "Create account"
+    },
+    "forgot": {
+      "sentTitle": "Check your email",
+      "sentSubtitle": "If an account exists for that address, we've sent a link to reset your password.",
+      "title": "Reset your password",
+      "subtitle": "Enter your account email and we'll send you a reset link.",
+      "sending": "Sending…",
+      "submit": "Send reset link",
+      "remembered": "Remembered it?"
+    },
+    "reset": {
+      "tooShort": "Password must be at least {min} characters.",
+      "mismatch": "Passwords don't match.",
+      "expired": "This reset link is invalid or has expired.",
+      "invalidTitle": "Invalid link",
+      "invalidSubtitle": "This password reset link is missing or malformed.",
+      "requestNew": "Request a new link",
+      "doneTitle": "Password updated",
+      "doneSubtitle": "Your password has been changed. Sign in with your new password.",
+      "title": "Set a new password",
+      "subtitle": "Choose a strong password you haven't used here before.",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "submitting": "Updating…",
+      "submit": "Set new password"
+    },
+    "mfa": {
+      "badCode": "That code is incorrect or has expired.",
+      "title": "Two-factor authentication",
+      "expired": "This verification link has expired. Start signing in again.",
+      "subtitle": "Enter the 6-digit code from your authenticator app, or a recovery code.",
+      "verifying": "Verifying…",
+      "submit": "Verify code"
+    },
+    "verify": {
+      "verifying": {
+        "title": "Verifying your email",
+        "subtitle": "One moment while we confirm your address.",
+        "short": "Verifying…"
+      },
+      "success": {
+        "title": "Email verified",
+        "subtitle": "Your email address is confirmed — you're all set."
+      },
+      "error": {
+        "title": "Verification failed",
+        "subtitle": "This link is invalid or has expired. You can request a new one from your account."
+      },
+      "toDashboard": "Continue to dashboard"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your profile, account and security.",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "saveChanges": "Save changes",
+    "tabs": {
+      "profile": "Profile",
+      "account": "Account",
+      "appearance": "Appearance",
+      "security": "Security",
+      "billing": "Billing",
+      "notifications": "Notifications"
+    },
+    "theme": {
+      "title": "Theme",
+      "body": "System follows your device's light or dark setting."
+    },
+    "billing": {
+      "title": "Billing isn't live yet",
+      "body": "Everything on the platform is free while billing is being built. There is no plan, no card on file and nothing to cancel."
+    },
+    "toast": {
+      "profileSaved": "Profile saved",
+      "passwordChanged": "Password changed. Other devices have been signed out.",
+      "passwordSet": "Password set",
+      "othersSignedOut": "Other devices will be signed out within 10 minutes.",
+      "allCaughtUp": "All caught up",
+      "preferencesSaved": "Preferences saved"
+    },
+    "mfa": {
+      "startFailed": "Couldn't start two-factor setup.",
+      "title": "Two-factor authentication",
+      "onBody": "Two-factor authentication is on. A code from your authenticator app is required at sign-in.",
+      "offBody": "Add a second step at sign-in using an authenticator app.",
+      "enable": "Enable",
+      "disable": "Disable",
+      "step1": "1. Scan this with your authenticator app",
+      "qrLabel": "QR code for your authenticator app",
+      "cantScan": "Can't scan it? Enter this key instead:",
+      "step2": "2. Enter the 6-digit code it shows",
+      "confirming": "Confirming…",
+      "confirm": "Confirm & enable",
+      "codesTitle": "Save your recovery codes",
+      "codesBody": "Each code works once if you lose your device. Store them somewhere safe — you won't see them again.",
+      "done": "Done",
+      "disablePrompt": "Enter a code to turn off two-factor authentication",
+      "disabling": "Disabling…",
+      "disableSubmit": "Disable 2FA",
+      "badCode": "That code is incorrect or has expired."
+    },
+    "password": {
+      "changeTitle": "Change password",
+      "setTitle": "Set a password",
+      "changeBody": "Your other devices are signed out when you change it.",
+      "setBody": "You signed in with an emailed code or another provider. Add a password to sign in with your email too.",
+      "current": "Current password",
+      "new": "New password",
+      "tooShort": "At least {min} characters.",
+      "confirm": "Confirm new password",
+      "mismatch": "The passwords don't match.",
+      "update": "Update password",
+      "set": "Set password",
+      "hide": "Hide password",
+      "show": "Show password"
+    },
+    "profile": {
+      "title": "Personal information",
+      "body": "Your name shows on your certificates, leaderboards and to organizations you join.",
+      "name": "Name",
+      "email": "Email address",
+      "emailVerified": "Your sign-in email. Verified.",
+      "emailUnverified": "Your sign-in email. Not verified yet — see Account.",
+      "phone": "Phone number",
+      "location": "Location",
+      "locationPlaceholder": "Lagos, Nigeria",
+      "bio": "Bio",
+      "bioPlaceholder": "A line or two about you and what you're learning.",
+      "remaining": "{count, plural, one {# character remaining} other {# characters remaining}}"
+    },
+    "email": {
+      "verified": "Verified",
+      "sent": "Verification sent",
+      "resend": "Resend verification"
+    },
+    "sessions": {
+      "title": "Sign out of other devices",
+      "body": "Ends your sessions in every other browser and device. You stay signed in here.",
+      "submit": "Sign out others",
+      "submitting": "Signing out…",
+      "confirmTitle": "Sign out of other devices?",
+      "confirmBody": "Every other browser and device will need to sign in again, within about 10 minutes. Use this if you signed in somewhere you no longer trust."
+    },
+    "prefs": {
+      "title": "What we send you",
+      "body": "Account security emails (sign-in verification, password resets) are always sent.",
+      "switch": "{category} by {channel}",
+      "general": {
+        "label": "Courses and certificates",
+        "detail": "Assignments, completions, certificates, review decisions and upload problems."
+      },
+      "discussions": {
+        "label": "Course discussions",
+        "detail": "Replies to threads you follow, mentions, and moderation of your posts."
+      },
+      "gamification": {
+        "label": "Levels and badges",
+        "detail": "When you level up or earn a badge."
+      },
+      "channel": {
+        "email": "Email",
+        "inApp": "In-app"
+      }
+    },
+    "inbox": {
+      "title": "Your notifications",
+      "unread": "{count} unread",
+      "markAllRead": "Mark all read",
+      "emptyTitle": "Nothing here yet",
+      "emptyBody": "You'll hear about course approvals, certificates and competition results here.",
+      "read": "Read",
+      "unreadDot": "Unread",
+      "markRead": "Mark read",
+      "mostRecent": "{count, plural, one {Showing your most recent notification.} other {Showing your most recent #.}} Older notifications aren't listed here.",
+      "coursePublished": "Your course {title} is published.",
+      "courseRejected": "Your course {title} needs changes.",
+      "courseRejectedReason": "Your course {title} needs changes: {reason}",
+      "courseUnpublished": "{by, select, staff {Datarango} other {Your organization}} unpublished your course {title}.",
+      "courseUnpublishedReason": "{by, select, staff {Datarango} other {Your organization}} unpublished your course {title}: {reason}",
+      "courseCompleted": "You finished a course — nice work.",
+      "courseAssigned": "A course was assigned to you.",
+      "certificate": "Certificate issued for {course}.",
+      "aCompletedCourse": "a completed course",
+      "mediaFailed": "An upload could not be processed.",
+      "mediaFailedReason": "An upload could not be processed: {error}",
+      "levelUp": "You leveled up.",
+      "levelUpTo": "You reached level {level}.",
+      "aNewBadge": "a new badge",
+      "badgeEarned": "Badge earned: {name}.",
+      "badgeEarnedDescription": "Badge earned: {name} — {description}"
+    }
   }
 }

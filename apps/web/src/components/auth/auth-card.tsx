@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { AuthHeading } from "@datarango/ui";
@@ -18,8 +19,11 @@ export const AuthCard = ({ title, subtitle, children }: AuthCardProps) => (
   </div>
 );
 
-export const AuthDivider = () => (
-  <div className="before:bg-border relative my-6 flex items-center justify-center before:absolute before:top-1/2 before:left-0 before:h-px before:w-full">
-    <span className="bg-background text-muted-foreground relative px-3 text-xs">or</span>
-  </div>
-);
+export const AuthDivider = () => {
+  const t = useTranslations("auth");
+  return (
+    <div className="before:bg-border relative my-6 flex items-center justify-center before:absolute before:top-1/2 before:left-0 before:h-px before:w-full">
+      <span className="bg-background text-muted-foreground relative px-3 text-xs">{t("or")}</span>
+    </div>
+  );
+};

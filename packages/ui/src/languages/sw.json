@@ -715,5 +715,228 @@
     "delete": "Futa",
     "rename": "Badilisha jina",
     "cellOutput": "Matokeo ya seli"
+  },
+  "auth": {
+    "newHere": "Mgeni kwenye Datarango?",
+    "createAnAccount": "Fungua akaunti",
+    "welcomeBack": "Karibu tena",
+    "welcomeBackSubtitle": "Ingia ili uendelee ulipoachia.",
+    "haveAccount": "Tayari una akaunti?",
+    "signIn": "Ingia",
+    "genericError": "Kuna tatizo limetokea. Tafadhali jaribu tena.",
+    "fullName": "Jina kamili",
+    "fullNamePlaceholder": "Ada Obi",
+    "email": "Barua pepe",
+    "emailPlaceholder": "wewe@mfano.com",
+    "password": "Nenosiri",
+    "backToSignIn": "Rudi kwenye kuingia",
+    "continueWith": "Endelea na {provider}",
+    "or": "au",
+    "org": {
+      "title": "Unda shirika lako",
+      "subtitle": "Andaa eneo la kazi la kufunza timu yako kwa kazi halisi za data.",
+      "name": "Jina la shirika",
+      "namePlaceholder": "Acme Academy",
+      "workEmail": "Barua pepe ya kazini",
+      "workEmailPlaceholder": "wewe@kampuni.com",
+      "submit": "Unda shirika"
+    },
+    "signup": {
+      "title": "Fungua akaunti yako",
+      "subtitle": "Anza kujifunza bure — endesha notebook yako ya kwanza kwa dakika chache.",
+      "submitting": "Inafungua akaunti…",
+      "submit": "Fungua akaunti"
+    },
+    "forgot": {
+      "sentTitle": "Angalia barua pepe yako",
+      "sentSubtitle": "Ikiwa kuna akaunti ya anwani hiyo, tumetuma kiungo cha kuweka upya nenosiri lako.",
+      "title": "Weka upya nenosiri lako",
+      "subtitle": "Weka barua pepe ya akaunti yako nasi tutakutumia kiungo cha kuweka upya.",
+      "sending": "Inatuma…",
+      "submit": "Tuma kiungo",
+      "remembered": "Umekumbuka?"
+    },
+    "reset": {
+      "tooShort": "Nenosiri lazima liwe na angalau herufi {min}.",
+      "mismatch": "Manenosiri hayalingani.",
+      "expired": "Kiungo hiki si sahihi au muda wake umekwisha.",
+      "invalidTitle": "Kiungo si sahihi",
+      "invalidSubtitle": "Kiungo hiki cha kuweka upya nenosiri hakijakamilika au kimeharibika.",
+      "requestNew": "Omba kiungo kipya",
+      "doneTitle": "Nenosiri limesasishwa",
+      "doneSubtitle": "Nenosiri lako limebadilishwa. Ingia kwa nenosiri jipya.",
+      "title": "Weka nenosiri jipya",
+      "subtitle": "Chagua nenosiri imara ambalo hujawahi kulitumia hapa.",
+      "newPassword": "Nenosiri jipya",
+      "confirmPassword": "Thibitisha nenosiri",
+      "submitting": "Inasasisha…",
+      "submit": "Weka nenosiri jipya"
+    },
+    "mfa": {
+      "badCode": "Msimbo huo si sahihi au muda wake umekwisha.",
+      "title": "Uthibitishaji wa hatua mbili",
+      "expired": "Kiungo hiki cha uthibitishaji kimeisha muda. Anza kuingia upya.",
+      "subtitle": "Weka msimbo wa tarakimu 6 kutoka kwenye programu yako ya uthibitishaji, au msimbo wa urejeshaji.",
+      "verifying": "Inathibitisha…",
+      "submit": "Thibitisha msimbo"
+    },
+    "verify": {
+      "verifying": {
+        "title": "Tunathibitisha barua pepe yako",
+        "subtitle": "Subiri kidogo tunapothibitisha anwani yako.",
+        "short": "Inathibitisha…"
+      },
+      "success": {
+        "title": "Barua pepe imethibitishwa",
+        "subtitle": "Anwani yako ya barua pepe imethibitishwa — uko tayari."
+      },
+      "error": {
+        "title": "Uthibitishaji umeshindwa",
+        "subtitle": "Kiungo hiki si sahihi au muda wake umekwisha. Unaweza kuomba kipya kutoka kwenye akaunti yako."
+      },
+      "toDashboard": "Endelea kwenye dashibodi"
+    }
+  },
+  "settings": {
+    "title": "Mipangilio",
+    "subtitle": "Simamia wasifu, akaunti na usalama wako.",
+    "cancel": "Ghairi",
+    "saving": "Inahifadhi…",
+    "saveChanges": "Hifadhi mabadiliko",
+    "tabs": {
+      "profile": "Wasifu",
+      "account": "Akaunti",
+      "appearance": "Mwonekano",
+      "security": "Usalama",
+      "billing": "Malipo",
+      "notifications": "Arifa"
+    },
+    "theme": {
+      "title": "Mandhari",
+      "body": "Mfumo hufuata mpangilio wa mwanga au giza wa kifaa chako."
+    },
+    "billing": {
+      "title": "Malipo bado hayajaanza",
+      "body": "Kila kitu kwenye jukwaa ni bure wakati mfumo wa malipo unajengwa. Hakuna mpango, hakuna kadi iliyohifadhiwa na hakuna cha kughairi."
+    },
+    "toast": {
+      "profileSaved": "Wasifu umehifadhiwa",
+      "passwordChanged": "Nenosiri limebadilishwa. Vifaa vingine vimetolewa.",
+      "passwordSet": "Nenosiri limewekwa",
+      "othersSignedOut": "Vifaa vingine vitatolewa ndani ya dakika 10.",
+      "allCaughtUp": "Umesoma zote",
+      "preferencesSaved": "Mapendeleo yamehifadhiwa"
+    },
+    "mfa": {
+      "startFailed": "Haikuweza kuanzisha uthibitishaji wa hatua mbili.",
+      "title": "Uthibitishaji wa hatua mbili",
+      "onBody": "Uthibitishaji wa hatua mbili umewashwa. Msimbo kutoka kwenye programu yako ya uthibitishaji unahitajika unapoingia.",
+      "offBody": "Ongeza hatua ya pili unapoingia kwa kutumia programu ya uthibitishaji.",
+      "enable": "Washa",
+      "disable": "Zima",
+      "step1": "1. Skani hii kwa programu yako ya uthibitishaji",
+      "qrLabel": "Msimbo wa QR wa programu yako ya uthibitishaji",
+      "cantScan": "Huwezi kuiskani? Weka ufunguo huu badala yake:",
+      "step2": "2. Weka msimbo wa tarakimu 6 unaoonyeshwa",
+      "confirming": "Inathibitisha…",
+      "confirm": "Thibitisha na uwashe",
+      "codesTitle": "Hifadhi misimbo yako ya urejeshaji",
+      "codesBody": "Kila msimbo hufanya kazi mara moja ukipoteza kifaa chako. Ihifadhi mahali salama — hutaiona tena.",
+      "done": "Imekamilika",
+      "disablePrompt": "Weka msimbo ili kuzima uthibitishaji wa hatua mbili",
+      "disabling": "Inazima…",
+      "disableSubmit": "Zima 2FA",
+      "badCode": "Msimbo huo si sahihi au muda wake umekwisha."
+    },
+    "password": {
+      "changeTitle": "Badilisha nenosiri",
+      "setTitle": "Weka nenosiri",
+      "changeBody": "Vifaa vyako vingine hutolewa unapolibadilisha.",
+      "setBody": "Uliingia kwa msimbo uliotumwa kwa barua pepe au mtoa huduma mwingine. Ongeza nenosiri ili uweze pia kuingia kwa barua pepe yako.",
+      "current": "Nenosiri la sasa",
+      "new": "Nenosiri jipya",
+      "tooShort": "Angalau herufi {min}.",
+      "confirm": "Thibitisha nenosiri jipya",
+      "mismatch": "Manenosiri hayalingani.",
+      "update": "Sasisha nenosiri",
+      "set": "Weka nenosiri",
+      "hide": "Ficha nenosiri",
+      "show": "Onyesha nenosiri"
+    },
+    "profile": {
+      "title": "Taarifa binafsi",
+      "body": "Jina lako linaonekana kwenye vyeti vyako, kwenye jedwali la viongozi na kwa mashirika unayojiunga nayo.",
+      "name": "Jina",
+      "email": "Anwani ya barua pepe",
+      "emailVerified": "Barua pepe yako ya kuingia. Imethibitishwa.",
+      "emailUnverified": "Barua pepe yako ya kuingia. Bado haijathibitishwa — angalia Akaunti.",
+      "phone": "Namba ya simu",
+      "location": "Mahali",
+      "locationPlaceholder": "Nairobi, Kenya",
+      "bio": "Wasifu mfupi",
+      "bioPlaceholder": "Mstari mmoja au miwili kukuhusu na unachojifunza.",
+      "remaining": "{count, plural, one {Imebaki herufi #} other {Zimebaki herufi #}}"
+    },
+    "email": {
+      "verified": "Imethibitishwa",
+      "sent": "Uthibitisho umetumwa",
+      "resend": "Tuma uthibitisho tena"
+    },
+    "sessions": {
+      "title": "Toka kwenye vifaa vingine",
+      "body": "Inamaliza vipindi vyako kwenye vivinjari na vifaa vingine vyote. Utabaki umeingia hapa.",
+      "submit": "Toa vingine",
+      "submitting": "Inatoa…",
+      "confirmTitle": "Toka kwenye vifaa vingine?",
+      "confirmBody": "Kila kivinjari na kifaa kingine kitahitaji kuingia tena, ndani ya takriban dakika 10. Tumia hii ikiwa uliingia mahali usipopaamini tena."
+    },
+    "prefs": {
+      "title": "Tunachokutumia",
+      "body": "Barua pepe za usalama wa akaunti (uthibitishaji wa kuingia, kuweka upya nenosiri) hutumwa kila mara.",
+      "switch": "{category} kupitia {channel}",
+      "general": {
+        "label": "Kozi na vyeti",
+        "detail": "Kozi ulizopangiwa, ulizokamilisha, vyeti, maamuzi ya ukaguzi na matatizo ya kupakia."
+      },
+      "discussions": {
+        "label": "Mijadala ya kozi",
+        "detail": "Majibu kwenye mada unazofuatilia, kutajwa, na usimamizi wa jumbe zako."
+      },
+      "gamification": {
+        "label": "Viwango na beji",
+        "detail": "Unapopanda kiwango au kupata beji."
+      },
+      "channel": {
+        "email": "Barua pepe",
+        "inApp": "Ndani ya programu"
+      }
+    },
+    "inbox": {
+      "title": "Arifa zako",
+      "unread": "{count} hazijasomwa",
+      "markAllRead": "Weka zote kama zimesomwa",
+      "emptyTitle": "Bado hakuna kitu hapa",
+      "emptyBody": "Utapata habari hapa kuhusu idhini za kozi, vyeti na matokeo ya mashindano.",
+      "read": "Imesomwa",
+      "unreadDot": "Haijasomwa",
+      "markRead": "Weka kama imesomwa",
+      "mostRecent": "{count, plural, one {Inaonyesha arifa yako ya karibuni.} other {Inaonyesha arifa zako # za karibuni.}} Arifa za zamani haziorodheshwi hapa.",
+      "coursePublished": "Kozi yako {title} imechapishwa.",
+      "courseRejected": "Kozi yako {title} inahitaji mabadiliko.",
+      "courseRejectedReason": "Kozi yako {title} inahitaji mabadiliko: {reason}",
+      "courseUnpublished": "{by, select, staff {Datarango} other {Shirika lako}} limeondoa uchapishaji wa kozi yako {title}.",
+      "courseUnpublishedReason": "{by, select, staff {Datarango} other {Shirika lako}} limeondoa uchapishaji wa kozi yako {title}: {reason}",
+      "courseCompleted": "Umekamilisha kozi — hongera.",
+      "courseAssigned": "Umepangiwa kozi.",
+      "certificate": "Cheti kimetolewa kwa {course}.",
+      "aCompletedCourse": "kozi uliyokamilisha",
+      "mediaFailed": "Faili iliyopakiwa haikuweza kuchakatwa.",
+      "mediaFailedReason": "Faili iliyopakiwa haikuweza kuchakatwa: {error}",
+      "levelUp": "Umepanda kiwango.",
+      "levelUpTo": "Umefikia kiwango cha {level}.",
+      "aNewBadge": "beji mpya",
+      "badgeEarned": "Umepata beji: {name}.",
+      "badgeEarnedDescription": "Umepata beji: {name} — {description}"
+    }
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 
@@ -10,6 +11,7 @@ import { AuthCard } from "@/components/auth/auth-card";
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
 const Page = () => {
+  const t = useTranslations("auth");
   const searchParams = useSearchParams();
   const challenge = searchParams.get("challenge");
   const returnTo = searchParams.get("returnTo") ?? "/dashboard";
@@ -36,7 +38,7 @@ const Page = () => {
 
     if (!res?.ok) {
       const problem = res ? await res.json().catch(() => null) : null;
-      setError(problem?.title ?? "That code is incorrect or has expired.");
+      setError(problem?.title ?? t("mfa.badCode"));
       return;
     }
 
@@ -47,29 +49,21 @@ const Page = () => {
 
   if (!challenge) {
     return (
-      <AuthCard
-        cell="mfa"
-        title="Two-factor authentication"
-        subtitle="This verification link has expired. Start signing in again."
-      >
+      <AuthCard cell="mfa" title={t("mfa.title")} subtitle={t("mfa.expired")}>
         <Button className="w-full" variant="outline" asChild>
-          <a href="/signin">Back to sign in</a>
+          <a href="/signin">{t("backToSignIn")}</a>
         </Button>
       </AuthCard>
     );
   }
 
   return (
-    <AuthCard
-      cell="mfa"
-      title="Two-factor authentication"
-      subtitle="Enter the 6-digit code from your authenticator app, or a recovery code."
-    >
+    <AuthCard cell="mfa" title={t("mfa.title")} subtitle={t("mfa.subtitle")}>
       <form className="space-y-4" onSubmit={handleSubmit}>
         <OtpInput length={6} onChange={setCode} value={code} />
         {error && <p className="text-error text-sm">{error}</p>}
         <Button className="w-full" disabled={submitting} type="submit">
-          {submitting ? "Verifying…" : "Verify code"}
+          {submitting ? t("mfa.verifying") : t("mfa.submit")}
         </Button>
       </form>
     </AuthCard>

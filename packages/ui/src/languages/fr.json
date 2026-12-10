@@ -715,5 +715,228 @@
     "delete": "Supprimer",
     "rename": "Renommer",
     "cellOutput": "Sortie de la cellule"
+  },
+  "auth": {
+    "newHere": "Nouveau sur Datarango ?",
+    "createAnAccount": "Créer un compte",
+    "welcomeBack": "Bon retour",
+    "welcomeBackSubtitle": "Connectez-vous pour reprendre là où vous vous étiez arrêté.",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "signIn": "Se connecter",
+    "genericError": "Une erreur s'est produite. Veuillez réessayer.",
+    "fullName": "Nom complet",
+    "fullNamePlaceholder": "Ada Obi",
+    "email": "E-mail",
+    "emailPlaceholder": "vous@exemple.com",
+    "password": "Mot de passe",
+    "backToSignIn": "Retour à la connexion",
+    "continueWith": "Continuer avec {provider}",
+    "or": "ou",
+    "org": {
+      "title": "Créez votre organisation",
+      "subtitle": "Créez un espace pour former votre équipe sur de vraies tâches de données.",
+      "name": "Nom de l'organisation",
+      "namePlaceholder": "Acme Academy",
+      "workEmail": "E-mail professionnel",
+      "workEmailPlaceholder": "vous@entreprise.com",
+      "submit": "Créer l'organisation"
+    },
+    "signup": {
+      "title": "Créez votre compte",
+      "subtitle": "Commencez gratuitement — exécutez votre premier notebook en quelques minutes.",
+      "submitting": "Création du compte…",
+      "submit": "Créer un compte"
+    },
+    "forgot": {
+      "sentTitle": "Consultez vos e-mails",
+      "sentSubtitle": "Si un compte existe pour cette adresse, nous avons envoyé un lien pour réinitialiser votre mot de passe.",
+      "title": "Réinitialiser votre mot de passe",
+      "subtitle": "Saisissez l'e-mail de votre compte et nous vous enverrons un lien de réinitialisation.",
+      "sending": "Envoi…",
+      "submit": "Envoyer le lien",
+      "remembered": "Vous vous en souvenez ?"
+    },
+    "reset": {
+      "tooShort": "Le mot de passe doit contenir au moins {min} caractères.",
+      "mismatch": "Les mots de passe ne correspondent pas.",
+      "expired": "Ce lien de réinitialisation est invalide ou a expiré.",
+      "invalidTitle": "Lien invalide",
+      "invalidSubtitle": "Ce lien de réinitialisation est incomplet ou mal formé.",
+      "requestNew": "Demander un nouveau lien",
+      "doneTitle": "Mot de passe mis à jour",
+      "doneSubtitle": "Votre mot de passe a été modifié. Connectez-vous avec le nouveau.",
+      "title": "Choisir un nouveau mot de passe",
+      "subtitle": "Choisissez un mot de passe solide que vous n'avez jamais utilisé ici.",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "submitting": "Mise à jour…",
+      "submit": "Enregistrer le mot de passe"
+    },
+    "mfa": {
+      "badCode": "Ce code est incorrect ou a expiré.",
+      "title": "Authentification à deux facteurs",
+      "expired": "Ce lien de vérification a expiré. Recommencez la connexion.",
+      "subtitle": "Saisissez le code à 6 chiffres de votre application d'authentification, ou un code de récupération.",
+      "verifying": "Vérification…",
+      "submit": "Vérifier le code"
+    },
+    "verify": {
+      "verifying": {
+        "title": "Vérification de votre e-mail",
+        "subtitle": "Un instant, nous confirmons votre adresse.",
+        "short": "Vérification…"
+      },
+      "success": {
+        "title": "E-mail vérifié",
+        "subtitle": "Votre adresse e-mail est confirmée — tout est prêt."
+      },
+      "error": {
+        "title": "Échec de la vérification",
+        "subtitle": "Ce lien est invalide ou a expiré. Vous pouvez en demander un nouveau depuis votre compte."
+      },
+      "toDashboard": "Aller au tableau de bord"
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "subtitle": "Gérez votre profil, votre compte et votre sécurité.",
+    "cancel": "Annuler",
+    "saving": "Enregistrement…",
+    "saveChanges": "Enregistrer les modifications",
+    "tabs": {
+      "profile": "Profil",
+      "account": "Compte",
+      "appearance": "Apparence",
+      "security": "Sécurité",
+      "billing": "Facturation",
+      "notifications": "Notifications"
+    },
+    "theme": {
+      "title": "Thème",
+      "body": "Système suit le réglage clair ou sombre de votre appareil."
+    },
+    "billing": {
+      "title": "La facturation n'est pas encore active",
+      "body": "Tout est gratuit sur la plateforme pendant que la facturation est en construction. Il n'y a ni abonnement, ni carte enregistrée, ni rien à résilier."
+    },
+    "toast": {
+      "profileSaved": "Profil enregistré",
+      "passwordChanged": "Mot de passe modifié. Vos autres appareils ont été déconnectés.",
+      "passwordSet": "Mot de passe défini",
+      "othersSignedOut": "Vos autres appareils seront déconnectés d'ici 10 minutes.",
+      "allCaughtUp": "Tout est à jour",
+      "preferencesSaved": "Préférences enregistrées"
+    },
+    "mfa": {
+      "startFailed": "Impossible de lancer la configuration à deux facteurs.",
+      "title": "Authentification à deux facteurs",
+      "onBody": "L'authentification à deux facteurs est activée. Un code de votre application d'authentification est demandé à la connexion.",
+      "offBody": "Ajoutez une seconde étape à la connexion avec une application d'authentification.",
+      "enable": "Activer",
+      "disable": "Désactiver",
+      "step1": "1. Scannez ceci avec votre application d'authentification",
+      "qrLabel": "Code QR pour votre application d'authentification",
+      "cantScan": "Impossible de le scanner ? Saisissez plutôt cette clé :",
+      "step2": "2. Saisissez le code à 6 chiffres affiché",
+      "confirming": "Confirmation…",
+      "confirm": "Confirmer et activer",
+      "codesTitle": "Enregistrez vos codes de récupération",
+      "codesBody": "Chaque code fonctionne une fois si vous perdez votre appareil. Conservez-les en lieu sûr — vous ne les reverrez plus.",
+      "done": "Terminé",
+      "disablePrompt": "Saisissez un code pour désactiver l'authentification à deux facteurs",
+      "disabling": "Désactivation…",
+      "disableSubmit": "Désactiver la 2FA",
+      "badCode": "Ce code est incorrect ou a expiré."
+    },
+    "password": {
+      "changeTitle": "Changer le mot de passe",
+      "setTitle": "Définir un mot de passe",
+      "changeBody": "Vos autres appareils sont déconnectés quand vous le changez.",
+      "setBody": "Vous vous êtes connecté avec un code par e-mail ou un autre fournisseur. Ajoutez un mot de passe pour vous connecter aussi avec votre e-mail.",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "tooShort": "Au moins {min} caractères.",
+      "confirm": "Confirmer le nouveau mot de passe",
+      "mismatch": "Les mots de passe ne correspondent pas.",
+      "update": "Mettre à jour",
+      "set": "Définir le mot de passe",
+      "hide": "Masquer le mot de passe",
+      "show": "Afficher le mot de passe"
+    },
+    "profile": {
+      "title": "Informations personnelles",
+      "body": "Votre nom apparaît sur vos certificats, dans les classements et auprès des organisations que vous rejoignez.",
+      "name": "Nom",
+      "email": "Adresse e-mail",
+      "emailVerified": "Votre e-mail de connexion. Vérifié.",
+      "emailUnverified": "Votre e-mail de connexion. Pas encore vérifié — voir Compte.",
+      "phone": "Numéro de téléphone",
+      "location": "Localisation",
+      "locationPlaceholder": "Dakar, Sénégal",
+      "bio": "Bio",
+      "bioPlaceholder": "Une ligne ou deux sur vous et ce que vous apprenez.",
+      "remaining": "{count, plural, one {# caractère restant} other {# caractères restants}}"
+    },
+    "email": {
+      "verified": "Vérifié",
+      "sent": "Vérification envoyée",
+      "resend": "Renvoyer la vérification"
+    },
+    "sessions": {
+      "title": "Déconnecter les autres appareils",
+      "body": "Met fin à vos sessions sur tous les autres navigateurs et appareils. Vous restez connecté ici.",
+      "submit": "Déconnecter les autres",
+      "submitting": "Déconnexion…",
+      "confirmTitle": "Déconnecter les autres appareils ?",
+      "confirmBody": "Tous les autres navigateurs et appareils devront se reconnecter, dans un délai d'environ 10 minutes. Utilisez ceci si vous vous êtes connecté quelque part où vous n'avez plus confiance."
+    },
+    "prefs": {
+      "title": "Ce que nous vous envoyons",
+      "body": "Les e-mails de sécurité du compte (vérification de connexion, réinitialisations de mot de passe) sont toujours envoyés.",
+      "switch": "{category} par {channel}",
+      "general": {
+        "label": "Cours et certificats",
+        "detail": "Affectations, cours terminés, certificats, décisions de relecture et problèmes de téléversement."
+      },
+      "discussions": {
+        "label": "Discussions des cours",
+        "detail": "Réponses aux fils que vous suivez, mentions et modération de vos messages."
+      },
+      "gamification": {
+        "label": "Niveaux et badges",
+        "detail": "Quand vous montez de niveau ou gagnez un badge."
+      },
+      "channel": {
+        "email": "E-mail",
+        "inApp": "Dans l'application"
+      }
+    },
+    "inbox": {
+      "title": "Vos notifications",
+      "unread": "{count} non lues",
+      "markAllRead": "Tout marquer comme lu",
+      "emptyTitle": "Rien pour l'instant",
+      "emptyBody": "Vous serez informé ici des validations de cours, des certificats et des résultats de compétitions.",
+      "read": "Lu",
+      "unreadDot": "Non lu",
+      "markRead": "Marquer comme lu",
+      "mostRecent": "{count, plural, one {Affichage de votre notification la plus récente.} other {Affichage de vos # notifications les plus récentes.}} Les plus anciennes ne sont pas listées ici.",
+      "coursePublished": "Votre cours {title} est publié.",
+      "courseRejected": "Votre cours {title} doit être modifié.",
+      "courseRejectedReason": "Votre cours {title} doit être modifié : {reason}",
+      "courseUnpublished": "{by, select, staff {Datarango a} other {Votre organisation a}} dépublié votre cours {title}.",
+      "courseUnpublishedReason": "{by, select, staff {Datarango a} other {Votre organisation a}} dépublié votre cours {title} : {reason}",
+      "courseCompleted": "Vous avez terminé un cours — bravo.",
+      "courseAssigned": "Un cours vous a été attribué.",
+      "certificate": "Certificat délivré pour {course}.",
+      "aCompletedCourse": "un cours terminé",
+      "mediaFailed": "Un fichier téléversé n'a pas pu être traité.",
+      "mediaFailedReason": "Un fichier téléversé n'a pas pu être traité : {error}",
+      "levelUp": "Vous avez monté de niveau.",
+      "levelUpTo": "Vous avez atteint le niveau {level}.",
+      "aNewBadge": "un nouveau badge",
+      "badgeEarned": "Badge obtenu : {name}.",
+      "badgeEarnedDescription": "Badge obtenu : {name} — {description}"
+    }
   }
 }

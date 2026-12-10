@@ -715,5 +715,228 @@
     "delete": "Eliminar",
     "rename": "Mudar o nome",
     "cellOutput": "Resultado da célula"
+  },
+  "auth": {
+    "newHere": "Novo no Datarango?",
+    "createAnAccount": "Criar uma conta",
+    "welcomeBack": "Bem-vindo de volta",
+    "welcomeBackSubtitle": "Inicie sessão para continuar onde parou.",
+    "haveAccount": "Já tem conta?",
+    "signIn": "Iniciar sessão",
+    "genericError": "Algo correu mal. Tente novamente.",
+    "fullName": "Nome completo",
+    "fullNamePlaceholder": "Ada Obi",
+    "email": "E-mail",
+    "emailPlaceholder": "voce@exemplo.com",
+    "password": "Palavra-passe",
+    "backToSignIn": "Voltar ao início de sessão",
+    "continueWith": "Continuar com {provider}",
+    "or": "ou",
+    "org": {
+      "title": "Crie a sua organização",
+      "subtitle": "Crie um espaço para formar a sua equipa em trabalho real com dados.",
+      "name": "Nome da organização",
+      "namePlaceholder": "Acme Academy",
+      "workEmail": "E-mail profissional",
+      "workEmailPlaceholder": "voce@empresa.com",
+      "submit": "Criar organização"
+    },
+    "signup": {
+      "title": "Crie a sua conta",
+      "subtitle": "Comece a aprender grátis — execute o seu primeiro notebook em minutos.",
+      "submitting": "A criar conta…",
+      "submit": "Criar conta"
+    },
+    "forgot": {
+      "sentTitle": "Verifique o seu e-mail",
+      "sentSubtitle": "Se existir uma conta com esse endereço, enviámos uma ligação para redefinir a palavra-passe.",
+      "title": "Redefinir a palavra-passe",
+      "subtitle": "Introduza o e-mail da sua conta e enviamos-lhe uma ligação de redefinição.",
+      "sending": "A enviar…",
+      "submit": "Enviar ligação",
+      "remembered": "Lembrou-se?"
+    },
+    "reset": {
+      "tooShort": "A palavra-passe deve ter pelo menos {min} caracteres.",
+      "mismatch": "As palavras-passe não coincidem.",
+      "expired": "Esta ligação de redefinição é inválida ou expirou.",
+      "invalidTitle": "Ligação inválida",
+      "invalidSubtitle": "Esta ligação de redefinição está incompleta ou mal formada.",
+      "requestNew": "Pedir uma nova ligação",
+      "doneTitle": "Palavra-passe atualizada",
+      "doneSubtitle": "A sua palavra-passe foi alterada. Inicie sessão com a nova palavra-passe.",
+      "title": "Definir nova palavra-passe",
+      "subtitle": "Escolha uma palavra-passe forte que ainda não tenha usado aqui.",
+      "newPassword": "Nova palavra-passe",
+      "confirmPassword": "Confirmar palavra-passe",
+      "submitting": "A atualizar…",
+      "submit": "Definir palavra-passe"
+    },
+    "mfa": {
+      "badCode": "Esse código está incorreto ou expirou.",
+      "title": "Autenticação de dois fatores",
+      "expired": "Esta ligação de verificação expirou. Inicie sessão novamente.",
+      "subtitle": "Introduza o código de 6 dígitos da sua aplicação de autenticação, ou um código de recuperação.",
+      "verifying": "A verificar…",
+      "submit": "Verificar código"
+    },
+    "verify": {
+      "verifying": {
+        "title": "A verificar o seu e-mail",
+        "subtitle": "Um momento enquanto confirmamos o seu endereço.",
+        "short": "A verificar…"
+      },
+      "success": {
+        "title": "E-mail verificado",
+        "subtitle": "O seu endereço de e-mail está confirmado — está tudo pronto."
+      },
+      "error": {
+        "title": "A verificação falhou",
+        "subtitle": "Esta ligação é inválida ou expirou. Pode pedir uma nova a partir da sua conta."
+      },
+      "toDashboard": "Ir para o painel"
+    }
+  },
+  "settings": {
+    "title": "Definições",
+    "subtitle": "Faça a gestão do seu perfil, conta e segurança.",
+    "cancel": "Cancelar",
+    "saving": "A guardar…",
+    "saveChanges": "Guardar alterações",
+    "tabs": {
+      "profile": "Perfil",
+      "account": "Conta",
+      "appearance": "Aparência",
+      "security": "Segurança",
+      "billing": "Faturação",
+      "notifications": "Notificações"
+    },
+    "theme": {
+      "title": "Tema",
+      "body": "Sistema segue a definição clara ou escura do seu dispositivo."
+    },
+    "billing": {
+      "title": "A faturação ainda não está ativa",
+      "body": "Tudo na plataforma é gratuito enquanto a faturação está a ser construída. Não há plano, nem cartão guardado, nem nada para cancelar."
+    },
+    "toast": {
+      "profileSaved": "Perfil guardado",
+      "passwordChanged": "Palavra-passe alterada. Os outros dispositivos terminaram a sessão.",
+      "passwordSet": "Palavra-passe definida",
+      "othersSignedOut": "Os outros dispositivos terminam a sessão dentro de 10 minutos.",
+      "allCaughtUp": "Tudo em dia",
+      "preferencesSaved": "Preferências guardadas"
+    },
+    "mfa": {
+      "startFailed": "Não foi possível iniciar a configuração de dois fatores.",
+      "title": "Autenticação de dois fatores",
+      "onBody": "A autenticação de dois fatores está ativa. É pedido um código da sua aplicação de autenticação ao iniciar sessão.",
+      "offBody": "Adicione um segundo passo ao iniciar sessão com uma aplicação de autenticação.",
+      "enable": "Ativar",
+      "disable": "Desativar",
+      "step1": "1. Leia isto com a sua aplicação de autenticação",
+      "qrLabel": "Código QR para a sua aplicação de autenticação",
+      "cantScan": "Não consegue ler? Introduza antes esta chave:",
+      "step2": "2. Introduza o código de 6 dígitos apresentado",
+      "confirming": "A confirmar…",
+      "confirm": "Confirmar e ativar",
+      "codesTitle": "Guarde os seus códigos de recuperação",
+      "codesBody": "Cada código funciona uma vez se perder o dispositivo. Guarde-os num local seguro — não os voltará a ver.",
+      "done": "Concluído",
+      "disablePrompt": "Introduza um código para desativar a autenticação de dois fatores",
+      "disabling": "A desativar…",
+      "disableSubmit": "Desativar 2FA",
+      "badCode": "Esse código está incorreto ou expirou."
+    },
+    "password": {
+      "changeTitle": "Alterar palavra-passe",
+      "setTitle": "Definir uma palavra-passe",
+      "changeBody": "Os seus outros dispositivos terminam a sessão quando a altera.",
+      "setBody": "Iniciou sessão com um código por e-mail ou outro fornecedor. Adicione uma palavra-passe para também entrar com o seu e-mail.",
+      "current": "Palavra-passe atual",
+      "new": "Nova palavra-passe",
+      "tooShort": "Pelo menos {min} caracteres.",
+      "confirm": "Confirmar nova palavra-passe",
+      "mismatch": "As palavras-passe não coincidem.",
+      "update": "Atualizar palavra-passe",
+      "set": "Definir palavra-passe",
+      "hide": "Ocultar palavra-passe",
+      "show": "Mostrar palavra-passe"
+    },
+    "profile": {
+      "title": "Informações pessoais",
+      "body": "O seu nome aparece nos certificados, nas classificações e às organizações a que aderir.",
+      "name": "Nome",
+      "email": "Endereço de e-mail",
+      "emailVerified": "O seu e-mail de início de sessão. Verificado.",
+      "emailUnverified": "O seu e-mail de início de sessão. Ainda não verificado — veja Conta.",
+      "phone": "Número de telefone",
+      "location": "Localização",
+      "locationPlaceholder": "Luanda, Angola",
+      "bio": "Biografia",
+      "bioPlaceholder": "Uma ou duas linhas sobre si e o que está a aprender.",
+      "remaining": "{count, plural, one {# caráter restante} other {# carateres restantes}}"
+    },
+    "email": {
+      "verified": "Verificado",
+      "sent": "Verificação enviada",
+      "resend": "Reenviar verificação"
+    },
+    "sessions": {
+      "title": "Terminar sessão noutros dispositivos",
+      "body": "Termina as suas sessões em todos os outros navegadores e dispositivos. Continua com sessão iniciada aqui.",
+      "submit": "Terminar as outras",
+      "submitting": "A terminar sessão…",
+      "confirmTitle": "Terminar sessão noutros dispositivos?",
+      "confirmBody": "Todos os outros navegadores e dispositivos terão de iniciar sessão novamente, dentro de cerca de 10 minutos. Use isto se iniciou sessão num local em que já não confia."
+    },
+    "prefs": {
+      "title": "O que lhe enviamos",
+      "body": "Os e-mails de segurança da conta (verificação de início de sessão, redefinição de palavra-passe) são sempre enviados.",
+      "switch": "{category} por {channel}",
+      "general": {
+        "label": "Cursos e certificados",
+        "detail": "Atribuições, conclusões, certificados, decisões de revisão e problemas de carregamento."
+      },
+      "discussions": {
+        "label": "Discussões dos cursos",
+        "detail": "Respostas a tópicos que segue, menções e moderação das suas mensagens."
+      },
+      "gamification": {
+        "label": "Níveis e distintivos",
+        "detail": "Quando sobe de nível ou ganha um distintivo."
+      },
+      "channel": {
+        "email": "E-mail",
+        "inApp": "Na aplicação"
+      }
+    },
+    "inbox": {
+      "title": "As suas notificações",
+      "unread": "{count} por ler",
+      "markAllRead": "Marcar tudo como lido",
+      "emptyTitle": "Ainda nada aqui",
+      "emptyBody": "Vai ser informado aqui sobre aprovações de cursos, certificados e resultados de competições.",
+      "read": "Lida",
+      "unreadDot": "Por ler",
+      "markRead": "Marcar como lida",
+      "mostRecent": "{count, plural, one {A mostrar a sua notificação mais recente.} other {A mostrar as suas # mais recentes.}} As mais antigas não aparecem aqui.",
+      "coursePublished": "O seu curso {title} foi publicado.",
+      "courseRejected": "O seu curso {title} precisa de alterações.",
+      "courseRejectedReason": "O seu curso {title} precisa de alterações: {reason}",
+      "courseUnpublished": "{by, select, staff {A Datarango} other {A sua organização}} despublicou o seu curso {title}.",
+      "courseUnpublishedReason": "{by, select, staff {A Datarango} other {A sua organização}} despublicou o seu curso {title}: {reason}",
+      "courseCompleted": "Concluiu um curso — muito bem.",
+      "courseAssigned": "Foi-lhe atribuído um curso.",
+      "certificate": "Certificado emitido para {course}.",
+      "aCompletedCourse": "um curso concluído",
+      "mediaFailed": "Não foi possível processar um carregamento.",
+      "mediaFailedReason": "Não foi possível processar um carregamento: {error}",
+      "levelUp": "Subiu de nível.",
+      "levelUpTo": "Chegou ao nível {level}.",
+      "aNewBadge": "um novo distintivo",
+      "badgeEarned": "Distintivo ganho: {name}.",
+      "badgeEarnedDescription": "Distintivo ganho: {name} — {description}"
+    }
   }
 }

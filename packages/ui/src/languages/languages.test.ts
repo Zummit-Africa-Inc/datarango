@@ -22,16 +22,54 @@ const flatten = (tree: Tree, prefix = ""): Record<string, string> =>
   );
 
 /**
- * The arguments and tags a message uses: `{name}` and the `count` in
- * `{count, plural, …}` alike (a language may pluralize where English needn't),
- * and `<b>`-style tags. Each named once.
+ * The argument names an ICU message uses, read the way ICU reads it: inside
+ * `{count, plural, one {…} other {…}}` the branch keys and branch text are not
+ * arguments, though the text may hold some of its own. A language may
+ * pluralize where English needn't, so `{count}` and `{count, plural, …}` match.
  */
+const argumentNames = (message: string, into = new Set<string>()): Set<string> => {
+  let i = 0;
+  // The end of the `{…}` group opening at `start`.
+  const close = (start: number) => {
+    let depth = 0;
+    for (let k = start; k < message.length; k++) {
+      if (message[k] === "{") depth++;
+      else if (message[k] === "}" && --depth === 0) return k;
+    }
+    return message.length;
+  };
+  while (i < message.length) {
+    if (message[i] !== "{") {
+      i++;
+      continue;
+    }
+    const end = close(i);
+    const [name = "", type = "", ...rest] = message.slice(i + 1, end).split(",");
+    into.add(name.trim());
+    if (["plural", "select", "selectordinal"].includes(type.trim())) {
+      const branches = rest.join(",");
+      for (let b = 0; b < branches.length; b++) {
+        if (branches[b] !== "{") continue;
+        let depth = 0;
+        let k = b;
+        for (; k < branches.length; k++) {
+          if (branches[k] === "{") depth++;
+          else if (branches[k] === "}" && --depth === 0) break;
+        }
+        argumentNames(branches.slice(b + 1, k), into);
+        b = k;
+      }
+    }
+    i = end + 1;
+  }
+  return into;
+};
+
+/** The arguments and `<b>`-style tags a message uses, each named once. */
 const tokens = (message: string) =>
   [
-    ...new Set([
-      ...[...message.matchAll(/\{\s*(\w+)\s*[,}]/g)].map((m) => `{${m[1]}}`),
-      ...(message.match(/<\/?\w+>/g) ?? []),
-    ]),
+    ...[...argumentNames(message)].map((name) => `{${name}}`),
+    ...new Set(message.match(/<\/?\w+>/g) ?? []),
   ].sort();
 
 const english = flatten(en);

@@ -715,5 +715,228 @@
     "delete": "Eliminar",
     "rename": "Cambiar nombre",
     "cellOutput": "Salida de la celda"
+  },
+  "auth": {
+    "newHere": "¿Eres nuevo en Datarango?",
+    "createAnAccount": "Crear una cuenta",
+    "welcomeBack": "Hola de nuevo",
+    "welcomeBackSubtitle": "Inicia sesión para seguir donde lo dejaste.",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "signIn": "Iniciar sesión",
+    "genericError": "Algo salió mal. Inténtalo de nuevo.",
+    "fullName": "Nombre completo",
+    "fullNamePlaceholder": "Ada Obi",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "password": "Contraseña",
+    "backToSignIn": "Volver a iniciar sesión",
+    "continueWith": "Continuar con {provider}",
+    "or": "o",
+    "org": {
+      "title": "Crea tu organización",
+      "subtitle": "Crea un espacio para formar a tu equipo con trabajo real de datos.",
+      "name": "Nombre de la organización",
+      "namePlaceholder": "Acme Academy",
+      "workEmail": "Correo del trabajo",
+      "workEmailPlaceholder": "tu@empresa.com",
+      "submit": "Crear organización"
+    },
+    "signup": {
+      "title": "Crea tu cuenta",
+      "subtitle": "Empieza gratis: ejecuta tu primer notebook en minutos.",
+      "submitting": "Creando cuenta…",
+      "submit": "Crear cuenta"
+    },
+    "forgot": {
+      "sentTitle": "Revisa tu correo",
+      "sentSubtitle": "Si existe una cuenta con esa dirección, te hemos enviado un enlace para restablecer la contraseña.",
+      "title": "Restablecer la contraseña",
+      "subtitle": "Escribe el correo de tu cuenta y te enviaremos un enlace para restablecerla.",
+      "sending": "Enviando…",
+      "submit": "Enviar enlace",
+      "remembered": "¿La recordaste?"
+    },
+    "reset": {
+      "tooShort": "La contraseña debe tener al menos {min} caracteres.",
+      "mismatch": "Las contraseñas no coinciden.",
+      "expired": "Este enlace no es válido o ha caducado.",
+      "invalidTitle": "Enlace no válido",
+      "invalidSubtitle": "Este enlace para restablecer la contraseña está incompleto o mal formado.",
+      "requestNew": "Pedir un enlace nuevo",
+      "doneTitle": "Contraseña actualizada",
+      "doneSubtitle": "Tu contraseña se ha cambiado. Inicia sesión con la nueva.",
+      "title": "Elige una contraseña nueva",
+      "subtitle": "Elige una contraseña segura que no hayas usado aquí antes.",
+      "newPassword": "Contraseña nueva",
+      "confirmPassword": "Confirmar contraseña",
+      "submitting": "Actualizando…",
+      "submit": "Guardar contraseña"
+    },
+    "mfa": {
+      "badCode": "Ese código es incorrecto o ha caducado.",
+      "title": "Verificación en dos pasos",
+      "expired": "Este enlace de verificación ha caducado. Vuelve a iniciar sesión.",
+      "subtitle": "Escribe el código de 6 dígitos de tu app de autenticación o un código de recuperación.",
+      "verifying": "Verificando…",
+      "submit": "Verificar código"
+    },
+    "verify": {
+      "verifying": {
+        "title": "Verificando tu correo",
+        "subtitle": "Un momento mientras confirmamos tu dirección.",
+        "short": "Verificando…"
+      },
+      "success": {
+        "title": "Correo verificado",
+        "subtitle": "Tu dirección de correo está confirmada: todo listo."
+      },
+      "error": {
+        "title": "La verificación falló",
+        "subtitle": "Este enlace no es válido o ha caducado. Puedes pedir otro desde tu cuenta."
+      },
+      "toDashboard": "Ir al panel"
+    }
+  },
+  "settings": {
+    "title": "Configuración",
+    "subtitle": "Gestiona tu perfil, tu cuenta y tu seguridad.",
+    "cancel": "Cancelar",
+    "saving": "Guardando…",
+    "saveChanges": "Guardar cambios",
+    "tabs": {
+      "profile": "Perfil",
+      "account": "Cuenta",
+      "appearance": "Apariencia",
+      "security": "Seguridad",
+      "billing": "Facturación",
+      "notifications": "Notificaciones"
+    },
+    "theme": {
+      "title": "Tema",
+      "body": "Sistema sigue el ajuste claro u oscuro de tu dispositivo."
+    },
+    "billing": {
+      "title": "La facturación aún no está activa",
+      "body": "Todo en la plataforma es gratis mientras se construye la facturación. No hay plan, ni tarjeta guardada, ni nada que cancelar."
+    },
+    "toast": {
+      "profileSaved": "Perfil guardado",
+      "passwordChanged": "Contraseña cambiada. Se ha cerrado la sesión en tus otros dispositivos.",
+      "passwordSet": "Contraseña establecida",
+      "othersSignedOut": "Se cerrará la sesión en tus otros dispositivos en unos 10 minutos.",
+      "allCaughtUp": "Estás al día",
+      "preferencesSaved": "Preferencias guardadas"
+    },
+    "mfa": {
+      "startFailed": "No se pudo iniciar la configuración de la verificación en dos pasos.",
+      "title": "Verificación en dos pasos",
+      "onBody": "La verificación en dos pasos está activada. Al iniciar sesión se pide un código de tu app de autenticación.",
+      "offBody": "Añade un segundo paso al iniciar sesión con una app de autenticación.",
+      "enable": "Activar",
+      "disable": "Desactivar",
+      "step1": "1. Escanea esto con tu app de autenticación",
+      "qrLabel": "Código QR para tu app de autenticación",
+      "cantScan": "¿No puedes escanearlo? Escribe esta clave:",
+      "step2": "2. Escribe el código de 6 dígitos que muestra",
+      "confirming": "Confirmando…",
+      "confirm": "Confirmar y activar",
+      "codesTitle": "Guarda tus códigos de recuperación",
+      "codesBody": "Cada código sirve una vez si pierdes tu dispositivo. Guárdalos en un lugar seguro: no volverás a verlos.",
+      "done": "Listo",
+      "disablePrompt": "Escribe un código para desactivar la verificación en dos pasos",
+      "disabling": "Desactivando…",
+      "disableSubmit": "Desactivar 2FA",
+      "badCode": "Ese código es incorrecto o ha caducado."
+    },
+    "password": {
+      "changeTitle": "Cambiar contraseña",
+      "setTitle": "Establecer una contraseña",
+      "changeBody": "Al cambiarla se cierra la sesión en tus otros dispositivos.",
+      "setBody": "Iniciaste sesión con un código por correo u otro proveedor. Añade una contraseña para entrar también con tu correo.",
+      "current": "Contraseña actual",
+      "new": "Contraseña nueva",
+      "tooShort": "Al menos {min} caracteres.",
+      "confirm": "Confirmar contraseña nueva",
+      "mismatch": "Las contraseñas no coinciden.",
+      "update": "Actualizar contraseña",
+      "set": "Establecer contraseña",
+      "hide": "Ocultar contraseña",
+      "show": "Mostrar contraseña"
+    },
+    "profile": {
+      "title": "Información personal",
+      "body": "Tu nombre aparece en tus certificados, en las clasificaciones y ante las organizaciones a las que te unas.",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "emailVerified": "Tu correo de inicio de sesión. Verificado.",
+      "emailUnverified": "Tu correo de inicio de sesión. Aún sin verificar: ve a Cuenta.",
+      "phone": "Teléfono",
+      "location": "Ubicación",
+      "locationPlaceholder": "Malabo, Guinea Ecuatorial",
+      "bio": "Biografía",
+      "bioPlaceholder": "Una o dos líneas sobre ti y lo que estás aprendiendo.",
+      "remaining": "{count, plural, one {Queda # carácter} other {Quedan # caracteres}}"
+    },
+    "email": {
+      "verified": "Verificado",
+      "sent": "Verificación enviada",
+      "resend": "Reenviar verificación"
+    },
+    "sessions": {
+      "title": "Cerrar sesión en otros dispositivos",
+      "body": "Cierra tus sesiones en todos los demás navegadores y dispositivos. Aquí sigues con la sesión iniciada.",
+      "submit": "Cerrar las demás",
+      "submitting": "Cerrando sesión…",
+      "confirmTitle": "¿Cerrar sesión en otros dispositivos?",
+      "confirmBody": "Todos los demás navegadores y dispositivos tendrán que volver a iniciar sesión, en unos 10 minutos. Úsalo si iniciaste sesión en algún sitio en el que ya no confías."
+    },
+    "prefs": {
+      "title": "Lo que te enviamos",
+      "body": "Los correos de seguridad de la cuenta (verificación de inicio de sesión, restablecimiento de contraseña) se envían siempre.",
+      "switch": "{category} por {channel}",
+      "general": {
+        "label": "Cursos y certificados",
+        "detail": "Asignaciones, cursos completados, certificados, decisiones de revisión y problemas de subida."
+      },
+      "discussions": {
+        "label": "Discusiones de los cursos",
+        "detail": "Respuestas a hilos que sigues, menciones y moderación de tus mensajes."
+      },
+      "gamification": {
+        "label": "Niveles e insignias",
+        "detail": "Cuando subes de nivel o ganas una insignia."
+      },
+      "channel": {
+        "email": "Correo",
+        "inApp": "En la app"
+      }
+    },
+    "inbox": {
+      "title": "Tus notificaciones",
+      "unread": "{count} sin leer",
+      "markAllRead": "Marcar todo como leído",
+      "emptyTitle": "Aún no hay nada",
+      "emptyBody": "Aquí te enteras de aprobaciones de cursos, certificados y resultados de competiciones.",
+      "read": "Leída",
+      "unreadDot": "Sin leer",
+      "markRead": "Marcar como leída",
+      "mostRecent": "{count, plural, one {Se muestra tu notificación más reciente.} other {Se muestran tus # más recientes.}} Las más antiguas no aparecen aquí.",
+      "coursePublished": "Tu curso {title} está publicado.",
+      "courseRejected": "Tu curso {title} necesita cambios.",
+      "courseRejectedReason": "Tu curso {title} necesita cambios: {reason}",
+      "courseUnpublished": "{by, select, staff {Datarango} other {Tu organización}} retiró la publicación de tu curso {title}.",
+      "courseUnpublishedReason": "{by, select, staff {Datarango} other {Tu organización}} retiró la publicación de tu curso {title}: {reason}",
+      "courseCompleted": "Terminaste un curso: ¡buen trabajo!",
+      "courseAssigned": "Se te asignó un curso.",
+      "certificate": "Certificado emitido para {course}.",
+      "aCompletedCourse": "un curso completado",
+      "mediaFailed": "No se pudo procesar un archivo subido.",
+      "mediaFailedReason": "No se pudo procesar un archivo subido: {error}",
+      "levelUp": "Subiste de nivel.",
+      "levelUpTo": "Llegaste al nivel {level}.",
+      "aNewBadge": "una insignia nueva",
+      "badgeEarned": "Insignia obtenida: {name}.",
+      "badgeEarnedDescription": "Insignia obtenida: {name} — {description}"
+    }
   }
 }
