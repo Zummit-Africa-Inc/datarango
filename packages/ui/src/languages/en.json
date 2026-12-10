@@ -938,5 +938,114 @@
       "badgeEarned": "Badge earned: {name}.",
       "badgeEarnedDescription": "Badge earned: {name} — {description}"
     }
+  },
+  "notifications": {
+    "markAllRead": "Mark all as read",
+    "loading": "Loading…",
+    "older": "Older notifications",
+    "unread": "Unread",
+    "read": "Read",
+    "priority": {
+      "urgent": "Urgent",
+      "high": "Important"
+    },
+    "bell": {
+      "label": "{count, plural, =0 {Notifications, none unread} other {Notifications, # unread}}",
+      "title": "Notifications",
+      "empty": "Nothing yet. Course completions, assignments and certificates land here."
+    },
+    "page": {
+      "title": "Notifications",
+      "subtitle": "Course approvals, certificates, levels and badges.",
+      "tabs": {
+        "all": "All",
+        "unread": "Unread",
+        "read": "Read"
+      },
+      "empty": {
+        "unread": "You're all caught up",
+        "read": "Nothing read yet",
+        "all": "Nothing here yet",
+        "unreadHint": "No unread notifications.",
+        "hint": "You'll hear about course approvals, certificates, levels and badges here."
+      },
+      "noneLoaded": "None in what's loaded. Load older notifications to see more.",
+      "loadOlder": "Load older notifications",
+      "markOneRead": "Mark “{title}” as read",
+      "markRead": "Mark as read"
+    },
+    "category": {
+      "security": "Security",
+      "system": "System",
+      "billing": "Billing",
+      "general": "Learning",
+      "grading": "Grading",
+      "gamification": "Achievements",
+      "discussions": "Discussions",
+      "marketing": "News"
+    },
+    "courseCompleted": {
+      "title": "Course completed",
+      "body": "You finished every module. Your certificate is ready."
+    },
+    "courseAssigned": {
+      "title": "A course was assigned to you",
+      "body": "Your organization added this course to your learning."
+    },
+    "certificate": {
+      "title": "Certificate issued",
+      "body": "Your certificate for {course} is ready."
+    },
+    "courseRejected": {
+      "title": "Your course needs changes"
+    },
+    "coursePublished": {
+      "title": "Your course is live",
+      "body": "{title} passed review and is now published.",
+      "bodyUntitled": "It passed review."
+    },
+    "courseUnpublished": {
+      "title": "{by, select, staff {Datarango} other {Your organization}} unpublished {title}",
+      "titleUntitled": "{by, select, staff {Datarango} other {Your organization}} unpublished your course"
+    },
+    "mediaFailed": "An upload couldn't be processed",
+    "levelUp": {
+      "title": "You leveled up",
+      "titleTo": "You reached level {level}",
+      "body": "Keep learning to unlock the next one."
+    },
+    "broadcast": "Message from Datarango",
+    "badge": {
+      "title": "You earned a badge",
+      "titleNamed": "Badge earned: {name}"
+    },
+    "fallback": "New notification",
+    "forum": {
+      "yourCourse": "your course",
+      "someone": "Someone",
+      "reason": "Reason: {reason}",
+      "reply": "{actor} replied in “{where}”",
+      "mention": "{actor} mentioned you in “{where}”",
+      "thread": "New thread in {course}: {thread}",
+      "untitled": "untitled",
+      "theDiscussion": "the {course} discussion",
+      "yourPostIn": "your post in “{thread}”",
+      "yourPost": "your post",
+      "override": "Staff overrode a moderation decision in {course}",
+      "moderated": {
+        "hide": "A moderator hid {what}",
+        "remove": "A moderator removed {what}",
+        "lock": "A moderator locked {what}",
+        "unhide": "A moderator restored {what}",
+        "restore": "A moderator restored {what}",
+        "unlock": "A moderator unlocked {what}",
+        "pin": "A moderator pinned {what}",
+        "unpin": "A moderator unpinned {what}",
+        "kick": "A moderator suspended you from posting in {what}",
+        "ban": "A moderator banned you from posting in {what}",
+        "lift": "A moderator lifted your restriction in {what}",
+        "other": "A moderator moderated {what}"
+      }
+    }
   }
 }

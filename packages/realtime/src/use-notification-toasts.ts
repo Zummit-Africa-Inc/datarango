@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 
-import { notificationCopy } from "./notification-copy";
+import { useNotificationCopy } from "./notification-copy";
 import { useLatestNotifications, useUnreadCount } from "./use-inbox";
 
 /**
@@ -27,6 +27,7 @@ import { useLatestNotifications, useUnreadCount } from "./use-inbox";
  *     tab — so arrival is decided by entry id, not by arithmetic on the count.
  */
 export const useNotificationToasts = (options: { enabled?: boolean } = {}) => {
+  const copyOf = useNotificationCopy();
   const enabled = options.enabled ?? true;
 
   const { data: unread } = useUnreadCount();
@@ -70,8 +71,8 @@ export const useNotificationToasts = (options: { enabled?: boolean } = {}) => {
       .reverse()
       .forEach((entry) => {
         announced.current.add(entry.id);
-        const copy = notificationCopy(entry);
+        const copy = copyOf(entry);
         toast(copy.title, { description: copy.body });
       });
-  }, [enabled, entries]);
+  }, [enabled, entries, copyOf]);
 };

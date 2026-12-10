@@ -938,5 +938,114 @@
       "badgeEarned": "Insignia obtenida: {name}.",
       "badgeEarnedDescription": "Insignia obtenida: {name} — {description}"
     }
+  },
+  "notifications": {
+    "markAllRead": "Marcar todo como leído",
+    "loading": "Cargando…",
+    "older": "Notificaciones anteriores",
+    "unread": "Sin leer",
+    "read": "Leída",
+    "priority": {
+      "urgent": "Urgente",
+      "high": "Importante"
+    },
+    "bell": {
+      "label": "{count, plural, =0 {Notificaciones, ninguna sin leer} one {Notificaciones, # sin leer} other {Notificaciones, # sin leer}}",
+      "title": "Notificaciones",
+      "empty": "Aún no hay nada. Aquí llegan los cursos completados, las asignaciones y los certificados."
+    },
+    "page": {
+      "title": "Notificaciones",
+      "subtitle": "Aprobaciones de cursos, certificados, niveles e insignias.",
+      "tabs": {
+        "all": "Todas",
+        "unread": "Sin leer",
+        "read": "Leídas"
+      },
+      "empty": {
+        "unread": "Estás al día",
+        "read": "Aún no has leído nada",
+        "all": "Aún no hay nada",
+        "unreadHint": "No hay notificaciones sin leer.",
+        "hint": "Aquí te enteras de aprobaciones de cursos, certificados, niveles e insignias."
+      },
+      "noneLoaded": "Ninguna en lo cargado. Carga notificaciones anteriores para ver más.",
+      "loadOlder": "Cargar notificaciones anteriores",
+      "markOneRead": "Marcar «{title}» como leída",
+      "markRead": "Marcar como leída"
+    },
+    "category": {
+      "security": "Seguridad",
+      "system": "Sistema",
+      "billing": "Facturación",
+      "general": "Aprendizaje",
+      "grading": "Calificación",
+      "gamification": "Logros",
+      "discussions": "Discusiones",
+      "marketing": "Novedades"
+    },
+    "courseCompleted": {
+      "title": "Curso completado",
+      "body": "Terminaste todos los módulos. Tu certificado está listo."
+    },
+    "courseAssigned": {
+      "title": "Se te asignó un curso",
+      "body": "Tu organización añadió este curso a tu aprendizaje."
+    },
+    "certificate": {
+      "title": "Certificado emitido",
+      "body": "Tu certificado de {course} está listo."
+    },
+    "courseRejected": {
+      "title": "Tu curso necesita cambios"
+    },
+    "coursePublished": {
+      "title": "Tu curso está publicado",
+      "body": "{title} pasó la revisión y ya está publicado.",
+      "bodyUntitled": "Pasó la revisión."
+    },
+    "courseUnpublished": {
+      "title": "{by, select, staff {Datarango} other {Tu organización}} retiró la publicación de {title}",
+      "titleUntitled": "{by, select, staff {Datarango} other {Tu organización}} retiró la publicación de tu curso"
+    },
+    "mediaFailed": "No se pudo procesar un archivo subido",
+    "levelUp": {
+      "title": "Subiste de nivel",
+      "titleTo": "Llegaste al nivel {level}",
+      "body": "Sigue aprendiendo para desbloquear el siguiente."
+    },
+    "broadcast": "Mensaje de Datarango",
+    "badge": {
+      "title": "Ganaste una insignia",
+      "titleNamed": "Insignia obtenida: {name}"
+    },
+    "fallback": "Notificación nueva",
+    "forum": {
+      "yourCourse": "tu curso",
+      "someone": "Alguien",
+      "reason": "Motivo: {reason}",
+      "reply": "{actor} respondió en «{where}»",
+      "mention": "{actor} te mencionó en «{where}»",
+      "thread": "Nuevo hilo en {course}: {thread}",
+      "untitled": "sin título",
+      "theDiscussion": "la discusión de {course}",
+      "yourPostIn": "tu mensaje en «{thread}»",
+      "yourPost": "tu mensaje",
+      "override": "El equipo anuló una decisión de moderación en {course}",
+      "moderated": {
+        "hide": "Un moderador ocultó {what}",
+        "remove": "Un moderador retiró {what}",
+        "lock": "Un moderador bloqueó {what}",
+        "unhide": "Un moderador restauró {what}",
+        "restore": "Un moderador restauró {what}",
+        "unlock": "Un moderador desbloqueó {what}",
+        "pin": "Un moderador fijó {what}",
+        "unpin": "Un moderador desfijó {what}",
+        "kick": "Un moderador te suspendió de publicar en {what}",
+        "ban": "Un moderador te expulsó de {what}",
+        "lift": "Un moderador levantó tu restricción en {what}",
+        "other": "Un moderador moderó {what}"
+      }
+    }
   }
 }

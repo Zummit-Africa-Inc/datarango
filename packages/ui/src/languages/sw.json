@@ -938,5 +938,114 @@
       "badgeEarned": "Umepata beji: {name}.",
       "badgeEarnedDescription": "Umepata beji: {name} — {description}"
     }
+  },
+  "notifications": {
+    "markAllRead": "Weka zote kama zimesomwa",
+    "loading": "Inapakia…",
+    "older": "Arifa za zamani",
+    "unread": "Haijasomwa",
+    "read": "Imesomwa",
+    "priority": {
+      "urgent": "Ya dharura",
+      "high": "Muhimu"
+    },
+    "bell": {
+      "label": "{count, plural, =0 {Arifa, hakuna ambazo hazijasomwa} one {Arifa, # haijasomwa} other {Arifa, # hazijasomwa}}",
+      "title": "Arifa",
+      "empty": "Bado hakuna kitu. Kozi zilizokamilika, ulizopangiwa na vyeti huonekana hapa."
+    },
+    "page": {
+      "title": "Arifa",
+      "subtitle": "Idhini za kozi, vyeti, viwango na beji.",
+      "tabs": {
+        "all": "Zote",
+        "unread": "Hazijasomwa",
+        "read": "Zimesomwa"
+      },
+      "empty": {
+        "unread": "Umesoma zote",
+        "read": "Bado hujasoma chochote",
+        "all": "Bado hakuna kitu hapa",
+        "unreadHint": "Hakuna arifa ambazo hazijasomwa.",
+        "hint": "Utapata habari hapa kuhusu idhini za kozi, vyeti, viwango na beji."
+      },
+      "noneLoaded": "Hakuna katika zilizopakiwa. Pakia arifa za zamani kuona zaidi.",
+      "loadOlder": "Pakia arifa za zamani",
+      "markOneRead": "Weka “{title}” kama imesomwa",
+      "markRead": "Weka kama imesomwa"
+    },
+    "category": {
+      "security": "Usalama",
+      "system": "Mfumo",
+      "billing": "Malipo",
+      "general": "Kujifunza",
+      "grading": "Upimaji",
+      "gamification": "Mafanikio",
+      "discussions": "Mijadala",
+      "marketing": "Habari"
+    },
+    "courseCompleted": {
+      "title": "Kozi imekamilika",
+      "body": "Umemaliza kila moduli. Cheti chako kiko tayari."
+    },
+    "courseAssigned": {
+      "title": "Umepangiwa kozi",
+      "body": "Shirika lako limeongeza kozi hii kwenye masomo yako."
+    },
+    "certificate": {
+      "title": "Cheti kimetolewa",
+      "body": "Cheti chako cha {course} kiko tayari."
+    },
+    "courseRejected": {
+      "title": "Kozi yako inahitaji mabadiliko"
+    },
+    "coursePublished": {
+      "title": "Kozi yako iko hewani",
+      "body": "{title} imepita ukaguzi na sasa imechapishwa.",
+      "bodyUntitled": "Imepita ukaguzi."
+    },
+    "courseUnpublished": {
+      "title": "{by, select, staff {Datarango} other {Shirika lako}} limeondoa uchapishaji wa {title}",
+      "titleUntitled": "{by, select, staff {Datarango} other {Shirika lako}} limeondoa uchapishaji wa kozi yako"
+    },
+    "mediaFailed": "Faili iliyopakiwa haikuweza kuchakatwa",
+    "levelUp": {
+      "title": "Umepanda kiwango",
+      "titleTo": "Umefikia kiwango cha {level}",
+      "body": "Endelea kujifunza ili ufungue kinachofuata."
+    },
+    "broadcast": "Ujumbe kutoka Datarango",
+    "badge": {
+      "title": "Umepata beji",
+      "titleNamed": "Umepata beji: {name}"
+    },
+    "fallback": "Arifa mpya",
+    "forum": {
+      "yourCourse": "kozi yako",
+      "someone": "Mtu fulani",
+      "reason": "Sababu: {reason}",
+      "reply": "{actor} amejibu katika “{where}”",
+      "mention": "{actor} amekutaja katika “{where}”",
+      "thread": "Mada mpya katika {course}: {thread}",
+      "untitled": "bila kichwa",
+      "theDiscussion": "mjadala wa {course}",
+      "yourPostIn": "ujumbe wako katika “{thread}”",
+      "yourPost": "ujumbe wako",
+      "override": "Wafanyakazi wamebatilisha uamuzi wa usimamizi katika {course}",
+      "moderated": {
+        "hide": "Msimamizi amekificha {what}",
+        "remove": "Msimamizi ameondoa {what}",
+        "lock": "Msimamizi amefunga {what}",
+        "unhide": "Msimamizi amerejesha {what}",
+        "restore": "Msimamizi amerejesha {what}",
+        "unlock": "Msimamizi amefungua {what}",
+        "pin": "Msimamizi amebandika {what}",
+        "unpin": "Msimamizi amebandua {what}",
+        "kick": "Msimamizi amekusimamisha kuchapisha katika {what}",
+        "ban": "Msimamizi amekupiga marufuku katika {what}",
+        "lift": "Msimamizi ameondoa kizuizi chako katika {what}",
+        "other": "Msimamizi amesimamia {what}"
+      }
+    }
   }
 }

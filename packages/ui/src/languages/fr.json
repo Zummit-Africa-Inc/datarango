@@ -938,5 +938,114 @@
       "badgeEarned": "Badge obtenu : {name}.",
       "badgeEarnedDescription": "Badge obtenu : {name} — {description}"
     }
+  },
+  "notifications": {
+    "markAllRead": "Tout marquer comme lu",
+    "loading": "Chargement…",
+    "older": "Notifications plus anciennes",
+    "unread": "Non lu",
+    "read": "Lu",
+    "priority": {
+      "urgent": "Urgent",
+      "high": "Important"
+    },
+    "bell": {
+      "label": "{count, plural, =0 {Notifications, aucune non lue} one {Notifications, # non lue} other {Notifications, # non lues}}",
+      "title": "Notifications",
+      "empty": "Rien pour l'instant. Les cours terminés, affectations et certificats arrivent ici."
+    },
+    "page": {
+      "title": "Notifications",
+      "subtitle": "Validations de cours, certificats, niveaux et badges.",
+      "tabs": {
+        "all": "Toutes",
+        "unread": "Non lues",
+        "read": "Lues"
+      },
+      "empty": {
+        "unread": "Vous êtes à jour",
+        "read": "Rien de lu pour l'instant",
+        "all": "Rien pour l'instant",
+        "unreadHint": "Aucune notification non lue.",
+        "hint": "Vous serez informé ici des validations de cours, certificats, niveaux et badges."
+      },
+      "noneLoaded": "Aucune dans ce qui est chargé. Chargez les notifications plus anciennes pour en voir plus.",
+      "loadOlder": "Charger les plus anciennes",
+      "markOneRead": "Marquer « {title} » comme lu",
+      "markRead": "Marquer comme lu"
+    },
+    "category": {
+      "security": "Sécurité",
+      "system": "Système",
+      "billing": "Facturation",
+      "general": "Apprentissage",
+      "grading": "Évaluation",
+      "gamification": "Réussites",
+      "discussions": "Discussions",
+      "marketing": "Actualités"
+    },
+    "courseCompleted": {
+      "title": "Cours terminé",
+      "body": "Vous avez terminé tous les modules. Votre certificat est prêt."
+    },
+    "courseAssigned": {
+      "title": "Un cours vous a été attribué",
+      "body": "Votre organisation a ajouté ce cours à votre parcours."
+    },
+    "certificate": {
+      "title": "Certificat délivré",
+      "body": "Votre certificat pour {course} est prêt."
+    },
+    "courseRejected": {
+      "title": "Votre cours doit être modifié"
+    },
+    "coursePublished": {
+      "title": "Votre cours est en ligne",
+      "body": "{title} a passé la relecture et est maintenant publié.",
+      "bodyUntitled": "Il a passé la relecture."
+    },
+    "courseUnpublished": {
+      "title": "{by, select, staff {Datarango a} other {Votre organisation a}} dépublié {title}",
+      "titleUntitled": "{by, select, staff {Datarango a} other {Votre organisation a}} dépublié votre cours"
+    },
+    "mediaFailed": "Un fichier téléversé n'a pas pu être traité",
+    "levelUp": {
+      "title": "Vous avez monté de niveau",
+      "titleTo": "Vous avez atteint le niveau {level}",
+      "body": "Continuez à apprendre pour débloquer le suivant."
+    },
+    "broadcast": "Message de Datarango",
+    "badge": {
+      "title": "Vous avez gagné un badge",
+      "titleNamed": "Badge obtenu : {name}"
+    },
+    "fallback": "Nouvelle notification",
+    "forum": {
+      "yourCourse": "votre cours",
+      "someone": "Quelqu'un",
+      "reason": "Motif : {reason}",
+      "reply": "{actor} a répondu dans « {where} »",
+      "mention": "{actor} vous a mentionné dans « {where} »",
+      "thread": "Nouveau fil dans {course} : {thread}",
+      "untitled": "sans titre",
+      "theDiscussion": "la discussion de {course}",
+      "yourPostIn": "votre message dans « {thread} »",
+      "yourPost": "votre message",
+      "override": "L'équipe a annulé une décision de modération dans {course}",
+      "moderated": {
+        "hide": "Un modérateur a masqué {what}",
+        "remove": "Un modérateur a retiré {what}",
+        "lock": "Un modérateur a verrouillé {what}",
+        "unhide": "Un modérateur a rétabli {what}",
+        "restore": "Un modérateur a rétabli {what}",
+        "unlock": "Un modérateur a déverrouillé {what}",
+        "pin": "Un modérateur a épinglé {what}",
+        "unpin": "Un modérateur a désépinglé {what}",
+        "kick": "Un modérateur vous a suspendu de publication dans {what}",
+        "ban": "Un modérateur vous a banni de {what}",
+        "lift": "Un modérateur a levé votre restriction dans {what}",
+        "other": "Un modérateur a modéré {what}"
+      }
+    }
   }
 }

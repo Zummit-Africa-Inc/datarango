@@ -938,5 +938,114 @@
       "badgeEarned": "حصلت على شارة: {name}.",
       "badgeEarnedDescription": "حصلت على شارة: {name} — {description}"
     }
+  },
+  "notifications": {
+    "markAllRead": "تعليم الكل كمقروء",
+    "loading": "جارٍ التحميل…",
+    "older": "إشعارات أقدم",
+    "unread": "غير مقروء",
+    "read": "مقروء",
+    "priority": {
+      "urgent": "عاجل",
+      "high": "مهم"
+    },
+    "bell": {
+      "label": "{count, plural, =0 {الإشعارات، لا شيء غير مقروء} zero {الإشعارات، لا شيء غير مقروء} one {الإشعارات، واحد غير مقروء} two {الإشعارات، اثنان غير مقروءين} few {الإشعارات، # غير مقروءة} many {الإشعارات، # غير مقروء} other {الإشعارات، # غير مقروء}}",
+      "title": "الإشعارات",
+      "empty": "لا شيء بعد. تظهر هنا الدورات المكتملة والمسندة والشهادات."
+    },
+    "page": {
+      "title": "الإشعارات",
+      "subtitle": "الموافقة على الدورات والشهادات والمستويات والشارات.",
+      "tabs": {
+        "all": "الكل",
+        "unread": "غير المقروءة",
+        "read": "المقروءة"
+      },
+      "empty": {
+        "unread": "لا جديد لديك",
+        "read": "لم تقرأ شيئًا بعد",
+        "all": "لا شيء هنا بعد",
+        "unreadHint": "لا توجد إشعارات غير مقروءة.",
+        "hint": "ستعرف هنا بالموافقة على الدورات والشهادات والمستويات والشارات."
+      },
+      "noneLoaded": "لا شيء فيما تم تحميله. حمّل الإشعارات الأقدم لرؤية المزيد.",
+      "loadOlder": "تحميل الإشعارات الأقدم",
+      "markOneRead": "تعليم «{title}» كمقروء",
+      "markRead": "تعليم كمقروء"
+    },
+    "category": {
+      "security": "الأمان",
+      "system": "النظام",
+      "billing": "الفوترة",
+      "general": "التعلّم",
+      "grading": "التقييم",
+      "gamification": "الإنجازات",
+      "discussions": "المناقشات",
+      "marketing": "الأخبار"
+    },
+    "courseCompleted": {
+      "title": "اكتملت الدورة",
+      "body": "أنهيت كل الوحدات. شهادتك جاهزة."
+    },
+    "courseAssigned": {
+      "title": "أُسندت إليك دورة",
+      "body": "أضافت مؤسستك هذه الدورة إلى تعلّمك."
+    },
+    "certificate": {
+      "title": "صدرت الشهادة",
+      "body": "شهادتك لـ {course} جاهزة."
+    },
+    "courseRejected": {
+      "title": "تحتاج دورتك إلى تعديلات"
+    },
+    "coursePublished": {
+      "title": "دورتك منشورة الآن",
+      "body": "اجتازت {title} المراجعة وأصبحت منشورة.",
+      "bodyUntitled": "اجتازت المراجعة."
+    },
+    "courseUnpublished": {
+      "title": "{by, select, staff {ألغت Datarango} other {ألغت مؤسستك}} نشر {title}",
+      "titleUntitled": "{by, select, staff {ألغت Datarango} other {ألغت مؤسستك}} نشر دورتك"
+    },
+    "mediaFailed": "تعذّرت معالجة ملف مرفوع",
+    "levelUp": {
+      "title": "لقد ارتقيت مستوى",
+      "titleTo": "وصلت إلى المستوى {level}",
+      "body": "واصل التعلّم لفتح المستوى التالي."
+    },
+    "broadcast": "رسالة من Datarango",
+    "badge": {
+      "title": "حصلت على شارة",
+      "titleNamed": "حصلت على شارة: {name}"
+    },
+    "fallback": "إشعار جديد",
+    "forum": {
+      "yourCourse": "دورتك",
+      "someone": "شخص ما",
+      "reason": "السبب: {reason}",
+      "reply": "ردّ {actor} في «{where}»",
+      "mention": "أشار إليك {actor} في «{where}»",
+      "thread": "موضوع جديد في {course}: {thread}",
+      "untitled": "بلا عنوان",
+      "theDiscussion": "مناقشة {course}",
+      "yourPostIn": "مشاركتك في «{thread}»",
+      "yourPost": "مشاركتك",
+      "override": "ألغى الفريق قرار إشراف في {course}",
+      "moderated": {
+        "hide": "أخفى أحد المشرفين {what}",
+        "remove": "حذف أحد المشرفين {what}",
+        "lock": "أقفل أحد المشرفين {what}",
+        "unhide": "أعاد أحد المشرفين {what}",
+        "restore": "أعاد أحد المشرفين {what}",
+        "unlock": "فتح أحد المشرفين {what}",
+        "pin": "ثبّت أحد المشرفين {what}",
+        "unpin": "ألغى أحد المشرفين تثبيت {what}",
+        "kick": "أوقفك أحد المشرفين عن النشر في {what}",
+        "ban": "حظرك أحد المشرفين من النشر في {what}",
+        "lift": "رفع أحد المشرفين القيد عنك في {what}",
+        "other": "أشرف أحد المشرفين على {what}"
+      }
+    }
   }
 }

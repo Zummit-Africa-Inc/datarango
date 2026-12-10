@@ -11,17 +11,6 @@
 /** How much a notification matters; high and urgent stand out in the inbox. */
 export type NotificationPriority = "low" | "normal" | "high" | "urgent";
 
-export const NOTIFICATION_CATEGORY_LABEL: Record<string, string> = {
-  security: "Security",
-  system: "System",
-  billing: "Billing",
-  general: "Learning",
-  grading: "Grading",
-  gamification: "Achievements",
-  discussions: "Discussions",
-  marketing: "News",
-};
-
 /** Whether to draw attention to a notification. */
 export const isLoud = (priority: NotificationPriority | undefined) =>
   priority === "high" || priority === "urgent";
