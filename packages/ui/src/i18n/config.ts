@@ -5,6 +5,11 @@
  * The chosen language is a cookie, not a URL prefix, so every app keeps its
  * routes and a switch is a cookie write plus a refresh.
  */
+import type { useTranslations } from "next-intl";
+
+/** A translator from next-intl's `useTranslations`, for passing to helpers. */
+export type UseTranslations = ReturnType<typeof useTranslations>;
+
 export const LOCALES = ["en", "fr", "pt", "es", "sw", "ar"] as const;
 
 export type Locale = (typeof LOCALES)[number];
