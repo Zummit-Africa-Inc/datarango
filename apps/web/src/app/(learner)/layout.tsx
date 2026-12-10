@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Building2 } from "lucide-react";
@@ -26,10 +27,13 @@ export default function LearnerLayout({ children }: { children: React.ReactNode 
 
   // Time of day is only known in the browser; computing it after mount keeps
   // the server render and the first client render identical.
-  const [greeting, setGreeting] = useState("Welcome back");
+  const t = useTranslations("learnerShell");
+  const [greeting, setGreeting] = useState<"welcome" | "morning" | "afternoon" | "evening">(
+    "welcome",
+  );
   useEffect(() => {
     const hour = new Date().getHours();
-    setGreeting(hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening");
+    setGreeting(hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening");
   }, []);
 
   const primaryOrg = memberships[0];
@@ -40,10 +44,10 @@ export default function LearnerLayout({ children }: { children: React.ReactNode 
       homeHref="/dashboard"
       overviewPaths={["/dashboard"]}
       greeting={{
-        title: `${greeting}, ${session?.name?.split(" ")[0] ?? "learner"}`,
-        subtitle: "Here's where you left off",
+        title: t(`greeting.${greeting}`, { name: session?.name?.split(" ")[0] ?? t("learner") }),
+        subtitle: t("subtitle"),
       }}
-      searchPlaceholder="Search courses and quizzes…"
+      searchPlaceholder={t("search")}
       onSearch={(q) => router.push(`/dashboard/search?q=${encodeURIComponent(q)}`)}
       topBarActions={
         <>
@@ -55,7 +59,7 @@ export default function LearnerLayout({ children }: { children: React.ReactNode 
         name: session?.name ?? "…",
         email: session?.email ?? "",
         avatarUrl: session?.avatarUrl,
-        role: activeOrgId && primaryOrg ? primaryOrg.orgName : "Learner",
+        role: activeOrgId && primaryOrg ? primaryOrg.orgName : t("role"),
       }}
       settingsHref="/dashboard/settings"
       items={
@@ -65,7 +69,7 @@ export default function LearnerLayout({ children }: { children: React.ReactNode 
             onCheckedChange={(checked) => setOrgContext(checked ? primaryOrg.orgId : null)}
           >
             <Building2 />
-            {primaryOrg.orgName} view
+            {t("orgView", { org: primaryOrg.orgName })}
           </DropdownMenuCheckboxItem>
         ) : undefined
       }

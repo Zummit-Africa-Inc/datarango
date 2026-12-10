@@ -51,6 +51,7 @@ import {
   useLeaderboard,
   useMySubmissions,
   putSubmissionToTicket,
+  UploadError,
   type Competition,
   type Leaderboard,
   type LeaderboardEntry,
@@ -112,7 +113,7 @@ function StandingsTable({
                   )}
                 </span>
               </td>
-              <td className="px-4 py-3 text-end font-mono">{format.number(entry.score)}</td>
+              <td className="px-4 py-3 text-end font-mono">{formatScore(format, entry.score)}</td>
             </tr>
           );
         })}
@@ -133,6 +134,17 @@ const SubmissionBadge = ({ status }: { status: SubmissionStatus }) => {
     default:
       return <Badge appearance="outline">{t("uploading")}</Badge>;
   }
+};
+
+/**
+ * Scores arrive as decimal strings so no precision is lost on the wire. They
+ * are shown in the reader's number format with exactly the decimals sent.
+ */
+const formatScore = (format: ReturnType<typeof useFormatter>, score: string) => {
+  const value = Number(score);
+  if (!Number.isFinite(value)) return score;
+  const decimals = Math.min(20, (score.split(".")[1] ?? "").length);
+  return format.number(value, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 };
 
 export default function CompetitionDetailPage() {
@@ -373,12 +385,12 @@ const SubmissionsPanel = ({
                 submission.privateScore !== submission.score ? (
                   <>
                     <span className="text-foreground-muted text-xs">{t("public")} </span>
-                    {format.number(submission.score)}
+                    {formatScore(format, submission.score)}
                     <span className="text-foreground-muted text-xs"> · {t("private")} </span>
-                    {format.number(submission.privateScore)}
+                    {formatScore(format, submission.privateScore)}
                   </>
                 ) : (
-                  format.number(submission.score)
+                  formatScore(format, submission.score)
                 )}
               </span>
             )}
@@ -499,7 +511,11 @@ const ActionCard = ({
       // Gateway failures already toasted from their hooks (ApiError); the
       // storage hop is the one failure only this layer can name.
       if (!(error instanceof ApiError)) {
-        setUploadError(error instanceof Error ? error.message : t("failed"));
+        setUploadError(
+          error instanceof UploadError
+            ? t(`upload.${error.code}`, { status: error.status ?? 0 })
+            : t("failed"),
+        );
       }
     } finally {
       setSending(false);

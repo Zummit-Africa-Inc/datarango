@@ -2116,7 +2116,12 @@
         "submit": "Submit predictions",
         "usedToday": "Used today",
         "usedCount": "{used}/{perDay}",
-        "scoresNote": "Scores appear when the scoring run finishes. Submitted work keeps its place in the queue."
+        "scoresNote": "Scores appear when the scoring run finishes. Submitted work keeps its place in the queue.",
+        "upload": {
+          "expired": "The upload link expired. Try again.",
+          "refused": "Storage refused the upload (HTTP {status}).",
+          "unreachable": "The upload could not reach storage."
+        }
       }
     },
     "list": {
@@ -2539,5 +2544,176 @@
       "tryAgain": "Try again →",
       "start": "Start quiz →"
     }
+  },
+  "creatorPage": {
+    "notFound": "Creator not found",
+    "browse": "Browse courses",
+    "followers": "<n>{count, number}</n> {count, plural, one {follower} other {followers}}",
+    "courses": "<n>{count, number}</n> {count, plural, one {course} other {courses}}",
+    "coursesTitle": "Courses",
+    "noCourses": "No published courses yet"
+  },
+  "datasets": {
+    "title": "Datasets",
+    "subtitle": "Real data to learn and compete on.",
+    "search": "Search datasets…",
+    "noMatch": "Nothing matches that search",
+    "none": "No datasets published yet",
+    "noMatchHint": "Try a different term.",
+    "noneHint": "Published datasets show up here, ready to explore.",
+    "columns": {
+      "dataset": "Dataset",
+      "tags": "Tags",
+      "license": "License",
+      "downloads": "Downloads",
+      "updated": "Updated",
+      "open": "Open"
+    },
+    "noSummary": "No summary yet.",
+    "moreTags": "+{count, number}",
+    "view": "View →"
+  },
+  "dataset": {
+    "title": "Dataset",
+    "loading": "Loading…",
+    "notFound": "Dataset not found",
+    "notFoundHint": "It may have been unpublished.",
+    "back": "Back to datasets",
+    "noSummary": "No summary yet.",
+    "all": "All datasets",
+    "downloads": "{count, plural, one {# download} other {# downloads}}",
+    "version": "Version {number}",
+    "published": "published {date}",
+    "noFiles": "No files in this version",
+    "noFilesHint": "The publisher hasn't finished uploading this version's contents.",
+    "columns": {
+      "file": "File",
+      "size": "Size",
+      "type": "Type"
+    },
+    "download": "Download",
+    "history": "Version history",
+    "draft": "draft"
+  },
+  "notebooks": {
+    "title": "Notebooks",
+    "subtitle": "A Jupyter kernel of your own, for working through course material and datasets.",
+    "history": "History",
+    "starting": "Starting…",
+    "start": "Start a notebook",
+    "empty": "No notebook running",
+    "emptyHint": "Starting one gives you a kernel for up to two hours. It's reclaimed after 15 minutes of inactivity — your files are kept, the kernel is not.",
+    "new": "New notebook",
+    "stopping": "Stopping…",
+    "stop": "Stop",
+    "status": {
+      "pending": {
+        "label": "Queued",
+        "note": "Accepted — nothing is running yet."
+      },
+      "starting": {
+        "label": "Starting",
+        "note": "Pulling the image and booting the kernel."
+      },
+      "running": {
+        "label": "Running",
+        "note": "The kernel is up and answering."
+      },
+      "stopping": {
+        "label": "Stopping",
+        "note": "Teardown asked for; waiting on the runtime."
+      },
+      "stopped": {
+        "label": "Stopped",
+        "note": "The kernel is gone. Your files were kept."
+      },
+      "failed": {
+        "label": "Failed",
+        "note": "It never came up, or it died."
+      },
+      "reason": "Reason: <b>{reason}</b>"
+    },
+    "expired": "past its time limit, reclaimed shortly",
+    "leftHours": "{hours}h {minutes}m left",
+    "leftMinutes": "{minutes}m left"
+  },
+  "search": {
+    "title": "Search",
+    "emptySubtitle": "Find courses, quizzes, datasets and competitions across Datarango.",
+    "empty": "Search for something",
+    "emptyHint": "Use the box at the top to search courses, quizzes, datasets and competitions.",
+    "resultsTitle": "Search: {q}",
+    "resultsSubtitle": "Courses, quizzes, datasets and competitions across Datarango.",
+    "tabs": {
+      "course": "Courses",
+      "quiz": "Quizzes",
+      "dataset": "Datasets",
+      "competition": "Competitions"
+    },
+    "kind": {
+      "course": "Course",
+      "quiz": "Quiz",
+      "dataset": "Dataset",
+      "competition": "Competition"
+    },
+    "unavailable": "Search is unavailable",
+    "unavailableHint": "The search index isn't answering right now. Browsing the catalog still works.",
+    "browse": "Browse courses",
+    "noMatch": {
+      "course": "No courses match “{q}”",
+      "quiz": "No quizzes match “{q}”",
+      "dataset": "No datasets match “{q}”",
+      "competition": "No competitions match “{q}”"
+    },
+    "noMatchHint": "Try fewer words, or another tab above.",
+    "pageInfo": "Page {page} of {pages} · {count, plural, one {about # result} other {about # results}}",
+    "previous": "Previous",
+    "next": "Next",
+    "closed": "Closed",
+    "modules": "{count, plural, one {# module} other {# modules}}",
+    "questions": "{count, plural, one {# question} other {# questions}}",
+    "files": "{count, plural, one {# file} other {# files}}",
+    "scoredBy": "scored by {metric}",
+    "ends": "ends {date}",
+    "updated": "updated {date}"
+  },
+  "toasts": {
+    "downloadFailed": "Could not start the download.",
+    "joined": "You're in — good luck!",
+    "submissionReceived": "Submission received — waiting on scoring.",
+    "unlocked": "Unlocked — the course is in your library.",
+    "rewardSaved": "Reward saved.",
+    "priceSaved": "Price saved.",
+    "enrolled": "You're enrolled",
+    "notebookStarting": "Notebook starting",
+    "notebookStopped": "Notebook stopped"
+  },
+  "learnerShell": {
+    "greeting": {
+      "welcome": "Welcome back, {name}",
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}"
+    },
+    "learner": "learner",
+    "subtitle": "Here's where you left off",
+    "search": "Search courses and quizzes…",
+    "role": "Learner",
+    "orgView": "{org} view"
+  },
+  "paystackReturn": {
+    "myCourses": "My courses",
+    "wallet": "Wallet",
+    "courseTitle": "You're in",
+    "courseBody": "Payment received and the course is yours. A receipt is on its way to your email.",
+    "startLearning": "Start learning",
+    "backToCourse": "Back to the course",
+    "tokensTitle": "{count, plural, one {# token is on its way} other {# tokens are on their way}}",
+    "tokensBought": "Tokens bought",
+    "tokensBody": "Payment received. They'll show in your wallet within a few seconds, and a receipt is on its way to your email."
+  },
+  "inviteDone": {
+    "home": "Go to your dashboard",
+    "description": "Courses they assign you will show on your dashboard."
   }
 }

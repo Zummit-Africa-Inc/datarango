@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
 /**
@@ -66,11 +67,13 @@ export const useCurrentSession = () =>
   });
 
 /** Start-or-return, so a double click costs one kernel rather than two. */
-export const useRequestSession = () =>
-  useApi.mutation<void, NotebookSession>("/notebook/sessions", {
+export const useRequestSession = () => {
+  const t = useTranslations("toasts");
+  return useApi.mutation<void, NotebookSession>("/notebook/sessions", {
     invalidates: [CURRENT],
-    toast: { success: "Notebook starting" },
+    toast: { success: t("notebookStarting") },
   });
+};
 
 /**
  * Keeps the session alive. Absence of a heartbeat for the idle timeout is what
@@ -83,8 +86,10 @@ export const useHeartbeat = (sessionId: string) =>
     toast: { success: undefined },
   });
 
-export const useStopSession = (sessionId: string) =>
-  useApi.mutation<void, NotebookSession>(`/notebook/sessions/${sessionId}/stop`, {
+export const useStopSession = (sessionId: string) => {
+  const t = useTranslations("toasts");
+  return useApi.mutation<void, NotebookSession>(`/notebook/sessions/${sessionId}/stop`, {
     invalidates: [CURRENT],
-    toast: { success: "Notebook stopped" },
+    toast: { success: t("notebookStopped") },
   });
+};

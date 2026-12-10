@@ -2116,7 +2116,12 @@
         "submit": "Soumettre les prédictions",
         "usedToday": "Utilisées aujourd'hui",
         "usedCount": "{used}/{perDay}",
-        "scoresNote": "Les scores apparaissent à la fin de l'évaluation. Les soumissions gardent leur place dans la file."
+        "scoresNote": "Les scores apparaissent à la fin de l'évaluation. Les soumissions gardent leur place dans la file.",
+        "upload": {
+          "expired": "Le lien d'envoi a expiré. Réessayez.",
+          "refused": "Le stockage a refusé l'envoi (HTTP {status}).",
+          "unreachable": "L'envoi n'a pas pu joindre le stockage."
+        }
       }
     },
     "list": {
@@ -2539,5 +2544,176 @@
       "tryAgain": "Réessayer →",
       "start": "Commencer le quiz →"
     }
+  },
+  "creatorPage": {
+    "notFound": "Créateur introuvable",
+    "browse": "Parcourir les cours",
+    "followers": "<n>{count, number}</n> {count, plural, one {abonné} other {abonnés}}",
+    "courses": "<n>{count, number}</n> {count, plural, one {cours} other {cours}}",
+    "coursesTitle": "Cours",
+    "noCourses": "Aucun cours publié pour l'instant"
+  },
+  "datasets": {
+    "title": "Jeux de données",
+    "subtitle": "Des données réelles pour apprendre et concourir.",
+    "search": "Rechercher des jeux de données…",
+    "noMatch": "Aucun résultat pour cette recherche",
+    "none": "Aucun jeu de données publié pour l'instant",
+    "noMatchHint": "Essayez un autre terme.",
+    "noneHint": "Les jeux de données publiés apparaissent ici, prêts à être explorés.",
+    "columns": {
+      "dataset": "Jeu de données",
+      "tags": "Tags",
+      "license": "Licence",
+      "downloads": "Téléchargements",
+      "updated": "Mis à jour",
+      "open": "Ouvrir"
+    },
+    "noSummary": "Pas encore de résumé.",
+    "moreTags": "+{count, number}",
+    "view": "Voir →"
+  },
+  "dataset": {
+    "title": "Jeu de données",
+    "loading": "Chargement…",
+    "notFound": "Jeu de données introuvable",
+    "notFoundHint": "Il a peut-être été dépublié.",
+    "back": "Retour aux jeux de données",
+    "noSummary": "Pas encore de résumé.",
+    "all": "Tous les jeux de données",
+    "downloads": "{count, plural, one {# téléchargement} other {# téléchargements}}",
+    "version": "Version {number}",
+    "published": "publiée le {date}",
+    "noFiles": "Aucun fichier dans cette version",
+    "noFilesHint": "L'éditeur n'a pas fini de téléverser le contenu de cette version.",
+    "columns": {
+      "file": "Fichier",
+      "size": "Taille",
+      "type": "Type"
+    },
+    "download": "Télécharger",
+    "history": "Historique des versions",
+    "draft": "brouillon"
+  },
+  "notebooks": {
+    "title": "Notebooks",
+    "subtitle": "Votre propre noyau Jupyter, pour travailler sur les cours et les jeux de données.",
+    "history": "Historique",
+    "starting": "Démarrage…",
+    "start": "Lancer un notebook",
+    "empty": "Aucun notebook en cours",
+    "emptyHint": "En lancer un vous donne un noyau pour deux heures maximum. Il est récupéré après 15 minutes d'inactivité — vos fichiers sont conservés, pas le noyau.",
+    "new": "Nouveau notebook",
+    "stopping": "Arrêt…",
+    "stop": "Arrêter",
+    "status": {
+      "pending": {
+        "label": "En file",
+        "note": "Accepté — rien ne tourne encore."
+      },
+      "starting": {
+        "label": "Démarrage",
+        "note": "Récupération de l'image et démarrage du noyau."
+      },
+      "running": {
+        "label": "En cours",
+        "note": "Le noyau est prêt et répond."
+      },
+      "stopping": {
+        "label": "Arrêt",
+        "note": "Arrêt demandé ; en attente de l'environnement."
+      },
+      "stopped": {
+        "label": "Arrêté",
+        "note": "Le noyau n'existe plus. Vos fichiers ont été conservés."
+      },
+      "failed": {
+        "label": "Échec",
+        "note": "Il n'a jamais démarré, ou il s'est arrêté brutalement."
+      },
+      "reason": "Motif : <b>{reason}</b>"
+    },
+    "expired": "délai dépassé, récupéré sous peu",
+    "leftHours": "encore {hours} h {minutes} min",
+    "leftMinutes": "encore {minutes} min"
+  },
+  "search": {
+    "title": "Recherche",
+    "emptySubtitle": "Trouvez des cours, quiz, jeux de données et compétitions sur Datarango.",
+    "empty": "Recherchez quelque chose",
+    "emptyHint": "Utilisez le champ en haut pour chercher des cours, quiz, jeux de données et compétitions.",
+    "resultsTitle": "Recherche : {q}",
+    "resultsSubtitle": "Cours, quiz, jeux de données et compétitions sur Datarango.",
+    "tabs": {
+      "course": "Cours",
+      "quiz": "Quiz",
+      "dataset": "Jeux de données",
+      "competition": "Compétitions"
+    },
+    "kind": {
+      "course": "Cours",
+      "quiz": "Quiz",
+      "dataset": "Jeu de données",
+      "competition": "Compétition"
+    },
+    "unavailable": "La recherche est indisponible",
+    "unavailableHint": "L'index de recherche ne répond pas pour le moment. Le catalogue reste consultable.",
+    "browse": "Parcourir les cours",
+    "noMatch": {
+      "course": "Aucun cours ne correspond à « {q} »",
+      "quiz": "Aucun quiz ne correspond à « {q} »",
+      "dataset": "Aucun jeu de données ne correspond à « {q} »",
+      "competition": "Aucune compétition ne correspond à « {q} »"
+    },
+    "noMatchHint": "Essayez moins de mots, ou un autre onglet ci-dessus.",
+    "pageInfo": "Page {page} sur {pages} · {count, plural, one {environ # résultat} other {environ # résultats}}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "closed": "Terminée",
+    "modules": "{count, plural, one {# module} other {# modules}}",
+    "questions": "{count, plural, one {# question} other {# questions}}",
+    "files": "{count, plural, one {# fichier} other {# fichiers}}",
+    "scoredBy": "évaluée par {metric}",
+    "ends": "se termine le {date}",
+    "updated": "mis à jour le {date}"
+  },
+  "toasts": {
+    "downloadFailed": "Impossible de lancer le téléchargement.",
+    "joined": "Vous êtes inscrit — bonne chance !",
+    "submissionReceived": "Soumission reçue — en attente de l'évaluation.",
+    "unlocked": "Débloqué — le cours est dans votre bibliothèque.",
+    "rewardSaved": "Récompense enregistrée.",
+    "priceSaved": "Prix enregistré.",
+    "enrolled": "Vous êtes inscrit",
+    "notebookStarting": "Démarrage du notebook",
+    "notebookStopped": "Notebook arrêté"
+  },
+  "learnerShell": {
+    "greeting": {
+      "welcome": "Bon retour, {name}",
+      "morning": "Bonjour, {name}",
+      "afternoon": "Bon après-midi, {name}",
+      "evening": "Bonsoir, {name}"
+    },
+    "learner": "apprenant",
+    "subtitle": "Reprenez là où vous en étiez",
+    "search": "Rechercher des cours et des quiz…",
+    "role": "Apprenant",
+    "orgView": "Vue {org}"
+  },
+  "paystackReturn": {
+    "myCourses": "Mes cours",
+    "wallet": "Portefeuille",
+    "courseTitle": "C'est fait",
+    "courseBody": "Paiement reçu, le cours est à vous. Un reçu arrive dans votre boîte mail.",
+    "startLearning": "Commencer à apprendre",
+    "backToCourse": "Retour au cours",
+    "tokensTitle": "{count, plural, one {# jeton arrive} other {# jetons arrivent}}",
+    "tokensBought": "Jetons achetés",
+    "tokensBody": "Paiement reçu. Ils apparaîtront dans votre portefeuille d'ici quelques secondes, et un reçu arrive dans votre boîte mail."
+  },
+  "inviteDone": {
+    "home": "Aller à votre tableau de bord",
+    "description": "Les cours qu'ils vous attribuent apparaîtront sur votre tableau de bord."
   }
 }

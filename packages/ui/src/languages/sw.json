@@ -2116,7 +2116,12 @@
         "submit": "Wasilisha utabiri",
         "usedToday": "Yaliyotumika leo",
         "usedCount": "{used}/{perDay}",
-        "scoresNote": "Alama huonekana upimaji ukimalizika. Kazi iliyowasilishwa hubaki na nafasi yake kwenye foleni."
+        "scoresNote": "Alama huonekana upimaji ukimalizika. Kazi iliyowasilishwa hubaki na nafasi yake kwenye foleni.",
+        "upload": {
+          "expired": "Kiungo cha kupakia kimeisha muda. Jaribu tena.",
+          "refused": "Hifadhi imekataa upakiaji (HTTP {status}).",
+          "unreachable": "Upakiaji haukuweza kufikia hifadhi."
+        }
       }
     },
     "list": {
@@ -2539,5 +2544,176 @@
       "tryAgain": "Jaribu tena →",
       "start": "Anza jaribio →"
     }
+  },
+  "creatorPage": {
+    "notFound": "Muundaji hajapatikana",
+    "browse": "Vinjari kozi",
+    "followers": "{count, plural, one {mfuasi} other {wafuasi}} <n>{count, number}</n>",
+    "courses": "{count, plural, one {kozi} other {kozi}} <n>{count, number}</n>",
+    "coursesTitle": "Kozi",
+    "noCourses": "Bado hakuna kozi zilizochapishwa"
+  },
+  "datasets": {
+    "title": "Seti za data",
+    "subtitle": "Data halisi ya kujifunzia na kushindania.",
+    "search": "Tafuta seti za data…",
+    "noMatch": "Hakuna kinacholingana na utafutaji huo",
+    "none": "Bado hakuna seti za data zilizochapishwa",
+    "noMatchHint": "Jaribu neno lingine.",
+    "noneHint": "Seti za data zilizochapishwa zinaonekana hapa, tayari kuchunguzwa.",
+    "columns": {
+      "dataset": "Seti ya data",
+      "tags": "Lebo",
+      "license": "Leseni",
+      "downloads": "Vipakuliwa",
+      "updated": "Imesasishwa",
+      "open": "Fungua"
+    },
+    "noSummary": "Bado hakuna muhtasari.",
+    "moreTags": "+{count, number}",
+    "view": "Ona →"
+  },
+  "dataset": {
+    "title": "Seti ya data",
+    "loading": "Inapakia…",
+    "notFound": "Seti ya data haijapatikana",
+    "notFoundHint": "Huenda imeondolewa kwenye uchapishaji.",
+    "back": "Rudi kwenye seti za data",
+    "noSummary": "Bado hakuna muhtasari.",
+    "all": "Seti zote za data",
+    "downloads": "{count, plural, one {kipakuliwa #} other {vipakuliwa #}}",
+    "version": "Toleo {number}",
+    "published": "lilichapishwa {date}",
+    "noFiles": "Hakuna faili kwenye toleo hili",
+    "noFilesHint": "Mchapishaji bado hajamaliza kupakia maudhui ya toleo hili.",
+    "columns": {
+      "file": "Faili",
+      "size": "Ukubwa",
+      "type": "Aina"
+    },
+    "download": "Pakua",
+    "history": "Historia ya matoleo",
+    "draft": "rasimu"
+  },
+  "notebooks": {
+    "title": "Notebook",
+    "subtitle": "Kernel yako mwenyewe ya Jupyter, kwa kufanyia kazi maudhui ya kozi na seti za data.",
+    "history": "Historia",
+    "starting": "Inaanza…",
+    "start": "Anzisha notebook",
+    "empty": "Hakuna notebook inayoendeshwa",
+    "emptyHint": "Kuanzisha moja kunakupa kernel kwa hadi saa mbili. Inarudishwa baada ya dakika 15 bila shughuli — faili zako zinahifadhiwa, kernel haihifadhiwi.",
+    "new": "Notebook mpya",
+    "stopping": "Inasimamisha…",
+    "stop": "Simamisha",
+    "status": {
+      "pending": {
+        "label": "Kwenye foleni",
+        "note": "Imekubaliwa — hakuna kinachoendeshwa bado."
+      },
+      "starting": {
+        "label": "Inaanza",
+        "note": "Inavuta picha na kuwasha kernel."
+      },
+      "running": {
+        "label": "Inaendeshwa",
+        "note": "Kernel iko hai na inajibu."
+      },
+      "stopping": {
+        "label": "Inasimama",
+        "note": "Usimamishaji umeombwa; inasubiri mazingira."
+      },
+      "stopped": {
+        "label": "Imesimamishwa",
+        "note": "Kernel imeondoka. Faili zako zimehifadhiwa."
+      },
+      "failed": {
+        "label": "Imeshindwa",
+        "note": "Haikuwahi kuwaka, au ilikufa."
+      },
+      "reason": "Sababu: <b>{reason}</b>"
+    },
+    "expired": "imepita muda wake, itarudishwa hivi karibuni",
+    "leftHours": "zimebaki saa {hours} dak {minutes}",
+    "leftMinutes": "zimebaki dak {minutes}"
+  },
+  "search": {
+    "title": "Tafuta",
+    "emptySubtitle": "Tafuta kozi, majaribio, seti za data na mashindano kwenye Datarango.",
+    "empty": "Tafuta kitu",
+    "emptyHint": "Tumia kisanduku kilicho juu kutafuta kozi, majaribio, seti za data na mashindano.",
+    "resultsTitle": "Tafuta: {q}",
+    "resultsSubtitle": "Kozi, majaribio, seti za data na mashindano kwenye Datarango.",
+    "tabs": {
+      "course": "Kozi",
+      "quiz": "Majaribio",
+      "dataset": "Seti za data",
+      "competition": "Mashindano"
+    },
+    "kind": {
+      "course": "Kozi",
+      "quiz": "Jaribio",
+      "dataset": "Seti ya data",
+      "competition": "Shindano"
+    },
+    "unavailable": "Utafutaji haupatikani",
+    "unavailableHint": "Faharasa ya utafutaji haijibu kwa sasa. Bado unaweza kuvinjari katalogi.",
+    "browse": "Vinjari kozi",
+    "noMatch": {
+      "course": "Hakuna kozi inayolingana na “{q}”",
+      "quiz": "Hakuna jaribio linalolingana na “{q}”",
+      "dataset": "Hakuna seti ya data inayolingana na “{q}”",
+      "competition": "Hakuna shindano linalolingana na “{q}”"
+    },
+    "noMatchHint": "Jaribu maneno machache zaidi, au kichupo kingine hapo juu.",
+    "pageInfo": "Ukurasa {page} kati ya {pages} · {count, plural, one {takriban tokeo #} other {takriban matokeo #}}",
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata",
+    "closed": "Limefungwa",
+    "modules": "{count, plural, one {moduli #} other {moduli #}}",
+    "questions": "{count, plural, one {swali #} other {maswali #}}",
+    "files": "{count, plural, one {faili #} other {faili #}}",
+    "scoredBy": "hupimwa kwa {metric}",
+    "ends": "linaisha {date}",
+    "updated": "imesasishwa {date}"
+  },
+  "toasts": {
+    "downloadFailed": "Imeshindwa kuanzisha upakuaji.",
+    "joined": "Umejiunga — kila la heri!",
+    "submissionReceived": "Wasilisho limepokelewa — linasubiri kupimwa.",
+    "unlocked": "Imefunguliwa — kozi iko kwenye maktaba yako.",
+    "rewardSaved": "Zawadi imehifadhiwa.",
+    "priceSaved": "Bei imehifadhiwa.",
+    "enrolled": "Umejiandikisha",
+    "notebookStarting": "Notebook inaanza",
+    "notebookStopped": "Notebook imesimamishwa"
+  },
+  "learnerShell": {
+    "greeting": {
+      "welcome": "Karibu tena, {name}",
+      "morning": "Habari za asubuhi, {name}",
+      "afternoon": "Habari za mchana, {name}",
+      "evening": "Habari za jioni, {name}"
+    },
+    "learner": "mwanafunzi",
+    "subtitle": "Hapa ndipo ulipoachia",
+    "search": "Tafuta kozi na majaribio…",
+    "role": "Mwanafunzi",
+    "orgView": "Mwonekano wa {org}"
+  },
+  "paystackReturn": {
+    "myCourses": "Kozi zangu",
+    "wallet": "Pochi",
+    "courseTitle": "Umeingia",
+    "courseBody": "Malipo yamepokelewa na kozi ni yako. Risiti inatumwa kwenye barua pepe yako.",
+    "startLearning": "Anza kujifunza",
+    "backToCourse": "Rudi kwenye kozi",
+    "tokensTitle": "{count, plural, one {Tokeni # iko njiani} other {Tokeni # ziko njiani}}",
+    "tokensBought": "Tokeni zimenunuliwa",
+    "tokensBody": "Malipo yamepokelewa. Zitaonekana kwenye pochi yako ndani ya sekunde chache, na risiti inatumwa kwenye barua pepe yako."
+  },
+  "inviteDone": {
+    "home": "Nenda kwenye dashibodi yako",
+    "description": "Kozi watakazokukabidhi zitaonekana kwenye dashibodi yako."
   }
 }

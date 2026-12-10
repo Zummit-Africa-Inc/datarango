@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { Suspense } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -25,9 +26,6 @@ import { useDiscoverDatasets } from "@/hooks/arena";
 
 const PAGE_SIZE = 20;
 
-const updated = (iso: string) =>
-  new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-
 export default function DatasetsPage() {
   return (
     <Suspense fallback={<Skeleton skeleton="table" rows={6} />}>
@@ -38,6 +36,8 @@ export default function DatasetsPage() {
 
 const DatasetsList = () => {
   const router = useRouter();
+  const t = useTranslations("datasets");
+  const format = useFormatter();
   const { params, set } = useListParams({ q: listParam.string(), page: listParam.number(1) });
   const { q: submitted, page } = params;
 
@@ -51,22 +51,18 @@ const DatasetsList = () => {
   const total = data?.total ?? 0;
 
   return (
-    <PageLayout title="Datasets" subtitle="Real data to learn and compete on.">
+    <PageLayout title={t("title")} subtitle={t("subtitle")}>
       <ListToolbar
-        search={{ value: submitted, onChange: (q) => set({ q }), placeholder: "Search datasets…" }}
+        search={{ value: submitted, onChange: (q) => set({ q }), placeholder: t("search") }}
       />
 
       {isLoading ? (
         <Skeleton skeleton="list" rows={6} />
       ) : datasets.length === 0 ? (
         <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">
-            {submitted ? "Nothing matches that search" : "No datasets published yet"}
-          </p>
+          <p className="font-heading text-ink text-lg">{submitted ? t("noMatch") : t("none")}</p>
           <p className="text-muted-foreground mt-1 text-sm">
-            {submitted
-              ? "Try a different term."
-              : "Published datasets show up here, ready to explore."}
+            {submitted ? t("noMatchHint") : t("noneHint")}
           </p>
         </div>
       ) : (
@@ -74,13 +70,13 @@ const DatasetsList = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="min-w-64">Dataset</TableHead>
-                <TableHead className="hidden lg:table-cell">Tags</TableHead>
-                <TableHead className="hidden sm:table-cell">License</TableHead>
-                <TableHead className="text-right">Downloads</TableHead>
-                <TableHead className="hidden md:table-cell">Updated</TableHead>
+                <TableHead className="min-w-64">{t("columns.dataset")}</TableHead>
+                <TableHead className="hidden lg:table-cell">{t("columns.tags")}</TableHead>
+                <TableHead className="hidden sm:table-cell">{t("columns.license")}</TableHead>
+                <TableHead className="text-end">{t("columns.downloads")}</TableHead>
+                <TableHead className="hidden md:table-cell">{t("columns.updated")}</TableHead>
                 <TableHead className="w-0">
-                  <span className="sr-only">Open</span>
+                  <span className="sr-only">{t("columns.open")}</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -104,7 +100,7 @@ const DatasetsList = () => {
                         {dataset.title}
                       </Link>
                       <p className="text-muted-foreground mt-0.5 line-clamp-1 text-xs">
-                        {dataset.summary || "No summary yet."}
+                        {dataset.summary || t("noSummary")}
                       </p>
                     </TableCell>
                     <TableCell className="hidden lg:table-cell">
@@ -116,7 +112,7 @@ const DatasetsList = () => {
                         ))}
                         {dataset.tags.length > 3 && (
                           <span className="text-muted-foreground text-xs">
-                            +{dataset.tags.length - 3}
+                            {t("moreTags", { count: dataset.tags.length - 3 })}
                           </span>
                         )}
                       </div>
@@ -124,16 +120,20 @@ const DatasetsList = () => {
                     <TableCell className="hidden sm:table-cell">
                       <Badge variant="outline">{dataset.license}</Badge>
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {dataset.downloadCount.toLocaleString()}
+                    <TableCell className="text-end tabular-nums">
+                      {format.number(dataset.downloadCount)}
                     </TableCell>
                     <TableCell className="text-muted-foreground hidden md:table-cell">
-                      {updated(dataset.updatedAt)}
+                      {format.dateTime(new Date(dataset.updatedAt), {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
                     </TableCell>
                     <TableCell>
                       <Button asChild size="sm" variant="ghost">
                         <Link href={href} onClick={(e) => e.stopPropagation()}>
-                          View →
+                          {t("view")}
                         </Link>
                       </Button>
                     </TableCell>

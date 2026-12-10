@@ -2116,7 +2116,12 @@
         "submit": "Enviar predicciones",
         "usedToday": "Usados hoy",
         "usedCount": "{used}/{perDay}",
-        "scoresNote": "Las puntuaciones aparecen cuando termina la evaluación. Los envíos conservan su lugar en la cola."
+        "scoresNote": "Las puntuaciones aparecen cuando termina la evaluación. Los envíos conservan su lugar en la cola.",
+        "upload": {
+          "expired": "El enlace de carga expiró. Inténtalo de nuevo.",
+          "refused": "El almacenamiento rechazó la carga (HTTP {status}).",
+          "unreachable": "La carga no pudo llegar al almacenamiento."
+        }
       }
     },
     "list": {
@@ -2539,5 +2544,176 @@
       "tryAgain": "Reintentar →",
       "start": "Empezar cuestionario →"
     }
+  },
+  "creatorPage": {
+    "notFound": "No se encontró al creador",
+    "browse": "Explorar cursos",
+    "followers": "<n>{count, number}</n> {count, plural, one {seguidor} other {seguidores}}",
+    "courses": "<n>{count, number}</n> {count, plural, one {curso} other {cursos}}",
+    "coursesTitle": "Cursos",
+    "noCourses": "Aún no hay cursos publicados"
+  },
+  "datasets": {
+    "title": "Conjuntos de datos",
+    "subtitle": "Datos reales para aprender y competir.",
+    "search": "Buscar conjuntos de datos…",
+    "noMatch": "Nada coincide con esa búsqueda",
+    "none": "Aún no hay conjuntos de datos publicados",
+    "noMatchHint": "Prueba con otro término.",
+    "noneHint": "Los conjuntos de datos publicados aparecen aquí, listos para explorar.",
+    "columns": {
+      "dataset": "Conjunto de datos",
+      "tags": "Etiquetas",
+      "license": "Licencia",
+      "downloads": "Descargas",
+      "updated": "Actualizado",
+      "open": "Abrir"
+    },
+    "noSummary": "Aún sin resumen.",
+    "moreTags": "+{count, number}",
+    "view": "Ver →"
+  },
+  "dataset": {
+    "title": "Conjunto de datos",
+    "loading": "Cargando…",
+    "notFound": "No se encontró el conjunto de datos",
+    "notFoundHint": "Puede que se haya despublicado.",
+    "back": "Volver a los conjuntos de datos",
+    "noSummary": "Aún sin resumen.",
+    "all": "Todos los conjuntos de datos",
+    "downloads": "{count, plural, one {# descarga} other {# descargas}}",
+    "version": "Versión {number}",
+    "published": "publicada el {date}",
+    "noFiles": "No hay archivos en esta versión",
+    "noFilesHint": "El editor aún no termina de subir el contenido de esta versión.",
+    "columns": {
+      "file": "Archivo",
+      "size": "Tamaño",
+      "type": "Tipo"
+    },
+    "download": "Descargar",
+    "history": "Historial de versiones",
+    "draft": "borrador"
+  },
+  "notebooks": {
+    "title": "Notebooks",
+    "subtitle": "Un kernel de Jupyter propio, para trabajar con el material de los cursos y los conjuntos de datos.",
+    "history": "Historial",
+    "starting": "Iniciando…",
+    "start": "Iniciar un notebook",
+    "empty": "No hay ningún notebook en ejecución",
+    "emptyHint": "Al iniciar uno obtienes un kernel por hasta dos horas. Se recupera tras 15 minutos de inactividad: tus archivos se conservan, el kernel no.",
+    "new": "Nuevo notebook",
+    "stopping": "Deteniendo…",
+    "stop": "Detener",
+    "status": {
+      "pending": {
+        "label": "En cola",
+        "note": "Aceptado: todavía no se está ejecutando nada."
+      },
+      "starting": {
+        "label": "Iniciando",
+        "note": "Descargando la imagen e iniciando el kernel."
+      },
+      "running": {
+        "label": "En ejecución",
+        "note": "El kernel está activo y respondiendo."
+      },
+      "stopping": {
+        "label": "Deteniendo",
+        "note": "Se pidió detenerlo; esperando al entorno."
+      },
+      "stopped": {
+        "label": "Detenido",
+        "note": "El kernel ya no existe. Tus archivos se conservaron."
+      },
+      "failed": {
+        "label": "Falló",
+        "note": "Nunca arrancó, o se cayó."
+      },
+      "reason": "Motivo: <b>{reason}</b>"
+    },
+    "expired": "superó su límite de tiempo, se recuperará en breve",
+    "leftHours": "quedan {hours} h {minutes} min",
+    "leftMinutes": "quedan {minutes} min"
+  },
+  "search": {
+    "title": "Búsqueda",
+    "emptySubtitle": "Encuentra cursos, cuestionarios, conjuntos de datos y competencias en Datarango.",
+    "empty": "Busca algo",
+    "emptyHint": "Usa el cuadro de arriba para buscar cursos, cuestionarios, conjuntos de datos y competencias.",
+    "resultsTitle": "Búsqueda: {q}",
+    "resultsSubtitle": "Cursos, cuestionarios, conjuntos de datos y competencias en Datarango.",
+    "tabs": {
+      "course": "Cursos",
+      "quiz": "Cuestionarios",
+      "dataset": "Conjuntos de datos",
+      "competition": "Competencias"
+    },
+    "kind": {
+      "course": "Curso",
+      "quiz": "Cuestionario",
+      "dataset": "Conjunto de datos",
+      "competition": "Competencia"
+    },
+    "unavailable": "La búsqueda no está disponible",
+    "unavailableHint": "El índice de búsqueda no responde en este momento. Puedes seguir explorando el catálogo.",
+    "browse": "Explorar cursos",
+    "noMatch": {
+      "course": "Ningún curso coincide con “{q}”",
+      "quiz": "Ningún cuestionario coincide con “{q}”",
+      "dataset": "Ningún conjunto de datos coincide con “{q}”",
+      "competition": "Ninguna competencia coincide con “{q}”"
+    },
+    "noMatchHint": "Prueba con menos palabras, o con otra pestaña de arriba.",
+    "pageInfo": "Página {page} de {pages} · {count, plural, one {alrededor de # resultado} other {alrededor de # resultados}}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "closed": "Cerrada",
+    "modules": "{count, plural, one {# módulo} other {# módulos}}",
+    "questions": "{count, plural, one {# pregunta} other {# preguntas}}",
+    "files": "{count, plural, one {# archivo} other {# archivos}}",
+    "scoredBy": "evaluada por {metric}",
+    "ends": "termina el {date}",
+    "updated": "actualizado el {date}"
+  },
+  "toasts": {
+    "downloadFailed": "No se pudo iniciar la descarga.",
+    "joined": "¡Ya estás dentro! Mucha suerte.",
+    "submissionReceived": "Envío recibido: esperando la evaluación.",
+    "unlocked": "Desbloqueado: el curso está en tu biblioteca.",
+    "rewardSaved": "Recompensa guardada.",
+    "priceSaved": "Precio guardado.",
+    "enrolled": "Ya estás inscrito",
+    "notebookStarting": "Iniciando el notebook",
+    "notebookStopped": "Notebook detenido"
+  },
+  "learnerShell": {
+    "greeting": {
+      "welcome": "Hola de nuevo, {name}",
+      "morning": "Buenos días, {name}",
+      "afternoon": "Buenas tardes, {name}",
+      "evening": "Buenas noches, {name}"
+    },
+    "learner": "estudiante",
+    "subtitle": "Sigue donde lo dejaste",
+    "search": "Buscar cursos y cuestionarios…",
+    "role": "Estudiante",
+    "orgView": "Vista de {org}"
+  },
+  "paystackReturn": {
+    "myCourses": "Mis cursos",
+    "wallet": "Billetera",
+    "courseTitle": "¡Ya estás dentro!",
+    "courseBody": "Recibimos el pago y el curso es tuyo. Te enviamos un recibo por correo.",
+    "startLearning": "Empezar a aprender",
+    "backToCourse": "Volver al curso",
+    "tokensTitle": "{count, plural, one {# token va en camino} other {# tokens van en camino}}",
+    "tokensBought": "Tokens comprados",
+    "tokensBody": "Recibimos el pago. Aparecerán en tu billetera en unos segundos, y te enviamos un recibo por correo."
+  },
+  "inviteDone": {
+    "home": "Ir a tu panel",
+    "description": "Los cursos que te asignen aparecerán en tu panel."
   }
 }

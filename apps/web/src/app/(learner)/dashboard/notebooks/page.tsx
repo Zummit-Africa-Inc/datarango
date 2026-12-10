@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, History, Loader2, NotebookPen, Plus, Square } from "lucide-react";
@@ -71,18 +72,19 @@ const Notebooks = () => {
   const [file, openFile] = useOpenFile();
   const [historyOpen, setHistoryOpen] = useState(false);
   const running = session?.status === "running";
+  const t = useTranslations("notebooks");
 
   return (
     <PageLayout
-      title="Notebooks"
-      subtitle="A Jupyter kernel of your own, for working through course material and datasets."
+      title={t("title")}
+      subtitle={t("subtitle")}
       actions={[
         ...(session && running
           ? [
               <NewNotebookButton key="new" sessionId={session.id} onOpen={openFile} />,
               <Button key="history" variant="outline" onClick={() => setHistoryOpen(true)}>
                 <History className="size-3.5" />
-                History
+                {t("history")}
               </Button>,
             ]
           : []),
@@ -91,7 +93,7 @@ const Notebooks = () => {
         ) : (
           <Button key="start" disabled={start.isPending} onClick={() => start.mutate()}>
             <NotebookPen className="size-3.5" />
-            {start.isPending ? "Starting…" : "Start a notebook"}
+            {start.isPending ? t("starting") : t("start")}
           </Button>
         ),
       ]}
@@ -114,11 +116,8 @@ const Notebooks = () => {
       ) : (
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
           <NotebookPen className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">No notebook running</p>
-          <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">
-            Starting one gives you a kernel for up to two hours. It&apos;s reclaimed after 15
-            minutes of inactivity — your files are kept, the kernel is not.
-          </p>
+          <p className="font-heading text-ink mt-3 text-lg">{t("empty")}</p>
+          <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">{t("emptyHint")}</p>
         </div>
       )}
     </PageLayout>
@@ -133,50 +132,37 @@ const NewNotebookButton = ({
   onOpen: (path: string) => void;
 }) => {
   const { create, creating } = useNewNotebook(sessionId, onOpen);
+  const t = useTranslations("notebooks");
   return (
     <Button variant="outline" disabled={creating} onClick={() => void create()}>
       {creating ? <Loader2 className="size-3.5 animate-spin" /> : <Plus className="size-3.5" />}
-      New notebook
+      {t("new")}
     </Button>
   );
 };
 
 const StopButton = ({ sessionId }: { sessionId: string }) => {
   const stop = useStopSession(sessionId);
+  const t = useTranslations("notebooks");
   return (
     <Button variant="outline" disabled={stop.isPending} onClick={() => stop.mutate()}>
       <Square className="size-3.5" />
-      {stop.isPending ? "Stopping…" : "Stop"}
+      {stop.isPending ? t("stopping") : t("stop")}
     </Button>
   );
 };
 
-const STATUS_META: Record<
-  NotebookSession["status"],
-  { label: string; variant: "success" | "outline" | "destructive"; note: string }
-> = {
-  pending: { label: "Queued", variant: "outline", note: "Accepted — nothing is running yet." },
-  starting: {
-    label: "Starting",
-    variant: "outline",
-    note: "Pulling the image and booting the kernel.",
-  },
-  running: { label: "Running", variant: "success", note: "The kernel is up and answering." },
-  stopping: {
-    label: "Stopping",
-    variant: "outline",
-    note: "Teardown asked for; waiting on the runtime.",
-  },
-  stopped: {
-    label: "Stopped",
-    variant: "outline",
-    note: "The kernel is gone. Your files were kept.",
-  },
-  failed: { label: "Failed", variant: "destructive", note: "It never came up, or it died." },
+const STATUS_VARIANT: Record<NotebookSession["status"], "success" | "outline" | "destructive"> = {
+  pending: "outline",
+  starting: "outline",
+  running: "success",
+  stopping: "outline",
+  stopped: "outline",
+  failed: "destructive",
 };
 
 const SessionCard = ({ session }: { session: NotebookSession }) => {
-  const meta = STATUS_META[session.status];
+  const t = useTranslations("notebooks.status");
   const live = isLive(session);
   const heartbeat = useHeartbeat(session.id);
 
@@ -201,9 +187,9 @@ const SessionCard = ({ session }: { session: NotebookSession }) => {
       ) : (
         <NotebookPen className="text-muted-foreground size-4" />
       )}
-      <Badge variant={meta.variant}>{meta.label}</Badge>
+      <Badge variant={STATUS_VARIANT[session.status]}>{t(`${session.status}.label`)}</Badge>
       <span className="text-muted-foreground text-sm">
-        {meta.note}
+        {t(`${session.status}.note`)}
         {live && (
           <>
             {" "}
@@ -213,11 +199,14 @@ const SessionCard = ({ session }: { session: NotebookSession }) => {
         {session.stoppedReason && (
           <>
             {" "}
-            Reason: <span className="text-ink">{session.stoppedReason}</span>
+            {t.rich("reason", {
+              reason: session.stoppedReason,
+              b: (chunks) => <span className="text-ink">{chunks}</span>,
+            })}
           </>
         )}
       </span>
-      <code className="text-muted-foreground font-code ml-auto text-xs">{session.image}</code>
+      <code className="text-muted-foreground font-code ms-auto text-xs">{session.image}</code>
     </div>
   );
 };
@@ -238,16 +227,16 @@ const Countdown = ({ expiresAt }: { expiresAt: string }) => {
     return () => window.clearInterval(id);
   }, []);
 
+  const t = useTranslations("notebooks");
   const remaining = Math.max(0, expiry - now);
   const hours = Math.floor(remaining / 3_600_000);
   const minutes = Math.floor((remaining % 3_600_000) / 60_000);
 
   return remaining === 0 ? (
-    <>past its time limit, reclaimed shortly</>
+    <>{t("expired")}</>
+  ) : hours > 0 ? (
+    <>{t("leftHours", { hours, minutes })}</>
   ) : (
-    <>
-      {hours > 0 && `${hours}h `}
-      {minutes}m left
-    </>
+    <>{t("leftMinutes", { minutes })}</>
   );
 };

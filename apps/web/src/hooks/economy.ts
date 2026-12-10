@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
 /**
@@ -176,8 +177,9 @@ export const useRedemptions = () =>
  * whole point of the redemption is that the course is now theirs; leaving the
  * course list stale would show them a locked course they just paid for.
  */
-export const useRedeemCourse = () =>
-  useApi.mutation<{ courseId: string }, { redemption: Redemption }>(
+export const useRedeemCourse = () => {
+  const t = useTranslations("toasts");
+  return useApi.mutation<{ courseId: string }, { redemption: Redemption }>(
     (v) => `/economy/wallet/redemptions/${v.courseId}`,
     {
       invalidates: [
@@ -187,9 +189,10 @@ export const useRedeemCourse = () =>
         ["enrollments"],
         ["enrollment"],
       ],
-      toast: { success: "Unlocked — the course is in your library." },
+      toast: { success: t("unlocked") },
     },
   );
+};
 
 /** What a quiz pays, as anyone may see it. Null when it pays nothing. */
 export const useRewardRule = (scope: RewardScope, targetId: string) =>
@@ -321,8 +324,9 @@ export const useMyCoursePrices = () =>
     orgScoped: false,
   });
 
-export const useUpsertRewardRule = () =>
-  useApi.mutation<
+export const useUpsertRewardRule = () => {
+  const t = useTranslations("toasts");
+  return useApi.mutation<
     {
       scope: RewardScope;
       targetId: string;
@@ -334,15 +338,18 @@ export const useUpsertRewardRule = () =>
   >((v) => `/economy/rewards/rules/${v.scope}/${v.targetId}`, {
     method: "PUT",
     invalidates: [["wallet-reward-rules"], ["wallet-reward-rule"]],
-    toast: { success: "Reward saved." },
+    toast: { success: t("rewardSaved") },
   });
+};
 
-export const useUpsertCoursePrice = () =>
-  useApi.mutation<
+export const useUpsertCoursePrice = () => {
+  const t = useTranslations("toasts");
+  return useApi.mutation<
     { courseId: string; tokenPrice: number; enabled?: boolean },
     { price: CoursePrice }
   >((v) => `/economy/prices/${v.courseId}`, {
     method: "PUT",
     invalidates: [["wallet-course-prices"], ["wallet-course-price"]],
-    toast: { success: "Price saved." },
+    toast: { success: t("priceSaved") },
   });
+};

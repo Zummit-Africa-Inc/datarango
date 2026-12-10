@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 
@@ -12,8 +13,14 @@ import { useConfirmTokenPurchase } from "@/hooks/economy";
 /** Re-checks a still-processing payment this many times, a few seconds apart. */
 const AUTO_CHECKS = 4;
 
-const COURSES = { href: "/dashboard/courses", label: "My courses" };
-const WALLET = { href: "/dashboard/wallet", label: "Wallet" };
+/** The return page's two exits, labelled in the reader's language. */
+const useExits = () => {
+  const t = useTranslations("paystackReturn");
+  return {
+    courses: { href: "/dashboard/courses", label: t("myCourses") },
+    wallet: { href: "/dashboard/wallet", label: t("wallet") },
+  };
+};
 
 /**
  * Where Paystack sends a learner after paying (`callback_url`), for a course
@@ -22,9 +29,10 @@ const WALLET = { href: "/dashboard/wallet", label: "Wallet" };
  * so a hand-typed address can't unlock a course or mint tokens.
  */
 export default function PaystackReturnPage() {
+  const { courses } = useExits();
   return (
     <Suspense
-      fallback={<CheckoutReturn state="checking" doneTitle="" doneBody="" primary={COURSES} />}
+      fallback={<CheckoutReturn state="checking" doneTitle="" doneBody="" primary={courses} />}
     >
       <PaystackReturn />
     </Suspense>
@@ -43,6 +51,8 @@ const PaystackReturn = () => {
 
 const CourseReturn = ({ reference }: { reference: string | null }) => {
   const confirm = useConfirmCoursePurchase();
+  const t = useTranslations("paystackReturn");
+  const { courses } = useExits();
   const { state, result, error, check } = useSettle(reference, confirm.mutate, (r) =>
     r.purchase.status === "granted" || r.purchase.status === "paid"
       ? "done"
@@ -55,18 +65,18 @@ const CourseReturn = ({ reference }: { reference: string | null }) => {
   return (
     <CheckoutReturn
       state={state}
-      doneTitle="You're in"
-      doneBody="Payment received and the course is yours. A receipt is on its way to your email."
+      doneTitle={t("courseTitle")}
+      doneBody={t("courseBody")}
       message={state === "declined" ? result?.purchase.failureMessage : error}
       primary={
         courseId
           ? {
               href: `/dashboard/courses/${courseId}`,
-              label: state === "done" ? "Start learning" : "Back to the course",
+              label: state === "done" ? t("startLearning") : t("backToCourse"),
             }
-          : COURSES
+          : courses
       }
-      secondary={state === "done" ? COURSES : undefined}
+      secondary={state === "done" ? courses : undefined}
       onRetry={check}
       retrying={confirm.isPending}
     />
@@ -75,6 +85,8 @@ const CourseReturn = ({ reference }: { reference: string | null }) => {
 
 const TokenReturn = ({ reference }: { reference: string }) => {
   const confirm = useConfirmTokenPurchase();
+  const t = useTranslations("paystackReturn");
+  const { courses, wallet } = useExits();
   const { state, result, error, check } = useSettle(reference, confirm.mutate, (r) =>
     r.purchase.status === "paid"
       ? "done"
@@ -87,11 +99,11 @@ const TokenReturn = ({ reference }: { reference: string }) => {
   return (
     <CheckoutReturn
       state={state}
-      doneTitle={tokens ? `${tokens.toLocaleString()} tokens are on their way` : "Tokens bought"}
-      doneBody="Payment received. They'll show in your wallet within a few seconds, and a receipt is on its way to your email."
+      doneTitle={tokens ? t("tokensTitle", { count: tokens }) : t("tokensBought")}
+      doneBody={t("tokensBody")}
       message={state === "declined" ? result?.purchase.failureMessage : error}
-      primary={WALLET}
-      secondary={state === "done" ? COURSES : undefined}
+      primary={wallet}
+      secondary={state === "done" ? courses : undefined}
       onRetry={check}
       retrying={confirm.isPending}
     />

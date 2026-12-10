@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -22,36 +23,26 @@ const PAGE_SIZE = 12;
 /** One row per indexed kind: tab, labels and where a hit links. */
 const KINDS: {
   kind: SearchKind;
-  label: string;
-  plural: string;
   icon: typeof BookOpen;
   href: (id: string) => string;
 }[] = [
   {
     kind: "course",
-    label: "Course",
-    plural: "courses",
     icon: BookOpen,
     href: (id) => `/dashboard/courses/${id}`,
   },
   {
     kind: "quiz",
-    label: "Quiz",
-    plural: "quizzes",
     icon: FileQuestion,
     href: (id) => `/dashboard/quizzes/${id}`,
   },
   {
     kind: "dataset",
-    label: "Dataset",
-    plural: "datasets",
     icon: Database,
     href: (id) => `/dashboard/datasets/${id}`,
   },
   {
     kind: "competition",
-    label: "Competition",
-    plural: "competitions",
     icon: Trophy,
     href: (id) => `/dashboard/competitions/${id}`,
   },
@@ -66,10 +57,11 @@ const kindOf = (kind: string) => KINDS.find((k) => k.kind === kind) ?? KINDS[0]!
  * the whole route opts out of static rendering.
  */
 export default function SearchPage() {
+  const t = useTranslations("search");
   return (
     <Suspense
       fallback={
-        <PageLayout title="Search">
+        <PageLayout title={t("title")}>
           <Skeleton skeleton="list" count={5} />
         </PageLayout>
       }
@@ -81,6 +73,7 @@ export default function SearchPage() {
 
 const SearchResults = () => {
   const params = useSearchParams();
+  const t = useTranslations("search");
   const q = params.get("q") ?? "";
 
   const [kind, setKind] = useState<SearchKind>("course");
@@ -99,26 +92,18 @@ const SearchResults = () => {
 
   if (!q.trim()) {
     return (
-      <PageLayout
-        title="Search"
-        subtitle="Find courses, quizzes, datasets and competitions across Datarango."
-      >
+      <PageLayout title={t("title")} subtitle={t("emptySubtitle")}>
         <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
           <SearchIcon className="text-muted-foreground mx-auto size-6" />
-          <p className="font-heading text-ink mt-3 text-lg">Search for something</p>
-          <p className="text-muted-foreground mt-1 text-sm">
-            Use the box at the top to search courses, quizzes, datasets and competitions.
-          </p>
+          <p className="font-heading text-ink mt-3 text-lg">{t("empty")}</p>
+          <p className="text-muted-foreground mt-1 text-sm">{t("emptyHint")}</p>
         </div>
       </PageLayout>
     );
   }
 
   return (
-    <PageLayout
-      title={`Search: ${q}`}
-      subtitle="Courses, quizzes, datasets and competitions across Datarango."
-    >
+    <PageLayout title={t("resultsTitle", { q })} subtitle={t("resultsSubtitle")}>
       <div className="flex flex-wrap gap-2">
         {KINDS.map((k) => (
           <KindTab
@@ -127,7 +112,7 @@ const SearchResults = () => {
             onClick={() => switchKind(k.kind)}
             icon={k.icon}
           >
-            {k.plural.charAt(0).toUpperCase() + k.plural.slice(1)}
+            {t(`tabs.${k.kind}`)}
           </KindTab>
         ))}
       </div>
@@ -136,26 +121,22 @@ const SearchResults = () => {
         <Skeleton skeleton="list" count={5} />
       ) : error ? (
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <p className="font-heading text-ink text-lg">Search is unavailable</p>
+          <p className="font-heading text-ink text-lg">{t("unavailable")}</p>
           {/*
             Search is an index over content that still exists — so the honest
             fallback is "browse instead", not "there's nothing here".
           */}
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
-            The search index isn&apos;t answering right now. Browsing the catalogue still works.
+            {t("unavailableHint")}
           </p>
           <Button asChild variant="outline" className="mt-4">
-            <Link href="/dashboard/courses">Browse courses</Link>
+            <Link href="/dashboard/courses">{t("browse")}</Link>
           </Button>
         </div>
       ) : hits.length === 0 ? (
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <p className="font-heading text-ink text-lg">
-            No {kindOf(kind).plural} match &ldquo;{q}&rdquo;
-          </p>
-          <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
-            Try fewer words, or another tab above.
-          </p>
+          <p className="font-heading text-ink text-lg">{t(`noMatch.${kind}`, { q })}</p>
+          <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">{t("noMatchHint")}</p>
         </div>
       ) : (
         <ul className="space-y-2">
@@ -168,7 +149,7 @@ const SearchResults = () => {
       {lastPage > 1 && (
         <div className="flex items-center justify-between">
           <p className="text-muted-foreground text-sm">
-            Page {page} of {lastPage} · about {total} result{total === 1 ? "" : "s"}
+            {t("pageInfo", { page, pages: lastPage, count: total })}
           </p>
           <div className="flex gap-2">
             <Button
@@ -177,7 +158,7 @@ const SearchResults = () => {
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
             >
-              Previous
+              {t("previous")}
             </Button>
             <Button
               size="sm"
@@ -185,7 +166,7 @@ const SearchResults = () => {
               disabled={page >= lastPage}
               onClick={() => setPage((p) => p + 1)}
             >
-              Next
+              {t("next")}
             </Button>
           </div>
         </div>
@@ -221,6 +202,8 @@ const KindTab = ({
 );
 
 const ResultRow = ({ hit }: { hit: SearchHit }) => {
+  const t = useTranslations("search");
+  const format = useFormatter();
   const meta = kindOf(hit.kind);
   const href = meta.href(hit.id);
 
@@ -262,8 +245,8 @@ const ResultRow = ({ hit }: { hit: SearchHit }) => {
             <div className="flex items-start justify-between gap-3">
               <p className="text-ink text-sm font-medium">{hit.title}</p>
               <div className="flex shrink-0 gap-1.5">
-                {status === "closed" && <Badge variant="ghost">Closed</Badge>}
-                <Badge variant="ghost">{meta.label}</Badge>
+                {status === "closed" && <Badge variant="ghost">{t("closed")}</Badge>}
+                <Badge variant="ghost">{t(`kind.${meta.kind}`)}</Badge>
               </div>
             </div>
 
@@ -277,28 +260,32 @@ const ResultRow = ({ hit }: { hit: SearchHit }) => {
               {moduleCount !== undefined && (
                 <span className="inline-flex items-center gap-1">
                   <ListChecks className="size-3.5" />
-                  {moduleCount} module{moduleCount === 1 ? "" : "s"}
+                  {t("modules", { count: moduleCount })}
                 </span>
               )}
               {questionCount !== undefined && (
                 <span className="inline-flex items-center gap-1">
                   <ListChecks className="size-3.5" />
-                  {questionCount} question{questionCount === 1 ? "" : "s"}
+                  {t("questions", { count: questionCount })}
                 </span>
               )}
-              {fileCount !== undefined && (
-                <span>
-                  {fileCount} file{fileCount === 1 ? "" : "s"}
-                </span>
-              )}
-              {metric && <span>scored by {metric}</span>}
+              {fileCount !== undefined && <span>{t("files", { count: fileCount })}</span>}
+              {metric && <span>{t("scoredBy", { metric })}</span>}
               {endsAt !== undefined && status !== "closed" && (
-                <span>ends {new Date(endsAt * 1000).toLocaleDateString()}</span>
+                <span>
+                  {t("ends", {
+                    date: format.dateTime(new Date(endsAt * 1000), { dateStyle: "medium" }),
+                  })}
+                </span>
               )}
               {tags.slice(0, 4).map((tag) => (
                 <span key={tag}>#{tag}</span>
               ))}
-              <span>updated {new Date(hit.updatedAt).toLocaleDateString()}</span>
+              <span>
+                {t("updated", {
+                  date: format.dateTime(new Date(hit.updatedAt), { dateStyle: "medium" }),
+                })}
+              </span>
             </div>
           </div>
         </div>
