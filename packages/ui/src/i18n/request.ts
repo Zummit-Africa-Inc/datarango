@@ -4,7 +4,7 @@ import { getRequestConfig } from "next-intl/server";
 import {
   DEFAULT_LOCALE,
   LOCALE_COOKIE,
-  isLocale,
+  isEnabledLocale,
   localeFromAcceptLanguage,
   type Locale,
 } from "./config";
@@ -34,7 +34,8 @@ const merge = (base: Messages, over: Messages): Messages => {
  */
 export default getRequestConfig(async () => {
   const cookie = (await cookies()).get(LOCALE_COOKIE)?.value;
-  const locale: Locale = isLocale(cookie)
+  // A cookie for a language that has since been held back falls through to the browser.
+  const locale: Locale = isEnabledLocale(cookie)
     ? cookie
     : localeFromAcceptLanguage((await headers()).get("accept-language"));
 

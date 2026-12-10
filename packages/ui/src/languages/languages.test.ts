@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { LOCALES } from "../i18n/config";
+import { ENABLED_LOCALES, LOCALES } from "../i18n/config";
 import ar from "./ar.json";
 import en from "./en.json";
 import es from "./es.json";
@@ -27,8 +27,13 @@ const tokens = (message: string) => (message.match(/\{\w+\}|<\/?\w+>/g) ?? []).s
 const english = flatten(en);
 
 describe("language files", () => {
-  it("exist for every supported locale", () => {
+  it("exist for every locale, offered or held back", () => {
     expect(Object.keys(FILES).sort()).toEqual([...LOCALES].sort());
+  });
+
+  it("offer only languages that have a dictionary, English included", () => {
+    expect(ENABLED_LOCALES).toContain("en");
+    for (const locale of ENABLED_LOCALES) expect(LOCALES).toContain(locale);
   });
 
   it.each(LOCALES.filter((l) => l !== "en"))("%s has exactly English's keys", (locale) => {

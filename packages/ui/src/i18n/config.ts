@@ -10,9 +10,17 @@ import type { useTranslations } from "next-intl";
 /** A translator from next-intl's `useTranslations`, for passing to helpers. */
 export type UseTranslations = ReturnType<typeof useTranslations>;
 
+/** Every language with a dictionary in `languages/`, offered or not. */
 export const LOCALES = ["en", "fr", "pt", "es", "sw", "ar"] as const;
 
 export type Locale = (typeof LOCALES)[number];
+
+/**
+ * The languages people can choose. A language can have a complete
+ * dictionary and still wait here for review: Arabic is translated but held
+ * back until a native speaker has checked it. Add it to enable it.
+ */
+export const ENABLED_LOCALES: readonly Locale[] = ["en", "fr", "pt", "es", "sw"];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
@@ -34,6 +42,10 @@ const RTL: readonly Locale[] = ["ar"];
 export const isLocale = (value: unknown): value is Locale =>
   typeof value === "string" && (LOCALES as readonly string[]).includes(value);
 
+/** A language people may use right now: dictionary present and enabled. */
+export const isEnabledLocale = (value: unknown): value is Locale =>
+  isLocale(value) && ENABLED_LOCALES.includes(value);
+
 export const localeDirection = (locale: string): "ltr" | "rtl" =>
   RTL.includes(locale as Locale) ? "rtl" : "ltr";
 
@@ -51,7 +63,7 @@ export const localeFromAcceptLanguage = (header: string | null | undefined): Loc
       return { base: tag.toLowerCase().split("-")[0], q: q ? Number(q.split("=")[1]) || 0 : 1, i };
     })
     .sort((a, b) => b.q - a.q || a.i - b.i);
-  return ranked.map((r) => r.base).find(isLocale) ?? DEFAULT_LOCALE;
+  return ranked.map((r) => r.base).find(isEnabledLocale) ?? DEFAULT_LOCALE;
 };
 
 /** Writes the language cookie for a year. The caller refreshes to re-render. */

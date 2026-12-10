@@ -4,7 +4,7 @@ import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useTransition } from "react";
 
-import { LOCALES, localeDirection, writeLocaleCookie, type Locale } from "../i18n/config";
+import { ENABLED_LOCALES, localeDirection, writeLocaleCookie, type Locale } from "../i18n/config";
 
 /**
  * The current language and a way to change it. Changing writes the cookie
@@ -25,5 +25,5 @@ export function useI18n() {
     [locale, router],
   );
 
-  return { locale, locales: LOCALES, setLocale, switching, dir: localeDirection(locale) };
+  return { locale, locales: ENABLED_LOCALES, setLocale, switching, dir: localeDirection(locale) };
 }

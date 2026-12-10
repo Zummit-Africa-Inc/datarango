@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
 import { useI18n } from "../../../hooks/use-i18n";
-import { LOCALE_LABEL, isLocale } from "../../../i18n/config";
+import { LOCALE_LABEL, isEnabledLocale } from "../../../i18n/config";
 import { cn } from "../../../lib";
 import { UserAvatar } from "../../ui/avatar";
 import {
@@ -106,7 +106,7 @@ const UserMenuContent = ({
           <DropdownMenuSubContent>
             <DropdownMenuRadioGroup
               value={locale}
-              onValueChange={(next) => isLocale(next) && setLocale(next)}
+              onValueChange={(next) => isEnabledLocale(next) && setLocale(next)}
             >
               {locales.map((l) => (
                 <DropdownMenuRadioItem key={l} value={l} lang={l}>
