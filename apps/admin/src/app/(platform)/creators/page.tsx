@@ -125,7 +125,7 @@ const Directory = () => {
       )}
 
       {total > PAGE_SIZE && (
-        <Pager page={page} pages={pages} total={total} onPage={setPage} noun="creators" />
+        <Pager page={page} pages={pages} total={total} onPage={setPage} noun="creator" />
       )}
     </div>
   );

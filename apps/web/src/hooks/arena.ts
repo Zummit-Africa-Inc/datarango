@@ -177,15 +177,6 @@ export const METRIC_HIGHER_IS_BETTER: Record<Metric, boolean> = {
   logLoss: false,
 };
 
-export const METRIC_LABELS: Record<Metric, string> = {
-  accuracy: "Accuracy",
-  f1: "F1",
-  rocAuc: "ROC AUC",
-  mae: "MAE",
-  rmse: "RMSE",
-  logLoss: "Log loss",
-};
-
 /** Submissions are CSV only, capped to match the server's SubmissionLimits. */
 export const SUBMISSION_MAX_BYTES = 20 * 1024 * 1024;
 

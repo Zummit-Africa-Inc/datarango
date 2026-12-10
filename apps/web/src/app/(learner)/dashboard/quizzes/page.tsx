@@ -74,7 +74,6 @@ const QuizzesList = () => {
         pageSize={PAGE_SIZE}
         total={total}
         noun="quiz"
-        plural="quizzes"
         onPageChange={(next) => set({ page: next })}
       />
     </PageLayout>

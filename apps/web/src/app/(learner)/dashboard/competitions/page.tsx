@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Trophy } from "lucide-react";
 import { Suspense } from "react";
 
@@ -31,21 +32,6 @@ const PHASES = ["upcoming", "live", "ended"] as const;
 const ELIGIBILITY = ["open", "org"] as const;
 const SORTS = ["endingSoon", "newest", "prize"] as const;
 
-const PHASE_OPTIONS = [
-  { value: "live", label: "Live" },
-  { value: "upcoming", label: "Upcoming" },
-  { value: "ended", label: "Ended" },
-];
-const ELIGIBILITY_OPTIONS = [
-  { value: "open", label: "Open to everyone" },
-  { value: "org", label: "My organisation" },
-];
-const SORT_OPTIONS = [
-  { value: "endingSoon", label: "Ending soon" },
-  { value: "newest", label: "Newest" },
-  { value: "prize", label: "Prize" },
-];
-
 export default function CompetitionsPage() {
   return (
     <Suspense fallback={<Skeleton skeleton="list" rows={6} />}>
@@ -55,6 +41,8 @@ export default function CompetitionsPage() {
 }
 
 const CompetitionsList = () => {
+  const t = useTranslations("competitions.list");
+  const tp = useTranslations("competitions.phase");
   const { params, set, reset } = useListParams({
     q: listParam.string(),
     // The API takes one value per filter, so these are single-select.
@@ -84,24 +72,26 @@ const CompetitionsList = () => {
   const filtered = Boolean(params.q || status || eligibility);
 
   return (
-    <PageLayout
-      title="Competitions"
-      subtitle="Score your models against real datasets and the rest of the field."
-      count={data ? total : undefined}
-    >
+    <PageLayout title={t("title")} subtitle={t("subtitle")} count={data ? total : undefined}>
       <ListToolbar
         filters={[
           {
             key: "status",
-            label: "Status",
-            options: PHASE_OPTIONS,
+            label: t("status"),
+            options: (["live", "upcoming", "ended"] as const).map((value) => ({
+              value,
+              label: tp(value),
+            })),
             value: status ? [status] : [],
             onChange: (value) => set({ status: value.slice(-1) as CompetitionPhase[] }),
           },
           {
             key: "eligibility",
-            label: "Eligibility",
-            options: ELIGIBILITY_OPTIONS,
+            label: t("eligibility"),
+            options: ELIGIBILITY.map((value) => ({
+              value,
+              label: t(`eligibilityOptions.${value}`),
+            })),
             value: eligibility ? [eligibility] : [],
             onChange: (value) => set({ eligibility: value.slice(-1) as CompetitionEligibility[] }),
           },
@@ -110,11 +100,11 @@ const CompetitionsList = () => {
         search={{
           value: params.q,
           onChange: (q) => set({ q }),
-          placeholder: "Search competitions…",
+          placeholder: t("search"),
         }}
         sort={{
           value: params.sort,
-          options: SORT_OPTIONS,
+          options: SORTS.map((value) => ({ value, label: t(`sort.${value}`) })),
           onChange: (sort) => set({ sort: sort as CompetitionSort }),
         }}
         view={{ value: params.view, onChange: (view) => set({ view }) }}
@@ -125,12 +115,8 @@ const CompetitionsList = () => {
       ) : competitions.length === 0 ? (
         <EmptyState
           icon={Trophy}
-          title={filtered ? "No competitions match these filters" : "No competitions yet"}
-          hint={
-            filtered
-              ? "Try another status or clear the filters."
-              : "When a competition opens, it shows up here."
-          }
+          title={filtered ? t("noMatch") : t("none")}
+          hint={filtered ? t("noMatchHint") : t("noneHint")}
         />
       ) : params.view === "list" ? (
         <div className="border-border bg-card overflow-hidden rounded-lg border">
