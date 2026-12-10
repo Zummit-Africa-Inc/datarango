@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { WebPushToggle } from "@datarango/realtime";
 import { Skeleton, Switch } from "@datarango/ui";
 
 import {
@@ -39,6 +40,9 @@ export const NotificationPreferences = () => {
 
   return (
     <div className="border-hairline bg-card rounded-xs border">
+      <div className="border-hairline border-b px-4 py-3">
+        <WebPushToggle />
+      </div>
       <div className="border-hairline border-b px-4 py-3">
         <p className="text-ink font-medium">{t("prefs.title")}</p>
         <p className="text-muted-foreground mt-0.5 text-sm">{t("prefs.body")}</p>

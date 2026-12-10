@@ -795,6 +795,9 @@ importers:
       '@datarango/config':
         specifier: workspace:*
         version: link:../config
+      '@types/node':
+        specifier: ^24.13.3
+        version: 24.13.3
       '@types/react':
         specifier: ^19.2.0
         version: 19.2.17

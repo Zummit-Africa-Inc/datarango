@@ -1058,6 +1058,16 @@
         "lift": "A moderator lifted your restriction in {what}",
         "other": "A moderator moderated {what}"
       }
+    },
+    "push": {
+      "label": "Push notifications on this device",
+      "unsupported": "This browser doesn't support push notifications.",
+      "unconfigured": "Push notifications aren't set up on this server yet.",
+      "denied": "Notifications are blocked for this site. Allow them in your browser's site settings.",
+      "off": "Get notifications on this device even when Datarango isn't open.",
+      "on": "This device gets push notifications. Other devices are set separately.",
+      "enableFailed": "Push couldn't be turned on in this browser.",
+      "disableFailed": "Push couldn't be turned off. Try again."
     }
   },
   "legal": {

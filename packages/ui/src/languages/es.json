@@ -1058,6 +1058,16 @@
         "lift": "Un moderador levantó tu restricción en {what}",
         "other": "Un moderador moderó {what}"
       }
+    },
+    "push": {
+      "label": "Notificaciones push en este dispositivo",
+      "unsupported": "Este navegador no admite notificaciones push.",
+      "unconfigured": "Las notificaciones push todavía no están configuradas en este servidor.",
+      "denied": "Las notificaciones están bloqueadas para este sitio. Permítelas en la configuración del sitio de tu navegador.",
+      "off": "Recibe notificaciones en este dispositivo aunque Datarango no esté abierto.",
+      "on": "Este dispositivo recibe notificaciones push. Los demás dispositivos se configuran por separado.",
+      "enableFailed": "No se pudieron activar las notificaciones push en este navegador.",
+      "disableFailed": "No se pudieron desactivar las notificaciones push. Inténtalo de nuevo."
     }
   },
   "legal": {

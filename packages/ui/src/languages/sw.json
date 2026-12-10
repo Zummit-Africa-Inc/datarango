@@ -1058,6 +1058,16 @@
         "lift": "Msimamizi ameondoa kizuizi chako katika {what}",
         "other": "Msimamizi amesimamia {what}"
       }
+    },
+    "push": {
+      "label": "Arifa za push kwenye kifaa hiki",
+      "unsupported": "Kivinjari hiki hakitumii arifa za push.",
+      "unconfigured": "Arifa za push bado hazijawekwa kwenye seva hii.",
+      "denied": "Arifa zimezuiwa kwa tovuti hii. Ziruhusu katika mipangilio ya tovuti ya kivinjari chako.",
+      "off": "Pata arifa kwenye kifaa hiki hata Datarango ikiwa haijafunguliwa.",
+      "on": "Kifaa hiki kinapata arifa za push. Vifaa vingine vinawekwa kando.",
+      "enableFailed": "Imeshindikana kuwasha arifa za push kwenye kivinjari hiki.",
+      "disableFailed": "Imeshindikana kuzima arifa za push. Jaribu tena."
     }
   },
   "legal": {
