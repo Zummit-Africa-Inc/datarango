@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import {
   BookOpen,
   CalendarDays,
@@ -33,6 +34,7 @@ import {
   parsePrices,
   pricingFromPrices,
   toast,
+  useFormatMoney,
 } from "@datarango/ui";
 
 import { BuyTokensDialog } from "@/components/buy-tokens-dialog";
@@ -54,14 +56,10 @@ import {
   type ProgressSnapshot,
 } from "@/hooks/learning";
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
-
 /** Course detail (§7.5) and, once enrolled, its home (§7.4 rail). */
 export default function CourseDetailPage() {
+  const t = useTranslations("course");
+  const format = useFormatter();
   const courseId = useParams().id as string;
   const initialTab = useSearchParams().get("tab") ?? "overview";
   const [tab, setTab] = useState(initialTab);
@@ -75,11 +73,11 @@ export default function CourseDetailPage() {
     return (
       <EmptyState
         icon={BookOpen}
-        title="Course not found"
-        hint="It may have been unpublished."
+        title={t("notFound")}
+        hint={t("notFoundHint")}
         action={
           <Button asChild variant="outline">
-            <Link href="/dashboard/courses">Back to courses</Link>
+            <Link href="/dashboard/courses">{t("back")}</Link>
           </Button>
         }
       />
@@ -89,17 +87,22 @@ export default function CourseDetailPage() {
   const lessonCount = tree.modules.reduce((sum, m) => sum + m.lessons.length, 0);
   const exerciseCount = tree.modules.filter((m) => m.exerciseId).length;
   const meta = [
-    { icon: Layers, label: `${tree.modules.length} module${tree.modules.length === 1 ? "" : "s"}` },
-    { icon: Play, label: `${lessonCount} lesson${lessonCount === 1 ? "" : "s"}` },
+    { icon: Layers, label: t("modules", { count: tree.modules.length }) },
+    { icon: Play, label: t("lessons", { count: lessonCount }) },
     ...(exerciseCount > 0
       ? [
           {
             icon: FileQuestion,
-            label: `${exerciseCount} exercise${exerciseCount === 1 ? "" : "s"}`,
+            label: t("exercises", { count: exerciseCount }),
           },
         ]
       : []),
-    { icon: CalendarDays, label: `Updated ${dateFormat.format(new Date(tree.course.updatedAt))}` },
+    {
+      icon: CalendarDays,
+      label: t("updated", {
+        date: format.dateTime(new Date(tree.course.updatedAt), { dateStyle: "medium" }),
+      }),
+    },
   ];
 
   return (
@@ -139,10 +142,10 @@ export default function CourseDetailPage() {
             activeTab={tab}
             onTabChange={setTab}
             tabs={[
-              { value: "overview", label: "Overview" },
-              { value: "curriculum", label: "Curriculum" },
-              { value: "resources", label: "Resources" },
-              { value: "discussion", label: "Discussion" },
+              { value: "overview", label: t("tabs.overview") },
+              { value: "curriculum", label: t("tabs.curriculum") },
+              { value: "resources", label: t("tabs.resources") },
+              { value: "discussion", label: t("tabs.discussion") },
             ]}
           />
           <TabPanel selected={tab} value="overview" className="pt-5" animated={false}>
@@ -180,13 +183,14 @@ export default function CourseDetailPage() {
   );
 }
 
+/** Encouragement by progress band: the first band whose ceiling the percent is under. */
 const STUDY_MESSAGES = [
-  { below: 1, text: "Ready when you are. The first lesson is a short one." },
-  { below: 25, text: "A good start. Little and often beats a long session." },
-  { below: 50, text: "You're finding your rhythm. Keep going." },
-  { below: 75, text: "Past halfway. The hard part is behind you." },
-  { below: 100, text: "Nearly there. One more push." },
-];
+  { below: 1, key: "ready" },
+  { below: 25, key: "start" },
+  { below: 50, key: "rhythm" },
+  { below: 75, key: "halfway" },
+  { below: 100, key: "nearly" },
+] as const;
 
 /** Enrolled rail (§7.4): stepped progress, an encouraging line and Continue. */
 const StudyCard = ({
@@ -198,22 +202,23 @@ const StudyCard = ({
   tree: CourseTree;
   progress: ProgressSnapshot | undefined;
 }) => {
+  const t = useTranslations("course.study");
   const resume = useResumeTarget(courseId, tree, progress);
   const percent = progress?.percentComplete ?? 0;
   const done = progress?.completed ?? false;
   const message = done
-    ? "Course complete. Your certificate is waiting."
-    : (STUDY_MESSAGES.find((m) => percent < m.below)?.text ?? STUDY_MESSAGES[0]!.text);
+    ? t("done")
+    : t(`messages.${(STUDY_MESSAGES.find((m) => percent < m.below) ?? STUDY_MESSAGES[0]).key}`);
 
   return (
     <section className="border-border bg-card space-y-4 rounded-lg border p-5">
-      <h2 className="font-display text-foreground font-semibold">Study progress</h2>
-      <SteppedProgress value={done ? 100 : percent} label={`${percent}% complete`} />
+      <h2 className="font-display text-foreground font-semibold">{t("title")}</h2>
+      <SteppedProgress value={done ? 100 : percent} label={t("percentComplete", { percent })} />
       <p className="text-foreground-muted text-sm">{message}</p>
       {resume && (
         <div className="bg-muted/60 rounded-md p-3">
           <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
-            {done ? "Revisit" : percent > 0 ? "Up next" : "Start with"}
+            {done ? t("revisit") : percent > 0 ? t("upNext") : t("startWith")}
           </p>
           <p className="text-foreground mt-0.5 truncate text-sm font-medium">{resume.title}</p>
         </div>
@@ -224,18 +229,18 @@ const StudyCard = ({
             <Link href={resume.href}>
               <Play className="size-4" />
               {done
-                ? "Review course"
+                ? t("review")
                 : resume.kind === "exercise"
-                  ? "Take the exercise"
+                  ? t("takeExercise")
                   : percent > 0
-                    ? "Continue learning"
-                    : "Start learning"}
+                    ? t("continue")
+                    : t("start")}
             </Link>
           </Button>
         )}
         {done && (
           <Button asChild variant="outline">
-            <Link href="/dashboard/certificates">View certificate</Link>
+            <Link href="/dashboard/certificates">{t("viewCertificate")}</Link>
           </Button>
         )}
       </div>
@@ -249,6 +254,7 @@ const StudyCard = ({
  * one enrolls the learner.
  */
 const PurchaseCard = ({ courseId, tree }: { courseId: string; tree: CourseTree }) => {
+  const t = useTranslations("course.purchase");
   const prices = parsePrices(tree.course.pricesJson);
   const pricing = prices ? pricingFromPrices(prices) : null;
   const { data: tokenPrice } = useCoursePrice(courseId);
@@ -273,7 +279,7 @@ const PurchaseCard = ({ courseId, tree }: { courseId: string; tree: CourseTree }
       ) : tokens !== undefined ? (
         <p className="font-display text-foreground flex items-center gap-2 text-3xl font-semibold">
           <Coins aria-hidden="true" className="text-amber-soft-foreground size-7" />
-          {tokens.toLocaleString("en-GB")} tokens
+          {t("tokens", { tokens })}
         </p>
       ) : null}
 
@@ -284,7 +290,7 @@ const PurchaseCard = ({ courseId, tree }: { courseId: string; tree: CourseTree }
           disabled={enroll.isPending}
           onClick={() => enroll.mutate()}
         >
-          {enroll.isPending ? "Enrolling…" : "Start for free"}
+          {enroll.isPending ? t("enrolling") : t("startFree")}
         </Button>
       ) : cash || tokens !== undefined ? (
         <div className="space-y-2">
@@ -299,33 +305,22 @@ const PurchaseCard = ({ courseId, tree }: { courseId: string; tree: CourseTree }
           )}
         </div>
       ) : (
-        <p className="text-foreground-muted bg-muted/60 rounded-md p-3 text-sm">
-          This course isn&apos;t on sale right now.
-        </p>
+        <p className="text-foreground-muted bg-muted/60 rounded-md p-3 text-sm">{t("notOnSale")}</p>
       )}
 
       <ul className="text-foreground-muted border-border space-y-2 border-t pt-4 text-sm">
         <li className="flex items-center gap-2">
           <Layers aria-hidden="true" className="size-4" />
-          {tree.modules.length} module{tree.modules.length === 1 ? "" : "s"}, {lessonCount} lesson
-          {lessonCount === 1 ? "" : "s"}
+          {t("contents", { modules: tree.modules.length, lessons: lessonCount })}
         </li>
         <li className="flex items-center gap-2">
           <Sparkles aria-hidden="true" className="size-4" />
-          Certificate on completion
+          {t("certificate")}
         </li>
       </ul>
     </section>
   );
 };
-
-const SYMBOL: Record<string, string> = { NGN: "₦", USD: "$" };
-
-const formatCash = (amountMinor: number, currency: string) =>
-  `${SYMBOL[currency] ?? `${currency} `}${(amountMinor / 100).toLocaleString("en-GB", {
-    minimumFractionDigits: amountMinor % 100 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  })}`;
 
 /** Buy with cash: charged through the payment provider, then enrolled straight away. */
 const BuyWithCash = ({
@@ -339,29 +334,28 @@ const BuyWithCash = ({
   amountMinor: number;
   currency: string;
 }) => {
+  const t = useTranslations("course.purchase");
+  const formatMoney = useFormatMoney();
   const [open, setOpen] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
   const buy = useBuyCourse(courseId);
-  const price = formatCash(amountMinor, currency);
+  const price = formatMoney(amountMinor, currency);
 
   return (
     <>
       <Button size="lg" className="w-full" onClick={() => setOpen(true)}>
         <CreditCard className="size-4" />
-        Buy for {price}
+        {t("buyFor", { price })}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Buy {title}?</DialogTitle>
-            <DialogDescription>
-              You&apos;ll be charged {price}, and the course opens for you as soon as the payment
-              goes through.
-            </DialogDescription>
+            <DialogTitle>{t("buyTitle", { title })}</DialogTitle>
+            <DialogDescription>{t("buyBody", { price })}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">{t("cancel")}</Button>
             </DialogClose>
             <Button
               disabled={buy.isPending || redirecting}
@@ -375,18 +369,14 @@ const BuyWithCash = ({
                         window.location.assign(result.checkoutUrl);
                         return;
                       }
-                      toast.success("Purchase complete. The course is yours.");
+                      toast.success(t("purchased"));
                       setOpen(false);
                     },
                   },
                 )
               }
             >
-              {redirecting
-                ? "Opening the payment page…"
-                : buy.isPending
-                  ? "Paying…"
-                  : `Pay ${price}`}
+              {redirecting ? t("redirecting") : buy.isPending ? t("paying") : t("pay", { price })}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -406,6 +396,7 @@ const UnlockWithTokens = ({
   tokens: number;
   secondary?: boolean;
 }) => {
+  const t = useTranslations("course.purchase");
   const [open, setOpen] = useState(false);
   const { data: wallet } = useWalletBalance();
   const redeem = useRedeemCourse();
@@ -422,36 +413,33 @@ const UnlockWithTokens = ({
         disabled={!wallet}
       >
         <Coins className="size-4" />
-        {secondary ? "Or pay" : "Unlock for"} {tokens.toLocaleString("en-GB")} tokens
+        {secondary ? t("orPayTokens", { tokens }) : t("unlockFor", { tokens })}
       </Button>
       {wallet && short && (
         <div className="space-y-2">
-          <p className="text-foreground-muted text-xs">
-            You have {balance.toLocaleString("en-GB")} tokens. Earn more by passing quizzes and
-            exercises, or buy a pack.
-          </p>
+          <p className="text-foreground-muted text-xs">{t("short", { balance })}</p>
           <BuyTokensDialog variant="outline" />
         </div>
       )}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Unlock {title}?</DialogTitle>
+            <DialogTitle>{t("unlockTitle", { title })}</DialogTitle>
             <DialogDescription>
               {short
-                ? `This course costs ${tokens.toLocaleString("en-GB")} tokens and you have ${balance.toLocaleString("en-GB")}.`
-                : `${tokens.toLocaleString("en-GB")} tokens will be taken from your balance of ${balance.toLocaleString("en-GB")}, leaving ${(balance - tokens).toLocaleString("en-GB")}. If the unlock fails, the tokens are returned.`}
+                ? t("unlockShort", { tokens, balance })
+                : t("unlockBody", { tokens, balance, left: balance - tokens })}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">{t("cancel")}</Button>
             </DialogClose>
             <Button
               disabled={short || redeem.isPending}
               onClick={() => redeem.mutate({ courseId }, { onSuccess: () => setOpen(false) })}
             >
-              {redeem.isPending ? "Unlocking…" : "Unlock course"}
+              {redeem.isPending ? t("unlocking") : t("unlock")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -461,6 +449,7 @@ const UnlockWithTokens = ({
 };
 
 const RelatedCourses = ({ courseId }: { courseId: string }) => {
+  const t = useTranslations("course");
   const { data } = useDiscoverCourses({ pageSize: 8 });
   const { data: enrollments } = useMyEnrollments();
   const enrolled = useMemo(
@@ -472,7 +461,7 @@ const RelatedCourses = ({ courseId }: { courseId: string }) => {
 
   return (
     <section className="space-y-4">
-      <h2 className="font-display text-foreground text-xl font-semibold">More courses</h2>
+      <h2 className="font-display text-foreground text-xl font-semibold">{t("more")}</h2>
       <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {related.map((course) => (
           <li key={course.id}>

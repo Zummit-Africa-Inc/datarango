@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -18,6 +19,7 @@ import { QuizRunner } from "@/components/learning/quiz-runner";
  */
 export default function QuizPage() {
   const quizId = useParams().id as string;
+  const t = useTranslations("quizzes");
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6">
@@ -25,8 +27,8 @@ export default function QuizPage() {
         href="/dashboard/quizzes"
         className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm transition-colors"
       >
-        <ArrowLeft className="size-3.5" />
-        All quizzes
+        <ArrowLeft className="size-3.5 rtl:rotate-180" />
+        {t("all")}
       </Link>
 
       <QuizRunner quizId={quizId} context="standalone" />

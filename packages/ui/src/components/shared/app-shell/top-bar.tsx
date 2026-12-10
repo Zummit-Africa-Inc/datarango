@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Menu, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useMemo, type ReactNode } from "react";
@@ -28,11 +29,12 @@ export const TopBar = ({
   nav,
   overviewPaths = [],
   greeting,
-  searchPlaceholder = "Search…",
+  searchPlaceholder,
   actions,
   onOpenMenu,
   userMenu,
 }: TopBarProps) => {
+  const t = useTranslations("shell");
   const pathname = normalize(usePathname());
   const palette = useCommandPalette();
   const shortcut = usePaletteShortcut();
@@ -52,7 +54,7 @@ export const TopBar = ({
       <button
         type="button"
         onClick={onOpenMenu}
-        aria-label="Open navigation"
+        aria-label={t("openNavigation")}
         className="text-foreground-muted hover:bg-muted hover:text-foreground focus-visible:ring-ring -ml-1 inline-flex size-10 items-center justify-center rounded-sm outline-none focus-visible:ring-2 lg:hidden"
       >
         <Menu className="size-5" />
@@ -76,12 +78,12 @@ export const TopBar = ({
       <button
         type="button"
         onClick={palette.open}
-        aria-label="Search"
+        aria-label={t("search")}
         aria-keyshortcuts="Control+K Meta+K /"
         className="border-border bg-surface text-foreground-subtle hover:border-border-strong hover:text-foreground-muted focus-visible:ring-ring hidden h-10 w-72 items-center gap-2 rounded-md border px-3 text-sm outline-none focus-visible:ring-2 md:flex"
       >
         <Search aria-hidden="true" className="size-4" />
-        <span className="truncate">{searchPlaceholder}</span>
+        <span className="truncate">{searchPlaceholder ?? t("searchPlaceholder")}</span>
         <kbd className="border-border ml-auto shrink-0 rounded-xs border px-1.5 font-mono text-[0.6875rem] whitespace-nowrap">
           {shortcut}
         </kbd>
@@ -91,7 +93,7 @@ export const TopBar = ({
         <button
           type="button"
           onClick={palette.open}
-          aria-label="Search"
+          aria-label={t("search")}
           className="text-foreground-muted hover:bg-muted hover:text-foreground focus-visible:ring-ring inline-flex size-10 items-center justify-center rounded-sm outline-none focus-visible:ring-2 md:hidden"
         >
           <Search className="size-[18px]" />

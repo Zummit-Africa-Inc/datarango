@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { CornerDownLeft, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
@@ -110,6 +111,7 @@ export const CommandPaletteProvider = ({
     [config.nav],
   );
 
+  const t = useTranslations("commandPalette");
   const run = (action: () => void) => {
     setIsOpen(false);
     setQuery("");
@@ -127,19 +129,19 @@ export const CommandPaletteProvider = ({
           setIsOpen(next);
           if (!next) setQuery("");
         }}
-        title="Command palette"
-        description="Jump to a page or run a command"
+        title={t("title")}
+        description={t("description")}
       >
         <Command loop className="rounded-none! bg-transparent p-0">
           <CommandInput
             value={query}
             onValueChange={setQuery}
-            placeholder={config.placeholder ?? "Search or jump to…"}
+            placeholder={config.placeholder ?? t("placeholder")}
           />
           <CommandList>
-            <CommandEmpty>No matches.</CommandEmpty>
+            <CommandEmpty>{t("noMatches")}</CommandEmpty>
             {config.onSearch && trimmed && (
-              <CommandGroup heading="Search">
+              <CommandGroup heading={t("search")}>
                 <CommandItem
                   forceMount
                   value={`search ${trimmed}`}
@@ -147,7 +149,10 @@ export const CommandPaletteProvider = ({
                 >
                   <Search />
                   <span className="truncate">
-                    Search for <span className="font-medium">“{trimmed}”</span>
+                    {t.rich("searchFor", {
+                      query: trimmed,
+                      b: (chunks) => <span className="font-medium">{chunks}</span>,
+                    })}
                   </span>
                   <CommandShortcut>
                     <CornerDownLeft className="size-3.5" />
@@ -155,7 +160,7 @@ export const CommandPaletteProvider = ({
                 </CommandItem>
               </CommandGroup>
             )}
-            <CommandGroup heading="Go to">
+            <CommandGroup heading={t("goTo")}>
               {destinations.map((item) => {
                 const Icon = item.icon;
                 return (

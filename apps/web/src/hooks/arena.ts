@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
 /**
@@ -177,15 +178,6 @@ export const METRIC_HIGHER_IS_BETTER: Record<Metric, boolean> = {
   logLoss: false,
 };
 
-export const METRIC_LABELS: Record<Metric, string> = {
-  accuracy: "Accuracy",
-  f1: "F1",
-  rocAuc: "ROC AUC",
-  mae: "MAE",
-  rmse: "RMSE",
-  logLoss: "Log loss",
-};
-
 /** Submissions are CSV only, capped to match the server's SubmissionLimits. */
 export const SUBMISSION_MAX_BYTES = 20 * 1024 * 1024;
 
@@ -232,11 +224,13 @@ export const useDatasetVersions = (datasetId: string) =>
  * — it carries its own authorisation in the signature, so nothing else belongs
  * on that request (the same rule that keeps upload bytes off @datarango/api).
  */
-export const useDownloadDatasetFile = () =>
-  useApi.mutation<{ fileId: string }, DownloadTicket>(
+export const useDownloadDatasetFile = () => {
+  const t = useTranslations("toasts");
+  return useApi.mutation<{ fileId: string }, DownloadTicket>(
     (v) => `/arena/datasets/files/${v.fileId}/download`,
-    { toast: { error: "Could not start the download." } },
+    { toast: { error: t("downloadFailed") } },
   );
+};
 
 // ── Competitions ───────────────────────────────────────────────────────────
 
@@ -281,14 +275,16 @@ export const useCompetition = (competitionId: string) =>
     { enabled: !!competitionId },
   );
 
-export const useJoinCompetition = (competitionId: string) =>
-  useApi.mutation<void, { participant: { id: string } }>(
+export const useJoinCompetition = (competitionId: string) => {
+  const t = useTranslations("toasts");
+  return useApi.mutation<void, { participant: { id: string } }>(
     `/arena/competitions/${competitionId}/join`,
     {
       invalidates: [["arena-competition", competitionId], ["arena-competitions-discover"]],
-      toast: { success: "You're in — good luck!" },
+      toast: { success: t("joined") },
     },
   );
+};
 
 export const useMySubmissions = (competitionId: string, joined: boolean) =>
   useApi.query<MySubmissions>(
@@ -320,17 +316,19 @@ export const useCreateSubmissionUpload = (competitionId: string) =>
   );
 
 /** Marks an uploaded submission accepted — re-checks window and day cap server-side. */
-export const useCompleteSubmission = (competitionId: string) =>
-  useApi.mutation<{ submissionId: string }, { submission: Submission }>(
+export const useCompleteSubmission = (competitionId: string) => {
+  const t = useTranslations("toasts");
+  return useApi.mutation<{ submissionId: string }, { submission: Submission }>(
     (v) => `/arena/submissions/${v.submissionId}/complete`,
     {
       invalidates: [
         ["arena-my-submissions", competitionId],
         ["arena-leaderboard", competitionId],
       ],
-      toast: { success: "Submission received — waiting on scoring." },
+      toast: { success: t("submissionReceived") },
     },
   );
+};
 
 /* ------------------------------- the transport ------------------------------ */
 
@@ -344,6 +342,17 @@ export const useCompleteSubmission = (competitionId: string) =>
  * it must match the ticket exactly or the server deletes the object on
  * completion.
  */
+/** Why the storage hop failed; the page turns the code into copy. */
+export class UploadError extends Error {
+  constructor(
+    readonly code: "expired" | "refused" | "unreachable",
+    readonly status?: number,
+  ) {
+    super(`upload ${code}${status ? ` (HTTP ${status})` : ""}`);
+    this.name = "UploadError";
+  }
+}
+
 export const putSubmissionToTicket = (
   ticket: SubmissionTicket,
   file: File,
@@ -357,15 +366,9 @@ export const putSubmissionToTicket = (
     xhr.onload = () =>
       xhr.status >= 200 && xhr.status < 300
         ? resolve()
-        : reject(
-            new Error(
-              xhr.status === 403
-                ? "The upload link expired. Try again."
-                : `Storage refused the upload (HTTP ${xhr.status}).`,
-            ),
-          );
-    xhr.onerror = () => reject(new Error("The upload could not reach storage."));
-    xhr.onabort = () => reject(new DOMException("Upload cancelled", "AbortError"));
+        : reject(new UploadError(xhr.status === 403 ? "expired" : "refused", xhr.status));
+    xhr.onerror = () => reject(new UploadError("unreachable"));
+    xhr.onabort = () => reject(new DOMException("upload cancelled", "AbortError"));
 
     options.signal?.addEventListener("abort", () => xhr.abort(), { once: true });
     xhr.send(file);

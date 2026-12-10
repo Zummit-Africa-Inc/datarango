@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
 
 import { fontVariables } from "@datarango/ui/fonts";
+import { localeDirection } from "@datarango/ui/i18n";
 import "./globals.css";
 
 import { Providers } from "@/providers";
@@ -13,11 +16,16 @@ export const metadata: Metadata = {
   description: "Creator studio — courses, quizzes, notebook exercises, analytics.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} dir={localeDirection(locale)} suppressHydrationWarning>
       <body className={fontVariables}>
-        <Providers>{children}</Providers>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <Providers>{children}</Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -186,7 +186,7 @@ const Subscriptions = () => {
           pages={Math.max(1, Math.ceil(total / PAGE_SIZE))}
           total={total}
           onPage={setPage}
-          noun="subscriptions"
+          noun="subscription"
         />
       )}
     </div>

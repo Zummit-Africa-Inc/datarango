@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useParams } from "next/navigation";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   ArrowLeft,
   CalendarClock,
@@ -33,15 +34,15 @@ import {
 
 import {
   competitionPhase,
-  deadlineLabel,
-  formatDuration,
   PhaseBadge,
   PrizeLabel,
+  useDeadlineLabel,
+  useFormatDuration,
+  useMetricLabel,
   useNow,
 } from "@/components/competitions/competition-meta";
 import {
   METRIC_HIGHER_IS_BETTER,
-  METRIC_LABELS,
   SUBMISSION_MAX_BYTES,
   useCompetition,
   useCompleteSubmission,
@@ -50,6 +51,7 @@ import {
   useLeaderboard,
   useMySubmissions,
   putSubmissionToTicket,
+  UploadError,
   type Competition,
   type Leaderboard,
   type LeaderboardEntry,
@@ -57,12 +59,8 @@ import {
   type SubmissionStatus,
 } from "@/hooks/arena";
 
-const dateTime = new Intl.DateTimeFormat(undefined, {
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-});
+/** Day, month and time: when a competition opens, closes, or got a submission. */
+const DATE_TIME = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } as const;
 
 const MEDALS = ["text-amber-solid", "text-foreground-muted", "text-rose-solid"];
 
@@ -76,13 +74,15 @@ function StandingsTable({
   scoreLabel: string;
   meId?: string;
 }) {
+  const t = useTranslations("competitions.detail");
+  const format = useFormatter();
   return (
     <table className="w-full text-sm">
       <thead>
-        <tr className="text-foreground-muted border-border border-b text-left text-xs">
-          <th className="w-16 px-4 py-2.5 font-medium">Rank</th>
-          <th className="px-4 py-2.5 font-medium">Participant</th>
-          <th className="px-4 py-2.5 text-right font-medium">{scoreLabel}</th>
+        <tr className="text-foreground-muted border-border border-b text-start text-xs">
+          <th className="w-16 px-4 py-2.5 font-medium">{t("rank")}</th>
+          <th className="px-4 py-2.5 font-medium">{t("participant")}</th>
+          <th className="px-4 py-2.5 text-end font-medium">{scoreLabel}</th>
         </tr>
       </thead>
       <tbody>
@@ -99,7 +99,7 @@ function StandingsTable({
                   {entry.rank <= 3 && (
                     <Medal aria-hidden className={cn("size-4", MEDALS[entry.rank - 1])} />
                   )}
-                  {entry.rank}
+                  {format.number(entry.rank)}
                 </span>
               </td>
               <td className="px-4 py-3">
@@ -108,12 +108,12 @@ function StandingsTable({
                   <span className="text-foreground truncate">{entry.displayName}</span>
                   {me && (
                     <Badge appearance="soft" tone="primary">
-                      You
+                      {t("you")}
                     </Badge>
                   )}
                 </span>
               </td>
-              <td className="px-4 py-3 text-right font-mono">{entry.score}</td>
+              <td className="px-4 py-3 text-end font-mono">{formatScore(format, entry.score)}</td>
             </tr>
           );
         })}
@@ -122,20 +122,36 @@ function StandingsTable({
   );
 }
 
-const submissionBadge = (status: SubmissionStatus) => {
+const SubmissionBadge = ({ status }: { status: SubmissionStatus }) => {
+  const t = useTranslations("competitions.detail.status");
   switch (status) {
     case "pendingScoring":
-      return <Badge appearance="outline">Waiting on scoring</Badge>;
+      return <Badge appearance="outline">{t("pending")}</Badge>;
     case "scored":
-      return <Badge tone="success">Scored</Badge>;
+      return <Badge tone="success">{t("scored")}</Badge>;
     case "failed":
-      return <Badge tone="danger">Refused</Badge>;
+      return <Badge tone="danger">{t("failed")}</Badge>;
     default:
-      return <Badge appearance="outline">Uploading</Badge>;
+      return <Badge appearance="outline">{t("uploading")}</Badge>;
   }
 };
 
+/**
+ * Scores arrive as decimal strings so no precision is lost on the wire. They
+ * are shown in the reader's number format with exactly the decimals sent.
+ */
+const formatScore = (format: ReturnType<typeof useFormatter>, score: string) => {
+  const value = Number(score);
+  if (!Number.isFinite(value)) return score;
+  const decimals = Math.min(20, (score.split(".")[1] ?? "").length);
+  return format.number(value, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+};
+
 export default function CompetitionDetailPage() {
+  const t = useTranslations("competitions.detail");
+  const format = useFormatter();
+  const deadlineLabel = useDeadlineLabel();
+  const metricLabel = useMetricLabel();
   const competitionId = useParams().id as string;
   const [tab, setTab] = useState("leaderboard");
   const now = useNow();
@@ -156,29 +172,28 @@ export default function CompetitionDetailPage() {
       <EmptyState
         action={
           <Button asChild variant="secondary">
-            <Link href="/dashboard/competitions">Back to competitions</Link>
+            <Link href="/dashboard/competitions">{t("back")}</Link>
           </Button>
         }
-        hint="It may have been removed, or it's private to an organisation you're not viewing as."
+        hint={t("notFoundHint")}
         icon={Trophy}
-        title="Competition not found"
+        title={t("notFound")}
       />
     );
   }
 
   const phase = competitionPhase(competition, now);
   const participants = leaderboard?.participantCount ?? 0;
-  const direction = METRIC_HIGHER_IS_BETTER[competition.metric]
-    ? "higher is better"
-    : "lower is better";
-
   const meta = [
     { icon: CalendarClock, label: deadlineLabel(competition, now) },
+    { icon: Users, label: t("participants", { count: participants }) },
     {
-      icon: Users,
-      label: `${participants.toLocaleString()} ${participants === 1 ? "participant" : "participants"}`,
+      icon: Gauge,
+      label: t("metricDirection", {
+        metric: metricLabel(competition.metric),
+        higher: String(METRIC_HIGHER_IS_BETTER[competition.metric]),
+      }),
     },
-    { icon: Gauge, label: `${METRIC_LABELS[competition.metric]} · ${direction}` },
   ];
 
   return (
@@ -188,7 +203,7 @@ export default function CompetitionDetailPage() {
         href="/dashboard/competitions"
       >
         <ArrowLeft className="size-4" />
-        All competitions
+        {t("all")}
       </Link>
 
       <header>
@@ -198,7 +213,7 @@ export default function CompetitionDetailPage() {
             <PhaseBadge phase={phase} />
             {competition.orgId && (
               <Badge appearance="outline" tone="neutral">
-                Your organisation only
+                {t("orgOnly")}
               </Badge>
             )}
           </div>
@@ -228,21 +243,21 @@ export default function CompetitionDetailPage() {
             activeTab={tab}
             onTabChange={setTab}
             tabs={[
-              { value: "leaderboard", label: "Leaderboard" },
+              { value: "leaderboard", label: t("tabs.leaderboard") },
               {
                 value: "submissions",
                 label: (
                   <>
-                    Your submissions
+                    {t("tabs.submissions")}
                     {mine && mine.submissions.length > 0 && (
-                      <span className="text-foreground-muted ml-1.5 font-mono text-xs">
-                        {mine.submissions.length}
+                      <span className="text-foreground-muted ms-1.5 font-mono text-xs">
+                        {format.number(mine.submissions.length)}
                       </span>
                     )}
                   </>
                 ),
               },
-              { value: "rules", label: "Rules" },
+              { value: "rules", label: t("tabs.rules") },
             ]}
           />
           <TabPanel selected={tab} value="leaderboard" className="pt-5" animated={false}>
@@ -261,7 +276,7 @@ export default function CompetitionDetailPage() {
           <Button asChild className="w-full" variant="secondary">
             <Link href={`/dashboard/datasets/${competition.datasetId}`}>
               <Database className="size-4" />
-              View the dataset
+              {t("viewDataset")}
             </Link>
           </Button>
         </aside>
@@ -280,51 +295,48 @@ const LeaderboardPanel = ({
   meId?: string;
 }) => {
   // A closed competition with a hidden split ranks on the private rows.
+  const t = useTranslations("competitions.detail.board");
+  const metricLabel = useMetricLabel();
   const finalBoard = leaderboard?.board === "private";
-  const metric = METRIC_LABELS[competition.metric];
+  const metric = metricLabel(competition.metric);
+  const publicShare = competition.publicSharePercent;
 
   return (
     <section className="space-y-3">
       <h2 className="font-display text-foreground text-lg font-semibold">
-        {finalBoard ? "Final standings (private)" : "Leaderboard"}
+        {finalBoard ? t("final") : t("live")}
       </h2>
       {finalBoard ? (
         <p className="text-foreground-muted text-sm">
-          Ranked on the hidden {100 - competition.publicSharePercent}% of the test rows, using each
-          participant&apos;s best submission on the public board.
+          {t("finalNote", { hidden: 100 - publicShare })}
         </p>
       ) : (
         competition.publicSharePercent < 100 && (
           <p className="text-foreground-muted text-sm">
-            Scored on {competition.publicSharePercent}% of the test rows. The final ranking uses the
-            other {100 - competition.publicSharePercent}%, revealed when the competition closes.
+            {t("liveNote", { share: publicShare, hidden: 100 - publicShare })}
           </p>
         )
       )}
       {!leaderboard || leaderboard.entries.length === 0 ? (
-        <EmptyState
-          hint="Standings appear once submissions have been scored."
-          icon={Trophy}
-          title="No scores yet"
-        />
+        <EmptyState hint={t("emptyHint")} icon={Trophy} title={t("empty")} />
       ) : (
         <div className="border-border bg-card overflow-hidden rounded-lg border">
           <StandingsTable
             entries={leaderboard.entries}
             meId={meId}
-            scoreLabel={`${finalBoard ? "Private" : "Best"} ${metric}`}
+            scoreLabel={finalBoard ? t("privateScore", { metric }) : t("bestScore", { metric })}
           />
         </div>
       )}
       {finalBoard && leaderboard?.publicEntries && leaderboard.publicEntries.length > 0 && (
         <details className="border-border bg-card rounded-lg border">
           <summary className="text-foreground-muted cursor-pointer px-4 py-2.5 text-sm">
-            Public leaderboard at close
+            {t("publicAtClose")}
           </summary>
           <StandingsTable
             entries={leaderboard.publicEntries}
             meId={meId}
-            scoreLabel={`Public ${metric}`}
+            scoreLabel={t("publicScore", { metric })}
           />
         </details>
       )}
@@ -341,27 +353,15 @@ const SubmissionsPanel = ({
   mine?: MySubmissions;
   open: boolean;
 }) => {
+  const t = useTranslations("competitions.detail.submissions");
+  const format = useFormatter();
   if (!joined) {
     return (
-      <EmptyState
-        hint={
-          open
-            ? "Join the competition to submit predictions and appear on the leaderboard."
-            : "You didn't take part in this one."
-        }
-        icon={FileUp}
-        title="No submissions"
-      />
+      <EmptyState hint={open ? t("joinHint") : t("didNotEnter")} icon={FileUp} title={t("none")} />
     );
   }
   if (!mine || mine.submissions.length === 0) {
-    return (
-      <EmptyState
-        hint="Upload a predictions CSV from the panel on the right."
-        icon={FileUp}
-        title="No submissions yet"
-      />
-    );
+    return <EmptyState hint={t("uploadHint")} icon={FileUp} title={t("noneYet")} />;
   }
   return (
     <ul className="border-border bg-card divide-border divide-y overflow-hidden rounded-lg border">
@@ -374,7 +374,7 @@ const SubmissionsPanel = ({
             <span className="text-foreground block truncate">{submission.fileName}</span>
             {submission.submittedAt && (
               <span className="text-foreground-muted text-xs">
-                {dateTime.format(new Date(submission.submittedAt))}
+                {format.dateTime(new Date(submission.submittedAt), DATE_TIME)}
               </span>
             )}
           </span>
@@ -384,17 +384,17 @@ const SubmissionsPanel = ({
                 {submission.privateScore !== null &&
                 submission.privateScore !== submission.score ? (
                   <>
-                    <span className="text-foreground-muted text-xs">public </span>
-                    {submission.score}
-                    <span className="text-foreground-muted text-xs"> · private </span>
-                    {submission.privateScore}
+                    <span className="text-foreground-muted text-xs">{t("public")} </span>
+                    {formatScore(format, submission.score)}
+                    <span className="text-foreground-muted text-xs"> · {t("private")} </span>
+                    {formatScore(format, submission.privateScore)}
                   </>
                 ) : (
-                  submission.score
+                  formatScore(format, submission.score)
                 )}
               </span>
             )}
-            {submissionBadge(submission.status)}
+            <SubmissionBadge status={submission.status} />
           </span>
         </li>
       ))}
@@ -403,56 +403,57 @@ const SubmissionsPanel = ({
 };
 
 const RulesPanel = ({ competition }: { competition: Competition }) => {
+  const t = useTranslations("competitions.detail.rules");
+  const format = useFormatter();
+  const metricLabel = useMetricLabel();
   const higher = METRIC_HIGHER_IS_BETTER[competition.metric];
   const perDay = competition.maxSubmissionsPerDay;
+  const share = competition.publicSharePercent;
   return (
     <div className="space-y-6">
       <PropertyList
         items={[
           {
-            label: "Metric",
-            value: `${METRIC_LABELS[competition.metric]} (${higher ? "higher" : "lower"} is better)`,
+            label: t("metric"),
+            value: t("metricValue", {
+              metric: metricLabel(competition.metric),
+              higher: String(higher),
+            }),
+          },
+          { label: t("submissions"), value: t("submissionsValue", { perDay }) },
+          {
+            label: t("leaderboard"),
+            value: share < 100 ? t("splitBoard", { share, hidden: 100 - share }) : t("fullBoard"),
           },
           {
-            label: "Submissions",
-            value: `${perDay} per day, reset at midnight UTC. CSV files up to 20 MB.`,
-          },
-          {
-            label: "Leaderboard",
-            value:
-              competition.publicSharePercent < 100
-                ? `Live board scores ${competition.publicSharePercent}% of the test rows; the final ranking uses the other ${100 - competition.publicSharePercent}%.`
-                : "Scored on all test rows.",
-          },
-          {
-            label: "Opens",
+            label: t("opens"),
             value: competition.startsAt
-              ? dateTime.format(new Date(competition.startsAt))
-              : "Open now",
+              ? format.dateTime(new Date(competition.startsAt), DATE_TIME)
+              : t("openNow"),
           },
           {
-            label: "Closes",
+            label: t("closes"),
             value: competition.endsAt
-              ? dateTime.format(new Date(competition.endsAt))
-              : "No end date",
+              ? format.dateTime(new Date(competition.endsAt), DATE_TIME)
+              : t("noEndDate"),
           },
           {
-            label: "Rewards",
+            label: t("rewards"),
             value:
               competition.tokenRewardTotal > 0
-                ? `${competition.tokenRewardTotal.toLocaleString()} tokens shared by the top ${competition.tokenRewardPlacements}`
-                : "Kudos only",
+                ? t("rewardsValue", {
+                    tokens: competition.tokenRewardTotal,
+                    places: competition.tokenRewardPlacements,
+                  })
+                : t("kudosOnly"),
           },
           {
-            label: "Who can enter",
-            value: competition.orgId ? "Members of the hosting organisation" : "Everyone",
+            label: t("whoCanEnter"),
+            value: competition.orgId ? t("orgMembers") : t("everyone"),
           },
         ]}
       />
-      <p className="text-foreground-muted text-sm">
-        Ties go to whoever submitted first. Your best public score picks the submission that counts
-        for the final ranking.
-      </p>
+      <p className="text-foreground-muted text-sm">{t("ties")}</p>
     </div>
   );
 };
@@ -469,6 +470,8 @@ const ActionCard = ({
   mine?: MySubmissions;
   now: number;
 }) => {
+  const t = useTranslations("competitions.detail.action");
+  const formatDuration = useFormatDuration();
   const phase = competitionPhase(competition, now);
   const isOpen = competition.status === "open";
   const join = useJoinCompetition(competition.id);
@@ -491,24 +494,28 @@ const ActionCard = ({
     // Client-side mirrors of the server's rules — the server re-checks all of
     // it, but a 30MB PDF should never leave the browser.
     if (file.size <= 0 || file.size > SUBMISSION_MAX_BYTES) {
-      setUploadError("Submissions are CSV files up to 20 MB.");
+      setUploadError(t("tooBig"));
       return;
     }
     setSending(true);
     setUploadError(null);
     try {
-      const t = await ticket.mutateAsync({
+      const upload = await ticket.mutateAsync({
         fileName: file.name,
         contentType: "text/csv",
         sizeBytes: file.size,
       });
-      await putSubmissionToTicket(t, file);
-      await complete.mutateAsync({ submissionId: t.submissionId });
+      await putSubmissionToTicket(upload, file);
+      await complete.mutateAsync({ submissionId: upload.submissionId });
     } catch (error) {
       // Gateway failures already toasted from their hooks (ApiError); the
       // storage hop is the one failure only this layer can name.
       if (!(error instanceof ApiError)) {
-        setUploadError(error instanceof Error ? error.message : "Submission failed — try again.");
+        setUploadError(
+          error instanceof UploadError
+            ? t(`upload.${error.code}`, { status: error.status ?? 0 })
+            : t("failed"),
+        );
       }
     } finally {
       setSending(false);
@@ -524,51 +531,44 @@ const ActionCard = ({
     <div className="border-border bg-card space-y-5 rounded-lg border p-5">
       <div>
         <p className="text-foreground-muted text-xs">
-          {phase === "upcoming" ? "Opens in" : phase === "live" ? "Time left" : "Status"}
+          {phase === "upcoming" ? t("opensIn") : phase === "live" ? t("timeLeft") : t("status")}
         </p>
         <p className="text-foreground mt-1 font-mono text-2xl font-bold">
           {clockTarget
             ? formatDuration(new Date(clockTarget).getTime() - now)
             : phase === "live"
-              ? "No end date"
-              : "Closed"}
+              ? t("noEndDate")
+              : t("closed")}
         </p>
       </div>
 
       <div className="border-border border-t pt-4">
-        <p className="text-foreground-muted text-xs">Prize</p>
+        <p className="text-foreground-muted text-xs">{t("prize")}</p>
         <p className="text-foreground mt-1 text-sm font-medium">
-          {competition.tokenRewardTotal > 0 ? (
-            <>
-              <span className="font-mono">{competition.tokenRewardTotal.toLocaleString()}</span>{" "}
-              tokens · top {competition.tokenRewardPlacements}
-            </>
-          ) : (
-            "Kudos"
-          )}
+          {competition.tokenRewardTotal > 0
+            ? t.rich("prizeValue", {
+                tokens: competition.tokenRewardTotal,
+                places: competition.tokenRewardPlacements,
+                n: (chunks) => <span className="font-mono">{chunks}</span>,
+              })
+            : t("kudos")}
         </p>
       </div>
 
       <div className="border-border space-y-3 border-t pt-4">
         {!isOpen ? (
           <p className="text-foreground-muted text-sm">
-            {joined
-              ? "This competition has closed. Your final place is on the leaderboard."
-              : "This competition has closed. The final standings stay on display."}
+            {joined ? t("closedJoined") : t("closedNotJoined")}
           </p>
         ) : !joined ? (
           <>
             <Button className="w-full" disabled={join.isPending} onClick={() => join.mutate()}>
-              {join.isPending ? "Joining…" : "Join competition"}
+              {join.isPending ? t("joining") : t("join")}
             </Button>
-            <p className="text-foreground-muted text-xs">
-              Free to join. You can look at the dataset first.
-            </p>
+            <p className="text-foreground-muted text-xs">{t("joinNote")}</p>
           </>
         ) : atDayCap ? (
-          <p className="text-foreground-muted text-sm">
-            You&apos;ve used all {perDay} submissions for today. The count resets at midnight UTC.
-          </p>
+          <p className="text-foreground-muted text-sm">{t("dayCap", { perDay })}</p>
         ) : (
           <>
             <label
@@ -578,10 +578,8 @@ const ActionCard = ({
               )}
             >
               <FileUp aria-hidden className="text-foreground-muted size-5" />
-              <span className="text-foreground font-medium">
-                {file ? file.name : "Choose a predictions CSV"}
-              </span>
-              <span className="text-foreground-muted text-xs">CSV · up to 20 MB</span>
+              <span className="text-foreground font-medium">{file ? file.name : t("choose")}</span>
+              <span className="text-foreground-muted text-xs">{t("fileHint")}</span>
               <input
                 accept=".csv,text/csv"
                 className="sr-only"
@@ -596,17 +594,15 @@ const ActionCard = ({
               disabled={sending || !file}
               onClick={() => void submitFile()}
             >
-              {sending ? "Uploading…" : "Submit predictions"}
+              {sending ? t("uploading") : t("submit")}
             </Button>
           </>
         )}
         {isOpen && joined && (
           <div className="space-y-1.5">
             <div className="text-foreground-muted flex justify-between text-xs">
-              <span>Used today</span>
-              <span className="font-mono">
-                {todayCount}/{perDay}
-              </span>
+              <span>{t("usedToday")}</span>
+              <span className="font-mono">{t("usedCount", { used: todayCount, perDay })}</span>
             </div>
             <ProgressBar value={Math.min(100, (todayCount / perDay) * 100)} />
           </div>
@@ -619,8 +615,7 @@ const ActionCard = ({
         {isOpen && joined && (
           <p className="text-foreground-muted flex items-start gap-1.5 text-xs">
             <Clock aria-hidden className="mt-0.5 size-3 shrink-0" />
-            Scores appear when the scoring run finishes. Submitted work keeps its place in the
-            queue.
+            {t("scoresNote")}
           </p>
         )}
       </div>

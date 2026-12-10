@@ -1,0 +1,4000 @@
+{
+  "shell": {
+    "search": "Pesquisar",
+    "searchPlaceholder": "Pesquisar…",
+    "searchShortcut": "Pesquisar (/)",
+    "soon": "Em breve",
+    "soonLabel": "{label} (em breve)",
+    "expandSidebar": "Expandir barra lateral",
+    "collapseSidebar": "Recolher barra lateral",
+    "openNavigation": "Abrir navegação",
+    "navigation": "Navegação",
+    "mainNavigation": "Navegação principal",
+    "main": "Principal",
+    "primary": "Principal",
+    "home": "Início do Datarango",
+    "productHome": "Datarango {product}, início",
+    "organization": "Organização",
+    "switchOrganization": "Trocar de organização, atual: {name}",
+    "organizations": "Organizações"
+  },
+  "userMenu": {
+    "settings": "Configurações",
+    "theme": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema",
+    "language": "Idioma",
+    "signOut": "Sair",
+    "signingOut": "Saindo…",
+    "accountMenu": "Menu da conta de {name}"
+  },
+  "commandPalette": {
+    "title": "Paleta de comandos",
+    "description": "Vá para uma página ou execute um comando",
+    "placeholder": "Pesquisar ou ir para…",
+    "noMatches": "Nenhum resultado.",
+    "search": "Pesquisar",
+    "searchFor": "Pesquisar <b>“{query}”</b>",
+    "goTo": "Ir para"
+  },
+  "nav": {
+    "home": "Início",
+    "learn": "Aprender",
+    "myCourses": "Meus cursos",
+    "favorites": "Favoritos",
+    "certificates": "Certificados",
+    "practice": "Praticar",
+    "notebooks": "Notebooks",
+    "quizzes": "Questionários",
+    "datasets": "Conjuntos de dados",
+    "explore": "Explorar",
+    "competitions": "Competições",
+    "leaderboard": "Classificação",
+    "rewards": "Recompensas",
+    "tokens": "Tokens",
+    "badges": "Medalhas",
+    "notifications": "Notificações",
+    "settings": "Configurações",
+    "dashboard": "Painel",
+    "content": "Conteúdo",
+    "courses": "Cursos",
+    "mediaLibrary": "Biblioteca de mídia",
+    "reviewStatus": "Status da revisão",
+    "grading": "Avaliação",
+    "discussions": "Discussões",
+    "people": "Pessoas",
+    "members": "Membros",
+    "roles": "Funções",
+    "accessPolicies": "Políticas de acesso",
+    "learning": "Aprendizagem",
+    "assignments": "Atribuições",
+    "reports": "Relatórios",
+    "billing": "Faturamento",
+    "organization": "Organização",
+    "aiProviders": "Provedores de IA",
+    "overview": "Visão geral",
+    "learners": "Alunos",
+    "organizationAdmins": "Administradores de organização",
+    "creators": "Criadores",
+    "staff": "Equipe",
+    "organizations": "Organizações",
+    "moderationQueue": "Fila de moderação",
+    "rewardRules": "Regras de recompensa",
+    "billingOperations": "Operações de faturamento",
+    "system": "Sistema",
+    "broadcasts": "Comunicados",
+    "security": "Segurança",
+    "auditLog": "Registro de auditoria",
+    "featureFlags": "Sinalizadores de recursos",
+    "rolesPermissions": "Funções e permissões",
+    "profile": "Perfil",
+    "signInSessions": "Login e sessões"
+  },
+  "invite": {
+    "back": "Voltar",
+    "roles": {
+      "owner": "Proprietário",
+      "admin": "Administrador",
+      "member": "Membro",
+      "learner": "Aluno",
+      "instructor": "Instrutor",
+      "creator": "Criador",
+      "manager": "Gestor",
+      "viewer": "Leitor"
+    },
+    "errors": {
+      "unreachable": "Não foi possível contactar a Datarango. Verifique a sua ligação e tente novamente.",
+      "join": "Não foi possível adicioná-lo. Tente novamente.",
+      "send": "Não foi possível enviar um código. Tente novamente.",
+      "generic": "Não funcionou. Tente novamente.",
+      "badCode": "Esse código está incorreto ou expirou."
+    },
+    "invalid": {
+      "title": "Este convite não pode ser usado",
+      "usedAskNamed": "Expirou ou já foi usado. Peça a {name} que envie um novo.",
+      "usedAsk": "Expirou ou já foi usado. Peça a quem o convidou que envie um novo.",
+      "badLink": "O link está errado, expirou ou foi retirado. Peça um novo convite."
+    },
+    "code": {
+      "title": "Verifique o seu e-mail",
+      "sent": "Enviámos um código de 6 dígitos para <b>{email}</b>. É válido durante {minutes, plural, one {# minuto} other {# minutos}}.",
+      "checking": "A verificar…",
+      "continue": "Continuar",
+      "notReceived": "Não o recebeu? Verifique o spam, ou",
+      "resendIn": "reenviar em {seconds}s",
+      "resend": "envie um novo código"
+    },
+    "name": {
+      "title": "É novo na Datarango",
+      "body": "Como deve {org} chamá-lo? Vamos criar a sua conta com {email}.",
+      "label": "Nome completo",
+      "placeholder": "Ada Lovelace",
+      "creating": "A criar a sua conta…",
+      "submit": "Criar conta e aderir a {org}"
+    },
+    "mfa": {
+      "title": "Autenticação de dois fatores",
+      "recoveryBody": "Introduza um dos códigos de recuperação que guardou quando configurou a autenticação de dois fatores.",
+      "appBody": "A sua conta tem a autenticação de dois fatores ativa. Introduza o código de 6 dígitos da sua aplicação de autenticação.",
+      "recoveryLabel": "Código de recuperação",
+      "verifying": "A verificar…",
+      "submit": "Verificar e aderir",
+      "useApp": "Usar a aplicação de autenticação",
+      "useRecovery": "Usar um código de recuperação"
+    },
+    "details": {
+      "invitedBy": "{name} convidou-o para aderir a",
+      "invited": "Está convidado a aderir a",
+      "forUntil": "Para <b>{email}</b> · válido até {date}",
+      "otherAccountTitle": "Sessão iniciada com outro e-mail",
+      "otherAccountBody": "Tem sessão iniciada como {current}. Este convite é para {email}.",
+      "otherAccountBodyUnknown": "Tem sessão iniciada com outra conta. Este convite é para {email}.",
+      "switch": "Terminar sessão e continuar",
+      "policyTitle": "Política de {org}",
+      "policyLink": "Ler a política completa",
+      "policyAccept": "Li e aceito esta política",
+      "joining": "A aderir…",
+      "join": "Aderir a {org}",
+      "sending": "A enviar um código…",
+      "accept": "Aceitar convite",
+      "codeNote": "Vamos enviar um código de 6 dígitos para {email} para confirmar que é você. Não precisa de palavra-passe.",
+      "passwordInstead": "Prefere usar a sua palavra-passe?",
+      "signIn": "Iniciar sessão"
+    },
+    "done": {
+      "title": "Aderiu a {org}",
+      "role": "A sua função: {role}.",
+      "passwordTitle": "Definir uma palavra-passe (opcional)",
+      "passwordBody": "Para iniciar sessão da próxima vez. Pode ignorar este passo e adicionar uma mais tarde.",
+      "passwordPlaceholder": "Pelo menos 8 caracteres",
+      "passwordTooShort": "Use pelo menos 8 caracteres.",
+      "saveFailed": "Não foi possível guardar. Tente novamente.",
+      "saving": "A guardar…",
+      "save": "Guardar palavra-passe",
+      "skip": "Ignorar por agora",
+      "saved": "Palavra-passe guardada."
+    }
+  },
+  "unpublishCourse": {
+    "title": "Despublicar {title}?",
+    "titleForce": "Forçar a despublicação de {title}?",
+    "description": "Volta a rascunho e desaparece do catálogo. O autor pode editá-lo e publicá-lo novamente.",
+    "descriptionOrganization": "Volta a rascunho e desaparece do catálogo e dos seus membros. O autor pode editá-lo e publicá-lo novamente.",
+    "checking": "A verificar quem o está a fazer…",
+    "nobodyActive": "Ninguém está a meio deste curso.",
+    "completed": "{count, plural, one {# pessoa concluiu-o} other {# pessoas concluíram-no}}; mantêm os certificados, mas deixam de poder abrir o curso.",
+    "active": "{count, plural, one {# pessoa está} other {# pessoas estão}} a meio deste curso.",
+    "activeCreator": "Pode despublicá-lo quando ninguém o estiver a fazer.",
+    "activeForced": "Perdem o acesso de imediato, e o progresso fica guardado caso volte a ser publicado.",
+    "forceConfirm": "Retirá-lo mesmo assim a {count, plural, one {# pessoa} other {# pessoas}}",
+    "reason": "Motivo",
+    "reasonPlaceholderStaff": "O que está errado e o que o criador tem de corrigir",
+    "reasonPlaceholder": "Porque está a ser retirado. O autor é informado.",
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "pending": "A despublicar…",
+    "confirm": "Despublicar",
+    "confirmForce": "Forçar despublicação"
+  },
+  "signIn": {
+    "email": "E-mail",
+    "emailPlaceholder": "voce@exemplo.com",
+    "yourOrganization": "a sua organização",
+    "ssoUses": "{org} usa início de sessão único",
+    "ssoContinue": "Continuar com {org}",
+    "back": "Voltar",
+    "passwordInstead": "Iniciar sessão com palavra-passe",
+    "checking": "A verificar…",
+    "continue": "Continuar",
+    "differentEmail": "Usar outro e-mail",
+    "or": "ou",
+    "password": "Palavra-passe",
+    "forgotPassword": "Esqueceu-se da palavra-passe?",
+    "signingIn": "A iniciar sessão…",
+    "submit": "Iniciar sessão",
+    "mfa": {
+      "title": "Autenticação de dois fatores",
+      "recoveryBody": "Introduza um dos códigos de recuperação que guardou quando configurou a autenticação de dois fatores.",
+      "appBody": "Introduza o código de 6 dígitos da sua aplicação de autenticação.",
+      "recoveryLabel": "Código de recuperação",
+      "verifying": "A verificar…",
+      "verify": "Verificar",
+      "useApp": "Usar a aplicação de autenticação",
+      "useRecovery": "Usar um código de recuperação"
+    },
+    "errors": {
+      "unknown": "O início de sessão não foi concluído. Tente novamente.",
+      "generic": "Algo correu mal. Tente novamente.",
+      "unreachable": "Não foi possível contactar a Datarango. Verifique a sua ligação e tente novamente.",
+      "badCode": "Esse código está incorreto ou expirou.",
+      "sso_email_required": "Introduza primeiro o seu endereço de e-mail.",
+      "sso_unavailable": "O início de sessão único não está disponível para essa organização.",
+      "sso_idp_unreachable": "Não foi possível contactar o fornecedor de identidade da sua organização. Tente novamente daqui a pouco.",
+      "sso_state_missing": "Esse início de sessão não começou aqui, ou expirou. Tente novamente.",
+      "sso_idp_denied": "O seu fornecedor de identidade recusou o início de sessão.",
+      "sso_state_mismatch": "Não foi possível verificar esse início de sessão. Comece de novo.",
+      "sso_expired": "Esse início de sessão demorou demasiado. Tente novamente.",
+      "sso_token_exchange_failed": "Não foi possível concluir o início de sessão com o seu fornecedor de identidade.",
+      "sso_token_invalid": "Não foi possível verificar a resposta do seu fornecedor de identidade.",
+      "sso_no_email": "O seu fornecedor de identidade não partilhou um endereço de e-mail connosco.",
+      "sso_domain_mismatch": "O domínio de e-mail dessa conta não está verificado para a organização em que iniciou sessão.",
+      "org_suspended": "O acesso da sua organização à Datarango está suspenso. Contacte o administrador da sua organização.",
+      "missing_flow_state": "Esse início de sessão expirou. Inicie sessão novamente.",
+      "invalid_flow_state": "Esse início de sessão expirou. Inicie sessão novamente.",
+      "state_mismatch": "Não foi possível verificar esse início de sessão. Inicie sessão novamente.",
+      "token_exchange_failed": "Não foi possível concluir o seu início de sessão. Tente novamente."
+    },
+    "continueWith": "Continuar com {provider}"
+  },
+  "editor": {
+    "placeholder": "Comece a escrever aqui…",
+    "heading": "Título",
+    "table": "Tabela",
+    "insertTableHint": "Inserir tabela (clique com o botão direito numa tabela para ver opções)",
+    "blockquote": "Citação",
+    "bold": "Negrito",
+    "bulletList": "Lista com marcadores",
+    "clearFormatting": "Limpar formatação",
+    "columnLeft": "Coluna à esquerda",
+    "columnRight": "Coluna à direita",
+    "deleteBelow": "Eliminar linha",
+    "deleteColumn": "Eliminar coluna",
+    "deleteRow": "Eliminar linha",
+    "deleteTable": "Eliminar tabela",
+    "heading1": "Título 1",
+    "heading2": "Título 2",
+    "heading3": "Título 3",
+    "heading4": "Título 4",
+    "heading5": "Título 5",
+    "heading6": "Título 6",
+    "highlight": "Realçar",
+    "image": "Imagem",
+    "link": "Ligação",
+    "insertColumnAfter": "Inserir coluna depois",
+    "insertColumnBefore": "Inserir coluna antes",
+    "insertRowAbove": "Inserir linha acima",
+    "insertRowBelow": "Inserir linha abaixo",
+    "italic": "Itálico",
+    "orderedList": "Lista numerada",
+    "paragraph": "Parágrafo",
+    "redo": "Refazer",
+    "rowAbove": "Linha acima",
+    "rowBelow": "Linha abaixo",
+    "strikethrough": "Rasurado",
+    "subscript": "Inferior à linha",
+    "superscript": "Superior à linha",
+    "textAlignCenter": "Centrar",
+    "textAlignJustify": "Justificar",
+    "textAlignLeft": "Alinhar à esquerda",
+    "textAlignRight": "Alinhar à direita",
+    "underline": "Sublinhado",
+    "undo": "Anular"
+  },
+  "listToolbar": {
+    "search": "Pesquisar…",
+    "clearFilter": "Limpar {filter}",
+    "sortBy": "Ordenar por",
+    "sort": "Ordenar:",
+    "view": "Vista",
+    "gridView": "Vista em grelha",
+    "listView": "Vista em lista",
+    "filters": "Filtros",
+    "filtersCount": "Filtros ({count})",
+    "filtersDescription": "Restringir a lista",
+    "removeFilter": "Remover {filter}: {value}",
+    "clearAll": "Limpar tudo",
+    "showResults": "Mostrar resultados"
+  },
+  "pagination": {
+    "label": "Paginação",
+    "range": "{from}–{to} de {total}",
+    "rowsPerPage": "Linhas por página",
+    "perPage": "{size} por página",
+    "page": "Página {page} de {totalPages}",
+    "previous": "Página anterior",
+    "next": "Página seguinte",
+    "nouns": {
+      "broadcast": "{count, plural, one {difusão} other {difusões}}",
+      "competition": "{count, plural, one {competição} other {competições}}",
+      "course": "{count, plural, one {curso} other {cursos}}",
+      "creator": "{count, plural, one {criador} other {criadores}}",
+      "dataset": "{count, plural, one {conjunto de dados} other {conjuntos de dados}}",
+      "organization": "{count, plural, one {organização} other {organizações}}",
+      "quiz": "{count, plural, one {quiz} other {quizzes}}",
+      "rule": "{count, plural, one {regra} other {regras}}",
+      "subscription": "{count, plural, one {subscrição} other {subscrições}}",
+      "user": "{count, plural, one {utilizador} other {utilizadores}}"
+    }
+  },
+  "price": {
+    "free": "Grátis",
+    "includedPro": "Incluído no Pro",
+    "includedOrganization": "Incluído com a sua organização",
+    "was": "antes",
+    "or": "ou",
+    "tokens": "{count, plural, one {# token} other {# tokens}}"
+  },
+  "orgName": {
+    "savedAs": "Será guardado como “{name}”.",
+    "checking": "A verificar o nome…",
+    "available": "Disponível.",
+    "length": "O nome tem de ter entre {min} e {max} caracteres.",
+    "taken": "Já existe uma organização com este nome."
+  },
+  "theme": {
+    "switchToLight": "Mudar para o tema claro",
+    "switchToDark": "Mudar para o tema escuro",
+    "lightTheme": "Tema claro",
+    "darkTheme": "Tema escuro",
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "common": {
+    "close": "Fechar",
+    "more": "mais {count}",
+    "noResults": "Sem resultados",
+    "noResultsBody": "Nada corresponde aos filtros atuais. Experimente limpá-los ou pesquisar algo mais abrangente.",
+    "noResultsFound": "Nenhum resultado encontrado.",
+    "nothingYet": "Ainda não há nada aqui.",
+    "refreshWidget": "Atualizar widget",
+    "removeWidget": "Remover widget",
+    "loading": "A carregar…",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "noItems": "Sem itens",
+    "showMoreBreadcrumbs": "Mostrar mais níveis",
+    "breadcrumb": "Navegação estrutural",
+    "empty": "Vazio",
+    "select": "Selecionar…",
+    "selectValues": "Selecionar valores…",
+    "search": "Pesquisar…"
+  },
+  "input": {
+    "hidePassword": "Ocultar palavra-passe",
+    "showPassword": "Mostrar palavra-passe",
+    "strength": {
+      "weak": "Fraca",
+      "fair": "Razoável",
+      "strong": "Forte"
+    }
+  },
+  "calendar": {
+    "previousMonth": "Mês anterior",
+    "nextMonth": "Mês seguinte",
+    "pickDate": "Escolher uma data"
+  },
+  "countrySelect": {
+    "placeholder": "Selecionar um país",
+    "searchLabel": "Pesquisar países",
+    "searchPlaceholder": "Pesquisar por nome ou código…",
+    "noMatch": "Nenhum país corresponde."
+  },
+  "phoneInput": {
+    "placeholder": "Número de telefone",
+    "length": "O número de telefone tem de ter entre {min} e {max} dígitos."
+  },
+  "checkoutReturn": {
+    "checkingTitle": "A verificar o seu pagamento…",
+    "checkingBody": "Demora um momento. Mantenha esta página aberta.",
+    "processingTitle": "O seu pagamento ainda está a ser processado",
+    "processingBody": "A Paystack ainda não o confirmou. Normalmente demora alguns segundos; não será cobrado duas vezes.",
+    "declinedTitle": "O pagamento não foi concluído",
+    "declinedBody": "Nada foi cobrado. Pode tentar novamente.",
+    "unknownTitle": "Não encontrámos esse pagamento",
+    "unknownBody": "O link pode estar incompleto. Se foi cobrado, contacte o suporte com o seu recibo.",
+    "checking": "A verificar…",
+    "checkAgain": "Verificar novamente"
+  },
+  "loader": {
+    "verbLine": "{verb}…",
+    "verbs": "A obter|A montar|A compilar|A otimizar|A finalizar|A inicializar|A calibrar|A sincronizar|A processar|A analisar|A gerar|A renderizar|A verificar|A indexar|A infundir"
+  },
+  "authAside": {
+    "home": "Início da Datarango",
+    "quoted": "“{text}”",
+    "learner": {
+      "kicker": "Datarango",
+      "headline": "Aprenda competências de dados praticando.",
+      "point1": "Cursos com exercícios práticos em notebook",
+      "point2": "Certificados que qualquer pessoa pode verificar",
+      "point3": "Competições com conjuntos de dados reais"
+    },
+    "creator": {
+      "kicker": "Datarango Studio",
+      "headline": "Crie cursos que as pessoas terminam.",
+      "point1": "Um editor passo a passo que guarda à medida que avança",
+      "point2": "Exercícios em notebook corrigidos automaticamente",
+      "point3": "Revisto antes de ser publicado"
+    },
+    "org": {
+      "kicker": "Datarango para equipas",
+      "headline": "Forme a sua equipa com trabalho real de dados.",
+      "point1": "Atribua cursos e acompanhe o progresso",
+      "point2": "Início de sessão único com o seu fornecedor de identidade",
+      "point3": "Lugares e faturas num só lugar"
+    },
+    "admin": {
+      "kicker": "Datarango Admin",
+      "headline": "Operações da plataforma.",
+      "point1": "Apenas para a equipa da plataforma",
+      "point2": "Utilizadores, organizações e moderação",
+      "point3": "Início de sessão sem palavra-passe com Trustaige"
+    }
+  },
+  "forum": {
+    "instructor": "Instrutor",
+    "moderatedBy": "por {who}",
+    "lockedByStaff": "Bloqueado pela equipa",
+    "reasonLine": "Motivo: {reason}",
+    "moderationState": {
+      "hidden": "Oculto",
+      "removed": "Removido",
+      "deleted": "Eliminado pelo autor",
+      "visible": "Reposto"
+    },
+    "moderatorRole": {
+      "creator": "o instrutor",
+      "organization": "a organização",
+      "staff": "a equipa Datarango"
+    },
+    "visibility": {
+      "hidden": "Oculto",
+      "removed": "Removido",
+      "deleted": "Eliminado",
+      "visible": "Visível"
+    },
+    "mention": "Mencionar alguém",
+    "mentionHint": "Escreva @ para mencionar alguém desta discussão.",
+    "reason": "Motivo",
+    "reasonOptional": "Motivo (opcional)",
+    "reasonPlaceholder": "A pessoa afetada vai ver isto.",
+    "reasonMin": "Pelo menos {min} caracteres.",
+    "cancel": "Cancelar",
+    "working": "A processar…",
+    "save": "Guardar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "toast": {
+      "threadPosted": "Tópico publicado",
+      "saved": "Guardado",
+      "deleted": "Eliminado",
+      "done": "Feito",
+      "restrictionApplied": "Restrição aplicada",
+      "restrictionLifted": "Restrição levantada"
+    },
+    "enrolledOnlyTitle": "A discussão é para alunos inscritos",
+    "enrolledOnlyHint": "Inscreva-se neste curso para ler e participar na discussão.",
+    "loadFailed": "Não foi possível carregar a discussão",
+    "tryAgainShortly": "Tente novamente daqui a pouco.",
+    "search": "Pesquisar discussões",
+    "sortActive": "Atividade recente",
+    "sortNew": "Mais recentes",
+    "newThread": "Novo tópico",
+    "filterThreads": "Filtrar tópicos",
+    "filters": {
+      "all": "Todos",
+      "following": "A seguir",
+      "mine": "Os meus",
+      "unanswered": "Sem resposta",
+      "hidden": "Ocultos"
+    },
+    "tags": "Etiquetas",
+    "noThreads": "Ainda não há tópicos",
+    "nothingMatches": "Nada corresponde",
+    "noThreadsHint": "Faça uma pergunta ou inicie uma conversa sobre o curso.",
+    "tabs": {
+      "threads": "Tópicos",
+      "restrictions": "Restrições",
+      "followers": "Seguidores"
+    },
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "page": "Página {page} de {pages}",
+    "earlier": "Anteriores",
+    "later": "Posteriores",
+    "banned": "Foi banido de publicar nesta discussão. Ainda a pode ler.",
+    "suspendedUntil": "Não pode publicar nesta discussão até {until}.",
+    "pinned": "Fixado",
+    "locked": "Bloqueado",
+    "hidden": "Oculto",
+    "active": "ativo {when}",
+    "followingTag": "a seguir",
+    "newThreadDescription": "Todos no curso o podem ler. Será notificado das respostas.",
+    "title": "Título",
+    "titlePlaceholder": "Sobre o que é?",
+    "message": "Mensagem",
+    "tagsLabel": "Etiquetas (opcional, até {max})",
+    "tagsPlaceholder": "pergunta, modulo-2",
+    "posting": "A publicar…",
+    "postThread": "Publicar tópico",
+    "allThreads": "Todos os tópicos",
+    "threadMissing": "Este tópico não está disponível",
+    "threadLoadFailed": "Não foi possível carregar o tópico",
+    "threadMissingHint": "Pode ter sido ocultado ou removido.",
+    "replies": "Respostas",
+    "replyCount": "{count, plural, one {# resposta} other {# respostas}}",
+    "edited": "editado",
+    "unfollow": "Deixar de seguir",
+    "follow": "Seguir",
+    "followerCount": "{count, plural, one {# seguidor} other {# seguidores}}",
+    "replyingTo": "Em resposta a {name}",
+    "deletedByAuthor": "Eliminado pelo autor.",
+    "removedByModerator": "Removido por um moderador.",
+    "reply": "Responder",
+    "threadLocked": "Este tópico está bloqueado. Não há novas respostas.",
+    "replyPlaceholder": "Escreva uma resposta",
+    "threadActions": "Ações para este tópico",
+    "postActions": "Ações para esta mensagem",
+    "moderate": "Moderar",
+    "suspendMenu": "Suspender publicações…",
+    "banMenu": "Banir da discussão…",
+    "actions": {
+      "hide": {
+        "label": "Ocultar",
+        "title": "Ocultar isto?",
+        "description": "Só os moderadores e o autor o vão ver. O autor é informado do motivo."
+      },
+      "unhide": {
+        "label": "Mostrar",
+        "title": "Mostrar novamente?",
+        "description": "Todos no curso o vão ver novamente."
+      },
+      "remove": {
+        "label": "Remover",
+        "title": "Remover isto?",
+        "description": "O texto é retirado para todos exceto os moderadores. O autor é informado do motivo."
+      },
+      "restore": {
+        "label": "Repor",
+        "title": "Repor isto?",
+        "description": "O texto volta a ser mostrado."
+      },
+      "pin": {
+        "label": "Fixar",
+        "title": "Fixar este tópico?",
+        "description": "Fica no topo da lista."
+      },
+      "unpin": {
+        "label": "Desafixar",
+        "title": "Desafixar este tópico?",
+        "description": "Volta ao seu lugar na lista."
+      },
+      "lock": {
+        "label": "Bloquear",
+        "title": "Bloquear este tópico?",
+        "description": "Ninguém pode responder até ser desbloqueado. O autor é informado do motivo."
+      },
+      "unlock": {
+        "label": "Desbloquear",
+        "title": "Desbloquear este tópico?",
+        "description": "As respostas voltam a estar abertas."
+      }
+    },
+    "suspendTitle": "Suspender {name}?",
+    "banTitle": "Banir {name}?",
+    "suspendDescription": "Ainda pode ler a discussão, mas não pode publicar até a suspensão terminar. É informado do motivo.",
+    "banDescription": "Ainda pode ler a discussão, mas não pode publicar até o banimento ser levantado. É informado do motivo.",
+    "suspend": "Suspender",
+    "ban": "Banir",
+    "for": "Durante",
+    "suspensionLength": "Duração da suspensão",
+    "days": "{count, plural, one {# dia} other {# dias}}",
+    "deleteThreadTitle": "Eliminar o seu tópico?",
+    "deletePostTitle": "Eliminar a sua mensagem?",
+    "deleteThreadDescription": "O texto é retirado. As respostas ficam para a conversa continuar a fazer sentido.",
+    "deletePostDescription": "O texto é retirado para todos.",
+    "noRestrictions": "Sem restrições",
+    "noRestrictionsHint": "As suspensões e banimentos são feitos a partir do menu de uma mensagem e aparecem aqui.",
+    "learner": "Aluno",
+    "bannedBadge": "Banido",
+    "suspendedBadge": "Suspenso",
+    "ended": "terminado",
+    "imposedBy": "Por {name}",
+    "until": "até {date}",
+    "liftedBy": "levantada por {name}",
+    "aModerator": "um moderador",
+    "staffDecision": "decisão da equipa",
+    "lift": "Levantar",
+    "liftTitle": "Levantar esta restrição?",
+    "liftDescription": "Pode voltar a publicar de imediato.",
+    "noFollowers": "Ainda ninguém segue um tópico",
+    "threadCount": "{count, plural, one {# tópico} other {# tópicos}}",
+    "since": "desde {when}",
+    "followersTitle": "A seguir este tópico",
+    "followersDescription": "São notificados de cada nova resposta.",
+    "nobodyYet": "Ainda ninguém.",
+    "dashboard": {
+      "allCourses": "Todos os cursos",
+      "forbidden": "Não pode ver estas discussões",
+      "loadFailed": "Não foi possível carregar as discussões",
+      "overview": "Visão geral",
+      "log": "Registo de moderação",
+      "needsAttention": "Requer atenção",
+      "activeRestrictions": "{count, plural, one {# restrição ativa} other {# restrições ativas}}",
+      "courses": "Cursos",
+      "course": "Curso",
+      "noDiscussions": "Ainda não há discussões",
+      "noDiscussionsHint": "Os tópicos aparecem aqui quando os alunos começarem a conversar.",
+      "participants": "Participantes",
+      "attention": "Atenção",
+      "lastActivity": "Última atividade",
+      "recentThreads": "Tópicos recentes",
+      "nothingYet": "Ainda nada.",
+      "recentModeration": "Moderação recente",
+      "newer": "Mais recentes",
+      "older": "Mais antigos",
+      "noModeration": "Ainda não há moderação",
+      "noModerationHint": "Cada ação e o seu motivo ficam registados aqui."
+    },
+    "log": {
+      "line": "<b>{actor}</b> · {action}: {target}",
+      "aLearner": "um aluno",
+      "aThread": "um tópico",
+      "aPost": "uma mensagem",
+      "byAuthor": "de {name}",
+      "override": "Anulação",
+      "role": {
+        "creator": "Instrutor",
+        "organization": "Organização",
+        "staff": "Equipa"
+      },
+      "action": {
+        "hide": "ocultou",
+        "unhide": "mostrou",
+        "remove": "removeu",
+        "restore": "repôs",
+        "pin": "fixou",
+        "unpin": "desafixou",
+        "lock": "bloqueou",
+        "unlock": "desbloqueou",
+        "kick": "suspendeu",
+        "ban": "baniu",
+        "lift": "levantou uma restrição de"
+      }
+    }
+  },
+  "notebook": {
+    "openFailed": "Não foi possível abrir o notebook",
+    "couldNotOpen": "Não foi possível abrir {path}",
+    "opening": "A abrir {path}…",
+    "runAll": "Executar tudo",
+    "interrupt": "Interromper",
+    "restart": "Reiniciar",
+    "code": "Código",
+    "text": "Texto",
+    "addCode": "Adicionar código",
+    "addText": "Adicionar texto",
+    "runCell": "Executar célula",
+    "doubleClickToWrite": "Clique duas vezes para escrever texto",
+    "codePlaceholder": "Python — Shift+Enter para executar",
+    "markdownPlaceholder": "Markdown — Shift+Enter para mostrar",
+    "makeText": "Converter em célula de texto",
+    "makeCode": "Converter em célula de código",
+    "moveUp": "Mover para cima",
+    "moveDown": "Mover para baixo",
+    "deleteCell": "Eliminar célula",
+    "saveShortcut": "Guardar (Ctrl+S)",
+    "save": {
+      "saved": "Guardado",
+      "dirty": "Não guardado",
+      "saving": "A guardar…",
+      "error": "Falha ao guardar — tentar novamente"
+    },
+    "kernel": {
+      "connecting": "A ligar",
+      "starting": "A iniciar",
+      "idle": "Kernel inativo",
+      "busy": "Kernel ocupado",
+      "restarting": "A reiniciar",
+      "disconnected": "A religar",
+      "dead": "Kernel indisponível"
+    },
+    "kernelConnectFailed": "Não foi possível ligar ao kernel: {error}",
+    "noneOpen": "Nenhum notebook aberto",
+    "noneOpenHint": "Crie um notebook ou abra um a partir do histórico.",
+    "listFailed": "Não foi possível listar os seus ficheiros",
+    "history": "Histórico de notebooks",
+    "refresh": "Atualizar",
+    "historyDescription": "Guardados na sua pasta pessoal — mantidos quando a sessão termina.",
+    "loading": "A carregar…",
+    "noneYet": "Ainda não há notebooks.",
+    "failed": "Não funcionou",
+    "saveName": "Guardar nome",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "rename": "Mudar o nome",
+    "cellOutput": "Resultado da célula"
+  },
+  "auth": {
+    "newHere": "Novo no Datarango?",
+    "createAnAccount": "Criar uma conta",
+    "welcomeBack": "Bem-vindo de volta",
+    "welcomeBackSubtitle": "Inicie sessão para continuar onde parou.",
+    "haveAccount": "Já tem conta?",
+    "signIn": "Iniciar sessão",
+    "genericError": "Algo correu mal. Tente novamente.",
+    "fullName": "Nome completo",
+    "fullNamePlaceholder": "Ada Obi",
+    "email": "E-mail",
+    "emailPlaceholder": "voce@exemplo.com",
+    "password": "Palavra-passe",
+    "backToSignIn": "Voltar ao início de sessão",
+    "continueWith": "Continuar com {provider}",
+    "or": "ou",
+    "org": {
+      "title": "Crie a sua organização",
+      "subtitle": "Crie um espaço para formar a sua equipa em trabalho real com dados.",
+      "name": "Nome da organização",
+      "namePlaceholder": "Acme Academy",
+      "workEmail": "E-mail profissional",
+      "workEmailPlaceholder": "voce@empresa.com",
+      "submit": "Criar organização"
+    },
+    "signup": {
+      "title": "Crie a sua conta",
+      "subtitle": "Comece a aprender grátis — execute o seu primeiro notebook em minutos.",
+      "submitting": "A criar conta…",
+      "submit": "Criar conta"
+    },
+    "forgot": {
+      "sentTitle": "Verifique o seu e-mail",
+      "sentSubtitle": "Se existir uma conta com esse endereço, enviámos uma ligação para redefinir a palavra-passe.",
+      "title": "Redefinir a palavra-passe",
+      "subtitle": "Introduza o e-mail da sua conta e enviamos-lhe uma ligação de redefinição.",
+      "sending": "A enviar…",
+      "submit": "Enviar ligação",
+      "remembered": "Lembrou-se?"
+    },
+    "reset": {
+      "tooShort": "A palavra-passe deve ter pelo menos {min} caracteres.",
+      "mismatch": "As palavras-passe não coincidem.",
+      "expired": "Esta ligação de redefinição é inválida ou expirou.",
+      "invalidTitle": "Ligação inválida",
+      "invalidSubtitle": "Esta ligação de redefinição está incompleta ou mal formada.",
+      "requestNew": "Pedir uma nova ligação",
+      "doneTitle": "Palavra-passe atualizada",
+      "doneSubtitle": "A sua palavra-passe foi alterada. Inicie sessão com a nova palavra-passe.",
+      "title": "Definir nova palavra-passe",
+      "subtitle": "Escolha uma palavra-passe forte que ainda não tenha usado aqui.",
+      "newPassword": "Nova palavra-passe",
+      "confirmPassword": "Confirmar palavra-passe",
+      "submitting": "A atualizar…",
+      "submit": "Definir palavra-passe"
+    },
+    "mfa": {
+      "badCode": "Esse código está incorreto ou expirou.",
+      "title": "Autenticação de dois fatores",
+      "expired": "Esta ligação de verificação expirou. Inicie sessão novamente.",
+      "subtitle": "Introduza o código de 6 dígitos da sua aplicação de autenticação, ou um código de recuperação.",
+      "verifying": "A verificar…",
+      "submit": "Verificar código"
+    },
+    "verify": {
+      "verifying": {
+        "title": "A verificar o seu e-mail",
+        "subtitle": "Um momento enquanto confirmamos o seu endereço.",
+        "short": "A verificar…"
+      },
+      "success": {
+        "title": "E-mail verificado",
+        "subtitle": "O seu endereço de e-mail está confirmado — está tudo pronto."
+      },
+      "error": {
+        "title": "A verificação falhou",
+        "subtitle": "Esta ligação é inválida ou expirou. Pode pedir uma nova a partir da sua conta."
+      },
+      "toDashboard": "Ir para o painel"
+    }
+  },
+  "settings": {
+    "title": "Definições",
+    "subtitle": "Faça a gestão do seu perfil, conta e segurança.",
+    "cancel": "Cancelar",
+    "saving": "A guardar…",
+    "saveChanges": "Guardar alterações",
+    "tabs": {
+      "profile": "Perfil",
+      "account": "Conta",
+      "appearance": "Aparência",
+      "security": "Segurança",
+      "billing": "Faturação",
+      "notifications": "Notificações"
+    },
+    "theme": {
+      "title": "Tema",
+      "body": "Sistema segue a definição clara ou escura do seu dispositivo."
+    },
+    "billing": {
+      "title": "A faturação ainda não está ativa",
+      "body": "Tudo na plataforma é gratuito enquanto a faturação está a ser construída. Não há plano, nem cartão guardado, nem nada para cancelar."
+    },
+    "toast": {
+      "profileSaved": "Perfil guardado",
+      "passwordChanged": "Palavra-passe alterada. Os outros dispositivos terminaram a sessão.",
+      "passwordSet": "Palavra-passe definida",
+      "othersSignedOut": "Os outros dispositivos terminam a sessão dentro de 10 minutos.",
+      "allCaughtUp": "Tudo em dia",
+      "preferencesSaved": "Preferências guardadas"
+    },
+    "mfa": {
+      "startFailed": "Não foi possível iniciar a configuração de dois fatores.",
+      "title": "Autenticação de dois fatores",
+      "onBody": "A autenticação de dois fatores está ativa. É pedido um código da sua aplicação de autenticação ao iniciar sessão.",
+      "offBody": "Adicione um segundo passo ao iniciar sessão com uma aplicação de autenticação.",
+      "enable": "Ativar",
+      "disable": "Desativar",
+      "step1": "1. Leia isto com a sua aplicação de autenticação",
+      "qrLabel": "Código QR para a sua aplicação de autenticação",
+      "cantScan": "Não consegue ler? Introduza antes esta chave:",
+      "step2": "2. Introduza o código de 6 dígitos apresentado",
+      "confirming": "A confirmar…",
+      "confirm": "Confirmar e ativar",
+      "codesTitle": "Guarde os seus códigos de recuperação",
+      "codesBody": "Cada código funciona uma vez se perder o dispositivo. Guarde-os num local seguro — não os voltará a ver.",
+      "done": "Concluído",
+      "disablePrompt": "Introduza um código para desativar a autenticação de dois fatores",
+      "disabling": "A desativar…",
+      "disableSubmit": "Desativar 2FA",
+      "badCode": "Esse código está incorreto ou expirou."
+    },
+    "password": {
+      "changeTitle": "Alterar palavra-passe",
+      "setTitle": "Definir uma palavra-passe",
+      "changeBody": "Os seus outros dispositivos terminam a sessão quando a altera.",
+      "setBody": "Iniciou sessão com um código por e-mail ou outro fornecedor. Adicione uma palavra-passe para também entrar com o seu e-mail.",
+      "current": "Palavra-passe atual",
+      "new": "Nova palavra-passe",
+      "tooShort": "Pelo menos {min} caracteres.",
+      "confirm": "Confirmar nova palavra-passe",
+      "mismatch": "As palavras-passe não coincidem.",
+      "update": "Atualizar palavra-passe",
+      "set": "Definir palavra-passe",
+      "hide": "Ocultar palavra-passe",
+      "show": "Mostrar palavra-passe"
+    },
+    "profile": {
+      "title": "Informações pessoais",
+      "body": "O seu nome aparece nos certificados, nas classificações e às organizações a que aderir.",
+      "name": "Nome",
+      "email": "Endereço de e-mail",
+      "emailVerified": "O seu e-mail de início de sessão. Verificado.",
+      "emailUnverified": "O seu e-mail de início de sessão. Ainda não verificado — veja Conta.",
+      "phone": "Número de telefone",
+      "location": "Localização",
+      "locationPlaceholder": "Luanda, Angola",
+      "bio": "Biografia",
+      "bioPlaceholder": "Uma ou duas linhas sobre si e o que está a aprender.",
+      "remaining": "{count, plural, one {# caráter restante} other {# carateres restantes}}"
+    },
+    "email": {
+      "verified": "Verificado",
+      "sent": "Verificação enviada",
+      "resend": "Reenviar verificação"
+    },
+    "sessions": {
+      "title": "Terminar sessão noutros dispositivos",
+      "body": "Termina as suas sessões em todos os outros navegadores e dispositivos. Continua com sessão iniciada aqui.",
+      "submit": "Terminar as outras",
+      "submitting": "A terminar sessão…",
+      "confirmTitle": "Terminar sessão noutros dispositivos?",
+      "confirmBody": "Todos os outros navegadores e dispositivos terão de iniciar sessão novamente, dentro de cerca de 10 minutos. Use isto se iniciou sessão num local em que já não confia."
+    },
+    "prefs": {
+      "title": "O que lhe enviamos",
+      "body": "Os e-mails de segurança da conta (verificação de início de sessão, redefinição de palavra-passe) são sempre enviados.",
+      "switch": "{category} por {channel}",
+      "general": {
+        "label": "Cursos e certificados",
+        "detail": "Atribuições, conclusões, certificados, decisões de revisão e problemas de carregamento."
+      },
+      "discussions": {
+        "label": "Discussões dos cursos",
+        "detail": "Respostas a tópicos que segue, menções e moderação das suas mensagens."
+      },
+      "gamification": {
+        "label": "Níveis e distintivos",
+        "detail": "Quando sobe de nível ou ganha um distintivo."
+      },
+      "channel": {
+        "email": "E-mail",
+        "inApp": "Na aplicação"
+      }
+    },
+    "inbox": {
+      "title": "As suas notificações",
+      "unread": "{count} por ler",
+      "markAllRead": "Marcar tudo como lido",
+      "emptyTitle": "Ainda nada aqui",
+      "emptyBody": "Vai ser informado aqui sobre aprovações de cursos, certificados e resultados de competições.",
+      "read": "Lida",
+      "unreadDot": "Por ler",
+      "markRead": "Marcar como lida",
+      "mostRecent": "{count, plural, one {A mostrar a sua notificação mais recente.} other {A mostrar as suas # mais recentes.}} As mais antigas não aparecem aqui.",
+      "coursePublished": "O seu curso {title} foi publicado.",
+      "courseRejected": "O seu curso {title} precisa de alterações.",
+      "courseRejectedReason": "O seu curso {title} precisa de alterações: {reason}",
+      "courseUnpublished": "{by, select, staff {A Datarango} other {A sua organização}} despublicou o seu curso {title}.",
+      "courseUnpublishedReason": "{by, select, staff {A Datarango} other {A sua organização}} despublicou o seu curso {title}: {reason}",
+      "courseCompleted": "Concluiu um curso — muito bem.",
+      "courseAssigned": "Foi-lhe atribuído um curso.",
+      "certificate": "Certificado emitido para {course}.",
+      "aCompletedCourse": "um curso concluído",
+      "mediaFailed": "Não foi possível processar um carregamento.",
+      "mediaFailedReason": "Não foi possível processar um carregamento: {error}",
+      "levelUp": "Subiu de nível.",
+      "levelUpTo": "Chegou ao nível {level}.",
+      "aNewBadge": "um novo distintivo",
+      "badgeEarned": "Distintivo ganho: {name}.",
+      "badgeEarnedDescription": "Distintivo ganho: {name} — {description}"
+    }
+  },
+  "notifications": {
+    "markAllRead": "Marcar tudo como lido",
+    "loading": "A carregar…",
+    "older": "Notificações anteriores",
+    "unread": "Por ler",
+    "read": "Lida",
+    "priority": {
+      "urgent": "Urgente",
+      "high": "Importante"
+    },
+    "bell": {
+      "label": "{count, plural, =0 {Notificações, nenhuma por ler} one {Notificações, # por ler} other {Notificações, # por ler}}",
+      "title": "Notificações",
+      "empty": "Ainda nada. Cursos concluídos, atribuições e certificados aparecem aqui."
+    },
+    "page": {
+      "title": "Notificações",
+      "subtitle": "Aprovações de cursos, certificados, níveis e distintivos.",
+      "tabs": {
+        "all": "Todas",
+        "unread": "Por ler",
+        "read": "Lidas"
+      },
+      "empty": {
+        "unread": "Está tudo em dia",
+        "read": "Ainda nada lido",
+        "all": "Ainda nada aqui",
+        "unreadHint": "Sem notificações por ler.",
+        "hint": "Vai ser informado aqui sobre aprovações de cursos, certificados, níveis e distintivos."
+      },
+      "noneLoaded": "Nenhuma no que foi carregado. Carregue notificações anteriores para ver mais.",
+      "loadOlder": "Carregar notificações anteriores",
+      "markOneRead": "Marcar “{title}” como lida",
+      "markRead": "Marcar como lida"
+    },
+    "category": {
+      "security": "Segurança",
+      "system": "Sistema",
+      "billing": "Faturação",
+      "general": "Aprendizagem",
+      "grading": "Avaliação",
+      "gamification": "Conquistas",
+      "discussions": "Discussões",
+      "marketing": "Novidades"
+    },
+    "courseCompleted": {
+      "title": "Curso concluído",
+      "body": "Concluiu todos os módulos. O seu certificado está pronto."
+    },
+    "courseAssigned": {
+      "title": "Foi-lhe atribuído um curso",
+      "body": "A sua organização adicionou este curso à sua aprendizagem."
+    },
+    "certificate": {
+      "title": "Certificado emitido",
+      "body": "O seu certificado de {course} está pronto."
+    },
+    "courseRejected": {
+      "title": "O seu curso precisa de alterações"
+    },
+    "coursePublished": {
+      "title": "O seu curso está publicado",
+      "body": "{title} passou na revisão e está agora publicado.",
+      "bodyUntitled": "Passou na revisão."
+    },
+    "courseUnpublished": {
+      "title": "{by, select, staff {A Datarango} other {A sua organização}} despublicou {title}",
+      "titleUntitled": "{by, select, staff {A Datarango} other {A sua organização}} despublicou o seu curso"
+    },
+    "mediaFailed": "Não foi possível processar um carregamento",
+    "levelUp": {
+      "title": "Subiu de nível",
+      "titleTo": "Chegou ao nível {level}",
+      "body": "Continue a aprender para desbloquear o próximo."
+    },
+    "broadcast": "Mensagem da Datarango",
+    "badge": {
+      "title": "Ganhou um distintivo",
+      "titleNamed": "Distintivo ganho: {name}"
+    },
+    "fallback": "Nova notificação",
+    "forum": {
+      "yourCourse": "o seu curso",
+      "someone": "Alguém",
+      "reason": "Motivo: {reason}",
+      "reply": "{actor} respondeu em “{where}”",
+      "mention": "{actor} mencionou-o em “{where}”",
+      "thread": "Novo tópico em {course}: {thread}",
+      "untitled": "sem título",
+      "theDiscussion": "a discussão de {course}",
+      "yourPostIn": "a sua mensagem em “{thread}”",
+      "yourPost": "a sua mensagem",
+      "override": "A equipa anulou uma decisão de moderação em {course}",
+      "moderated": {
+        "hide": "Um moderador ocultou {what}",
+        "remove": "Um moderador removeu {what}",
+        "lock": "Um moderador bloqueou {what}",
+        "unhide": "Um moderador repôs {what}",
+        "restore": "Um moderador repôs {what}",
+        "unlock": "Um moderador desbloqueou {what}",
+        "pin": "Um moderador fixou {what}",
+        "unpin": "Um moderador desafixou {what}",
+        "kick": "Um moderador suspendeu as suas publicações em {what}",
+        "ban": "Um moderador baniu-o de publicar em {what}",
+        "lift": "Um moderador levantou a sua restrição em {what}",
+        "other": "Um moderador moderou {what}"
+      }
+    },
+    "push": {
+      "label": "Notificações push neste dispositivo",
+      "unsupported": "Este navegador não suporta notificações push.",
+      "unconfigured": "As notificações push ainda não estão configuradas neste servidor.",
+      "denied": "As notificações estão bloqueadas para este site. Permita-as nas definições do site do seu navegador.",
+      "off": "Receba notificações neste dispositivo mesmo com a Datarango fechada.",
+      "on": "Este dispositivo recebe notificações push. Os outros dispositivos são configurados à parte.",
+      "enableFailed": "Não foi possível ativar as notificações push neste navegador.",
+      "disableFailed": "Não foi possível desativar as notificações push. Tente novamente."
+    }
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "updated": "Última atualização: {date}"
+  },
+  "privacy": {
+    "title": "Política de Privacidade",
+    "description": "Como a Datarango recolhe, utiliza e protege as suas informações pessoais.",
+    "intro": "Esta política descreve o que a Datarango recolhe, porquê, e as escolhas que tem. Em resumo: recolhemos o que o produto precisa para funcionar, nunca o vendemos, e o seu percurso de aprendizagem pertence-lhe.",
+    "sections": {
+      "s1": {
+        "heading": "Informações que recolhemos",
+        "p1": "Informações da conta: o seu nome, endereço de e-mail e palavra-passe quando se regista e, opcionalmente, um número de telefone e dados de perfil. Se iniciar sessão com Google ou GitHub, recebemos o nome e o endereço de e-mail que esses fornecedores partilham.",
+        "p2": "Atividade de aprendizagem: cursos em que se inscreve, progresso nas lições, tentativas e pontuações em questionários, notebooks que cria, submissões a competições e tokens ganhos ou resgatados. É o núcleo do serviço — é assim que o progresso, os certificados e as recompensas funcionam.",
+        "p3": "Dados da organização: se aderir a uma organização (uma empresa ou escola), os administradores dessa organização podem ver a sua adesão, função e progresso nos cursos que lhe atribuíram. Nunca podem abrir os seus notebooks pessoais nem ver a atividade do seu contexto pessoal.",
+        "p4": "Informações de pagamento: os pagamentos são processados pelos nossos fornecedores de pagamento. Guardamos registos das suas transações, mas nunca os dados completos do cartão."
+      },
+      "s2": {
+        "heading": "Como utilizamos as suas informações",
+        "p1": "Para operar a plataforma: disponibilizar cursos, executar notebooks, pontuar competições, emitir certificados, creditar tokens de recompensa e gerar os relatórios de progresso de que as organizações dependem.",
+        "p2": "Para comunicar consigo: e-mails transacionais (verificação, redefinição de palavra-passe, resultados de avaliação, faturas) e, com o seu consentimento, novidades do produto. Pode alterar as preferências de notificação a qualquer momento nas definições.",
+        "p3": "Para manter a plataforma segura: detetar abusos, aplicar quotas e regras do ambiente isolado, e proteger os dados dos outros utilizadores."
+      },
+      "s3": {
+        "heading": "O que nunca fazemos",
+        "p1": "Não vendemos as suas informações pessoais. Não as partilhamos com terceiros para o marketing deles. O código e o conteúdo dos notebooks dos alunos nunca são usados para outra coisa que não seja executar e avaliar o seu trabalho."
+      },
+      "s4": {
+        "heading": "Conservação e eliminação de dados",
+        "p1": "Pode pedir a eliminação da sua conta a qualquer momento nas definições ou contactando o suporte. A eliminação anonimiza as suas informações pessoais, preservando os registos agregados que a plataforma tem de manter coerentes (por exemplo, registos financeiros e resultados de competições), que são conservados sem qualquer ligação à sua identidade."
+      },
+      "s5": {
+        "heading": "Segurança",
+        "p1": "Os dados são encriptados em trânsito e em repouso. O acesso aos sistemas de produção é restrito, registado e auditado. O código dos alunos é executado em ambientes isolados que não conseguem aceder aos dados de outros utilizadores."
+      },
+      "s6": {
+        "heading": "Os seus direitos",
+        "p1": "Nos termos da Lei de Proteção de Dados da Nigéria (NDPA) e, quando aplicável, do RGPD, pode pedir o acesso, a retificação ou a eliminação das suas informações pessoais, e pode opor-se a determinados tratamentos ou limitá-los. Contacte privacy@datarango.com para exercer estes direitos."
+      },
+      "s7": {
+        "heading": "Contacto",
+        "p1": "Dúvidas sobre esta política ou os seus dados: privacy@datarango.com. Vamos atualizar esta política à medida que o produto evolui e indicar acima a data da última revisão."
+      }
+    }
+  },
+  "terms": {
+    "title": "Termos de Utilização",
+    "description": "Os termos que regem a sua utilização da Datarango.",
+    "intro": "Estes termos regem a sua utilização da Datarango — a plataforma de aprendizagem, os notebooks, as competições, a carteira e a consola da organização. Ao criar uma conta, aceita-os.",
+    "sections": {
+      "s1": {
+        "heading": "A sua conta",
+        "p1": "Tem de fornecer informações exatas ao criar uma conta e manter as suas credenciais seguras. É responsável pela atividade na sua conta. Uma pessoa, uma conta — as contas criadas para acumular tokens de recompensa serão encerradas."
+      },
+      "s2": {
+        "heading": "Utilização aceitável",
+        "p1": "Os notebooks executam código real e damos-lhe liberdade real — dentro de limites. Não pode usar os recursos de computação para nada além de aprendizagem e competições (sem mineração, sem ataques a outros sistemas, sem tentativas de sair do ambiente isolado), não pode extrair nem redistribuir conteúdo da plataforma, e não pode interferir com o trabalho de outros utilizadores."
+      },
+      "s3": {
+        "heading": "Cursos, compras e tokens",
+        "p1": "O conteúdo premium pode ser acedido através de uma subscrição individual, da compra avulsa de um curso específico ou do resgate de tokens. Uma compra avulsa concede uma licença pessoal e intransmissível para esse curso, na versão comprada, e mantém-se após o fim de qualquer subscrição. O acesso por subscrição dura enquanto a subscrição estiver ativa.",
+        "p2": "Os tokens são uma recompensa interna da plataforma sem valor monetário; podem ser ganhos com atividade de aprendizagem e resgatados por cursos e vantagens, mas não podem ser transferidos entre utilizadores nem trocados por dinheiro. As regras de recompensa incluem limites contra abusos, e podemos anular créditos obtidos de forma abusiva.",
+        "p3": "Os cursos em que está inscrito através de uma organização continuam acessíveis mesmo que a conta dessa organização expire."
+      },
+      "s4": {
+        "heading": "Competições",
+        "p1": "Cada competição define as suas próprias regras — limites de submissão, regras de equipa, utilização de dados. Violar as regras da competição (partilha privada de soluções, várias contas, sondagem do conjunto de teste) leva à remoção da classificação e pode levar ao encerramento da conta."
+      },
+      "s5": {
+        "heading": "O seu conteúdo",
+        "p1": "Mantém a propriedade do código, dos notebooks e dos conjuntos de dados que carregar. Concede à Datarango a licença necessária para os guardar, executar, avaliar e apresentar no âmbito do serviço. Os conjuntos de dados que publicar publicamente são partilhados sob a licença que escolher na publicação."
+      },
+      "s6": {
+        "heading": "Criadores",
+        "p1": "Os criadores que publicam cursos, questionários ou exercícios garantem que detêm os direitos sobre o seu conteúdo e concedem à Datarango a licença para o distribuir aos alunos inscritos. As condições de pagamento e partilha de receitas dos criadores constam do Acordo de Criador, em separado."
+      },
+      "s7": {
+        "heading": "Organizações",
+        "p1": "As subscrições de organização são cobradas por lugar licenciado em cada ciclo de faturação. Cada adesão ativa ocupa um lugar; os membros adicionados a meio do ciclo são cobrados proporcionalmente, os lugares libertados pela remoção de um membro ficam disponíveis de imediato, e as reduções do número de lugares produzem efeito na renovação seguinte. Os proprietários da organização são responsáveis por estes encargos.",
+        "p2": "Faturas em atraso levam à suspensão das funcionalidades da organização após o período de cobrança; o acesso pessoal dos membros aos cursos em que já estão inscritos nunca é retirado."
+      },
+      "s8": {
+        "heading": "Exclusões e responsabilidade",
+        "p1": "O serviço é fornecido tal como está. Trabalhamos muito pela disponibilidade, mas não garantimos acesso ininterrupto — as sessões de notebook, em particular, têm limites de inatividade e de duração, e o estado não guardado fora do seu armazenamento persistente pode perder-se. Na máxima medida permitida por lei, a responsabilidade da Datarango limita-se aos montantes que nos pagou nos doze meses anteriores a uma reclamação."
+      },
+      "s9": {
+        "heading": "Alterações e cessação",
+        "p1": "Podemos atualizar estes termos à medida que o produto evolui; as alterações relevantes serão anunciadas com antecedência. Pode encerrar a sua conta a qualquer momento. Podemos suspender contas que violem estes termos, com aviso prévio sempre que possível.",
+        "p2": "Dúvidas sobre estes termos: legal@datarango.com."
+      }
+    }
+  },
+  "home": {
+    "proof": {
+      "notebooks": "Notebooks ao vivo no navegador",
+      "graded": "Exercícios avaliados em todos os módulos",
+      "competitions": "Competições com dados reais",
+      "tokens": "Tokens por aprender, para gastar em cursos"
+    },
+    "overlay": {
+      "ready": "pronto",
+      "exerciseHeading": "Módulo 3 · exercício avaliado",
+      "check1": "Carrega o conjunto de dados",
+      "check2": "Trata os valores em falta",
+      "check3": "Supera a referência",
+      "passed": "Aprovado: módulo desbloqueado",
+      "leaderboard": "Classificação",
+      "you": "Você",
+      "streak": "{days} dias seguidos",
+      "quizPassed": "Quiz aprovado: tokens adicionados à sua carteira.",
+      "spend": "Gaste-os em qualquer curso com preço em tokens"
+    },
+    "propositions": {
+      "title": "Porque é que os alunos escolhem a Datarango",
+      "lede": "Feita para quem aprende fazendo: a prática é o curso, todo o resto a apoia.",
+      "doing": {
+        "eyebrow": "Aprender fazendo",
+        "title": "Cada aula termina em código real",
+        "body": "As aulas abrem diretamente num notebook Jupyter ao vivo, com o conjunto de dados já montado. Sem instalações, sem configuração, e o seu trabalho fica guardado onde parou.",
+        "point1": "Python e pandas no navegador",
+        "point2": "Conjuntos de dados hospedados e versionados",
+        "point3": "Sessões que retomam",
+        "cta": "Como funcionam os cursos"
+      },
+      "proof": {
+        "eyebrow": "Provas, não tempo de vídeo",
+        "title": "Competências que pode mostrar, não só dizer",
+        "body": "Cada módulo termina com um exercício avaliado que precisa passar para avançar. Termine um curso e receba um certificado que qualquer pessoa pode verificar online.",
+        "point1": "Avaliado automaticamente em segundos",
+        "point2": "Certificados com página de verificação pública",
+        "point3": "Pré-requisitos indicados desde o início",
+        "cta": "Ver o que é avaliado"
+      },
+      "real": {
+        "eyebrow": "Problemas reais",
+        "title": "Compita com dados que importam",
+        "body": "Avalie os seus modelos com dados reais contra todos os outros, veja a classificação mudar e aprenda com o que o topo da tabela faz de diferente.",
+        "point1": "Classificações pública e privada",
+        "point2": "Prémios para os primeiros lugares",
+        "point3": "Competições privadas para a sua organização",
+        "cta": "Ver competições"
+      },
+      "earn": {
+        "eyebrow": "Aprendizagem que compensa",
+        "title": "Ganhe enquanto aprende",
+        "body": "Passar em quizzes, manter sequências e classificar-se em competições credita tokens na sua carteira. Gaste-os em cursos: um progresso que não se compra, e não precisa.",
+        "point1": "Tokens por quizzes e sequências",
+        "point2": "Recompensas por classificações em competições",
+        "point3": "Sem cartão para começar",
+        "cta": "Como funcionam os tokens"
+      }
+    },
+    "teams": {
+      "eyebrow": "Para equipas e escolas",
+      "title": "Forme uma equipa a sério",
+      "body": "Integre a sua organização, atribua cursos e veja progresso real. As suas pessoas ficam com tudo o que conquistam, mesmo que saiam.",
+      "point1": "Convide pessoas uma a uma ou por CSV, com funções",
+      "point2": "Atribua cursos a membros ou grupos",
+      "point3": "Acompanhe o progresso de cada membro num só painel",
+      "point4": "Um valor fixo por lugar: atribuir mais cursos não muda a fatura",
+      "cta": "Datarango para equipas",
+      "demo": "Agendar uma demonstração"
+    },
+    "instructors": {
+      "title": "Aprenda com profissionais",
+      "lede": "Pessoas que fazem este trabalho, a ensiná-lo.",
+      "courses": "{count, plural, one {# curso} other {# cursos}}"
+    },
+    "testimonials": "O que dizem os alunos",
+    "finalCta": {
+      "title": "O seu primeiro notebook está a um clique",
+      "body": "Registe-se grátis, abra um curso e execute código real em minutos.",
+      "join": "Registar-se grátis",
+      "teams": "Para equipas e escolas",
+      "certificate": "Certificado obtido"
+    },
+    "hero": {
+      "pillCourses": "{count, plural, one {# curso para começar hoje, registo grátis} other {# cursos para começar hoje, registo grátis}}",
+      "pillFree": "Registo grátis, sem cartão",
+      "headline": "Aprenda dados<br></br>fazendo o trabalho.",
+      "subhead": "Cursos com exercícios avaliados em notebooks, conjuntos de dados hospedados e competições ao vivo. Uma conta para você, uma consola para a sua equipa.",
+      "cta": "Começar a aprender grátis",
+      "teams": "Datarango para equipas"
+    },
+    "pricing": {
+      "title": "Comece grátis, pague quando fizer sentido",
+      "lede": "Grátis para pessoas, Pro para todo o catálogo, por lugar para equipas."
+    }
+  },
+  "photos": {
+    "campus": "Uma estudante sorridente com mochila e apontamentos em frente a um edifício universitário",
+    "laptop": "Uma mulher com tranças longas a trabalhar num portátil junto a uma janela",
+    "analyst": "Uma mulher com um tablet num corredor junto a uma sala de servidores",
+    "professional": "Uma mulher sorridente atrás do portátil, rodeada de plantas",
+    "graduate": "Uma licenciada de beca e capelo a sorrir por cima do ombro",
+    "coding": "Um programador com auscultadores a escrever código numa secretária",
+    "studying": "Uma mulher a rever apontamentos numa secretária com um portátil",
+    "earning": "Uma mulher sorridente à secretária com um portátil e um caderno aberto",
+    "team": "Uma equipa reunida à volta de uma mesa a trabalhar em planos",
+    "lecture": "Estudantes a conversar nas carteiras de um anfiteatro",
+    "training": "Uma equipa à volta de uma longa mesa de reuniões, cada um com um portátil",
+    "colleagues": "Dois colegas a olhar juntos para um portátil",
+    "pair": "Dois amigos debruçados sobre o ecrã de um portátil",
+    "monitor": "Um homem com auscultadores ao pescoço a trabalhar num monitor"
+  },
+  "marketingNav": {
+    "home": "Página inicial da Datarango",
+    "main": "Principal",
+    "explore": {
+      "title": "Explorar",
+      "learn": "Aprender",
+      "practice": "Praticar",
+      "courses": {
+        "label": "Cursos",
+        "description": "Percursos estruturados com exercícios avaliados em notebooks"
+      },
+      "quizzes": {
+        "label": "Quizzes",
+        "description": "Testes de dez minutos que lhe dão tokens"
+      },
+      "datasets": {
+        "label": "Conjuntos de dados",
+        "description": "Dados versionados que se montam no seu notebook"
+      },
+      "competitions": {
+        "label": "Competições",
+        "description": "Avalie os seus modelos contra os de todos os outros"
+      }
+    },
+    "forTeams": "Para equipas",
+    "forCreators": "Para criadores",
+    "pricing": "Preços",
+    "newToData": "Novo em dados?",
+    "newToDataBody": "Comece hoje com um curso grátis e o seu primeiro notebook.",
+    "startFree": "Começar grátis",
+    "certificatesChecked": "Todos os certificados podem ser verificados online",
+    "about": "Sobre a Datarango",
+    "logIn": "Iniciar sessão",
+    "signUp": "Registar-se",
+    "closeMenu": "Fechar menu",
+    "openMenu": "Abrir menu"
+  },
+  "footer": {
+    "tagline": "Aprenda análise de dados, IA e ML fazendo — cursos, notebooks, conjuntos de dados e competições num só lugar.",
+    "headings": {
+      "product": "Produto",
+      "organizations": "Para organizações",
+      "company": "Empresa",
+      "legal": "Legal"
+    },
+    "links": {
+      "courses": "Cursos",
+      "quizzes": "Quizzes",
+      "datasets": "Conjuntos de dados",
+      "competitions": "Competições",
+      "pricing": "Preços",
+      "teams": "Equipas e escolas",
+      "creators": "Para criadores",
+      "demo": "Agendar uma demonstração",
+      "createOrg": "Criar uma organização",
+      "about": "Sobre",
+      "blog": "Blog",
+      "careers": "Carreiras",
+      "contact": "Contacto",
+      "privacy": "Política de privacidade",
+      "terms": "Termos de utilização"
+    },
+    "copyright": "© {year} Datarango. Todos os direitos reservados.",
+    "madeFor": "Feito para quem constrói, em todo o lado."
+  },
+  "cookies": {
+    "open": "Abrir preferências de cookies",
+    "title": "Preferências de cookies",
+    "description": "Escolha que cookies opcionais quer permitir.",
+    "essential": {
+      "label": "Essenciais",
+      "description": "Necessários para o site funcionar com segurança."
+    },
+    "functional": {
+      "label": "Funcionais",
+      "description": "Lembram preferências e melhoram funcionalidades."
+    },
+    "analytics": {
+      "label": "Análise",
+      "description": "Ajudam-nos a perceber como o site é usado."
+    },
+    "marketing": {
+      "label": "Marketing",
+      "description": "Usados para mostrar marketing relevante."
+    },
+    "rejectAll": "Rejeitar tudo",
+    "acceptAll": "Aceitar tudo",
+    "save": "Guardar"
+  },
+  "joinBand": {
+    "title": "Aprenda fazendo, grátis",
+    "body": "Registe-se grátis, abra um curso e execute código real em minutos.",
+    "join": "Registar-se grátis",
+    "teams": "Para equipas e escolas",
+    "startFree": "Começar grátis",
+    "member": "Já é membro? Abra aqui"
+  },
+  "pricing": {
+    "plans": {
+      "individuals": {
+        "name": "Pessoas",
+        "price": "Grátis",
+        "period": "para começar, sem cartão",
+        "description": "Fique no plano grátis o tempo que quiser. Quando quiser o catálogo premium, escolha o caminho que lhe convém: subscreva, compre um curso ou gaste os tokens que conquistou.",
+        "cta": "Começar grátis",
+        "features": {
+          "f1": "Plano grátis: cursos marcados como grátis, quizzes padrão, competições públicas",
+          "f2": "Notebooks Jupyter no navegador, com uma quota mensal de horas",
+          "f3": "Subscreva para acesso ilimitado a todos os cursos premium",
+          "f4": "Ou compre um curso avulso, sem subscrição",
+          "f5": "Ou troque tokens conquistados em quizzes, sequências e competições",
+          "f6": "Certificados verificáveis no fim do curso"
+        }
+      },
+      "teams": {
+        "name": "Equipas e escolas",
+        "price": "Por lugar",
+        "period": "por membro, por mês",
+        "description": "Uma subscrição, um lugar por membro ativo. Os membros com lugar têm acesso a todo o catálogo. Atribuir cursos serve para os orientar, não para os cobrar.",
+        "cta": "Criar uma organização",
+        "features": {
+          "f1": "Tudo o que as pessoas têm, para cada membro com lugar",
+          "f2": "Consola da organização: convites, funções, atribuições, relatórios de progresso",
+          "f3": "Competições privadas para a sua organização",
+          "f4": "Adicione pessoas a meio do ciclo; os novos lugares são proporcionais",
+          "f5": "Remova alguém e o seu lugar fica livre de imediato",
+          "f6": "Os membros ficam sempre com os seus certificados e carteira"
+        }
+      },
+      "enterprise": {
+        "name": "Empresas e instituições",
+        "price": "Personalizado",
+        "period": "vamos conversar",
+        "description": "Vai implementar a Datarango numa empresa, universidade ou rede de escolas? Moldamos o contrato à sua medida.",
+        "cta": "Agendar uma demonstração",
+        "features": {
+          "f1": "SSO da organização (Entra ID, Google Workspace) e política de MFA",
+          "f2": "Funções personalizadas a partir do catálogo de permissões",
+          "f3": "Valor por lugar, ciclo de faturação e condições de faturação negociados",
+          "f4": "Recompensas em tokens financiadas pela organização para os seus membros",
+          "f5": "Suporte e integração prioritários"
+        }
+      }
+    },
+    "footnote": "O preço de cada curso é definido pelo seu criador. Os tokens conquistados em quizzes, sequências e competições podem ser trocados por qualquer curso com preço em tokens, quer tenha subscrição ou não.",
+    "faqTitle": "Perguntas frequentes",
+    "faqLede": "Tem outra dúvida?",
+    "talkToUs": "Fale connosco.",
+    "faq": {
+      "q1": {
+        "question": "O que é a Datarango?",
+        "answer": "A Datarango é uma plataforma de aprendizagem de análise de dados, IA e ML — cursos estruturados com exercícios avaliados, notebooks Jupyter reais no navegador, conjuntos de dados hospedados e competições ao vivo com classificações."
+      },
+      "q2": {
+        "question": "Existe um plano grátis?",
+        "answer": "Sim, e pode ficar nele indefinidamente. Inclui cursos marcados como grátis, quizzes padrão, competições públicas e uma quota mensal de horas de notebook. Os cursos premium precisam de uma de três coisas: uma subscrição, a compra avulsa desse curso, ou tokens conquistados na plataforma."
+      },
+      "q3": {
+        "question": "Devo subscrever ou comprar só um curso?",
+        "answer": "Subscreva se espera fazer vários cursos — desbloqueia todo o catálogo premium por um preço mensal fixo. Compre um curso se procura algo específico; fica seu, quer venha a subscrever ou não. Os tokens são um terceiro caminho que não custa dinheiro: conquiste-os passando em quizzes, mantendo sequências e classificando-se em competições, e troque-os por cursos com preço em tokens."
+      },
+      "q4": {
+        "question": "Como funcionam os tokens?",
+        "answer": "A atividade de aprendizagem — passar em quizzes, manter sequências, classificar-se em competições — credita tokens na sua carteira, a taxas definidas pelos criadores de cursos e pela plataforma. Os tokens trocam-se por cursos e vantagens dentro da Datarango; não são uma criptomoeda e não podem ser convertidos em dinheiro."
+      },
+      "q5": {
+        "question": "Como funciona a faturação para organizações?",
+        "answer": "Uma subscrição mensal por lugar. Licencia um número de lugares e cada membro ativo ocupa um. Os membros com lugar têm acesso ilimitado ao catálogo, por isso atribuir um curso serve para orientar e acompanhar a aprendizagem — nunca aumenta a fatura. Pessoas adicionadas a meio do ciclo pagam proporcionalmente; remover alguém liberta o lugar de imediato, e uma redução no número de lugares aplica-se na renovação seguinte."
+      },
+      "q6": {
+        "question": "O que acontece se a nossa organização deixar de pagar?",
+        "answer": "As funcionalidades da organização ficam congeladas — novas atribuições, convites, painéis — mas os membros mantêm acesso pessoal aos cursos em que já estavam inscritos. O histórico, os certificados e a carteira continuam sempre a ser deles, e retomar a subscrição restaura tudo intacto."
+      },
+      "q7": {
+        "question": "Preciso de experiência em programação?",
+        "answer": "Não. Os cursos vão do principiante total ao avançado. Cada curso indica os pré-requisitos desde o início, e os exercícios em notebook vêm com código modelo para nunca começar de um ficheiro em branco."
+      },
+      "q8": {
+        "question": "Posso obter um certificado?",
+        "answer": "Concluir um curso — todas as aulas e todos os exercícios de fim de módulo — emite um certificado com um URL de verificação público que pode pôr no CV ou no LinkedIn."
+      },
+      "q9": {
+        "question": "Como posso ensinar na Datarango?",
+        "answer": "Criadores externos são bem-vindos. Cria cursos, quizzes e exercícios em notebook no Datarango Studio, submete-os para revisão e define os seus preços e as recompensas em tokens de cada exercício."
+      }
+    },
+    "hero": {
+      "eyebrow": "Preços",
+      "lede": "Um plano grátis que nunca expira e, depois, a escolha é sua: subscreva tudo, compre um curso ou gaste os tokens que conquistou. As organizações pagam um valor mensal fixo por lugar, e cada membro com lugar tem todo o catálogo.",
+      "title": "Comece grátis. Evolua como lhe convier"
+    }
+  },
+  "forTeams": {
+    "hero": {
+      "createOrg": "Criar uma organização",
+      "demo": "Agendar uma demonstração",
+      "eyebrow": "Para equipas e escolas",
+      "footnote": "Valor fixo por lugar. Atribuir mais cursos nunca muda a fatura.",
+      "lede": "Uma consola para integrar a sua organização, atribuir formação real e ver progresso mensurável, enquanto as suas pessoas ficam com tudo o que conquistam, mesmo que saiam.",
+      "thisCycle": "Este ciclo",
+      "sample": {
+        "analysis": "Fundamentos de análise de dados",
+        "ml": "Machine learning",
+        "sql": "SQL para analistas"
+      },
+      "title": "Forme uma equipa a sério"
+    },
+    "features": {
+      "invites": {
+        "title": "Convites em qualquer escala",
+        "body": "Convide um gestor ou uma turma inteira por CSV. Os membros entram com as funções que escolheu."
+      },
+      "roles": {
+        "title": "Funções construídas a partir de permissões",
+        "body": "Proprietário, administrador, gestor, formador, membro, ou funções personalizadas compostas a partir do catálogo de permissões."
+      },
+      "assignments": {
+        "title": "Atribuição de cursos",
+        "body": "Atribua cursos a membros ou grupos. Exercícios avaliados condicionam a conclusão, por isso o progresso tem significado."
+      },
+      "progress": {
+        "title": "Progresso que pode defender",
+        "body": "Detalhe por membro e por curso, e exportações CSV para os relatórios que a direção lê."
+      },
+      "competitions": {
+        "title": "Competições privadas",
+        "body": "Organize competições só para a sua organização com os seus próprios dados, avaliadas como as públicas."
+      },
+      "sso": {
+        "title": "SSO da organização e política de MFA",
+        "body": "Use o seu fornecedor de identidade (Entra ID, Google Workspace), aprovisione membros, imponha a MFA."
+      }
+    },
+    "steps": {
+      "eyebrow": "Primeiros passos",
+      "title": "Em funcionamento numa tarde",
+      "create": {
+        "title": "Crie a sua organização",
+        "body": "Configure a organização, ligue o SSO se o tiver, e defina funções e políticas."
+      },
+      "invite": {
+        "title": "Convide as suas pessoas",
+        "body": "Convites individuais ou um CSV com centenas: cada membro entra na função certa."
+      },
+      "assign": {
+        "title": "Atribua cursos",
+        "body": "A membros ou grupos. A inscrição é imediata, e atribuir nunca muda a sua fatura."
+      },
+      "track": {
+        "title": "Acompanhe e reporte",
+        "body": "Veja a conclusão subir, reveja submissões, exporte relatórios."
+      }
+    },
+    "billing": {
+      "title": "Faturação que respeita o seu orçamento",
+      "rate": {
+        "title": "Um valor, por lugar",
+        "body": "Um lugar é um membro ativo, com todo o catálogo. Atribua o que quiser sem mexer na fatura."
+      },
+      "seats": {
+        "title": "Lugares à vista",
+        "body": "A consola mostra os lugares licenciados face aos usados, para saber onde está antes da renovação."
+      },
+      "predictable": {
+        "title": "Previsível em cada ciclo",
+        "body": "Mensal por defeito. Entradas a meio do ciclo são proporcionais; saídas libertam o lugar de imediato."
+      }
+    },
+    "cta": {
+      "body": "Crie já a sua organização, ou fale connosco sobre implementar a Datarango na sua escola ou empresa.",
+      "createOrg": "Criar uma organização",
+      "demo": "Agendar uma demonstração",
+      "title": "Ponha toda a equipa na mesma curva"
+    }
+  },
+  "forCreators": {
+    "hero": {
+      "apply": "Candidatar-se como criador",
+      "eyebrow": "Para criadores",
+      "footnote": "Os criadores entram por convite. Candidate-se e entraremos em contacto.",
+      "lede": "Publique cursos, quizzes e exercícios em notebook no Datarango Studio. Defina os seus preços, recompense alunos com tokens e ensine pessoas que aprendem fazendo.",
+      "yourCourse": "O seu curso",
+      "sample": {
+        "status": {
+          "label": "Estado",
+          "value": "Publicado"
+        },
+        "exercises": {
+          "label": "Exercícios",
+          "value": "Avaliados automaticamente"
+        },
+        "price": {
+          "label": "Preço",
+          "value": "Você decide"
+        }
+      },
+      "title": "Ensine dados. Ganhe com isso."
+    },
+    "features": {
+      "formats": {
+        "title": "Formatos de aula ricos",
+        "body": "Crie aulas em vídeo, texto e áudio, e misture formatos livremente num módulo."
+      },
+      "notebooks": {
+        "title": "Exercícios em notebook ao vivo",
+        "body": "Anexe notebooks Jupyter a qualquer aula. Os alunos executam código real; você escreve o avaliador."
+      },
+      "tokens": {
+        "title": "Defina recompensas em tokens",
+        "body": "Decida quantos tokens cada exercício atribui. Os alunos podem gastar tokens nos seus cursos."
+      },
+      "competitions": {
+        "title": "Organize competições",
+        "body": "Crie competições com os seus próprios dados e avaliação automática. Públicas ou privadas de uma organização."
+      },
+      "analytics": {
+        "title": "Estatísticas de criador",
+        "body": "Inscrições, conclusão, taxa de aprovação nos exercícios e receita por curso, num só painel."
+      },
+      "audience": {
+        "title": "Um público pronto",
+        "body": "Os seus cursos ficam visíveis para todos os alunos da Datarango assim que passam a revisão."
+      }
+    },
+    "steps": {
+      "eyebrow": "Como funciona",
+      "title": "Da ideia ao curso publicado",
+      "apply": {
+        "title": "Candidate-se",
+        "body": "Fale-nos da sua experiência e do que gostaria de ensinar. Revemos pessoalmente cada candidatura."
+      },
+      "onboard": {
+        "title": "Integração",
+        "body": "Depois de aceite, mostramos-lhe o Datarango Studio e criamos a sua conta de criador."
+      },
+      "build": {
+        "title": "Crie e publique",
+        "body": "Escreva as aulas, anexe notebooks, defina preços e recompensas em tokens e submeta para revisão."
+      },
+      "paid": {
+        "title": "Receba",
+        "body": "Os ganhos acumulam à medida que os alunos se inscrevem e são pagos mensalmente na sua conta bancária."
+      }
+    },
+    "earnings": {
+      "title": "Ganhe nos seus termos",
+      "lede": "As recompensas em tokens que define para os exercícios vêm da reserva da plataforma: não lhe custam nada e incentivam os alunos a terminar o seu curso.",
+      "price": {
+        "title": "Você define o preço",
+        "body": "Defina o preço do curso em naira. Os alunos pagam com dinheiro, ou com tokens conquistados na plataforma."
+      },
+      "share": {
+        "title": "Partilha de receita transparente",
+        "body": "Uma percentagem clara de cada inscrição é sua. Sem taxas escondidas."
+      },
+      "payouts": {
+        "title": "Pagamentos mensais",
+        "body": "Os ganhos são liquidados mensalmente na sua conta bancária, com um total atualizado no seu painel."
+      }
+    },
+    "cta": {
+      "body": "Transforme o que sabe num curso que as pessoas terminam. Candidate-se ao programa de criadores da Datarango.",
+      "apply": "Candidatar-se como criador",
+      "pricing": "Ver como funcionam os preços",
+      "title": "O seu conhecimento vale mais do que um artigo de blog"
+    }
+  },
+  "product": {
+    "courses": {
+      "eyebrow": "Cursos",
+      "lede": "Aprendizagem estruturada em análise de dados, IA e ML, da nossa equipa e de criadores convidados. Cada módulo termina com um exercício em que tem de passar.",
+      "title": "Cursos que o põem a trabalhar",
+      "points": {
+        "p1": {
+          "title": "Todos os formatos que funcionam",
+          "body": "Aulas em vídeo, texto e áudio, quizzes como aulas e exercícios em notebook — combinados pelo criador conforme a matéria."
+        },
+        "p2": {
+          "title": "Módulos que se conquistam",
+          "body": "Cada módulo termina com um exercício avaliado obrigatório. Aqui não se chega ao certificado só a clicar."
+        },
+        "p3": {
+          "title": "Notebooks integrados",
+          "body": "As aulas em notebook abrem diretamente numa sessão Jupyter ao vivo com os conjuntos de dados do curso já montados."
+        },
+        "p4": {
+          "title": "Conteúdo versionado",
+          "body": "Segue uma versão fixa de cada curso — os criadores podem continuar a melhorá-lo sem lhe puxar o tapete."
+        },
+        "p5": {
+          "title": "Do principiante ao avançado",
+          "body": "Os cursos indicam os pré-requisitos desde o início, dos primeiros passos sem código ao ML em produção."
+        },
+        "p6": {
+          "title": "Certificados verificáveis",
+          "body": "Termine tudo e recebe um certificado com um URL de verificação público — partilhável, verificável, real."
+        }
+      },
+      "story": {
+        "eyebrow": "Na prática",
+        "title": "Aprenda e depois prove",
+        "body": "As aulas misturam vídeo, texto e áudio com exercícios em notebook. Avança ao passar no exercício avaliado, por isso terminar um curso significa que sabe fazer o trabalho.",
+        "b1": "Exercícios avaliados condicionam cada módulo",
+        "b2": "Certificados que qualquer pessoa pode verificar",
+        "b3": "Uma versão fixa do curso, para que nada mude debaixo de si"
+      },
+      "overlay": {
+        "module": "Módulo {n} de {total}",
+        "lesson": "Limpar dados desarrumados",
+        "next": "Próximo exercício: tratar valores em falta"
+      }
+    },
+    "datasets": {
+      "eyebrow": "Conjuntos de dados",
+      "lede": "Conjuntos de dados hospedados e versionados que se montam diretamente nos seus notebooks. A parte da configuração no trabalho com dados, eliminada.",
+      "title": "Dados prontos a usar",
+      "points": {
+        "p1": {
+          "title": "Hospedados por nós",
+          "body": "Carregue os conjuntos de dados uma vez; nós guardamos, versionamos e servimos. Explore o que a comunidade publicou."
+        },
+        "p2": {
+          "title": "Versões imutáveis",
+          "body": "Cada versão publicada fica congelada para sempre — análises e competições sabem sempre exatamente com que dados correram."
+        },
+        "p3": {
+          "title": "Monte, não descarregue",
+          "body": "Os conjuntos de dados montam-se só de leitura nas suas sessões de notebook em /data — zero cópias, zero quota gasta."
+        },
+        "p4": {
+          "title": "Quotas justas",
+          "body": "Quotas de armazenamento pessoais e da organização mantêm a hospedagem sustentável — e os seus carregamentos sob controlo."
+        },
+        "p5": {
+          "title": "Feitos para competições",
+          "body": "Os conjuntos de dados das competições usam o mesmo mecanismo — um clique da página do conjunto de dados para um notebook a funcionar."
+        },
+        "p6": {
+          "title": "Analisados e seguros",
+          "body": "Os carregamentos são validados e analisados antes de serem publicados. O que monta é o que foi revisto."
+        }
+      },
+      "story": {
+        "eyebrow": "Sem downloads",
+        "title": "Abra um notebook, os dados estão lá",
+        "body": "Os conjuntos de dados montam-se só de leitura na sua sessão numa versão fixa, por isso os resultados são reprodutíveis e nenhum portátil enche.",
+        "b1": "Versões fixas que pode citar",
+        "b2": "Montados, não descarregados",
+        "b3": "Os mesmos dados com que as competições avaliam"
+      },
+      "overlay": {
+        "meta": "{version} · {rows, number} linhas · {format}",
+        "mounted": "Montado só de leitura no seu notebook"
+      }
+    },
+    "quizzes": {
+      "eyebrow": "Quizzes",
+      "lede": "Quizzes curtos sobre dados, IA e ML. Faça-os sozinhos para ganhar tokens, encontre-os dentro dos cursos ou enfrente-os como barreira de módulo.",
+      "title": "Prove-o em dez perguntas",
+      "points": {
+        "p1": {
+          "title": "Uma biblioteca própria",
+          "body": "Os quizzes não são só um acessório dos cursos — explore a biblioteca e faça diretamente qualquer quiz publicado."
+        },
+        "p2": {
+          "title": "Tipos de pergunta reais",
+          "body": "Escolha múltipla, seleção múltipla, resposta curta com correspondência de padrões e excertos de código — avaliados de imediato."
+        },
+        "p3": {
+          "title": "Recompensas em tokens",
+          "body": "Os criadores associam recompensas em tokens aos quizzes. Passe e a sua carteira é creditada — trocável por cursos."
+        },
+        "p4": {
+          "title": "Limites que mantêm a honestidade",
+          "body": "Limites de tentativas, de tempo e notas mínimas são definidos por quiz; os temporizadores são verificados no servidor."
+        },
+        "p5": {
+          "title": "O contexto conta",
+          "body": "O mesmo quiz pode ser um desafio independente, uma aula de curso ou uma barreira de módulo — as tentativas contam onde as fez."
+        },
+        "p6": {
+          "title": "Sem caça a recompensas",
+          "body": "As recompensas são únicas por regra e têm limite — passar no mesmo quiz em vários contextos nunca paga duas vezes."
+        }
+      },
+      "story": {
+        "eyebrow": "Vitórias rápidas",
+        "title": "Dez minutos, progresso real",
+        "body": "Um quiz é a forma mais rápida de ver o que ficou. Passe num e os tokens chegam à sua carteira, prontos a gastar num curso.",
+        "b1": "Avaliado no momento em que submete",
+        "b2": "Tokens por passar",
+        "b3": "Limites justos, cronometrados no servidor"
+      },
+      "overlay": {
+        "question": "Pergunta {n} de {total}",
+        "prompt": "Que junção mantém todas as linhas da tabela da esquerda?"
+      }
+    },
+    "competitions": {
+      "eyebrow": "Competições",
+      "lede": "Dados reais, avaliação automática e classificações ao vivo. A competição é o que torna a prática inevitável.",
+      "title": "Prática, mas em modo desporto",
+      "points": {
+        "p1": {
+          "title": "Avaliação automática",
+          "body": "Submeta previsões; um pipeline de avaliação isolado compara-as com a verdade oculta em minutos."
+        },
+        "p2": {
+          "title": "Duas classificações",
+          "body": "Uma classificação pública avalia parte dos dados de teste durante a competição; a classificação final vem da parte privada no encerramento."
+        },
+        "p3": {
+          "title": "Regras por competição",
+          "body": "Limites diários de submissões, regras de equipa e calendários são definidos por competição e aplicados automaticamente."
+        },
+        "p4": {
+          "title": "A verdade fica oculta",
+          "body": "As respostas nunca saem do contentor de avaliação — sondar o conjunto de teste leva à exclusão, não à classificação."
+        },
+        "p5": {
+          "title": "Competições privadas de organização",
+          "body": "Equipas e escolas podem organizar competições só para membros com os seus próprios dados, avaliadas pelo mesmo pipeline."
+        },
+        "p6": {
+          "title": "Alimenta a sua sequência",
+          "body": "As submissões contam como atividade de aprendizagem — XP, sequências e emblemas avançam quando compete."
+        }
+      },
+      "story": {
+        "eyebrow": "Melhor em conjunto",
+        "title": "Aprenda com o topo da tabela",
+        "body": "Submeta previsões, veja a sua posição mudar e descubra o que os líderes fizeram de diferente. Os prémios vão para os primeiros lugares quando a competição termina.",
+        "b1": "Classificações pública e privada",
+        "b2": "Prémios em tokens para os primeiros lugares",
+        "b3": "Competições privadas para a sua organização"
+      },
+      "overlay": {
+        "leaderboard": "Classificação",
+        "you": "Você"
+      }
+    }
+  },
+  "about": {
+    "cta": "Começar a aprender grátis",
+    "eyebrow": "Sobre a Datarango",
+    "lede": "É entre ver tutoriais e fazer trabalho real com dados que a maioria dos alunos desiste. Nós fechamos esse fosso com notebooks reais, exercícios avaliados e uma competição que o mantém honesto.",
+    "title": "Competências práticas em dados, ao seu alcance",
+    "storyTitle": "A nossa história",
+    "story1": "Criámos a Datarango depois de ver demasiadas pessoas capazes ficarem paradas entre “terminei o curso” e “sei fazer o trabalho”. O que faltava nunca foi mais conteúdo. Era um lugar onde escrever código real sobre dados reais é o normal, não o projeto final.",
+    "story2": "Por isso construímos uma plataforma em torno dessa ideia: cursos cujos módulos não se terminam sem passar num exercício prático, notebooks que vivem no navegador e se lembram de onde parou, conjuntos de dados que se montam em vez de descarregar, e competições que transformam a prática num desporto.",
+    "story3": "Hoje a Datarango serve alunos individuais e as equipas e escolas que os formam: a mesma plataforma, a mesma conta, uma medida honesta de progresso.",
+    "valuesTitle": "Aquilo a que nos comprometemos",
+    "values": {
+      "doing": {
+        "title": "Fazer vale mais do que ver",
+        "body": "Ninguém aprende ciência de dados só com vídeos. Todos os módulos terminam com exercícios práticos avaliados, porque a competência está na prática."
+      },
+      "proof": {
+        "title": "Provas em vez de promessas",
+        "body": "Os certificados verificam-se publicamente. As classificações conquistam-se. Os relatórios de progresso refletem trabalho real, não tempo na página."
+      },
+      "yours": {
+        "title": "A sua aprendizagem é sua",
+        "body": "Os cursos que lhe foram atribuídos continuam seus, mesmo que a organização que os pagou siga em frente. Notebooks, carteira, histórico: seus."
+      },
+      "market": {
+        "title": "Feita para o nosso mercado",
+        "body": "Alunos, escolas e empresas africanas são o nosso primeiro público, desde preços em naira a competições com dados locais."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "lede": "Vendas, suporte, parcerias ou imprensa: escolha o tema abaixo e uma pessoa real responde-lhe, normalmente num dia útil.",
+    "title": "Fale com uma pessoa",
+    "demo": "Agendar uma demonstração",
+    "channels": {
+      "teams": {
+        "title": "Equipas e escolas",
+        "body": "Vai implementar a Datarango numa organização? Agende uma demonstração e mostramos-lhe a consola, a faturação e a integração."
+      },
+      "support": {
+        "title": "Suporte",
+        "body": "Bloqueado em alguma coisa: uma conta, um curso, uma sessão de notebook? Procuramos responder num dia útil."
+      },
+      "other": {
+        "title": "Todo o resto",
+        "body": "Parcerias, imprensa, ensinar na Datarango ou só dizer olá. Lemos tudo."
+      }
+    }
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Notas da oficina",
+    "lede": "Análises aprofundadas sobre competências em dados e IA, relatos de competições e como construímos a própria Datarango.",
+    "soonTitle": "Primeiros artigos em breve",
+    "soonBody": "Estamos a escrever a primeira série. Junte-se à plataforma e será avisado dos novos artigos nas suas notificações.",
+    "join": "Juntar-se à Datarango"
+  },
+  "careers": {
+    "eyebrow": "Carreiras",
+    "title": "Construa o lugar onde se aprende fazendo",
+    "lede": "Somos uma equipa pequena a entregar um produto grande — aprendizagem, notebooks, competições, pagamentos. Se esse é o seu tipo de desafio, queremos ouvi-lo, mesmo antes de haver uma vaga publicada.",
+    "noRolesTitle": "Sem vagas abertas de momento",
+    "noRolesBody": "Contratamos pessoas excecionais antes de precisarmos delas. Envie-nos o seu CV e uma nota sobre o que gostaria de assumir — engenharia, conteúdo ou crescimento."
+  },
+  "verify": {
+    "metaTitle": "{course} — certificado verificado",
+    "metaDescription": "Certificado Datarango {serial} para {course}, emitido em {date}.",
+    "notFoundTitle": "Certificado não encontrado",
+    "notFoundDescription": "Não foi possível verificar este número de certificado Datarango.",
+    "verified": "Certificado verificado",
+    "issued": "Emitido em {date}",
+    "explainer": "Este certificado foi emitido pela Datarango após a conclusão de todas as aulas e de todos os exercícios de fim de módulo do curso.",
+    "failedTitle": "Não conseguimos verificar esse número",
+    "failedBody": "Nenhum certificado Datarango corresponde a <code>{serial}</code>. Verifique se há erros — os números têm o formato <code>{pattern}</code> e nunca contêm as letras I, L, O ou U.",
+    "back": "Voltar à Datarango"
+  },
+  "meta": {
+    "about": {
+      "title": "Sobre",
+      "description": "A Datarango existe para pôr competências práticas em dados e IA ao alcance de qualquer pessoa curiosa com um navegador."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Textos sobre dados, IA e aprender fazendo — da equipa Datarango."
+    },
+    "careers": {
+      "title": "Carreiras",
+      "description": "Ajude-nos a construir o lugar onde África aprende dados e IA fazendo."
+    },
+    "competitions": {
+      "title": "Competições",
+      "description": "Competições ao estilo Kaggle com avaliação automática, classificações pública e privada, e eventos privados para organizações."
+    },
+    "contact": {
+      "title": "Contacto",
+      "description": "Fale com a equipa Datarango: vendas, demonstrações, suporte ou outra coisa."
+    },
+    "courses": {
+      "title": "Cursos",
+      "description": "Cursos estruturados em análise de dados, IA e ML — aulas em vídeo, texto e áudio com exercícios avaliados em cada módulo."
+    },
+    "datasets": {
+      "title": "Conjuntos de dados",
+      "description": "Conjuntos de dados hospedados e versionados que se montam diretamente nos seus notebooks — sem downloads, sem configuração."
+    },
+    "forCreators": {
+      "title": "Para criadores",
+      "description": "Publique cursos, quizzes e exercícios em notebook no Datarango Studio. Defina os seus preços, recompense alunos com tokens e chegue a milhares de profissionais de dados."
+    },
+    "forTeams": {
+      "title": "Para equipas e escolas",
+      "description": "Integre a sua organização, atribua cursos, acompanhe progresso real e pague só pelo que atribui — Datarango para equipas e escolas."
+    },
+    "pricing": {
+      "title": "Preços",
+      "description": "Um plano grátis para pessoas, depois subscreva, compre um curso ou gaste tokens conquistados. Equipas e escolas pagam um valor mensal fixo por lugar."
+    },
+    "quizzes": {
+      "title": "Quizzes",
+      "description": "Quizzes independentes com recompensas em tokens — teste-se em dados, IA e ML, ou encontre-os dentro dos cursos."
+    }
+  },
+  "learnerHome": {
+    "streak": "{days, plural, one {# dia seguido} other {# dias seguidos}}",
+    "startStreak": "Comece uma sequência hoje",
+    "level": "Nível {level}",
+    "levelProgress": "{xp} de {needed} XP para o nível {next}",
+    "empty": {
+      "allDoneTitle": "Terminou tudo o que começou",
+      "noneTitle": "Ainda não está inscrito em nada",
+      "allDoneHint": "Explore o catálogo à procura de algo novo.",
+      "noneHint": "Encontre um curso e inscreva-se. O seu progresso aparecerá aqui."
+    },
+    "browseCourses": "Explorar cursos",
+    "stats": {
+      "lessons": "Aulas concluídas",
+      "quizzes": "Quizzes aprovados",
+      "courses": "Cursos concluídos",
+      "certificates": "Certificados"
+    },
+    "alsoInProgress": "Também em curso",
+    "myCourses": "Os meus cursos",
+    "justOne": "Só um curso em curso.",
+    "recommended": "Recomendados para si",
+    "allCourses": "Todos os cursos",
+    "recentAttempts": "Tentativas de quiz recentes",
+    "quizLibrary": "Biblioteca de quizzes",
+    "noAttempts": "Ainda sem tentativas",
+    "noAttemptsHint": "Pratique com quizzes da biblioteca, ou faça um dentro de um curso.",
+    "browseQuizzes": "Explorar quizzes",
+    "yourCourse": "O seu curso",
+    "continue": "Continuar a aprender",
+    "next": "Seguinte: <b>{lesson}</b>",
+    "assigned": "Atribuído pela sua organização",
+    "pickUp": "Retome onde parou",
+    "resume": "Retomar",
+    "percentComplete": "{percent}% concluído",
+    "untitled": "Curso sem título",
+    "upcoming": "Brevemente",
+    "competitions": "Competições",
+    "noDeadlines": "Sem prazos próximos.",
+    "closes": "Termina a {date}",
+    "leaderboard": "Classificação",
+    "seeAll": "Ver tudo",
+    "noRankings": "Ainda sem classificações.",
+    "you": "(você)",
+    "recentBadges": "Emblemas recentes",
+    "allCount": "Todos ({count})",
+    "all": "Todos",
+    "firstBadge": "Conclua uma aula para ganhar o seu primeiro emblema.",
+    "attempt": {
+      "practice": "Quiz de prática",
+      "lesson": "Aula de quiz",
+      "exercise": "Exercício de módulo",
+      "marking": "Em avaliação",
+      "testing": "A executar testes"
+    },
+    "weekly": {
+      "title": "Atividade semanal",
+      "xpLede": "XP ganho nos últimos 7 dias",
+      "daysLede": "Dias em que aprendeu esta semana",
+      "xpThisWeek": "XP esta semana",
+      "empty": "Sem atividade nos últimos 7 dias. Conclua uma aula ou passe num quiz para preencher isto.",
+      "chartLabel": "Atividade de aprendizagem semanal",
+      "xp": "{xp, number} XP",
+      "active": "Ativo",
+      "activeDays": "Dias ativos",
+      "ofSeven": "{days}/7",
+      "lessons": "Aulas",
+      "quizzes": "Quizzes aprovados"
+    }
+  },
+  "competitions": {
+    "metric": {
+      "accuracy": "Exatidão",
+      "f1": "F1",
+      "rocAuc": "ROC AUC",
+      "mae": "MAE",
+      "rmse": "RMSE",
+      "logLoss": "Perda logarítmica"
+    },
+    "duration": {
+      "underMinute": "menos de um minuto",
+      "daysHours": "{days} d {hours} h",
+      "days": "{days} d",
+      "hoursMinutes": "{hours} h {mins} min",
+      "hours": "{hours} h",
+      "minutes": "{mins} min"
+    },
+    "startsIn": "Começa dentro de {time}",
+    "endsIn": "Termina dentro de {time}",
+    "noEndDate": "Sem data de fim",
+    "ended": "Terminou a {date}",
+    "phase": {
+      "live": "A decorrer",
+      "upcoming": "Brevemente",
+      "ended": "Terminada"
+    },
+    "tokens": "<n>{count, number}</n> tokens",
+    "kudos": "Reconhecimento",
+    "yourOrg": "A sua organização",
+    "noSummary": "Ainda sem resumo.",
+    "participants": "{count, plural, one {# participante} other {# participantes}}",
+    "detail": {
+      "rank": "Posição",
+      "participant": "Participante",
+      "you": "Você",
+      "status": {
+        "pending": "A aguardar avaliação",
+        "scored": "Avaliada",
+        "failed": "Recusada",
+        "uploading": "A carregar"
+      },
+      "back": "Voltar às competições",
+      "notFoundHint": "Pode ter sido removida, ou é privada de uma organização que não está a ver.",
+      "notFound": "Competição não encontrada",
+      "participants": "{count, plural, one {# participante} other {# participantes}}",
+      "metricDirection": "{metric} · {higher, select, true {mais alto é melhor} other {mais baixo é melhor}}",
+      "all": "Todas as competições",
+      "orgOnly": "Só a sua organização",
+      "tabs": {
+        "leaderboard": "Classificação",
+        "submissions": "As suas submissões",
+        "rules": "Regras"
+      },
+      "viewDataset": "Ver o conjunto de dados",
+      "board": {
+        "final": "Classificação final (privada)",
+        "live": "Classificação",
+        "finalNote": "Ordenada pelos {hidden}% ocultos das linhas de teste, usando a melhor submissão de cada participante na classificação pública.",
+        "liveNote": "Avaliada em {share}% das linhas de teste. A classificação final usa os outros {hidden}%, revelados quando a competição termina.",
+        "emptyHint": "A classificação aparece quando as submissões forem avaliadas.",
+        "empty": "Ainda sem pontuações",
+        "privateScore": "{metric} privado",
+        "bestScore": "Melhor {metric}",
+        "publicAtClose": "Classificação pública no encerramento",
+        "publicScore": "{metric} público"
+      },
+      "submissions": {
+        "joinHint": "Junte-se à competição para submeter previsões e aparecer na classificação.",
+        "didNotEnter": "Não participou nesta.",
+        "none": "Sem submissões",
+        "uploadHint": "Carregue um CSV de previsões no painel ao lado.",
+        "noneYet": "Ainda sem submissões",
+        "public": "público",
+        "private": "privado"
+      },
+      "rules": {
+        "metric": "Métrica",
+        "metricValue": "{metric} ({higher, select, true {mais alto} other {mais baixo}} é melhor)",
+        "submissions": "Submissões",
+        "submissionsValue": "{perDay} por dia, repostas à meia-noite UTC. Ficheiros CSV até 20 MB.",
+        "leaderboard": "Classificação",
+        "splitBoard": "A classificação ao vivo avalia {share}% das linhas de teste; a classificação final usa os outros {hidden}%.",
+        "fullBoard": "Avaliada em todas as linhas de teste.",
+        "opens": "Abre",
+        "openNow": "Aberta agora",
+        "closes": "Termina",
+        "noEndDate": "Sem data de fim",
+        "rewards": "Recompensas",
+        "rewardsValue": "{tokens, number} tokens partilhados pelos {places} primeiros",
+        "kudosOnly": "Só reconhecimento",
+        "whoCanEnter": "Quem pode participar",
+        "orgMembers": "Membros da organização anfitriã",
+        "everyone": "Todos",
+        "ties": "Em caso de empate, ganha quem submeteu primeiro. A sua melhor pontuação pública escolhe a submissão que conta para a classificação final."
+      },
+      "action": {
+        "tooBig": "As submissões são ficheiros CSV até 20 MB.",
+        "failed": "A submissão falhou — tente novamente.",
+        "opensIn": "Abre dentro de",
+        "timeLeft": "Tempo restante",
+        "status": "Estado",
+        "noEndDate": "Sem data de fim",
+        "closed": "Terminada",
+        "prize": "Prémio",
+        "prizeValue": "<n>{tokens, number}</n> tokens · top {places}",
+        "kudos": "Reconhecimento",
+        "closedJoined": "Esta competição terminou. A sua posição final está na classificação.",
+        "closedNotJoined": "Esta competição terminou. A classificação final continua visível.",
+        "joining": "A entrar…",
+        "join": "Entrar na competição",
+        "joinNote": "Entrada gratuita. Pode ver primeiro o conjunto de dados.",
+        "dayCap": "Já usou as {perDay} submissões de hoje. A contagem reinicia à meia-noite UTC.",
+        "choose": "Escolher um CSV de previsões",
+        "fileHint": "CSV · até 20 MB",
+        "uploading": "A carregar…",
+        "submit": "Submeter previsões",
+        "usedToday": "Usadas hoje",
+        "usedCount": "{used}/{perDay}",
+        "scoresNote": "As pontuações aparecem quando a avaliação termina. As submissões mantêm o seu lugar na fila.",
+        "upload": {
+          "expired": "A ligação de envio expirou. Tente novamente.",
+          "refused": "O armazenamento recusou o envio (HTTP {status}).",
+          "unreachable": "O envio não conseguiu chegar ao armazenamento."
+        }
+      }
+    },
+    "list": {
+      "title": "Competições",
+      "subtitle": "Avalie os seus modelos com dados reais contra os restantes participantes.",
+      "status": "Estado",
+      "eligibility": "Elegibilidade",
+      "eligibilityOptions": {
+        "open": "Abertas a todos",
+        "org": "A minha organização"
+      },
+      "search": "Pesquisar competições…",
+      "sort": {
+        "endingSoon": "A terminar",
+        "newest": "Mais recentes",
+        "prize": "Prémio"
+      },
+      "noMatch": "Nenhuma competição corresponde a estes filtros",
+      "none": "Ainda sem competições",
+      "noMatchHint": "Experimente outro estado ou limpe os filtros.",
+      "noneHint": "Quando uma competição abrir, aparece aqui."
+    }
+  },
+  "lesson": {
+    "notFound": "Aula não encontrada",
+    "notFoundHint": "Pode ter passado para uma nova versão do curso.",
+    "backToCourse": "Voltar ao curso",
+    "enrollHint": "Inscreva-se para começar este curso.",
+    "goToCourse": "Ir para o curso",
+    "courseDoneNote": "Concluiu este curso. Veja, ouça e leia o que quiser; os quizzes e exercícios estão fechados.",
+    "studyProgress": "Progresso",
+    "percentComplete": "{percent}% concluído",
+    "position": "{module} · Aula {n} de {total}",
+    "curriculum": {
+      "title": "Programa",
+      "count": "{done}/{total}",
+      "locked": "Bloqueado",
+      "completed": "(concluída)",
+      "exercise": "Exercício de módulo",
+      "passed": "(aprovado)",
+      "required": "Obrigatório",
+      "module": "Módulo {n}"
+    },
+    "footer": {
+      "reviewing": "Curso concluído · a rever",
+      "quizPassed": "Quiz aprovado · aula concluída",
+      "complete": "Aula concluída",
+      "finished": "Terminou esta aula?",
+      "finishedHint": "Marcá-la como feita regista o seu progresso e leva-o ao passo seguinte.",
+      "saving": "A guardar…",
+      "markComplete": "Marcar como concluída",
+      "takeExercise": "Fazer o exercício",
+      "next": "Aula seguinte"
+    },
+    "body": {
+      "quizzesClosed": "Os quizzes estão fechados",
+      "quizPassed": "Passou neste quiz",
+      "quizzesClosedHint": "Concluiu este curso, por isso os quizzes já não aceitam tentativas.",
+      "quizPassedHint": "A aula está concluída. Continue para a aula seguinte.",
+      "mediaMissing": "{kind, select, video {O vídeo ainda não está disponível} other {O áudio ainda não está disponível}}",
+      "mediaMissingHint": "O criador ainda não acabou de o adicionar. O resto do curso não é afetado.",
+      "empty": "Esta aula ainda não tem conteúdo.",
+      "linkMissingHint": "O criador não adicionou a ligação.",
+      "slidesMissing": "Os diapositivos ainda não estão disponíveis",
+      "slidesMissingHint": "O criador não adicionou a apresentação.",
+      "external": "Esta aula decorre noutro site",
+      "open": "Abrir",
+      "linkMissing": "Ligação ainda não adicionada",
+      "notebook": "Notebook prático",
+      "notebookHint": "Trabalhe-o no seu espaço de notebooks e depois volte para o marcar como feito.",
+      "openNotebooks": "Abrir notebooks",
+      "resources": "Recursos",
+      "transcript": "Transcrição"
+    }
+  },
+  "course": {
+    "notFound": "Curso não encontrado",
+    "notFoundHint": "Pode ter sido despublicado.",
+    "back": "Voltar aos cursos",
+    "modules": "{count, plural, one {# módulo} other {# módulos}}",
+    "lessons": "{count, plural, one {# aula} other {# aulas}}",
+    "exercises": "{count, plural, one {# exercício} other {# exercícios}}",
+    "updated": "Atualizado a {date}",
+    "tabs": {
+      "overview": "Visão geral",
+      "curriculum": "Programa",
+      "resources": "Recursos",
+      "discussion": "Discussão"
+    },
+    "study": {
+      "title": "Progresso",
+      "percentComplete": "{percent}% concluído",
+      "done": "Curso concluído. O seu certificado está à espera.",
+      "messages": {
+        "ready": "Quando quiser. A primeira aula é curta.",
+        "start": "Bom começo. Pouco e frequente vale mais do que uma sessão longa.",
+        "rhythm": "Está a encontrar o seu ritmo. Continue.",
+        "halfway": "Passou a metade. O mais difícil ficou para trás.",
+        "nearly": "Quase lá. Só mais um esforço."
+      },
+      "revisit": "Rever",
+      "upNext": "A seguir",
+      "startWith": "Comece por",
+      "review": "Rever o curso",
+      "takeExercise": "Fazer o exercício",
+      "continue": "Continuar a aprender",
+      "start": "Começar a aprender",
+      "viewCertificate": "Ver certificado"
+    },
+    "purchase": {
+      "tokens": "{tokens, number} tokens",
+      "enrolling": "A inscrever…",
+      "startFree": "Começar grátis",
+      "notOnSale": "Este curso não está à venda de momento.",
+      "contents": "{modules, plural, one {# módulo} other {# módulos}}, {lessons, plural, one {# aula} other {# aulas}}",
+      "certificate": "Certificado no fim do curso",
+      "buyFor": "Comprar por {price}",
+      "buyTitle": "Comprar {title}?",
+      "buyBody": "Ser-lhe-á cobrado {price}, e o curso abre assim que o pagamento for aceite.",
+      "cancel": "Cancelar",
+      "purchased": "Compra concluída. O curso é seu.",
+      "redirecting": "A abrir a página de pagamento…",
+      "paying": "A pagar…",
+      "pay": "Pagar {price}",
+      "orPayTokens": "Ou pagar {tokens, number} tokens",
+      "unlockFor": "Desbloquear por {tokens, number} tokens",
+      "short": "Tem {balance, number} tokens. Ganhe mais passando em quizzes e exercícios, ou compre um pacote.",
+      "unlockTitle": "Desbloquear {title}?",
+      "unlockShort": "Este curso custa {tokens, number} tokens e tem {balance, number}.",
+      "unlockBody": "Serão retirados {tokens, number} tokens do seu saldo de {balance, number}, ficando com {left, number}. Se o desbloqueio falhar, os tokens são devolvidos.",
+      "unlocking": "A desbloquear…",
+      "unlock": "Desbloquear curso"
+    },
+    "more": "Mais cursos"
+  },
+  "quiz": {
+    "loading": "A carregar o questionário…",
+    "unavailable": "Este questionário não está disponível. Talvez ainda não tenha sido publicado.",
+    "passAt": "Aprovação a {percent}",
+    "noAttemptsLeft": "Sem tentativas restantes",
+    "attemptsLeft": "{count, plural, one {# tentativa restante} other {# tentativas restantes}}",
+    "libraryWarning": "Feito a partir da biblioteca, não conta para nenhum curso — faça-o dentro do curso para isso.",
+    "autosave": "As respostas são guardadas à medida que avança — pode voltar a isto.",
+    "submitting": "A enviar…",
+    "submit": "Enviar respostas",
+    "question": {
+      "legend": "Pergunta {n}",
+      "answerLabel": "Resposta à pergunta {n}",
+      "answerPlaceholder": "A sua resposta",
+      "pythonPlaceholder": "Escreva aqui o seu Python",
+      "hiddenTests": "Testes ocultos são executados sobre este código quando envia. Experimente primeiro no seu notebook, se quiser.",
+      "codePlaceholder": "O seu código",
+      "points": "{count, plural, one {# ponto} other {# pontos}}",
+      "selectAll": "selecione todas as que se aplicam"
+    },
+    "result": {
+      "testing": "A executar os seus testes…",
+      "reviewing": "Enviado — a aguardar correção",
+      "passed": "Aprovado",
+      "notPassed": "Ainda não aprovado",
+      "testingBody": "{title} — o seu código está a ser executado contra os testes do exercício. Normalmente demora alguns segundos; pode sair e voltar.",
+      "reviewingBody": "{title} — {count, plural, one {# resposta está} other {# respostas estão}} com um corretor. Será notificado quando tiver nota.",
+      "undecided": "Ainda faltam decidir {left} de {total} pontos, por isso ainda não há nota.",
+      "progressAfterMarking": "O seu progresso no curso é atualizado depois da correção.",
+      "score": "{title} — {points} de {total} pontos ({percent}%).",
+      "counts": "Isto conta para o seu curso.",
+      "progressUpdated": "O seu progresso no curso foi atualizado.",
+      "notEnrolled": "Avaliado, mas não atualizou nenhum curso — talvez não esteja inscrito.",
+      "fromLibrary": "Feito a partir da biblioteca, por isso não altera o progresso em nenhum curso.",
+      "perQuestion": "Por pergunta",
+      "question": "Pergunta {n}",
+      "runningTests": "a executar testes",
+      "pointsPending": "— /{total}",
+      "points": "{points}/{total}",
+      "markerNote": "Nota do corretor:",
+      "didNotFinish": "O seu código não chegou ao fim",
+      "testsPassed": "{passed} de {count, plural, one {# teste aprovado} other {# testes aprovados}}"
+    }
+  },
+  "catalog": {
+    "allTitle": "Todos os cursos",
+    "mineTitle": "Os meus cursos",
+    "allSubtitle": "Tudo o que está publicado no Datarango.",
+    "mineSubtitle": "Os cursos em que se inscreveu e até onde chegou.",
+    "tabs": {
+      "all": "Todos",
+      "in-progress": "Em curso",
+      "completed": "Concluídos"
+    },
+    "search": "Pesquisar cursos…",
+    "noMatch": "Nada corresponde a essa pesquisa",
+    "noneYet": "Ainda não há cursos publicados",
+    "noMatchHint": "Experimente outro termo.",
+    "noneYetHint": "Quando os criadores publicarem, os cursos aparecem aqui.",
+    "noneCompleted": "Ainda nada concluído",
+    "noneInProgress": "Nada em curso",
+    "noneCompletedHint": "Conclua todas as lições de um curso e ele aparece aqui, com o certificado.",
+    "noneInProgressHint": "Inscreva-se num curso e ele aparece aqui com o seu progresso.",
+    "browse": "Explorar cursos",
+    "noSummary": "Ainda sem resumo.",
+    "enrolled": "Inscrito",
+    "untitled": "Curso sem título",
+    "notStarted": "Não iniciado",
+    "assigned": "Atribuído pela sua organização",
+    "review": "Rever",
+    "continue": "Continuar",
+    "start": "Começar",
+    "viewCourse": "Ver curso"
+  },
+  "syllabus": {
+    "title": "Programa",
+    "counts": "{modules, plural, one {# módulo} other {# módulos}} · {lessons, plural, one {# lição} other {# lições}}",
+    "empty": "Este curso ainda não tem módulos publicados.",
+    "progress": "{done}/{total}",
+    "completed": "Concluído",
+    "review": "Rever",
+    "open": "Abrir",
+    "enroll": "Inscreva-se para começar",
+    "passed": "Aprovado",
+    "exercise": "Exercício",
+    "exerciseTitle": "Exercício de fim de módulo",
+    "toGo": "{count, plural, one {falta # lição} other {faltam # lições}}",
+    "takeIt": "Fazer"
+  },
+  "lessonKind": {
+    "video": "Vídeo",
+    "text": "Leitura",
+    "audio": "Áudio",
+    "quiz": "Questionário",
+    "notebook": "Notebook",
+    "slides": "Diapositivos",
+    "external": "Externo"
+  },
+  "overview": {
+    "outcomes": "O que vai aprender",
+    "about": "Sobre este curso",
+    "prerequisites": "Antes de começar",
+    "audience": "Para quem é",
+    "inside": "O que inclui",
+    "kinds": {
+      "video": "<n>{count, number}</n> {count, plural, one {vídeo} other {vídeos}}",
+      "text": "<n>{count, number}</n> {count, plural, one {leitura} other {leituras}}",
+      "audio": "<n>{count, number}</n> {count, plural, one {lição áudio} other {lições áudio}}",
+      "quiz": "<n>{count, number}</n> {count, plural, one {questionário} other {questionários}}",
+      "notebook": "<n>{count, number}</n> {count, plural, one {notebook} other {notebooks}}",
+      "slides": "<n>{count, number}</n> {count, plural, one {apresentação} other {apresentações}}",
+      "external": "<n>{count, number}</n> {count, plural, one {recurso externo} other {recursos externos}}"
+    },
+    "exercises": "<n>{count, number}</n> {count, plural, one {exercício} other {exercícios}} de fim de módulo",
+    "empty": "Este curso ainda não tem lições publicadas."
+  },
+  "creator": {
+    "following": "A seguir",
+    "follow": "Seguir",
+    "stats": "{followers, plural, one {# seguidor} other {# seguidores}} · {courses, plural, one {# curso} other {# cursos}}",
+    "website": "Site",
+    "about": "Sobre o criador",
+    "followers": "{count, plural, one {# seguidor} other {# seguidores}}",
+    "courses": "{count, plural, one {# curso} other {# cursos}}",
+    "viewProfile": "Ver perfil",
+    "saved": "Guardado",
+    "save": "Guardar"
+  },
+  "resources": {
+    "empty": "Ainda sem recursos",
+    "emptyHint": "Os diapositivos, conjuntos de dados e ficheiros que o criador anexar a este curso aparecem aqui."
+  },
+  "buyTokens": {
+    "title": "Comprar tokens",
+    "description": "Use-os para desbloquear cursos. Quanto maior o pacote, mais barato fica cada token. Paga no Paystack, e os tokens chegam assim que o pagamento for confirmado.",
+    "none": "Os pacotes de tokens não estão à venda neste momento. Volte em breve.",
+    "packs": "Pacotes de tokens",
+    "tokens": "{count, plural, one {# token} other {# tokens}}",
+    "perToken": "{price} por token",
+    "save": "Poupe {percent}",
+    "cancel": "Cancelar",
+    "redirecting": "A abrir a página de pagamento…",
+    "starting": "A iniciar…",
+    "pay": "Pagar {price}",
+    "choose": "Escolha um pacote"
+  },
+  "exercise": {
+    "back": "Voltar ao curso",
+    "title": "Exercício",
+    "loading": "A carregar…",
+    "notFound": "Exercício não encontrado",
+    "notFoundHint": "Pode ter passado para uma nova versão do curso.",
+    "enroll": "Inscreva-se para fazer este exercício.",
+    "none": "Este módulo ainda não tem exercício.",
+    "pageTitle": "{module} — exercício",
+    "subtitle": "Seja aprovado para concluir o módulo.",
+    "passed": "Aprovado",
+    "lessonsDone": "{done}/{total} lições feitas",
+    "overview": "Visão geral do curso",
+    "passedTitle": "Foi aprovado neste exercício",
+    "closedTitle": "Este exercício está fechado",
+    "courseDone": "Concluiu este curso, por isso os exercícios já não aceitam tentativas.",
+    "moduleDone": "O exercício do módulo está feito. Continue com o curso.",
+    "lessonsFirst": "Termine primeiro as lições",
+    "rule": "Um módulo só fica concluído quando todas as lições estão feitas <em>e</em> este exercício foi aprovado.",
+    "remaining": "{count, plural, one {Falta # lição neste módulo.} other {Faltam # lições neste módulo.}}",
+    "goTo": "Ir para {lesson}"
+  },
+  "wallet": {
+    "title": "Carteira",
+    "subtitle": "O que ganhou ou comprou, e em que o gastou.",
+    "balance": "O seu saldo",
+    "balanceEmpty": "Ganhe-os com questionários, ou compre um pacote",
+    "tokensUnit": "{count, plural, one {# token} other {# tokens}}",
+    "tokensWord": "{count, plural, one {token} other {tokens}}",
+    "earned": "Ganhos no total",
+    "entries": "{count, plural, one {# movimento} other {# movimentos}}",
+    "staked": "Em jogo em competições",
+    "stakedHint": "Prémios em jogo, não os seus tokens",
+    "empty": "Ainda nada na carteira",
+    "emptyHint": "Ganhe tokens ao passar em questionários com recompensa, ou compre um pacote. Use-os para desbloquear cursos.",
+    "browse": "Explorar cursos",
+    "statement": "Extrato",
+    "unlocks": "Desbloqueios",
+    "kind": {
+      "reward": "Ganho",
+      "redemptionReserve": "Desbloqueio",
+      "redemptionCommit": "Desbloqueio liquidado",
+      "redemptionRelease": "Reembolsado",
+      "adjustment": "Ajuste",
+      "purchase": "Comprado"
+    },
+    "unlockFailed": "O desbloqueio não foi concluído",
+    "unlocked": "Curso desbloqueado",
+    "status": {
+      "reserved": "Reservado",
+      "committed": "Confirmado",
+      "compensated": "Compensado"
+    },
+    "open": "Abrir",
+    "refunded": "Reembolsado na totalidade"
+  },
+  "achievements": {
+    "title": "Conquistas",
+    "subtitle": "O que conquistou, o que está perto, e o que fica registado.",
+    "level": "Nível",
+    "xpTotal": "{xp, number} XP no total",
+    "streak": "Sequência atual",
+    "best": "{count, plural, one {Melhor: # dia} other {Melhor: # dias}}",
+    "noStreak": "Volte amanhã para começar uma",
+    "badges": "Distintivos",
+    "ratio": "{done}/{total}",
+    "certificates": "Certificados",
+    "verifiable": "Verificáveis publicamente",
+    "earnedCount": "{count, number} conquistados",
+    "noBadges": "Ainda não há distintivos configurados.",
+    "noCertificates": "Conclua todos os módulos de um curso — lições e exercícios de fim de módulo — e o certificado é emitido automaticamente.",
+    "verify": "Verificar",
+    "levelN": "Nível {level}",
+    "toNext": "{xp, number} / {needed, number} XP até ao nível {next}",
+    "barLabel": "Nível {level}, {percent}% até ao nível {next}",
+    "earnedOn": "Conquistado a {date}",
+    "progress": "{done, number} / {total, number}"
+  },
+  "certificates": {
+    "title": "Certificados",
+    "subtitle": "Obtidos ao concluir todas as lições e exercícios de fim de módulo.",
+    "empty": "Ainda sem certificados",
+    "emptyHint": "Conclua um curso — todas as lições e o exercício de cada módulo — e um certificado é emitido automaticamente.",
+    "browse": "Explorar cursos",
+    "issued": "Emitido a {date}",
+    "view": "Ver",
+    "preparing": "O seu PDF está a ser preparado",
+    "pdfSoon": "PDF em breve",
+    "retry": "Tentar novamente",
+    "pdf": "PDF",
+    "copied": "Copiado",
+    "copy": "Copiar ligação"
+  },
+  "leaderboard": {
+    "title": "Classificação",
+    "subtitle": "Formandos ordenados pelo XP que ganharam.",
+    "rank": "A sua posição",
+    "rankValue": "#{rank}",
+    "notRanked": "Ainda não está no top {places}",
+    "xp": "O seu XP",
+    "level": "Nível {level}",
+    "streak": "Sequência atual",
+    "empty": "Ainda ninguém ganhou XP. Termine uma lição ou passe num questionário para ser o primeiro.",
+    "myCourses": "Ir para os meus cursos",
+    "you": "Você",
+    "levelShort": "Nv. {level}"
+  },
+  "favorites": {
+    "title": "Favoritos",
+    "subtitle": "Cursos que guardou para mais tarde.",
+    "empty": "Ainda nada guardado",
+    "emptyHint": "Carregue em Guardar em qualquer curso para o manter aqui.",
+    "browse": "Explorar cursos",
+    "by": "por {name}"
+  },
+  "quizzes": {
+    "all": "Todos os questionários",
+    "title": "Questionários",
+    "subtitle": "Questionários de prática publicados no Datarango. Fazê-los aqui é prática — não faz avançar nenhum curso.",
+    "search": "Pesquisar questionários…",
+    "noMatch": "Nada corresponde a essa pesquisa",
+    "none": "Ainda não há questionários publicados",
+    "noMatchHint": "Experimente outro termo.",
+    "noneHint": "Quando um criador publicar um questionário, ele aparece aqui.",
+    "card": {
+      "marking": "Em correção",
+      "passed": "Aprovado",
+      "attempted": "Tentado",
+      "noDescription": "Sem descrição.",
+      "questions": "{count, plural, one {# pergunta} other {# perguntas}}",
+      "toPass": "{percent} para passar",
+      "minutes": "{count, number} min",
+      "notScored": "Ainda sem nota",
+      "best": "Melhor {percent}",
+      "attemptsUsed": "{used} de {count, plural, one {# tentativa usada} other {# tentativas usadas}}",
+      "attempts": "{count, plural, one {# tentativa} other {# tentativas}}",
+      "viewSubmission": "Ver submissão →",
+      "review": "Rever →",
+      "tryAgain": "Tentar novamente →",
+      "start": "Começar questionário →"
+    }
+  },
+  "creatorPage": {
+    "notFound": "Criador não encontrado",
+    "browse": "Explorar cursos",
+    "followers": "<n>{count, number}</n> {count, plural, one {seguidor} other {seguidores}}",
+    "courses": "<n>{count, number}</n> {count, plural, one {curso} other {cursos}}",
+    "coursesTitle": "Cursos",
+    "noCourses": "Ainda sem cursos publicados"
+  },
+  "datasets": {
+    "title": "Conjuntos de dados",
+    "subtitle": "Dados reais para aprender e competir.",
+    "search": "Pesquisar conjuntos de dados…",
+    "noMatch": "Nada corresponde a essa pesquisa",
+    "none": "Ainda não há conjuntos de dados publicados",
+    "noMatchHint": "Experimente outro termo.",
+    "noneHint": "Os conjuntos de dados publicados aparecem aqui, prontos a explorar.",
+    "columns": {
+      "dataset": "Conjunto de dados",
+      "tags": "Etiquetas",
+      "license": "Licença",
+      "downloads": "Transferências",
+      "updated": "Atualizado",
+      "open": "Abrir"
+    },
+    "noSummary": "Ainda sem resumo.",
+    "moreTags": "+{count, number}",
+    "view": "Ver →"
+  },
+  "dataset": {
+    "title": "Conjunto de dados",
+    "loading": "A carregar…",
+    "notFound": "Conjunto de dados não encontrado",
+    "notFoundHint": "Pode ter deixado de estar publicado.",
+    "back": "Voltar aos conjuntos de dados",
+    "noSummary": "Ainda sem resumo.",
+    "all": "Todos os conjuntos de dados",
+    "downloads": "{count, plural, one {# transferência} other {# transferências}}",
+    "version": "Versão {number}",
+    "published": "publicada a {date}",
+    "noFiles": "Sem ficheiros nesta versão",
+    "noFilesHint": "O editor ainda não terminou de carregar o conteúdo desta versão.",
+    "columns": {
+      "file": "Ficheiro",
+      "size": "Tamanho",
+      "type": "Tipo"
+    },
+    "download": "Transferir",
+    "history": "Histórico de versões",
+    "draft": "rascunho"
+  },
+  "notebooks": {
+    "title": "Notebooks",
+    "subtitle": "Um kernel Jupyter só seu, para trabalhar o material dos cursos e os conjuntos de dados.",
+    "history": "Histórico",
+    "starting": "A iniciar…",
+    "start": "Iniciar um notebook",
+    "empty": "Nenhum notebook em execução",
+    "emptyHint": "Iniciar um dá-lhe um kernel durante até duas horas. É recuperado após 15 minutos de inatividade — os ficheiros ficam guardados, o kernel não.",
+    "new": "Novo notebook",
+    "stopping": "A parar…",
+    "stop": "Parar",
+    "status": {
+      "pending": {
+        "label": "Em fila",
+        "note": "Aceite — ainda nada está a correr."
+      },
+      "starting": {
+        "label": "A iniciar",
+        "note": "A obter a imagem e a arrancar o kernel."
+      },
+      "running": {
+        "label": "Em execução",
+        "note": "O kernel está ativo e a responder."
+      },
+      "stopping": {
+        "label": "A parar",
+        "note": "Paragem pedida; a aguardar o ambiente."
+      },
+      "stopped": {
+        "label": "Parado",
+        "note": "O kernel já não existe. Os seus ficheiros foram guardados."
+      },
+      "failed": {
+        "label": "Falhou",
+        "note": "Nunca chegou a arrancar, ou terminou abruptamente."
+      },
+      "reason": "Motivo: <b>{reason}</b>"
+    },
+    "expired": "excedeu o limite de tempo, será recuperado em breve",
+    "leftHours": "faltam {hours} h {minutes} min",
+    "leftMinutes": "faltam {minutes} min"
+  },
+  "search": {
+    "title": "Pesquisa",
+    "emptySubtitle": "Encontre cursos, questionários, conjuntos de dados e competições no Datarango.",
+    "empty": "Pesquise alguma coisa",
+    "emptyHint": "Use a caixa no topo para pesquisar cursos, questionários, conjuntos de dados e competições.",
+    "resultsTitle": "Pesquisa: {q}",
+    "resultsSubtitle": "Cursos, questionários, conjuntos de dados e competições no Datarango.",
+    "tabs": {
+      "course": "Cursos",
+      "quiz": "Questionários",
+      "dataset": "Conjuntos de dados",
+      "competition": "Competições"
+    },
+    "kind": {
+      "course": "Curso",
+      "quiz": "Questionário",
+      "dataset": "Conjunto de dados",
+      "competition": "Competição"
+    },
+    "unavailable": "A pesquisa não está disponível",
+    "unavailableHint": "O índice de pesquisa não está a responder neste momento. Pode continuar a explorar o catálogo.",
+    "browse": "Explorar cursos",
+    "noMatch": {
+      "course": "Nenhum curso corresponde a «{q}»",
+      "quiz": "Nenhum questionário corresponde a «{q}»",
+      "dataset": "Nenhum conjunto de dados corresponde a «{q}»",
+      "competition": "Nenhuma competição corresponde a «{q}»"
+    },
+    "noMatchHint": "Experimente menos palavras, ou outro separador acima.",
+    "pageInfo": "Página {page} de {pages} · {count, plural, one {cerca de # resultado} other {cerca de # resultados}}",
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "closed": "Encerrada",
+    "modules": "{count, plural, one {# módulo} other {# módulos}}",
+    "questions": "{count, plural, one {# pergunta} other {# perguntas}}",
+    "files": "{count, plural, one {# ficheiro} other {# ficheiros}}",
+    "scoredBy": "avaliada por {metric}",
+    "ends": "termina a {date}",
+    "updated": "atualizado a {date}"
+  },
+  "toasts": {
+    "downloadFailed": "Não foi possível iniciar a transferência.",
+    "joined": "Está dentro — boa sorte!",
+    "submissionReceived": "Submissão recebida — a aguardar avaliação.",
+    "unlocked": "Desbloqueado — o curso está na sua biblioteca.",
+    "rewardSaved": "Recompensa guardada.",
+    "priceSaved": "Preço guardado.",
+    "enrolled": "Está inscrito",
+    "notebookStarting": "O notebook está a iniciar",
+    "notebookStopped": "Notebook parado"
+  },
+  "learnerShell": {
+    "greeting": {
+      "welcome": "Bem-vindo de volta, {name}",
+      "morning": "Bom dia, {name}",
+      "afternoon": "Boa tarde, {name}",
+      "evening": "Boa noite, {name}"
+    },
+    "learner": "formando",
+    "subtitle": "Continue onde ficou",
+    "search": "Pesquisar cursos e questionários…",
+    "role": "Formando",
+    "orgView": "Vista {org}"
+  },
+  "paystackReturn": {
+    "myCourses": "Os meus cursos",
+    "wallet": "Carteira",
+    "courseTitle": "Está dentro",
+    "courseBody": "Pagamento recebido e o curso é seu. Vai receber um recibo por email.",
+    "startLearning": "Começar a aprender",
+    "backToCourse": "Voltar ao curso",
+    "tokensTitle": "{count, plural, one {# token está a caminho} other {# tokens estão a caminho}}",
+    "tokensBought": "Tokens comprados",
+    "tokensBody": "Pagamento recebido. Vão aparecer na sua carteira dentro de segundos, e vai receber um recibo por email."
+  },
+  "inviteDone": {
+    "home": "Ir para o seu painel",
+    "description": "Os cursos que lhe atribuírem aparecem no seu painel."
+  },
+  "console": {
+    "common": {
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "today": "Hoje",
+      "yesterday": "Ontem",
+      "daysAgo": "{count, plural, one {há # dia} other {há # dias}}",
+      "cancel": "Cancelar",
+      "saving": "A guardar…",
+      "back": "Voltar",
+      "noOrg": "Nenhuma organização selecionada",
+      "noOrgHint": "Mude primeiro para uma organização.",
+      "save": "Guardar",
+      "loading": "A carregar…",
+      "continue": "Continuar",
+      "previous": "Anterior",
+      "next": "Seguinte"
+    },
+    "roles": {
+      "pageTitle": "Funções e permissões",
+      "pickOrg": "Escolha uma organização para ver as suas funções.",
+      "subtitle": "O que cada função permite a um membro fazer. As políticas de acesso podem acrescentar ou retirar permissões a uma função.",
+      "new": "Nova função",
+      "readOnly": "Pode consultar as funções, mas não alterá-las. Editar requer <p></p>.",
+      "search": "Pesquisar funções…",
+      "type": "Tipo",
+      "builtIn": "Predefinida",
+      "custom": "Personalizada",
+      "noMatch": "Nenhuma função corresponde",
+      "noMatchHint": "Experimente outra pesquisa ou limpe o filtro.",
+      "role": "Função",
+      "permissions": "Permissões",
+      "areas": "Áreas",
+      "members": "Membros",
+      "actions": "Ações",
+      "none": "Nenhuma",
+      "view": "Ver",
+      "sheet": {
+        "builtIn": "Predefinida. Definida pela plataforma, por isso significa o mesmo em todas as organizações.",
+        "custom": "Exclusiva desta organização.",
+        "holders": "{count, plural, one {# membro tem-na.} other {# membros têm-na.}}",
+        "empty": "Sem permissões. Um membro com esta função pode iniciar sessão e não vê mais nada.",
+        "inUse": "Passe primeiro os seus membros para outra função",
+        "delete": "Eliminar função",
+        "edit": "Editar função"
+      },
+      "newSubtitle": "Escolha exatamente o que os membros com esta função podem fazer.",
+      "all": "Todas as funções",
+      "cantCreate": "Não pode criar funções",
+      "createNeeds": "Criar funções requer <p></p>.",
+      "editName": "Editar {role}",
+      "editSubtitle": "As permissões que guardar substituem o conjunto atual da função.",
+      "cantEdit": "Não pode editar funções",
+      "editNeeds": "Editar funções requer <p></p>.",
+      "notFound": "Função não encontrada",
+      "notFoundHint": "Pode ter sido eliminada.",
+      "builtInLocked": "As funções predefinidas não podem ser editadas",
+      "builtInLockedHint": "Em vez disso, crie uma função personalizada com as permissões de que precisa."
+    },
+    "createOrg": {
+      "title": "Crie a sua organização",
+      "body": "As organizações permitem convidar membros, atribuir cursos e gerir lugares.",
+      "name": "Nome da organização",
+      "placeholder": "Academia Acme",
+      "creating": "A criar…",
+      "create": "Criar organização"
+    },
+    "suspended": {
+      "banner": "A subscrição de {org} está suspensa. Os membros não podem usar a plataforma até a fatura pendente ser paga. Tudo é mantido e volta a ficar como estava.",
+      "title": "Subscrição suspensa",
+      "payerBody": "A subscrição de {org} está suspensa, por isso os seus membros, cursos e relatórios estão em pausa. Pague a fatura pendente para repor tudo como estava.",
+      "memberBody": "A subscrição de {org} está suspensa. Contacte o administrador da sua organização para repor o acesso.",
+      "goToBilling": "Ir para a faturação"
+    },
+    "invoiceStatus": {
+      "open": "A pagamento",
+      "paid": "Paga",
+      "uncollectible": "Por pagar",
+      "void": "Anulada",
+      "noCharge": "Sem custos"
+    },
+    "coursePurchase": {
+      "owned": "A sua organização é proprietária deste curso.",
+      "paid": "Curso pago · {amount}",
+      "paidHint": "Incluído se o seu plano abranger o catálogo. Caso contrário, compre-o uma vez para a sua organização e atribua-o a quem quiser.",
+      "buyFor": "Comprar por {amount}",
+      "needs": "Comprar requer <p></p>.",
+      "confirmTitle": "Comprar {title} para a sua organização?",
+      "confirmBody": "{amount} será cobrado à faturação da sua organização. Depois pode atribuir o curso a qualquer membro.",
+      "cancel": "Cancelar",
+      "bought": "Curso comprado. Já o pode atribuir aos membros.",
+      "redirecting": "A abrir a página de pagamento…",
+      "paying": "A pagar…",
+      "pay": "Pagar {amount}"
+    },
+    "memberAction": {
+      "suspend": {
+        "title": "Suspender {name}?",
+        "body": "Perde o acesso a esta organização e aos seus cursos dentro de um minuto, mas continua a ser membro: a função, o lugar e o progresso são mantidos. Reponha-o para lhe devolver tudo.",
+        "confirm": "Suspender",
+        "pending": "A suspender…"
+      },
+      "restore": {
+        "title": "Repor {name}?",
+        "body": "Recupera o acesso com a mesma função que tinha antes.",
+        "confirm": "Repor",
+        "pending": "A repor…"
+      },
+      "delete": {
+        "title": "Remover {name}?",
+        "body": "É removido desta organização e perde o acesso de imediato, e o seu lugar fica livre. O seu histórico de aprendizagem pessoal continua a ser seu. Pode voltar a convidá-lo mais tarde.",
+        "confirm": "Remover",
+        "pending": "A remover…"
+      }
+    },
+    "permissions": {
+      "members": {
+        "view": "Ver membros",
+        "invite": "Convidar membros",
+        "manage": "Editar membros (mudar função)",
+        "suspend": "Suspender e repor membros",
+        "delete": "Remover membros"
+      },
+      "roles": {
+        "manage": "Gerir funções"
+      },
+      "courses": {
+        "assign": "Atribuir cursos",
+        "manage": "Criar e publicar cursos da organização"
+      },
+      "reports": {
+        "view": "Ver relatórios de progresso"
+      },
+      "competitions": {
+        "manage": "Organizar competições"
+      },
+      "rewards": {
+        "manage": "Gerir recompensas"
+      },
+      "billing": {
+        "view": "Ver faturação",
+        "manage": "Gerir faturação"
+      },
+      "settings": {
+        "manage": "Gerir definições"
+      },
+      "grading": {
+        "grade": "Classificar submissões"
+      }
+    },
+    "permissionGroups": {
+      "members": "Membros",
+      "roles": "Funções",
+      "courses": "Cursos",
+      "reports": "Relatórios",
+      "competitions": "Competições",
+      "rewards": "Recompensas",
+      "billing": "Faturação",
+      "settings": "Definições",
+      "grading": "Classificação",
+      "other": "Outros"
+    },
+    "invite": {
+      "title": "Convidar membro",
+      "ready": "Convite pronto",
+      "emailed": "Enviámos um e-mail para {email}. Também pode partilhar a ligação.",
+      "notEmailed": "Os e-mails de convite estão desativados nesta organização, por isso partilhe esta ligação com {email}.",
+      "copyLink": "Copiar ligação",
+      "terms": "Entra como {role}. Válido até {date} e apenas para {email}.",
+      "another": "Convidar outra pessoa",
+      "done": "Concluído",
+      "description": "A pessoa entra quando abrir a ligação e iniciar sessão com este endereço de e-mail.",
+      "email": "E-mail",
+      "emailPlaceholder": "pessoa@empresa.com",
+      "role": "Função",
+      "sending": "A enviar…",
+      "send": "Enviar convite"
+    },
+    "roleForm": {
+      "section": "Função",
+      "sectionHint": "O que os membros veem junto ao seu nome.",
+      "name": "Nome",
+      "clash": "Esse é o nome de uma função predefinida. Escolha outro.",
+      "placeholder": "Coordenador de formação",
+      "clear": "Limpar",
+      "selectAll": "Selecionar tudo",
+      "count": "{selected} de {count, plural, one {# permissão} other {# permissões}}. Nada mais está implícito.",
+      "save": "Guardar função",
+      "create": "Criar função"
+    },
+    "gradingAnswer": {
+      "theirAnswer": "A resposta",
+      "blank": "Deixada em branco",
+      "toMark": "Por corrigir",
+      "marked": "Corrigida",
+      "auto": "Auto",
+      "points": "{points}/{total}",
+      "pointsLabel": "Pontos",
+      "outOf": "de {total}",
+      "feedback": "Comentário <muted>(opcional)</muted>",
+      "feedbackPlaceholder": "O que estava bem, o que faltava…",
+      "feedbackHint": "O formando vê isto. Uma nota sozinha não explica nada — é isto que justifica a espera por uma correção manual.",
+      "record": "Registar nota",
+      "given": "Comentário dado: {feedback}"
+    },
+    "policyEditor": {
+      "section": "Política",
+      "sectionHint": "Um nome que as pessoas reconheçam ao associá-la.",
+      "name": "Nome",
+      "namePlaceholder": "Editores de cursos: percurso de dados",
+      "description": "Descrição",
+      "optional": "Opcional.",
+      "descriptionPlaceholder": "Pode editar e consultar relatórios apenas dos cursos do percurso de dados",
+      "statements": "Declarações",
+      "statementsHint": "Cada declaração permite ou recusa ações, em toda a organização ou em cursos escolhidos. Uma recusa prevalece sempre, e os proprietários nunca são afetados.",
+      "visual": "Visual",
+      "json": "JSON",
+      "document": "Documento da política",
+      "syntax": "Ações: uma permissão como <permission></permission>, um caráter universal de área como <area></area>, ou <code>*</code>. Recursos: <code>*</code> ou <course></course>.",
+      "add": "Adicionar declaração",
+      "nameRule": "Dê à política um nome com 2 a 80 carateres.",
+      "ready": "Pronto a guardar.",
+      "save": "Guardar política",
+      "create": "Criar política",
+      "problem": {
+        "none": "Adicione pelo menos uma declaração.",
+        "tooMany": "No máximo {max} declarações.",
+        "effect": "Declaração {n}: o efeito tem de ser \"allow\" ou \"deny\".",
+        "noActions": "Declaração {n}: escolha pelo menos uma ação.",
+        "unknownAction": "Declaração {n}: ação desconhecida \"{action}\".",
+        "starWithCourses": "Declaração {n}: \"*\" não pode ser combinado com cursos.",
+        "noCourses": "Declaração {n}: escolha pelo menos um curso.",
+        "badResource": "Declaração {n}: o recurso \"{resource}\" tem de ser \"*\" ou \"course:'<id>'\".",
+        "notScopable": "Declaração {n}: só as ações de cursos, atribuições e relatórios podem ser limitadas a cursos.",
+        "invalidJson": "JSON inválido: {detail}",
+        "shape": "Esperado: '{' \"statements\": [ ... ] '}'.",
+        "statementShape": "Declaração {n}: precisa de \"effect\", \"actions\" (cadeias) e, opcionalmente, \"resources\" (cadeias)."
+      },
+      "statement": {
+        "title": "Declaração {n}",
+        "effectLabel": "Efeito da declaração {n}",
+        "allow": "Permitir",
+        "deny": "Recusar",
+        "removes": "Retira acesso",
+        "adds": "Acrescenta acesso",
+        "remove": "Remover declaração {n}",
+        "actions": "Ações",
+        "every": "Todas as permissões",
+        "appliesTo": "Aplica-se a",
+        "wholeOrg": "Toda a organização",
+        "notScopable": "Só as ações de cursos, atribuições e relatórios podem ser limitadas a cursos",
+        "specific": "Cursos específicos",
+        "scopeHint": "Para limitar uma declaração a cursos, escolha apenas ações de cursos, atribuições ou relatórios.",
+        "courses": "Cursos",
+        "chooseCourses": "Escolher cursos",
+        "searchCourses": "Pesquisar cursos…"
+      }
+    },
+    "sso": {
+      "domains": {
+        "title": "Domínios",
+        "body": "Reivindique os domínios que os endereços de e-mail das suas pessoas usam e prove que controla cada um com um registo DNS. O início de sessão único associa um início de sessão a esta organização através deles — um domínio não verificado não encaminha ninguém.",
+        "add": "Adicionar um domínio",
+        "placeholder": "acme.com",
+        "claiming": "A reivindicar…",
+        "claim": "Reivindicar",
+        "none": "Ainda não foram reivindicados domínios.",
+        "verified": "Verificado",
+        "pending": "Pendente",
+        "checking": "A verificar…",
+        "check": "Verificar DNS",
+        "remove": "Remover {domain}",
+        "publish": "Publique este registo TXT e depois carregue em Verificar DNS. A propagação pode demorar alguns minutos.",
+        "host": "Anfitrião",
+        "copyHost": "Copiar anfitrião",
+        "value": "Valor",
+        "copyValue": "Copiar valor",
+        "notVisible": "{error} — o registo ainda não está visível para nós."
+      },
+      "connection": {
+        "title": "Início de sessão único",
+        "body": "Federe o início de sessão com o seu próprio fornecedor de identidade através de OpenID Connect. As pessoas cujo e-mail corresponda a um domínio verificado acima são enviadas para o seu IdP em vez de introduzirem uma palavra-passe aqui, e são adicionadas a esta organização no primeiro início de sessão.",
+        "enabled": "Ativo",
+        "disabled": "Inativo",
+        "noDomain": "Ainda não há domínio verificado. Pode guardar uma ligação agora, mas ninguém será encaminhado para ela até pelo menos um domínio acima estar verificado — é a verificação que prova que um e-mail pertence a esta organização.",
+        "issuer": "URL do emissor",
+        "issuerHint": "Lemos daqui o documento de descoberta e as chaves de assinatura do seu IdP.",
+        "clientId": "ID de cliente",
+        "clientIdPlaceholder": "A aplicação que registou para a Datarango",
+        "secret": "Segredo do cliente",
+        "required": "Obrigatório",
+        "keepSecret": "Deixe em branco para manter o segredo guardado",
+        "secretNew": "Guardado cifrado e nunca mais mostrado.",
+        "secretStored": "Há um segredo guardado. Deixe isto em branco, exceto se o estiver a renovar.",
+        "defaultRole": "Função dos novos membros",
+        "defaultRoleHint": "Aplicada quando alguém inicia sessão pela primeira vez através do seu IdP.",
+        "save": "Guardar ligação",
+        "saveChanges": "Guardar alterações",
+        "remove": "Remover ligação"
+      }
+    },
+    "toasts": {
+      "keySaved": "Chave verificada e guardada",
+      "keyRemoved": "Chave removida",
+      "providerSaved": "Fornecedor preferido guardado",
+      "competitionCreated": "Competição criada",
+      "competitionOpened": "Competição aberta",
+      "competitionClosed": "Competição encerrada",
+      "subscriptionStarted": "Subscrição iniciada.",
+      "paymentDone": "O pagamento foi efetuado.",
+      "cancelled": "Cancelada — o acesso mantém-se até ao fim deste período.",
+      "published": "Publicado para os seus membros",
+      "unpublished": "Despublicado. O curso voltou a ser rascunho e o autor foi avisado.",
+      "orgCreated": "Organização criada",
+      "roleCreated": "Função criada",
+      "roleUpdated": "Função atualizada",
+      "roleDeleted": "Função eliminada",
+      "inviteRevoked": "Convite revogado",
+      "inviteResent": "Convite reenviado",
+      "settingsSaved": "Definições guardadas",
+      "memberSuspended": "Membro suspenso",
+      "memberRestored": "Membro reposto",
+      "memberRemoved": "Membro removido",
+      "policyCreated": "Política criada",
+      "policySaved": "Política guardada",
+      "policyDeleted": "Política eliminada",
+      "policyAttached": "Política associada",
+      "policyDetached": "Política desassociada",
+      "domainClaimed": "Domínio reivindicado — agora publique o registo TXT",
+      "domainRemoved": "Domínio removido",
+      "ssoSaved": "Ligação SSO guardada",
+      "ssoRemoved": "Ligação SSO removida"
+    },
+    "roleNames": {
+      "owner": "Proprietário",
+      "admin": "Administrador",
+      "manager": "Gestor",
+      "instructor": "Formador",
+      "member": "Membro"
+    },
+    "members": {
+      "title": "Membros",
+      "pickOrg": "Escolha uma organização para ver os seus membros.",
+      "subtitleShort": "As pessoas desta organização.",
+      "cantSee": "Não pode ver os membros",
+      "cantSeeBody": "Ver os membros requer <p></p>. Peça a um proprietário ou administrador.",
+      "subtitle": "Quem faz parte desta organização, as suas funções e quem foi convidado.",
+      "tabMembers": "Membros",
+      "tabMembersCount": "Membros ({count, number})",
+      "tabInvites": "Convites pendentes ({count, number})",
+      "search": "Pesquisar nome ou e-mail…",
+      "role": "Função",
+      "status": "Estado",
+      "statuses": {
+        "active": "Ativo",
+        "suspended": "Suspenso",
+        "removed": "Removido"
+      },
+      "none": "Ainda não há membros",
+      "noMatch": "Ninguém corresponde",
+      "noneHint": "Convide pessoas para começar.",
+      "noMatchHint": "Experimente outra pesquisa ou limpe os filtros.",
+      "member": "Membro",
+      "joined": "Entrada",
+      "actions": "Ações",
+      "shown": "{shown} de {count, plural, one {# pessoa} other {# pessoas}}",
+      "actionsFor": "Ações para {name}",
+      "view": "Ver",
+      "edit": "Editar",
+      "suspend": "Suspender",
+      "restore": "Repor",
+      "delete": "Eliminar",
+      "invites": {
+        "none": "Não há convites pendentes",
+        "noneHint": "Os convites ainda não aceites aparecem aqui.",
+        "search": "Pesquisar e-mail…",
+        "status": "Estado",
+        "waiting": "A aguardar",
+        "expired": "Expirado",
+        "email": "E-mail",
+        "role": "Função",
+        "invitedBy": "Convidado por",
+        "sent": "Enviado",
+        "expires": "Expira",
+        "actions": "Ações",
+        "resend": "Reenviar",
+        "revoke": "Revogar",
+        "resendHint": "Reenviar gera uma nova ligação com nova validade; a ligação antiga deixa de funcionar."
+      }
+    },
+    "member": {
+      "all": "Todos os membros",
+      "title": "Membro",
+      "notFound": "Membro não encontrado",
+      "notFoundHint": "Talvez nunca tenha pertencido a esta organização, ou a ligação está errada.",
+      "suspendedBody": "Desde {date}. Não pode usar esta organização até ser reposto; a função e o progresso são mantidos.",
+      "membership": "Adesão",
+      "name": "Nome",
+      "email": "E-mail",
+      "role": "Função",
+      "status": "Estado",
+      "joined": "Entrada",
+      "acceptedPolicy": "Política aceite",
+      "assigned": "Cursos atribuídos",
+      "assignedHint": "Os cursos que esta organização lhe atribuiu.",
+      "noneAssigned": "Ainda não há cursos atribuídos.",
+      "course": "Curso",
+      "assignedWhen": "atribuído {when}",
+      "access": "O que pode fazer",
+      "accessHint": "As permissões da sua função depois de aplicadas as políticas de acesso.",
+      "learningOnly": "Só aprendizagem — sem permissões na organização.",
+      "policiesApplied": "Políticas aplicadas:",
+      "via": "(através {via, select, role {da função} member {do membro} other {de {via}}})"
+    },
+    "memberEdit": {
+      "back": "Voltar ao membro",
+      "title": "Editar membro",
+      "notFound": "Membro não encontrado",
+      "notFoundHint": "Pode ter sido removido, ou a ligação está errada.",
+      "editName": "Editar {name}",
+      "cantEdit": "Não pode editar este membro",
+      "owner": "A função do proprietário não pode ser alterada.",
+      "removed": "Foi removido da organização. Convide-o novamente para lhe dar uma função.",
+      "suspended": "Está suspenso. Reponha-o primeiro.",
+      "needs": "Editar membros requer <p></p>, e não pode alterar a sua própria função.",
+      "role": "Função",
+      "roleHint": "Define o que pode fazer nesta organização. As políticas de acesso associadas continuam a aplicar-se.",
+      "pick": "Escolha uma função",
+      "custom": "{role} (personalizada)",
+      "learningOnly": "Só aprendizagem — sem permissões na organização."
+    },
+    "statementSummary": {
+      "everything": "tudo",
+      "actions": "{count, plural, one {# ação} other {# ações}}",
+      "org": "em toda a organização",
+      "onCourse": "em {course}",
+      "oneCourse": "1 curso",
+      "onCourses": "em {count, plural, one {# curso} other {# cursos}}",
+      "summary": "{actions} {where}"
+    },
+    "policies": {
+      "title": "Políticas de acesso",
+      "cantSee": "Não pode ver as políticas de acesso",
+      "viewNeeds": "Vê-las requer <p></p>.",
+      "aCourse": "um curso",
+      "subtitle": "Ajuste o que as funções e os membros podem fazer. As políticas acrescentam ou retiram permissões a uma função, em toda a organização ou em cursos específicos. Uma recusa prevalece sempre, e os proprietários nunca são afetados.",
+      "new": "Nova política",
+      "readOnly": "Pode consultar as políticas, mas não alterá-las. Editar requer <p></p>.",
+      "search": "Pesquisar políticas…",
+      "contains": "Contém",
+      "allowStatements": "Declarações de permissão",
+      "denyStatements": "Declarações de recusa",
+      "none": "Ainda não há políticas",
+      "noneManage": "Os membros têm exatamente as permissões da sua função até adicionar uma política. <link>Crie uma</link> para, por exemplo, deixar alguém gerir apenas alguns cursos.",
+      "noneView": "Os membros têm exatamente as permissões da sua função.",
+      "noMatch": "Nenhuma política corresponde",
+      "noMatchHint": "Experimente outra pesquisa ou limpe o filtro.",
+      "policy": "Política",
+      "statements": "Declarações",
+      "attachedTo": "Associada a",
+      "updated": "Atualizada",
+      "notAttached": "Não associada",
+      "roleCount": "{count, plural, one {# função} other {# funções}}",
+      "memberCount": "{count, plural, one {# membro} other {# membros}}",
+      "deny": "Recusar",
+      "allow": "Permitir",
+      "more": "+{count, number} mais",
+      "checker": {
+        "title": "Verificar o acesso de um membro",
+        "description": "O que alguém pode fazer neste momento: as permissões da sua função, alteradas por políticas aplicadas a si ou à sua função.",
+        "member": "Membro",
+        "choose": "Escolha um membro",
+        "roleOwner": "Função <b>{role}</b>. Os proprietários têm sempre todas as permissões; as políticas não se lhes aplicam.",
+        "roleNoPolicies": "Função <b>{role}</b>. Não se aplica nenhuma política, por isso tem exatamente as permissões da função.",
+        "role": "Função <b>{role}</b>.",
+        "via": "{name} · através {via, select, role {da função} other {do membro}}",
+        "added": "acrescentada por política",
+        "denied": "recusada por política",
+        "courseSpecific": "Por curso",
+        "onlyOn": "{permission} apenas em <b>{course}</b>",
+        "except": "{permission} em todo o lado exceto <b>{course}</b>"
+      },
+      "newTitle": "Nova política de acesso",
+      "newSubtitle": "Escreva as declarações e depois associe a política a funções ou membros.",
+      "all": "Todas as políticas",
+      "cantCreate": "Não pode criar políticas",
+      "createNeeds": "Criar políticas requer <p></p>.",
+      "one": "Política de acesso",
+      "detailSubtitle": "As declarações e a quem a política se aplica.",
+      "delete": "Eliminar",
+      "notFound": "Política não encontrada",
+      "notFoundHint": "Pode ter sido eliminada.",
+      "document": "Documento",
+      "deleteTitle": "Eliminar {name}?",
+      "deleteBody": "{count, plural, =0 {Não está associada a ninguém, por isso o acesso de ninguém muda.} one {Está associada a # função ou membro. O acesso volta ao que as funções e outras políticas dão.} other {Está associada a # funções ou membros. O acesso volta ao que as funções e outras políticas dão.}} Esta ação não pode ser anulada.",
+      "deletePolicy": "Eliminar política",
+      "attachments": {
+        "former": "Antigo membro",
+        "title": "Associada a",
+        "description": "Associe-a a uma função para a aplicar a todos os que têm essa função, ou a um membro. As alterações chegam aos membros com sessão iniciada em cerca de 30 segundos.",
+        "none": "Ainda não está associada, por isso não afeta ninguém.",
+        "attachedWhen": "{type, select, role {Função} other {Membro}} · associada {when}",
+        "detach": "Desassociar de {name}",
+        "attachTo": "Associar a",
+        "aRole": "Uma função",
+        "aMember": "Um membro",
+        "role": "Função",
+        "member": "Membro",
+        "noMoreRoles": "Não há mais funções para associar",
+        "noMoreMembers": "Não há mais membros para associar",
+        "chooseRole": "Escolha uma função",
+        "chooseMember": "Escolha um membro",
+        "attach": "Associar"
+      }
+    },
+    "progressStatus": {
+      "completed": "Concluído",
+      "inProgress": "Em curso",
+      "notStarted": "Não iniciado",
+      "notVisible": "Não visível"
+    },
+    "reportWidgets": {
+      "learnersSeries": "Formandos",
+      "lessonsSeries": "Lições",
+      "assignedSeries": "Atribuídos",
+      "assignmentsSeries": "Atribuições",
+      "learners": {
+        "name": "Formandos ativos por semana",
+        "empty": "Os membros que concluem uma lição numa semana são contados aqui."
+      },
+      "lessons": {
+        "name": "Lições concluídas por semana",
+        "empty": "Lições que os membros concluem nos cursos atribuídos, semana a semana."
+      },
+      "flow": {
+        "name": "Atribuídos vs. concluídos por semana",
+        "empty": "Os cursos que atribui, e os que os membros concluem, em cada semana."
+      },
+      "status": {
+        "name": "Ponto de situação das atribuições",
+        "empty": "Ainda não há atribuições"
+      },
+      "bands": {
+        "name": "Até onde chegaram os formandos",
+        "empty": "Cada formando com atribuição, agrupado pela parte do curso que já fez."
+      },
+      "weekdays": {
+        "name": "Quando as pessoas aprendem",
+        "empty": "Lições concluídas nos últimos 30 dias, por dia da semana."
+      },
+      "courses": {
+        "name": "Progresso por curso",
+        "empty": "Cada curso atribuído, dividido em concluído, em curso e não iniciado."
+      },
+      "courseTable": {
+        "name": "Cursos",
+        "empty": "Atribua um curso e a sua taxa de conclusão e progresso médio aparecem aqui."
+      },
+      "stalled": {
+        "name": "Parados (sem atividade há 14 dias)",
+        "empty": "Os membros que começaram um curso mas não fizeram nada há 14 dias aparecem aqui."
+      },
+      "topLearners": {
+        "name": "Mais ativos (30 dias)",
+        "empty": "Os membros que concluíram mais lições nos últimos 30 dias aparecem aqui."
+      },
+      "columns": {
+        "course": "Curso",
+        "assigned": "Atribuídos",
+        "completion": "Conclusão",
+        "average": "Progresso médio",
+        "last": "Última atividade",
+        "member": "Membro",
+        "progress": "Progresso",
+        "lessons": "Lições",
+        "coursesDone": "Cursos concluídos"
+      },
+      "coursesOf": "{done, number} de {assigned, number}"
+    },
+    "overview": {
+      "seatUse": "Utilização de lugares",
+      "inUse": "Em uso",
+      "available": "Disponíveis",
+      "seats": "Lugares",
+      "course": "Curso",
+      "recent": "Atribuições recentes",
+      "member": "Membro",
+      "assignedBy": "Atribuído por",
+      "when": "Quando",
+      "status": "Estado",
+      "members": "Membros",
+      "pending": "{count, plural, =0 {Sem convites pendentes} one {# convite pendente} other {# convites pendentes}}",
+      "needs": "Requer {permission}",
+      "seatsInUse": "Lugares em uso",
+      "seatsDescription": "{available, number} disponíveis · renova por {amount}",
+      "noPlan": "Sem plano pago",
+      "activeLearners": "Formandos ativos (30 dias)",
+      "vsBefore": "face aos 30 dias anteriores",
+      "completionRate": "Taxa de conclusão",
+      "completedOf": "{completed, number} de {count, plural, one {# atribuição visível} other {# atribuições visíveis}}",
+      "hidden": "Os relatórios de aprendizagem estão ocultos",
+      "hiddenBody": "Os gráficos de quem está a aprender requerem <p></p>.",
+      "nothing": "Ainda nada atribuído",
+      "nothingBody": "Os gráficos preenchem-se quando os membros estiverem a aprender. <link>Atribua um curso</link> para começar.",
+      "fullReports": "<link>Abrir os relatórios completos</link> <muted>para todos os cursos, outros períodos e o progresso de cada membro.</muted>",
+      "notVisible": "{count, plural, one {# atribuição é} other {# atribuições são}} de pessoas que já tinham começado o curso por conta própria, por isso o seu progresso continua privado."
+    },
+    "orgReports": {
+      "loadFailed": "Não foi possível carregar os relatórios",
+      "course": "Curso",
+      "scope": "Todos os cursos atribuídos · {members, plural, one {# membro} other {# membros}} · {courses, plural, one {# curso} other {# cursos}}",
+      "range": "Período da tendência",
+      "weeks": "{count, plural, one {# semana} other {# semanas}}",
+      "activeLearners": "Formandos ativos",
+      "last30": "últimos 30 dias",
+      "lessonsCompleted": "Lições concluídas",
+      "completionRate": "Taxa de conclusão",
+      "visibleOf": "{completed, number} de {visible, number} visíveis",
+      "averageProgress": "Progresso médio",
+      "acrossVisible": "nas atribuições visíveis",
+      "timeToComplete": "Tempo até concluir",
+      "days": "{count, plural, one {# dia} other {# dias}}",
+      "median": "mediana, desde a atribuição"
+    },
+    "progress": {
+      "title": "Relatórios",
+      "subtitleShort": "Como estão os seus membros nos cursos atribuídos.",
+      "noAccess": "Não tem acesso aos relatórios de progresso",
+      "noAccessBody": "Ver como estão os membros requer a permissão <view></view>. É deliberadamente separada de <assign></assign> — pôr um curso à frente das pessoas e ler o progresso de todos são poderes diferentes. Um proprietário ou administrador pode concedê-la em Funções.",
+      "subtitle": "Como estão os seus membros nos cursos que esta organização atribuiu.",
+      "byCourse": "Por curso",
+      "nothing": "Ainda nada atribuído",
+      "nothingBody": "O progresso é apresentado por curso atribuído. Atribua primeiro um curso aos seus membros e a situação deles aparecerá aqui.",
+      "assignedCourses": "Cursos atribuídos",
+      "loadFailed": "Não foi possível carregar este relatório",
+      "assigned": "Atribuídos",
+      "members": "membros",
+      "ownEnrollment": "inscrição própria",
+      "member": "Membro",
+      "progress": "Progresso",
+      "lastActivity": "Última atividade",
+      "emptyGroup": "Não há membros neste grupo.",
+      "notVisibleNote": "{count, plural, one {# membro já estava inscrito} other {# membros já estavam inscritos}} quando atribuiu este curso, por isso essa inscrição é pessoal — a organização não consegue ler o progresso. Podem ter concluído; não há forma de o saber daqui.",
+      "all": "Todos",
+      "row": {
+        "former": "(já não é membro)",
+        "nameNeeds": "(o nome requer org.members.view)",
+        "private": "Inscrição própria — progresso não visível para a organização",
+        "lessons": "{done, number} de {count, plural, one {# lição} other {# lições}}",
+        "modules": "{done, number}/{count, number} módulos",
+        "complete": "{percent, number, percent} concluído",
+        "completedOn": "Concluído a {date}",
+        "completed": "Concluído",
+        "assignedOn": "atribuído a {date}",
+        "notStarted": "Não iniciado"
+      }
+    },
+    "assignments": {
+      "title": "Atribuições",
+      "pickOrg": "Escolha uma organização para ver as suas atribuições.",
+      "subtitle": "Cursos que esta organização pediu aos membros para fazer.",
+      "noAccess": "Não tem acesso às atribuições",
+      "needs": "Atribuir requer <p></p>.",
+      "new": "Nova atribuição",
+      "search": "Pesquisar curso ou membro…",
+      "course": "Curso",
+      "member": "Membro",
+      "status": "Estado",
+      "active": "Ativa",
+      "pending": "Não ativada",
+      "none": "Ainda nada atribuído",
+      "noMatch": "Nenhuma atribuição corresponde",
+      "noneHint": "Atribua um curso para o pôr à frente dos seus membros.",
+      "noMatchHint": "Experimente outra pesquisa ou limpe os filtros.",
+      "assigned": "Atribuído",
+      "former": "Já não é membro",
+      "footer": "{shown, number} de {count, plural, one {# atribuição} other {# atribuições}}. O progresso por curso está em <link>Relatórios</link>, que requer <p></p>."
+    },
+    "newAssignment": {
+      "title": "Nova atribuição",
+      "subtitle": "Ponha um curso à frente dos seus membros.",
+      "cantAssign": "Não pode atribuir cursos",
+      "needs": "Atribuir requer <p></p>.",
+      "doneTitle": "{course} atribuído",
+      "doneBody": "{count, plural, one {# membro com atribuição} other {# membros com atribuição}}{already, plural, =0 {} other {, # já o tinham}}. Já está no painel deles.",
+      "another": "Atribuir outro",
+      "viewAll": "Ver atribuições",
+      "all": "Todas as atribuições",
+      "steps": {
+        "course": "Curso",
+        "members": "Membros",
+        "review": "Revisão"
+      },
+      "cantList": "Pode atribuir, mas não listar membros",
+      "listNeeds": "Escolher pessoas requer <p></p>.",
+      "reviewHint": "Confirme antes de atribuir.",
+      "yourOrg": "A sua organização",
+      "people": "{count, plural, one {# pessoa} other {# pessoas}}",
+      "andMore": "e mais {count, number}",
+      "whatHappens": "O que acontece",
+      "whatHappensBody": "Cada membro recebe o curso no seu painel. Quem já o tem é ignorado, por isso atribuir duas vezes não tem problema.",
+      "continueWith": "Continuar com {course}",
+      "assigning": "A atribuir…",
+      "assignTo": "Atribuir a {count, number}",
+      "course": {
+        "title": "Escolha um curso",
+        "description": "Só podem ser atribuídos cursos publicados.",
+        "org": "A sua organização",
+        "catalog": "Catálogo Datarango",
+        "search": "Pesquisar cursos…",
+        "none": "Não há cursos aqui",
+        "noneOrg": "A sua organização ainda não publicou nenhum curso. <link>Crie um</link>.",
+        "noMatch": "Experimente outra pesquisa.",
+        "noneCatalog": "Ainda não há nada publicado no catálogo.",
+        "label": "Curso"
+      },
+      "members": {
+        "title": "Escolha os membros",
+        "description": "{count, number} selecionados. As pessoas que já têm este curso estão assinaladas e são ignoradas.",
+        "search": "Pesquisar nome ou e-mail…",
+        "role": "Função",
+        "none": "Não há membros ativos",
+        "noneHint": "Convide primeiro pessoas em Membros.",
+        "selectAll": "Selecionar todos os mostrados",
+        "member": "Membro",
+        "status": "Estado",
+        "select": "Selecionar {name}",
+        "already": "Já atribuído"
+      }
+    },
+    "courses": {
+      "title": "Cursos",
+      "pickOrg": "Escolha uma organização para ver os seus cursos.",
+      "subtitleShort": "Cursos feitos para os membros desta organização.",
+      "cantManage": "Não pode gerir cursos aqui",
+      "needs": "Criar e publicar os cursos da organização requer <p></p>.",
+      "subtitle": "Formação feita só para os seus membros. É publicada diretamente para eles, sem revisão da Datarango.",
+      "create": "Criar no Studio",
+      "search": "Pesquisar cursos…",
+      "status": "Estado",
+      "statuses": {
+        "draft": "Rascunho",
+        "published": "Publicado",
+        "archived": "Arquivado",
+        "review": "Em revisão"
+      },
+      "noMatch": "Nenhum curso corresponde",
+      "none": "Ainda não há cursos",
+      "noMatchHint": "Experimente outra pesquisa ou limpe o filtro.",
+      "noneHint": "Escreva o seu primeiro curso no Studio. Escolha esta organização como proprietária e publique-o aqui ou no Studio.",
+      "course": "Curso",
+      "updated": "Atualizado",
+      "actions": "Ações",
+      "footer": "Vê todos os cursos publicados e os seus próprios rascunhos. Os rascunhos dos colegas ficam com eles até os publicarem. Os cursos publicados são atribuídos em <link>Atribuições</link>.",
+      "publishing": "A publicar…",
+      "publish": "Publicar",
+      "unpublish": "Despublicar",
+      "edit": "Editar no Studio"
+    },
+    "competitions": {
+      "title": "Competições",
+      "pickOrg": "Escolha uma organização para ver as suas competições.",
+      "subtitle": "Competições privadas para os seus membros, sobre qualquer conjunto de dados publicado.",
+      "new": "Nova competição",
+      "readOnly": "Pode participar, mas não organizar. Organizar competições requer <p></p>.",
+      "search": "Pesquisar competições…",
+      "status": "Estado",
+      "statuses": {
+        "draft": "Rascunho",
+        "open": "Aberta",
+        "closed": "Encerrada"
+      },
+      "visibility": "Visibilidade",
+      "privateToOrg": "Privada desta organização",
+      "public": "Pública",
+      "private": "Privada",
+      "runByYou": "Organizada por si",
+      "runByOther": "Organizada por outro membro",
+      "none": "Ainda não há competições",
+      "noMatch": "Nenhuma competição corresponde",
+      "noneHint": "Crie uma para desafiar os seus membros com um conjunto de dados.",
+      "noMatchHint": "Experimente outra pesquisa ou limpe os filtros.",
+      "competition": "Competição",
+      "scoring": "Pontuação",
+      "ends": "Termina",
+      "actions": "Ações",
+      "higher": "Quanto mais alto, melhor",
+      "lower": "Quanto mais baixo, melhor",
+      "notSet": "Não definido",
+      "actionsFor": "Ações para {title}",
+      "openEntries": "Abrir a participações",
+      "openNeedsDate": "Abrir (requer uma data de fim futura)",
+      "close": "Encerrar competição",
+      "closeDialog": {
+        "title": "Encerrar {title}?",
+        "body": "As participações param e a classificação torna-se final. Uma competição encerrada não pode reabrir.",
+        "keep": "Manter aberta",
+        "closing": "A encerrar…",
+        "confirm": "Encerrar competição"
+      }
+    },
+    "newCompetition": {
+      "title": "Nova competição",
+      "subtitleShort": "Privada desta organização.",
+      "cantRun": "Não pode organizar competições",
+      "needs": "Criar uma requer <p></p>.",
+      "saved": "{title} foi guardada como rascunho",
+      "savedHint": "Abra-a na lista quando estiver pronto para receber participações.",
+      "savedNoEnd": "Defina uma data de fim e abra-a na lista quando estiver pronto para receber participações.",
+      "goTo": "Ir para as competições",
+      "subtitle": "Privada desta organização. Começa como rascunho, por isso ninguém a vê até a abrir.",
+      "all": "Todas as competições",
+      "steps": {
+        "details": "Detalhes",
+        "data": "Dados e pontuação",
+        "schedule": "Calendário e regras",
+        "review": "Revisão"
+      },
+      "detailsHint": "O que os participantes veem primeiro.",
+      "fieldTitle": "Título",
+      "titlePlaceholder": "Desafio de modelação de abandono T3",
+      "slug": "Nome da ligação",
+      "slugHint": "Único em toda a Datarango, porque as competições são partilhadas por ligação.",
+      "summary": "Resumo",
+      "summaryPlaceholder": "O que os participantes estão a prever e como é avaliado.",
+      "dataHint": "Uma competição fixa uma versão publicada, para que o problema não mude a meio.",
+      "dataset": "Conjunto de dados",
+      "noDatasets": "Ainda não tem conjuntos de dados publicados.",
+      "chooseDataset": "Escolha um conjunto de dados publicado",
+      "version": "Versão",
+      "versionHint": "Fixa durante toda a competição.",
+      "chooseVersion": "Escolha uma versão",
+      "datasetFirst": "Escolha primeiro um conjunto de dados",
+      "versionNumber": "v{number}",
+      "metric": "Métrica",
+      "metricHint": "Como as participações são ordenadas na classificação.",
+      "metricOption": "{metric} · {direction, select, higher {quanto mais alto, melhor} other {quanto mais baixo, melhor}}",
+      "schedule": "Calendário",
+      "scheduleHint": "Pode deixar a data de fim para mais tarde enquanto for rascunho.",
+      "ends": "Termina",
+      "future": "Tem de ser no futuro.",
+      "neededToOpen": "Necessária antes de poder abrir.",
+      "perPerson": "Participações por pessoa por dia",
+      "rewards": "Recompensas",
+      "rewardsHint": "Registadas agora e pagas quando as recompensas em tokens forem lançadas. Deixe 0 para nenhuma.",
+      "totalTokens": "Total de tokens",
+      "places": "Lugares premiados",
+      "reviewHint": "Guardada como rascunho. Abre-a na lista.",
+      "data": "Dados",
+      "scoring": "Pontuação",
+      "scoringValue": "{metric} ({direction, select, higher {quanto mais alto, melhor} other {quanto mais baixo, melhor}})",
+      "notSet": "Não definido",
+      "perDay": "Participações por dia",
+      "rewardValue": "{tokens, number} tokens repartidos pelos {places, number} primeiros",
+      "none": "Nenhuma",
+      "creating": "A criar…",
+      "create": "Criar rascunho"
+    },
+    "discussions": {
+      "title": "Discussões",
+      "subtitle": "Conversas nos cursos da sua organização. Cada passo de moderação precisa de um motivo que o formando vê.",
+      "cantModerate": "Não pode moderar discussões aqui",
+      "cantModerateHint": "Isto requer permissão para gerir os cursos da organização."
+    },
+    "grading": {
+      "title": "Classificação",
+      "subtitleShort": "Respostas escritas dos seus membros, à espera de correção.",
+      "noAccess": "Não tem acesso à classificação",
+      "noAccessBody": "Corrigir as submissões dos membros requer a permissão <grade></grade>, que a função predefinida <role></role> tem. É deliberadamente separada de <reports></reports> — ver que alguém teve 40% e ler o parágrafo que escreveu são níveis de acesso diferentes. Um proprietário ou administrador pode concedê-la em Funções.",
+      "subtitle": "Respostas escritas dos seus membros nos cursos que esta organização atribuiu.",
+      "empty": "Nada para corrigir",
+      "emptyBody": "As submissões aparecem aqui quando um questionário tem uma pergunta que o autor reservou para correção manual e o membro o fez num curso que atribuiu. Tudo o resto é classificado no momento da submissão.",
+      "seeAssignments": "Ver atribuições",
+      "page": "Página {page, number} de {last, number} · {total, number} em espera",
+      "row": {
+        "former": "já não é membro",
+        "nameNeeds": "o nome requer org.members.view",
+        "answers": "{count, plural, one {# resposta} other {# respostas}}",
+        "points": "{count, plural, one {# pt por decidir} other {# pts por decidir}}",
+        "waiting": "{days, plural, =0 {hoje} one {# dia} other {# dias}}"
+      }
+    },
+    "gradeAttempt": {
+      "needs": "Corrigir submissões requer a permissão <code></code>.",
+      "notYours": "Não lhe cabe corrigir",
+      "notYoursBody": "Esta submissão não existe, ou não pertence a um curso que esta organização atribuiu a esse membro.",
+      "backToQueue": "Voltar à fila",
+      "submitted": "{who} · submetido a {when}",
+      "queue": "Fila de classificação",
+      "marked": "Corrigido — {result, select, passed {aprovado} other {não aprovado}} com {score, number, percent}",
+      "progressQueued": "O progresso no curso será atualizado em breve.",
+      "noCourse": "Isto não foi feito dentro de um curso, por isso não altera nenhum progresso.",
+      "left": "{count, plural, one {Falta corrigir # resposta} other {Falta corrigir # respostas}}",
+      "soFar": "{awarded, number} de {available, number} pontos decididos até agora · {threshold, number, percent} necessários para aprovar"
+    },
+    "ai": {
+      "title": "IA",
+      "pickOrg": "Escolha uma organização para gerir as suas definições de IA.",
+      "personal": "Está no seu contexto pessoal. Mude para uma organização para a configurar.",
+      "subtitleShort": "Como é financiada a IA desta organização.",
+      "cantSee": "Não pode ver as definições de IA aqui",
+      "cantSeeBody": "Esta página requer <settings></settings> ou <billing></billing>. Um proprietário pode conceder qualquer uma delas em Funções.",
+      "subtitle": "Como é paga a IA desta organização, as suas chaves de fornecedor e a sua utilização.",
+      "funding": {
+        "byok": {
+          "label": "A sua própria chave",
+          "detail": "As chamadas usam a chave de fornecedor da sua organização e são faturadas por esse fornecedor, não por nós."
+        },
+        "platform_metered": {
+          "label": "Por consumo",
+          "detail": "As chamadas usam as chaves da Datarango com todas as funcionalidades de IA, faturadas por token na próxima fatura."
+        },
+        "platform_limited": {
+          "label": "Quota incluída",
+          "detail": "As chamadas usam as chaves da Datarango dentro de uma quota diária e mensal partilhada, com um conjunto limitado de funcionalidades."
+        },
+        "platform_free": {
+          "label": "Plano gratuito",
+          "detail": "As chamadas usam as chaves da Datarango dentro de uma pequena quota gratuita."
+        }
+      },
+      "usage": {
+        "title": "Utilização",
+        "today": "Hoje",
+        "month": "Este mês",
+        "ofLimit": "/ {limit} tokens",
+        "noLimit": "tokens · sem limite",
+        "meter": "Utilização: {label}",
+        "reached": "Limite atingido — as chamadas de IA são recusadas até ser reposto.",
+        "near": "Perto do limite."
+      },
+      "metering": {
+        "title": "IA por consumo",
+        "body": "Desbloqueie todas as funcionalidades de IA com as chaves da Datarango e pague o que usar. A utilização é cobrada por token para cada modelo e acrescentada à próxima fatura, juntamente com os seus lugares. Desativar impede novas cobranças; a utilização até agora continua a ser faturada.",
+        "keyFirst": "A sua própria chave é usada primeiro. Só há chamadas por consumo se deixar de funcionar ou for removida.",
+        "on": "Ativado",
+        "off": "Desativado",
+        "needs": "Alterar isto requer <p></p>."
+      },
+      "keys": {
+        "title": "As suas chaves de fornecedor",
+        "body": "Traga a sua própria chave e a IA da sua organização funciona na sua conta do fornecedor, aos preços dele, sem limites da nossa parte. Cada chave é verificada com o fornecedor antes de ser guardada, guardada cifrada e nunca mais mostrada.",
+        "verified": "Verificada",
+        "verifiedOn": "Verificada a {date}",
+        "status": {
+          "invalid": "Inválida"
+        },
+        "notSet": "Não definida",
+        "replace": "Substituir",
+        "add": "Adicionar chave",
+        "remove": "Remover a chave {provider}"
+      },
+      "form": {
+        "apiKey": "Chave de API",
+        "pasteNew": "Cole a nova chave",
+        "paste": "Cole a sua chave",
+        "endpoint": "Endpoint do recurso",
+        "standardDeployment": "Implementação padrão",
+        "standardModel": "Modelo padrão (opcional)",
+        "required": "Obrigatório",
+        "ourDefault": "A nossa predefinição",
+        "lightDeployment": "Implementação leve (opcional)",
+        "lightModel": "Modelo leve (opcional)",
+        "tiers": "O padrão é usado na geração de questionários, na ajuda à classificação e no copiloto da organização; o leve no assistente do formando e nas análises.",
+        "checking": "A verificar com o fornecedor…",
+        "save": "Verificar e guardar"
+      },
+      "preferred": {
+        "title": "Fornecedor preferido",
+        "body": "Com chaves de mais de um fornecedor, escolha qual é usado nas chamadas. Automático escolhe uma das suas chaves verificadas.",
+        "automatic": "Automático",
+        "unverified": "{provider} (sem chave verificada)"
+      }
+    },
+    "invoice": {
+      "title": "Fatura",
+      "noOrg": "Nenhuma organização selecionada",
+      "pickOrg": "Escolha uma organização para ver as suas faturas.",
+      "cantSee": "Não pode ver a faturação aqui",
+      "needs": "Ver a faturação requer a permissão <code></code>. Peça a um proprietário ou administrador.",
+      "notFound": "Fatura não encontrada",
+      "notFoundBody": "Esta fatura não existe ou pertence a outra organização. <link>Voltar às faturas</link>",
+      "numbered": "Fatura {number}",
+      "print": "Imprimir",
+      "paying": "A pagar…",
+      "pay": "Pagar {amount}",
+      "all": "Todas as faturas",
+      "status": "Estado",
+      "amount": "Montante",
+      "issued": "Emitida",
+      "paid": "Paga",
+      "due": "Vencimento",
+      "noLines": "Não há encargos nesta fatura.",
+      "description": "Descrição",
+      "type": "Tipo",
+      "qty": "Qtd.",
+      "unitPrice": "Preço unitário",
+      "kind": {
+        "base": "Plano",
+        "seatProration": "Alteração de lugares",
+        "adjustment": "Ajuste"
+      },
+      "total": "Total",
+      "uncollectible": "Não foi possível cobrar esta fatura",
+      "dueOn": "Vence a {date}",
+      "payNow": "Use Pagar para a liquidar agora.",
+      "askOwner": "Um proprietário ou administrador com org.billing.manage pode pagá-la."
+    },
+    "billing": {
+      "title": "Faturação",
+      "pickOrg": "Escolha uma organização para ver a sua faturação.",
+      "subtitleShort": "O que esta organização está a pagar.",
+      "cantSee": "Não pode ver a faturação aqui",
+      "needs": "Ver a faturação requer a permissão <code></code> — peça a um proprietário ou administrador.",
+      "subtitle": "Lugares, faturas e o que renova quando.",
+      "tabs": {
+        "overview": "Visão geral",
+        "invoices": "Faturas",
+        "invoicesCount": "Faturas ({count, number})",
+        "plan": "Plano e pagamento"
+      },
+      "perPeriod": "{seat, select, yes {por lugar / } other {}}{interval, select, yearly {ano} other {mês}}",
+      "summary": {
+        "plan": "Plano",
+        "endsAtPeriodEnd": "Termina no fim do período",
+        "status": {
+          "active": "Ativa",
+          "pastDue": "Pagamento em atraso",
+          "suspended": "Suspensa",
+          "cancelled": "Cancelada"
+        },
+        "seats": "Lugares",
+        "inUse": "{used, number} <muted>de {licensed, number} em uso</muted>",
+        "seatsInUse": "Lugares em uso",
+        "free": "{count, number} livres para novos membros",
+        "pendingFrom": "{count, number} a partir de {date}",
+        "amountDue": "Montante em dívida",
+        "nextRenewal": "Próxima renovação",
+        "unpaid": "{count, plural, one {# fatura por pagar} other {# faturas por pagar}}",
+        "ends": "Termina a {date}",
+        "renews": "Renova a {date}"
+      },
+      "planDetails": {
+        "title": "Plano atual",
+        "plan": "Plano",
+        "price": "Preço",
+        "period": "Este período",
+        "billed": "Faturação",
+        "interval": "{interval, select, yearly {Anual} other {Mensal}}"
+      },
+      "banner": {
+        "cancelled": "Cancelada — ativa até {date}",
+        "cancelledBody": "Este período está pago, por isso nada muda até lá. Os membros mantêm o acesso e os lugares até ao fim.",
+        "suspended": "Subscrição suspensa",
+        "failed": "O pagamento não foi efetuado",
+        "suspendedBody": "Tentámos quatro vezes ao longo de duas semanas e não conseguimos cobrar, por isso o acesso aos lugares parou. Pagar a fatura pendente repõe-no de imediato — ninguém precisa de ser convidado de novo, e os cursos que os seus membros já começaram continuam a ser deles.",
+        "failedBody": "<strong>Os seus membros continuam a trabalhar.</strong> Nada foi desligado — vamos tentar de novo automaticamente nas próximas duas semanas, e pagar agora termina as novas tentativas.",
+        "retrying": "A tentar de novo…",
+        "retry": "Tentar de novo {amount}"
+      },
+      "free": {
+        "title": "Esta organização está no plano gratuito",
+        "body": "Os membros podem entrar e aprender livremente. Um plano pago licencia lugares — cada adesão ativa ocupa um lugar, e quem entra fica com um livre sempre que a organização tiver capacidade.",
+        "needs": "Iniciar uma subscrição requer <code></code>.",
+        "seats": "Lugares",
+        "starting": "A iniciar…",
+        "choose": "Escolher plano"
+      },
+      "seats": {
+        "title": "Alterar lugares",
+        "inUse": "{used, number} de {licensed, number} em uso",
+        "fewer": "Menos um lugar",
+        "licensed": "Licenciados",
+        "more": "Mais um lugar",
+        "update": "Atualizar lugares",
+        "belowConsumed": "{count, plural, one {# lugar está} other {# lugares estão}} em uso. Remova membros antes de baixar desse número.",
+        "adding": "Acrescentar lugares tem efeito já, cobrado proporcionalmente pelo resto deste período.",
+        "reducing": "A redução tem efeito a {date}. Os lugares que tem estão pagos até lá, por isso ninguém perde o seu antes.",
+        "rules": "Acrescentar tem efeito imediato e é proporcional; reduzir aplica-se na renovação, a {date}.",
+        "needs": "Alterar lugares requer <code></code>.",
+        "queued": "Agendado: descer para <strong>{count, number}</strong> lugares a {date} — {amount} na renovação."
+      },
+      "invoices": {
+        "none": "Ainda não há faturas",
+        "noneHint": "A primeira é emitida na renovação.",
+        "status": "Estado",
+        "invoice": "Fatura",
+        "period": "Período",
+        "issued": "Emitida",
+        "due": "Vencimento",
+        "amount": "Montante",
+        "actions": "Ações",
+        "paidOn": "Paga a {date}",
+        "pay": "Pagar"
+      },
+      "payment": {
+        "title": "Os métodos de pagamento ainda não estão ligados",
+        "body": "As faturas são emitidas, cobradas e insistidas no calendário real, mas num processador de desenvolvimento — por isso não há cartão registado para lhe mostrar, e nada aqui cobra ninguém. Os dados do cartão e bancários chegam com o fornecedor de pagamentos."
+      },
+      "cancel": {
+        "title": "Cancelar subscrição",
+        "body": "Cancelar impede a próxima renovação. Este período já está pago, por isso os membros mantêm os lugares e o acesso até ao fim — cancelar nunca o faz perder algo que comprou.",
+        "cancelling": "A cancelar…",
+        "confirm": "Sim, cancelar no fim do período",
+        "keep": "Manter"
+      }
+    },
+    "settings": {
+      "title": "Definições",
+      "pickOrg": "Escolha uma organização para gerir as suas definições.",
+      "subtitleShort": "Definições da organização",
+      "cantManage": "Não gere esta organização",
+      "needs": "As definições requerem <p></p>. Um proprietário pode concedê-la em Funções.",
+      "changed": "Última alteração {when}.",
+      "changedBy": "Última alteração {when} por {who}.",
+      "subtitle": "O aspeto desta organização, quem pode entrar e os e-mails que envia.",
+      "tabs": {
+        "general": "Geral",
+        "branding": "Imagem",
+        "security": "Segurança",
+        "notifications": "Notificações",
+        "policy": "Política",
+        "courses": "Cursos"
+      },
+      "saveBar": {
+        "unsaved": "Alterações por guardar",
+        "discard": "Descartar",
+        "save": "Guardar alterações"
+      },
+      "general": {
+        "org": "Organização",
+        "orgHint": "Como a organização aparece aos membros.",
+        "name": "Nome",
+        "website": "Website",
+        "industry": "Setor",
+        "chooseOne": "Escolha um",
+        "industries": {
+          "education": "Educação",
+          "financial": "Serviços financeiros",
+          "government": "Administração pública",
+          "healthcare": "Saúde",
+          "manufacturing": "Indústria",
+          "nonProfit": "Sem fins lucrativos",
+          "retail": "Retalho",
+          "technology": "Tecnologia",
+          "telecoms": "Telecomunicações",
+          "other": "Outro"
+        },
+        "size": "Dimensão",
+        "sizePlaceholder": "Número de pessoas",
+        "sizePeople": "{size} pessoas",
+        "contact": "Contactos e faturação",
+        "contactHint": "Usados nas faturas e pela nossa equipa de apoio.",
+        "billingEmail": "E-mail de faturação",
+        "phone": "Telefone",
+        "country": "País",
+        "taxId": "NIF",
+        "address": "Morada",
+        "about": "Sobre",
+        "shortName": "Nome curto",
+        "created": "Criada",
+        "activeMembers": "Membros ativos"
+      },
+      "branding": {
+        "logo": "Logótipo",
+        "logoHint": "Mostrado no seletor de organizações da consola e nas páginas de convite.",
+        "logoUrl": "URL do logótipo",
+        "logoUrlHint": "Uma ligação de imagem https, de preferência quadrada.",
+        "https": "Tem de começar por https://",
+        "colors": "Cores",
+        "colorsHint": "Substitua as cores da consola para todos nesta organização. Criamos uma gama completa de tons a partir de cada uma, para os modos claro e escuro.",
+        "primary": "Cor principal",
+        "primaryHint": "Botões, ligações, contornos de foco e destaques.",
+        "secondary": "Cor secundária",
+        "secondaryHint": "Realces e a segunda cor dos gráficos.",
+        "preview": "Pré-visualização",
+        "organization": "Organização",
+        "primaryShort": "Principal",
+        "secondaryShort": "Secundária",
+        "noColors": "Sem cores definidas, por isso os membros veem as cores predefinidas da Datarango.",
+        "hexHint": "Use #rrggbb.",
+        "pick": "Escolher: {label}",
+        "default": "Predefinição",
+        "reset": "Repor"
+      },
+      "security": {
+        "joining": "Adesão",
+        "joiningHint": "Quem pode ser convidado e durante quanto tempo um convite é válido.",
+        "verifiedOnly": "Convidar apenas pessoas de domínios verificados",
+        "verifiedOnlyHint": "Os convites têm de ir para um endereço de um dos seus {count, plural, one {# domínio verificado} other {# domínios verificados}}.",
+        "verifyFirst": "Verifique primeiro um domínio abaixo.",
+        "expiry": "Os convites expiram após (dias)",
+        "expiryHint": "Entre {min, number} e {max, number} dias. Aplica-se a novos convites.",
+        "signIn": "Início de sessão",
+        "requireSso": "Exigir início de sessão único",
+        "requireSsoHint": "Os membros com endereço nos seus domínios verificados têm de iniciar sessão através do seu fornecedor de identidade. As palavras-passe e o início de sessão social são-lhes recusados.",
+        "ssoFirst": "Configure e ative primeiro o início de sessão único abaixo."
+      },
+      "notifications": {
+        "invitations": "Convites",
+        "emailInvites": "Convites por e-mail",
+        "emailInvitesHint": "Enviar cada convite por e-mail. Se estiver desativado, partilha a ligação a partir de Membros.",
+        "admins": "Proprietários e administradores",
+        "adminsHint": "Enviado a todos com a função de proprietário ou administrador.",
+        "joins": "Alguém entra",
+        "joinsHint": "Quando uma pessoa aceita um convite.",
+        "removed": "Alguém é removido",
+        "removedHint": "Quando um membro é removido da organização.",
+        "members": "Membros",
+        "roleChanges": "A função muda",
+        "roleChangesHint": "Avisar um membro quando a sua função é alterada."
+      },
+      "policy": {
+        "title": "Política de utilização aceitável",
+        "description": "O que os membros aceitam ao entrar. Escreva-a aqui, ponha uma ligação, ou ambos.",
+        "text": "Texto da política",
+        "characters": "{used} / {max} carateres",
+        "textPlaceholder": "Seja respeitoso. Não partilhe respostas de avaliações. O seu progresso é visível para os gestores.",
+        "link": "Ou ponha uma ligação",
+        "https": "Tem de começar por https://",
+        "require": "Exigir aceitação para entrar",
+        "requireHint": "As pessoas têm de assinalar que aceitam a política antes de o convite ser concluído.",
+        "addFirst": "Adicione primeiro o texto da política ou uma ligação.",
+        "acceptance": "Aceitação",
+        "lastUpdated": "Última atualização",
+        "acceptedBy": "Aceite por",
+        "acceptedValue": "{accepted, number} de {count, plural, one {# membro} other {# membros}}",
+        "status": "Estado",
+        "required": "Obrigatória para entrar",
+        "notRequired": "Não obrigatória"
+      },
+      "courses": {
+        "own": "Os cursos da sua organização",
+        "ownHint": "Cursos feitos só para os seus membros. São publicados sem revisão da Datarango e nunca aparecem no catálogo público.",
+        "manage": "Gerir cursos",
+        "who": "Quem tiver <p></p> pode criá-los e publicá-los. Formadores, gestores e administradores têm-na por predefinição.",
+        "catalog": "Catálogo Datarango",
+        "allowCatalog": "Atribuir cursos do catálogo Datarango",
+        "allowCatalogHint": "Se estiver desativado, as atribuições só oferecem os cursos da sua organização."
+      }
+    },
+    "shell": {
+      "product": "Consola",
+      "subtitle": "Painel da organização",
+      "search": "Pesquisar na consola…"
+    },
+    "signin": {
+      "terms": "Termos",
+      "email": "E-mail profissional",
+      "learner": "Veio aprender? <link>Ir para a Datarango</link>",
+      "title": "Inicie sessão na sua organização",
+      "subtitle": "Gira membros, atribuições, progresso e faturação."
+    },
+    "inviteDone": {
+      "home": "Ir para a consola",
+      "open": "Abrir a consola",
+      "ready": "Tudo o que pode fazer lá está pronto."
+    },
+    "paystackReturn": {
+      "doneTitle": "A sua organização é proprietária deste curso",
+      "doneBody": "Pagamento recebido. Já pode atribuir o curso a qualquer membro.",
+      "assign": "Atribuir",
+      "backToAssignments": "Voltar às atribuições",
+      "billing": "Faturação"
+    },
+    "meta": {
+      "title": "Consola Datarango",
+      "template": "{page} · Consola Datarango",
+      "description": "Painel da organização — membros, atribuições, progresso, faturação."
+    }
+  }
+}

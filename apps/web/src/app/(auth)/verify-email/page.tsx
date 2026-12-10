@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -12,22 +13,8 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
 type State = "verifying" | "success" | "error";
 
-const COPY: Record<State, { title: string; subtitle: string }> = {
-  verifying: {
-    title: "Verifying your email",
-    subtitle: "One moment while we confirm your address.",
-  },
-  success: {
-    title: "Email verified",
-    subtitle: "Your email address is confirmed — you're all set.",
-  },
-  error: {
-    title: "Verification failed",
-    subtitle: "This link is invalid or has expired. You can request a new one from your account.",
-  },
-};
-
 const Page = () => {
+  const t = useTranslations("auth");
   const token = useSearchParams().get("token");
   const [state, setState] = useState<State>("verifying");
 
@@ -46,19 +33,23 @@ const Page = () => {
       .catch(() => setState("error"));
   }, [token]);
 
-  const copy = COPY[state];
-
   return (
-    <AuthCard cell="verify-email" title={copy.title} subtitle={copy.subtitle}>
-      {state === "verifying" && <p className="text-muted-foreground text-sm">Verifying…</p>}
+    <AuthCard
+      cell="verify-email"
+      title={t(`verify.${state}.title`)}
+      subtitle={t(`verify.${state}.subtitle`)}
+    >
+      {state === "verifying" && (
+        <p className="text-muted-foreground text-sm">{t("verify.verifying.short")}</p>
+      )}
       {state === "success" && (
         <Button className="w-full" asChild>
-          <Link href="/dashboard">Continue to dashboard</Link>
+          <Link href="/dashboard">{t("verify.toDashboard")}</Link>
         </Button>
       )}
       {state === "error" && (
         <Button className="w-full" variant="outline" asChild>
-          <Link href="/signin">Back to sign in</Link>
+          <Link href="/signin">{t("backToSignIn")}</Link>
         </Button>
       )}
     </AuthCard>

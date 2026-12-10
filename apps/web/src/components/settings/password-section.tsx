@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 
@@ -14,6 +15,7 @@ const MIN = 8;
  * on an account that has none. Changing it signs out your other devices.
  */
 export const PasswordSection = () => {
+  const t = useTranslations("settings");
   const { data: profile, isLoading } = useAccountProfile();
   const change = useChangePassword();
   const setFirst = useSetPassword();
@@ -49,19 +51,17 @@ export const PasswordSection = () => {
     <form onSubmit={submit} className="border-hairline bg-card space-y-5 rounded-xs border p-6">
       <div className="space-y-1">
         <h2 className="font-heading text-ink text-lg">
-          {hasPassword ? "Change password" : "Set a password"}
+          {hasPassword ? t("password.changeTitle") : t("password.setTitle")}
         </h2>
         <p className="text-muted-foreground text-sm">
-          {hasPassword
-            ? "Your other devices are signed out when you change it."
-            : "You signed in with an emailed code or another provider. Add a password to sign in with your email too."}
+          {hasPassword ? t("password.changeBody") : t("password.setBody")}
         </p>
       </div>
 
       {hasPassword && (
         <PasswordField
           id="pw-current"
-          label="Current password"
+          label={t("password.current")}
           value={current}
           onChange={setCurrent}
           autoComplete="current-password"
@@ -69,24 +69,24 @@ export const PasswordSection = () => {
       )}
       <PasswordField
         id="pw-new"
-        label="New password"
+        label={t("password.new")}
         value={next}
         onChange={setNext}
         autoComplete="new-password"
-        error={tooShort ? `At least ${MIN} characters.` : undefined}
+        error={tooShort ? t("password.tooShort", { min: MIN }) : undefined}
       />
       <PasswordField
         id="pw-confirm"
-        label="Confirm new password"
+        label={t("password.confirm")}
         value={confirm}
         onChange={setConfirm}
         autoComplete="new-password"
-        error={mismatch ? "The passwords don't match." : undefined}
+        error={mismatch ? t("password.mismatch") : undefined}
       />
 
       <div className="flex gap-2">
         <Button type="submit" disabled={!valid}>
-          {pending ? "Saving…" : hasPassword ? "Update password" : "Set password"}
+          {pending ? t("saving") : hasPassword ? t("password.update") : t("password.set")}
         </Button>
         <Button
           type="button"
@@ -94,7 +94,7 @@ export const PasswordSection = () => {
           disabled={pending || (!current && !next && !confirm)}
           onClick={clear}
         >
-          Cancel
+          {t("cancel")}
         </Button>
       </div>
     </form>
@@ -116,6 +116,7 @@ const PasswordField = ({
   autoComplete: string;
   error?: string;
 }) => {
+  const t = useTranslations("settings");
   const [shown, setShown] = useState(false);
   return (
     <div className="space-y-1.5">
@@ -133,7 +134,7 @@ const PasswordField = ({
         <button
           type="button"
           onClick={() => setShown((s) => !s)}
-          aria-label={shown ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
+          aria-label={shown ? t("password.hide") : t("password.show")}
           className="text-muted-foreground hover:text-ink absolute top-1/2 right-3 -translate-y-1/2"
         >
           {shown ? <EyeOff className="size-4" /> : <Eye className="size-4" />}

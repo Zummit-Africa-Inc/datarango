@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo } from "react";
 import Link from "next/link";
@@ -27,6 +28,7 @@ import { useCourseProgress, useCourseTree, useMyEnrollments } from "@/hooks/lear
 export default function ModuleExercisePage() {
   const params = useParams<{ id: string; moduleId: string }>();
   const router = useRouter();
+  const t = useTranslations("exercise");
   const courseId = params.id;
   const moduleId = params.moduleId;
 
@@ -49,13 +51,13 @@ export default function ModuleExercisePage() {
 
   const backToCourse = (
     <Button asChild variant="outline">
-      <Link href={`/dashboard/courses/${courseId}`}>Back to the course</Link>
+      <Link href={`/dashboard/courses/${courseId}`}>{t("back")}</Link>
     </Button>
   );
 
   if (isLoading) {
     return (
-      <PageLayout title="Exercise" subtitle="Loading…">
+      <PageLayout title={t("title")} subtitle={t("loading")}>
         <Skeleton skeleton="page" />
       </PageLayout>
     );
@@ -63,7 +65,7 @@ export default function ModuleExercisePage() {
 
   if (!tree || !courseModule) {
     return (
-      <PageLayout title="Exercise not found" subtitle="It may have moved to a new course version.">
+      <PageLayout title={t("notFound")} subtitle={t("notFoundHint")}>
         {backToCourse}
       </PageLayout>
     );
@@ -71,7 +73,7 @@ export default function ModuleExercisePage() {
 
   if (!enrollment) {
     return (
-      <PageLayout title={courseModule.title} subtitle="Enrol to take this exercise.">
+      <PageLayout title={courseModule.title} subtitle={t("enroll")}>
         {backToCourse}
       </PageLayout>
     );
@@ -81,7 +83,7 @@ export default function ModuleExercisePage() {
   // this is the unpublished-draft case rather than something a learner can hit.
   if (!courseModule.exerciseId) {
     return (
-      <PageLayout title={courseModule.title} subtitle="This module has no exercise yet.">
+      <PageLayout title={courseModule.title} subtitle={t("none")}>
         {backToCourse}
       </PageLayout>
     );
@@ -96,16 +98,19 @@ export default function ModuleExercisePage() {
 
   return (
     <PageLayout
-      title={`${courseModule.title} — exercise`}
-      subtitle="Pass this to complete the module."
+      title={t("pageTitle", { module: courseModule.title })}
+      subtitle={t("subtitle")}
       actions={[
         moduleProgress?.exercisePassed ? (
           <Badge key="passed" variant="success">
-            Passed
+            {t("passed")}
           </Badge>
         ) : (
           <Badge key="lessons" variant="outline">
-            {moduleProgress?.lessonsCompleted ?? 0}/{moduleProgress?.lessonsTotal ?? 0} lessons done
+            {t("lessonsDone", {
+              done: moduleProgress?.lessonsCompleted ?? 0,
+              total: moduleProgress?.lessonsTotal ?? 0,
+            })}
           </Badge>
         ),
       ]}
@@ -114,8 +119,8 @@ export default function ModuleExercisePage() {
         href={`/dashboard/courses/${courseId}`}
         className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm transition-colors"
       >
-        <ArrowLeft className="size-3.5" />
-        Course overview
+        <ArrowLeft className="size-3.5 rtl:rotate-180" />
+        {t("overview")}
       </Link>
 
       {exercisePassed || courseDone ? (
@@ -125,15 +130,13 @@ export default function ModuleExercisePage() {
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
           <CheckCircle2 className="text-success mx-auto size-8" strokeWidth={1.5} />
           <p className="font-heading text-ink mt-3 text-lg">
-            {exercisePassed ? "You've passed this exercise" : "This exercise is closed"}
+            {exercisePassed ? t("passedTitle") : t("closedTitle")}
           </p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">
-            {courseDone
-              ? "You've completed this course, so its exercises no longer take attempts."
-              : "The module's exercise is done. Carry on with the course."}
+            {courseDone ? t("courseDone") : t("moduleDone")}
           </p>
           <Button asChild className="mt-4">
-            <Link href={`/dashboard/courses/${courseId}`}>Back to the course</Link>
+            <Link href={`/dashboard/courses/${courseId}`}>{t("back")}</Link>
           </Button>
         </div>
       ) : !lessonsDone ? (
@@ -141,20 +144,15 @@ export default function ModuleExercisePage() {
         // costs an attempt against the limit, and would not complete the module.
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
           <Lock className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">Finish the lessons first</p>
+          <p className="font-heading text-ink mt-3 text-lg">{t("lessonsFirst")}</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">
-            A module completes only when every lesson is done <em>and</em> this exercise is passed.
-            {remaining > 0 && (
-              <>
-                {" "}
-                {remaining} lesson{remaining === 1 ? "" : "s"} to go in this module.
-              </>
-            )}
+            {t.rich("rule", { em: (chunks) => <em>{chunks}</em> })}
+            {remaining > 0 && <> {t("remaining", { count: remaining })}</>}
           </p>
           {firstUnfinished && (
             <Button asChild className="mt-4">
               <Link href={`/dashboard/courses/${courseId}/lessons/${firstUnfinished.id}`}>
-                Go to {firstUnfinished.title}
+                {t("goTo", { lesson: firstUnfinished.title })}
               </Link>
             </Button>
           )}

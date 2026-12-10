@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useActiveOrg, usePermission } from "@datarango/auth";
 import { PageLayout, Skeleton } from "@datarango/ui";
 
@@ -9,23 +10,20 @@ import { useOrgPermissionCatalog } from "@/hooks/orgs";
 
 export default function NewRolePage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.roles");
   const canManage = usePermission("org.roles.manage");
   const { data: catalog, isLoading } = useOrgPermissionCatalog();
 
   return (
     <PageLayout
-      title="New role"
-      subtitle="Choose exactly what members with this role can do."
-      actions={[<BackButton key="back" href="/roles" label="All roles" />]}
+      title={t("new")}
+      subtitle={t("newSubtitle")}
+      actions={[<BackButton key="back" href="/roles" label={t("all")} />]}
     >
       {!activeOrgId || !canManage ? (
         <Notice
-          title="You can't create roles"
-          body={
-            <>
-              Creating roles needs <Permission name="org.roles.manage" />.
-            </>
-          }
+          title={t("cantCreate")}
+          body={t.rich("createNeeds", { p: () => <Permission name="org.roles.manage" /> })}
         />
       ) : isLoading || !catalog ? (
         <Skeleton skeleton="page" />

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Clock } from "lucide-react";
@@ -21,7 +22,8 @@ const PAGE_SIZE = 20;
  */
 export default function GradingPage() {
   const { activeOrgId } = useActiveOrg();
-
+  const t = useTranslations("console.grading");
+  const tc = useTranslations("console.common");
   const canGrade = usePermission("org.grading.grade");
   const canViewMembers = usePermission("org.members.view");
 
@@ -42,16 +44,13 @@ export default function GradingPage() {
   // errors tells an instructor nothing about why.
   if (!canGrade) {
     return (
-      <PageLayout
-        title="Grading"
-        subtitle="Written answers from your members, waiting to be marked."
-      >
-        <Notice title="You don't have access to grading">
-          Marking members&apos; submissions needs the <Code>org.grading.grade</Code> permission,
-          which the built-in <Code>instructor</Code> role carries. It is separate from{" "}
-          <Code>org.reports.view</Code> on purpose — seeing that somebody scored 40% and reading the
-          paragraph they wrote are different levels of access. An owner or admin can grant it from
-          Roles.
+      <PageLayout title={t("title")} subtitle={t("subtitleShort")}>
+        <Notice title={t("noAccess")}>
+          {t.rich("noAccessBody", {
+            grade: () => <Code>org.grading.grade</Code>,
+            role: () => <Code>instructor</Code>,
+            reports: () => <Code>org.reports.view</Code>,
+          })}
         </Notice>
       </PageLayout>
     );
@@ -62,22 +61,15 @@ export default function GradingPage() {
   const lastPage = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
-    <PageLayout
-      title="Grading"
-      subtitle="Written answers from your members on courses this organization assigned."
-    >
+    <PageLayout title={t("title")} subtitle={t("subtitle")}>
       {isLoading ? (
         <Skeleton skeleton="list" count={4} />
       ) : items.length === 0 ? (
         <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">Nothing to mark</p>
-          <p className="text-muted-foreground mx-auto mt-1 max-w-lg text-sm">
-            Submissions appear here when a quiz has a question its author set aside for a person to
-            mark, and the member took it on a course you assigned. Everything else is graded the
-            moment it&apos;s submitted.
-          </p>
+          <p className="font-heading text-ink text-lg">{t("empty")}</p>
+          <p className="text-muted-foreground mx-auto mt-1 max-w-lg text-sm">{t("emptyBody")}</p>
           <Button asChild variant="outline" className="mt-4">
-            <Link href="/assignments">See assignments</Link>
+            <Link href="/assignments">{t("seeAssignments")}</Link>
           </Button>
         </div>
       ) : (
@@ -96,7 +88,7 @@ export default function GradingPage() {
       {lastPage > 1 && (
         <div className="flex items-center justify-between">
           <p className="text-muted-foreground text-sm">
-            Page {page} of {lastPage} · {total} waiting
+            {t("page", { page, last: lastPage, total })}
           </p>
           <div className="flex gap-2">
             <Button
@@ -105,7 +97,7 @@ export default function GradingPage() {
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
             >
-              Previous
+              {tc("previous")}
             </Button>
             <Button
               size="sm"
@@ -113,7 +105,7 @@ export default function GradingPage() {
               disabled={page >= lastPage}
               onClick={() => setPage((p) => p + 1)}
             >
-              Next
+              {tc("next")}
             </Button>
           </div>
         </div>
@@ -131,6 +123,7 @@ const QueueRow = ({
   member: OrgMember | undefined;
   canViewMembers: boolean;
 }) => {
+  const t = useTranslations("console.grading.row");
   const waiting = Date.now() - new Date(item.submittedAt).getTime();
   const days = Math.floor(waiting / 86_400_000);
 
@@ -152,22 +145,18 @@ const QueueRow = ({
           <p className="text-muted-foreground mt-0.5 truncate text-xs">
             {item.quizTitle}
             {!member && (
-              <span className="ml-1">
-                · {canViewMembers ? "not a current member" : "name needs org.members.view"}
-              </span>
+              <span className="ms-1">· {canViewMembers ? t("former") : t("nameNeeds")}</span>
             )}
           </p>
         </div>
 
-        <Badge variant="outline">
-          {item.answersAwaitingReview} answer{item.answersAwaitingReview === 1 ? "" : "s"}
-        </Badge>
+        <Badge variant="outline">{t("answers", { count: item.answersAwaitingReview })}</Badge>
         <span className="text-muted-foreground text-xs tabular-nums">
-          {item.pointsAwaitingReview} pt{item.pointsAwaitingReview === 1 ? "" : "s"} to decide
+          {t("points", { count: item.pointsAwaitingReview })}
         </span>
         <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
           <Clock className="size-3.5" />
-          {days === 0 ? "today" : days === 1 ? "1 day" : `${days} days`}
+          {t("waiting", { days })}
         </span>
       </Link>
     </li>

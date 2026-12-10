@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
 import {
   CreatorsCta,
@@ -8,10 +9,9 @@ import {
   CreatorsSteps,
 } from "@/components/marketing/for-creators";
 
-export const metadata: Metadata = {
-  title: "For Creators",
-  description:
-    "Publish courses, quizzes and notebook exercises on Datarango Studio. Set your own prices, reward learners with tokens, and reach thousands of data practitioners.",
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations("meta.forCreators");
+  return { title: t("title"), description: t("description") };
 };
 
 export default function ForCreatorsPage() {

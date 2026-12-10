@@ -1,6 +1,6 @@
+import { useFormatter, useTranslations } from "next-intl";
 import type { ChartWidget, TableWidget } from "@datarango/ui";
-
-import { formatRelative } from "@/components/console-ui";
+import { useFormatRelative } from "@/components/console-ui";
 import type { OrgReports } from "@/hooks/learning";
 
 /**
@@ -9,22 +9,28 @@ import type { OrgReports } from "@/hooks/learning";
  */
 
 /** Status is a state, so it wears the status colors; "not visible" is no state at all. */
-export const STATUS_COLORS = {
-  Completed: "var(--success-solid)",
-  "In progress": "var(--info-solid)",
-  "Not started": "var(--warning-solid)",
-  "Not visible": "var(--chart-muted)",
-};
+const STATUS_COLOR = {
+  completed: "var(--success-solid)",
+  inProgress: "var(--info-solid)",
+  notStarted: "var(--warning-solid)",
+  notVisible: "var(--chart-muted)",
+} as const;
+const STATUSES = ["completed", "inProgress", "notStarted", "notVisible"] as const;
+
+/** The server names weekdays by their English three-letter abbreviation, Monday first. */
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 export const shortTitle = (title: string) => (title.length > 18 ? `${title.slice(0, 17)}…` : title);
 
-export const weekLabel = (iso: string) =>
-  new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
-
-export const percent = (value: number | null) => (value === null ? "—" : `${Math.round(value)}%`);
-
 export const delta = (now: number, before: number) =>
   now === before ? undefined : `${now > before ? "+" : ""}${now - before}`;
+
+/** A whole percentage in the reader's locale, or a dash when there's nothing to measure. */
+export const usePercent = () => {
+  const format = useFormatter();
+  return (value: number | null) =>
+    value === null ? "—" : format.number(Math.round(value) / 100, { style: "percent" });
+};
 
 type Lookup = (id: string) => string;
 
@@ -36,186 +42,206 @@ const chart = (
   emptyMessage: string,
 ): ChartWidget => ({ id, name, type: "data", dataType: "chart", chartType, data, emptyMessage });
 
-export const reportWidgets = (reports: OrgReports, titleOf: Lookup, nameOf: Lookup) => {
-  const { summary } = reports;
-  const weekLabels = reports.weeks.map((w) => weekLabel(w.weekStart));
-  const topCourses = reports.courses.slice(0, 8);
+const table = (
+  id: string,
+  name: string,
+  columns: TableWidget["columns"],
+  rows: TableWidget["rows"],
+  emptyMessage: string,
+): TableWidget => ({ id, name, type: "data", dataType: "table", columns, rows, emptyMessage });
 
-  const statusLabels = ["Completed", "In progress", "Not started", "Not visible"] as const;
-  const statusValues = [
-    summary.completed,
-    summary.inProgress,
-    summary.notStarted,
-    summary.notVisible,
-  ];
+export const useReportWidgets = () => {
+  const t = useTranslations("console.reportWidgets");
+  const ts = useTranslations("console.progressStatus");
+  const format = useFormatter();
+  const formatRelative = useFormatRelative();
+  const percent = usePercent();
 
-  const table = (
-    id: string,
-    name: string,
-    columns: TableWidget["columns"],
-    rows: TableWidget["rows"],
-    emptyMessage: string,
-  ): TableWidget => ({ id, name, type: "data", dataType: "table", columns, rows, emptyMessage });
+  const weekLabel = (iso: string) =>
+    format.dateTime(new Date(iso), { day: "numeric", month: "short" });
+  const dayLabel = (day: string) => {
+    const index = WEEKDAYS.indexOf(day);
+    // 2024-01-01 was a Monday.
+    return index < 0
+      ? day
+      : format.dateTime(new Date(Date.UTC(2024, 0, 1 + index)), {
+          weekday: "short",
+          timeZone: "UTC",
+        });
+  };
 
-  // With nothing assigned yet every slice is zero; keep them all so the legend
-  // still says which states assignments will be counted in.
-  const anyStatus = statusValues.some((v) => v > 0);
+  return (reports: OrgReports, titleOf: Lookup, nameOf: Lookup) => {
+    const { summary } = reports;
+    const weekLabels = reports.weeks.map((w) => weekLabel(w.weekStart));
+    const topCourses = reports.courses.slice(0, 8);
+    const label = Object.fromEntries(STATUSES.map((s) => [s, ts(s)])) as Record<
+      (typeof STATUSES)[number],
+      string
+    >;
+    const colors = Object.fromEntries(STATUSES.map((s) => [label[s], STATUS_COLOR[s]]));
+    const statusValues = STATUSES.map((s) => summary[s]);
+    // With nothing assigned yet every slice is zero; keep them all so the legend
+    // still says which states assignments will be counted in.
+    const anyStatus = statusValues.some((v) => v > 0);
 
-  return {
-    learners: chart(
-      "active-learners",
-      "Active learners per week",
-      "line",
-      {
-        labels: weekLabels,
-        series: [{ name: "Learners", data: reports.weeks.map((w) => w.activeLearners) }],
-      },
-      "Members who complete a lesson in a week are counted here.",
-    ),
-
-    lessons: chart(
-      "lessons",
-      "Lessons completed per week",
-      "bar",
-      {
-        labels: weekLabels,
-        series: [{ name: "Lessons", data: reports.weeks.map((w) => w.lessonsCompleted) }],
-      },
-      "Lessons members finish on assigned courses, week by week.",
-    ),
-
-    flow: chart(
-      "assigned-vs-completed",
-      "Assigned vs completed per week",
-      "bar",
-      {
-        labels: weekLabels,
-        series: [
-          { name: "Assigned", data: reports.weeks.map((w) => w.assigned) },
-          {
-            name: "Completed",
-            data: reports.weeks.map((w) => w.completions),
-            color: STATUS_COLORS.Completed,
-          },
+    return {
+      learners: chart(
+        "active-learners",
+        t("learners.name"),
+        "line",
+        {
+          labels: weekLabels,
+          series: [{ name: t("learnersSeries"), data: reports.weeks.map((w) => w.activeLearners) }],
+        },
+        t("learners.empty"),
+      ),
+      lessons: chart(
+        "lessons",
+        t("lessons.name"),
+        "bar",
+        {
+          labels: weekLabels,
+          series: [
+            { name: t("lessonsSeries"), data: reports.weeks.map((w) => w.lessonsCompleted) },
+          ],
+        },
+        t("lessons.empty"),
+      ),
+      flow: chart(
+        "assigned-vs-completed",
+        t("flow.name"),
+        "bar",
+        {
+          labels: weekLabels,
+          series: [
+            { name: t("assignedSeries"), data: reports.weeks.map((w) => w.assigned) },
+            {
+              name: label.completed,
+              data: reports.weeks.map((w) => w.completions),
+              color: STATUS_COLOR.completed,
+            },
+          ],
+        },
+        t("flow.empty"),
+      ),
+      status: chart(
+        "status",
+        t("status.name"),
+        "donut",
+        {
+          // Empty slices only clutter the legend.
+          labels: STATUSES.filter((_, i) => !anyStatus || statusValues[i]! > 0).map(
+            (s) => label[s],
+          ),
+          colors,
+          series: [
+            {
+              name: t("assignmentsSeries"),
+              data: statusValues.filter((v) => !anyStatus || v > 0),
+            },
+          ],
+        },
+        t("status.empty"),
+      ),
+      bands: chart(
+        "progress-bands",
+        t("bands.name"),
+        "bar",
+        {
+          labels: reports.progressBands.map((b) => b.label),
+          series: [{ name: t("learnersSeries"), data: reports.progressBands.map((b) => b.count) }],
+        },
+        t("bands.empty"),
+      ),
+      weekdays: chart(
+        "weekdays",
+        t("weekdays.name"),
+        "bar",
+        {
+          labels: reports.weekdays.map((d) => dayLabel(d.day)),
+          series: [
+            { name: t("lessonsSeries"), data: reports.weekdays.map((d) => d.lessonsCompleted) },
+          ],
+        },
+        t("weekdays.empty"),
+      ),
+      courses: chart(
+        "courses-chart",
+        t("courses.name"),
+        "bar",
+        {
+          labels: topCourses.map((c) => shortTitle(titleOf(c.courseId))),
+          series: [
+            {
+              name: label.completed,
+              data: topCourses.map((c) => c.completed),
+              color: STATUS_COLOR.completed,
+            },
+            {
+              name: label.inProgress,
+              data: topCourses.map((c) => c.inProgress),
+              color: STATUS_COLOR.inProgress,
+            },
+            {
+              name: label.notStarted,
+              data: topCourses.map((c) => c.notStarted),
+              color: STATUS_COLOR.notStarted,
+            },
+          ],
+        },
+        t("courses.empty"),
+      ),
+      courseTable: table(
+        "courses-table",
+        t("courseTable.name"),
+        [
+          { key: "course", label: t("columns.course") },
+          { key: "assigned", label: t("columns.assigned") },
+          { key: "completion", label: t("columns.completion") },
+          { key: "average", label: t("columns.average") },
+          { key: "last", label: t("columns.last") },
         ],
-      },
-      "Courses you assign, and the ones members finish, each week.",
-    ),
-
-    status: chart(
-      "status",
-      "Where assignments stand",
-      "donut",
-      {
-        // Empty slices only clutter the legend.
-        labels: statusLabels.filter((_, i) => !anyStatus || statusValues[i]! > 0),
-        colors: STATUS_COLORS,
-        series: [{ name: "Assignments", data: statusValues.filter((v) => !anyStatus || v > 0) }],
-      },
-      "No assignments yet",
-    ),
-
-    bands: chart(
-      "progress-bands",
-      "How far learners are",
-      "bar",
-      {
-        labels: reports.progressBands.map((b) => b.label),
-        series: [{ name: "Learners", data: reports.progressBands.map((b) => b.count) }],
-      },
-      "Each assigned learner, grouped by how much of the course they've done.",
-    ),
-
-    weekdays: chart(
-      "weekdays",
-      "When people learn",
-      "bar",
-      {
-        labels: reports.weekdays.map((d) => d.day),
-        series: [{ name: "Lessons", data: reports.weekdays.map((d) => d.lessonsCompleted) }],
-      },
-      "Lessons completed in the last 30 days, by day of the week.",
-    ),
-
-    courses: chart(
-      "courses-chart",
-      "Progress by course",
-      "bar",
-      {
-        labels: topCourses.map((c) => shortTitle(titleOf(c.courseId))),
-        series: [
-          {
-            name: "Completed",
-            data: topCourses.map((c) => c.completed),
-            color: STATUS_COLORS.Completed,
-          },
-          {
-            name: "In progress",
-            data: topCourses.map((c) => c.inProgress),
-            color: STATUS_COLORS["In progress"],
-          },
-          {
-            name: "Not started",
-            data: topCourses.map((c) => c.notStarted),
-            color: STATUS_COLORS["Not started"],
-          },
+        reports.courses.map((c) => ({
+          course: titleOf(c.courseId),
+          assigned: c.assigned,
+          completion: percent(c.completionRate),
+          average: percent(c.averageProgress),
+          last: c.lastActivityAt ? formatRelative(c.lastActivityAt) : "—",
+        })),
+        t("courseTable.empty"),
+      ),
+      stalled: table(
+        "stalled",
+        t("stalled.name"),
+        [
+          { key: "member", label: t("columns.member") },
+          { key: "course", label: t("columns.course") },
+          { key: "progress", label: t("columns.progress") },
+          { key: "last", label: t("columns.last") },
         ],
-      },
-      "Each assigned course, split into completed, in progress and not started.",
-    ),
-
-    courseTable: table(
-      "courses-table",
-      "Courses",
-      [
-        { key: "course", label: "Course" },
-        { key: "assigned", label: "Assigned" },
-        { key: "completion", label: "Completion" },
-        { key: "average", label: "Avg progress" },
-        { key: "last", label: "Last activity" },
-      ],
-      reports.courses.map((c) => ({
-        course: titleOf(c.courseId),
-        assigned: c.assigned,
-        completion: percent(c.completionRate),
-        average: percent(c.averageProgress),
-        last: c.lastActivityAt ? formatRelative(c.lastActivityAt) : "—",
-      })),
-      "Assign a course and its completion and average progress appear here.",
-    ),
-
-    stalled: table(
-      "stalled",
-      "Stalled (no activity in 14 days)",
-      [
-        { key: "member", label: "Member" },
-        { key: "course", label: "Course" },
-        { key: "progress", label: "Progress" },
-        { key: "last", label: "Last activity" },
-      ],
-      reports.stalled.map((s) => ({
-        member: nameOf(s.userId),
-        course: titleOf(s.courseId),
-        progress: `${s.percentComplete}%`,
-        last: formatRelative(s.lastActivityAt),
-      })),
-      "Members who started a course but have done nothing for 14 days are listed here.",
-    ),
-
-    topLearners: table(
-      "top-learners",
-      "Most active (30 days)",
-      [
-        { key: "member", label: "Member" },
-        { key: "lessons", label: "Lessons" },
-        { key: "courses", label: "Courses done" },
-      ],
-      reports.topLearners.map((t) => ({
-        member: nameOf(t.userId),
-        lessons: t.lessonsCompleted30d,
-        courses: `${t.coursesCompleted} of ${t.coursesAssigned}`,
-      })),
-      "The members who completed the most lessons in the last 30 days are listed here.",
-    ),
+        reports.stalled.map((s) => ({
+          member: nameOf(s.userId),
+          course: titleOf(s.courseId),
+          progress: percent(s.percentComplete),
+          last: formatRelative(s.lastActivityAt),
+        })),
+        t("stalled.empty"),
+      ),
+      topLearners: table(
+        "top-learners",
+        t("topLearners.name"),
+        [
+          { key: "member", label: t("columns.member") },
+          { key: "lessons", label: t("columns.lessons") },
+          { key: "courses", label: t("columns.coursesDone") },
+        ],
+        reports.topLearners.map((l) => ({
+          member: nameOf(l.userId),
+          lessons: l.lessonsCompleted30d,
+          courses: t("coursesOf", { done: l.coursesCompleted, assigned: l.coursesAssigned }),
+        })),
+        t("topLearners.empty"),
+      ),
+    };
   };
 };

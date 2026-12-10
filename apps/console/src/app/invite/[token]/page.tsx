@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
 
@@ -23,12 +24,13 @@ const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:4000";
  * emailed to the invited address; joining opens the organization here.
  */
 export default function ConsoleInvitePage() {
+  const t = useTranslations("console.signin");
   return (
     <AuthSplitLayout
       audience="org"
       footer={
         <a className="hover:text-foreground" href={`${WEB_URL}/terms-of-use`}>
-          Terms
+          {t("terms")}
         </a>
       }
       homeHref={`${WEB_URL}/for-teams`}
@@ -42,6 +44,7 @@ export default function ConsoleInvitePage() {
 
 const Invite = () => {
   const { token } = useParams<{ token: string }>();
+  const t = useTranslations("console.inviteDone");
   const params = useSearchParams();
   const status = useAuthStatus();
   const user = useUser();
@@ -86,10 +89,10 @@ const Invite = () => {
         params.get("accept") === "1" ? { acceptPolicy: params.get("policy") === "1" } : null
       }
       homeHref="/overview"
-      homeLabel="Go to the console"
+      homeLabel={t("home")}
       done={{
-        label: "Open the console",
-        description: "Everything you can do there is ready.",
+        label: t("open"),
+        description: t("ready"),
         onClick: (joined) => {
           // Land in the org just joined; the reload brings its membership in.
           useSessionStore.setState({ activeOrgId: joined.orgId });

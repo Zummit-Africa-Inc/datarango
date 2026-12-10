@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -55,6 +56,8 @@ export const QuizRunner = ({
   moduleId,
   onCompleted,
 }: QuizRunnerProps) => {
+  const t = useTranslations("quiz");
+  const format = useFormatter();
   const { data: quiz, isLoading } = useQuiz(quizId);
   const submit = useSubmitQuiz(quizId);
 
@@ -120,13 +123,13 @@ export const QuizRunner = ({
   };
 
   if (isLoading) {
-    return <p className="text-muted-foreground text-sm">Loading quiz…</p>;
+    return <p className="text-muted-foreground text-sm">{t("loading")}</p>;
   }
 
   if (!quiz) {
     return (
       <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
-        This quiz isn&apos;t available. It may not be published yet.
+        {t("unavailable")}
       </p>
     );
   }
@@ -143,12 +146,14 @@ export const QuizRunner = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-heading text-ink text-lg">{quiz.title}</h2>
           <div className="flex items-center gap-2 text-xs">
-            <Badge variant="outline">Pass at {quiz.passThresholdPercent}%</Badge>
+            <Badge variant="outline">
+              {t("passAt", {
+                percent: format.number(quiz.passThresholdPercent / 100, { style: "percent" }),
+              })}
+            </Badge>
             {attemptsLeft !== null && (
               <Badge variant={exhausted ? "destructive" : "ghost"}>
-                {exhausted
-                  ? "No attempts left"
-                  : `${attemptsLeft} attempt${attemptsLeft === 1 ? "" : "s"} left`}
+                {exhausted ? t("noAttemptsLeft") : t("attemptsLeft", { count: attemptsLeft })}
               </Badge>
             )}
           </div>
@@ -160,8 +165,7 @@ export const QuizRunner = ({
           <p className="text-muted-foreground mt-3 flex items-start gap-1.5 text-xs">
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
             {/* Being explicit here avoids a nasty surprise later. */}
-            Taking this from the library won&apos;t count towards a course — take it inside the
-            course for that.
+            {t("libraryWarning")}
           </p>
         )}
       </div>
@@ -178,11 +182,9 @@ export const QuizRunner = ({
       ))}
 
       <div className="flex items-center justify-between">
-        <p className="text-muted-foreground text-xs">
-          Answers save as you go — you can come back to this.
-        </p>
+        <p className="text-muted-foreground text-xs">{t("autosave")}</p>
         <Button type="submit" disabled={submit.isPending || exhausted}>
-          {submit.isPending ? "Submitting…" : "Submit answers"}
+          {submit.isPending ? t("submitting") : t("submit")}
         </Button>
       </div>
     </form>
@@ -203,96 +205,99 @@ const QuestionField = ({
   value: string[];
   onChange: (value: string[]) => void;
   disabled: boolean;
-}) => (
-  <fieldset className="border-hairline bg-card rounded-xs border p-4" disabled={disabled}>
-    <legend className="sr-only">Question {index + 1}</legend>
-    <div className="flex items-start gap-3">
-      <span className="text-muted-foreground w-6 shrink-0 text-xs tabular-nums">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <div className="min-w-0 flex-1">
-        {question.kind === "notebook" ? (
-          // Exercise prompts are written like lesson text: code, lists, data.
-          <Markdown className="text-ink text-sm">{question.prompt}</Markdown>
-        ) : (
-          <p className="text-ink text-sm font-medium">{question.prompt}</p>
-        )}
-        <p className="text-muted-foreground mt-0.5 text-xs">
-          {question.points} point{question.points === 1 ? "" : "s"}
-          {question.kind === "multiSelect" && " · select all that apply"}
-        </p>
-
-        <div className="mt-3 space-y-2">
-          {question.kind === "mcq" &&
-            question.options.map((option) => (
-              <label className="flex items-center gap-2 text-sm" key={option.id}>
-                <input
-                  type="radio"
-                  name={question.id}
-                  checked={value[0] === option.id}
-                  onChange={() => onChange([option.id])}
-                />
-                <span>{option.text}</span>
-              </label>
-            ))}
-
-          {question.kind === "multiSelect" &&
-            question.options.map((option) => (
-              <label className="flex items-center gap-2 text-sm" key={option.id}>
-                <input
-                  type="checkbox"
-                  checked={value.includes(option.id)}
-                  onChange={(e) =>
-                    onChange(
-                      e.target.checked
-                        ? [...value, option.id]
-                        : value.filter((id) => id !== option.id),
-                    )
-                  }
-                />
-                <span>{option.text}</span>
-              </label>
-            ))}
-
-          {question.kind === "shortAnswer" && (
-            <Input
-              aria-label={`Answer to question ${index + 1}`}
-              value={value[0] ?? ""}
-              onChange={(e) => onChange([e.target.value])}
-              placeholder="Your answer"
-            />
+}) => {
+  const t = useTranslations("quiz.question");
+  const format = useFormatter();
+  return (
+    <fieldset className="border-hairline bg-card rounded-xs border p-4" disabled={disabled}>
+      <legend className="sr-only">{t("legend", { n: index + 1 })}</legend>
+      <div className="flex items-start gap-3">
+        <span className="text-muted-foreground w-6 shrink-0 text-xs tabular-nums">
+          {format.number(index + 1, { minimumIntegerDigits: 2 })}
+        </span>
+        <div className="min-w-0 flex-1">
+          {question.kind === "notebook" ? (
+            // Exercise prompts are written like lesson text: code, lists, data.
+            <Markdown className="text-ink text-sm">{question.prompt}</Markdown>
+          ) : (
+            <p className="text-ink text-sm font-medium">{question.prompt}</p>
           )}
+          <p className="text-muted-foreground mt-0.5 text-xs">
+            {t("points", { count: question.points })}
+            {question.kind === "multiSelect" && ` · ${t("selectAll")}`}
+          </p>
 
-          {question.kind === "notebook" && (
-            <div className="border-hairline bg-muted/40 overflow-hidden rounded-xs border">
-              <CodeEditor
-                value={value[0] ?? question.starterCode}
-                language="python"
-                onChange={(code) => onChange([code])}
-                placeholder="Write your Python here"
+          <div className="mt-3 space-y-2">
+            {question.kind === "mcq" &&
+              question.options.map((option) => (
+                <label className="flex items-center gap-2 text-sm" key={option.id}>
+                  <input
+                    type="radio"
+                    name={question.id}
+                    checked={value[0] === option.id}
+                    onChange={() => onChange([option.id])}
+                  />
+                  <span>{option.text}</span>
+                </label>
+              ))}
+
+            {question.kind === "multiSelect" &&
+              question.options.map((option) => (
+                <label className="flex items-center gap-2 text-sm" key={option.id}>
+                  <input
+                    type="checkbox"
+                    checked={value.includes(option.id)}
+                    onChange={(e) =>
+                      onChange(
+                        e.target.checked
+                          ? [...value, option.id]
+                          : value.filter((id) => id !== option.id),
+                      )
+                    }
+                  />
+                  <span>{option.text}</span>
+                </label>
+              ))}
+
+            {question.kind === "shortAnswer" && (
+              <Input
+                aria-label={t("answerLabel", { n: index + 1 })}
+                value={value[0] ?? ""}
+                onChange={(e) => onChange([e.target.value])}
+                placeholder={t("answerPlaceholder")}
               />
-              <p className="border-hairline text-muted-foreground border-t px-3 py-1.5 text-xs">
-                Hidden tests run against this code when you submit. Try it out in your notebook
-                first if you like.
-              </p>
-            </div>
-          )}
+            )}
 
-          {question.kind === "codeSnippet" && (
-            <Textarea
-              aria-label={`Answer to question ${index + 1}`}
-              className="font-mono text-xs"
-              rows={5}
-              value={value[0] ?? ""}
-              onChange={(e) => onChange([e.target.value])}
-              placeholder="Your code"
-            />
-          )}
+            {question.kind === "notebook" && (
+              <div className="border-hairline bg-muted/40 overflow-hidden rounded-xs border">
+                <CodeEditor
+                  value={value[0] ?? question.starterCode}
+                  language="python"
+                  onChange={(code) => onChange([code])}
+                  placeholder={t("pythonPlaceholder")}
+                />
+                <p className="border-hairline text-muted-foreground border-t px-3 py-1.5 text-xs">
+                  {t("hiddenTests")}
+                </p>
+              </div>
+            )}
+
+            {question.kind === "codeSnippet" && (
+              <Textarea
+                aria-label={t("answerLabel", { n: index + 1 })}
+                className="font-mono text-xs"
+                rows={5}
+                value={value[0] ?? ""}
+                onChange={(e) => onChange([e.target.value])}
+                placeholder={t("codePlaceholder")}
+              />
+            )}
+          </div>
         </div>
       </div>
-    </div>
-  </fieldset>
-);
+    </fieldset>
+  );
+};
 
 /* --------------------------------- result ---------------------------------- */
 
@@ -305,6 +310,7 @@ const QuizResult = ({
   result: AttemptResult;
   context: AttemptContext;
 }) => {
+  const t = useTranslations("quiz.result");
   // Notebook answers are graded after the submit returns, by a test run on the
   // notebook service. Their attempt is re-read (and polled while tests run) so
   // the screen follows it to a verdict and can show each test.
@@ -368,58 +374,55 @@ const QuizResult = ({
         <div>
           <p className="font-heading text-ink text-lg">
             {testing
-              ? "Running your tests…"
+              ? t("testing")
               : reviewing
-                ? "Submitted — awaiting review"
+                ? t("reviewing")
                 : passed
-                  ? "Passed"
-                  : "Not passed yet"}
+                  ? t("passed")
+                  : t("notPassed")}
           </p>
 
           {testing ? (
             <p className="text-muted-foreground mt-1 text-sm">
-              {quiz.title} — your code is running against the exercise&apos;s tests. This usually
-              takes a few seconds; you can leave and come back.
+              {t("testingBody", { title: quiz.title })}
             </p>
           ) : reviewing ? (
             <>
               <p className="text-muted-foreground mt-1 text-sm">
-                {quiz.title} — {awaiting} answer{awaiting === 1 ? "" : "s"}{" "}
-                {awaiting === 1 ? "is" : "are"} with a marker. You&apos;ll be notified when
-                it&apos;s scored.
+                {t("reviewingBody", { title: quiz.title, count: awaiting })}
               </p>
               {/* Deliberately no percentage: the auto-graded floor would read as
                   a final mark and it can only go up from here. */}
               <p className="text-muted-foreground mt-2 text-xs">
-                {pointsAvailable - pointsAwarded} of {pointsAvailable} points are still to be
-                decided, so there&apos;s no score to show yet.
+                {t("undecided", { left: pointsAvailable - pointsAwarded, total: pointsAvailable })}
               </p>
               {context !== "standalone" && (
-                <p className="text-muted-foreground mt-2 text-sm">
-                  Your course progress updates once this is marked.
-                </p>
+                <p className="text-muted-foreground mt-2 text-sm">{t("progressAfterMarking")}</p>
               )}
             </>
           ) : (
             <>
               <p className="text-muted-foreground mt-1 text-sm">
-                {quiz.title} — {pointsAwarded} of {pointsAvailable} points ({scorePercent}%).
+                {t("score", {
+                  title: quiz.title,
+                  points: pointsAwarded,
+                  total: pointsAvailable,
+                  percent: scorePercent,
+                })}
               </p>
 
               {/* Say plainly whether this counted, rather than leaving it implied. */}
               {passed && context !== "standalone" && (
                 <p className="mt-2 text-sm text-emerald-700">
                   {detail
-                    ? "This counts towards your course."
+                    ? t("counts")
                     : submitted.courseProgressAdvanced
-                      ? "Your course progress has been updated."
-                      : "Scored, but it didn't update a course — you may not be enrolled."}
+                      ? t("progressUpdated")
+                      : t("notEnrolled")}
                 </p>
               )}
               {passed && context === "standalone" && (
-                <p className="text-muted-foreground mt-2 text-sm">
-                  Taken from the library, so this doesn&apos;t change any course progress.
-                </p>
+                <p className="text-muted-foreground mt-2 text-sm">{t("fromLibrary")}</p>
               )}
             </>
           )}
@@ -428,7 +431,7 @@ const QuizResult = ({
 
       <div className="border-hairline bg-card rounded-xs border">
         <p className="border-hairline text-muted-foreground border-b px-4 py-2 text-xs font-medium uppercase">
-          Per question
+          {t("perQuestion")}
         </p>
         <ul className="divide-hairline divide-y px-4">
           {(answers ?? submitted.answers).map((answer, index) => (
@@ -460,6 +463,7 @@ const AnswerRow = ({
   };
   detail: AttemptAnswerDetail | null;
 }) => {
+  const t = useTranslations("quiz.result");
   const awaitingTests = detail?.awaitingTests ?? false;
   const pending = awaitingTests || answer.awaitingReview;
   return (
@@ -475,19 +479,19 @@ const AnswerRow = ({
           <XCircle className="text-muted-foreground size-4 shrink-0" />
         )}
         <span className="flex-1">
-          Question {index + 1}
-          {awaitingTests && <span className="text-muted-foreground"> · running tests</span>}
+          {t("question", { n: index + 1 })}
+          {awaitingTests && <span className="text-muted-foreground"> · {t("runningTests")}</span>}
         </span>
         <span className="text-muted-foreground text-xs tabular-nums">
           {pending && !detail?.testReport
-            ? `— /${answer.pointsAvailable}`
-            : `${answer.pointsAwarded}/${answer.pointsAvailable}`}
+            ? t("pointsPending", { total: answer.pointsAvailable })
+            : t("points", { points: answer.pointsAwarded, total: answer.pointsAvailable })}
         </span>
       </div>
       {detail?.testReport && <TestReportView report={detail.testReport} />}
       {detail?.feedback && (
-        <p className="text-muted-foreground mt-1.5 ml-7 text-xs">
-          <span className="text-ink font-medium">Marker&apos;s note:</span> {detail.feedback}
+        <p className="text-muted-foreground ms-7 mt-1.5 text-xs">
+          <span className="text-ink font-medium">{t("markerNote")}</span> {detail.feedback}
         </p>
       )}
     </li>
@@ -496,10 +500,11 @@ const AnswerRow = ({
 
 /** One line per test; the failure message is the author's assert message. */
 const TestReportView = ({ report }: { report: TestReport }) => {
+  const t = useTranslations("quiz.result");
   if ("error" in report) {
     return (
-      <div className="mt-2 ml-7">
-        <p className="text-ink text-xs font-medium">Your code didn&apos;t run to the end</p>
+      <div className="ms-7 mt-2">
+        <p className="text-ink text-xs font-medium">{t("didNotFinish")}</p>
         <pre className="bg-destructive/5 text-ink mt-1 overflow-x-auto rounded-xs px-2 py-1.5 text-xs whitespace-pre-wrap">
           {report.error}
         </pre>
@@ -507,9 +512,9 @@ const TestReportView = ({ report }: { report: TestReport }) => {
     );
   }
   return (
-    <div className="mt-2 ml-7">
+    <div className="ms-7 mt-2">
       <p className="text-muted-foreground text-xs">
-        {report.passed} of {report.total} test{report.total === 1 ? "" : "s"} passed
+        {t("testsPassed", { passed: report.passed, count: report.total })}
       </p>
       {report.tests && (
         <ul className="mt-1 space-y-0.5">

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Lock, MoreHorizontal, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -29,10 +30,9 @@ import {
   TableRow,
 } from "@datarango/ui";
 
-import { Notice, Permission, formatDate, matches } from "@/components/console-ui";
+import { Notice, Permission, matches, useFormatDate } from "@/components/console-ui";
 import {
   HIGHER_IS_BETTER,
-  METRIC_LABEL,
   useCloseCompetition,
   useMyCompetitions,
   useOpenCompetition,
@@ -49,6 +49,8 @@ type Row = Competition & { yours: boolean };
  */
 export default function CompetitionsPage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.competitions");
+  const tc = useTranslations("console.common");
   const canManage = usePermission("org.competitions.manage");
 
   const { data: mine, isLoading } = useMyCompetitions();
@@ -70,8 +72,8 @@ export default function CompetitionsPage() {
 
   if (!activeOrgId) {
     return (
-      <PageLayout title="Competitions" subtitle="Pick an organization to see its competitions.">
-        <Notice title="No organization selected" body="Switch to an organization first." />
+      <PageLayout title={t("title")} subtitle={t("pickOrg")}>
+        <Notice title={tc("noOrg")} body={tc("noOrgHint")} />
       </PageLayout>
     );
   }
@@ -87,13 +89,13 @@ export default function CompetitionsPage() {
 
   return (
     <PageLayout
-      title="Competitions"
-      subtitle="Private competitions for your members, on any published dataset."
+      title={t("title")}
+      subtitle={t("subtitle")}
       actions={
         canManage
           ? [
               <Button key="new" asChild>
-                <Link href="/competitions/new">New competition</Link>
+                <Link href="/competitions/new">{t("new")}</Link>
               </Button>,
             ]
           : []
@@ -101,21 +103,20 @@ export default function CompetitionsPage() {
     >
       {!canManage && (
         <p className="text-muted-foreground text-sm">
-          You can enter these but not run one. Running competitions needs{" "}
-          <Permission name="org.competitions.manage" />.
+          {t.rich("readOnly", { p: () => <Permission name="org.competitions.manage" /> })}
         </p>
       )}
 
       <ListToolbar
-        search={{ value: search, onChange: setSearch, placeholder: "Search competitions…" }}
+        search={{ value: search, onChange: setSearch, placeholder: t("search") }}
         filters={[
           {
             key: "status",
-            label: "Status",
+            label: t("status"),
             options: [
-              { value: "draft", label: "Draft" },
-              { value: "open", label: "Open" },
-              { value: "closed", label: "Closed" },
+              { value: "draft", label: t("statuses.draft") },
+              { value: "open", label: t("statuses.open") },
+              { value: "closed", label: t("statuses.closed") },
             ],
             value: status,
             multiple: true,
@@ -123,11 +124,11 @@ export default function CompetitionsPage() {
           },
           {
             key: "scope",
-            label: "Visibility",
+            label: t("visibility"),
             options: [
-              { value: "private", label: "Private to this org" },
-              { value: "public", label: "Public" },
-              { value: "yours", label: "Run by you" },
+              { value: "private", label: t("privateToOrg") },
+              { value: "public", label: t("public") },
+              { value: "yours", label: t("runByYou") },
             ],
             value: scope,
             multiple: true,
@@ -146,16 +147,12 @@ export default function CompetitionsPage() {
       ) : shown.length === 0 ? (
         <Notice
           icon={<Trophy className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-          title={rows.length === 0 ? "No competitions yet" : "No competitions match"}
-          body={
-            rows.length === 0
-              ? "Create one to challenge your members on a dataset."
-              : "Try a different search or clear the filters."
-          }
+          title={rows.length === 0 ? t("none") : t("noMatch")}
+          body={rows.length === 0 ? t("noneHint") : t("noMatchHint")}
           action={
             rows.length === 0 && canManage ? (
               <Button asChild>
-                <Link href="/competitions/new">New competition</Link>
+                <Link href="/competitions/new">{t("new")}</Link>
               </Button>
             ) : undefined
           }
@@ -165,13 +162,13 @@ export default function CompetitionsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="min-w-64">Competition</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Scoring</TableHead>
-                <TableHead>Ends</TableHead>
-                <TableHead>Visibility</TableHead>
+                <TableHead className="min-w-64">{t("competition")}</TableHead>
+                <TableHead>{t("status")}</TableHead>
+                <TableHead>{t("scoring")}</TableHead>
+                <TableHead>{t("ends")}</TableHead>
+                <TableHead>{t("visibility")}</TableHead>
                 <TableHead>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{t("actions")}</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -189,22 +186,27 @@ export default function CompetitionsPage() {
   );
 }
 
-const StatusBadge = ({ status }: { status: Competition["status"] }) =>
-  status === "open" ? (
+const StatusBadge = ({ status }: { status: Competition["status"] }) => {
+  const t = useTranslations("console.competitions.statuses");
+  return status === "open" ? (
     <Badge appearance="soft" tone="success">
-      Open
+      {t("open")}
     </Badge>
   ) : status === "closed" ? (
     <Badge appearance="outline" tone="neutral">
-      Closed
+      {t("closed")}
     </Badge>
   ) : (
     <Badge appearance="soft" tone="neutral">
-      Draft
+      {t("draft")}
     </Badge>
   );
+};
 
 const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose: () => void }) => {
+  const t = useTranslations("console.competitions");
+  const tm = useTranslations("competitions.metric");
+  const formatDate = useFormatDate();
   const open = useOpenCompetition(c.id);
   const endsInFuture = !!c.endsAt && new Date(c.endsAt) > new Date();
   const canOpen = c.status === "draft" && endsInFuture;
@@ -221,28 +223,30 @@ const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose
         <StatusBadge status={c.status} />
       </TableCell>
       <TableCell className="text-xs whitespace-nowrap">
-        <span className="text-ink">{METRIC_LABEL[c.metric]}</span>
+        <span className="text-ink">{tm(c.metric)}</span>
         <span className="text-muted-foreground block">
-          {HIGHER_IS_BETTER[c.metric] ? "Higher is better" : "Lower is better"}
+          {HIGHER_IS_BETTER[c.metric] ? t("higher") : t("lower")}
         </span>
       </TableCell>
       <TableCell className="text-muted-foreground whitespace-nowrap">
-        {c.endsAt ? formatDate(c.endsAt) : "Not set"}
+        {c.endsAt ? formatDate(c.endsAt) : t("notSet")}
       </TableCell>
       <TableCell className="text-xs whitespace-nowrap">
         <span className="text-ink flex items-center gap-1.5">
           {c.orgId ? <Lock className="size-3.5" /> : <Trophy className="size-3.5" />}
-          {c.orgId ? "Private" : "Public"}
+          {c.orgId ? t("private") : t("public")}
         </span>
-        <span className="text-muted-foreground">
-          {c.yours ? "Run by you" : "Run by another member"}
-        </span>
+        <span className="text-muted-foreground">{c.yours ? t("runByYou") : t("runByOther")}</span>
       </TableCell>
-      <TableCell className="text-right">
+      <TableCell className="text-end">
         {c.yours && c.status !== "closed" && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button size="icon-sm" variant="ghost" aria-label={`Actions for ${c.title}`}>
+              <Button
+                size="icon-sm"
+                variant="ghost"
+                aria-label={t("actionsFor", { title: c.title })}
+              >
                 <MoreHorizontal className="size-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -252,12 +256,12 @@ const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose
                   disabled={!canOpen || open.isPending}
                   onSelect={() => open.mutate()}
                 >
-                  {canOpen ? "Open to entries" : "Open (needs a future end date)"}
+                  {canOpen ? t("openEntries") : t("openNeedsDate")}
                 </DropdownMenuItem>
               )}
               {c.status === "open" && (
                 <DropdownMenuItem variant="destructive" onSelect={onClose}>
-                  Close Competition
+                  {t("close")}
                 </DropdownMenuItem>
               )}
             </DropdownMenuContent>
@@ -270,26 +274,25 @@ const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose
 
 /** Closing is final: there's no reopen, and the leaderboard becomes the record. */
 const CloseDialog = ({ competition, onDone }: { competition: Competition; onDone: () => void }) => {
+  const t = useTranslations("console.competitions.closeDialog");
   const close = useCloseCompetition(competition.id);
   return (
     <Dialog open onOpenChange={(o) => !o && onDone()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Close {competition.title}?</DialogTitle>
-          <DialogDescription>
-            Entries stop and the leaderboard becomes final. A closed competition can&apos;t reopen.
-          </DialogDescription>
+          <DialogTitle>{t("title", { title: competition.title })}</DialogTitle>
+          <DialogDescription>{t("body")}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="ghost" onClick={onDone}>
-            Keep it open
+            {t("keep")}
           </Button>
           <Button
             variant="destructive"
             disabled={close.isPending}
             onClick={() => close.mutate(undefined, { onSuccess: onDone })}
           >
-            {close.isPending ? "Closing…" : "Close competition"}
+            {close.isPending ? t("closing") : t("confirm")}
           </Button>
         </DialogFooter>
       </DialogContent>

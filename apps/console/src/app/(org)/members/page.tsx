@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Ban, Eye, MailX, MoreHorizontal, Pencil, RotateCcw, Trash2, Users } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -35,10 +36,10 @@ import {
 import {
   Notice,
   Permission,
-  formatDate,
-  formatRelative,
   matches,
-  roleLabel,
+  useFormatDate,
+  useFormatRelative,
+  useRoleLabel,
 } from "@/components/console-ui";
 import {
   memberLabel,
@@ -56,6 +57,8 @@ const MEMBER_TABS = ["members", "invites"] as const;
 
 export default function MembersPage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.members");
+  const tc = useTranslations("console.common");
   const [tab, setTab] = useTabParam(MEMBER_TABS, "members");
   const canView = usePermission("org.members.view");
   const canInvite = usePermission("org.members.invite");
@@ -72,23 +75,19 @@ export default function MembersPage() {
 
   if (!activeOrgId) {
     return (
-      <PageLayout title="Members" subtitle="Pick an organization to see its members.">
-        <Notice title="No organization selected" body="Switch to an organization first." />
+      <PageLayout title={t("title")} subtitle={t("pickOrg")}>
+        <Notice title={tc("noOrg")} body={tc("noOrgHint")} />
       </PageLayout>
     );
   }
 
   if (!canView) {
     return (
-      <PageLayout title="Members" subtitle="People in this organization.">
+      <PageLayout title={t("title")} subtitle={t("subtitleShort")}>
         <Notice
           icon={<Users className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-          title="You can't see members"
-          body={
-            <>
-              Seeing members needs <Permission name="org.members.view" />. Ask an owner or admin.
-            </>
-          }
+          title={t("cantSee")}
+          body={t.rich("cantSeeBody", { p: () => <Permission name="org.members.view" /> })}
         />
       </PageLayout>
     );
@@ -98,8 +97,8 @@ export default function MembersPage() {
 
   return (
     <PageLayout
-      title="Members"
-      subtitle="Who's in this organization, their roles, and who's been invited."
+      title={t("title")}
+      subtitle={t("subtitle")}
       actions={
         canInvite
           ? [<InviteMemberDialog key="invite" orgId={activeOrgId} roles={assignable} />]
@@ -113,9 +112,11 @@ export default function MembersPage() {
           tabs={[
             {
               value: "members",
-              label: <>Members{members ? ` (${members.filter((m) => m.active).length})` : ""}</>,
+              label: members
+                ? t("tabMembersCount", { count: members.filter((m) => m.active).length })
+                : t("tabMembers"),
             },
-            { value: "invites", label: <>Pending invitations ({pending.length})</> },
+            { value: "invites", label: t("tabInvites", { count: pending.length }) },
           ]}
         />
         <TabPanel selected={tab} value="members" className="mt-4" animated={false}>
@@ -136,6 +137,8 @@ export default function MembersPage() {
 /* --------------------------------- members -------------------------------- */
 
 const MemberTable = ({ orgId, members }: { orgId: string; members: OrgMember[] }) => {
+  const t = useTranslations("console.members");
+  const roleLabel = useRoleLabel();
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<string[]>([]);
   const [status, setStatus] = useState<string[]>(["active", "suspended"]);
@@ -146,7 +149,7 @@ const MemberTable = ({ orgId, members }: { orgId: string; members: OrgMember[] }
       [...new Set(members.map((m) => m.role))]
         .sort()
         .map((r) => ({ value: r, label: roleLabel(r) })),
-    [members],
+    [members, roleLabel],
   );
 
   const rows = members.filter(
@@ -159,11 +162,11 @@ const MemberTable = ({ orgId, members }: { orgId: string; members: OrgMember[] }
   return (
     <div className="space-y-4">
       <ListToolbar
-        search={{ value: search, onChange: setSearch, placeholder: "Search name or email…" }}
+        search={{ value: search, onChange: setSearch, placeholder: t("search") }}
         filters={[
           {
             key: "role",
-            label: "Role",
+            label: t("role"),
             options: roleOptions,
             value: roleFilter,
             multiple: true,
@@ -171,11 +174,11 @@ const MemberTable = ({ orgId, members }: { orgId: string; members: OrgMember[] }
           },
           {
             key: "status",
-            label: "Status",
+            label: t("status"),
             options: [
-              { value: "active", label: "Active" },
-              { value: "suspended", label: "Suspended" },
-              { value: "removed", label: "Removed" },
+              { value: "active", label: t("statuses.active") },
+              { value: "suspended", label: t("statuses.suspended") },
+              { value: "removed", label: t("statuses.removed") },
             ],
             value: status,
             multiple: true,
@@ -191,24 +194,20 @@ const MemberTable = ({ orgId, members }: { orgId: string; members: OrgMember[] }
 
       {rows.length === 0 ? (
         <Notice
-          title={members.length === 0 ? "No members yet" : "No one matches"}
-          body={
-            members.length === 0
-              ? "Invite people to get started."
-              : "Try a different search or clear the filters."
-          }
+          title={members.length === 0 ? t("none") : t("noMatch")}
+          body={members.length === 0 ? t("noneHint") : t("noMatchHint")}
         />
       ) : (
         <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="min-w-64">Member</TableHead>
-                <TableHead>Role</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Joined</TableHead>
+                <TableHead className="min-w-64">{t("member")}</TableHead>
+                <TableHead>{t("role")}</TableHead>
+                <TableHead>{t("status")}</TableHead>
+                <TableHead>{t("joined")}</TableHead>
                 <TableHead>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{t("actions")}</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -225,7 +224,7 @@ const MemberTable = ({ orgId, members }: { orgId: string; members: OrgMember[] }
         </div>
       )}
       <p className="text-muted-foreground text-xs">
-        {rows.length} of {members.length} {members.length === 1 ? "person" : "people"}
+        {t("shown", { shown: rows.length, count: members.length })}
       </p>
 
       {pending && (
@@ -240,10 +239,10 @@ const MemberTable = ({ orgId, members }: { orgId: string; members: OrgMember[] }
   );
 };
 
-const STATUS_BADGE = {
-  active: { tone: "success", label: "Active" },
-  suspended: { tone: "warning", label: "Suspended" },
-  removed: { tone: "neutral", label: "Removed" },
+const STATUS_TONE = {
+  active: "success",
+  suspended: "warning",
+  removed: "neutral",
 } as const;
 
 const MemberRow = ({
@@ -253,9 +252,13 @@ const MemberRow = ({
   member: OrgMember;
   onAction: (action: "suspend" | "restore" | "delete") => void;
 }) => {
+  const t = useTranslations("console.members");
+  const roleLabel = useRoleLabel();
+  const formatDate = useFormatDate();
+  const formatRelative = useFormatRelative();
   const can = useMemberActions(member);
   const href = `/members/${member.userId}`;
-  const badge = STATUS_BADGE[memberStatus(member)];
+  const status = memberStatus(member);
 
   return (
     <TableRow>
@@ -283,8 +286,8 @@ const MemberRow = ({
         </Badge>
       </TableCell>
       <TableCell>
-        <Badge appearance="soft" tone={badge.tone}>
-          {badge.label}
+        <Badge appearance="soft" tone={STATUS_TONE[status]}>
+          {t(`statuses.${status}`)}
         </Badge>
       </TableCell>
       <TableCell
@@ -293,13 +296,13 @@ const MemberRow = ({
       >
         {formatRelative(member.joinedAt)}
       </TableCell>
-      <TableCell className="text-right">
+      <TableCell className="text-end">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
               size="icon-sm"
               variant="ghost"
-              aria-label={`Actions for ${memberLabel(member)}`}
+              aria-label={t("actionsFor", { name: memberLabel(member) })}
             >
               <MoreHorizontal className="size-4" />
             </Button>
@@ -308,27 +311,27 @@ const MemberRow = ({
             <DropdownMenuItem asChild>
               <Link href={href}>
                 <Eye className="size-4" />
-                View
+                {t("view")}
               </Link>
             </DropdownMenuItem>
             {can.edit && (
               <DropdownMenuItem asChild>
                 <Link href={`${href}/edit`}>
                   <Pencil className="size-4" />
-                  Edit
+                  {t("edit")}
                 </Link>
               </DropdownMenuItem>
             )}
             {can.suspend && (
               <DropdownMenuItem onSelect={() => onAction("suspend")}>
                 <Ban className="size-4" />
-                Suspend
+                {t("suspend")}
               </DropdownMenuItem>
             )}
             {can.restore && (
               <DropdownMenuItem onSelect={() => onAction("restore")}>
                 <RotateCcw className="size-4" />
-                Restore
+                {t("restore")}
               </DropdownMenuItem>
             )}
             {can.delete && (
@@ -336,7 +339,7 @@ const MemberRow = ({
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive" onSelect={() => onAction("delete")}>
                   <Trash2 className="size-4" />
-                  Delete
+                  {t("delete")}
                 </DropdownMenuItem>
               </>
             )}
@@ -359,6 +362,10 @@ const InviteTable = ({
   canInvite: boolean;
 }) => {
   const [search, setSearch] = useState("");
+  const t = useTranslations("console.members.invites");
+  const roleLabel = useRoleLabel();
+  const formatDate = useFormatDate();
+  const formatRelative = useFormatRelative();
   const [state, setState] = useState<string[]>([]);
   const resend = useResendInvite(orgId);
   const revoke = useRevokeInvite(orgId);
@@ -373,8 +380,8 @@ const InviteTable = ({
     return (
       <Notice
         icon={<MailX className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-        title="No pending invitations"
-        body="Invitations that haven't been accepted yet show here."
+        title={t("none")}
+        body={t("noneHint")}
       />
     );
   }
@@ -382,14 +389,14 @@ const InviteTable = ({
   return (
     <div className="space-y-4">
       <ListToolbar
-        search={{ value: search, onChange: setSearch, placeholder: "Search email…" }}
+        search={{ value: search, onChange: setSearch, placeholder: t("search") }}
         filters={[
           {
             key: "state",
-            label: "Status",
+            label: t("status"),
             options: [
-              { value: "waiting", label: "Waiting" },
-              { value: "expired", label: "Expired" },
+              { value: "waiting", label: t("waiting") },
+              { value: "expired", label: t("expired") },
             ],
             value: state,
             multiple: true,
@@ -401,13 +408,13 @@ const InviteTable = ({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="min-w-56">Email</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Invited by</TableHead>
-              <TableHead>Sent</TableHead>
-              <TableHead>Expires</TableHead>
+              <TableHead className="min-w-56">{t("email")}</TableHead>
+              <TableHead>{t("role")}</TableHead>
+              <TableHead>{t("invitedBy")}</TableHead>
+              <TableHead>{t("sent")}</TableHead>
+              <TableHead>{t("expires")}</TableHead>
               <TableHead>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{t("actions")}</span>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -423,13 +430,13 @@ const InviteTable = ({
                 <TableCell className="whitespace-nowrap">
                   {invite.expired ? (
                     <Badge appearance="soft" tone="warning">
-                      Expired
+                      {t("expired")}
                     </Badge>
                   ) : (
                     <span className="text-muted-foreground">{formatDate(invite.expiresAt)}</span>
                   )}
                 </TableCell>
-                <TableCell className="text-right whitespace-nowrap">
+                <TableCell className="text-end whitespace-nowrap">
                   {canInvite && (
                     <div className="flex justify-end gap-1">
                       <Button
@@ -438,7 +445,7 @@ const InviteTable = ({
                         disabled={resend.isPending}
                         onClick={() => resend.mutate({ inviteId: invite.id })}
                       >
-                        Resend
+                        {t("resend")}
                       </Button>
                       <Button
                         size="sm"
@@ -446,7 +453,7 @@ const InviteTable = ({
                         disabled={revoke.isPending}
                         onClick={() => revoke.mutate({ inviteId: invite.id })}
                       >
-                        Revoke
+                        {t("revoke")}
                       </Button>
                     </div>
                   )}
@@ -456,9 +463,7 @@ const InviteTable = ({
           </TableBody>
         </Table>
       </div>
-      <p className="text-muted-foreground text-xs">
-        Resending issues a fresh link with a new expiry; the old link stops working.
-      </p>
+      <p className="text-muted-foreground text-xs">{t("resendHint")}</p>
     </div>
   );
 };

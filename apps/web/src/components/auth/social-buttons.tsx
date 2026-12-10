@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
 import { Button } from "@datarango/ui";
@@ -12,6 +13,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
  * destination; the provider dance ends by resuming the normal PKCE flow.
  */
 export const SocialButtons = () => {
+  const t = useTranslations("auth");
   const searchParams = useSearchParams();
   const returnTo = searchParams.get("returnTo") ?? "/dashboard";
 
@@ -25,10 +27,10 @@ export const SocialButtons = () => {
   return (
     <div className="space-y-2">
       <Button className="w-full" onClick={() => start("google")} type="button" variant="outline">
-        Continue with Google
+        {t("continueWith", { provider: "Google" })}
       </Button>
       <Button className="w-full" onClick={() => start("github")} type="button" variant="outline">
-        Continue with GitHub
+        {t("continueWith", { provider: "GitHub" })}
       </Button>
     </div>
   );

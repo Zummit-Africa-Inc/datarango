@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import React, { useState } from "react";
 
 import { cn } from "../../lib";
@@ -78,10 +79,11 @@ export function Tree<TParent, TChild>({
   className,
   emptyState,
 }: TreeProps<TParent, TChild>) {
+  const t = useTranslations("common");
   if (items.length === 0) {
     return (
       <div className="text-muted-foreground flex items-center justify-center py-12 text-sm">
-        {emptyState ?? "No items to display"}
+        {emptyState ?? t("noItems")}
       </div>
     );
   }

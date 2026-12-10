@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import * as React from "react";
 
@@ -63,7 +64,9 @@ function DialogContent({
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
             <Button variant="ghost" className="absolute top-2 right-2" size="icon-sm">
               <XIcon />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">
+                <CloseLabel />
+              </span>
             </Button>
           </DialogPrimitive.Close>
         )}
@@ -98,7 +101,9 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="outline">Close</Button>
+          <Button variant="outline">
+            <CloseLabel />
+          </Button>
         </DialogPrimitive.Close>
       )}
     </div>
@@ -143,3 +148,6 @@ export {
   DialogTitle,
   DialogTrigger,
 };
+
+/** "Close" in the reader's language; a component so the primitives stay hook-free. */
+const CloseLabel = () => useTranslations("common")("close");

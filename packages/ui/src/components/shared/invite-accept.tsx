@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, Building2, CheckCircle2, MailCheck, MailWarning } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
 import React, { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Button } from "../ui/button";
@@ -80,11 +81,16 @@ interface CodeSent {
   resendInSeconds: number;
 }
 
-const article = (role: string) => (/^[aeiou]/i.test(role) ? "an" : "a");
-const roleLabel = (role: string) => role.charAt(0).toUpperCase() + role.slice(1).toLowerCase();
+type T = ReturnType<typeof useTranslations<"invite">>;
 
-const problemTitle = async (res: Response | null, fallback: string) => {
-  if (!res) return "We couldn't reach Datarango. Check your connection and try again.";
+/** A role's name in the reader's language; an unknown role shows as sent. */
+const roleLabel = (t: T, role: string) => {
+  const key = `roles.${role.toLowerCase()}` as Parameters<T>[0];
+  return t.has(key) ? t(key) : role.charAt(0).toUpperCase() + role.slice(1).toLowerCase();
+};
+
+const problemTitle = async (t: T, res: Response | null, fallback: string) => {
+  if (!res) return t("errors.unreachable");
   const body = await res.json().catch(() => null);
   return (body?.title as string | undefined) ?? fallback;
 };
@@ -99,6 +105,8 @@ const problemTitle = async (res: Response | null, fallback: string) => {
  */
 export const InviteAccept = (props: InviteAcceptProps) => {
   const { preview: invite, loading, invalid, signedIn, welcome, autoAccept } = props;
+  const t = useTranslations("invite");
+  const format = useFormatter();
   const [step, setStep] = useState<Step>("details");
   const [agreed, setAgreed] = useState(false);
   const [sent, setSent] = useState<CodeSent | null>(null);
@@ -136,12 +144,12 @@ export const InviteAccept = (props: InviteAcceptProps) => {
         setJoined(await props.joinSignedIn(acceptPolicy));
         setStep("done");
       } catch (e) {
-        setError(e instanceof Error ? e.message : "We couldn't add you. Try again.");
+        setError(e instanceof Error ? e.message : t("errors.join"));
       } finally {
         setBusy(false);
       }
     },
-    [props],
+    [props, t],
   );
 
   // Back from an MFA round trip: finish joining without another click.
@@ -172,7 +180,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
     const res = await post(`/auth/invites/${encodeURIComponent(props.token)}/code`);
     setBusy(false);
     if (!res?.ok) {
-      setError(await problemTitle(res, "We couldn't send a code. Try again."));
+      setError(await problemTitle(t, res, t("errors.send")));
       return;
     }
     const body = (await res.json()) as CodeSent;
@@ -194,7 +202,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
     });
     if (!res?.ok) {
       setBusy(false);
-      setError(await problemTitle(res, "That didn't work. Try again."));
+      setError(await problemTitle(t, res, t("errors.generic")));
       return;
     }
     const body = await res.json();
@@ -226,7 +234,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
     });
     if (!res?.ok) {
       setBusy(false);
-      setError(await problemTitle(res, "That code is incorrect or has expired."));
+      setError(await problemTitle(t, res, t("errors.badCode")));
       return;
     }
     props.finishSignIn(`/invite/${props.token}?accept=1&policy=${policyAnswer ? 1 : 0}`);
@@ -253,13 +261,13 @@ export const InviteAccept = (props: InviteAcceptProps) => {
   if (invalid || !invite || !invite.redeemable) {
     return (
       <Panel icon={<MailWarning className="text-foreground-muted size-8" strokeWidth={1.5} />}>
-        <h1 className="font-heading text-foreground text-2xl">
-          This invitation can&apos;t be used
-        </h1>
+        <h1 className="font-heading text-foreground text-2xl">{t("invalid.title")}</h1>
         <p className="text-foreground-muted mt-2 text-sm">
           {invite && !invite.redeemable
-            ? `It has expired or already been used. Ask ${invite.invitedBy ?? "whoever invited you"} to send a new one.`
-            : "The link is wrong, expired or was withdrawn. Ask for a new invitation."}
+            ? invite.invitedBy
+              ? t("invalid.usedAskNamed", { name: invite.invitedBy })
+              : t("invalid.usedAsk")
+            : t("invalid.badLink")}
         </p>
         <Button asChild variant="outline" className="mt-6 w-full">
           <a href={props.homeHref}>{props.homeLabel}</a>
@@ -284,8 +292,8 @@ export const InviteAccept = (props: InviteAcceptProps) => {
       }}
       type="button"
     >
-      <ArrowLeft className="size-4" />
-      Back
+      <ArrowLeft className="size-4 rtl:rotate-180" />
+      {t("back")}
     </button>
   );
 
@@ -296,10 +304,13 @@ export const InviteAccept = (props: InviteAcceptProps) => {
         align="left"
         top={back("details")}
       >
-        <h1 className="font-heading text-foreground text-2xl">Check your email</h1>
+        <h1 className="font-heading text-foreground text-2xl">{t("code.title")}</h1>
         <p className="text-foreground-muted mt-2 text-sm">
-          We sent a 6-digit code to <span className="text-foreground">{sent?.sentTo}</span>. It
-          works for {Math.round((sent?.expiresInSeconds ?? 600) / 60)} minutes.
+          {t.rich("code.sent", {
+            email: sent?.sentTo ?? "",
+            minutes: Math.round((sent?.expiresInSeconds ?? 600) / 60),
+            b: (chunks) => <span className="text-foreground">{chunks}</span>,
+          })}
         </p>
         <form
           className="mt-6"
@@ -319,13 +330,13 @@ export const InviteAccept = (props: InviteAcceptProps) => {
           />
           {errorLine}
           <Button className="mt-6 w-full" disabled={busy || code.length !== 6} type="submit">
-            {busy ? "Checking…" : "Continue"}
+            {busy ? t("code.checking") : t("code.continue")}
           </Button>
         </form>
         <p className="text-foreground-muted mt-4 text-center text-sm">
-          Didn&apos;t get it? Check spam, or{" "}
+          {t("code.notReceived")}{" "}
           {cooldown > 0 ? (
-            <span>resend in {cooldown}s</span>
+            <span>{t("code.resendIn", { seconds: cooldown })}</span>
           ) : (
             <button
               className="text-foreground font-medium hover:underline"
@@ -333,10 +344,9 @@ export const InviteAccept = (props: InviteAcceptProps) => {
               onClick={() => void sendCode()}
               type="button"
             >
-              send a new code
+              {t("code.resend")}
             </button>
           )}
-          .
         </p>
       </Panel>
     );
@@ -345,10 +355,9 @@ export const InviteAccept = (props: InviteAcceptProps) => {
   if (step === "name") {
     return (
       <Panel icon={<OrgMark invite={invite} />} align="left" top={back("code")}>
-        <h1 className="font-heading text-foreground text-2xl">You&apos;re new to Datarango</h1>
+        <h1 className="font-heading text-foreground text-2xl">{t("name.title")}</h1>
         <p className="text-foreground-muted mt-2 text-sm">
-          What should {invite.orgName} call you? We&apos;ll create your account with{" "}
-          {sent?.sentTo ?? invite.email}.
+          {t("name.body", { org: invite.orgName, email: sent?.sentTo ?? invite.email })}
         </p>
         <form
           className="mt-6 space-y-4"
@@ -358,20 +367,20 @@ export const InviteAccept = (props: InviteAcceptProps) => {
           }}
         >
           <div className="space-y-1.5">
-            <Label htmlFor="invite-name">Full name</Label>
+            <Label htmlFor="invite-name">{t("name.label")}</Label>
             <Input
               autoComplete="name"
               autoFocus
               id="invite-name"
               maxLength={100}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Ada Lovelace"
+              placeholder={t("name.placeholder")}
               value={name}
             />
           </div>
           {errorLine}
           <Button className="w-full" disabled={busy || !name.trim()} type="submit">
-            {busy ? "Creating your account…" : `Create account and join ${invite.orgName}`}
+            {busy ? t("name.creating") : t("name.submit", { org: invite.orgName })}
           </Button>
         </form>
       </Panel>
@@ -381,11 +390,9 @@ export const InviteAccept = (props: InviteAcceptProps) => {
   if (step === "mfa") {
     return (
       <Panel icon={<OrgMark invite={invite} />} align="left" top={back("details")}>
-        <h1 className="font-heading text-foreground text-2xl">Two-factor authentication</h1>
+        <h1 className="font-heading text-foreground text-2xl">{t("mfa.title")}</h1>
         <p className="text-foreground-muted mt-2 text-sm">
-          {useRecovery
-            ? "Enter one of the recovery codes you saved when you set up two-factor authentication."
-            : "Your account has two-factor authentication on. Enter the 6-digit code from your authenticator app."}
+          {useRecovery ? t("mfa.recoveryBody") : t("mfa.appBody")}
         </p>
         <form
           className="mt-6"
@@ -396,7 +403,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
         >
           {useRecovery ? (
             <Input
-              aria-label="Recovery code"
+              aria-label={t("mfa.recoveryLabel")}
               autoComplete="one-time-code"
               autoFocus
               onChange={(e) => setCode(e.target.value)}
@@ -407,7 +414,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
           )}
           {errorLine}
           <Button className="mt-6 w-full" disabled={busy || code.trim().length < 6} type="submit">
-            {busy ? "Verifying…" : "Verify and join"}
+            {busy ? t("mfa.verifying") : t("mfa.submit")}
           </Button>
           <button
             className="text-muted-foreground hover:text-foreground mt-3 w-full text-center text-sm"
@@ -418,7 +425,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
             }}
             type="button"
           >
-            {useRecovery ? "Use your authenticator app" : "Use a recovery code"}
+            {useRecovery ? t("mfa.useApp") : t("mfa.useRecovery")}
           </button>
         </form>
       </Panel>
@@ -432,28 +439,34 @@ export const InviteAccept = (props: InviteAcceptProps) => {
   return (
     <Panel icon={<OrgMark invite={invite} />}>
       <p className="text-foreground-muted text-sm">
-        {invite.invitedBy ? `${invite.invitedBy} invited you to join` : "You're invited to join"}
+        {invite.invitedBy
+          ? t("details.invitedBy", { name: invite.invitedBy })
+          : t("details.invited")}
       </p>
       <h1 className="font-heading text-foreground mt-1 text-2xl">{invite.orgName}</h1>
       <p className="mt-3">
         <span className="border-border text-foreground inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium">
-          {roleLabel(invite.role)}
+          {roleLabel(t, invite.role)}
         </span>
       </p>
       <p className="text-foreground-muted mt-3 text-sm">
-        For <span className="text-foreground">{invite.email}</span> · works until{" "}
-        {new Date(invite.expiresAt).toLocaleDateString(undefined, { dateStyle: "medium" })}
+        {t.rich("details.forUntil", {
+          email: invite.email,
+          date: format.dateTime(new Date(invite.expiresAt), { dateStyle: "medium" }),
+          b: (chunks) => <span className="text-foreground">{chunks}</span>,
+        })}
       </p>
 
       {signedIn && !invite.emailMatches ? (
         <div className="border-border bg-muted/40 mt-6 rounded-md border p-4 text-left text-sm">
-          <p className="text-foreground font-medium">Signed in with a different email</p>
+          <p className="text-foreground font-medium">{t("details.otherAccountTitle")}</p>
           <p className="text-foreground-muted mt-1">
-            You&apos;re signed in as {props.signedInEmail ?? "another account"}. This invitation is
-            for {invite.email}.
+            {props.signedInEmail
+              ? t("details.otherAccountBody", { current: props.signedInEmail, email: invite.email })
+              : t("details.otherAccountBodyUnknown", { email: invite.email })}
           </p>
           <Button variant="outline" className="mt-3" onClick={props.onSwitchAccount}>
-            Sign out and continue
+            {t("details.switch")}
           </Button>
         </div>
       ) : (
@@ -461,7 +474,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
           {hasPolicy && (
             <div className="border-border mt-6 rounded-md border text-left">
               <p className="border-border text-foreground border-b px-4 py-2 text-sm font-medium">
-                {invite.orgName}&apos;s policy
+                {t("details.policyTitle", { org: invite.orgName })}
               </p>
               {invite.policyText && (
                 <div className="text-foreground-muted max-h-56 overflow-y-auto px-4 py-3 text-sm whitespace-pre-wrap">
@@ -475,7 +488,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
                   rel="noreferrer"
                   className="text-primary block px-4 py-2 text-sm underline underline-offset-2"
                 >
-                  Read the full policy
+                  {t("details.policyLink")}
                 </a>
               )}
               {invite.policyRequired && (
@@ -485,7 +498,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
                     checked={agreed}
                     onCheckedChange={(v) => setAgreed(v === true)}
                   />
-                  <span className="text-foreground">I&apos;ve read and accept this policy</span>
+                  <span className="text-foreground">{t("details.policyAccept")}</span>
                 </label>
               )}
             </div>
@@ -499,7 +512,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
               disabled={!policyOk || busy}
               onClick={() => void joinAsSignedIn(policyAnswer)}
             >
-              {busy ? "Joining…" : `Join ${invite.orgName}`}
+              {busy ? t("details.joining") : t("details.join", { org: invite.orgName })}
             </Button>
           ) : (
             <>
@@ -508,16 +521,15 @@ export const InviteAccept = (props: InviteAcceptProps) => {
                 disabled={!policyOk || busy}
                 onClick={() => void sendCode()}
               >
-                {busy ? "Sending a code…" : "Accept invitation"}
+                {busy ? t("details.sending") : t("details.accept")}
               </Button>
               <p className="text-foreground-muted mt-3 text-xs">
-                We&apos;ll email a 6-digit code to {invite.email} to confirm it&apos;s you. No
-                password needed.
+                {t("details.codeNote", { email: invite.email })}
               </p>
               <p className="text-foreground-muted mt-6 text-sm">
-                Rather use your password?{" "}
+                {t("details.passwordInstead")}{" "}
                 <a className="text-foreground font-medium hover:underline" href={props.signInHref}>
-                  Sign in
+                  {t("details.signIn")}
                 </a>
               </p>
             </>
@@ -539,6 +551,7 @@ const Done = ({
   setPassword: (password: string) => Promise<void>;
   done: InviteAcceptProps["done"];
 }) => {
+  const t = useTranslations("invite");
   const [password, setPw] = useState("");
   const [state, setState] = useState<"idle" | "saving" | "saved" | "skipped">(
     offerPassword ? "idle" : "skipped",
@@ -548,7 +561,7 @@ const Done = ({
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (password.length < 8) {
-      setError("Use at least 8 characters.");
+      setError(t("done.passwordTooShort"));
       return;
     }
     setError(null);
@@ -557,30 +570,30 @@ const Done = ({
       await setPassword(password);
       setState("saved");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "We couldn't save it. Try again.");
+      setError(err instanceof Error ? err.message : t("done.saveFailed"));
       setState("idle");
     }
   };
 
   return (
     <Panel icon={<CheckCircle2 className="text-success size-8" strokeWidth={1.5} />}>
-      <h1 className="font-heading text-foreground text-2xl">You&apos;ve joined {joined.orgName}</h1>
+      <h1 className="font-heading text-foreground text-2xl">
+        {t("done.title", { org: joined.orgName })}
+      </h1>
       <p className="text-foreground-muted mt-2 text-sm">
-        You&apos;re {article(joined.role)} {joined.role.toLowerCase()}. {done.description}
+        {t("done.role", { role: roleLabel(t, joined.role) })} {done.description}
       </p>
 
       {(state === "idle" || state === "saving") && (
         <form className="border-border mt-6 rounded-md border p-4 text-left" onSubmit={save}>
-          <p className="text-foreground text-sm font-medium">Set a password (optional)</p>
-          <p className="text-foreground-muted mt-1 text-xs">
-            For signing in next time. You can skip this and add one later.
-          </p>
+          <p className="text-foreground text-sm font-medium">{t("done.passwordTitle")}</p>
+          <p className="text-foreground-muted mt-1 text-xs">{t("done.passwordBody")}</p>
           <Input
             autoComplete="new-password"
             className="mt-3"
             minLength={8}
             onChange={(e) => setPw(e.target.value)}
-            placeholder="At least 8 characters"
+            placeholder={t("done.passwordPlaceholder")}
             type="password"
             value={password}
           />
@@ -591,15 +604,15 @@ const Done = ({
           )}
           <div className="mt-3 flex gap-2">
             <Button disabled={state === "saving"} size="sm" type="submit">
-              {state === "saving" ? "Saving…" : "Save password"}
+              {state === "saving" ? t("done.saving") : t("done.save")}
             </Button>
             <Button onClick={() => setState("skipped")} size="sm" type="button" variant="ghost">
-              Skip for now
+              {t("done.skip")}
             </Button>
           </div>
         </form>
       )}
-      {state === "saved" && <p className="text-success mt-4 text-sm">Password saved.</p>}
+      {state === "saved" && <p className="text-success mt-4 text-sm">{t("done.saved")}</p>}
 
       <Button className="mt-6 w-full" onClick={() => done.onClick(joined)}>
         {done.label}

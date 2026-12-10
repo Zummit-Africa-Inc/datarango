@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Heart } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
@@ -13,6 +14,7 @@ import { useMyEnrollments } from "@/hooks/learning";
 
 /** Courses the learner saved, newest first, with who made them. */
 export default function FavoritesPage() {
+  const t = useTranslations("favorites");
   const { data, isLoading } = useMyFavorites();
   const { data: enrollments } = useMyEnrollments();
   const enrolled = useMemo(
@@ -22,17 +24,17 @@ export default function FavoritesPage() {
   const favorites = data?.favorites ?? [];
 
   return (
-    <PageLayout title="Favorites" subtitle="Courses you saved for later." count={favorites.length}>
+    <PageLayout title={t("title")} subtitle={t("subtitle")} count={favorites.length}>
       {isLoading ? (
         <Skeleton skeleton="list" />
       ) : favorites.length === 0 ? (
         <EmptyState
           icon={Heart}
-          title="Nothing saved yet"
-          hint="Press Save on any course to keep it here."
+          title={t("empty")}
+          hint={t("emptyHint")}
           action={
             <Button asChild>
-              <Link href="/dashboard/courses">Browse courses</Link>
+              <Link href="/dashboard/courses">{t("browse")}</Link>
             </Button>
           }
         />
@@ -46,7 +48,7 @@ export default function FavoritesPage() {
                   href={`/dashboard/courses/creators/${f.creatorId}`}
                   className="text-foreground-muted hover:text-foreground truncate"
                 >
-                  by {f.creatorName}
+                  {t("by", { name: f.creatorName })}
                 </Link>
                 <FavoriteButton courseId={f.course.id} />
               </div>

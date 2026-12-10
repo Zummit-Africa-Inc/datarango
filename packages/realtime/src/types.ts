@@ -8,10 +8,19 @@
  * a missing copy entry — the wrong order, since the notification should still
  * render.
  */
+/** How much a notification matters; high and urgent stand out in the inbox. */
+export type NotificationPriority = "low" | "normal" | "high" | "urgent";
+
+/** Whether to draw attention to a notification. */
+export const isLoud = (priority: NotificationPriority | undefined) =>
+  priority === "high" || priority === "urgent";
+
 export interface InboxEntry {
   id: string;
   template: string;
   category: string;
+  /** Send order and prominence. Absent from servers older than the field. */
+  priority?: NotificationPriority;
   payload: Record<string, unknown>;
   createdAt: string;
   readAt: string | null;

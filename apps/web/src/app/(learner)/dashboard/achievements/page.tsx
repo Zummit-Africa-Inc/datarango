@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useMemo } from "react";
 import Link from "next/link";
 import { Award, BadgeCheck, Flame, Lock, Sparkles } from "lucide-react";
@@ -31,6 +32,8 @@ import {
  * anybody.
  */
 export default function AchievementsPage() {
+  const t = useTranslations("achievements");
+  const format = useFormatter();
   const { data: standing, isLoading: loadingStanding } = useStanding();
   const { data: badgeData, isLoading: loadingBadges } = useBadges();
   const { data: certificates } = useMyCertificates();
@@ -48,37 +51,38 @@ export default function AchievementsPage() {
   );
 
   return (
-    <PageLayout
-      title="Achievements"
-      subtitle="What you've earned, what you're close to, and what it's on record for."
-    >
+    <PageLayout title={t("title")} subtitle={t("subtitle")}>
       {loading ? (
         <Skeleton skeleton="page" />
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Statistics
-              label="Level"
-              value={String(standing?.level ?? 1)}
+              label={t("level")}
+              value={format.number(standing?.level ?? 1)}
               icon={Sparkles}
-              description={`${(standing?.xp ?? 0).toLocaleString()} XP total`}
+              description={t("xpTotal", { xp: standing?.xp ?? 0 })}
             />
             <Statistics
-              label="Current streak"
-              value={String(standing?.currentStreak ?? 0)}
+              label={t("streak")}
+              value={format.number(standing?.currentStreak ?? 0)}
               icon={Flame}
               description={
                 standing?.longestStreak
-                  ? `Best: ${standing.longestStreak} day${standing.longestStreak === 1 ? "" : "s"}`
-                  : "Come back tomorrow to start one"
+                  ? t("best", { count: standing.longestStreak })
+                  : t("noStreak")
               }
             />
-            <Statistics label="Badges" value={`${earned.length}/${badges.length}`} icon={Award} />
             <Statistics
-              label="Certificates"
-              value={String(issued.length)}
+              label={t("badges")}
+              value={t("ratio", { done: earned.length, total: badges.length })}
+              icon={Award}
+            />
+            <Statistics
+              label={t("certificates")}
+              value={format.number(issued.length)}
               icon={BadgeCheck}
-              description={issued.length > 0 ? "Publicly verifiable" : undefined}
+              description={issued.length > 0 ? t("verifiable") : undefined}
             />
           </div>
 
@@ -86,14 +90,16 @@ export default function AchievementsPage() {
 
           <section>
             <h2 className="font-heading text-ink mb-3 text-lg">
-              Badges{" "}
+              {t("badges")}{" "}
               {earned.length > 0 && (
-                <span className="text-muted-foreground text-sm">· {earned.length} earned</span>
+                <span className="text-muted-foreground text-sm">
+                  · {t("earnedCount", { count: earned.length })}
+                </span>
               )}
             </h2>
             {badges.length === 0 ? (
               <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
-                No badges are configured yet.
+                {t("noBadges")}
               </p>
             ) : (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -105,11 +111,10 @@ export default function AchievementsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-ink mb-3 text-lg">Certificates</h2>
+            <h2 className="font-heading text-ink mb-3 text-lg">{t("certificates")}</h2>
             {issued.length === 0 ? (
               <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
-                Complete every module of a course — lessons and end-of-module exercises — and a
-                certificate is issued automatically.
+                {t("noCertificates")}
               </p>
             ) : (
               <ul className="border-hairline bg-card rounded-xs border">
@@ -128,7 +133,7 @@ export default function AchievementsPage() {
                     <Button asChild size="sm" variant="ghost">
                       {/* The public verification page — the serial is the whole
                           capability, which is why it is safe to link. */}
-                      <Link href={`/verify/${certificate.serial}`}>Verify</Link>
+                      <Link href={`/verify/${certificate.serial}`}>{t("verify")}</Link>
                     </Button>
                   </li>
                 ))}
@@ -147,6 +152,7 @@ export default function AchievementsPage() {
  * never moves again.
  */
 const LevelBar = ({ standing }: { standing: Standing }) => {
+  const t = useTranslations("achievements");
   const percent =
     standing.xpForLevel > 0
       ? Math.min(100, Math.round((standing.xpIntoLevel / standing.xpForLevel) * 100))
@@ -155,14 +161,17 @@ const LevelBar = ({ standing }: { standing: Standing }) => {
   return (
     <div className="border-hairline bg-card rounded-xs border px-4 py-3">
       <div className="flex items-center justify-between text-sm">
-        <span className="text-ink font-medium">Level {standing.level}</span>
+        <span className="text-ink font-medium">{t("levelN", { level: standing.level })}</span>
         <span className="text-muted-foreground mono-data text-xs">
-          {standing.xpIntoLevel.toLocaleString()} / {standing.xpForLevel.toLocaleString()} XP to
-          level {standing.level + 1}
+          {t("toNext", {
+            xp: standing.xpIntoLevel,
+            needed: standing.xpForLevel,
+            next: standing.level + 1,
+          })}
         </span>
       </div>
       <div
-        aria-label={`Level ${standing.level}, ${percent}% to level ${standing.level + 1}`}
+        aria-label={t("barLabel", { level: standing.level, percent, next: standing.level + 1 })}
         aria-valuemax={100}
         aria-valuemin={0}
         aria-valuenow={percent}
@@ -185,6 +194,8 @@ const BadgeCard = ({
   badge: EarnableBadge;
   standing: Standing | undefined;
 }) => {
+  const t = useTranslations("achievements");
+  const format = useFormatter();
   const isEarned = badge.earnedAt !== null;
   const progress = Math.min(badgeProgress(badge, standing), badge.threshold);
 
@@ -206,13 +217,15 @@ const BadgeCard = ({
 
           {isEarned ? (
             <p className="text-muted-foreground mt-2 text-xs">
-              Earned {new Date(badge.earnedAt!).toLocaleDateString()}
+              {t("earnedOn", {
+                date: format.dateTime(new Date(badge.earnedAt!), { dateStyle: "medium" }),
+              })}
             </p>
           ) : (
             // The number, not just a bar: "7 of 10" is what tells somebody
             // whether it is worth one more push tonight.
             <p className="text-muted-foreground mono-data mt-2 text-xs">
-              {progress.toLocaleString()} / {badge.threshold.toLocaleString()}
+              {t("progress", { done: progress, total: badge.threshold })}
             </p>
           )}
         </div>

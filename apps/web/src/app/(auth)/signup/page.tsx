@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -11,19 +12,23 @@ import { SocialButtons } from "@/components/auth/social-buttons";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
-const SignInPrompt = ({ returnTo }: { returnTo: string | null }) => (
-  <p className="text-muted-foreground mt-6 text-center text-sm">
-    Already have an account?{" "}
-    <Link
-      className="link before:bg-band text-foreground"
-      href={returnTo ? `/signin?returnTo=${encodeURIComponent(returnTo)}` : "/signin"}
-    >
-      Sign in
-    </Link>
-  </p>
-);
+const SignInPrompt = ({ returnTo }: { returnTo: string | null }) => {
+  const t = useTranslations("auth");
+  return (
+    <p className="text-muted-foreground mt-6 text-center text-sm">
+      {t("haveAccount")}{" "}
+      <Link
+        className="link before:bg-band text-foreground"
+        href={returnTo ? `/signin?returnTo=${encodeURIComponent(returnTo)}` : "/signin"}
+      >
+        {t("signIn")}
+      </Link>
+    </p>
+  );
+};
 
 const Page = () => {
+  const t = useTranslations("auth");
   const searchParams = useSearchParams();
   const intent = searchParams.get("intent");
   // Signing up from an invitation goes back to it (it hands staff roles on to the console).
@@ -50,7 +55,7 @@ const Page = () => {
 
     if (!res?.ok) {
       const problem = res ? await res.json().catch(() => null) : null;
-      setError(problem?.title ?? "Something went wrong. Please try again.");
+      setError(problem?.title ?? t("genericError"));
       setSubmitting(false);
       return;
     }
@@ -76,26 +81,27 @@ const Page = () => {
 
   if (intent === "org") {
     return (
-      <AuthCard
-        cell="org"
-        title="Create your organization"
-        subtitle="Set up a workspace to train your team on real data work."
-      >
+      <AuthCard cell="org" title={t("org.title")} subtitle={t("org.subtitle")}>
         <form className="space-y-4">
           <div className="space-y-1.5">
-            <Label htmlFor="org-name">Organization name</Label>
-            <Input id="org-name" placeholder="Acme Academy" type="text" />
+            <Label htmlFor="org-name">{t("org.name")}</Label>
+            <Input id="org-name" placeholder={t("org.namePlaceholder")} type="text" />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="email">Work email</Label>
-            <Input autoComplete="email" id="email" placeholder="you@company.com" type="email" />
+            <Label htmlFor="email">{t("org.workEmail")}</Label>
+            <Input
+              autoComplete="email"
+              id="email"
+              placeholder={t("org.workEmailPlaceholder")}
+              type="email"
+            />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">{t("password")}</Label>
             <Input autoComplete="new-password" id="password" type="password" />
           </div>
           <Button className="w-full" type="submit">
-            Create organization
+            {t("org.submit")}
           </Button>
         </form>
         <SignInPrompt returnTo={returnTo} />
@@ -104,38 +110,34 @@ const Page = () => {
   }
 
   return (
-    <AuthCard
-      cell="signup"
-      title="Create your account"
-      subtitle="Start learning free — run your first notebook in minutes."
-    >
+    <AuthCard cell="signup" title={t("signup.title")} subtitle={t("signup.subtitle")}>
       <SocialButtons />
       <AuthDivider />
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div className="space-y-1.5">
-          <Label htmlFor="name">Full name</Label>
+          <Label htmlFor="name">{t("fullName")}</Label>
           <Input
             autoComplete="name"
             id="name"
             name="name"
-            placeholder="Ada Obi"
+            placeholder={t("fullNamePlaceholder")}
             required
             type="text"
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">{t("email")}</Label>
           <Input
             autoComplete="email"
             id="email"
             name="email"
-            placeholder="you@example.com"
+            placeholder={t("emailPlaceholder")}
             required
             type="email"
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="password">Password</Label>
+          <Label htmlFor="password">{t("password")}</Label>
           <Input
             autoComplete="new-password"
             id="password"
@@ -146,7 +148,7 @@ const Page = () => {
         </div>
         {error && <p className="text-error text-sm">{error}</p>}
         <Button className="w-full" disabled={submitting} type="submit">
-          {submitting ? "Creating account…" : "Create account"}
+          {submitting ? t("signup.submitting") : t("signup.submit")}
         </Button>
       </form>
       <SignInPrompt returnTo={returnTo} />

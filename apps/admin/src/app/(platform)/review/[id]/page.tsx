@@ -1,24 +1,6 @@
 "use client";
 
-import {
-  AppWindow,
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ChevronDown,
-  CircleAlert,
-  Clapperboard,
-  ExternalLink,
-  FileText,
-  HelpCircle,
-  Link2,
-  NotebookPen,
-  Paperclip,
-  Presentation,
-  Volume2,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, CircleAlert, X } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -42,13 +24,24 @@ import {
   useListParams,
 } from "@datarango/ui";
 
+import {
+  Bullets,
+  Eyebrow,
+  Field,
+  LessonContent,
+  LessonExtras,
+  Missing,
+  Setting,
+  formatDuration,
+  kindOf,
+  missingContent,
+} from "@/components/course-content";
 import { Notice } from "@/components/people-ui";
 import {
   useApproveCourse,
   useRejectCourse,
   useReviewCoursePrice,
   useReviewCourseTree,
-  type LessonKind,
   type ReviewCourseTree,
   type ReviewLesson,
   type ReviewModule,
@@ -376,41 +369,6 @@ const OverviewSection = ({ tree }: { tree: ReviewCourseTree }) => {
 
 /* -------------------------------- curriculum -------------------------------- */
 
-const LESSON_KIND: Record<LessonKind, { icon: LucideIcon; label: string }> = {
-  text: { icon: FileText, label: "Article" },
-  video: { icon: Clapperboard, label: "Video" },
-  audio: { icon: Volume2, label: "Audio" },
-  quiz: { icon: HelpCircle, label: "Quiz" },
-  notebook: { icon: NotebookPen, label: "Notebook" },
-  slides: { icon: Presentation, label: "Slides" },
-  external: { icon: AppWindow, label: "External" },
-};
-
-const kindOf = (kind: string) =>
-  LESSON_KIND[kind as LessonKind] ?? { icon: FileText, label: kind || "Item" };
-
-/** What a learner would find missing, if anything. Linked media counts as attached. */
-const missingContent = (lesson: ReviewLesson): string | null => {
-  switch (lesson.kind) {
-    case "text":
-      return lesson.body.trim() ? null : "Empty article";
-    case "video":
-      return lesson.muxPlaybackId || lesson.videoUrl ? null : "No video attached";
-    case "audio":
-      return lesson.muxPlaybackId || lesson.audioUrl ? null : "No audio attached";
-    case "quiz":
-      return lesson.quizId ? null : "No quiz chosen";
-    case "slides":
-      return lesson.slidesUrl ? null : "No slides linked";
-    case "external":
-      return lesson.externalUrl ? null : "No link";
-    case "notebook":
-      return lesson.notebookTemplateId ? null : "No notebook";
-    default:
-      return null;
-  }
-};
-
 const CurriculumSection = ({ tree }: { tree: ReviewCourseTree }) => {
   const [open, setOpen] = useState<string | null>(tree.modules[0]?.id ?? null);
   const items = tree.modules.reduce((n, m) => n + m.lessons.length, 0);
@@ -602,96 +560,11 @@ const LessonReview = ({ lesson }: { lesson: ReviewLesson }) => {
       {open && (
         <div className="bg-muted/20 border-hairline space-y-4 border-t px-4 py-4">
           <LessonContent lesson={lesson} />
-          {lesson.attachments && lesson.attachments.length > 0 && (
-            <Field label="Attachments">
-              <ul className="space-y-1 text-sm">
-                {lesson.attachments.map((a) => (
-                  <li key={a.id} className="flex items-center gap-2">
-                    {a.url ? (
-                      <Link2 className="text-muted-foreground size-4" />
-                    ) : (
-                      <Paperclip className="text-muted-foreground size-4" />
-                    )}
-                    {a.url ? <ExternalAnchor href={a.url}>{a.name}</ExternalAnchor> : a.name}
-                  </li>
-                ))}
-              </ul>
-            </Field>
-          )}
-          {lesson.transcript && (
-            <details className="text-sm">
-              <summary className="text-ink cursor-pointer font-medium">Transcript</summary>
-              <p className="text-muted-foreground mt-2 whitespace-pre-line">{lesson.transcript}</p>
-            </details>
-          )}
+          <LessonExtras lesson={lesson} />
         </div>
       )}
     </li>
   );
-};
-
-const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
-  switch (lesson.kind) {
-    case "text":
-      return lesson.body.trim() ? (
-        <Markdown>{lesson.body}</Markdown>
-      ) : (
-        <Missing>Nothing written yet</Missing>
-      );
-    case "video":
-    case "audio": {
-      const url = lesson.kind === "video" ? lesson.videoUrl : lesson.audioUrl;
-      return (
-        <div className="space-y-2 text-sm">
-          {lesson.muxPlaybackId ? (
-            <p className="text-ink">Uploaded to the media library and ready to play.</p>
-          ) : url ? (
-            <p className="text-ink">
-              Linked from {platformLabel(lesson.mediaPlatform)}:{" "}
-              <ExternalAnchor href={url}>{url}</ExternalAnchor>
-            </p>
-          ) : (
-            <Missing>No {lesson.kind} attached</Missing>
-          )}
-          {lesson.body.trim() && <Markdown>{lesson.body}</Markdown>}
-        </div>
-      );
-    }
-    case "quiz":
-      return lesson.quizId ? (
-        <p className="text-ink text-sm">
-          {lesson.quizQuestionCount ?? "Some"} questions, pass at {lesson.passScore ?? 70}%.
-        </p>
-      ) : (
-        <Missing>No quiz chosen</Missing>
-      );
-    case "slides":
-      return lesson.slidesUrl ? (
-        <p className="text-ink text-sm">
-          {lesson.slideCount ? `${lesson.slideCount} slides: ` : ""}
-          <ExternalAnchor href={lesson.slidesUrl}>{lesson.slidesUrl}</ExternalAnchor>
-        </p>
-      ) : (
-        <Missing>No slides linked</Missing>
-      );
-    case "external":
-      return lesson.externalUrl ? (
-        <div className="space-y-2 text-sm">
-          <ExternalAnchor href={lesson.externalUrl}>{lesson.externalUrl}</ExternalAnchor>
-          {lesson.body.trim() && <Markdown>{lesson.body}</Markdown>}
-        </div>
-      ) : (
-        <Missing>No link</Missing>
-      );
-    case "notebook":
-      return lesson.notebookTemplateId ? (
-        <p className="text-ink text-sm">A notebook template is attached.</p>
-      ) : (
-        <Missing>No notebook</Missing>
-      );
-    default:
-      return lesson.body.trim() ? <Markdown>{lesson.body}</Markdown> : null;
-  }
 };
 
 /* --------------------------------- pricing ---------------------------------- */
@@ -969,59 +842,12 @@ const SectionHeading = ({ title, hint }: { title: string; hint: string }) => (
   </div>
 );
 
-const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-muted-foreground text-xs font-medium tracking-[0.06em] uppercase">
-    {children}
-  </p>
-);
-
-const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div className="space-y-1.5">
-    <Eyebrow>{label}</Eyebrow>
-    {children}
-  </div>
-);
-
-const Setting = ({ label, value }: { label: string; value: string }) => (
-  <div>
-    <dt className="text-muted-foreground text-xs">{label}</dt>
-    <dd className="text-ink">{value}</dd>
-  </div>
-);
-
-const Missing = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-warning text-sm italic">{children}</p>
-);
-
 const Text = ({ value, empty }: { value?: string | null; empty: string }) =>
   value?.trim() ? (
     <p className="text-ink text-sm whitespace-pre-line">{value}</p>
   ) : (
     <Missing>{empty}</Missing>
   );
-
-const Bullets = ({ items, empty }: { items?: string[]; empty: string }) =>
-  items && items.length > 0 ? (
-    <ul className="text-ink list-disc space-y-1 pl-5 text-sm">
-      {items.map((item, i) => (
-        <li key={i}>{item}</li>
-      ))}
-    </ul>
-  ) : (
-    <Missing>{empty}</Missing>
-  );
-
-const ExternalAnchor = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer nofollow"
-    className="text-primary inline-flex items-center gap-1 break-all hover:underline"
-  >
-    {children}
-    <ExternalLink className="size-3 shrink-0" />
-  </a>
-);
 
 const PreviewCard = ({ tree }: { tree: ReviewCourseTree }) => {
   const prices = parsePrices(tree.course.pricesJson);
@@ -1050,27 +876,4 @@ const PreviewCard = ({ tree }: { tree: ReviewCourseTree }) => {
       </div>
     </div>
   );
-};
-
-const PLATFORMS: Record<string, string> = {
-  youtube: "YouTube",
-  vimeo: "Vimeo",
-  loom: "Loom",
-  wistia: "Wistia",
-  soundcloud: "SoundCloud",
-  spotify: "Spotify",
-  apple_podcasts: "Apple Podcasts",
-  direct: "a direct link",
-};
-
-const platformLabel = (platform?: string | null) => (platform && PLATFORMS[platform]) || "a link";
-
-/** "1h 05m", "12m", "45s", "—". */
-const formatDuration = (seconds: number) => {
-  if (!seconds || seconds <= 0) return "—";
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m`;
-  if (m > 0) return `${m}m`;
-  return `${seconds}s`;
 };

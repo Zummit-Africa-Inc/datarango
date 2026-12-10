@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Download } from "lucide-react";
 import Link from "next/link";
@@ -8,20 +9,27 @@ import { Badge, Button, PageLayout, Skeleton } from "@datarango/ui";
 
 import { useDataset, useDatasetVersions, useDownloadDatasetFile } from "@/hooks/arena";
 
-const formatBytes = (bytes: number) => {
-  if (bytes < 1024) return `${bytes} B`;
-  const units = ["KB", "MB", "GB"];
-  let value = bytes / 1024;
+const BYTE_UNITS = ["byte", "kilobyte", "megabyte", "gigabyte"] as const;
+
+const formatBytes = (format: ReturnType<typeof useFormatter>, bytes: number) => {
+  let value = bytes;
   let unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
+  while (value >= 1024 && unit < BYTE_UNITS.length - 1) {
     value /= 1024;
     unit += 1;
   }
-  return `${value < 10 ? value.toFixed(1) : Math.round(value)} ${units[unit]}`;
+  return format.number(value, {
+    style: "unit",
+    unit: BYTE_UNITS[unit],
+    unitDisplay: "short",
+    maximumFractionDigits: unit > 0 && value < 10 ? 1 : 0,
+  });
 };
 
 export default function DatasetDetailPage() {
   const datasetId = useParams().id as string;
+  const t = useTranslations("dataset");
+  const format = useFormatter();
 
   const { data: dataset, isLoading } = useDataset(datasetId);
   const { data: listing } = useDatasetVersions(datasetId);
@@ -29,7 +37,7 @@ export default function DatasetDetailPage() {
 
   if (isLoading) {
     return (
-      <PageLayout title="Dataset" subtitle="Loading…">
+      <PageLayout title={t("title")} subtitle={t("loading")}>
         <Skeleton skeleton="page" />
       </PageLayout>
     );
@@ -37,9 +45,9 @@ export default function DatasetDetailPage() {
 
   if (!dataset) {
     return (
-      <PageLayout title="Dataset not found" subtitle="It may have been unpublished.">
+      <PageLayout title={t("notFound")} subtitle={t("notFoundHint")}>
         <Button asChild variant="outline">
-          <Link href="/dashboard/datasets">Back to datasets</Link>
+          <Link href="/dashboard/datasets">{t("back")}</Link>
         </Button>
       </PageLayout>
     );
@@ -64,7 +72,7 @@ export default function DatasetDetailPage() {
   return (
     <PageLayout
       title={dataset.title}
-      subtitle={dataset.summary || "No summary yet."}
+      subtitle={dataset.summary || t("noSummary")}
       actions={[
         <Badge key="license" variant="outline">
           {dataset.license}
@@ -75,19 +83,23 @@ export default function DatasetDetailPage() {
         href="/dashboard/datasets"
         className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm transition-colors"
       >
-        <ArrowLeft className="size-3.5" />
-        All datasets
+        <ArrowLeft className="size-3.5 rtl:rotate-180" />
+        {t("all")}
       </Link>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
         <span className="text-muted-foreground">
-          {dataset.downloadCount} download{dataset.downloadCount === 1 ? "" : "s"}
+          {t("downloads", { count: dataset.downloadCount })}
         </span>
         {currentVersion && (
           <span className="text-muted-foreground">
-            Version {currentVersion.number}
+            {t("version", { number: currentVersion.number })}
             {currentVersion.publishedAt &&
-              ` · published ${new Date(currentVersion.publishedAt).toLocaleDateString()}`}
+              ` · ${t("published", {
+                date: format.dateTime(new Date(currentVersion.publishedAt), {
+                  dateStyle: "medium",
+                }),
+              })}`}
           </span>
         )}
         {dataset.tags.length > 0 && (
@@ -103,19 +115,17 @@ export default function DatasetDetailPage() {
 
       {currentFiles.length === 0 ? (
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <p className="font-heading text-ink">No files in this version</p>
-          <p className="text-muted-foreground mt-1 text-sm">
-            The publisher hasn&apos;t finished uploading this version&apos;s contents.
-          </p>
+          <p className="font-heading text-ink">{t("noFiles")}</p>
+          <p className="text-muted-foreground mt-1 text-sm">{t("noFilesHint")}</p>
         </div>
       ) : (
         <div className="border-hairline bg-card overflow-hidden rounded-xs border">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-muted/50 text-muted-foreground border-hairline border-b text-left">
-                <th className="px-4 py-2.5 font-medium">File</th>
-                <th className="px-4 py-2.5 font-medium">Size</th>
-                <th className="px-4 py-2.5 font-medium">Type</th>
+              <tr className="bg-muted/50 text-muted-foreground border-hairline border-b text-start">
+                <th className="px-4 py-2.5 font-medium">{t("columns.file")}</th>
+                <th className="px-4 py-2.5 font-medium">{t("columns.size")}</th>
+                <th className="px-4 py-2.5 font-medium">{t("columns.type")}</th>
                 <th className="px-4 py-2.5" />
               </tr>
             </thead>
@@ -123,9 +133,11 @@ export default function DatasetDetailPage() {
               {currentFiles.map((file) => (
                 <tr key={file.id} className="border-hairline border-b last:border-b-0">
                   <td className="text-ink px-4 py-3 font-medium">{file.path}</td>
-                  <td className="text-muted-foreground px-4 py-3">{formatBytes(file.sizeBytes)}</td>
+                  <td className="text-muted-foreground px-4 py-3">
+                    {formatBytes(format, file.sizeBytes)}
+                  </td>
                   <td className="text-muted-foreground px-4 py-3">{file.contentType}</td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-4 py-3 text-end">
                     <Button
                       size="sm"
                       variant="outline"
@@ -133,7 +145,7 @@ export default function DatasetDetailPage() {
                       onClick={() => startDownload(file.id)}
                     >
                       <Download className="size-3.5" />
-                      Download
+                      {t("download")}
                     </Button>
                   </td>
                 </tr>
@@ -145,20 +157,20 @@ export default function DatasetDetailPage() {
 
       {(listing?.versions.length ?? 0) > 1 && (
         <div className="space-y-2">
-          <h2 className="font-heading text-ink text-lg">Version history</h2>
+          <h2 className="font-heading text-ink text-lg">{t("history")}</h2>
           <ul className="divide-border divide-y">
             {listing!.versions.map((version) => (
               <li key={version.id} className="flex items-center justify-between py-2 text-sm">
                 <span className="text-ink">
-                  Version {version.number}
+                  {t("version", { number: version.number })}
                   {version.notes && (
                     <span className="text-muted-foreground"> — {version.notes}</span>
                   )}
                 </span>
                 <span className="text-muted-foreground">
                   {version.publishedAt
-                    ? new Date(version.publishedAt).toLocaleDateString()
-                    : "draft"}
+                    ? format.dateTime(new Date(version.publishedAt), { dateStyle: "medium" })
+                    : t("draft")}
                 </span>
               </li>
             ))}

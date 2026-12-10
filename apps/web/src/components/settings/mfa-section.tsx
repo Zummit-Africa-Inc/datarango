@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { ApiError, getApi } from "@datarango/api";
@@ -25,6 +26,7 @@ const message = (error: unknown, fallback: string) =>
  * confirm with a code → save one-time recovery codes; or disable with a code.
  */
 export const MfaSection = () => {
+  const t = useTranslations("settings");
   const user = useUser();
   const enabled = user?.mfaEnabled ?? false;
 
@@ -42,7 +44,7 @@ export const MfaSection = () => {
       setEnrollment(await getApi().post<Enrollment>("/auth/mfa/enroll"));
       setStage("setup");
     } catch (e) {
-      setError(message(e, "Couldn't start two-factor setup."));
+      setError(message(e, t("mfa.startFailed")));
     }
     setBusy(false);
   };
@@ -56,7 +58,7 @@ export const MfaSection = () => {
       setStage("codes");
       setOtp("");
     } catch (e) {
-      setError(message(e, "That code is incorrect or has expired."));
+      setError(message(e, t("mfa.badCode")));
     }
     setBusy(false);
   };
@@ -68,7 +70,7 @@ export const MfaSection = () => {
       await getApi().post("/auth/mfa/disable", { code: otp });
       window.location.reload(); // refresh the session's mfaEnabled flag
     } catch (e) {
-      setError(message(e, "That code is incorrect or has expired."));
+      setError(message(e, t("mfa.badCode")));
       setBusy(false);
     }
   };
@@ -77,21 +79,19 @@ export const MfaSection = () => {
     <section className="border-hairline bg-card space-y-4 rounded-xs border p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="font-heading text-ink text-lg">Two-factor authentication</h2>
+          <h2 className="font-heading text-ink text-lg">{t("mfa.title")}</h2>
           <p className="text-muted-foreground text-sm">
-            {enabled
-              ? "Two-factor authentication is on. A code from your authenticator app is required at sign-in."
-              : "Add a second step at sign-in using an authenticator app."}
+            {enabled ? t("mfa.onBody") : t("mfa.offBody")}
           </p>
         </div>
         {stage === "idle" && !enabled && (
           <Button onClick={startEnrol} disabled={busy}>
-            {busy ? "…" : "Enable"}
+            {busy ? "…" : t("mfa.enable")}
           </Button>
         )}
         {stage === "idle" && enabled && (
           <Button variant="outline" onClick={() => setStage("disable")}>
-            Disable
+            {t("mfa.disable")}
           </Button>
         )}
       </div>
@@ -99,26 +99,24 @@ export const MfaSection = () => {
       {stage === "setup" && enrollment && (
         <div className="space-y-4 border-t pt-4">
           <div className="space-y-2">
-            <p className="text-sm font-medium">1. Scan this with your authenticator app</p>
-            <QrCode value={enrollment.provisioningUri} label="QR code for your authenticator app" />
-            <p className="text-muted-foreground text-xs">
-              Can&apos;t scan it? Enter this key instead:
-            </p>
+            <p className="text-sm font-medium">{t("mfa.step1")}</p>
+            <QrCode value={enrollment.provisioningUri} label={t("mfa.qrLabel")} />
+            <p className="text-muted-foreground text-xs">{t("mfa.cantScan")}</p>
             <code className="bg-muted block rounded-xs px-3 py-2 font-mono text-sm break-all">
               {enrollment.secret}
             </code>
           </div>
           <div className="space-y-2">
-            <p className="text-sm font-medium">2. Enter the 6-digit code it shows</p>
+            <p className="text-sm font-medium">{t("mfa.step2")}</p>
             <OtpInput length={6} value={otp} onChange={setOtp} />
           </div>
           {error && <p className="text-error text-sm">{error}</p>}
           <div className="flex gap-2">
             <Button onClick={confirm} disabled={busy || otp.length !== 6}>
-              {busy ? "Confirming…" : "Confirm & enable"}
+              {busy ? t("mfa.confirming") : t("mfa.confirm")}
             </Button>
             <Button variant="ghost" onClick={() => setStage("idle")}>
-              Cancel
+              {t("cancel")}
             </Button>
           </div>
         </div>
@@ -126,31 +124,28 @@ export const MfaSection = () => {
 
       {stage === "codes" && (
         <div className="space-y-3 border-t pt-4">
-          <p className="text-sm font-medium">Save your recovery codes</p>
-          <p className="text-muted-foreground text-sm">
-            Each code works once if you lose your device. Store them somewhere safe — you won't see
-            them again.
-          </p>
+          <p className="text-sm font-medium">{t("mfa.codesTitle")}</p>
+          <p className="text-muted-foreground text-sm">{t("mfa.codesBody")}</p>
           <div className="bg-muted grid grid-cols-2 gap-2 rounded-xs p-3 font-mono text-sm">
             {codes.map((c) => (
               <span key={c}>{c}</span>
             ))}
           </div>
-          <Button onClick={() => window.location.reload()}>Done</Button>
+          <Button onClick={() => window.location.reload()}>{t("mfa.done")}</Button>
         </div>
       )}
 
       {stage === "disable" && (
         <div className="space-y-3 border-t pt-4">
-          <p className="text-sm font-medium">Enter a code to turn off two-factor authentication</p>
+          <p className="text-sm font-medium">{t("mfa.disablePrompt")}</p>
           <OtpInput length={6} value={otp} onChange={setOtp} />
           {error && <p className="text-error text-sm">{error}</p>}
           <div className="flex gap-2">
             <Button variant="destructive" onClick={disable} disabled={busy || otp.length !== 6}>
-              {busy ? "Disabling…" : "Disable 2FA"}
+              {busy ? t("mfa.disabling") : t("mfa.disableSubmit")}
             </Button>
             <Button variant="ghost" onClick={() => setStage("idle")}>
-              Cancel
+              {t("cancel")}
             </Button>
           </div>
         </div>

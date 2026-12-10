@@ -1,6 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
+import type { NotificationPriority } from "@datarango/realtime";
 
 /**
  * The in-app notification inbox.
@@ -20,6 +22,7 @@ export interface InboxEntry {
   /** Which notification this is — e.g. `course.published`. Drives the copy below. */
   template: string;
   category: string;
+  priority?: NotificationPriority;
   /** Template-specific fields. Shape varies by template, so it is read defensively. */
   payload: Record<string, unknown>;
   createdAt: string;
@@ -64,11 +67,13 @@ export const useMarkRead = () =>
     toast: { success: undefined },
   });
 
-export const useMarkAllRead = () =>
-  useApi.mutation<void, { unreadCount: number }>("/platform/notifications/read-all", {
+export const useMarkAllRead = () => {
+  const t = useTranslations("settings");
+  return useApi.mutation<void, { unreadCount: number }>("/platform/notifications/read-all", {
     invalidates: [INBOX],
-    toast: { success: "All caught up" },
+    toast: { success: t("toast.allCaughtUp") },
   });
+};
 
 // ── Preferences ────────────────────────────────────────────────────────────
 
@@ -94,12 +99,14 @@ export const useNotificationPreferences = () =>
     { orgScoped: false },
   );
 
-export const useSetNotificationPreferences = () =>
-  useApi.mutation<
+export const useSetNotificationPreferences = () => {
+  const t = useTranslations("settings");
+  return useApi.mutation<
     { preferences: NotificationPreference[] },
     { preferences: NotificationPreference[] }
   >("/platform/notifications/preferences", {
     method: "PUT",
     invalidates: [PREFERENCES],
-    toast: { success: "Preferences saved" },
+    toast: { success: t("toast.preferencesSaved") },
   });
+};

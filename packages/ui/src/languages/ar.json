@@ -1,0 +1,4000 @@
+{
+  "shell": {
+    "search": "بحث",
+    "searchPlaceholder": "بحث…",
+    "searchShortcut": "بحث (/)",
+    "soon": "قريبًا",
+    "soonLabel": "{label} (قريبًا)",
+    "expandSidebar": "توسيع الشريط الجانبي",
+    "collapseSidebar": "طي الشريط الجانبي",
+    "openNavigation": "فتح التنقل",
+    "navigation": "التنقل",
+    "mainNavigation": "التنقل الرئيسي",
+    "main": "الرئيسي",
+    "primary": "الأساسي",
+    "home": "الصفحة الرئيسية لـ Datarango",
+    "productHome": "Datarango {product}، الرئيسية",
+    "organization": "المؤسسة",
+    "switchOrganization": "تبديل المؤسسة، الحالية: {name}",
+    "organizations": "المؤسسات"
+  },
+  "userMenu": {
+    "settings": "الإعدادات",
+    "theme": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام",
+    "language": "اللغة",
+    "signOut": "تسجيل الخروج",
+    "signingOut": "جارٍ تسجيل الخروج…",
+    "accountMenu": "قائمة حساب {name}"
+  },
+  "commandPalette": {
+    "title": "لوحة الأوامر",
+    "description": "انتقل إلى صفحة أو نفّذ أمرًا",
+    "placeholder": "ابحث أو انتقل إلى…",
+    "noMatches": "لا توجد نتائج.",
+    "search": "بحث",
+    "searchFor": "ابحث عن <b>«{query}»</b>",
+    "goTo": "انتقل إلى"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "learn": "تعلّم",
+    "myCourses": "دوراتي",
+    "favorites": "المفضلة",
+    "certificates": "الشهادات",
+    "practice": "تدرّب",
+    "notebooks": "الدفاتر",
+    "quizzes": "الاختبارات",
+    "datasets": "مجموعات البيانات",
+    "explore": "استكشف",
+    "competitions": "المسابقات",
+    "leaderboard": "لوحة المتصدرين",
+    "rewards": "المكافآت",
+    "tokens": "الرموز",
+    "badges": "الشارات",
+    "notifications": "الإشعارات",
+    "settings": "الإعدادات",
+    "dashboard": "لوحة التحكم",
+    "content": "المحتوى",
+    "courses": "الدورات",
+    "mediaLibrary": "مكتبة الوسائط",
+    "reviewStatus": "حالة المراجعة",
+    "grading": "التصحيح",
+    "discussions": "النقاشات",
+    "people": "الأشخاص",
+    "members": "الأعضاء",
+    "roles": "الأدوار",
+    "accessPolicies": "سياسات الوصول",
+    "learning": "التعلّم",
+    "assignments": "المهام المسندة",
+    "reports": "التقارير",
+    "billing": "الفوترة",
+    "organization": "المؤسسة",
+    "aiProviders": "مزوّدو الذكاء الاصطناعي",
+    "overview": "نظرة عامة",
+    "learners": "المتعلمون",
+    "organizationAdmins": "مسؤولو المؤسسات",
+    "creators": "المنشئون",
+    "staff": "الموظفون",
+    "organizations": "المؤسسات",
+    "moderationQueue": "قائمة الإشراف",
+    "rewardRules": "قواعد المكافآت",
+    "billingOperations": "عمليات الفوترة",
+    "system": "النظام",
+    "broadcasts": "البث",
+    "security": "الأمان",
+    "auditLog": "سجل التدقيق",
+    "featureFlags": "مفاتيح الميزات",
+    "rolesPermissions": "الأدوار والصلاحيات",
+    "profile": "الملف الشخصي",
+    "signInSessions": "تسجيل الدخول والجلسات"
+  },
+  "invite": {
+    "back": "رجوع",
+    "roles": {
+      "owner": "المالك",
+      "admin": "مسؤول",
+      "member": "عضو",
+      "learner": "متعلّم",
+      "instructor": "مدرّب",
+      "creator": "منشئ محتوى",
+      "manager": "مدير",
+      "viewer": "مشاهد"
+    },
+    "errors": {
+      "unreachable": "تعذّر الوصول إلى Datarango. تحقّق من اتصالك وحاول مرة أخرى.",
+      "join": "تعذّرت إضافتك. حاول مرة أخرى.",
+      "send": "تعذّر إرسال الرمز. حاول مرة أخرى.",
+      "generic": "لم تنجح العملية. حاول مرة أخرى.",
+      "badCode": "هذا الرمز غير صحيح أو منتهي الصلاحية."
+    },
+    "invalid": {
+      "title": "لا يمكن استخدام هذه الدعوة",
+      "usedAskNamed": "انتهت صلاحيتها أو استُخدمت من قبل. اطلب من {name} إرسال دعوة جديدة.",
+      "usedAsk": "انتهت صلاحيتها أو استُخدمت من قبل. اطلب ممن دعاك إرسال دعوة جديدة.",
+      "badLink": "الرابط غير صحيح أو منتهي الصلاحية أو تم سحبه. اطلب دعوة جديدة."
+    },
+    "code": {
+      "title": "تحقّق من بريدك الإلكتروني",
+      "sent": "أرسلنا رمزًا من 6 أرقام إلى <b>{email}</b>. يبقى صالحًا لمدة {minutes, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}.",
+      "checking": "جارٍ التحقق…",
+      "continue": "متابعة",
+      "notReceived": "لم يصلك؟ تحقّق من البريد العشوائي، أو",
+      "resendIn": "إعادة الإرسال بعد {seconds} ث",
+      "resend": "أرسل رمزًا جديدًا"
+    },
+    "name": {
+      "title": "أنت جديد على Datarango",
+      "body": "بماذا تناديك {org}؟ سننشئ حسابك باستخدام {email}.",
+      "label": "الاسم الكامل",
+      "placeholder": "Ada Lovelace",
+      "creating": "جارٍ إنشاء حسابك…",
+      "submit": "أنشئ حسابًا وانضم إلى {org}"
+    },
+    "mfa": {
+      "title": "المصادقة الثنائية",
+      "recoveryBody": "أدخل أحد رموز الاسترداد التي حفظتها عند إعداد المصادقة الثنائية.",
+      "appBody": "المصادقة الثنائية مفعّلة في حسابك. أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.",
+      "recoveryLabel": "رمز الاسترداد",
+      "verifying": "جارٍ التحقق…",
+      "submit": "تحقّق وانضم",
+      "useApp": "استخدم تطبيق المصادقة",
+      "useRecovery": "استخدم رمز استرداد"
+    },
+    "details": {
+      "invitedBy": "دعاك {name} للانضمام إلى",
+      "invited": "أنت مدعو للانضمام إلى",
+      "forUntil": "إلى <b>{email}</b> · صالحة حتى {date}",
+      "otherAccountTitle": "تم تسجيل الدخول ببريد إلكتروني مختلف",
+      "otherAccountBody": "أنت مسجّل الدخول باسم {current}. هذه الدعوة موجّهة إلى {email}.",
+      "otherAccountBodyUnknown": "أنت مسجّل الدخول بحساب آخر. هذه الدعوة موجّهة إلى {email}.",
+      "switch": "سجّل الخروج وتابع",
+      "policyTitle": "سياسة {org}",
+      "policyLink": "اقرأ السياسة كاملة",
+      "policyAccept": "قرأت هذه السياسة وأوافق عليها",
+      "joining": "جارٍ الانضمام…",
+      "join": "انضم إلى {org}",
+      "sending": "جارٍ إرسال الرمز…",
+      "accept": "قبول الدعوة",
+      "codeNote": "سنرسل رمزًا من 6 أرقام إلى {email} للتأكد من هويتك. لا حاجة إلى كلمة مرور.",
+      "passwordInstead": "تفضّل استخدام كلمة المرور؟",
+      "signIn": "تسجيل الدخول"
+    },
+    "done": {
+      "title": "انضممت إلى {org}",
+      "role": "دورك: {role}.",
+      "passwordTitle": "عيّن كلمة مرور (اختياري)",
+      "passwordBody": "لتسجيل الدخول في المرة القادمة. يمكنك تخطي هذه الخطوة وإضافتها لاحقًا.",
+      "passwordPlaceholder": "8 أحرف على الأقل",
+      "passwordTooShort": "استخدم 8 أحرف على الأقل.",
+      "saveFailed": "تعذّر الحفظ. حاول مرة أخرى.",
+      "saving": "جارٍ الحفظ…",
+      "save": "حفظ كلمة المرور",
+      "skip": "تخطَّ الآن",
+      "saved": "تم حفظ كلمة المرور."
+    }
+  },
+  "unpublishCourse": {
+    "title": "إلغاء نشر {title}؟",
+    "titleForce": "فرض إلغاء نشر {title}؟",
+    "description": "تعود الدورة إلى مسودة وتختفي من الكتالوج. يمكن لمؤلفها تعديلها ونشرها من جديد.",
+    "descriptionOrganization": "تعود الدورة إلى مسودة وتختفي من الكتالوج ومن أعضائك. يمكن لمؤلفها تعديلها ونشرها من جديد.",
+    "checking": "جارٍ التحقق ممن يدرسها…",
+    "nobodyActive": "لا أحد في منتصف هذه الدورة.",
+    "completed": "{count, plural, zero {لم يُكملها أحد} one {أكملها شخص واحد} two {أكملها شخصان} few {أكملها # أشخاص} many {أكملها # شخصًا} other {أكملها # شخص}}؛ يحتفظون بشهاداتهم لكن لا يمكنهم فتح الدورة بعد الآن.",
+    "active": "{count, plural, zero {لا أحد} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}} في منتصف هذه الدورة.",
+    "activeCreator": "يمكنك إلغاء نشرها عندما لا يكون أحد يدرسها.",
+    "activeForced": "يفقدون الوصول فورًا، ويبقى تقدّمهم محفوظًا في حال نُشرت من جديد.",
+    "forceConfirm": "سحبها من {count, plural, zero {لا أحد} one {شخص واحد} two {شخصين} few {# أشخاص} many {# شخصًا} other {# شخص}} على أي حال",
+    "reason": "السبب",
+    "reasonPlaceholderStaff": "ما المشكلة، وما الذي يجب على المنشئ إصلاحه",
+    "reasonPlaceholder": "سبب سحبها. سيتم إبلاغ المؤلف.",
+    "close": "إغلاق",
+    "cancel": "إلغاء",
+    "pending": "جارٍ إلغاء النشر…",
+    "confirm": "إلغاء النشر",
+    "confirmForce": "فرض إلغاء النشر"
+  },
+  "signIn": {
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "you@example.com",
+    "yourOrganization": "مؤسستك",
+    "ssoUses": "تستخدم {org} تسجيل الدخول الموحّد",
+    "ssoContinue": "المتابعة باستخدام {org}",
+    "back": "رجوع",
+    "passwordInstead": "سجّل الدخول بكلمة المرور بدلًا من ذلك",
+    "checking": "جارٍ التحقق…",
+    "continue": "متابعة",
+    "differentEmail": "استخدم بريدًا إلكترونيًا آخر",
+    "or": "أو",
+    "password": "كلمة المرور",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "signingIn": "جارٍ تسجيل الدخول…",
+    "submit": "تسجيل الدخول",
+    "mfa": {
+      "title": "المصادقة الثنائية",
+      "recoveryBody": "أدخل أحد رموز الاسترداد التي حفظتها عند إعداد المصادقة الثنائية.",
+      "appBody": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.",
+      "recoveryLabel": "رمز الاسترداد",
+      "verifying": "جارٍ التحقق…",
+      "verify": "تحقّق",
+      "useApp": "استخدم تطبيق المصادقة",
+      "useRecovery": "استخدم رمز استرداد"
+    },
+    "errors": {
+      "unknown": "لم يكتمل تسجيل الدخول. حاول مرة أخرى.",
+      "generic": "حدث خطأ ما. حاول مرة أخرى.",
+      "unreachable": "تعذّر الوصول إلى Datarango. تحقّق من اتصالك وحاول مرة أخرى.",
+      "badCode": "هذا الرمز غير صحيح أو منتهي الصلاحية.",
+      "sso_email_required": "أدخل بريدك الإلكتروني أولًا.",
+      "sso_unavailable": "تسجيل الدخول الموحّد غير متاح لهذه المؤسسة.",
+      "sso_idp_unreachable": "تعذّر الوصول إلى مزوّد الهوية في مؤسستك. حاول مرة أخرى بعد قليل.",
+      "sso_state_missing": "لم يبدأ تسجيل الدخول هذا من هنا، أو انتهت صلاحيته. حاول مرة أخرى.",
+      "sso_idp_denied": "رفض مزوّد الهوية تسجيل الدخول.",
+      "sso_state_mismatch": "تعذّر التحقق من تسجيل الدخول هذا. ابدأ من جديد.",
+      "sso_expired": "استغرق تسجيل الدخول وقتًا طويلًا. حاول مرة أخرى.",
+      "sso_token_exchange_failed": "تعذّر إكمال تسجيل الدخول مع مزوّد الهوية.",
+      "sso_token_invalid": "تعذّر التحقق من استجابة مزوّد الهوية.",
+      "sso_no_email": "لم يشارك مزوّد الهوية عنوان بريد إلكتروني معنا.",
+      "sso_domain_mismatch": "نطاق البريد الإلكتروني لهذا الحساب غير موثّق للمؤسسة التي سجّلت الدخول إليها.",
+      "org_suspended": "تم تعليق وصول مؤسستك إلى Datarango. تواصل مع مسؤول مؤسستك.",
+      "missing_flow_state": "انتهت صلاحية تسجيل الدخول. سجّل الدخول مرة أخرى.",
+      "invalid_flow_state": "انتهت صلاحية تسجيل الدخول. سجّل الدخول مرة أخرى.",
+      "state_mismatch": "تعذّر التحقق من تسجيل الدخول هذا. سجّل الدخول مرة أخرى.",
+      "token_exchange_failed": "تعذّر إكمال تسجيل دخولك. حاول مرة أخرى."
+    },
+    "continueWith": "المتابعة باستخدام {provider}"
+  },
+  "editor": {
+    "placeholder": "ابدأ الكتابة هنا…",
+    "heading": "عنوان",
+    "table": "جدول",
+    "insertTableHint": "إدراج جدول (انقر بزر الماوس الأيمن داخل جدول لعرض الخيارات)",
+    "blockquote": "اقتباس",
+    "bold": "غامق",
+    "bulletList": "قائمة نقطية",
+    "clearFormatting": "مسح التنسيق",
+    "columnLeft": "عمود لليسار",
+    "columnRight": "عمود لليمين",
+    "deleteBelow": "حذف الصف",
+    "deleteColumn": "حذف العمود",
+    "deleteRow": "حذف الصف",
+    "deleteTable": "حذف الجدول",
+    "heading1": "عنوان 1",
+    "heading2": "عنوان 2",
+    "heading3": "عنوان 3",
+    "heading4": "عنوان 4",
+    "heading5": "عنوان 5",
+    "heading6": "عنوان 6",
+    "highlight": "تمييز",
+    "image": "صورة",
+    "link": "رابط",
+    "insertColumnAfter": "إدراج عمود بعد",
+    "insertColumnBefore": "إدراج عمود قبل",
+    "insertRowAbove": "إدراج صف أعلى",
+    "insertRowBelow": "إدراج صف أسفل",
+    "italic": "مائل",
+    "orderedList": "قائمة مرقّمة",
+    "paragraph": "فقرة",
+    "redo": "إعادة",
+    "rowAbove": "صف أعلى",
+    "rowBelow": "صف أسفل",
+    "strikethrough": "يتوسطه خط",
+    "subscript": "منخفض",
+    "superscript": "مرتفع",
+    "textAlignCenter": "توسيط",
+    "textAlignJustify": "ضبط",
+    "textAlignLeft": "محاذاة لليسار",
+    "textAlignRight": "محاذاة لليمين",
+    "underline": "تسطير",
+    "undo": "تراجع"
+  },
+  "listToolbar": {
+    "search": "بحث…",
+    "clearFilter": "مسح {filter}",
+    "sortBy": "ترتيب حسب",
+    "sort": "الترتيب:",
+    "view": "العرض",
+    "gridView": "عرض شبكي",
+    "listView": "عرض قائمة",
+    "filters": "عوامل التصفية",
+    "filtersCount": "عوامل التصفية ({count})",
+    "filtersDescription": "تضييق القائمة",
+    "removeFilter": "إزالة {filter}: {value}",
+    "clearAll": "مسح الكل",
+    "showResults": "عرض النتائج"
+  },
+  "pagination": {
+    "label": "التنقل بين الصفحات",
+    "range": "{from}–{to} من {total}",
+    "rowsPerPage": "عدد الصفوف في الصفحة",
+    "perPage": "{size} في الصفحة",
+    "page": "الصفحة {page} من {totalPages}",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "nouns": {
+      "broadcast": "{count, plural, zero {بث} one {بث} two {بثّان} few {بثوث} many {بثًّا} other {بث}}",
+      "competition": "{count, plural, zero {مسابقة} one {مسابقة} two {مسابقتان} few {مسابقات} many {مسابقة} other {مسابقة}}",
+      "course": "{count, plural, zero {دورة} one {دورة} two {دورتان} few {دورات} many {دورة} other {دورة}}",
+      "creator": "{count, plural, zero {منشئ} one {منشئ} two {منشئان} few {منشئين} many {منشئًا} other {منشئ}}",
+      "dataset": "{count, plural, zero {مجموعة بيانات} one {مجموعة بيانات} two {مجموعتا بيانات} few {مجموعات بيانات} many {مجموعة بيانات} other {مجموعة بيانات}}",
+      "organization": "{count, plural, zero {مؤسسة} one {مؤسسة} two {مؤسستان} few {مؤسسات} many {مؤسسة} other {مؤسسة}}",
+      "quiz": "{count, plural, zero {اختبار} one {اختبار} two {اختباران} few {اختبارات} many {اختبارًا} other {اختبار}}",
+      "rule": "{count, plural, zero {قاعدة} one {قاعدة} two {قاعدتان} few {قواعد} many {قاعدة} other {قاعدة}}",
+      "subscription": "{count, plural, zero {اشتراك} one {اشتراك} two {اشتراكان} few {اشتراكات} many {اشتراكًا} other {اشتراك}}",
+      "user": "{count, plural, zero {مستخدم} one {مستخدم} two {مستخدمان} few {مستخدمين} many {مستخدمًا} other {مستخدم}}"
+    }
+  },
+  "price": {
+    "free": "مجاني",
+    "includedPro": "مضمّن في Pro",
+    "includedOrganization": "مضمّن مع مؤسستك",
+    "was": "بدلًا من",
+    "or": "أو",
+    "tokens": "{count, plural, zero {# رمز} one {رمز واحد} two {رمزان} few {# رموز} many {# رمزًا} other {# رمز}}"
+  },
+  "orgName": {
+    "savedAs": "سيُحفظ باسم «{name}».",
+    "checking": "جارٍ التحقق من الاسم…",
+    "available": "متاح.",
+    "length": "يجب أن يتكوّن الاسم من {min} إلى {max} حرفًا.",
+    "taken": "توجد مؤسسة بهذا الاسم بالفعل."
+  },
+  "theme": {
+    "switchToLight": "التبديل إلى المظهر الفاتح",
+    "switchToDark": "التبديل إلى المظهر الداكن",
+    "lightTheme": "المظهر الفاتح",
+    "darkTheme": "المظهر الداكن",
+    "label": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام"
+  },
+  "common": {
+    "close": "إغلاق",
+    "more": "{count} أخرى",
+    "noResults": "لا توجد نتائج",
+    "noResultsBody": "لا شيء هنا يطابق عوامل التصفية الحالية. جرّب مسحها أو البحث عن شيء أوسع.",
+    "noResultsFound": "لم يتم العثور على نتائج.",
+    "nothingYet": "لا يوجد شيء هنا بعد.",
+    "refreshWidget": "تحديث الأداة",
+    "removeWidget": "إزالة الأداة",
+    "loading": "جارٍ التحميل…",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "noItems": "لا توجد عناصر",
+    "showMoreBreadcrumbs": "عرض المزيد من المستويات",
+    "breadcrumb": "مسار التنقل",
+    "empty": "فارغ",
+    "select": "اختر…",
+    "selectValues": "اختر القيم…",
+    "search": "بحث…"
+  },
+  "input": {
+    "hidePassword": "إخفاء كلمة المرور",
+    "showPassword": "إظهار كلمة المرور",
+    "strength": {
+      "weak": "ضعيفة",
+      "fair": "متوسطة",
+      "strong": "قوية"
+    }
+  },
+  "calendar": {
+    "previousMonth": "الشهر السابق",
+    "nextMonth": "الشهر التالي",
+    "pickDate": "اختر تاريخًا"
+  },
+  "countrySelect": {
+    "placeholder": "اختر دولة",
+    "searchLabel": "البحث عن الدول",
+    "searchPlaceholder": "ابحث بالاسم أو الرمز…",
+    "noMatch": "لا توجد دولة مطابقة."
+  },
+  "phoneInput": {
+    "placeholder": "رقم الهاتف",
+    "length": "يجب أن يتكوّن رقم الهاتف من {min} إلى {max} أرقام."
+  },
+  "checkoutReturn": {
+    "checkingTitle": "جارٍ التحقق من دفعتك…",
+    "checkingBody": "يستغرق ذلك لحظة. يُرجى إبقاء هذه الصفحة مفتوحة.",
+    "processingTitle": "لا تزال دفعتك قيد المعالجة",
+    "processingBody": "لم تؤكدها Paystack بعد. يستغرق ذلك عادةً بضع ثوانٍ؛ لن يتم خصم المبلغ مرتين.",
+    "declinedTitle": "لم تتم عملية الدفع",
+    "declinedBody": "لم يتم خصم أي مبلغ. يمكنك المحاولة مرة أخرى.",
+    "unknownTitle": "لم نعثر على هذه الدفعة",
+    "unknownBody": "قد يكون الرابط غير مكتمل. إذا تم خصم المبلغ، تواصل مع الدعم مع إيصالك.",
+    "checking": "جارٍ التحقق…",
+    "checkAgain": "تحقّق مرة أخرى"
+  },
+  "loader": {
+    "verbLine": "{verb}…",
+    "verbs": "جارٍ الجلب|جارٍ التجميع|جارٍ الترجمة البرمجية|جارٍ التحسين|جارٍ الإنهاء|جارٍ التهيئة|جارٍ المعايرة|جارٍ المزامنة|جارٍ المعالجة|جارٍ التحليل|جارٍ الإنشاء|جارٍ العرض|جارٍ التحقق|جارٍ الفهرسة|جارٍ التحضير"
+  },
+  "authAside": {
+    "home": "الصفحة الرئيسية لـ Datarango",
+    "quoted": "«{text}»",
+    "learner": {
+      "kicker": "Datarango",
+      "headline": "تعلّم مهارات البيانات بممارستها.",
+      "point1": "دورات بتمارين عملية في دفاتر الملاحظات",
+      "point2": "شهادات يمكن لأي شخص التحقق منها",
+      "point3": "مسابقات على مجموعات بيانات حقيقية"
+    },
+    "creator": {
+      "kicker": "Datarango Studio",
+      "headline": "أنشئ دورات يُكملها الناس.",
+      "point1": "أداة بناء خطوة بخطوة تحفظ تلقائيًا أثناء العمل",
+      "point2": "تمارين دفاتر ملاحظات تُصحَّح تلقائيًا",
+      "point3": "تتم مراجعتها قبل نشرها"
+    },
+    "org": {
+      "kicker": "Datarango للفرق",
+      "headline": "درّب فريقك على عمل حقيقي بالبيانات.",
+      "point1": "عيّن الدورات وتابع التقدّم",
+      "point2": "تسجيل دخول موحّد مع مزوّد الهوية لديك",
+      "point3": "المقاعد والفواتير في مكان واحد"
+    },
+    "admin": {
+      "kicker": "Datarango Admin",
+      "headline": "عمليات المنصة.",
+      "point1": "لفريق المنصة فقط",
+      "point2": "المستخدمون والمؤسسات والإشراف",
+      "point3": "تسجيل دخول دون كلمة مرور عبر Trustaige"
+    }
+  },
+  "forum": {
+    "instructor": "المدرّب",
+    "moderatedBy": "بواسطة {who}",
+    "lockedByStaff": "مقفل من قِبل الفريق",
+    "reasonLine": "السبب: {reason}",
+    "moderationState": {
+      "hidden": "مخفي",
+      "removed": "محذوف",
+      "deleted": "حذفه الكاتب",
+      "visible": "مُستعاد"
+    },
+    "moderatorRole": {
+      "creator": "المدرّب",
+      "organization": "المؤسسة",
+      "staff": "فريق Datarango"
+    },
+    "visibility": {
+      "hidden": "مخفي",
+      "removed": "محذوف",
+      "deleted": "محذوف من الكاتب",
+      "visible": "ظاهر"
+    },
+    "mention": "إشارة إلى شخص",
+    "mentionHint": "اكتب @ للإشارة إلى شخص في هذه المناقشة.",
+    "reason": "السبب",
+    "reasonOptional": "السبب (اختياري)",
+    "reasonPlaceholder": "سيرى الشخص المعني هذا.",
+    "reasonMin": "{min} أحرف على الأقل.",
+    "cancel": "إلغاء",
+    "working": "جارٍ التنفيذ…",
+    "save": "حفظ",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "toast": {
+      "threadPosted": "تم نشر الموضوع",
+      "saved": "تم الحفظ",
+      "deleted": "تم الحذف",
+      "done": "تم",
+      "restrictionApplied": "تم تطبيق القيد",
+      "restrictionLifted": "تم رفع القيد"
+    },
+    "enrolledOnlyTitle": "المناقشة متاحة للمتعلّمين المسجّلين",
+    "enrolledOnlyHint": "سجّل في هذه الدورة لقراءة المناقشة والمشاركة فيها.",
+    "loadFailed": "تعذّر تحميل المناقشة",
+    "tryAgainShortly": "حاول مرة أخرى بعد قليل.",
+    "search": "البحث في المناقشات",
+    "sortActive": "النشاط الأحدث",
+    "sortNew": "الأحدث",
+    "newThread": "موضوع جديد",
+    "filterThreads": "تصفية المواضيع",
+    "filters": {
+      "all": "الكل",
+      "following": "المتابَعة",
+      "mine": "مواضيعي",
+      "unanswered": "بلا ردود",
+      "hidden": "المخفية"
+    },
+    "tags": "الوسوم",
+    "noThreads": "لا توجد مواضيع بعد",
+    "nothingMatches": "لا توجد نتائج مطابقة",
+    "noThreadsHint": "اطرح سؤالًا أو ابدأ محادثة حول الدورة.",
+    "tabs": {
+      "threads": "المواضيع",
+      "restrictions": "القيود",
+      "followers": "المتابِعون"
+    },
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "الصفحة {page} من {pages}",
+    "earlier": "الأقدم",
+    "later": "الأحدث",
+    "banned": "تم حظرك من النشر في هذه المناقشة. لا يزال بإمكانك قراءتها.",
+    "suspendedUntil": "لا يمكنك النشر في هذه المناقشة حتى {until}.",
+    "pinned": "مثبّت",
+    "locked": "مقفل",
+    "hidden": "مخفي",
+    "active": "نشط {when}",
+    "followingTag": "متابَع",
+    "newThreadDescription": "يمكن لكل من في الدورة قراءته. ستصلك إشعارات بالردود.",
+    "title": "العنوان",
+    "titlePlaceholder": "عمّ يدور؟",
+    "message": "الرسالة",
+    "tagsLabel": "الوسوم (اختياري، حتى {max})",
+    "tagsPlaceholder": "سؤال، الوحدة-2",
+    "posting": "جارٍ النشر…",
+    "postThread": "نشر الموضوع",
+    "allThreads": "كل المواضيع",
+    "threadMissing": "هذا الموضوع غير متاح",
+    "threadLoadFailed": "تعذّر تحميل الموضوع",
+    "threadMissingHint": "ربما تم إخفاؤه أو حذفه.",
+    "replies": "الردود",
+    "replyCount": "{count, plural, zero {لا ردود} one {رد واحد} two {ردّان} few {# ردود} many {# ردًا} other {# رد}}",
+    "edited": "معدّل",
+    "unfollow": "إلغاء المتابعة",
+    "follow": "متابعة",
+    "followerCount": "{count, plural, zero {لا متابعين} one {متابع واحد} two {متابعان} few {# متابعين} many {# متابعًا} other {# متابع}}",
+    "replyingTo": "ردًا على {name}",
+    "deletedByAuthor": "حذفه كاتبه.",
+    "removedByModerator": "حذفه أحد المشرفين.",
+    "reply": "رد",
+    "threadLocked": "هذا الموضوع مقفل. لا ردود جديدة.",
+    "replyPlaceholder": "اكتب ردًا",
+    "threadActions": "إجراءات هذا الموضوع",
+    "postActions": "إجراءات هذه المشاركة",
+    "moderate": "الإشراف",
+    "suspendMenu": "إيقاف عن النشر…",
+    "banMenu": "حظر من المناقشة…",
+    "actions": {
+      "hide": {
+        "label": "إخفاء",
+        "title": "إخفاء هذا؟",
+        "description": "لن يراه إلا المشرفون والكاتب. سيتم إبلاغ الكاتب بالسبب."
+      },
+      "unhide": {
+        "label": "إظهار",
+        "title": "إظهار هذا مجددًا؟",
+        "description": "سيراه كل من في الدورة مجددًا."
+      },
+      "remove": {
+        "label": "حذف",
+        "title": "حذف هذا؟",
+        "description": "يُحذف نصه للجميع باستثناء المشرفين. سيتم إبلاغ الكاتب بالسبب."
+      },
+      "restore": {
+        "label": "استعادة",
+        "title": "استعادة هذا؟",
+        "description": "يظهر نصه مجددًا."
+      },
+      "pin": {
+        "label": "تثبيت",
+        "title": "تثبيت هذا الموضوع؟",
+        "description": "يبقى في أعلى القائمة."
+      },
+      "unpin": {
+        "label": "إلغاء التثبيت",
+        "title": "إلغاء تثبيت هذا الموضوع؟",
+        "description": "يعود إلى مكانه في القائمة."
+      },
+      "lock": {
+        "label": "قفل",
+        "title": "قفل هذا الموضوع؟",
+        "description": "لا يمكن لأحد الرد حتى يُفتح. سيتم إبلاغ الكاتب بالسبب."
+      },
+      "unlock": {
+        "label": "فتح",
+        "title": "فتح هذا الموضوع؟",
+        "description": "أصبحت الردود متاحة مجددًا."
+      }
+    },
+    "suspendTitle": "إيقاف {name}؟",
+    "banTitle": "حظر {name}؟",
+    "suspendDescription": "يمكنه قراءة المناقشة لكن لا يمكنه النشر حتى ينتهي الإيقاف. سيتم إبلاغه بالسبب.",
+    "banDescription": "يمكنه قراءة المناقشة لكن لا يمكنه النشر حتى يُرفع الحظر. سيتم إبلاغه بالسبب.",
+    "suspend": "إيقاف",
+    "ban": "حظر",
+    "for": "المدة",
+    "suspensionLength": "مدة الإيقاف",
+    "days": "{count, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+    "deleteThreadTitle": "حذف موضوعك؟",
+    "deletePostTitle": "حذف مشاركتك؟",
+    "deleteThreadDescription": "يُحذف نصه. تبقى الردود كي تظل المحادثة مفهومة.",
+    "deletePostDescription": "يُحذف نصه للجميع.",
+    "noRestrictions": "لا توجد قيود",
+    "noRestrictionsHint": "يتم الإيقاف والحظر من قائمة المشاركة ويظهران هنا.",
+    "learner": "متعلّم",
+    "bannedBadge": "محظور",
+    "suspendedBadge": "موقوف",
+    "ended": "منتهٍ",
+    "imposedBy": "بواسطة {name}",
+    "until": "حتى {date}",
+    "liftedBy": "رفعه {name}",
+    "aModerator": "أحد المشرفين",
+    "staffDecision": "قرار الفريق",
+    "lift": "رفع",
+    "liftTitle": "رفع هذا القيد؟",
+    "liftDescription": "يمكنه النشر مجددًا على الفور.",
+    "noFollowers": "لا أحد يتابع أي موضوع بعد",
+    "threadCount": "{count, plural, zero {لا مواضيع} one {موضوع واحد} two {موضوعان} few {# مواضيع} many {# موضوعًا} other {# موضوع}}",
+    "since": "منذ {when}",
+    "followersTitle": "متابعو هذا الموضوع",
+    "followersDescription": "تصلهم إشعارات بكل رد جديد.",
+    "nobodyYet": "لا أحد بعد.",
+    "dashboard": {
+      "allCourses": "كل الدورات",
+      "forbidden": "لا يمكنك رؤية هذه المناقشات",
+      "loadFailed": "تعذّر تحميل المناقشات",
+      "overview": "نظرة عامة",
+      "log": "سجل الإشراف",
+      "needsAttention": "تحتاج إلى متابعة",
+      "activeRestrictions": "{count, plural, zero {لا قيود نشطة} one {قيد نشط واحد} two {قيدان نشطان} few {# قيود نشطة} many {# قيدًا نشطًا} other {# قيد نشط}}",
+      "courses": "الدورات",
+      "course": "الدورة",
+      "noDiscussions": "لا توجد مناقشات بعد",
+      "noDiscussionsHint": "تظهر المواضيع هنا عندما يبدأ المتعلّمون بالحديث.",
+      "participants": "المشاركون",
+      "attention": "متابعة",
+      "lastActivity": "آخر نشاط",
+      "recentThreads": "مواضيع حديثة",
+      "nothingYet": "لا شيء بعد.",
+      "recentModeration": "إشراف حديث",
+      "newer": "الأحدث",
+      "older": "الأقدم",
+      "noModeration": "لا يوجد إشراف بعد",
+      "noModerationHint": "يُسجَّل هنا كل إجراء وسببه."
+    },
+    "log": {
+      "line": "<b>{actor}</b> · {action}: {target}",
+      "aLearner": "متعلّم",
+      "aThread": "موضوع",
+      "aPost": "مشاركة",
+      "byAuthor": "لـ {name}",
+      "override": "تجاوز",
+      "role": {
+        "creator": "المدرّب",
+        "organization": "المؤسسة",
+        "staff": "الفريق"
+      },
+      "action": {
+        "hide": "أخفى",
+        "unhide": "أظهر",
+        "remove": "حذف",
+        "restore": "استعاد",
+        "pin": "ثبّت",
+        "unpin": "ألغى تثبيت",
+        "lock": "أقفل",
+        "unlock": "فتح",
+        "kick": "أوقف",
+        "ban": "حظر",
+        "lift": "رفع قيدًا عن"
+      }
+    }
+  },
+  "notebook": {
+    "openFailed": "تعذّر فتح دفتر الملاحظات",
+    "couldNotOpen": "تعذّر فتح {path}",
+    "opening": "جارٍ فتح {path}…",
+    "runAll": "تشغيل الكل",
+    "interrupt": "مقاطعة",
+    "restart": "إعادة التشغيل",
+    "code": "شيفرة",
+    "text": "نص",
+    "addCode": "إضافة شيفرة",
+    "addText": "إضافة نص",
+    "runCell": "تشغيل الخلية",
+    "doubleClickToWrite": "انقر نقرًا مزدوجًا لكتابة نص",
+    "codePlaceholder": "Python — Shift+Enter للتشغيل",
+    "markdownPlaceholder": "Markdown — Shift+Enter للعرض",
+    "makeText": "تحويل إلى خلية نص",
+    "makeCode": "تحويل إلى خلية شيفرة",
+    "moveUp": "نقل لأعلى",
+    "moveDown": "نقل لأسفل",
+    "deleteCell": "حذف الخلية",
+    "saveShortcut": "حفظ (Ctrl+S)",
+    "save": {
+      "saved": "تم الحفظ",
+      "dirty": "غير محفوظ",
+      "saving": "جارٍ الحفظ…",
+      "error": "فشل الحفظ — أعد المحاولة"
+    },
+    "kernel": {
+      "connecting": "جارٍ الاتصال",
+      "starting": "جارٍ البدء",
+      "idle": "النواة خاملة",
+      "busy": "النواة مشغولة",
+      "restarting": "جارٍ إعادة التشغيل",
+      "disconnected": "جارٍ إعادة الاتصال",
+      "dead": "النواة غير متاحة"
+    },
+    "kernelConnectFailed": "تعذّر الاتصال بالنواة: {error}",
+    "noneOpen": "لا يوجد دفتر ملاحظات مفتوح",
+    "noneOpenHint": "ابدأ دفترًا جديدًا، أو افتح واحدًا من السجل.",
+    "listFailed": "تعذّر عرض ملفاتك",
+    "history": "سجل دفاتر الملاحظات",
+    "refresh": "تحديث",
+    "historyDescription": "تُحفظ في مجلدك الشخصي — وتبقى بعد انتهاء الجلسة.",
+    "loading": "جارٍ التحميل…",
+    "noneYet": "لا توجد دفاتر ملاحظات بعد.",
+    "failed": "لم تنجح العملية",
+    "saveName": "حفظ الاسم",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "rename": "إعادة التسمية",
+    "cellOutput": "مخرجات الخلية"
+  },
+  "auth": {
+    "newHere": "جديد على Datarango؟",
+    "createAnAccount": "إنشاء حساب",
+    "welcomeBack": "مرحبًا بعودتك",
+    "welcomeBackSubtitle": "سجّل الدخول لتكمل من حيث توقفت.",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "signIn": "تسجيل الدخول",
+    "genericError": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+    "fullName": "الاسم الكامل",
+    "fullNamePlaceholder": "Ada Obi",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "you@example.com",
+    "password": "كلمة المرور",
+    "backToSignIn": "العودة إلى تسجيل الدخول",
+    "continueWith": "المتابعة باستخدام {provider}",
+    "or": "أو",
+    "org": {
+      "title": "أنشئ مؤسستك",
+      "subtitle": "جهّز مساحة عمل لتدريب فريقك على عمل حقيقي بالبيانات.",
+      "name": "اسم المؤسسة",
+      "namePlaceholder": "Acme Academy",
+      "workEmail": "البريد الإلكتروني للعمل",
+      "workEmailPlaceholder": "you@company.com",
+      "submit": "إنشاء المؤسسة"
+    },
+    "signup": {
+      "title": "أنشئ حسابك",
+      "subtitle": "ابدأ التعلّم مجانًا — شغّل أول دفتر ملاحظات لك في دقائق.",
+      "submitting": "جارٍ إنشاء الحساب…",
+      "submit": "إنشاء حساب"
+    },
+    "forgot": {
+      "sentTitle": "تحقّق من بريدك الإلكتروني",
+      "sentSubtitle": "إن كان هناك حساب بهذا العنوان، فقد أرسلنا رابطًا لإعادة تعيين كلمة المرور.",
+      "title": "إعادة تعيين كلمة المرور",
+      "subtitle": "أدخل البريد الإلكتروني لحسابك وسنرسل لك رابط إعادة التعيين.",
+      "sending": "جارٍ الإرسال…",
+      "submit": "إرسال الرابط",
+      "remembered": "تذكّرتها؟"
+    },
+    "reset": {
+      "tooShort": "يجب أن تتكون كلمة المرور من {min} أحرف على الأقل.",
+      "mismatch": "كلمتا المرور غير متطابقتين.",
+      "expired": "رابط إعادة التعيين هذا غير صالح أو انتهت صلاحيته.",
+      "invalidTitle": "رابط غير صالح",
+      "invalidSubtitle": "رابط إعادة تعيين كلمة المرور هذا ناقص أو غير صحيح.",
+      "requestNew": "طلب رابط جديد",
+      "doneTitle": "تم تحديث كلمة المرور",
+      "doneSubtitle": "تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.",
+      "title": "تعيين كلمة مرور جديدة",
+      "subtitle": "اختر كلمة مرور قوية لم تستخدمها هنا من قبل.",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "submitting": "جارٍ التحديث…",
+      "submit": "تعيين كلمة المرور"
+    },
+    "mfa": {
+      "badCode": "هذا الرمز غير صحيح أو انتهت صلاحيته.",
+      "title": "المصادقة الثنائية",
+      "expired": "انتهت صلاحية رابط التحقق هذا. ابدأ تسجيل الدخول من جديد.",
+      "subtitle": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة، أو رمز استرداد.",
+      "verifying": "جارٍ التحقق…",
+      "submit": "تحقّق من الرمز"
+    },
+    "verify": {
+      "verifying": {
+        "title": "جارٍ التحقق من بريدك الإلكتروني",
+        "subtitle": "لحظة واحدة بينما نؤكد عنوانك.",
+        "short": "جارٍ التحقق…"
+      },
+      "success": {
+        "title": "تم التحقق من البريد الإلكتروني",
+        "subtitle": "تم تأكيد عنوان بريدك الإلكتروني — أنت جاهز."
+      },
+      "error": {
+        "title": "فشل التحقق",
+        "subtitle": "هذا الرابط غير صالح أو انتهت صلاحيته. يمكنك طلب رابط جديد من حسابك."
+      },
+      "toDashboard": "المتابعة إلى لوحة التحكم"
+    }
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "subtitle": "أدِر ملفك الشخصي وحسابك وأمانك.",
+    "cancel": "إلغاء",
+    "saving": "جارٍ الحفظ…",
+    "saveChanges": "حفظ التغييرات",
+    "tabs": {
+      "profile": "الملف الشخصي",
+      "account": "الحساب",
+      "appearance": "المظهر",
+      "security": "الأمان",
+      "billing": "الفوترة",
+      "notifications": "الإشعارات"
+    },
+    "theme": {
+      "title": "السمة",
+      "body": "خيار النظام يتبع إعداد الوضع الفاتح أو الداكن في جهازك."
+    },
+    "billing": {
+      "title": "الفوترة غير متاحة بعد",
+      "body": "كل شيء على المنصة مجاني بينما يجري بناء الفوترة. لا توجد خطة ولا بطاقة محفوظة ولا شيء لإلغائه."
+    },
+    "toast": {
+      "profileSaved": "تم حفظ الملف الشخصي",
+      "passwordChanged": "تم تغيير كلمة المرور. تم تسجيل الخروج من أجهزتك الأخرى.",
+      "passwordSet": "تم تعيين كلمة المرور",
+      "othersSignedOut": "سيتم تسجيل الخروج من الأجهزة الأخرى خلال 10 دقائق.",
+      "allCaughtUp": "لا جديد لديك",
+      "preferencesSaved": "تم حفظ التفضيلات"
+    },
+    "mfa": {
+      "startFailed": "تعذّر بدء إعداد المصادقة الثنائية.",
+      "title": "المصادقة الثنائية",
+      "onBody": "المصادقة الثنائية مفعّلة. يُطلب رمز من تطبيق المصادقة عند تسجيل الدخول.",
+      "offBody": "أضف خطوة ثانية عند تسجيل الدخول باستخدام تطبيق مصادقة.",
+      "enable": "تفعيل",
+      "disable": "تعطيل",
+      "step1": "1. امسح هذا بتطبيق المصادقة",
+      "qrLabel": "رمز QR لتطبيق المصادقة",
+      "cantScan": "لا يمكنك المسح؟ أدخل هذا المفتاح بدلًا من ذلك:",
+      "step2": "2. أدخل الرمز المكوّن من 6 أرقام الذي يظهر",
+      "confirming": "جارٍ التأكيد…",
+      "confirm": "تأكيد وتفعيل",
+      "codesTitle": "احفظ رموز الاسترداد",
+      "codesBody": "يعمل كل رمز مرة واحدة إذا فقدت جهازك. احفظها في مكان آمن — لن تراها مرة أخرى.",
+      "done": "تم",
+      "disablePrompt": "أدخل رمزًا لإيقاف المصادقة الثنائية",
+      "disabling": "جارٍ التعطيل…",
+      "disableSubmit": "تعطيل المصادقة الثنائية",
+      "badCode": "هذا الرمز غير صحيح أو انتهت صلاحيته."
+    },
+    "password": {
+      "changeTitle": "تغيير كلمة المرور",
+      "setTitle": "تعيين كلمة مرور",
+      "changeBody": "يتم تسجيل الخروج من أجهزتك الأخرى عند تغييرها.",
+      "setBody": "سجّلت الدخول برمز عبر البريد الإلكتروني أو بمزوّد آخر. أضف كلمة مرور لتسجيل الدخول ببريدك الإلكتروني أيضًا.",
+      "current": "كلمة المرور الحالية",
+      "new": "كلمة المرور الجديدة",
+      "tooShort": "{min} أحرف على الأقل.",
+      "confirm": "تأكيد كلمة المرور الجديدة",
+      "mismatch": "كلمتا المرور غير متطابقتين.",
+      "update": "تحديث كلمة المرور",
+      "set": "تعيين كلمة المرور",
+      "hide": "إخفاء كلمة المرور",
+      "show": "إظهار كلمة المرور"
+    },
+    "profile": {
+      "title": "المعلومات الشخصية",
+      "body": "يظهر اسمك على شهاداتك وفي لوحات المتصدرين وللمؤسسات التي تنضم إليها.",
+      "name": "الاسم",
+      "email": "عنوان البريد الإلكتروني",
+      "emailVerified": "بريدك الإلكتروني لتسجيل الدخول. تم التحقق منه.",
+      "emailUnverified": "بريدك الإلكتروني لتسجيل الدخول. لم يتم التحقق منه بعد — راجع الحساب.",
+      "phone": "رقم الهاتف",
+      "location": "الموقع",
+      "locationPlaceholder": "القاهرة، مصر",
+      "bio": "نبذة",
+      "bioPlaceholder": "سطر أو سطران عنك وعمّا تتعلّمه.",
+      "remaining": "{count, plural, zero {لم يتبقَّ أي حرف} one {تبقّى حرف واحد} two {تبقّى حرفان} few {تبقّت # أحرف} many {تبقّى # حرفًا} other {تبقّى # حرف}}"
+    },
+    "email": {
+      "verified": "تم التحقق",
+      "sent": "تم إرسال رسالة التحقق",
+      "resend": "إعادة إرسال رسالة التحقق"
+    },
+    "sessions": {
+      "title": "تسجيل الخروج من الأجهزة الأخرى",
+      "body": "ينهي جلساتك في كل المتصفحات والأجهزة الأخرى. تبقى مسجّلًا هنا.",
+      "submit": "تسجيل خروج الأجهزة الأخرى",
+      "submitting": "جارٍ تسجيل الخروج…",
+      "confirmTitle": "تسجيل الخروج من الأجهزة الأخرى؟",
+      "confirmBody": "سيحتاج كل متصفح وجهاز آخر إلى تسجيل الدخول مجددًا، خلال 10 دقائق تقريبًا. استخدم هذا إذا سجّلت الدخول في مكان لم تعد تثق به."
+    },
+    "prefs": {
+      "title": "ما نرسله إليك",
+      "body": "تُرسَل دائمًا رسائل أمان الحساب (التحقق من تسجيل الدخول، وإعادة تعيين كلمة المرور).",
+      "switch": "{category} عبر {channel}",
+      "general": {
+        "label": "الدورات والشهادات",
+        "detail": "الدورات المسندة والمكتملة والشهادات وقرارات المراجعة ومشكلات الرفع."
+      },
+      "discussions": {
+        "label": "مناقشات الدورات",
+        "detail": "الردود على المواضيع التي تتابعها، والإشارات إليك، والإشراف على مشاركاتك."
+      },
+      "gamification": {
+        "label": "المستويات والشارات",
+        "detail": "عندما ترتقي مستوى أو تحصل على شارة."
+      },
+      "channel": {
+        "email": "البريد الإلكتروني",
+        "inApp": "داخل التطبيق"
+      }
+    },
+    "inbox": {
+      "title": "إشعاراتك",
+      "unread": "{count} غير مقروءة",
+      "markAllRead": "تعليم الكل كمقروء",
+      "emptyTitle": "لا شيء هنا بعد",
+      "emptyBody": "ستعرف هنا بالموافقة على الدورات والشهادات ونتائج المسابقات.",
+      "read": "مقروء",
+      "unreadDot": "غير مقروء",
+      "markRead": "تعليم كمقروء",
+      "mostRecent": "{count, plural, zero {لا إشعارات حديثة.} one {يُعرض أحدث إشعار لديك.} two {يُعرض أحدث إشعارين لديك.} few {تُعرض أحدث # إشعارات لديك.} many {يُعرض أحدث # إشعارًا لديك.} other {يُعرض أحدث # إشعار لديك.}} لا تظهر الإشعارات الأقدم هنا.",
+      "coursePublished": "تم نشر دورتك {title}.",
+      "courseRejected": "تحتاج دورتك {title} إلى تعديلات.",
+      "courseRejectedReason": "تحتاج دورتك {title} إلى تعديلات: {reason}",
+      "courseUnpublished": "{by, select, staff {ألغت Datarango} other {ألغت مؤسستك}} نشر دورتك {title}.",
+      "courseUnpublishedReason": "{by, select, staff {ألغت Datarango} other {ألغت مؤسستك}} نشر دورتك {title}: {reason}",
+      "courseCompleted": "أنهيت دورة — أحسنت.",
+      "courseAssigned": "أُسندت إليك دورة.",
+      "certificate": "صدرت شهادة لـ {course}.",
+      "aCompletedCourse": "دورة مكتملة",
+      "mediaFailed": "تعذّرت معالجة ملف مرفوع.",
+      "mediaFailedReason": "تعذّرت معالجة ملف مرفوع: {error}",
+      "levelUp": "لقد ارتقيت مستوى.",
+      "levelUpTo": "وصلت إلى المستوى {level}.",
+      "aNewBadge": "شارة جديدة",
+      "badgeEarned": "حصلت على شارة: {name}.",
+      "badgeEarnedDescription": "حصلت على شارة: {name} — {description}"
+    }
+  },
+  "notifications": {
+    "markAllRead": "تعليم الكل كمقروء",
+    "loading": "جارٍ التحميل…",
+    "older": "إشعارات أقدم",
+    "unread": "غير مقروء",
+    "read": "مقروء",
+    "priority": {
+      "urgent": "عاجل",
+      "high": "مهم"
+    },
+    "bell": {
+      "label": "{count, plural, =0 {الإشعارات، لا شيء غير مقروء} zero {الإشعارات، لا شيء غير مقروء} one {الإشعارات، واحد غير مقروء} two {الإشعارات، اثنان غير مقروءين} few {الإشعارات، # غير مقروءة} many {الإشعارات، # غير مقروء} other {الإشعارات، # غير مقروء}}",
+      "title": "الإشعارات",
+      "empty": "لا شيء بعد. تظهر هنا الدورات المكتملة والمسندة والشهادات."
+    },
+    "page": {
+      "title": "الإشعارات",
+      "subtitle": "الموافقة على الدورات والشهادات والمستويات والشارات.",
+      "tabs": {
+        "all": "الكل",
+        "unread": "غير المقروءة",
+        "read": "المقروءة"
+      },
+      "empty": {
+        "unread": "لا جديد لديك",
+        "read": "لم تقرأ شيئًا بعد",
+        "all": "لا شيء هنا بعد",
+        "unreadHint": "لا توجد إشعارات غير مقروءة.",
+        "hint": "ستعرف هنا بالموافقة على الدورات والشهادات والمستويات والشارات."
+      },
+      "noneLoaded": "لا شيء فيما تم تحميله. حمّل الإشعارات الأقدم لرؤية المزيد.",
+      "loadOlder": "تحميل الإشعارات الأقدم",
+      "markOneRead": "تعليم «{title}» كمقروء",
+      "markRead": "تعليم كمقروء"
+    },
+    "category": {
+      "security": "الأمان",
+      "system": "النظام",
+      "billing": "الفوترة",
+      "general": "التعلّم",
+      "grading": "التقييم",
+      "gamification": "الإنجازات",
+      "discussions": "المناقشات",
+      "marketing": "الأخبار"
+    },
+    "courseCompleted": {
+      "title": "اكتملت الدورة",
+      "body": "أنهيت كل الوحدات. شهادتك جاهزة."
+    },
+    "courseAssigned": {
+      "title": "أُسندت إليك دورة",
+      "body": "أضافت مؤسستك هذه الدورة إلى تعلّمك."
+    },
+    "certificate": {
+      "title": "صدرت الشهادة",
+      "body": "شهادتك لـ {course} جاهزة."
+    },
+    "courseRejected": {
+      "title": "تحتاج دورتك إلى تعديلات"
+    },
+    "coursePublished": {
+      "title": "دورتك منشورة الآن",
+      "body": "اجتازت {title} المراجعة وأصبحت منشورة.",
+      "bodyUntitled": "اجتازت المراجعة."
+    },
+    "courseUnpublished": {
+      "title": "{by, select, staff {ألغت Datarango} other {ألغت مؤسستك}} نشر {title}",
+      "titleUntitled": "{by, select, staff {ألغت Datarango} other {ألغت مؤسستك}} نشر دورتك"
+    },
+    "mediaFailed": "تعذّرت معالجة ملف مرفوع",
+    "levelUp": {
+      "title": "لقد ارتقيت مستوى",
+      "titleTo": "وصلت إلى المستوى {level}",
+      "body": "واصل التعلّم لفتح المستوى التالي."
+    },
+    "broadcast": "رسالة من Datarango",
+    "badge": {
+      "title": "حصلت على شارة",
+      "titleNamed": "حصلت على شارة: {name}"
+    },
+    "fallback": "إشعار جديد",
+    "forum": {
+      "yourCourse": "دورتك",
+      "someone": "شخص ما",
+      "reason": "السبب: {reason}",
+      "reply": "ردّ {actor} في «{where}»",
+      "mention": "أشار إليك {actor} في «{where}»",
+      "thread": "موضوع جديد في {course}: {thread}",
+      "untitled": "بلا عنوان",
+      "theDiscussion": "مناقشة {course}",
+      "yourPostIn": "مشاركتك في «{thread}»",
+      "yourPost": "مشاركتك",
+      "override": "ألغى الفريق قرار إشراف في {course}",
+      "moderated": {
+        "hide": "أخفى أحد المشرفين {what}",
+        "remove": "حذف أحد المشرفين {what}",
+        "lock": "أقفل أحد المشرفين {what}",
+        "unhide": "أعاد أحد المشرفين {what}",
+        "restore": "أعاد أحد المشرفين {what}",
+        "unlock": "فتح أحد المشرفين {what}",
+        "pin": "ثبّت أحد المشرفين {what}",
+        "unpin": "ألغى أحد المشرفين تثبيت {what}",
+        "kick": "أوقفك أحد المشرفين عن النشر في {what}",
+        "ban": "حظرك أحد المشرفين من النشر في {what}",
+        "lift": "رفع أحد المشرفين القيد عنك في {what}",
+        "other": "أشرف أحد المشرفين على {what}"
+      }
+    },
+    "push": {
+      "label": "الإشعارات الفورية على هذا الجهاز",
+      "unsupported": "هذا المتصفح لا يدعم الإشعارات الفورية.",
+      "unconfigured": "الإشعارات الفورية غير مُعدّة على هذا الخادم بعد.",
+      "denied": "الإشعارات محظورة لهذا الموقع. اسمح بها من إعدادات الموقع في متصفحك.",
+      "off": "تلقَّ الإشعارات على هذا الجهاز حتى عندما لا يكون Datarango مفتوحًا.",
+      "on": "يتلقى هذا الجهاز الإشعارات الفورية. تُضبط الأجهزة الأخرى بشكل منفصل.",
+      "enableFailed": "تعذّر تفعيل الإشعارات الفورية في هذا المتصفح.",
+      "disableFailed": "تعذّر إيقاف الإشعارات الفورية. حاول مرة أخرى."
+    }
+  },
+  "legal": {
+    "eyebrow": "قانوني",
+    "updated": "آخر تحديث: {date}"
+  },
+  "privacy": {
+    "title": "سياسة الخصوصية",
+    "description": "كيف تجمع Datarango معلوماتك الشخصية وتستخدمها وتحميها.",
+    "intro": "تصف هذه السياسة ما تجمعه Datarango، ولماذا، والخيارات المتاحة لك. باختصار: نجمع ما يحتاجه المنتج ليعمل، ولا نبيعه أبدًا، وسجل تعلّمك ملك لك.",
+    "sections": {
+      "s1": {
+        "heading": "المعلومات التي نجمعها",
+        "p1": "معلومات الحساب: اسمك وبريدك الإلكتروني وكلمة المرور عند التسجيل، واختياريًا رقم هاتف وتفاصيل الملف الشخصي. إذا سجّلت الدخول باستخدام Google أو GitHub، نتلقى الاسم والبريد الإلكتروني اللذين يشاركهما هذان المزوّدان.",
+        "p2": "نشاط التعلّم: الدورات التي تسجّل فيها، والتقدّم في الدروس، ومحاولات الاختبارات ودرجاتها، ودفاتر الملاحظات التي تنشئها، ومشاركات المسابقات، والرموز التي تكسبها أو تستبدلها. هذا جوهر الخدمة — وبه يعمل التقدّم والشهادات والمكافآت.",
+        "p3": "بيانات المؤسسة: إذا انضممت إلى مؤسسة (شركة أو مدرسة)، يمكن لمسؤوليها رؤية عضويتك ودورك وتقدّمك في الدورات التي أسندوها إليك. ولا يمكنهم أبدًا فتح دفاتر ملاحظاتك الشخصية أو رؤية نشاطك في سياقك الشخصي.",
+        "p4": "معلومات الدفع: تتم معالجة المدفوعات عبر مزوّدي الدفع لدينا. نحتفظ بسجلات معاملاتك، لكن لا نحتفظ أبدًا بتفاصيل بطاقتك كاملة."
+      },
+      "s2": {
+        "heading": "كيف نستخدم معلوماتك",
+        "p1": "لتشغيل المنصة: تقديم الدورات، وتشغيل دفاتر الملاحظات، وتقييم المسابقات، وإصدار الشهادات، وإضافة رموز المكافآت، وإعداد تقارير التقدّم التي تعتمد عليها المؤسسات.",
+        "p2": "للتواصل معك: رسائل البريد الإلكتروني الخدمية (التحقق، وإعادة تعيين كلمة المرور، ونتائج التقييم، والفواتير)، وبموافقتك، تحديثات المنتج. يمكنك تغيير تفضيلات الإشعارات في أي وقت من الإعدادات.",
+        "p3": "للحفاظ على أمان المنصة: اكتشاف إساءة الاستخدام، وتطبيق الحصص وقواعد البيئة المعزولة، وحماية بيانات المستخدمين الآخرين."
+      },
+      "s3": {
+        "heading": "ما لا نفعله أبدًا",
+        "p1": "لا نبيع معلوماتك الشخصية. ولا نشاركها مع أطراف ثالثة لأغراض تسويقهم. ولا تُستخدم شيفرة المتعلّمين ومحتوى دفاتر ملاحظاتهم في أي شيء سوى تشغيل عملك وتقييمه."
+      },
+      "s4": {
+        "heading": "الاحتفاظ بالبيانات وحذفها",
+        "p1": "يمكنك طلب حذف حسابك في أي وقت من الإعدادات أو بالتواصل مع الدعم. يؤدي الحذف إلى إخفاء هوية معلوماتك الشخصية مع الإبقاء على السجلات المجمّعة التي يلزم المنصة الحفاظ على اتساقها (مثل السجلات المالية ونتائج المسابقات)، والتي تُحفظ دون أي ارتباط بهويتك."
+      },
+      "s5": {
+        "heading": "الأمان",
+        "p1": "تُشفَّر البيانات أثناء النقل وأثناء التخزين. والوصول إلى أنظمة الإنتاج مقيّد ومسجّل وخاضع للتدقيق. وتعمل شيفرة المتعلّمين في بيئات معزولة لا يمكنها الوصول إلى بيانات المستخدمين الآخرين."
+      },
+      "s6": {
+        "heading": "حقوقك",
+        "p1": "وفقًا لقانون حماية البيانات النيجيري (NDPA)، وحيثما ينطبق، اللائحة العامة لحماية البيانات (GDPR)، يمكنك طلب الوصول إلى معلوماتك الشخصية أو تصحيحها أو حذفها، ويمكنك الاعتراض على بعض المعالجة أو تقييدها. راسل privacy@datarango.com لممارسة هذه الحقوق."
+      },
+      "s7": {
+        "heading": "التواصل",
+        "p1": "للأسئلة حول هذه السياسة أو بياناتك: privacy@datarango.com. سنحدّث هذه السياسة مع تطوّر المنتج ونذكر تاريخ آخر مراجعة أعلاه."
+      }
+    }
+  },
+  "terms": {
+    "title": "شروط الاستخدام",
+    "description": "الشروط التي تحكم استخدامك لـ Datarango.",
+    "intro": "تحكم هذه الشروط استخدامك لـ Datarango — منصة التعلّم ودفاتر الملاحظات والمسابقات والمحفظة ولوحة تحكم المؤسسة. بإنشاء حساب فإنك توافق عليها.",
+    "sections": {
+      "s1": {
+        "heading": "حسابك",
+        "p1": "يجب أن تقدّم معلومات صحيحة عند إنشاء حساب وأن تحافظ على أمان بيانات الدخول. أنت مسؤول عن النشاط في حسابك. شخص واحد، حساب واحد — ستُغلق الحسابات التي تُنشأ لجمع رموز المكافآت."
+      },
+      "s2": {
+        "heading": "الاستخدام المقبول",
+        "p1": "تشغّل دفاتر الملاحظات شيفرة حقيقية، ونمنحك حرية حقيقية — ضمن حدود. لا يجوز لك استخدام موارد الحوسبة لأي شيء سوى التعلّم والمسابقات (لا تعدين، ولا مهاجمة أنظمة أخرى، ولا محاولة الخروج من البيئة المعزولة)، ولا استخراج محتوى المنصة أو إعادة توزيعه، ولا التدخل في عمل المستخدمين الآخرين."
+      },
+      "s3": {
+        "heading": "الدورات والمشتريات والرموز",
+        "p1": "يمكن الوصول إلى المحتوى المميّز عبر اشتراك فردي، أو شراء دورة معيّنة لمرة واحدة، أو استبدال الرموز. يمنحك الشراء لمرة واحدة ترخيصًا شخصيًا غير قابل للتحويل لتلك الدورة بالإصدار الذي اشتريته، ويبقى ساريًا بعد انتهاء أي اشتراك. ويستمر الوصول عبر الاشتراك طالما الاشتراك فعّال.",
+        "p2": "الرموز مكافأة داخل المنصة بلا قيمة نقدية؛ تُكتسب عبر نشاط التعلّم وتُستبدل بالدورات والمزايا، لكن لا يمكن تحويلها بين المستخدمين أو استبدالها بالمال. تتضمن قواعد المكافآت حدودًا لمنع إساءة الاستخدام، ويجوز لنا إلغاء الأرصدة التي تم الحصول عليها بطريقة مسيئة.",
+        "p3": "تبقى الدورات التي سجّلت فيها عبر مؤسسة متاحة لك حتى لو انتهى حساب تلك المؤسسة."
+      },
+      "s4": {
+        "heading": "المسابقات",
+        "p1": "تحدد كل مسابقة قواعدها الخاصة — حدود المشاركات، وسياسات الفرق، واستخدام البيانات. تؤدي مخالفة قواعد المسابقة (مشاركة الحلول سرًا، أو الحسابات المتعددة، أو استكشاف مجموعة الاختبار) إلى الإزالة من لوحة المتصدرين وقد تؤدي إلى إغلاق الحساب."
+      },
+      "s5": {
+        "heading": "محتواك",
+        "p1": "تحتفظ بملكية الشيفرة ودفاتر الملاحظات ومجموعات البيانات التي ترفعها. وتمنح Datarango الترخيص اللازم لتخزينها وتشغيلها وتقييمها وعرضها في إطار تشغيل الخدمة. وتُشارَك مجموعات البيانات التي تنشرها علنًا بموجب الترخيص الذي تختاره عند النشر."
+      },
+      "s6": {
+        "heading": "صنّاع المحتوى",
+        "p1": "يضمن صنّاع المحتوى الذين ينشرون دورات أو اختبارات أو تمارين أنهم يملكون حقوق محتواهم، ويمنحون Datarango ترخيص توزيعه على المتعلّمين المسجّلين. وترد شروط مدفوعات صنّاع المحتوى ومشاركة الإيرادات في اتفاقية صانع المحتوى المنفصلة."
+      },
+      "s7": {
+        "heading": "المؤسسات",
+        "p1": "تُحتسب اشتراكات المؤسسات لكل مقعد مرخّص في كل دورة فوترة. تشغل كل عضوية نشطة مقعدًا؛ ويُحتسب الأعضاء المضافون في منتصف الدورة بشكل تناسبي، وتصبح المقاعد التي تتحرر بإزالة عضو متاحة فورًا، ويسري تخفيض عدد المقاعد المرخّصة عند التجديد التالي. ويتحمل مالكو المؤسسة هذه الرسوم.",
+        "p2": "تؤدي الفواتير المتأخرة إلى تعليق ميزات المؤسسة بعد فترة المطالبة؛ ولا يُلغى أبدًا وصول الأعضاء الشخصي إلى الدورات التي سجّلوا فيها بالفعل."
+      },
+      "s8": {
+        "heading": "إخلاء المسؤولية وحدودها",
+        "p1": "تُقدَّم الخدمة كما هي. نعمل بجد على إتاحتها لكننا لا نضمن وصولًا دون انقطاع — فلجلسات دفاتر الملاحظات على وجه الخصوص حدود للخمول والمدة، وقد تُفقد الحالة غير المحفوظة خارج تخزينك الدائم. وإلى أقصى حد يسمح به القانون، تقتصر مسؤولية Datarango على المبالغ التي دفعتها لنا خلال الاثني عشر شهرًا السابقة للمطالبة."
+      },
+      "s9": {
+        "heading": "التغييرات والإنهاء",
+        "p1": "يجوز لنا تحديث هذه الشروط مع تطوّر المنتج؛ وسيُعلن عن التغييرات الجوهرية مسبقًا. يمكنك إغلاق حسابك في أي وقت. ويجوز لنا تعليق الحسابات التي تخالف هذه الشروط، مع الإشعار حيثما أمكن.",
+        "p2": "للأسئلة حول هذه الشروط: legal@datarango.com."
+      }
+    }
+  },
+  "home": {
+    "proof": {
+      "notebooks": "دفاتر Jupyter مباشرة في المتصفح",
+      "graded": "تمارين مُقيَّمة في كل وحدة",
+      "competitions": "مسابقات على بيانات حقيقية",
+      "tokens": "رموز مقابل التعلّم، تُنفق على الدورات"
+    },
+    "overlay": {
+      "ready": "جاهز",
+      "exerciseHeading": "الوحدة 3 · تمرين مُقيَّم",
+      "check1": "يحمّل مجموعة البيانات",
+      "check2": "يعالج القيم المفقودة",
+      "check3": "يتفوّق على خط الأساس",
+      "passed": "نجحت: فُتحت الوحدة",
+      "leaderboard": "لوحة الصدارة",
+      "you": "أنت",
+      "streak": "{days, plural, zero {سلسلة # يوم} one {سلسلة يوم واحد} two {سلسلة يومين} few {سلسلة # أيام} many {سلسلة # يومًا} other {سلسلة # يوم}}",
+      "quizPassed": "نجحت في الاختبار: أُضيفت الرموز إلى محفظتك.",
+      "spend": "أنفقها على أي دورة مسعّرة بالرموز"
+    },
+    "propositions": {
+      "title": "لماذا يختار المتعلّمون Datarango",
+      "lede": "مصمَّمة لمن يتعلّمون بالممارسة: الممارسة هي الدورة، وكل ما عداها يدعمها.",
+      "doing": {
+        "eyebrow": "تعلّم بالممارسة",
+        "title": "كل درس ينتهي بشيفرة حقيقية",
+        "body": "تُفتح الدروس مباشرة في دفتر Jupyter حيّ مع مجموعة البيانات مركّبة مسبقًا. لا تثبيت ولا إعداد، ويُحفظ عملك حيث توقفت.",
+        "point1": "Python وpandas في المتصفح",
+        "point2": "مجموعات بيانات مستضافة ومُرقّمة الإصدارات",
+        "point3": "جلسات تُستأنف من حيث توقفت",
+        "cta": "كيف تعمل الدورات"
+      },
+      "proof": {
+        "eyebrow": "إثبات، لا وقت مشاهدة",
+        "title": "مهارات تُظهرها، لا تكتفي بقولها",
+        "body": "تنتهي كل وحدة بتمرين مُقيَّم يجب أن تنجح فيه لتتقدّم. أكمل دورة واحصل على شهادة يمكن لأي شخص التحقق منها عبر الإنترنت.",
+        "point1": "تقييم تلقائي في ثوانٍ",
+        "point2": "شهادات بصفحة تحقق عامة",
+        "point3": "المتطلبات المسبقة واضحة منذ البداية",
+        "cta": "اطّلع على ما يُقيَّم"
+      },
+      "real": {
+        "eyebrow": "مشكلات حقيقية",
+        "title": "نافس على بيانات مهمّة",
+        "body": "قيّم نماذجك على مجموعات بيانات حقيقية في مواجهة الجميع، وشاهد لوحة الصدارة تتحرك، وتعلّم مما يفعله المتصدّرون بشكل مختلف.",
+        "point1": "لوحتا صدارة عامة وخاصة",
+        "point2": "جوائز للمراكز الأولى",
+        "point3": "مسابقات خاصة لمؤسستك",
+        "cta": "اطّلع على المسابقات"
+      },
+      "earn": {
+        "eyebrow": "تعلّم يعود عليك بالنفع",
+        "title": "اكسب وأنت تتعلّم",
+        "body": "النجاح في الاختبارات والحفاظ على السلاسل والفوز بمراكز في المسابقات يضيف رموزًا إلى محفظتك. أنفقها على الدورات: تقدّم لا يُشترى، ولا حاجة لشرائه.",
+        "point1": "رموز مقابل الاختبارات والسلاسل",
+        "point2": "مكافآت على مراكز المسابقات",
+        "point3": "لا حاجة إلى بطاقة للبدء",
+        "cta": "كيف تعمل الرموز"
+      }
+    },
+    "teams": {
+      "eyebrow": "للفرق والمدارس",
+      "title": "درّب فريقك بجدية",
+      "body": "أضِف مؤسستك، وأسند الدورات، وشاهد تقدّمًا حقيقيًا. يحتفظ أفرادك بكل ما يكسبونه، حتى لو غادروا.",
+      "point1": "ادعُ الأشخاص واحدًا تلو الآخر أو عبر ملف CSV، مع الأدوار",
+      "point2": "أسند الدورات إلى الأعضاء أو المجموعات",
+      "point3": "تابع تقدّم كل عضو من لوحة تحكم واحدة",
+      "point4": "سعر ثابت لكل مقعد: إسناد مزيد من الدورات لا يغيّر الفاتورة",
+      "cta": "Datarango للفرق",
+      "demo": "احجز عرضًا توضيحيًا"
+    },
+    "instructors": {
+      "title": "تعلّم من الممارسين",
+      "lede": "أشخاص يمارسون هذا العمل ويعلّمونه.",
+      "courses": "{count, plural, zero {لا دورات} one {دورة واحدة} two {دورتان} few {# دورات} many {# دورة} other {# دورة}}"
+    },
+    "testimonials": "ماذا يقول المتعلّمون",
+    "finalCta": {
+      "title": "دفترك الأول على بُعد نقرة",
+      "body": "انضم مجانًا، وافتح دورة، وشغّل شيفرة حقيقية خلال دقائق.",
+      "join": "انضم مجانًا",
+      "teams": "للفرق والمدارس",
+      "certificate": "تم الحصول على الشهادة"
+    },
+    "hero": {
+      "pillCourses": "{count, plural, zero {لا دورات بعد، والانضمام مجاني} one {دورة واحدة لتبدأ اليوم، والانضمام مجاني} two {دورتان لتبدأ اليوم، والانضمام مجاني} few {# دورات لتبدأ اليوم، والانضمام مجاني} many {# دورة لتبدأ اليوم، والانضمام مجاني} other {# دورة لتبدأ اليوم، والانضمام مجاني}}",
+      "pillFree": "الانضمام مجاني، دون بطاقة",
+      "headline": "تعلّم مهارات البيانات<br></br>بممارسة العمل نفسه.",
+      "subhead": "دورات بتمارين مُقيَّمة في الدفاتر، ومجموعات بيانات مستضافة، ومسابقات مباشرة. حساب واحد لك، ولوحة تحكم واحدة لفريقك.",
+      "cta": "ابدأ التعلّم مجانًا",
+      "teams": "Datarango للفرق"
+    },
+    "pricing": {
+      "title": "ابدأ مجانًا، وادفع حين يفيدك ذلك",
+      "lede": "مجاني للأفراد، وPro للكتالوج كاملًا، وبالمقعد للفرق."
+    }
+  },
+  "photos": {
+    "campus": "طالبة مبتسمة تحمل حقيبة ظهر وملاحظات أمام مبنى جامعي",
+    "laptop": "امرأة ذات ضفائر طويلة تعمل على حاسوب محمول قرب نافذة",
+    "analyst": "امرأة تحمل جهازًا لوحيًا في ممر بجوار غرفة خوادم",
+    "professional": "امرأة مبتسمة خلف حاسوبها المحمول تحيط بها النباتات",
+    "graduate": "خريجة بثوب وقبعة التخرج تبتسم ملتفتة",
+    "coding": "مطوّر يضع سماعات رأس ويكتب شيفرة على مكتب",
+    "studying": "امرأة تراجع ملاحظاتها على مكتب مع حاسوب محمول",
+    "earning": "امرأة مبتسمة على مكتبها مع حاسوب محمول ودفتر مفتوح",
+    "team": "فريق مجتمع حول طاولة يعمل على مخططات",
+    "lecture": "طلاب يتحدثون على مقاعدهم في قاعة محاضرات",
+    "training": "فريق حول طاولة اجتماعات طويلة، لكل منهم حاسوب محمول",
+    "colleagues": "زميلان ينظران معًا إلى حاسوب محمول",
+    "pair": "صديقان منحنيان على شاشة حاسوب محمول",
+    "monitor": "رجل يضع سماعات حول عنقه ويعمل أمام شاشة"
+  },
+  "marketingNav": {
+    "home": "الصفحة الرئيسية لـ Datarango",
+    "main": "الرئيسية",
+    "explore": {
+      "title": "استكشف",
+      "learn": "تعلّم",
+      "practice": "تدرّب",
+      "courses": {
+        "label": "الدورات",
+        "description": "مسارات منظَّمة بتمارين مُقيَّمة في الدفاتر"
+      },
+      "quizzes": {
+        "label": "الاختبارات",
+        "description": "اختبارات من عشر دقائق تكسبك رموزًا"
+      },
+      "datasets": {
+        "label": "مجموعات البيانات",
+        "description": "بيانات مُرقّمة الإصدارات تُركَّب في دفترك"
+      },
+      "competitions": {
+        "label": "المسابقات",
+        "description": "قيّم نماذجك في مواجهة نماذج الجميع"
+      }
+    },
+    "forTeams": "للفرق",
+    "forCreators": "للمنشئين",
+    "pricing": "الأسعار",
+    "newToData": "جديد في عالم البيانات؟",
+    "newToDataBody": "ابدأ اليوم بدورة مجانية ودفترك الأول.",
+    "startFree": "ابدأ مجانًا",
+    "certificatesChecked": "يمكن التحقق من كل شهادة عبر الإنترنت",
+    "about": "عن Datarango",
+    "logIn": "تسجيل الدخول",
+    "signUp": "إنشاء حساب",
+    "closeMenu": "إغلاق القائمة",
+    "openMenu": "فتح القائمة"
+  },
+  "footer": {
+    "tagline": "تعلّم تحليل البيانات والذكاء الاصطناعي وتعلّم الآلة بالممارسة — دورات ودفاتر ومجموعات بيانات ومسابقات في مكان واحد.",
+    "headings": {
+      "product": "المنتج",
+      "organizations": "للمؤسسات",
+      "company": "الشركة",
+      "legal": "قانوني"
+    },
+    "links": {
+      "courses": "الدورات",
+      "quizzes": "الاختبارات",
+      "datasets": "مجموعات البيانات",
+      "competitions": "المسابقات",
+      "pricing": "الأسعار",
+      "teams": "الفرق والمدارس",
+      "creators": "للمنشئين",
+      "demo": "احجز عرضًا توضيحيًا",
+      "createOrg": "أنشئ مؤسسة",
+      "about": "من نحن",
+      "blog": "المدونة",
+      "careers": "الوظائف",
+      "contact": "اتصل بنا",
+      "privacy": "سياسة الخصوصية",
+      "terms": "شروط الاستخدام"
+    },
+    "copyright": "© {year} Datarango. جميع الحقوق محفوظة.",
+    "madeFor": "صُنعت للبُناة، في كل مكان."
+  },
+  "cookies": {
+    "open": "فتح تفضيلات ملفات تعريف الارتباط",
+    "title": "تفضيلات ملفات تعريف الارتباط",
+    "description": "اختر ملفات تعريف الارتباط الاختيارية التي تسمح بها.",
+    "essential": {
+      "label": "أساسية",
+      "description": "ضرورية لعمل الموقع بأمان."
+    },
+    "functional": {
+      "label": "وظيفية",
+      "description": "تتذكر التفضيلات وتحسّن الميزات."
+    },
+    "analytics": {
+      "label": "تحليلية",
+      "description": "تساعدنا على فهم كيفية استخدام الموقع."
+    },
+    "marketing": {
+      "label": "تسويقية",
+      "description": "تُستخدم لعرض تسويق ملائم."
+    },
+    "rejectAll": "رفض الكل",
+    "acceptAll": "قبول الكل",
+    "save": "حفظ"
+  },
+  "joinBand": {
+    "title": "ابدأ التعلّم بالممارسة، مجانًا",
+    "body": "انضم مجانًا، وافتح دورة، وشغّل شيفرة حقيقية خلال دقائق.",
+    "join": "انضم مجانًا",
+    "teams": "للفرق والمدارس",
+    "startFree": "ابدأ مجانًا",
+    "member": "عضو بالفعل؟ افتحه"
+  },
+  "pricing": {
+    "plans": {
+      "individuals": {
+        "name": "الأفراد",
+        "price": "مجاني",
+        "period": "للبدء، دون بطاقة",
+        "description": "ابقَ على الخطة المجانية ما شئت. وحين تريد الكتالوج المميز، اختر الطريق الذي يناسبك: اشترك، أو اشترِ دورة واحدة، أو أنفق الرموز التي كسبتها.",
+        "cta": "ابدأ مجانًا",
+        "features": {
+          "f1": "الخطة المجانية: الدورات المميّزة بأنها مجانية، والاختبارات القياسية، والمسابقات العامة",
+          "f2": "دفاتر Jupyter في المتصفح، مع رصيد شهري من الساعات",
+          "f3": "اشترك للوصول غير المحدود إلى كل الدورات المميزة",
+          "f4": "أو اشترِ دورة واحدة مباشرة، دون اشتراك",
+          "f5": "أو استبدل الرموز المكتسبة من الاختبارات والسلاسل والمسابقات",
+          "f6": "شهادات قابلة للتحقق عند الإكمال"
+        }
+      },
+      "teams": {
+        "name": "الفرق والمدارس",
+        "price": "لكل مقعد",
+        "period": "لكل عضو، شهريًا",
+        "description": "اشتراك واحد، ومقعد واحد لكل عضو نشط. يحصل الأعضاء أصحاب المقاعد على الكتالوج كاملًا. إسناد الدورات وسيلة لتوجيههم، لا لمحاسبتك.",
+        "cta": "أنشئ مؤسسة",
+        "features": {
+          "f1": "كل ما يحصل عليه الأفراد، لكل عضو صاحب مقعد",
+          "f2": "لوحة تحكم المؤسسة: الدعوات والأدوار والإسناد وتقارير التقدّم",
+          "f3": "مسابقات خاصة لمؤسستك",
+          "f4": "أضِف أشخاصًا في منتصف الدورة؛ تُحتسب المقاعد الجديدة بالتناسب",
+          "f5": "أزِل شخصًا فيتحرّر مقعده فورًا",
+          "f6": "يحتفظ الأعضاء بشهاداتهم ومحافظهم دائمًا"
+        }
+      },
+      "enterprise": {
+        "name": "الشركات والمؤسسات",
+        "price": "مخصّص",
+        "period": "لنتحدّث",
+        "description": "تنشر Datarango في شركة أو جامعة أو شبكة مدارس؟ سنصوغ العقد بما يناسبك.",
+        "cta": "احجز عرضًا توضيحيًا",
+        "features": {
+          "f1": "تسجيل دخول موحّد للمؤسسة (Entra ID وGoogle Workspace) وسياسة MFA",
+          "f2": "أدوار مخصّصة من كتالوج الصلاحيات",
+          "f3": "سعر المقعد ودورة الفوترة وشروط الفواتير بالتفاوض",
+          "f4": "مكافآت رموز تموّلها المؤسسة لأعضائك",
+          "f5": "دعم وإعداد ذو أولوية"
+        }
+      }
+    },
+    "footnote": "يحدّد منشئو الدورات أسعارها. ويمكن استبدال الرموز المكتسبة من الاختبارات والسلاسل والمسابقات بأي دورة مسعّرة بالرموز، سواء كنت مشتركًا أم لا.",
+    "faqTitle": "الأسئلة الشائعة",
+    "faqLede": "لديك سؤال آخر؟",
+    "talkToUs": "تحدّث إلينا.",
+    "faq": {
+      "q1": {
+        "question": "ما هي Datarango؟",
+        "answer": "Datarango منصة لتعلّم تحليل البيانات والذكاء الاصطناعي وتعلّم الآلة — دورات منظَّمة بتمارين مُقيَّمة، ودفاتر Jupyter حقيقية في المتصفح، ومجموعات بيانات مستضافة، ومسابقات مباشرة بلوحات صدارة."
+      },
+      "q2": {
+        "question": "هل توجد خطة مجانية؟",
+        "answer": "نعم، ويمكنك البقاء عليها إلى ما لا نهاية. تشمل الدورات المميّزة بأنها مجانية، والاختبارات القياسية، والمسابقات العامة، ورصيدًا شهريًا من ساعات الدفاتر. أما الدورات المميزة فتحتاج إلى واحد من ثلاثة: اشتراك، أو شراء الدورة مرة واحدة، أو رموز كسبتها على المنصة."
+      },
+      "q3": {
+        "question": "هل أشترك أم أشتري دورة واحدة فقط؟",
+        "answer": "اشترك إن كنت تتوقع دراسة عدة دورات — فهو يفتح الكتالوج المميز كاملًا بسعر شهري ثابت. واشترِ دورة واحدة إن كنت تبحث عن شيء محدد؛ تبقى لك سواء اشتركت يومًا أم لا. والرموز طريق ثالث لا يكلّف مالًا إطلاقًا: اكسبها بالنجاح في الاختبارات والحفاظ على السلاسل والفوز بمراكز في المسابقات، ثم استبدلها بدورات مسعّرة بالرموز."
+      },
+      "q4": {
+        "question": "كيف تعمل الرموز؟",
+        "answer": "نشاط التعلّم — النجاح في الاختبارات، والحفاظ على السلاسل، والفوز بمراكز في المسابقات — يضيف رموزًا إلى محفظتك بمعدلات يحدّدها منشئو الدورات والمنصة. تُستبدل الرموز بدورات ومزايا داخل Datarango؛ وهي ليست عملة مشفّرة ولا يمكن صرفها نقدًا."
+      },
+      "q5": {
+        "question": "كيف تعمل الفوترة للمؤسسات؟",
+        "answer": "اشتراك شهري لكل مقعد. ترخّص عددًا من المقاعد ويشغل كل عضو نشط واحدًا منها. للأعضاء أصحاب المقاعد وصول غير محدود إلى الكتالوج، لذا فإسناد دورة وسيلة لتوجيه تعلّمهم ومتابعته — ولا يزيد الفاتورة أبدًا. تُحتسب إضافة الأشخاص في منتصف الدورة بالتناسب؛ وإزالة شخص تحرّر مقعده فورًا، ويسري تخفيض عدد المقاعد عند التجديد التالي."
+      },
+      "q6": {
+        "question": "ماذا يحدث إذا توقفت مؤسستنا عن الدفع؟",
+        "answer": "تتجمّد ميزات المؤسسة — الإسنادات الجديدة والدعوات ولوحات التحكم — لكن يحتفظ الأعضاء بوصول شخصي إلى الدورات التي سبق أن سجّلوا فيها. يبقى سجل تعلّمهم وشهاداتهم ومحفظتهم ملكًا لهم دائمًا، واستئناف الاشتراك يعيد كل شيء كما كان."
+      },
+      "q7": {
+        "question": "هل أحتاج إلى خبرة في البرمجة؟",
+        "answer": "لا. تمتد الدورات من المبتدئ تمامًا إلى المستوى المتقدم. تذكر كل دورة متطلباتها المسبقة منذ البداية، وتأتي تمارين الدفاتر مع شيفرة قالبية حتى لا تبدأ أبدًا من ملف فارغ."
+      },
+      "q8": {
+        "question": "هل يمكنني الحصول على شهادة؟",
+        "answer": "إكمال دورة — كل الدروس وكل تمرين نهاية وحدة — يُصدر شهادة برابط تحقق عام يمكنك وضعه في سيرتك الذاتية أو على LinkedIn."
+      },
+      "q9": {
+        "question": "كيف أدرّس على Datarango؟",
+        "answer": "نرحّب بالمنشئين الخارجيين. تُعدّ الدورات والاختبارات وتمارين الدفاتر في Datarango Studio، وتقدّمها للمراجعة، وتحدّد أسعارك ومكافآت الرموز لكل تمرين."
+      }
+    },
+    "hero": {
+      "eyebrow": "الأسعار",
+      "lede": "خطة مجانية لا تنتهي، ثم الخيار لك: اشترك لكل شيء، أو اشترِ دورة واحدة، أو أنفق الرموز التي كسبتها. تدفع المؤسسات سعرًا شهريًا ثابتًا لكل مقعد، ويحصل كل عضو صاحب مقعد على الكتالوج كاملًا.",
+      "title": "ابدأ مجانًا. وارتقِ بالطريقة التي تناسبك"
+    }
+  },
+  "forTeams": {
+    "hero": {
+      "createOrg": "أنشئ مؤسسة",
+      "demo": "احجز عرضًا توضيحيًا",
+      "eyebrow": "للفرق والمدارس",
+      "footnote": "سعر ثابت لكل مقعد. إسناد مزيد من الدورات لا يغيّر الفاتورة أبدًا.",
+      "lede": "لوحة تحكم واحدة لإضافة مؤسستك وإسناد عمل دراسي حقيقي ورؤية تقدّم قابل للقياس، بينما يحتفظ أفرادك بكل ما يكسبونه، حتى لو غادروا.",
+      "thisCycle": "هذه الدورة",
+      "sample": {
+        "analysis": "أساسيات تحليل البيانات",
+        "ml": "تعلّم الآلة",
+        "sql": "SQL للمحللين"
+      },
+      "title": "درّب فريقك بجدية"
+    },
+    "features": {
+      "invites": {
+        "title": "دعوات بأي حجم",
+        "body": "ادعُ مديرًا واحدًا أو دفعة كاملة عبر ملف CSV. ينضم الأعضاء بالأدوار التي اخترتها."
+      },
+      "roles": {
+        "title": "أدوار مبنية من الصلاحيات",
+        "body": "مالك، مسؤول، مدير، مدرّب، عضو، أو أدوار مخصّصة مركّبة من كتالوج الصلاحيات."
+      },
+      "assignments": {
+        "title": "إسناد الدورات",
+        "body": "أسند الدورات إلى الأعضاء أو المجموعات. التمارين المُقيَّمة شرط للإكمال، لذا يكون للتقدّم معنى."
+      },
+      "progress": {
+        "title": "تقدّم يمكنك الدفاع عنه",
+        "body": "تفاصيل لكل عضو ولكل دورة، وتصدير CSV للتقارير التي تقرؤها الإدارة."
+      },
+      "competitions": {
+        "title": "مسابقات خاصة",
+        "body": "نظّم مسابقات خاصة بمؤسستك على بياناتك، تُقيَّم مثل المسابقات العامة."
+      },
+      "sso": {
+        "title": "تسجيل دخول موحّد وسياسة MFA للمؤسسة",
+        "body": "استخدم مزوّد الهوية لديك (Entra ID وGoogle Workspace)، وأضِف الأعضاء، وافرض MFA."
+      }
+    },
+    "steps": {
+      "eyebrow": "البدء",
+      "title": "جاهز خلال ظهيرة واحدة",
+      "create": {
+        "title": "أنشئ مؤسستك",
+        "body": "اضبط مؤسستك، واربط تسجيل الدخول الموحّد إن وُجد، وحدّد الأدوار والسياسات."
+      },
+      "invite": {
+        "title": "ادعُ أفرادك",
+        "body": "دعوات فردية أو ملف CSV بالمئات: يصل كل عضو بالدور الصحيح."
+      },
+      "assign": {
+        "title": "أسند الدورات",
+        "body": "إلى الأعضاء أو المجموعات. التسجيل فوري، والإسناد لا يغيّر فاتورتك أبدًا."
+      },
+      "track": {
+        "title": "تابع وأعدّ التقارير",
+        "body": "شاهد معدل الإكمال يرتفع، وراجع التسليمات، وصدّر التقارير."
+      }
+    },
+    "billing": {
+      "title": "فوترة تحترم ميزانيتك",
+      "rate": {
+        "title": "سعر واحد لكل مقعد",
+        "body": "المقعد عضو نشط واحد، مع الكتالوج كاملًا. أسند ما شئت دون المساس بالفاتورة."
+      },
+      "seats": {
+        "title": "مقاعد مرئية",
+        "body": "تعرض لوحة التحكم المقاعد المرخّصة مقابل المستخدمة، لتعرف موقفك قبل التجديد."
+      },
+      "predictable": {
+        "title": "متوقَّعة في كل دورة",
+        "body": "شهرية افتراضيًا. يُحتسب المنضمّون في منتصف الدورة بالتناسب؛ والمغادرون يحرّرون مقاعدهم فورًا."
+      }
+    },
+    "cta": {
+      "body": "أنشئ مؤسستك الآن، أو تحدّث إلينا عن نشر Datarango في مدرستك أو شركتك.",
+      "createOrg": "أنشئ مؤسسة",
+      "demo": "احجز عرضًا توضيحيًا",
+      "title": "ضع فريقك كله على المنحنى نفسه"
+    }
+  },
+  "forCreators": {
+    "hero": {
+      "apply": "قدّم طلبًا لتصبح منشئًا",
+      "eyebrow": "للمنشئين",
+      "footnote": "ينضم المنشئون بدعوة. قدّم طلبك وسنتواصل معك.",
+      "lede": "انشر الدورات والاختبارات وتمارين الدفاتر على Datarango Studio. حدّد أسعارك، وكافئ المتعلّمين بالرموز، وعلّم أشخاصًا يتعلّمون بالممارسة.",
+      "yourCourse": "دورتك",
+      "sample": {
+        "status": {
+          "label": "الحالة",
+          "value": "منشورة"
+        },
+        "exercises": {
+          "label": "التمارين",
+          "value": "تقييم تلقائي"
+        },
+        "price": {
+          "label": "السعر",
+          "value": "أنت تقرّر"
+        }
+      },
+      "title": "علّم البيانات. واكسب من ذلك."
+    },
+    "features": {
+      "formats": {
+        "title": "صيغ دروس غنية",
+        "body": "أعدّ دروسًا بالفيديو والنص والصوت، وامزج الصيغ بحرية داخل الوحدة."
+      },
+      "notebooks": {
+        "title": "تمارين دفاتر حيّة",
+        "body": "أرفق دفاتر Jupyter بأي درس. يشغّل المتعلّمون شيفرة حقيقية؛ وأنت تكتب أداة التقييم."
+      },
+      "tokens": {
+        "title": "حدّد مكافآت الرموز",
+        "body": "قرّر عدد الرموز التي يمنحها كل تمرين. يمكن للمتعلّمين إنفاق الرموز على دوراتك."
+      },
+      "competitions": {
+        "title": "استضف مسابقات",
+        "body": "أنشئ مسابقات على بياناتك مع تقييم تلقائي. عامة أو خاصة بمؤسسة."
+      },
+      "analytics": {
+        "title": "تحليلات المنشئ",
+        "body": "التسجيلات والإكمال ونسب النجاح في التمارين والإيرادات لكل دورة، في لوحة تحكم واحدة."
+      },
+      "audience": {
+        "title": "جمهور جاهز",
+        "body": "تصبح دوراتك مرئية لكل متعلّم على Datarango لحظة اجتيازها المراجعة."
+      }
+    },
+    "steps": {
+      "eyebrow": "كيف يعمل",
+      "title": "من الفكرة إلى الدورة المنشورة",
+      "apply": {
+        "title": "قدّم طلبك",
+        "body": "أخبرنا عن خبرتك وما تودّ تدريسه. نراجع كل طلب بأنفسنا."
+      },
+      "onboard": {
+        "title": "ابدأ معنا",
+        "body": "بعد قبولك، نرشدك عبر Datarango Studio ونُعدّ حساب المنشئ الخاص بك."
+      },
+      "build": {
+        "title": "ابنِ وانشر",
+        "body": "أعدّ الدروس، وأرفق الدفاتر، وحدّد الأسعار ومكافآت الرموز، ثم قدّمها للمراجعة."
+      },
+      "paid": {
+        "title": "احصل على أجرك",
+        "body": "تتراكم الأرباح مع تسجيل المتعلّمين، وتُدفع إلى حسابك المصرفي شهريًا."
+      }
+    },
+    "earnings": {
+      "title": "اكسب بشروطك",
+      "lede": "مكافآت الرموز التي تحدّدها للتمارين تأتي من رصيد المنصة: لا تكلّفك شيئًا وتشجّع المتعلّمين على إنهاء دورتك.",
+      "price": {
+        "title": "أنت تحدّد السعر",
+        "body": "سعّر دورتك بالنايرا. يدفع المتعلّمون بالمال، أو بالرموز التي كسبوها على المنصة."
+      },
+      "share": {
+        "title": "تقاسم إيرادات شفاف",
+        "body": "نسبة واضحة من كل تسجيل تذهب إليك. لا رسوم خفية."
+      },
+      "payouts": {
+        "title": "دفعات شهرية",
+        "body": "تُسوّى الأرباح شهريًا إلى حسابك المصرفي، مع إجمالي محدَّث في لوحة تحكمك."
+      }
+    },
+    "cta": {
+      "body": "حوّل ما تعرفه إلى دورة يُكملها الناس. قدّم طلب الانضمام إلى برنامج منشئي Datarango.",
+      "apply": "قدّم طلبًا لتصبح منشئًا",
+      "pricing": "اطّلع على كيفية عمل الأسعار",
+      "title": "معرفتك تساوي أكثر من مقالة في مدونة"
+    }
+  },
+  "product": {
+    "courses": {
+      "eyebrow": "الدورات",
+      "lede": "تعلّم منظَّم في تحليل البيانات والذكاء الاصطناعي وتعلّم الآلة، من فريقنا ومن منشئين مدعوّين. تنتهي كل وحدة بتمرين يجب أن تنجح فيه.",
+      "title": "دورات تجعلك تؤدّي العمل",
+      "points": {
+        "p1": {
+          "title": "كل صيغة ناجحة",
+          "body": "دروس بالفيديو والنص والصوت، واختبارات كدروس، وتمارين دفاتر — يمزجها المنشئ بما يناسب المادة."
+        },
+        "p2": {
+          "title": "وحدات تستحقّها",
+          "body": "تنتهي كل وحدة بتمرين مُقيَّم إلزامي. لا يمكنك الوصول إلى الشهادة بالنقر فقط هنا."
+        },
+        "p3": {
+          "title": "دفاتر مدمجة",
+          "body": "تُفتح دروس الدفاتر مباشرة في جلسة Jupyter حيّة مع مجموعات بيانات الدورة مركّبة مسبقًا."
+        },
+        "p4": {
+          "title": "محتوى مُرقّم الإصدارات",
+          "body": "تتابع إصدارًا مثبّتًا من كل دورة — يستطيع المنشئون مواصلة تحسينها دون أن يتغيّر شيء تحت قدميك."
+        },
+        "p5": {
+          "title": "من المبتدئ إلى المتقدّم",
+          "body": "تذكر الدورات متطلباتها المسبقة منذ البداية، من البدايات دون برمجة إلى تعلّم الآلة في الإنتاج."
+        },
+        "p6": {
+          "title": "شهادات قابلة للتحقق",
+          "body": "أكمل كل شيء واحصل على شهادة برابط تحقق عام — قابلة للمشاركة والتحقق، وحقيقية."
+        }
+      },
+      "story": {
+        "eyebrow": "في الممارسة",
+        "title": "تعلّمه، ثم أثبته",
+        "body": "تمزج الدروس الفيديو والنص والصوت بتمارين الدفاتر. تتقدّم بالنجاح في التمرين المُقيَّم، لذا فإنهاء دورة يعني أنك قادر على أداء العمل.",
+        "b1": "تمارين مُقيَّمة في كل وحدة",
+        "b2": "شهادات يمكن لأي شخص التحقق منها",
+        "b3": "إصدار مثبّت من الدورة، فلا يتغيّر شيء تحتك"
+      },
+      "overlay": {
+        "module": "الوحدة {n} من {total}",
+        "lesson": "تنظيف البيانات الفوضوية",
+        "next": "التمرين التالي: معالجة القيم المفقودة"
+      }
+    },
+    "datasets": {
+      "eyebrow": "مجموعات البيانات",
+      "lede": "مجموعات بيانات مستضافة ومُرقّمة الإصدارات تُركَّب مباشرة في دفاترك. جزء الإعداد من عمل البيانات، انتهى.",
+      "title": "بيانات جاهزة للاستخدام",
+      "points": {
+        "p1": {
+          "title": "نستضيفها لك",
+          "body": "ارفع مجموعات البيانات مرة واحدة؛ ونحن نخزّنها ونرقّم إصداراتها ونقدّمها. تصفّح ما نشره المجتمع."
+        },
+        "p2": {
+          "title": "إصدارات ثابتة",
+          "body": "يُجمَّد كل إصدار منشور إلى الأبد — تعرف التحليلات والمسابقات دائمًا بدقة البيانات التي عملت عليها."
+        },
+        "p3": {
+          "title": "ركّب، لا تنزّل",
+          "body": "تُركَّب مجموعات البيانات للقراءة فقط في جلسات دفاترك ضمن ‎/data — دون نسخ، ودون استهلاك من حصتك."
+        },
+        "p4": {
+          "title": "حصص عادلة",
+          "body": "حصص التخزين الشخصية والمؤسسية تُبقي الاستضافة مستدامة — ورفعك الخاص تحت السيطرة."
+        },
+        "p5": {
+          "title": "مصمَّمة للمسابقات",
+          "body": "تستخدم مجموعات بيانات المسابقات الآلية نفسها — نقرة واحدة من صفحة مجموعة البيانات إلى دفتر يعمل."
+        },
+        "p6": {
+          "title": "مفحوصة وآمنة",
+          "body": "يُتحقَّق من الملفات المرفوعة وتُفحص قبل نشرها. ما تركّبه هو ما تمت مراجعته."
+        }
+      },
+      "story": {
+        "eyebrow": "دون تنزيل",
+        "title": "افتح دفترًا، والبيانات هناك",
+        "body": "تُركَّب مجموعات البيانات للقراءة فقط في جلستك بإصدار مثبّت، فتكون نتائجك قابلة لإعادة الإنتاج ولا يمتلئ حاسوب أحد.",
+        "b1": "إصدارات مثبّتة يمكنك الاستشهاد بها",
+        "b2": "مركّبة، لا منزّلة",
+        "b3": "البيانات نفسها التي تُقيِّم عليها المسابقات"
+      },
+      "overlay": {
+        "meta": "{version} · {rows, number} صف · {format}",
+        "mounted": "مركّبة للقراءة فقط في دفترك"
+      }
+    },
+    "quizzes": {
+      "eyebrow": "الاختبارات",
+      "lede": "اختبارات قصيرة في البيانات والذكاء الاصطناعي وتعلّم الآلة. خُضها وحدها لكسب الرموز، أو صادفها داخل الدورات، أو واجهها كشرط لاجتياز الوحدات.",
+      "title": "أثبتها في عشرة أسئلة",
+      "points": {
+        "p1": {
+          "title": "مكتبة خاصة بها",
+          "body": "الاختبارات ليست مجرد ملحق بالدورات — تصفّح المكتبة المستقلة وخُض أي اختبار منشور مباشرة."
+        },
+        "p2": {
+          "title": "أنواع أسئلة حقيقية",
+          "body": "اختيار من متعدد، وتحديد متعدد، وإجابة قصيرة بمطابقة الأنماط، ومقتطفات شيفرة — تُقيَّم فورًا."
+        },
+        "p3": {
+          "title": "مكافآت الرموز",
+          "body": "يرفق المنشئون مكافآت رموز بالاختبارات. انجح فتُضاف إلى محفظتك — قابلة للاستبدال بالدورات."
+        },
+        "p4": {
+          "title": "حدود تحفظ النزاهة",
+          "body": "تُحدَّد حدود المحاولات والوقت ودرجات النجاح لكل اختبار؛ ويُتحقَّق من المؤقتات على الخادم."
+        },
+        "p5": {
+          "title": "السياق مهم",
+          "body": "يمكن للاختبار نفسه أن يكون تحديًا مستقلًا أو درسًا في دورة أو شرطًا لوحدة — تُحتسب محاولاتك حيث أجريتها."
+        },
+        "p6": {
+          "title": "لا استغلال للمكافآت",
+          "body": "تُمنح المكافآت مرة واحدة لكل قاعدة وبسقف محدّد — النجاح في الاختبار نفسه في سياقات مختلفة لا يُكافأ مرتين أبدًا."
+        }
+      },
+      "story": {
+        "eyebrow": "انتصارات سريعة",
+        "title": "عشر دقائق، تقدّم حقيقي",
+        "body": "الاختبار أسرع طريقة لمعرفة ما رسخ. انجح في واحد فتصل الرموز إلى محفظتك، جاهزة للإنفاق على دورة.",
+        "b1": "تقييم تلقائي لحظة التسليم",
+        "b2": "رموز مقابل النجاح",
+        "b3": "حدود عادلة، مؤقّتة على الخادم"
+      },
+      "overlay": {
+        "question": "السؤال {n} من {total}",
+        "prompt": "أي عملية JOIN تحتفظ بكل صفوف الجدول الأيسر؟"
+      }
+    },
+    "competitions": {
+      "eyebrow": "المسابقات",
+      "lede": "مجموعات بيانات حقيقية وتقييم تلقائي ولوحات صدارة مباشرة. المنافسة هي ما يجعل الممارسة غير اختيارية.",
+      "title": "ممارسة، لكن بروح الرياضة",
+      "points": {
+        "p1": {
+          "title": "تقييم تلقائي",
+          "body": "قدّم التوقعات؛ وتقيّمها آلية تقييم معزولة مقابل الإجابات الحقيقية المخفية خلال دقائق."
+        },
+        "p2": {
+          "title": "لوحتا صدارة",
+          "body": "تقيّم اللوحة العامة جزءًا من بيانات الاختبار أثناء المسابقة؛ وتأتي المراكز النهائية من الجزء الخاص عند الإغلاق."
+        },
+        "p3": {
+          "title": "قواعد لكل مسابقة",
+          "body": "حدود التسليمات اليومية وسياسات الفرق والجداول الزمنية تُحدَّد لكل مسابقة وتُطبَّق تلقائيًا."
+        },
+        "p4": {
+          "title": "الإجابات الحقيقية تبقى مخفية",
+          "body": "لا تغادر مفاتيح الإجابات حاوية التقييم أبدًا — محاولة استكشاف بيانات الاختبار تؤدي إلى استبعادك، لا ترتيبك."
+        },
+        "p5": {
+          "title": "مسابقات خاصة بالمؤسسات",
+          "body": "يمكن للفرق والمدارس تنظيم مسابقات للأعضاء فقط على بياناتها، تُقيَّم بالآلية نفسها."
+        },
+        "p6": {
+          "title": "تغذّي سلسلتك",
+          "body": "تُحتسب التسليمات نشاطًا تعليميًا — تتقدّم نقاط الخبرة والسلاسل والشارات كلها حين تنافس."
+        }
+      },
+      "story": {
+        "eyebrow": "أفضل معًا",
+        "title": "تعلّم من صدارة الجدول",
+        "body": "قدّم التوقعات، وشاهد مركزك يتغيّر، واكتشف ما فعله المتصدّرون بشكل مختلف. تذهب الجوائز إلى المراكز الأولى عند إغلاق المسابقة.",
+        "b1": "لوحتا صدارة عامة وخاصة",
+        "b2": "جوائز رموز للمراكز الأولى",
+        "b3": "مسابقات خاصة لمؤسستك"
+      },
+      "overlay": {
+        "leaderboard": "لوحة الصدارة",
+        "you": "أنت"
+      }
+    }
+  },
+  "about": {
+    "cta": "ابدأ التعلّم مجانًا",
+    "eyebrow": "عن Datarango",
+    "lede": "الفجوة بين مشاهدة الدروس والقيام بعمل بيانات حقيقي هي حيث يستسلم معظم المتعلّمين. نسدّها بدفاتر حقيقية وتمارين مُقيَّمة ومنافسة تُبقيك صادقًا.",
+    "title": "مهارات بيانات عملية في متناولك",
+    "storyTitle": "قصتنا حتى الآن",
+    "story1": "أسّسنا Datarango بعد أن رأينا كثيرًا من الأشخاص القادرين يتوقفون بين «أنهيت الدورة» و«أستطيع أداء العمل». لم يكن الناقص مزيدًا من المحتوى قط، بل مكانًا تكون فيه كتابة شيفرة حقيقية على بيانات حقيقية هي القاعدة، لا مشروع التخرج.",
+    "story2": "لذلك بنينا منصة واحدة حول هذه الفكرة: دورات لا يمكنك إنهاء وحداتها دون النجاح في تمرين عملي، ودفاتر تعيش في متصفحك وتتذكر أين توقفت، ومجموعات بيانات تُركّبها بدل تنزيلها، ومسابقات تحوّل الممارسة إلى رياضة.",
+    "story3": "اليوم تخدم Datarango المتعلّمين الأفراد والفرق والمدارس التي تدرّبهم: المنصة نفسها، والحساب نفسه، ومقياس صادق واحد للتقدّم.",
+    "valuesTitle": "ما نلزم أنفسنا به",
+    "values": {
+      "doing": {
+        "title": "الممارسة تتفوّق على المشاهدة",
+        "body": "لا أحد يتعلّم علم البيانات من الفيديوهات وحدها. تنتهي وحدات كل دورة بتمارين عملية مُقيَّمة، لأن المهارة في الممارسة."
+      },
+      "proof": {
+        "title": "الإثبات قبل الوعود",
+        "body": "الشهادات قابلة للتحقق علنًا. ومراكز لوحة الصدارة تُكتسب. وتقارير التقدّم تعكس عملًا حقيقيًا، لا الوقت المقضي على الصفحة."
+      },
+      "yours": {
+        "title": "تعلّمك ملك لك",
+        "body": "الدورات الممنوحة لك تبقى لك، حتى لو مضت المؤسسة التي دفعت ثمنها. الدفاتر والمحفظة والسجل: كلها لك."
+      },
+      "market": {
+        "title": "مصمَّمة لسوقنا",
+        "body": "المتعلّمون والمدارس والشركات في أفريقيا هم جمهورنا الأول، من التسعير بالنايرا إلى المسابقات على بيانات محلية."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "اتصل بنا",
+    "lede": "المبيعات أو الدعم أو الشراكات أو الصحافة: اختر المسار أدناه وسيردّ عليك شخص حقيقي، عادةً خلال يوم عمل واحد.",
+    "title": "تحدّث إلى إنسان",
+    "demo": "احجز عرضًا توضيحيًا",
+    "channels": {
+      "teams": {
+        "title": "الفرق والمدارس",
+        "body": "تنشر Datarango في مؤسسة؟ احجز عرضًا توضيحيًا وسنرشدك عبر لوحة التحكم والفوترة والإعداد."
+      },
+      "support": {
+        "title": "الدعم",
+        "body": "عالق في أي شيء: حساب، دورة، جلسة دفتر؟ نسعى للرد خلال يوم عمل واحد."
+      },
+      "other": {
+        "title": "كل ما عدا ذلك",
+        "body": "شراكات، صحافة، التدريس على Datarango، أو مجرد تحية. نقرأ كل شيء."
+      }
+    }
+  },
+  "blog": {
+    "eyebrow": "المدونة",
+    "title": "ملاحظات من الورشة",
+    "lede": "تعمّق في مهارات البيانات والذكاء الاصطناعي، وتقارير المسابقات، وكيف نبني Datarango نفسها.",
+    "soonTitle": "المقالات الأولى قادمة قريبًا",
+    "soonBody": "نكتب الدفعة الأولى الآن. انضم إلى المنصة وستعرف بالمقالات الجديدة في إشعاراتك.",
+    "join": "انضم إلى Datarango"
+  },
+  "careers": {
+    "eyebrow": "الوظائف",
+    "title": "ابنِ المكان الذي يتعلّم فيه الناس بالممارسة",
+    "lede": "نحن فريق صغير يبني منتجًا واسعًا — التعلّم والدفاتر والمسابقات والمدفوعات. إن كان هذا نوع التحدي الذي يناسبك، نريد أن نسمع منك حتى قبل نشر أي وظيفة.",
+    "noRolesTitle": "لا وظائف شاغرة حاليًا",
+    "noRolesBody": "نوظّف الأشخاص الاستثنائيين قبل الحاجة إليهم. أرسل إلينا سيرتك الذاتية وملاحظة عمّا تودّ تولّيه — الهندسة أو المحتوى أو النمو."
+  },
+  "verify": {
+    "metaTitle": "{course} — شهادة موثّقة",
+    "metaDescription": "شهادة Datarango رقم {serial} لدورة {course}، صدرت في {date}.",
+    "notFoundTitle": "لم يُعثر على الشهادة",
+    "notFoundDescription": "تعذّر التحقق من رقم شهادة Datarango هذا.",
+    "verified": "شهادة موثّقة",
+    "issued": "صدرت في {date}",
+    "explainer": "أصدرت Datarango هذه الشهادة عند إكمال كل درس وكل تمرين نهاية وحدة في الدورة.",
+    "failedTitle": "تعذّر علينا التحقق من هذا الرقم",
+    "failedBody": "لا توجد شهادة Datarango تطابق <code>{serial}</code>. تحقّق من الأخطاء المطبعية — الأرقام تبدو مثل <code>{pattern}</code> ولا تحتوي أبدًا على الأحرف I أو L أو O أو U.",
+    "back": "العودة إلى Datarango"
+  },
+  "meta": {
+    "about": {
+      "title": "من نحن",
+      "description": "وُجدت Datarango لتجعل مهارات البيانات والذكاء الاصطناعي العملية في متناول كل فضولي لديه متصفح."
+    },
+    "blog": {
+      "title": "المدونة",
+      "description": "كتابات عن البيانات والذكاء الاصطناعي والتعلّم بالممارسة — من فريق Datarango."
+    },
+    "careers": {
+      "title": "الوظائف",
+      "description": "ساعدنا في بناء المكان الذي تتعلّم فيه أفريقيا البيانات والذكاء الاصطناعي بالممارسة."
+    },
+    "competitions": {
+      "title": "المسابقات",
+      "description": "مسابقات على طراز Kaggle مع تقييم تلقائي ولوحتي صدارة عامة وخاصة وفعاليات خاصة بالمؤسسات."
+    },
+    "contact": {
+      "title": "اتصل بنا",
+      "description": "تحدّث إلى فريق Datarango: المبيعات أو العروض التوضيحية أو الدعم أو أي شيء آخر."
+    },
+    "courses": {
+      "title": "الدورات",
+      "description": "دورات منظَّمة في تحليل البيانات والذكاء الاصطناعي وتعلّم الآلة — دروس بالفيديو والنص والصوت مع تمارين مُقيَّمة في كل وحدة."
+    },
+    "datasets": {
+      "title": "مجموعات البيانات",
+      "description": "مجموعات بيانات مستضافة ومُرقّمة الإصدارات تُركَّب مباشرة في دفاترك — دون تنزيل أو إعداد."
+    },
+    "forCreators": {
+      "title": "للمنشئين",
+      "description": "انشر الدورات والاختبارات وتمارين الدفاتر على Datarango Studio. حدّد أسعارك، وكافئ المتعلّمين بالرموز، وتواصل مع آلاف ممارسي البيانات."
+    },
+    "forTeams": {
+      "title": "للفرق والمدارس",
+      "description": "أضِف مؤسستك، وأسند الدورات، وتابع تقدّمًا حقيقيًا، وادفع فقط مقابل ما تُسنده — Datarango للفرق والمدارس."
+    },
+    "pricing": {
+      "title": "الأسعار",
+      "description": "خطة مجانية للأفراد، ثم اشترك أو اشترِ دورة واحدة أو أنفق رموزًا كسبتها. تدفع الفرق والمدارس سعرًا شهريًا ثابتًا لكل مقعد."
+    },
+    "quizzes": {
+      "title": "الاختبارات",
+      "description": "اختبارات مستقلة بمكافآت من الرموز — اختبر نفسك في البيانات والذكاء الاصطناعي وتعلّم الآلة، أو صادفها داخل الدورات."
+    }
+  },
+  "learnerHome": {
+    "streak": "{days, plural, zero {سلسلة # يوم} one {سلسلة يوم واحد} two {سلسلة يومين} few {سلسلة # أيام} many {سلسلة # يومًا} other {سلسلة # يوم}}",
+    "startStreak": "ابدأ سلسلة اليوم",
+    "level": "المستوى {level}",
+    "levelProgress": "{xp} من {needed} نقطة خبرة للوصول إلى المستوى {next}",
+    "empty": {
+      "allDoneTitle": "أنهيت كل ما بدأته",
+      "noneTitle": "لم تسجّل في أي دورة بعد",
+      "allDoneHint": "تصفّح الكتالوج بحثًا عن شيء جديد.",
+      "noneHint": "ابحث عن دورة وسجّل فيها. سيظهر تقدّمك هنا."
+    },
+    "browseCourses": "تصفّح الدورات",
+    "stats": {
+      "lessons": "الدروس المكتملة",
+      "quizzes": "الاختبارات الناجحة",
+      "courses": "الدورات المكتملة",
+      "certificates": "الشهادات"
+    },
+    "alsoInProgress": "قيد التقدّم أيضًا",
+    "myCourses": "دوراتي",
+    "justOne": "دورة واحدة فقط قيد التقدّم.",
+    "recommended": "مقترحة لك",
+    "allCourses": "كل الدورات",
+    "recentAttempts": "محاولات الاختبارات الأخيرة",
+    "quizLibrary": "مكتبة الاختبارات",
+    "noAttempts": "لا محاولات بعد",
+    "noAttemptsHint": "تدرّب باختبارات من المكتبة، أو خُض اختبارًا داخل دورة.",
+    "browseQuizzes": "تصفّح الاختبارات",
+    "yourCourse": "دورتك",
+    "continue": "تابع التعلّم",
+    "next": "التالي: <b>{lesson}</b>",
+    "assigned": "أسندتها مؤسستك",
+    "pickUp": "تابع من حيث توقفت",
+    "resume": "استئناف",
+    "percentComplete": "اكتمل {percent}٪",
+    "untitled": "دورة بلا عنوان",
+    "upcoming": "القادم",
+    "competitions": "المسابقات",
+    "noDeadlines": "لا مواعيد نهائية قريبة.",
+    "closes": "تُغلق في {date}",
+    "leaderboard": "لوحة الصدارة",
+    "seeAll": "عرض الكل",
+    "noRankings": "لا ترتيب بعد.",
+    "you": "(أنت)",
+    "recentBadges": "الشارات الأخيرة",
+    "allCount": "الكل ({count})",
+    "all": "الكل",
+    "firstBadge": "أكمل درسًا لتحصل على شارتك الأولى.",
+    "attempt": {
+      "practice": "اختبار تدريبي",
+      "lesson": "درس اختبار",
+      "exercise": "تمرين وحدة",
+      "marking": "قيد التصحيح",
+      "testing": "جارٍ تشغيل الاختبارات"
+    },
+    "weekly": {
+      "title": "النشاط الأسبوعي",
+      "xpLede": "نقاط الخبرة المكتسبة في آخر 7 أيام",
+      "daysLede": "الأيام التي تعلّمت فيها هذا الأسبوع",
+      "xpThisWeek": "نقاط الخبرة هذا الأسبوع",
+      "empty": "لا نشاط في آخر 7 أيام. أكمل درسًا أو انجح في اختبار لملء هذا القسم.",
+      "chartLabel": "نشاط التعلّم الأسبوعي",
+      "xp": "{xp, number} نقطة خبرة",
+      "active": "نشط",
+      "activeDays": "الأيام النشطة",
+      "ofSeven": "{days}/7",
+      "lessons": "الدروس",
+      "quizzes": "الاختبارات الناجحة"
+    }
+  },
+  "competitions": {
+    "metric": {
+      "accuracy": "الدقة",
+      "f1": "F1",
+      "rocAuc": "ROC AUC",
+      "mae": "MAE",
+      "rmse": "RMSE",
+      "logLoss": "الخسارة اللوغاريتمية"
+    },
+    "duration": {
+      "underMinute": "أقل من دقيقة",
+      "daysHours": "{days} ي {hours} س",
+      "days": "{days} ي",
+      "hoursMinutes": "{hours} س {mins} د",
+      "hours": "{hours} س",
+      "minutes": "{mins} د"
+    },
+    "startsIn": "تبدأ خلال {time}",
+    "endsIn": "تنتهي خلال {time}",
+    "noEndDate": "بلا تاريخ انتهاء",
+    "ended": "انتهت في {date}",
+    "phase": {
+      "live": "جارية",
+      "upcoming": "قادمة",
+      "ended": "منتهية"
+    },
+    "tokens": "<n>{count, number}</n> رمز",
+    "kudos": "تقدير",
+    "yourOrg": "مؤسستك",
+    "noSummary": "لا ملخص بعد.",
+    "participants": "{count, plural, zero {لا مشاركين} one {مشارك واحد} two {مشاركان} few {# مشاركين} many {# مشاركًا} other {# مشارك}}",
+    "detail": {
+      "rank": "الترتيب",
+      "participant": "المشارك",
+      "you": "أنت",
+      "status": {
+        "pending": "بانتظار التقييم",
+        "scored": "قُيّمت",
+        "failed": "مرفوضة",
+        "uploading": "جارٍ الرفع"
+      },
+      "back": "العودة إلى المسابقات",
+      "notFoundHint": "ربما أُزيلت، أو أنها خاصة بمؤسسة لا تتصفّح بصفتها.",
+      "notFound": "لم يُعثر على المسابقة",
+      "participants": "{count, plural, zero {لا مشاركين} one {مشارك واحد} two {مشاركان} few {# مشاركين} many {# مشاركًا} other {# مشارك}}",
+      "metricDirection": "{metric} · {higher, select, true {الأعلى أفضل} other {الأدنى أفضل}}",
+      "all": "كل المسابقات",
+      "orgOnly": "لمؤسستك فقط",
+      "tabs": {
+        "leaderboard": "لوحة الصدارة",
+        "submissions": "تسليماتك",
+        "rules": "القواعد"
+      },
+      "viewDataset": "عرض مجموعة البيانات",
+      "board": {
+        "final": "الترتيب النهائي (خاص)",
+        "live": "لوحة الصدارة",
+        "finalNote": "مرتّب على {hidden}٪ المخفية من صفوف الاختبار، باستخدام أفضل تسليم لكل مشارك على اللوحة العامة.",
+        "liveNote": "مُقيَّم على {share}٪ من صفوف الاختبار. يستخدم الترتيب النهائي الـ{hidden}٪ الأخرى، وتُكشف عند إغلاق المسابقة.",
+        "emptyHint": "يظهر الترتيب بعد تقييم التسليمات.",
+        "empty": "لا نتائج بعد",
+        "privateScore": "{metric} الخاص",
+        "bestScore": "أفضل {metric}",
+        "publicAtClose": "اللوحة العامة عند الإغلاق",
+        "publicScore": "{metric} العام"
+      },
+      "submissions": {
+        "joinHint": "انضم إلى المسابقة لتقديم التوقعات والظهور في لوحة الصدارة.",
+        "didNotEnter": "لم تشارك في هذه المسابقة.",
+        "none": "لا تسليمات",
+        "uploadHint": "ارفع ملف CSV للتوقعات من اللوحة المجاورة.",
+        "noneYet": "لا تسليمات بعد",
+        "public": "عام",
+        "private": "خاص"
+      },
+      "rules": {
+        "metric": "المقياس",
+        "metricValue": "{metric} ({higher, select, true {الأعلى} other {الأدنى}} أفضل)",
+        "submissions": "التسليمات",
+        "submissionsValue": "{perDay} يوميًا، يُعاد ضبطها عند منتصف الليل UTC. ملفات CSV حتى 20 ميغابايت.",
+        "leaderboard": "لوحة الصدارة",
+        "splitBoard": "تقيّم اللوحة المباشرة {share}٪ من صفوف الاختبار؛ ويستخدم الترتيب النهائي الـ{hidden}٪ الأخرى.",
+        "fullBoard": "مُقيَّمة على كل صفوف الاختبار.",
+        "opens": "تُفتح",
+        "openNow": "مفتوحة الآن",
+        "closes": "تُغلق",
+        "noEndDate": "بلا تاريخ انتهاء",
+        "rewards": "المكافآت",
+        "rewardsValue": "{tokens, number} رمز يتقاسمها أول {places}",
+        "kudosOnly": "تقدير فقط",
+        "whoCanEnter": "من يمكنه المشاركة",
+        "orgMembers": "أعضاء المؤسسة المستضيفة",
+        "everyone": "الجميع",
+        "ties": "عند التعادل يفوز من سلّم أولًا. أفضل نتيجة عامة لك تحدّد التسليم المعتمد للترتيب النهائي."
+      },
+      "action": {
+        "tooBig": "التسليمات ملفات CSV حتى 20 ميغابايت.",
+        "failed": "فشل التسليم — حاول مرة أخرى.",
+        "opensIn": "تُفتح خلال",
+        "timeLeft": "الوقت المتبقي",
+        "status": "الحالة",
+        "noEndDate": "بلا تاريخ انتهاء",
+        "closed": "مغلقة",
+        "prize": "الجائزة",
+        "prizeValue": "<n>{tokens, number}</n> رمز · أول {places}",
+        "kudos": "تقدير",
+        "closedJoined": "أُغلقت هذه المسابقة. مركزك النهائي في لوحة الصدارة.",
+        "closedNotJoined": "أُغلقت هذه المسابقة. يبقى الترتيب النهائي معروضًا.",
+        "joining": "جارٍ الانضمام…",
+        "join": "انضم إلى المسابقة",
+        "joinNote": "الانضمام مجاني. يمكنك الاطلاع على مجموعة البيانات أولًا.",
+        "dayCap": "استخدمت كل تسليماتك اليوم ({perDay}). يُعاد العدّ عند منتصف الليل UTC.",
+        "choose": "اختر ملف CSV للتوقعات",
+        "fileHint": "CSV · حتى 20 ميغابايت",
+        "uploading": "جارٍ الرفع…",
+        "submit": "قدّم التوقعات",
+        "usedToday": "المستخدم اليوم",
+        "usedCount": "{used}/{perDay}",
+        "scoresNote": "تظهر النتائج عند انتهاء التقييم. تحتفظ التسليمات بمكانها في قائمة الانتظار.",
+        "upload": {
+          "expired": "انتهت صلاحية رابط الرفع. حاول مرة أخرى.",
+          "refused": "رفض التخزين عملية الرفع (HTTP {status}).",
+          "unreachable": "تعذّر وصول الرفع إلى التخزين."
+        }
+      }
+    },
+    "list": {
+      "title": "المسابقات",
+      "subtitle": "قيّم نماذجك على بيانات حقيقية في مواجهة بقية المشاركين.",
+      "status": "الحالة",
+      "eligibility": "الأهلية",
+      "eligibilityOptions": {
+        "open": "مفتوحة للجميع",
+        "org": "مؤسستي"
+      },
+      "search": "ابحث في المسابقات…",
+      "sort": {
+        "endingSoon": "تنتهي قريبًا",
+        "newest": "الأحدث",
+        "prize": "الجائزة"
+      },
+      "noMatch": "لا توجد مسابقات تطابق هذه المرشحات",
+      "none": "لا مسابقات بعد",
+      "noMatchHint": "جرّب حالة أخرى أو امسح المرشحات.",
+      "noneHint": "عندما تُفتح مسابقة، ستظهر هنا."
+    }
+  },
+  "lesson": {
+    "notFound": "لم يُعثر على الدرس",
+    "notFoundHint": "ربما نُقل إلى إصدار جديد من الدورة.",
+    "backToCourse": "العودة إلى الدورة",
+    "enrollHint": "سجّل لتبدأ هذه الدورة.",
+    "goToCourse": "انتقل إلى الدورة",
+    "courseDoneNote": "أكملت هذه الدورة. شاهد واستمع واقرأ كما تشاء؛ الاختبارات والتمارين مغلقة.",
+    "studyProgress": "تقدّم الدراسة",
+    "percentComplete": "اكتمل {percent}٪",
+    "position": "{module} · الدرس {n} من {total}",
+    "curriculum": {
+      "title": "المنهج",
+      "count": "{done}/{total}",
+      "locked": "مقفل",
+      "completed": "(مكتمل)",
+      "exercise": "تمرين الوحدة",
+      "passed": "(ناجح)",
+      "required": "مطلوب",
+      "module": "الوحدة {n}"
+    },
+    "footer": {
+      "reviewing": "الدورة مكتملة · مراجعة",
+      "quizPassed": "نجحت في الاختبار · الدرس مكتمل",
+      "complete": "الدرس مكتمل",
+      "finished": "أنهيت هذا الدرس؟",
+      "finishedHint": "تعليمه كمكتمل يسجّل تقدّمك وينقلك إلى ما يليه.",
+      "saving": "جارٍ الحفظ…",
+      "markComplete": "علّمه كمكتمل",
+      "takeExercise": "خُض التمرين",
+      "next": "الدرس التالي"
+    },
+    "body": {
+      "quizzesClosed": "الاختبارات مغلقة",
+      "quizPassed": "نجحت في هذا الاختبار",
+      "quizzesClosedHint": "أكملت هذه الدورة، لذا لم تعد اختباراتها تقبل محاولات.",
+      "quizPassedHint": "الدرس مكتمل. تابع إلى الدرس التالي.",
+      "mediaMissing": "{kind, select, video {الفيديو غير متاح بعد} other {الصوت غير متاح بعد}}",
+      "mediaMissingHint": "لم ينتهِ المنشئ من إضافته. بقية الدورة غير متأثرة.",
+      "empty": "لا محتوى لهذا الدرس بعد.",
+      "linkMissingHint": "لم يُضف المنشئ الرابط.",
+      "slidesMissing": "الشرائح غير متاحة بعد",
+      "slidesMissingHint": "لم يُضف المنشئ العرض التقديمي.",
+      "external": "يجري هذا الدرس على موقع آخر",
+      "open": "فتح",
+      "linkMissing": "لم يُضف الرابط بعد",
+      "notebook": "دفتر عملي",
+      "notebookHint": "اعمل عليه في مساحة دفاترك، ثم عُد وعلّمه كمكتمل.",
+      "openNotebooks": "افتح الدفاتر",
+      "resources": "الموارد",
+      "transcript": "النص المكتوب"
+    }
+  },
+  "course": {
+    "notFound": "لم يُعثر على الدورة",
+    "notFoundHint": "ربما أُلغي نشرها.",
+    "back": "العودة إلى الدورات",
+    "modules": "{count, plural, zero {لا وحدات} one {وحدة واحدة} two {وحدتان} few {# وحدات} many {# وحدة} other {# وحدة}}",
+    "lessons": "{count, plural, zero {لا دروس} one {درس واحد} two {درسان} few {# دروس} many {# درسًا} other {# درس}}",
+    "exercises": "{count, plural, zero {لا تمارين} one {تمرين واحد} two {تمرينان} few {# تمارين} many {# تمرينًا} other {# تمرين}}",
+    "updated": "حُدّثت في {date}",
+    "tabs": {
+      "overview": "نظرة عامة",
+      "curriculum": "المنهج",
+      "resources": "الموارد",
+      "discussion": "النقاش"
+    },
+    "study": {
+      "title": "تقدّم الدراسة",
+      "percentComplete": "اكتمل {percent}٪",
+      "done": "اكتملت الدورة. شهادتك بانتظارك.",
+      "messages": {
+        "ready": "متى كنت جاهزًا. الدرس الأول قصير.",
+        "start": "بداية جيدة. القليل الدائم أفضل من جلسة طويلة.",
+        "rhythm": "أنت تجد إيقاعك. واصل.",
+        "halfway": "تجاوزت المنتصف. الجزء الأصعب خلفك.",
+        "nearly": "أوشكت على الوصول. دفعة أخيرة."
+      },
+      "revisit": "أعد الزيارة",
+      "upNext": "التالي",
+      "startWith": "ابدأ بـ",
+      "review": "راجع الدورة",
+      "takeExercise": "خُض التمرين",
+      "continue": "تابع التعلّم",
+      "start": "ابدأ التعلّم",
+      "viewCertificate": "عرض الشهادة"
+    },
+    "purchase": {
+      "tokens": "{tokens, number} رمز",
+      "enrolling": "جارٍ التسجيل…",
+      "startFree": "ابدأ مجانًا",
+      "notOnSale": "هذه الدورة غير معروضة للبيع حاليًا.",
+      "contents": "{modules, plural, zero {لا وحدات} one {وحدة واحدة} two {وحدتان} few {# وحدات} many {# وحدة} other {# وحدة}}، {lessons, plural, zero {لا دروس} one {درس واحد} two {درسان} few {# دروس} many {# درسًا} other {# درس}}",
+      "certificate": "شهادة عند الإكمال",
+      "buyFor": "اشترِ مقابل {price}",
+      "buyTitle": "شراء {title}؟",
+      "buyBody": "سيُخصم منك {price}، وتُفتح الدورة لك فور إتمام الدفع.",
+      "cancel": "إلغاء",
+      "purchased": "تم الشراء. الدورة لك.",
+      "redirecting": "جارٍ فتح صفحة الدفع…",
+      "paying": "جارٍ الدفع…",
+      "pay": "ادفع {price}",
+      "orPayTokens": "أو ادفع {tokens, number} رمز",
+      "unlockFor": "افتح مقابل {tokens, number} رمز",
+      "short": "لديك {balance, number} رمز. اكسب المزيد بالنجاح في الاختبارات والتمارين، أو اشترِ حزمة.",
+      "unlockTitle": "فتح {title}؟",
+      "unlockShort": "تكلّف هذه الدورة {tokens, number} رمز ولديك {balance, number}.",
+      "unlockBody": "سيُخصم {tokens, number} رمز من رصيدك البالغ {balance, number}، ليتبقى {left, number}. إذا فشل الفتح، تُعاد الرموز.",
+      "unlocking": "جارٍ الفتح…",
+      "unlock": "افتح الدورة"
+    },
+    "more": "مزيد من الدورات"
+  },
+  "quiz": {
+    "loading": "جارٍ تحميل الاختبار…",
+    "unavailable": "هذا الاختبار غير متاح. ربما لم يُنشر بعد.",
+    "passAt": "النجاح عند {percent}",
+    "noAttemptsLeft": "لم تتبقَّ محاولات",
+    "attemptsLeft": "{count, plural, zero {لم تتبقَّ محاولات} one {تتبقى محاولة واحدة} two {تتبقى محاولتان} few {تتبقى # محاولات} many {تتبقى # محاولة} other {تتبقى # محاولة}}",
+    "libraryWarning": "أداؤه من المكتبة لا يُحتسب لأي دورة — أدِّه داخل الدورة لذلك.",
+    "autosave": "تُحفظ الإجابات أولًا بأول — يمكنك العودة إلى هذا لاحقًا.",
+    "submitting": "جارٍ الإرسال…",
+    "submit": "أرسل الإجابات",
+    "question": {
+      "legend": "السؤال {n}",
+      "answerLabel": "إجابة السؤال {n}",
+      "answerPlaceholder": "إجابتك",
+      "pythonPlaceholder": "اكتب كود Python هنا",
+      "hiddenTests": "تُشغَّل اختبارات مخفية على هذا الكود عند الإرسال. جرّبه أولًا في دفترك إن شئت.",
+      "codePlaceholder": "الكود الخاص بك",
+      "points": "{count, plural, zero {لا نقاط} one {نقطة واحدة} two {نقطتان} few {# نقاط} many {# نقطة} other {# نقطة}}",
+      "selectAll": "اختر كل ما ينطبق"
+    },
+    "result": {
+      "testing": "جارٍ تشغيل اختباراتك…",
+      "reviewing": "أُرسل — بانتظار التصحيح",
+      "passed": "ناجح",
+      "notPassed": "لم تنجح بعد",
+      "testingBody": "{title} — يُشغَّل كودك مقابل اختبارات التمرين. يستغرق ذلك عادةً بضع ثوانٍ؛ يمكنك المغادرة والعودة.",
+      "reviewingBody": "{title} — {count, plural, zero {لا إجابات} one {إجابة واحدة} two {إجابتان} few {# إجابات} many {# إجابة} other {# إجابة}} لدى المصحّح. ستتلقى إشعارًا عند التقييم.",
+      "undecided": "لم يُحسم بعد {left} من {total} نقطة، لذا لا توجد نتيجة لعرضها بعد.",
+      "progressAfterMarking": "يُحدَّث تقدّمك في الدورة بعد التصحيح.",
+      "score": "{title} — {points} من {total} نقطة ({percent}٪).",
+      "counts": "يُحتسب هذا في دورتك.",
+      "progressUpdated": "حُدّث تقدّمك في الدورة.",
+      "notEnrolled": "قُيّم، لكنه لم يحدّث أي دورة — ربما لست مسجّلًا.",
+      "fromLibrary": "أُدّي من المكتبة، لذا لا يغيّر تقدّم أي دورة.",
+      "perQuestion": "لكل سؤال",
+      "question": "السؤال {n}",
+      "runningTests": "جارٍ تشغيل الاختبارات",
+      "pointsPending": "— /{total}",
+      "points": "{points}/{total}",
+      "markerNote": "ملاحظة المصحّح:",
+      "didNotFinish": "لم يكتمل تشغيل كودك",
+      "testsPassed": "نجح {passed} من {count, plural, zero {# اختبار} one {اختبار واحد} two {اختبارين} few {# اختبارات} many {# اختبارًا} other {# اختبار}}"
+    }
+  },
+  "catalog": {
+    "allTitle": "كل الدورات",
+    "mineTitle": "دوراتي",
+    "allSubtitle": "كل ما نُشر على Datarango.",
+    "mineSubtitle": "الدورات التي سجّلت فيها، وإلى أين وصلت.",
+    "tabs": {
+      "all": "الكل",
+      "in-progress": "قيد التقدّم",
+      "completed": "مكتملة"
+    },
+    "search": "ابحث في الدورات…",
+    "noMatch": "لا شيء يطابق هذا البحث",
+    "noneYet": "لا دورات منشورة بعد",
+    "noMatchHint": "جرّب كلمة أخرى.",
+    "noneYetHint": "عندما ينشر المنشئون، تظهر دوراتهم هنا.",
+    "noneCompleted": "لم يكتمل شيء بعد",
+    "noneInProgress": "لا شيء قيد التقدّم",
+    "noneCompletedHint": "أنهِ كل دروس الدورة وستظهر هنا مع شهادتها.",
+    "noneInProgressHint": "سجّل في دورة وستظهر هنا مع تقدّمك.",
+    "browse": "تصفّح الدورات",
+    "noSummary": "لا ملخص بعد.",
+    "enrolled": "مسجّل",
+    "untitled": "دورة بلا عنوان",
+    "notStarted": "لم تبدأ",
+    "assigned": "أسندتها مؤسستك",
+    "review": "مراجعة",
+    "continue": "متابعة",
+    "start": "ابدأ",
+    "viewCourse": "عرض الدورة"
+  },
+  "syllabus": {
+    "title": "المنهج",
+    "counts": "{modules, plural, zero {لا وحدات} one {وحدة واحدة} two {وحدتان} few {# وحدات} many {# وحدة} other {# وحدة}} · {lessons, plural, zero {لا دروس} one {درس واحد} two {درسان} few {# دروس} many {# درسًا} other {# درس}}",
+    "empty": "لا وحدات منشورة في هذه الدورة بعد.",
+    "progress": "{done}/{total}",
+    "completed": "مكتمل",
+    "review": "مراجعة",
+    "open": "فتح",
+    "enroll": "سجّل لتبدأ",
+    "passed": "ناجح",
+    "exercise": "تمرين",
+    "exerciseTitle": "تمرين نهاية الوحدة",
+    "toGo": "{count, plural, zero {لا دروس متبقية} one {يتبقى درس واحد} two {يتبقى درسان} few {تتبقى # دروس} many {يتبقى # درسًا} other {يتبقى # درس}}",
+    "takeIt": "أدِّه"
+  },
+  "lessonKind": {
+    "video": "فيديو",
+    "text": "قراءة",
+    "audio": "صوت",
+    "quiz": "اختبار",
+    "notebook": "دفتر",
+    "slides": "شرائح",
+    "external": "خارجي"
+  },
+  "overview": {
+    "outcomes": "ما ستتعلّمه",
+    "about": "عن هذه الدورة",
+    "prerequisites": "قبل أن تبدأ",
+    "audience": "لمن هذه الدورة",
+    "inside": "ما تتضمّنه",
+    "kinds": {
+      "video": "<n>{count, number}</n> {count, plural, zero {فيديو} one {فيديو} two {فيديو} few {فيديوهات} many {فيديو} other {فيديو}}",
+      "text": "<n>{count, number}</n> {count, plural, zero {قراءة} one {قراءة} two {قراءة} few {قراءات} many {قراءة} other {قراءة}}",
+      "audio": "<n>{count, number}</n> {count, plural, zero {درس صوتي} one {درس صوتي} two {درس صوتي} few {دروس صوتية} many {درسًا صوتيًا} other {درس صوتي}}",
+      "quiz": "<n>{count, number}</n> {count, plural, zero {اختبار} one {اختبار} two {اختبار} few {اختبارات} many {اختبارًا} other {اختبار}}",
+      "notebook": "<n>{count, number}</n> {count, plural, zero {دفتر} one {دفتر} two {دفتر} few {دفاتر} many {دفترًا} other {دفتر}}",
+      "slides": "<n>{count, number}</n> {count, plural, zero {عرض شرائح} one {عرض شرائح} two {عرض شرائح} few {عروض شرائح} many {عرض شرائح} other {عرض شرائح}}",
+      "external": "<n>{count, number}</n> {count, plural, zero {مورد خارجي} one {مورد خارجي} two {مورد خارجي} few {موارد خارجية} many {موردًا خارجيًا} other {مورد خارجي}}"
+    },
+    "exercises": "<n>{count, number}</n> {count, plural, zero {تمرين} one {تمرين} two {تمرين} few {تمارين} many {تمرينًا} other {تمرين}} نهاية الوحدة",
+    "empty": "لا دروس منشورة في هذه الدورة بعد."
+  },
+  "creator": {
+    "following": "تتابعه",
+    "follow": "متابعة",
+    "stats": "{followers, plural, zero {لا متابعين} one {متابع واحد} two {متابعان} few {# متابعين} many {# متابعًا} other {# متابع}} · {courses, plural, zero {لا دورات} one {دورة واحدة} two {دورتان} few {# دورات} many {# دورة} other {# دورة}}",
+    "website": "الموقع الإلكتروني",
+    "about": "عن المنشئ",
+    "followers": "{count, plural, zero {لا متابعين} one {متابع واحد} two {متابعان} few {# متابعين} many {# متابعًا} other {# متابع}}",
+    "courses": "{count, plural, zero {لا دورات} one {دورة واحدة} two {دورتان} few {# دورات} many {# دورة} other {# دورة}}",
+    "viewProfile": "عرض الملف الشخصي",
+    "saved": "محفوظ",
+    "save": "حفظ"
+  },
+  "resources": {
+    "empty": "لا موارد بعد",
+    "emptyHint": "ستظهر هنا الشرائح ومجموعات البيانات وأي ملفات يرفقها المنشئ بهذه الدورة."
+  },
+  "buyTokens": {
+    "title": "شراء الرموز",
+    "description": "استخدمها لفتح الدورات. كلما كبرت الحزمة قلّ سعر الرمز. ستدفع عبر Paystack، وتصل الرموز فور تأكيد الدفع.",
+    "none": "حزم الرموز غير معروضة للبيع حاليًا. عُد قريبًا.",
+    "packs": "حزم الرموز",
+    "tokens": "{count, plural, zero {# رمز} one {رمز واحد} two {رمزان} few {# رموز} many {# رمزًا} other {# رمز}}",
+    "perToken": "{price} للرمز",
+    "save": "وفّر {percent}",
+    "cancel": "إلغاء",
+    "redirecting": "جارٍ فتح صفحة الدفع…",
+    "starting": "جارٍ البدء…",
+    "pay": "ادفع {price}",
+    "choose": "اختر حزمة"
+  },
+  "exercise": {
+    "back": "العودة إلى الدورة",
+    "title": "تمرين",
+    "loading": "جارٍ التحميل…",
+    "notFound": "لم يُعثر على التمرين",
+    "notFoundHint": "ربما نُقل إلى إصدار جديد من الدورة.",
+    "enroll": "سجّل لتؤدي هذا التمرين.",
+    "none": "لا تمرين لهذه الوحدة بعد.",
+    "pageTitle": "{module} — تمرين",
+    "subtitle": "انجح فيه لإكمال الوحدة.",
+    "passed": "ناجح",
+    "lessonsDone": "أُنجز {done}/{total} من الدروس",
+    "overview": "نظرة عامة على الدورة",
+    "passedTitle": "نجحت في هذا التمرين",
+    "closedTitle": "هذا التمرين مغلق",
+    "courseDone": "أكملت هذه الدورة، لذا لم تعد تمارينها تقبل محاولات.",
+    "moduleDone": "أُنجز تمرين الوحدة. تابع الدورة.",
+    "lessonsFirst": "أنهِ الدروس أولًا",
+    "rule": "لا تكتمل الوحدة إلا عند إنجاز كل الدروس <em>و</em>النجاح في هذا التمرين.",
+    "remaining": "{count, plural, zero {لا دروس متبقية في هذه الوحدة.} one {يتبقى درس واحد في هذه الوحدة.} two {يتبقى درسان في هذه الوحدة.} few {تتبقى # دروس في هذه الوحدة.} many {يتبقى # درسًا في هذه الوحدة.} other {يتبقى # درس في هذه الوحدة.}}",
+    "goTo": "انتقل إلى {lesson}"
+  },
+  "wallet": {
+    "title": "المحفظة",
+    "subtitle": "ما كسبته أو اشتريته، وما أنفقته عليه.",
+    "balance": "رصيدك",
+    "balanceEmpty": "اكسبها من الاختبارات، أو اشترِ حزمة",
+    "tokensUnit": "{count, plural, zero {# رمز} one {رمز واحد} two {رمزان} few {# رموز} many {# رمزًا} other {# رمز}}",
+    "tokensWord": "{count, plural, zero {رمز} one {رمز} two {رمز} few {رموز} many {رمز} other {رمز}}",
+    "earned": "المكتسب إجمالًا",
+    "entries": "{count, plural, zero {لا قيود} one {قيد واحد} two {قيدان} few {# قيود} many {# قيدًا} other {# قيد}}",
+    "staked": "مرصودة في المسابقات",
+    "stakedHint": "جوائز مسابقات، لا رموزك",
+    "empty": "لا شيء في المحفظة بعد",
+    "emptyHint": "اكسب الرموز بالنجاح في اختبارات ذات مكافأة، أو اشترِ حزمة. استخدمها لفتح الدورات.",
+    "browse": "تصفّح الدورات",
+    "statement": "كشف الحساب",
+    "unlocks": "عمليات الفتح",
+    "kind": {
+      "reward": "مكتسب",
+      "redemptionReserve": "فتح",
+      "redemptionCommit": "فتح مُسوّى",
+      "redemptionRelease": "مُسترد",
+      "adjustment": "تسوية",
+      "purchase": "مُشترى"
+    },
+    "unlockFailed": "لم يكتمل الفتح",
+    "unlocked": "فُتحت الدورة",
+    "status": {
+      "reserved": "محجوز",
+      "committed": "مؤكَّد",
+      "compensated": "مُعوَّض"
+    },
+    "open": "فتح",
+    "refunded": "استُرد بالكامل"
+  },
+  "achievements": {
+    "title": "الإنجازات",
+    "subtitle": "ما حققته، وما اقتربت منه، وما هو موثّق.",
+    "level": "المستوى",
+    "xpTotal": "{xp, number} نقطة خبرة إجمالًا",
+    "streak": "السلسلة الحالية",
+    "best": "{count, plural, zero {الأفضل: # يوم} one {الأفضل: يوم واحد} two {الأفضل: يومان} few {الأفضل: # أيام} many {الأفضل: # يومًا} other {الأفضل: # يوم}}",
+    "noStreak": "عُد غدًا لتبدأ سلسلة",
+    "badges": "الشارات",
+    "ratio": "{done}/{total}",
+    "certificates": "الشهادات",
+    "verifiable": "قابلة للتحقق علنًا",
+    "earnedCount": "{count, number} مكتسبة",
+    "noBadges": "لم تُضبط أي شارات بعد.",
+    "noCertificates": "أكمل كل وحدات الدورة — الدروس وتمارين نهاية الوحدات — وتصدر الشهادة تلقائيًا.",
+    "verify": "تحقّق",
+    "levelN": "المستوى {level}",
+    "toNext": "{xp, number} / {needed, number} نقطة خبرة للوصول إلى المستوى {next}",
+    "barLabel": "المستوى {level}، {percent}٪ نحو المستوى {next}",
+    "earnedOn": "اكتُسبت في {date}",
+    "progress": "{done, number} / {total, number}"
+  },
+  "certificates": {
+    "title": "الشهادات",
+    "subtitle": "تُنال بإكمال كل درس وكل تمرين نهاية وحدة.",
+    "empty": "لا شهادات بعد",
+    "emptyHint": "أنهِ دورة — كل الدروس وتمرين كل وحدة — وتصدر شهادة تلقائيًا.",
+    "browse": "تصفّح الدورات",
+    "issued": "صدرت في {date}",
+    "view": "عرض",
+    "preparing": "يجري إعداد ملف PDF الخاص بك",
+    "pdfSoon": "PDF قريبًا",
+    "retry": "حاول مرة أخرى",
+    "pdf": "PDF",
+    "copied": "نُسخ",
+    "copy": "نسخ الرابط"
+  },
+  "leaderboard": {
+    "title": "لوحة الصدارة",
+    "subtitle": "المتعلّمون مرتّبون حسب نقاط الخبرة التي كسبوها.",
+    "rank": "ترتيبك",
+    "rankValue": "#{rank}",
+    "notRanked": "لست ضمن أفضل {places} بعد",
+    "xp": "نقاط خبرتك",
+    "level": "المستوى {level}",
+    "streak": "السلسلة الحالية",
+    "empty": "لم يكسب أحد نقاط خبرة بعد. أكمل درسًا أو انجح في اختبار لتكون الأول.",
+    "myCourses": "انتقل إلى دوراتي",
+    "you": "أنت",
+    "levelShort": "م {level}"
+  },
+  "favorites": {
+    "title": "المفضّلة",
+    "subtitle": "دورات حفظتها لوقت لاحق.",
+    "empty": "لم تحفظ شيئًا بعد",
+    "emptyHint": "اضغط حفظ على أي دورة لتبقيها هنا.",
+    "browse": "تصفّح الدورات",
+    "by": "من {name}"
+  },
+  "quizzes": {
+    "all": "كل الاختبارات",
+    "title": "الاختبارات",
+    "subtitle": "اختبارات تدريبية منشورة على Datarango. أداؤها هنا تدريب — لا يقدّم أي دورة.",
+    "search": "ابحث في الاختبارات…",
+    "noMatch": "لا شيء يطابق هذا البحث",
+    "none": "لا اختبارات منشورة بعد",
+    "noMatchHint": "جرّب كلمة أخرى.",
+    "noneHint": "عندما ينشر منشئ اختبارًا، يظهر هنا.",
+    "card": {
+      "marking": "قيد التصحيح",
+      "passed": "ناجح",
+      "attempted": "تمت المحاولة",
+      "noDescription": "لا وصف.",
+      "questions": "{count, plural, zero {لا أسئلة} one {سؤال واحد} two {سؤالان} few {# أسئلة} many {# سؤالًا} other {# سؤال}}",
+      "toPass": "{percent} للنجاح",
+      "minutes": "{count, number} د",
+      "notScored": "لم يُقيَّم بعد",
+      "best": "الأفضل {percent}",
+      "attemptsUsed": "استُخدم {used} من {count, plural, zero {# محاولة} one {محاولة واحدة} two {محاولتين} few {# محاولات} many {# محاولة} other {# محاولة}}",
+      "attempts": "{count, plural, zero {لا محاولات} one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}",
+      "viewSubmission": "عرض التسليم ←",
+      "review": "مراجعة ←",
+      "tryAgain": "حاول مرة أخرى ←",
+      "start": "ابدأ الاختبار ←"
+    }
+  },
+  "creatorPage": {
+    "notFound": "لم يُعثر على المنشئ",
+    "browse": "تصفّح الدورات",
+    "followers": "<n>{count, number}</n> {count, plural, zero {متابع} one {متابع} two {متابع} few {متابعين} many {متابعًا} other {متابع}}",
+    "courses": "<n>{count, number}</n> {count, plural, zero {دورة} one {دورة} two {دورة} few {دورات} many {دورة} other {دورة}}",
+    "coursesTitle": "الدورات",
+    "noCourses": "لا دورات منشورة بعد"
+  },
+  "datasets": {
+    "title": "مجموعات البيانات",
+    "subtitle": "بيانات حقيقية للتعلّم والتنافس.",
+    "search": "ابحث في مجموعات البيانات…",
+    "noMatch": "لا شيء يطابق هذا البحث",
+    "none": "لا مجموعات بيانات منشورة بعد",
+    "noMatchHint": "جرّب كلمة أخرى.",
+    "noneHint": "تظهر مجموعات البيانات المنشورة هنا، جاهزة للاستكشاف.",
+    "columns": {
+      "dataset": "مجموعة البيانات",
+      "tags": "الوسوم",
+      "license": "الترخيص",
+      "downloads": "التنزيلات",
+      "updated": "آخر تحديث",
+      "open": "فتح"
+    },
+    "noSummary": "لا ملخص بعد.",
+    "moreTags": "+{count, number}",
+    "view": "عرض ←"
+  },
+  "dataset": {
+    "title": "مجموعة بيانات",
+    "loading": "جارٍ التحميل…",
+    "notFound": "لم يُعثر على مجموعة البيانات",
+    "notFoundHint": "ربما أُلغي نشرها.",
+    "back": "العودة إلى مجموعات البيانات",
+    "noSummary": "لا ملخص بعد.",
+    "all": "كل مجموعات البيانات",
+    "downloads": "{count, plural, zero {لا تنزيلات} one {تنزيل واحد} two {تنزيلان} few {# تنزيلات} many {# تنزيلًا} other {# تنزيل}}",
+    "version": "الإصدار {number}",
+    "published": "نُشر في {date}",
+    "noFiles": "لا ملفات في هذا الإصدار",
+    "noFilesHint": "لم ينتهِ الناشر من رفع محتوى هذا الإصدار.",
+    "columns": {
+      "file": "الملف",
+      "size": "الحجم",
+      "type": "النوع"
+    },
+    "download": "تنزيل",
+    "history": "سجل الإصدارات",
+    "draft": "مسودة"
+  },
+  "notebooks": {
+    "title": "الدفاتر",
+    "subtitle": "نواة Jupyter خاصة بك، للعمل على مواد الدورات ومجموعات البيانات.",
+    "history": "السجل",
+    "starting": "جارٍ البدء…",
+    "start": "ابدأ دفترًا",
+    "empty": "لا دفتر قيد التشغيل",
+    "emptyHint": "يمنحك تشغيل دفتر نواة لمدة تصل إلى ساعتين. تُستعاد بعد 15 دقيقة من عدم النشاط — تُحفظ ملفاتك، أما النواة فلا.",
+    "new": "دفتر جديد",
+    "stopping": "جارٍ الإيقاف…",
+    "stop": "إيقاف",
+    "status": {
+      "pending": {
+        "label": "في الانتظار",
+        "note": "قُبل الطلب — لا شيء يعمل بعد."
+      },
+      "starting": {
+        "label": "جارٍ البدء",
+        "note": "جارٍ سحب الصورة وتشغيل النواة."
+      },
+      "running": {
+        "label": "قيد التشغيل",
+        "note": "النواة تعمل وتستجيب."
+      },
+      "stopping": {
+        "label": "جارٍ الإيقاف",
+        "note": "طُلب الإيقاف؛ بانتظار بيئة التشغيل."
+      },
+      "stopped": {
+        "label": "متوقف",
+        "note": "انتهت النواة. حُفظت ملفاتك."
+      },
+      "failed": {
+        "label": "فشل",
+        "note": "لم تبدأ أبدًا، أو توقفت فجأة."
+      },
+      "reason": "السبب: <b>{reason}</b>"
+    },
+    "expired": "تجاوز حدّه الزمني، وسيُستعاد قريبًا",
+    "leftHours": "يتبقى {hours} س {minutes} د",
+    "leftMinutes": "يتبقى {minutes} د"
+  },
+  "search": {
+    "title": "البحث",
+    "emptySubtitle": "ابحث عن الدورات والاختبارات ومجموعات البيانات والمسابقات في Datarango.",
+    "empty": "ابحث عن شيء",
+    "emptyHint": "استخدم المربع في الأعلى للبحث في الدورات والاختبارات ومجموعات البيانات والمسابقات.",
+    "resultsTitle": "البحث: {q}",
+    "resultsSubtitle": "الدورات والاختبارات ومجموعات البيانات والمسابقات في Datarango.",
+    "tabs": {
+      "course": "الدورات",
+      "quiz": "الاختبارات",
+      "dataset": "مجموعات البيانات",
+      "competition": "المسابقات"
+    },
+    "kind": {
+      "course": "دورة",
+      "quiz": "اختبار",
+      "dataset": "مجموعة بيانات",
+      "competition": "مسابقة"
+    },
+    "unavailable": "البحث غير متاح",
+    "unavailableHint": "فهرس البحث لا يستجيب الآن. ما زال بإمكانك تصفّح الكتالوج.",
+    "browse": "تصفّح الدورات",
+    "noMatch": {
+      "course": "لا دورات تطابق «{q}»",
+      "quiz": "لا اختبارات تطابق «{q}»",
+      "dataset": "لا مجموعات بيانات تطابق «{q}»",
+      "competition": "لا مسابقات تطابق «{q}»"
+    },
+    "noMatchHint": "جرّب كلمات أقل، أو تبويبًا آخر في الأعلى.",
+    "pageInfo": "الصفحة {page} من {pages} · {count, plural, zero {لا نتائج} one {نحو نتيجة واحدة} two {نحو نتيجتين} few {نحو # نتائج} many {نحو # نتيجة} other {نحو # نتيجة}}",
+    "previous": "السابق",
+    "next": "التالي",
+    "closed": "مغلقة",
+    "modules": "{count, plural, zero {لا وحدات} one {وحدة واحدة} two {وحدتان} few {# وحدات} many {# وحدة} other {# وحدة}}",
+    "questions": "{count, plural, zero {لا أسئلة} one {سؤال واحد} two {سؤالان} few {# أسئلة} many {# سؤالًا} other {# سؤال}}",
+    "files": "{count, plural, zero {لا ملفات} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+    "scoredBy": "تُقيَّم بـ{metric}",
+    "ends": "تنتهي في {date}",
+    "updated": "حُدّث في {date}"
+  },
+  "toasts": {
+    "downloadFailed": "تعذّر بدء التنزيل.",
+    "joined": "انضممت — بالتوفيق!",
+    "submissionReceived": "استُلم التسليم — بانتظار التقييم.",
+    "unlocked": "فُتحت — الدورة في مكتبتك.",
+    "rewardSaved": "حُفظت المكافأة.",
+    "priceSaved": "حُفظ السعر.",
+    "enrolled": "تم تسجيلك",
+    "notebookStarting": "جارٍ تشغيل الدفتر",
+    "notebookStopped": "أُوقف الدفتر"
+  },
+  "learnerShell": {
+    "greeting": {
+      "welcome": "مرحبًا بعودتك يا {name}",
+      "morning": "صباح الخير يا {name}",
+      "afternoon": "طاب يومك يا {name}",
+      "evening": "مساء الخير يا {name}"
+    },
+    "learner": "متعلّم",
+    "subtitle": "تابع من حيث توقفت",
+    "search": "ابحث في الدورات والاختبارات…",
+    "role": "متعلّم",
+    "orgView": "عرض {org}"
+  },
+  "paystackReturn": {
+    "myCourses": "دوراتي",
+    "wallet": "المحفظة",
+    "courseTitle": "تم الأمر",
+    "courseBody": "استُلم الدفع والدورة لك. الإيصال في طريقه إلى بريدك الإلكتروني.",
+    "startLearning": "ابدأ التعلّم",
+    "backToCourse": "العودة إلى الدورة",
+    "tokensTitle": "{count, plural, zero {# رمز في الطريق} one {رمز واحد في الطريق} two {رمزان في الطريق} few {# رموز في الطريق} many {# رمزًا في الطريق} other {# رمز في الطريق}}",
+    "tokensBought": "اشتُريت الرموز",
+    "tokensBody": "استُلم الدفع. ستظهر في محفظتك خلال ثوانٍ، والإيصال في طريقه إلى بريدك الإلكتروني."
+  },
+  "inviteDone": {
+    "home": "انتقل إلى لوحة التحكم",
+    "description": "ستظهر الدورات التي يُسندونها إليك في لوحة التحكم."
+  },
+  "console": {
+    "common": {
+      "copy": "نسخ",
+      "copied": "تم النسخ",
+      "today": "اليوم",
+      "yesterday": "أمس",
+      "daysAgo": "{count, plural, zero {اليوم} one {منذ يوم واحد} two {منذ يومين} few {منذ # أيام} many {منذ # يومًا} other {منذ # يوم}}",
+      "cancel": "إلغاء",
+      "saving": "جارٍ الحفظ…",
+      "back": "رجوع",
+      "noOrg": "لم يتم اختيار مؤسسة",
+      "noOrgHint": "انتقل إلى مؤسسة أولًا.",
+      "save": "حفظ",
+      "loading": "جارٍ التحميل…",
+      "continue": "متابعة",
+      "previous": "السابق",
+      "next": "التالي"
+    },
+    "roles": {
+      "pageTitle": "الأدوار والصلاحيات",
+      "pickOrg": "اختر مؤسسة لعرض أدوارها.",
+      "subtitle": "ما يسمح به كل دور للعضو. يمكن لسياسات الوصول إضافة صلاحيات إلى الدور أو إزالتها منه.",
+      "new": "دور جديد",
+      "readOnly": "يمكنك عرض الأدوار دون تغييرها. التعديل يتطلب <p></p>.",
+      "search": "ابحث في الأدوار…",
+      "type": "النوع",
+      "builtIn": "مدمج",
+      "custom": "مخصص",
+      "noMatch": "لا توجد أدوار مطابقة",
+      "noMatchHint": "جرّب بحثًا آخر أو امسح عامل التصفية.",
+      "role": "الدور",
+      "permissions": "الصلاحيات",
+      "areas": "المجالات",
+      "members": "الأعضاء",
+      "actions": "الإجراءات",
+      "none": "لا شيء",
+      "view": "عرض",
+      "sheet": {
+        "builtIn": "مدمج. تحدده المنصة، لذا يحمل المعنى نفسه في كل مؤسسة.",
+        "custom": "خاص بهذه المؤسسة.",
+        "holders": "{count, plural, zero {لا يحمله أي عضو.} one {يحمله عضو واحد.} two {يحمله عضوان.} few {يحمله # أعضاء.} many {يحمله # عضوًا.} other {يحمله # عضو.}}",
+        "empty": "بلا صلاحيات. يمكن للعضو صاحب هذا الدور تسجيل الدخول ولا يرى شيئًا آخر.",
+        "inUse": "انقل أعضاءه إلى دور آخر أولًا",
+        "delete": "حذف الدور",
+        "edit": "تعديل الدور"
+      },
+      "newSubtitle": "اختر بدقة ما يمكن للأعضاء أصحاب هذا الدور فعله.",
+      "all": "كل الأدوار",
+      "cantCreate": "لا يمكنك إنشاء أدوار",
+      "createNeeds": "إنشاء الأدوار يتطلب <p></p>.",
+      "editName": "تعديل {role}",
+      "editSubtitle": "الصلاحيات التي تحفظها تحل محل مجموعة الدور الحالية.",
+      "cantEdit": "لا يمكنك تعديل الأدوار",
+      "editNeeds": "تعديل الأدوار يتطلب <p></p>.",
+      "notFound": "لم يتم العثور على الدور",
+      "notFoundHint": "ربما تم حذفه.",
+      "builtInLocked": "لا يمكن تعديل الأدوار المدمجة",
+      "builtInLockedHint": "أنشئ بدلًا من ذلك دورًا مخصصًا بالصلاحيات التي تحتاجها."
+    },
+    "createOrg": {
+      "title": "أنشئ مؤسستك",
+      "body": "تتيح لك المؤسسات دعوة الأعضاء وإسناد الدورات وإدارة المقاعد.",
+      "name": "اسم المؤسسة",
+      "placeholder": "أكاديمية أكمي",
+      "creating": "جارٍ الإنشاء…",
+      "create": "إنشاء مؤسسة"
+    },
+    "suspended": {
+      "banner": "اشتراك {org} معلّق. لا يمكن للأعضاء استخدام المنصة حتى تُدفع الفاتورة المستحقة. كل شيء محفوظ وسيعود كما كان.",
+      "title": "الاشتراك معلّق",
+      "payerBody": "اشتراك {org} معلّق، لذا توقف أعضاؤها ودوراتها وتقاريرها مؤقتًا. ادفع الفاتورة المستحقة لإعادة كل شيء كما كان.",
+      "memberBody": "اشتراك {org} معلّق. تواصل مع مسؤول مؤسستك لاستعادة الوصول.",
+      "goToBilling": "الانتقال إلى الفوترة"
+    },
+    "invoiceStatus": {
+      "open": "مستحقة",
+      "paid": "مدفوعة",
+      "uncollectible": "غير مدفوعة",
+      "void": "ملغاة",
+      "noCharge": "بلا رسوم"
+    },
+    "coursePurchase": {
+      "owned": "مؤسستك تملك هذه الدورة.",
+      "paid": "دورة مدفوعة · {amount}",
+      "paidHint": "مشمولة إن كانت خطتك تغطي الكتالوج. وإلا فاشترِها مرة واحدة لمؤسستك وأسندها لمن تشاء.",
+      "buyFor": "اشترِ مقابل {amount}",
+      "needs": "الشراء يتطلب <p></p>.",
+      "confirmTitle": "شراء {title} لمؤسستك؟",
+      "confirmBody": "سيُخصم {amount} من فوترة مؤسستك. بعدها يمكنك إسناد الدورة إلى أي عضو.",
+      "cancel": "إلغاء",
+      "bought": "تم شراء الدورة. يمكنك الآن إسنادها إلى الأعضاء.",
+      "redirecting": "جارٍ فتح صفحة الدفع…",
+      "paying": "جارٍ الدفع…",
+      "pay": "ادفع {amount}"
+    },
+    "memberAction": {
+      "suspend": {
+        "title": "تعليق {name}؟",
+        "body": "سيفقد الوصول إلى هذه المؤسسة ودوراتها خلال دقيقة، لكنه يبقى عضوًا: يُحتفظ بدوره ومقعده وتقدّمه. أعِده لاستعادة كل شيء.",
+        "confirm": "تعليق",
+        "pending": "جارٍ التعليق…"
+      },
+      "restore": {
+        "title": "إعادة {name}؟",
+        "body": "يستعيد الوصول بالدور نفسه الذي كان لديه من قبل.",
+        "confirm": "إعادة",
+        "pending": "جارٍ الإعادة…"
+      },
+      "delete": {
+        "title": "إزالة {name}؟",
+        "body": "ستتم إزالته من هذه المؤسسة ويفقد الوصول فورًا، ويصبح مقعده شاغرًا. يبقى سجل تعلّمه الشخصي ملكًا له. يمكنك دعوته مجددًا لاحقًا.",
+        "confirm": "إزالة",
+        "pending": "جارٍ الإزالة…"
+      }
+    },
+    "permissions": {
+      "members": {
+        "view": "عرض الأعضاء",
+        "invite": "دعوة الأعضاء",
+        "manage": "تعديل الأعضاء (تغيير الدور)",
+        "suspend": "تعليق الأعضاء وإعادتهم",
+        "delete": "إزالة الأعضاء"
+      },
+      "roles": {
+        "manage": "إدارة الأدوار"
+      },
+      "courses": {
+        "assign": "إسناد الدورات",
+        "manage": "إنشاء دورات المؤسسة ونشرها"
+      },
+      "reports": {
+        "view": "عرض تقارير التقدّم"
+      },
+      "competitions": {
+        "manage": "إدارة المسابقات"
+      },
+      "rewards": {
+        "manage": "إدارة المكافآت"
+      },
+      "billing": {
+        "view": "عرض الفوترة",
+        "manage": "إدارة الفوترة"
+      },
+      "settings": {
+        "manage": "إدارة الإعدادات"
+      },
+      "grading": {
+        "grade": "تصحيح الإجابات"
+      }
+    },
+    "permissionGroups": {
+      "members": "الأعضاء",
+      "roles": "الأدوار",
+      "courses": "الدورات",
+      "reports": "التقارير",
+      "competitions": "المسابقات",
+      "rewards": "المكافآت",
+      "billing": "الفوترة",
+      "settings": "الإعدادات",
+      "grading": "التصحيح",
+      "other": "أخرى"
+    },
+    "invite": {
+      "title": "دعوة عضو",
+      "ready": "الدعوة جاهزة",
+      "emailed": "أرسلنا بريدًا إلى {email}. يمكنك أيضًا مشاركة الرابط بنفسك.",
+      "notEmailed": "رسائل الدعوة معطّلة لهذه المؤسسة، لذا شارك هذا الرابط مع {email}.",
+      "copyLink": "نسخ الرابط",
+      "terms": "ينضم بدور {role}. صالح حتى {date}، ولـ {email} فقط.",
+      "another": "دعوة شخص آخر",
+      "done": "تم",
+      "description": "ينضم عند فتح الرابط وتسجيل الدخول بعنوان البريد هذا.",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "person@company.com",
+      "role": "الدور",
+      "sending": "جارٍ الإرسال…",
+      "send": "إرسال الدعوة"
+    },
+    "roleForm": {
+      "section": "الدور",
+      "sectionHint": "ما يراه الأعضاء بجوار أسمائهم.",
+      "name": "الاسم",
+      "clash": "هذا اسم دور مدمج. اختر اسمًا آخر.",
+      "placeholder": "منسق التدريب",
+      "clear": "مسح",
+      "selectAll": "تحديد الكل",
+      "count": "{selected} من {count, plural, zero {# صلاحية} one {صلاحية واحدة} two {صلاحيتين} few {# صلاحيات} many {# صلاحية} other {# صلاحية}}. لا شيء آخر ضمني.",
+      "save": "حفظ الدور",
+      "create": "إنشاء الدور"
+    },
+    "gradingAnswer": {
+      "theirAnswer": "إجابته",
+      "blank": "تُركت فارغة",
+      "toMark": "بانتظار التصحيح",
+      "marked": "مصحّحة",
+      "auto": "تلقائي",
+      "points": "{points}/{total}",
+      "pointsLabel": "النقاط",
+      "outOf": "من {total}",
+      "feedback": "الملاحظات <muted>(اختياري)</muted>",
+      "feedbackPlaceholder": "ما كان جيدًا، وما الذي نقص…",
+      "feedbackHint": "يرى المتعلّم هذا. الدرجة وحدها لا تشرح شيئًا — وهذا ما يجعل انتظار التصحيح اليدوي مجديًا.",
+      "record": "تسجيل الدرجة",
+      "given": "الملاحظات المقدّمة: {feedback}"
+    },
+    "policyEditor": {
+      "section": "السياسة",
+      "sectionHint": "اسم يتعرّف عليه الناس عند إرفاقها.",
+      "name": "الاسم",
+      "namePlaceholder": "محررو الدورات: مسار البيانات",
+      "description": "الوصف",
+      "optional": "اختياري.",
+      "descriptionPlaceholder": "يمكنه تعديل دورات مسار البيانات فقط وعرض تقاريرها",
+      "statements": "البيانات",
+      "statementsHint": "كل بيان يسمح بإجراءات أو يمنعها، على مستوى المؤسسة كلها أو على دورات مختارة. المنع يغلب دائمًا، ولا يتأثر المالكون أبدًا.",
+      "visual": "مرئي",
+      "json": "JSON",
+      "document": "مستند السياسة",
+      "syntax": "الإجراءات: صلاحية مثل <permission></permission>، أو حرف بدل لمجال مثل <area></area>، أو <code>*</code>. الموارد: <code>*</code> أو <course></course>.",
+      "add": "إضافة بيان",
+      "nameRule": "امنح السياسة اسمًا من 2 إلى 80 حرفًا.",
+      "ready": "جاهزة للحفظ.",
+      "save": "حفظ السياسة",
+      "create": "إنشاء السياسة",
+      "problem": {
+        "none": "أضف بيانًا واحدًا على الأقل.",
+        "tooMany": "{max} بيانًا كحد أقصى.",
+        "effect": "البيان {n}: يجب أن يكون التأثير \"allow\" أو \"deny\".",
+        "noActions": "البيان {n}: اختر إجراءً واحدًا على الأقل.",
+        "unknownAction": "البيان {n}: إجراء غير معروف \"{action}\".",
+        "starWithCourses": "البيان {n}: لا يمكن الجمع بين \"*\" والدورات.",
+        "noCourses": "البيان {n}: اختر دورة واحدة على الأقل.",
+        "badResource": "البيان {n}: يجب أن يكون المورد \"{resource}\" إما \"*\" أو \"course:'<id>'\".",
+        "notScopable": "البيان {n}: يمكن قصر إجراءات الدورات والإسناد والتقارير فقط على دورات.",
+        "invalidJson": "JSON غير صالح: {detail}",
+        "shape": "المتوقع '{' \"statements\": [ ... ] '}'.",
+        "statementShape": "البيان {n}: يحتاج إلى \"effect\" و\"actions\" (نصوص)، و\"resources\" (نصوص) اختياريًا."
+      },
+      "statement": {
+        "title": "البيان {n}",
+        "effectLabel": "تأثير البيان {n}",
+        "allow": "سماح",
+        "deny": "منع",
+        "removes": "يزيل الوصول",
+        "adds": "يضيف الوصول",
+        "remove": "إزالة البيان {n}",
+        "actions": "الإجراءات",
+        "every": "كل الصلاحيات",
+        "appliesTo": "ينطبق على",
+        "wholeOrg": "المؤسسة كلها",
+        "notScopable": "يمكن قصر إجراءات الدورات والإسناد والتقارير فقط على دورات",
+        "specific": "دورات محددة",
+        "scopeHint": "لقصر بيان على دورات، اختر إجراءات الدورات أو الإسناد أو التقارير فقط.",
+        "courses": "الدورات",
+        "chooseCourses": "اختر الدورات",
+        "searchCourses": "ابحث في الدورات…"
+      }
+    },
+    "sso": {
+      "domains": {
+        "title": "النطاقات",
+        "body": "طالب بالنطاقات التي تستخدمها عناوين بريد أفرادك، ثم أثبت أنك تتحكم بكل منها بسجل DNS. يربط تسجيل الدخول الموحّد عملية الدخول بهذه المؤسسة من خلالها — والنطاق غير الموثّق لا يوجّه أحدًا.",
+        "add": "إضافة نطاق",
+        "placeholder": "acme.com",
+        "claiming": "جارٍ المطالبة…",
+        "claim": "مطالبة",
+        "none": "لم تتم المطالبة بأي نطاق بعد.",
+        "verified": "موثّق",
+        "pending": "قيد الانتظار",
+        "checking": "جارٍ الفحص…",
+        "check": "فحص DNS",
+        "remove": "إزالة {domain}",
+        "publish": "انشر سجل TXT هذا، ثم اضغط فحص DNS. قد يستغرق انتشاره بضع دقائق.",
+        "host": "المضيف",
+        "copyHost": "نسخ المضيف",
+        "value": "القيمة",
+        "copyValue": "نسخ القيمة",
+        "notVisible": "{error} — السجل غير مرئي لنا بعد."
+      },
+      "connection": {
+        "title": "تسجيل الدخول الموحّد",
+        "body": "اربط تسجيل الدخول بمزوّد الهوية الخاص بك عبر OpenID Connect. يُوجَّه من يطابق بريدهم نطاقًا موثّقًا أعلاه إلى مزوّد الهوية بدل إدخال كلمة مرور هنا، ويُضافون إلى هذه المؤسسة عند أول تسجيل دخول.",
+        "enabled": "مفعّل",
+        "disabled": "معطّل",
+        "noDomain": "لا يوجد نطاق موثّق بعد. يمكنك حفظ اتصال الآن، لكن لن يُوجَّه إليه أحد حتى يُوثَّق نطاق واحد على الأقل أعلاه — فالتوثيق هو ما يثبت أن البريد يخص هذه المؤسسة.",
+        "issuer": "عنوان URL للجهة المُصدِرة",
+        "issuerHint": "نقرأ من هنا مستند الاكتشاف ومفاتيح التوقيع لمزوّد الهوية.",
+        "clientId": "معرّف العميل",
+        "clientIdPlaceholder": "التطبيق الذي سجّلته لـ Datarango",
+        "secret": "سر العميل",
+        "required": "مطلوب",
+        "keepSecret": "اتركه فارغًا للإبقاء على السر المحفوظ",
+        "secretNew": "يُحفظ مشفّرًا ولا يُعرض مرة أخرى.",
+        "secretStored": "هناك سر محفوظ. اترك هذا فارغًا إلا إذا كنت تجدّده.",
+        "defaultRole": "دور الأعضاء الجدد",
+        "defaultRoleHint": "يُطبَّق عند أول تسجيل دخول لشخص عبر مزوّد الهوية.",
+        "save": "حفظ الاتصال",
+        "saveChanges": "حفظ التغييرات",
+        "remove": "إزالة الاتصال"
+      }
+    },
+    "toasts": {
+      "keySaved": "تم التحقق من المفتاح وحفظه",
+      "keyRemoved": "تمت إزالة المفتاح",
+      "providerSaved": "تم حفظ المزوّد المفضّل",
+      "competitionCreated": "تم إنشاء المسابقة",
+      "competitionOpened": "تم فتح المسابقة",
+      "competitionClosed": "تم إغلاق المسابقة",
+      "subscriptionStarted": "بدأ الاشتراك.",
+      "paymentDone": "تمت عملية الدفع.",
+      "cancelled": "تم الإلغاء — يستمر الوصول حتى نهاية هذه الفترة.",
+      "published": "تم النشر لأعضائك",
+      "unpublished": "أُلغي النشر. عادت الدورة مسودة وأُبلغ مؤلفها.",
+      "orgCreated": "تم إنشاء المؤسسة",
+      "roleCreated": "تم إنشاء الدور",
+      "roleUpdated": "تم تحديث الدور",
+      "roleDeleted": "تم حذف الدور",
+      "inviteRevoked": "تم إلغاء الدعوة",
+      "inviteResent": "تمت إعادة إرسال الدعوة",
+      "settingsSaved": "تم حفظ الإعدادات",
+      "memberSuspended": "تم تعليق العضو",
+      "memberRestored": "تمت إعادة العضو",
+      "memberRemoved": "تمت إزالة العضو",
+      "policyCreated": "تم إنشاء السياسة",
+      "policySaved": "تم حفظ السياسة",
+      "policyDeleted": "تم حذف السياسة",
+      "policyAttached": "تم إرفاق السياسة",
+      "policyDetached": "تم فصل السياسة",
+      "domainClaimed": "تمت المطالبة بالنطاق — انشر الآن سجل TXT",
+      "domainRemoved": "تمت إزالة النطاق",
+      "ssoSaved": "تم حفظ اتصال SSO",
+      "ssoRemoved": "تمت إزالة اتصال SSO"
+    },
+    "roleNames": {
+      "owner": "المالك",
+      "admin": "المسؤول",
+      "manager": "المدير",
+      "instructor": "المدرّب",
+      "member": "العضو"
+    },
+    "members": {
+      "title": "الأعضاء",
+      "pickOrg": "اختر مؤسسة لعرض أعضائها.",
+      "subtitleShort": "الأشخاص في هذه المؤسسة.",
+      "cantSee": "لا يمكنك رؤية الأعضاء",
+      "cantSeeBody": "رؤية الأعضاء تتطلب <p></p>. اطلبها من مالك أو مسؤول.",
+      "subtitle": "من في هذه المؤسسة، وأدوارهم، ومن تمت دعوته.",
+      "tabMembers": "الأعضاء",
+      "tabMembersCount": "الأعضاء ({count, number})",
+      "tabInvites": "الدعوات المعلّقة ({count, number})",
+      "search": "ابحث بالاسم أو البريد…",
+      "role": "الدور",
+      "status": "الحالة",
+      "statuses": {
+        "active": "نشط",
+        "suspended": "معلّق",
+        "removed": "مُزال"
+      },
+      "none": "لا يوجد أعضاء بعد",
+      "noMatch": "لا أحد مطابق",
+      "noneHint": "ادعُ أشخاصًا للبدء.",
+      "noMatchHint": "جرّب بحثًا آخر أو امسح عوامل التصفية.",
+      "member": "العضو",
+      "joined": "تاريخ الانضمام",
+      "actions": "الإجراءات",
+      "shown": "{shown} من {count, plural, zero {# شخص} one {شخص واحد} two {شخصين} few {# أشخاص} many {# شخصًا} other {# شخص}}",
+      "actionsFor": "إجراءات {name}",
+      "view": "عرض",
+      "edit": "تعديل",
+      "suspend": "تعليق",
+      "restore": "إعادة",
+      "delete": "حذف",
+      "invites": {
+        "none": "لا توجد دعوات معلّقة",
+        "noneHint": "تظهر هنا الدعوات التي لم تُقبل بعد.",
+        "search": "ابحث بالبريد…",
+        "status": "الحالة",
+        "waiting": "بانتظار القبول",
+        "expired": "منتهية",
+        "email": "البريد الإلكتروني",
+        "role": "الدور",
+        "invitedBy": "دعاه",
+        "sent": "أُرسلت",
+        "expires": "تنتهي",
+        "actions": "الإجراءات",
+        "resend": "إعادة الإرسال",
+        "revoke": "إلغاء",
+        "resendHint": "تُنشئ إعادة الإرسال رابطًا جديدًا بمدة صلاحية جديدة؛ ويتوقف الرابط القديم عن العمل."
+      }
+    },
+    "member": {
+      "all": "كل الأعضاء",
+      "title": "العضو",
+      "notFound": "لم يتم العثور على العضو",
+      "notFoundHint": "ربما لم يكن في هذه المؤسسة قط، أو الرابط غير صحيح.",
+      "suspendedBody": "منذ {date}. لا يمكنه استخدام هذه المؤسسة حتى تتم إعادته؛ يُحتفظ بدوره وتقدّمه.",
+      "membership": "العضوية",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "role": "الدور",
+      "status": "الحالة",
+      "joined": "تاريخ الانضمام",
+      "acceptedPolicy": "قبِل السياسة",
+      "assigned": "الدورات المسندة",
+      "assignedHint": "الدورات التي أسندتها إليه هذه المؤسسة.",
+      "noneAssigned": "لا توجد دورات مسندة بعد.",
+      "course": "الدورة",
+      "assignedWhen": "أُسندت {when}",
+      "access": "ما يمكنه فعله",
+      "accessHint": "صلاحيات دوره بعد تطبيق سياسات الوصول.",
+      "learningOnly": "للتعلّم فقط — بلا صلاحيات في المؤسسة.",
+      "policiesApplied": "السياسات المطبّقة:",
+      "via": "(عبر {via, select, role {الدور} member {العضو} other {{via}}})"
+    },
+    "memberEdit": {
+      "back": "العودة إلى العضو",
+      "title": "تعديل العضو",
+      "notFound": "لم يتم العثور على العضو",
+      "notFoundHint": "ربما تمت إزالته، أو الرابط غير صحيح.",
+      "editName": "تعديل {name}",
+      "cantEdit": "لا يمكنك تعديل هذا العضو",
+      "owner": "لا يمكن تغيير دور المالك.",
+      "removed": "تمت إزالته من المؤسسة. ادعُه مجددًا لمنحه دورًا.",
+      "suspended": "إنه معلّق. أعِده أولًا.",
+      "needs": "تعديل الأعضاء يتطلب <p></p>، ولا يمكنك تغيير دورك بنفسك.",
+      "role": "الدور",
+      "roleHint": "يحدد ما يمكنه فعله في هذه المؤسسة. تظل سياسات الوصول المرفقة سارية.",
+      "pick": "اختر دورًا",
+      "custom": "{role} (مخصص)",
+      "learningOnly": "للتعلّم فقط — بلا صلاحيات في المؤسسة."
+    },
+    "statementSummary": {
+      "everything": "كل شيء",
+      "actions": "{count, plural, zero {# إجراء} one {إجراء واحد} two {إجراءان} few {# إجراءات} many {# إجراءً} other {# إجراء}}",
+      "org": "على مستوى المؤسسة",
+      "onCourse": "على {course}",
+      "oneCourse": "دورة واحدة",
+      "onCourses": "على {count, plural, zero {# دورة} one {دورة واحدة} two {دورتين} few {# دورات} many {# دورةً} other {# دورة}}",
+      "summary": "{actions} {where}"
+    },
+    "policies": {
+      "title": "سياسات الوصول",
+      "cantSee": "لا يمكنك رؤية سياسات الوصول",
+      "viewNeeds": "رؤيتها تتطلب <p></p>.",
+      "aCourse": "دورة",
+      "subtitle": "اضبط بدقة ما يمكن للأدوار والأعضاء فعله. تضيف السياسات صلاحيات إلى الدور أو تزيلها منه، على مستوى المؤسسة كلها أو على دورات محددة. المنع يغلب دائمًا، ولا يتأثر المالكون أبدًا.",
+      "new": "سياسة جديدة",
+      "readOnly": "يمكنك عرض السياسات دون تغييرها. التعديل يتطلب <p></p>.",
+      "search": "ابحث في السياسات…",
+      "contains": "تحتوي على",
+      "allowStatements": "بيانات السماح",
+      "denyStatements": "بيانات المنع",
+      "none": "لا توجد سياسات بعد",
+      "noneManage": "لدى الأعضاء صلاحيات دورهم بالضبط حتى تضيف سياسة. <link>أنشئ واحدة</link> لتسمح مثلًا لشخص بإدارة بضع دورات فقط.",
+      "noneView": "لدى الأعضاء صلاحيات دورهم بالضبط.",
+      "noMatch": "لا توجد سياسات مطابقة",
+      "noMatchHint": "جرّب بحثًا آخر أو امسح عامل التصفية.",
+      "policy": "السياسة",
+      "statements": "البيانات",
+      "attachedTo": "مرفقة بـ",
+      "updated": "آخر تحديث",
+      "notAttached": "غير مرفقة",
+      "roleCount": "{count, plural, zero {# دور} one {دور واحد} two {دوران} few {# أدوار} many {# دورًا} other {# دور}}",
+      "memberCount": "{count, plural, zero {# عضو} one {عضو واحد} two {عضوان} few {# أعضاء} many {# عضوًا} other {# عضو}}",
+      "deny": "منع",
+      "allow": "سماح",
+      "more": "+{count, number} أخرى",
+      "checker": {
+        "title": "فحص وصول عضو",
+        "description": "ما يمكن لشخص فعله الآن: صلاحيات دوره، معدّلةً بالسياسات المطبّقة عليه أو على دوره.",
+        "member": "العضو",
+        "choose": "اختر عضوًا",
+        "roleOwner": "الدور <b>{role}</b>. يملك المالكون كل الصلاحيات دائمًا؛ ولا تنطبق عليهم السياسات.",
+        "roleNoPolicies": "الدور <b>{role}</b>. لا تنطبق أي سياسة، لذا لديه صلاحيات الدور بالضبط.",
+        "role": "الدور <b>{role}</b>.",
+        "via": "{name} · عبر {via, select, role {الدور} other {العضو}}",
+        "added": "أضافتها سياسة",
+        "denied": "منعتها سياسة",
+        "courseSpecific": "خاصة بدورات",
+        "onlyOn": "{permission} على <b>{course}</b> فقط",
+        "except": "{permission} في كل مكان عدا <b>{course}</b>"
+      },
+      "newTitle": "سياسة وصول جديدة",
+      "newSubtitle": "اكتب البيانات، ثم أرفق السياسة بأدوار أو أعضاء.",
+      "all": "كل السياسات",
+      "cantCreate": "لا يمكنك إنشاء سياسات",
+      "createNeeds": "إنشاء السياسات يتطلب <p></p>.",
+      "one": "سياسة وصول",
+      "detailSubtitle": "بياناتها ومن تنطبق عليه.",
+      "delete": "حذف",
+      "notFound": "لم يتم العثور على السياسة",
+      "notFoundHint": "ربما تم حذفها.",
+      "document": "المستند",
+      "deleteTitle": "حذف {name}؟",
+      "deleteBody": "{count, plural, =0 {ليست مرفقة بأحد، لذا لن يتغير وصول أي شخص.} zero {ليست مرفقة بأحد، لذا لن يتغير وصول أي شخص.} one {مرفقة بدور أو عضو واحد. يعود وصولهم إلى ما تمنحه أدوارهم والسياسات الأخرى.} two {مرفقة بدورين أو عضوين. يعود وصولهم إلى ما تمنحه أدوارهم والسياسات الأخرى.} few {مرفقة بـ # أدوار أو أعضاء. يعود وصولهم إلى ما تمنحه أدوارهم والسياسات الأخرى.} many {مرفقة بـ # دورًا أو عضوًا. يعود وصولهم إلى ما تمنحه أدوارهم والسياسات الأخرى.} other {مرفقة بـ # دور أو عضو. يعود وصولهم إلى ما تمنحه أدوارهم والسياسات الأخرى.}} لا يمكن التراجع عن هذا.",
+      "deletePolicy": "حذف السياسة",
+      "attachments": {
+        "former": "عضو سابق",
+        "title": "مرفقة بـ",
+        "description": "أرفقها بدور لتطبيقها على كل من يحمله، أو بعضو واحد. تصل التغييرات إلى الأعضاء المسجّلين خلال 30 ثانية تقريبًا.",
+        "none": "ليست مرفقة بعد، لذا لا تؤثر على أحد.",
+        "attachedWhen": "{type, select, role {دور} other {عضو}} · أُرفقت {when}",
+        "detach": "فصل عن {name}",
+        "attachTo": "إرفاق بـ",
+        "aRole": "دور",
+        "aMember": "عضو",
+        "role": "الدور",
+        "member": "العضو",
+        "noMoreRoles": "لا توجد أدوار أخرى للإرفاق",
+        "noMoreMembers": "لا يوجد أعضاء آخرون للإرفاق",
+        "chooseRole": "اختر دورًا",
+        "chooseMember": "اختر عضوًا",
+        "attach": "إرفاق"
+      }
+    },
+    "progressStatus": {
+      "completed": "مكتملة",
+      "inProgress": "قيد التقدّم",
+      "notStarted": "لم تبدأ",
+      "notVisible": "غير مرئية"
+    },
+    "reportWidgets": {
+      "learnersSeries": "المتعلّمون",
+      "lessonsSeries": "الدروس",
+      "assignedSeries": "المسندة",
+      "assignmentsSeries": "الإسنادات",
+      "learners": {
+        "name": "المتعلّمون النشطون أسبوعيًا",
+        "empty": "يُحتسب هنا الأعضاء الذين يكملون درسًا خلال الأسبوع."
+      },
+      "lessons": {
+        "name": "الدروس المكتملة أسبوعيًا",
+        "empty": "الدروس التي ينهيها الأعضاء في الدورات المسندة، أسبوعًا بأسبوع."
+      },
+      "flow": {
+        "name": "المسندة مقابل المكتملة أسبوعيًا",
+        "empty": "الدورات التي تسندها، والتي ينهيها الأعضاء، كل أسبوع."
+      },
+      "status": {
+        "name": "حالة الإسنادات",
+        "empty": "لا توجد إسنادات بعد"
+      },
+      "bands": {
+        "name": "إلى أين وصل المتعلّمون",
+        "empty": "كل متعلّم مُسند، مجمّعًا حسب مقدار ما أنجزه من الدورة."
+      },
+      "weekdays": {
+        "name": "متى يتعلّم الناس",
+        "empty": "الدروس المكتملة في آخر 30 يومًا، حسب أيام الأسبوع."
+      },
+      "courses": {
+        "name": "التقدّم حسب الدورة",
+        "empty": "كل دورة مسندة، مقسّمة إلى مكتملة وقيد التقدّم ولم تبدأ."
+      },
+      "courseTable": {
+        "name": "الدورات",
+        "empty": "أسند دورة وسيظهر هنا معدل إكمالها ومتوسط التقدّم فيها."
+      },
+      "stalled": {
+        "name": "متوقفون (14 يومًا بلا نشاط)",
+        "empty": "يظهر هنا الأعضاء الذين بدأوا دورة ولم يفعلوا شيئًا منذ 14 يومًا."
+      },
+      "topLearners": {
+        "name": "الأكثر نشاطًا (30 يومًا)",
+        "empty": "يظهر هنا الأعضاء الذين أكملوا أكبر عدد من الدروس في آخر 30 يومًا."
+      },
+      "columns": {
+        "course": "الدورة",
+        "assigned": "المسندة",
+        "completion": "الإكمال",
+        "average": "متوسط التقدّم",
+        "last": "آخر نشاط",
+        "member": "العضو",
+        "progress": "التقدّم",
+        "lessons": "الدروس",
+        "coursesDone": "الدورات المكتملة"
+      },
+      "coursesOf": "{done, number} من {assigned, number}"
+    },
+    "overview": {
+      "seatUse": "استخدام المقاعد",
+      "inUse": "قيد الاستخدام",
+      "available": "متاحة",
+      "seats": "المقاعد",
+      "course": "الدورة",
+      "recent": "أحدث الإسنادات",
+      "member": "العضو",
+      "assignedBy": "أسندها",
+      "when": "متى",
+      "status": "الحالة",
+      "members": "الأعضاء",
+      "pending": "{count, plural, =0 {لا توجد دعوات معلّقة} zero {لا توجد دعوات معلّقة} one {دعوة واحدة معلّقة} two {دعوتان معلّقتان} few {# دعوات معلّقة} many {# دعوةً معلّقة} other {# دعوة معلّقة}}",
+      "needs": "يتطلب {permission}",
+      "seatsInUse": "المقاعد المستخدمة",
+      "seatsDescription": "{available, number} متاحة · يتجدد مقابل {amount}",
+      "noPlan": "لا توجد خطة مدفوعة",
+      "activeLearners": "المتعلّمون النشطون (30 يومًا)",
+      "vsBefore": "مقارنةً بالـ 30 يومًا السابقة",
+      "completionRate": "معدل الإكمال",
+      "completedOf": "{completed, number} من {count, plural, zero {# إسناد مرئي} one {إسناد مرئي واحد} two {إسنادين مرئيين} few {# إسنادات مرئية} many {# إسنادًا مرئيًا} other {# إسناد مرئي}}",
+      "hidden": "تقارير التعلّم مخفية",
+      "hiddenBody": "مخططات من يتعلّم تتطلب <p></p>.",
+      "nothing": "لم يُسند شيء بعد",
+      "nothingBody": "تمتلئ المخططات عندما يبدأ الأعضاء التعلّم. <link>أسند دورة</link> للبدء.",
+      "fullReports": "<link>افتح التقارير الكاملة</link> <muted>لكل دورة، ولفترات أخرى، ولتقدّم كل عضو.</muted>",
+      "notVisible": "{count, plural, zero {# إسناد يخص} one {إسناد واحد يخص} two {إسنادان يخصان} few {# إسنادات تخص} many {# إسنادًا يخص} other {# إسناد يخص}} أشخاصًا بدأوا الدورة بأنفسهم من قبل، لذا يبقى تقدّمهم خاصًا."
+    },
+    "orgReports": {
+      "loadFailed": "تعذّر تحميل التقارير",
+      "course": "الدورة",
+      "scope": "كل الدورات المسندة · {members, plural, zero {# عضو} one {عضو واحد} two {عضوان} few {# أعضاء} many {# عضوًا} other {# عضو}} · {courses, plural, zero {# دورة} one {دورة واحدة} two {دورتان} few {# دورات} many {# دورةً} other {# دورة}}",
+      "range": "نطاق الاتجاه",
+      "weeks": "{count, plural, zero {# أسبوع} one {أسبوع واحد} two {أسبوعان} few {# أسابيع} many {# أسبوعًا} other {# أسبوع}}",
+      "activeLearners": "المتعلّمون النشطون",
+      "last30": "آخر 30 يومًا",
+      "lessonsCompleted": "الدروس المكتملة",
+      "completionRate": "معدل الإكمال",
+      "visibleOf": "{completed, number} من {visible, number} مرئية",
+      "averageProgress": "متوسط التقدّم",
+      "acrossVisible": "عبر الإسنادات المرئية",
+      "timeToComplete": "مدة الإكمال",
+      "days": "{count, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "median": "الوسيط، منذ الإسناد"
+    },
+    "progress": {
+      "title": "التقارير",
+      "subtitleShort": "كيف يتقدّم أعضاؤك في الدورات المسندة.",
+      "noAccess": "ليس لديك وصول إلى تقارير التقدّم",
+      "noAccessBody": "رؤية تقدّم الأعضاء تتطلب صلاحية <view></view>. وهي منفصلة عمدًا عن <assign></assign> — فوضع دورة أمام الناس وقراءة تقدّم الجميع صلاحيتان مختلفتان. يمكن لمالك أو مسؤول منحها من صفحة الأدوار.",
+      "subtitle": "كيف يتقدّم أعضاؤك في الدورات التي أسندتها هذه المؤسسة.",
+      "byCourse": "حسب الدورة",
+      "nothing": "لم يُسند شيء بعد",
+      "nothingBody": "يُعرض التقدّم لكل دورة مسندة. أسند دورة إلى أعضائك أولًا وستظهر حالتهم هنا.",
+      "assignedCourses": "الدورات المسندة",
+      "loadFailed": "تعذّر تحميل هذا التقرير",
+      "assigned": "المسندة",
+      "members": "أعضاء",
+      "ownEnrollment": "تسجيل ذاتي",
+      "member": "العضو",
+      "progress": "التقدّم",
+      "lastActivity": "آخر نشاط",
+      "emptyGroup": "لا يوجد أعضاء في هذه المجموعة.",
+      "notVisibleNote": "{count, plural, zero {# عضو كان مسجّلًا} one {عضو واحد كان مسجّلًا} two {عضوان كانا مسجّلين} few {# أعضاء كانوا مسجّلين} many {# عضوًا كانوا مسجّلين} other {# عضو كانوا مسجّلين}} مسبقًا حين أسندت هذه الدورة، لذا فذلك التسجيل شخصي — ولا تستطيع المؤسسة قراءة تقدّمهم. ربما أنهوا الدورة؛ لا سبيل لمعرفة ذلك من هنا.",
+      "all": "الكل",
+      "row": {
+        "former": "(لم يعد عضوًا)",
+        "nameNeeds": "(الاسم يتطلب org.members.view)",
+        "private": "تسجيل ذاتي — التقدّم غير مرئي للمؤسسة",
+        "lessons": "{done, number} من {count, plural, zero {# درس} one {درس واحد} two {درسين} few {# دروس} many {# درسًا} other {# درس}}",
+        "modules": "{done, number}/{count, number} وحدات",
+        "complete": "مكتمل بنسبة {percent, number, percent}",
+        "completedOn": "اكتملت في {date}",
+        "completed": "مكتملة",
+        "assignedOn": "أُسندت في {date}",
+        "notStarted": "لم تبدأ"
+      }
+    },
+    "assignments": {
+      "title": "الإسنادات",
+      "pickOrg": "اختر مؤسسة لعرض إسناداتها.",
+      "subtitle": "الدورات التي طلبت هذه المؤسسة من الأعضاء إكمالها.",
+      "noAccess": "ليس لديك وصول إلى الإسنادات",
+      "needs": "الإسناد يتطلب <p></p>.",
+      "new": "إسناد جديد",
+      "search": "ابحث عن دورة أو عضو…",
+      "course": "الدورة",
+      "member": "العضو",
+      "status": "الحالة",
+      "active": "نشط",
+      "pending": "غير مُفعّل",
+      "none": "لم يُسند شيء بعد",
+      "noMatch": "لا توجد إسنادات مطابقة",
+      "noneHint": "أسند دورة لتضعها أمام أعضائك.",
+      "noMatchHint": "جرّب بحثًا آخر أو امسح عوامل التصفية.",
+      "assigned": "تاريخ الإسناد",
+      "former": "لم يعد عضوًا",
+      "footer": "{shown, number} من {count, plural, zero {# إسناد} one {إسناد واحد} two {إسنادين} few {# إسنادات} many {# إسنادًا} other {# إسناد}}. التقدّم لكل دورة موجود في <link>التقارير</link>، التي تتطلب <p></p>."
+    },
+    "newAssignment": {
+      "title": "إسناد جديد",
+      "subtitle": "ضع دورة أمام أعضائك.",
+      "cantAssign": "لا يمكنك إسناد الدورات",
+      "needs": "الإسناد يتطلب <p></p>.",
+      "doneTitle": "تم إسناد {course}",
+      "doneBody": "{count, plural, zero {لم يُسند إلى أي عضو} one {أُسندت إلى عضو واحد} two {أُسندت إلى عضوين} few {أُسندت إلى # أعضاء} many {أُسندت إلى # عضوًا} other {أُسندت إلى # عضو}}{already, plural, =0 {} zero {} one {، وواحد كانت لديه مسبقًا} two {، واثنان كانت لديهما مسبقًا} few {، و# كانت لديهم مسبقًا} many {، و# كانت لديهم مسبقًا} other {، و# كانت لديهم مسبقًا}}. إنها الآن في لوحاتهم.",
+      "another": "إسناد آخر",
+      "viewAll": "عرض الإسنادات",
+      "all": "كل الإسنادات",
+      "steps": {
+        "course": "الدورة",
+        "members": "الأعضاء",
+        "review": "المراجعة"
+      },
+      "cantList": "يمكنك الإسناد لكن لا يمكنك عرض قائمة الأعضاء",
+      "listNeeds": "اختيار الأشخاص يتطلب <p></p>.",
+      "reviewHint": "راجع قبل الإسناد.",
+      "yourOrg": "مؤسستك",
+      "people": "{count, plural, zero {# شخص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}",
+      "andMore": "و{count, number} آخرون",
+      "whatHappens": "ما الذي يحدث",
+      "whatHappensBody": "يحصل كل عضو على الدورة في لوحته. يُتخطّى من لديه الدورة مسبقًا، لذا لا ضرر من الإسناد مرتين.",
+      "continueWith": "المتابعة مع {course}",
+      "assigning": "جارٍ الإسناد…",
+      "assignTo": "أسند إلى {count, number}",
+      "course": {
+        "title": "اختر دورة",
+        "description": "يمكن إسناد الدورات المنشورة فقط.",
+        "org": "مؤسستك",
+        "catalog": "كتالوج Datarango",
+        "search": "ابحث في الدورات…",
+        "none": "لا توجد دورات هنا",
+        "noneOrg": "لم تنشر مؤسستك أي دورة بعد. <link>أنشئ واحدة</link>.",
+        "noMatch": "جرّب بحثًا آخر.",
+        "noneCatalog": "لم يُنشر شيء في الكتالوج بعد.",
+        "label": "الدورة"
+      },
+      "members": {
+        "title": "اختر الأعضاء",
+        "description": "تم اختيار {count, number}. الأشخاص الذين لديهم هذه الدورة مسبقًا معلَّمون وسيتم تخطيهم.",
+        "search": "ابحث بالاسم أو البريد…",
+        "role": "الدور",
+        "none": "لا يوجد أعضاء نشطون",
+        "noneHint": "ادعُ أشخاصًا أولًا من صفحة الأعضاء.",
+        "selectAll": "تحديد كل المعروضين",
+        "member": "العضو",
+        "status": "الحالة",
+        "select": "تحديد {name}",
+        "already": "مُسندة مسبقًا"
+      }
+    },
+    "courses": {
+      "title": "الدورات",
+      "pickOrg": "اختر مؤسسة لعرض دوراتها.",
+      "subtitleShort": "دورات أُعدّت لأعضاء هذه المؤسسة.",
+      "cantManage": "لا يمكنك إدارة الدورات هنا",
+      "needs": "إنشاء دورات المؤسسة ونشرها يتطلب <p></p>.",
+      "subtitle": "تدريب مُعدّ لأعضائك فقط. يُنشر لهم مباشرة، دون مراجعة من Datarango.",
+      "create": "أنشئ في الاستوديو",
+      "search": "ابحث في الدورات…",
+      "status": "الحالة",
+      "statuses": {
+        "draft": "مسودة",
+        "published": "منشورة",
+        "archived": "مؤرشفة",
+        "review": "قيد المراجعة"
+      },
+      "noMatch": "لا توجد دورات مطابقة",
+      "none": "لا توجد دورات بعد",
+      "noMatchHint": "جرّب بحثًا آخر أو امسح عامل التصفية.",
+      "noneHint": "اكتب دورتك الأولى في الاستوديو. اختر هذه المؤسسة مالكةً لها، ثم انشرها من هنا أو من الاستوديو.",
+      "course": "الدورة",
+      "updated": "آخر تحديث",
+      "actions": "الإجراءات",
+      "footer": "ترى كل دورة منشورة ومسوداتك الخاصة. تبقى مسودات زملائك لديهم حتى ينشروها. تُسند الدورات المنشورة من <link>الإسنادات</link>.",
+      "publishing": "جارٍ النشر…",
+      "publish": "نشر",
+      "unpublish": "إلغاء النشر",
+      "edit": "تعديل في الاستوديو"
+    },
+    "competitions": {
+      "title": "المسابقات",
+      "pickOrg": "اختر مؤسسة لعرض مسابقاتها.",
+      "subtitle": "مسابقات خاصة لأعضائك، على أي مجموعة بيانات منشورة.",
+      "new": "مسابقة جديدة",
+      "readOnly": "يمكنك المشاركة دون إدارة المسابقات. إدارة المسابقات تتطلب <p></p>.",
+      "search": "ابحث في المسابقات…",
+      "status": "الحالة",
+      "statuses": {
+        "draft": "مسودة",
+        "open": "مفتوحة",
+        "closed": "مغلقة"
+      },
+      "visibility": "الظهور",
+      "privateToOrg": "خاصة بهذه المؤسسة",
+      "public": "عامة",
+      "private": "خاصة",
+      "runByYou": "تديرها أنت",
+      "runByOther": "يديرها عضو آخر",
+      "none": "لا توجد مسابقات بعد",
+      "noMatch": "لا توجد مسابقات مطابقة",
+      "noneHint": "أنشئ واحدة لتتحدّى أعضاءك بمجموعة بيانات.",
+      "noMatchHint": "جرّب بحثًا آخر أو امسح عوامل التصفية.",
+      "competition": "المسابقة",
+      "scoring": "التقييم",
+      "ends": "تنتهي",
+      "actions": "الإجراءات",
+      "higher": "الأعلى أفضل",
+      "lower": "الأدنى أفضل",
+      "notSet": "غير محدد",
+      "actionsFor": "إجراءات {title}",
+      "openEntries": "فتح باب المشاركة",
+      "openNeedsDate": "فتح (يتطلب تاريخ انتهاء مستقبليًا)",
+      "close": "إغلاق المسابقة",
+      "closeDialog": {
+        "title": "إغلاق {title}؟",
+        "body": "تتوقف المشاركات وتصبح لوحة الصدارة نهائية. لا يمكن إعادة فتح مسابقة مغلقة.",
+        "keep": "إبقاؤها مفتوحة",
+        "closing": "جارٍ الإغلاق…",
+        "confirm": "إغلاق المسابقة"
+      }
+    },
+    "newCompetition": {
+      "title": "مسابقة جديدة",
+      "subtitleShort": "خاصة بهذه المؤسسة.",
+      "cantRun": "لا يمكنك إدارة المسابقات",
+      "needs": "إنشاء مسابقة يتطلب <p></p>.",
+      "saved": "تم حفظ {title} كمسودة",
+      "savedHint": "افتحها من القائمة حين تكون مستعدًا لاستقبال المشاركات.",
+      "savedNoEnd": "حدّد تاريخ انتهاء، ثم افتحها من القائمة حين تكون مستعدًا لاستقبال المشاركات.",
+      "goTo": "الانتقال إلى المسابقات",
+      "subtitle": "خاصة بهذه المؤسسة. تبدأ كمسودة، فلا يراها أحد حتى تفتحها.",
+      "all": "كل المسابقات",
+      "steps": {
+        "details": "التفاصيل",
+        "data": "البيانات والتقييم",
+        "schedule": "الجدول والقواعد",
+        "review": "المراجعة"
+      },
+      "detailsHint": "ما يراه المشاركون أولًا.",
+      "fieldTitle": "العنوان",
+      "titlePlaceholder": "تحدي نمذجة تسرّب العملاء للربع الثالث",
+      "slug": "اسم الرابط",
+      "slugHint": "فريد على مستوى Datarango كلها، لأن المسابقات تُشارك عبر الروابط.",
+      "summary": "الملخص",
+      "summaryPlaceholder": "ما الذي يتنبأ به المشاركون وكيف يُقيَّم.",
+      "dataHint": "تثبّت المسابقة إصدارًا منشورًا واحدًا، حتى لا تتغير المسألة في منتصفها.",
+      "dataset": "مجموعة البيانات",
+      "noDatasets": "لا توجد لديك مجموعات بيانات منشورة بعد.",
+      "chooseDataset": "اختر مجموعة بيانات منشورة",
+      "version": "الإصدار",
+      "versionHint": "مثبّت طوال مدة المسابقة.",
+      "chooseVersion": "اختر إصدارًا",
+      "datasetFirst": "اختر مجموعة بيانات أولًا",
+      "versionNumber": "v{number}",
+      "metric": "المقياس",
+      "metricHint": "كيفية ترتيب المشاركات في لوحة الصدارة.",
+      "metricOption": "{metric} · {direction, select, higher {الأعلى أفضل} other {الأدنى أفضل}}",
+      "schedule": "الجدول",
+      "scheduleHint": "يمكنك تأجيل تاريخ الانتهاء ما دامت مسودة.",
+      "ends": "تنتهي",
+      "future": "يجب أن يكون في المستقبل.",
+      "neededToOpen": "مطلوب قبل أن تتمكن من فتحها.",
+      "perPerson": "المشاركات لكل شخص يوميًا",
+      "rewards": "المكافآت",
+      "rewardsHint": "تُسجّل الآن وتُصرف عند إطلاق مكافآت الرموز. اترك 0 لعدم وجود مكافآت.",
+      "totalTokens": "إجمالي الرموز",
+      "places": "المراكز الفائزة",
+      "reviewHint": "تُحفظ كمسودة. تفتحها من القائمة.",
+      "data": "البيانات",
+      "scoring": "التقييم",
+      "scoringValue": "{metric} ({direction, select, higher {الأعلى أفضل} other {الأدنى أفضل}})",
+      "notSet": "غير محدد",
+      "perDay": "المشاركات يوميًا",
+      "rewardValue": "{tokens, number} رمز موزّعة على أفضل {places, number}",
+      "none": "لا شيء",
+      "creating": "جارٍ الإنشاء…",
+      "create": "إنشاء مسودة"
+    },
+    "discussions": {
+      "title": "النقاشات",
+      "subtitle": "المحادثات في دورات مؤسستك. كل إجراء إشراف يحتاج إلى سبب يراه المتعلّم.",
+      "cantModerate": "لا يمكنك الإشراف على النقاشات هنا",
+      "cantModerateHint": "يتطلب هذا صلاحية إدارة دورات المؤسسة."
+    },
+    "grading": {
+      "title": "التصحيح",
+      "subtitleShort": "إجابات أعضائك المكتوبة، بانتظار التصحيح.",
+      "noAccess": "ليس لديك وصول إلى التصحيح",
+      "noAccessBody": "تصحيح إجابات الأعضاء يتطلب صلاحية <grade></grade>، التي يملكها الدور المدمج <role></role>. وهي منفصلة عمدًا عن <reports></reports> — فرؤية أن شخصًا حصل على 40% وقراءة الفقرة التي كتبها مستويا وصول مختلفان. يمكن لمالك أو مسؤول منحها من صفحة الأدوار.",
+      "subtitle": "إجابات أعضائك المكتوبة في الدورات التي أسندتها هذه المؤسسة.",
+      "empty": "لا شيء للتصحيح",
+      "emptyBody": "تظهر الإجابات هنا حين يحتوي اختبار على سؤال خصّصه مؤلفه للتصحيح اليدوي، ويجريه عضو ضمن دورة أسندتها. كل ما عدا ذلك يُصحَّح لحظة التسليم.",
+      "seeAssignments": "عرض الإسنادات",
+      "page": "الصفحة {page, number} من {last, number} · {total, number} بالانتظار",
+      "row": {
+        "former": "لم يعد عضوًا",
+        "nameNeeds": "الاسم يتطلب org.members.view",
+        "answers": "{count, plural, zero {# إجابة} one {إجابة واحدة} two {إجابتان} few {# إجابات} many {# إجابةً} other {# إجابة}}",
+        "points": "{count, plural, zero {# نقطة لم تُحسم} one {نقطة واحدة لم تُحسم} two {نقطتان لم تُحسما} few {# نقاط لم تُحسم} many {# نقطةً لم تُحسم} other {# نقطة لم تُحسم}}",
+        "waiting": "{days, plural, =0 {اليوم} zero {اليوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}"
+      }
+    },
+    "gradeAttempt": {
+      "needs": "تصحيح الإجابات يتطلب صلاحية <code></code>.",
+      "notYours": "ليس من مهامك تصحيحها",
+      "notYoursBody": "هذه الإجابة غير موجودة، أو لا تنتمي إلى دورة أسندتها هذه المؤسسة لذلك العضو.",
+      "backToQueue": "العودة إلى قائمة الانتظار",
+      "submitted": "{who} · سُلّمت {when}",
+      "queue": "قائمة التصحيح",
+      "marked": "تم التصحيح — {result, select, passed {ناجح} other {لم ينجح}} بنسبة {score, number, percent}",
+      "progressQueued": "سيُحدَّث تقدّمه في الدورة قريبًا.",
+      "noCourse": "لم يتم هذا داخل دورة، لذا لا يغيّر أي تقدّم.",
+      "left": "{count, plural, zero {لم يتبقَّ شيء للتصحيح} one {تبقّت إجابة واحدة للتصحيح} two {تبقّت إجابتان للتصحيح} few {تبقّت # إجابات للتصحيح} many {تبقّت # إجابةً للتصحيح} other {تبقّت # إجابة للتصحيح}}",
+      "soFar": "حُسمت {awarded, number} من {available, number} نقطة حتى الآن · النجاح يتطلب {threshold, number, percent}"
+    },
+    "ai": {
+      "title": "الذكاء الاصطناعي",
+      "pickOrg": "اختر مؤسسة لإدارة إعدادات الذكاء الاصطناعي الخاصة بها.",
+      "personal": "أنت في سياقك الشخصي. انتقل إلى مؤسسة لإعدادها.",
+      "subtitleShort": "كيف يُموَّل الذكاء الاصطناعي لهذه المؤسسة.",
+      "cantSee": "لا يمكنك رؤية إعدادات الذكاء الاصطناعي هنا",
+      "cantSeeBody": "تتطلب هذه الصفحة <settings></settings> أو <billing></billing>. يمكن للمالك منح أيٍّ منهما من صفحة الأدوار.",
+      "subtitle": "كيف يُدفع مقابل الذكاء الاصطناعي لهذه المؤسسة، ومفاتيح مزوّديها، واستخدامها.",
+      "funding": {
+        "byok": {
+          "label": "مفتاحك الخاص",
+          "detail": "تستخدم الطلبات مفتاح المزوّد الخاص بمؤسستك ويفوترها ذلك المزوّد، لا نحن."
+        },
+        "platform_metered": {
+          "label": "حسب الاستخدام",
+          "detail": "تستخدم الطلبات مفاتيح Datarango مع كل ميزات الذكاء الاصطناعي، وتُفوتر لكل رمز في فاتورتك القادمة."
+        },
+        "platform_limited": {
+          "label": "حصة مشمولة",
+          "detail": "تستخدم الطلبات مفاتيح Datarango ضمن حصة يومية وشهرية مشتركة، مع مجموعة محدودة من الميزات."
+        },
+        "platform_free": {
+          "label": "الخطة المجانية",
+          "detail": "تستخدم الطلبات مفاتيح Datarango ضمن حصة مجانية صغيرة."
+        }
+      },
+      "usage": {
+        "title": "الاستخدام",
+        "today": "اليوم",
+        "month": "هذا الشهر",
+        "ofLimit": "/ {limit} رمز",
+        "noLimit": "رمز · بلا حد",
+        "meter": "الاستخدام: {label}",
+        "reached": "تم بلوغ الحد — تُرفض طلبات الذكاء الاصطناعي حتى يُعاد ضبطه.",
+        "near": "قريب من الحد."
+      },
+      "metering": {
+        "title": "ذكاء اصطناعي حسب الاستخدام",
+        "body": "افتح كل ميزات الذكاء الاصطناعي بمفاتيح Datarango وادفع مقابل ما تستخدمه. يُحتسب الاستخدام لكل رمز ولكل نموذج ويُضاف إلى فاتورتك القادمة مع مقاعدك. إيقافه يمنع الرسوم الجديدة؛ ويظل الاستخدام حتى الآن مُفوترًا.",
+        "keyFirst": "يُستخدم مفتاحك الخاص أولًا. لا تحدث طلبات حسب الاستخدام إلا إذا توقف عن العمل أو أُزيل.",
+        "on": "مفعّل",
+        "off": "معطّل",
+        "needs": "تغيير هذا يتطلب <p></p>."
+      },
+      "keys": {
+        "title": "مفاتيح مزوّديك",
+        "body": "استخدم مفتاحك الخاص ليعمل الذكاء الاصطناعي لمؤسستك على حسابك لدى المزوّد، بأسعاره، ودون أي حدود من جهتنا. يُتحقق من كل مفتاح لدى المزوّد قبل حفظه، ويُحفظ مشفّرًا، ولا يُعرض مرة أخرى.",
+        "verified": "موثّق",
+        "verifiedOn": "وُثّق في {date}",
+        "status": {
+          "invalid": "غير صالح"
+        },
+        "notSet": "غير مُعيّن",
+        "replace": "استبدال",
+        "add": "إضافة مفتاح",
+        "remove": "إزالة مفتاح {provider}"
+      },
+      "form": {
+        "apiKey": "مفتاح API",
+        "pasteNew": "الصق المفتاح الجديد",
+        "paste": "الصق مفتاحك",
+        "endpoint": "نقطة نهاية المورد",
+        "standardDeployment": "النشر القياسي",
+        "standardModel": "النموذج القياسي (اختياري)",
+        "required": "مطلوب",
+        "ourDefault": "الافتراضي لدينا",
+        "lightDeployment": "النشر الخفيف (اختياري)",
+        "lightModel": "النموذج الخفيف (اختياري)",
+        "tiers": "يُستخدم القياسي لإنشاء الاختبارات والمساعدة في التصحيح ومساعد المؤسسة؛ والخفيف لمساعد المتعلّم والتحليلات.",
+        "checking": "جارٍ التحقق لدى المزوّد…",
+        "save": "تحقق واحفظ"
+      },
+      "preferred": {
+        "title": "المزوّد المفضّل",
+        "body": "إن كانت لديك مفاتيح لأكثر من مزوّد، فاختر أيها تستخدمه الطلبات. «تلقائي» يختار أحد مفاتيحك الموثّقة.",
+        "automatic": "تلقائي",
+        "unverified": "{provider} (لا يوجد مفتاح موثّق)"
+      }
+    },
+    "invoice": {
+      "title": "الفاتورة",
+      "noOrg": "لم يتم اختيار مؤسسة",
+      "pickOrg": "اختر مؤسسة لعرض فواتيرها.",
+      "cantSee": "لا يمكنك رؤية الفوترة هنا",
+      "needs": "رؤية الفوترة تتطلب صلاحية <code></code>. اطلبها من مالك أو مسؤول.",
+      "notFound": "لم يتم العثور على الفاتورة",
+      "notFoundBody": "هذه الفاتورة غير موجودة أو تخص مؤسسة أخرى. <link>العودة إلى الفواتير</link>",
+      "numbered": "الفاتورة {number}",
+      "print": "طباعة",
+      "paying": "جارٍ الدفع…",
+      "pay": "ادفع {amount}",
+      "all": "كل الفواتير",
+      "status": "الحالة",
+      "amount": "المبلغ",
+      "issued": "تاريخ الإصدار",
+      "paid": "تاريخ الدفع",
+      "due": "تاريخ الاستحقاق",
+      "noLines": "لا توجد رسوم في هذه الفاتورة.",
+      "description": "الوصف",
+      "type": "النوع",
+      "qty": "الكمية",
+      "unitPrice": "سعر الوحدة",
+      "kind": {
+        "base": "الخطة",
+        "seatProration": "تغيير المقاعد",
+        "adjustment": "تسوية"
+      },
+      "total": "الإجمالي",
+      "uncollectible": "تعذّر تحصيل هذه الفاتورة",
+      "dueOn": "مستحقة في {date}",
+      "payNow": "استخدم «ادفع» لتسويتها الآن.",
+      "askOwner": "يمكن لمالك أو مسؤول يملك org.billing.manage دفعها."
+    },
+    "billing": {
+      "title": "الفوترة",
+      "pickOrg": "اختر مؤسسة لعرض فوترتها.",
+      "subtitleShort": "ما تدفعه هذه المؤسسة.",
+      "cantSee": "لا يمكنك رؤية الفوترة هنا",
+      "needs": "رؤية الفوترة تتطلب صلاحية <code></code> — اطلبها من مالك أو مسؤول.",
+      "subtitle": "المقاعد والفواتير وما يتجدد ومتى.",
+      "tabs": {
+        "overview": "نظرة عامة",
+        "invoices": "الفواتير",
+        "invoicesCount": "الفواتير ({count, number})",
+        "plan": "الخطة والدفع"
+      },
+      "perPeriod": "{seat, select, yes {لكل مقعد / } other {}}{interval, select, yearly {سنة} other {شهر}}",
+      "summary": {
+        "plan": "الخطة",
+        "endsAtPeriodEnd": "تنتهي بنهاية الفترة",
+        "status": {
+          "active": "نشط",
+          "pastDue": "متأخر السداد",
+          "suspended": "معلّق",
+          "cancelled": "ملغى"
+        },
+        "seats": "المقاعد",
+        "inUse": "{used, number} <muted>من {licensed, number} قيد الاستخدام</muted>",
+        "seatsInUse": "المقاعد المستخدمة",
+        "free": "{count, number} شاغرة للأعضاء الجدد",
+        "pendingFrom": "{count, number} اعتبارًا من {date}",
+        "amountDue": "المبلغ المستحق",
+        "nextRenewal": "التجديد القادم",
+        "unpaid": "{count, plural, zero {# فاتورة غير مدفوعة} one {فاتورة واحدة غير مدفوعة} two {فاتورتان غير مدفوعتين} few {# فواتير غير مدفوعة} many {# فاتورةً غير مدفوعة} other {# فاتورة غير مدفوعة}}",
+        "ends": "ينتهي في {date}",
+        "renews": "يتجدد في {date}"
+      },
+      "planDetails": {
+        "title": "الخطة الحالية",
+        "plan": "الخطة",
+        "price": "السعر",
+        "period": "هذه الفترة",
+        "billed": "الفوترة",
+        "interval": "{interval, select, yearly {سنويًا} other {شهريًا}}"
+      },
+      "banner": {
+        "cancelled": "ملغى — نشط حتى {date}",
+        "cancelledBody": "هذه الفترة مدفوعة، لذا لا يتغير شيء حتى ذلك الحين. يحتفظ الأعضاء بوصولهم ومقاعدهم حتى النهاية.",
+        "suspended": "الاشتراك معلّق",
+        "failed": "لم يتم الدفع",
+        "suspendedBody": "حاولنا أربع مرات خلال أسبوعين ولم نتمكن من التحصيل، لذا توقف وصول المقاعد. دفع الفاتورة المستحقة يعيده فورًا — لا حاجة لدعوة أحد من جديد، والدورات التي بدأها أعضاؤك تبقى لهم.",
+        "failedBody": "<strong>أعضاؤك ما زالوا يعملون.</strong> لم يتوقف شيء — سنعيد المحاولة تلقائيًا خلال الأسبوعين القادمين، والدفع الآن يوقف المحاولات.",
+        "retrying": "جارٍ إعادة المحاولة…",
+        "retry": "أعد محاولة {amount}"
+      },
+      "free": {
+        "title": "هذه المؤسسة على الخطة المجانية",
+        "body": "يمكن للأعضاء الانضمام والتعلّم مجانًا. الخطة المدفوعة ترخّص مقاعد — كل عضوية نشطة تشغل مقعدًا، ويحصل المنضم على مقعد شاغر كلما كانت لدى المؤسسة سعة.",
+        "needs": "بدء اشتراك يتطلب <code></code>.",
+        "seats": "المقاعد",
+        "starting": "جارٍ البدء…",
+        "choose": "اختر خطة"
+      },
+      "seats": {
+        "title": "تغيير المقاعد",
+        "inUse": "{used, number} من {licensed, number} قيد الاستخدام",
+        "fewer": "مقعد أقل",
+        "licensed": "المرخّصة",
+        "more": "مقعد إضافي",
+        "update": "تحديث المقاعد",
+        "belowConsumed": "{count, plural, zero {# مقعد قيد الاستخدام} one {مقعد واحد قيد الاستخدام} two {مقعدان قيد الاستخدام} few {# مقاعد قيد الاستخدام} many {# مقعدًا قيد الاستخدام} other {# مقعد قيد الاستخدام}}. أزل أعضاءً قبل النزول عن هذا العدد.",
+        "adding": "إضافة المقاعد تسري الآن، بتكلفة تناسبية عن باقي هذه الفترة.",
+        "reducing": "يسري التخفيض في {date}. المقاعد التي لديك مدفوعة حتى ذلك الحين، فلا يفقد أحد مقعده قبلها.",
+        "rules": "الإضافة تسري فورًا بتكلفة تناسبية؛ والتخفيض يُطبَّق عند التجديد في {date}.",
+        "needs": "تغيير المقاعد يتطلب <code></code>.",
+        "queued": "مُجدول: النزول إلى <strong>{count, number}</strong> مقاعد في {date} — {amount} عند التجديد."
+      },
+      "invoices": {
+        "none": "لا توجد فواتير بعد",
+        "noneHint": "تصدر الأولى عند التجديد.",
+        "status": "الحالة",
+        "invoice": "الفاتورة",
+        "period": "الفترة",
+        "issued": "تاريخ الإصدار",
+        "due": "تاريخ الاستحقاق",
+        "amount": "المبلغ",
+        "actions": "الإجراءات",
+        "paidOn": "دُفعت في {date}",
+        "pay": "ادفع"
+      },
+      "payment": {
+        "title": "وسائل الدفع غير موصولة بعد",
+        "body": "تُصدر الفواتير وتُحصّل ويُتابَع سدادها وفق الجدول الفعلي، لكن عبر معالج تجريبي — لذا لا توجد بطاقة محفوظة لعرضها، ولا شيء هنا يخصم من أحد. تأتي بيانات البطاقات والحسابات المصرفية مع مزوّد الدفع."
+      },
+      "cancel": {
+        "title": "إلغاء الاشتراك",
+        "body": "الإلغاء يوقف التجديد القادم. هذه الفترة مدفوعة بالفعل، لذا يحتفظ الأعضاء بمقاعدهم ووصولهم حتى نهايتها — الإلغاء لا يُفقدك أبدًا شيئًا اشتريته.",
+        "cancelling": "جارٍ الإلغاء…",
+        "confirm": "نعم، ألغِ بنهاية الفترة",
+        "keep": "إبقاؤه"
+      }
+    },
+    "settings": {
+      "title": "الإعدادات",
+      "pickOrg": "اختر مؤسسة لإدارة إعداداتها.",
+      "subtitleShort": "إعدادات المؤسسة",
+      "cantManage": "أنت لا تدير هذه المؤسسة",
+      "needs": "الإعدادات تتطلب <p></p>. يمكن للمالك منحها من صفحة الأدوار.",
+      "changed": "آخر تغيير {when}.",
+      "changedBy": "آخر تغيير {when} بواسطة {who}.",
+      "subtitle": "مظهر هذه المؤسسة، ومن يمكنه الانضمام، والرسائل التي ترسلها.",
+      "tabs": {
+        "general": "عام",
+        "branding": "الهوية",
+        "security": "الأمان",
+        "notifications": "الإشعارات",
+        "policy": "السياسة",
+        "courses": "الدورات"
+      },
+      "saveBar": {
+        "unsaved": "تغييرات غير محفوظة",
+        "discard": "تجاهل",
+        "save": "حفظ التغييرات"
+      },
+      "general": {
+        "org": "المؤسسة",
+        "orgHint": "كيف تظهر المؤسسة للأعضاء.",
+        "name": "الاسم",
+        "website": "الموقع الإلكتروني",
+        "industry": "القطاع",
+        "chooseOne": "اختر واحدًا",
+        "industries": {
+          "education": "التعليم",
+          "financial": "الخدمات المالية",
+          "government": "الحكومة",
+          "healthcare": "الرعاية الصحية",
+          "manufacturing": "التصنيع",
+          "nonProfit": "غير ربحي",
+          "retail": "التجزئة",
+          "technology": "التقنية",
+          "telecoms": "الاتصالات",
+          "other": "أخرى"
+        },
+        "size": "الحجم",
+        "sizePlaceholder": "عدد الأشخاص",
+        "sizePeople": "{size} شخص",
+        "contact": "بيانات الاتصال والفوترة",
+        "contactHint": "تُستخدم في الفواتير ومن قِبل فريق الدعم لدينا.",
+        "billingEmail": "بريد الفوترة",
+        "phone": "الهاتف",
+        "country": "الدولة",
+        "taxId": "الرقم الضريبي",
+        "address": "العنوان",
+        "about": "حول",
+        "shortName": "الاسم المختصر",
+        "created": "تاريخ الإنشاء",
+        "activeMembers": "الأعضاء النشطون"
+      },
+      "branding": {
+        "logo": "الشعار",
+        "logoHint": "يظهر في مبدّل المؤسسات في وحدة التحكم وفي صفحات الدعوة.",
+        "logoUrl": "عنوان URL للشعار",
+        "logoUrlHint": "رابط صورة https، ويُفضَّل أن تكون مربعة.",
+        "https": "يجب أن يبدأ بـ https://",
+        "colors": "الألوان",
+        "colorsHint": "استبدل ألوان وحدة التحكم لكل من في هذه المؤسسة. ننشئ سلّمًا كاملًا من الدرجات لكل لون، للوضعين الفاتح والداكن.",
+        "primary": "اللون الأساسي",
+        "primaryHint": "الأزرار والروابط وحلقات التركيز والإبرازات.",
+        "secondary": "اللون الثانوي",
+        "secondaryHint": "اللمسات الإضافية واللون الثاني في المخططات.",
+        "preview": "معاينة",
+        "organization": "المؤسسة",
+        "primaryShort": "أساسي",
+        "secondaryShort": "ثانوي",
+        "noColors": "لم تُحدَّد ألوان، لذا يرى الأعضاء ألوان Datarango الافتراضية.",
+        "hexHint": "استخدم #rrggbb.",
+        "pick": "اختيار: {label}",
+        "default": "افتراضي",
+        "reset": "إعادة تعيين"
+      },
+      "security": {
+        "joining": "الانضمام",
+        "joiningHint": "من يمكن دعوته ومدة صلاحية الدعوة.",
+        "verifiedOnly": "دعوة أشخاص من النطاقات الموثّقة فقط",
+        "verifiedOnlyHint": "يجب أن تُرسل الدعوات إلى عنوان على {count, plural, zero {# نطاق موثّق} one {نطاقك الموثّق} two {أحد نطاقيك الموثّقين} few {أحد نطاقاتك الموثّقة الـ #} many {أحد نطاقاتك الموثّقة الـ #} other {أحد نطاقاتك الموثّقة الـ #}}.",
+        "verifyFirst": "وثّق نطاقًا أدناه أولًا.",
+        "expiry": "تنتهي الدعوات بعد (أيام)",
+        "expiryHint": "بين {min, number} و{max, number} يومًا. ينطبق على الدعوات الجديدة.",
+        "signIn": "تسجيل الدخول",
+        "requireSso": "فرض تسجيل الدخول الموحّد",
+        "requireSsoHint": "يجب على الأعضاء الذين يحملون عناوين على نطاقاتك الموثّقة تسجيل الدخول عبر مزوّد الهوية الخاص بك. تُرفض لهم كلمات المرور وتسجيل الدخول الاجتماعي.",
+        "ssoFirst": "أعدّ تسجيل الدخول الموحّد وفعّله أدناه أولًا."
+      },
+      "notifications": {
+        "invitations": "الدعوات",
+        "emailInvites": "الدعوات بالبريد",
+        "emailInvitesHint": "أرسل كل دعوة بالبريد. عند الإيقاف، تشارك الرابط بنفسك من صفحة الأعضاء.",
+        "admins": "المالكون والمسؤولون",
+        "adminsHint": "تُرسل إلى كل من يحمل دور المالك أو المسؤول.",
+        "joins": "انضمام شخص",
+        "joinsHint": "عندما يقبل شخص دعوة.",
+        "removed": "إزالة شخص",
+        "removedHint": "عندما تتم إزالة عضو من المؤسسة.",
+        "members": "الأعضاء",
+        "roleChanges": "تغيّر دورهم",
+        "roleChangesHint": "إبلاغ العضو عند تغيير دوره."
+      },
+      "policy": {
+        "title": "سياسة الاستخدام المقبول",
+        "description": "ما يوافق عليه الأعضاء عند الانضمام. اكتبها هنا، أو ضع رابطًا، أو كليهما.",
+        "text": "نص السياسة",
+        "characters": "{used} / {max} حرف",
+        "textPlaceholder": "كن محترمًا. لا تشارك إجابات التقييمات. تقدّمك مرئي للمديرين.",
+        "link": "أو ضع رابطًا",
+        "https": "يجب أن يبدأ بـ https://",
+        "require": "اشتراط القبول للانضمام",
+        "requireHint": "يجب أن يؤشّر الأشخاص على موافقتهم على السياسة قبل اكتمال دعوتهم.",
+        "addFirst": "أضف نص السياسة أو رابطًا أولًا.",
+        "acceptance": "القبول",
+        "lastUpdated": "آخر تحديث",
+        "acceptedBy": "وافق عليها",
+        "acceptedValue": "{accepted, number} من {count, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}",
+        "status": "الحالة",
+        "required": "مطلوبة للانضمام",
+        "notRequired": "غير مطلوبة"
+      },
+      "courses": {
+        "own": "دورات مؤسستك",
+        "ownHint": "دورات مُعدّة لأعضائك فقط. تُنشر دون مراجعة من Datarango ولا تظهر أبدًا في الكتالوج العام.",
+        "manage": "إدارة الدورات",
+        "who": "يمكن لأي شخص يملك <p></p> إنشاؤها ونشرها. يملكها المدرّبون والمديرون والمسؤولون افتراضيًا.",
+        "catalog": "كتالوج Datarango",
+        "allowCatalog": "إسناد دورات من كتالوج Datarango",
+        "allowCatalogHint": "عند الإيقاف، لا تعرض الإسنادات إلا دورات مؤسستك."
+      }
+    },
+    "shell": {
+      "product": "وحدة التحكم",
+      "subtitle": "لوحة المؤسسة",
+      "search": "ابحث في وحدة التحكم…"
+    },
+    "signin": {
+      "terms": "الشروط",
+      "email": "بريد العمل",
+      "learner": "جئت لتتعلّم؟ <link>انتقل إلى Datarango</link>",
+      "title": "سجّل الدخول إلى مؤسستك",
+      "subtitle": "أدِر الأعضاء والإسنادات والتقدّم والفوترة."
+    },
+    "inviteDone": {
+      "home": "الانتقال إلى وحدة التحكم",
+      "open": "فتح وحدة التحكم",
+      "ready": "كل ما يمكنك فعله هناك جاهز."
+    },
+    "paystackReturn": {
+      "doneTitle": "مؤسستك تملك هذه الدورة",
+      "doneBody": "تم استلام الدفع. يمكنك الآن إسناد الدورة إلى أي عضو.",
+      "assign": "أسندها",
+      "backToAssignments": "العودة إلى الإسنادات",
+      "billing": "الفوترة"
+    },
+    "meta": {
+      "title": "وحدة تحكم Datarango",
+      "template": "{page} · وحدة تحكم Datarango",
+      "description": "لوحة المؤسسة — الأعضاء والإسنادات والتقدّم والفوترة."
+    }
+  }
+}

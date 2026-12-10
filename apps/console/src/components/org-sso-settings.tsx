@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AlertTriangle, Check, CheckCircle2, Copy, Globe, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
@@ -16,6 +17,7 @@ import {
   useVerifyOrgDomain,
   type OrgDomain,
 } from "@/hooks/sso";
+import { useRoleLabel } from "@/components/console-ui";
 
 /**
  * Domains and single sign-on, shown on the Security tab of org settings.
@@ -24,6 +26,8 @@ import {
  */
 
 /** Both sections, loading their own data. */
+const ISSUER_EXAMPLE = "https://login.microsoftonline.com/<tenant>/v2.0";
+
 export const DomainsAndSso = ({ orgId, roles }: { orgId: string; roles: string[] }) => {
   const { data: domains } = useOrgDomains(orgId);
   return (
@@ -41,6 +45,7 @@ export const DomainsAndSso = ({ orgId, roles }: { orgId: string; roles: string[]
 /* --------------------------------- domains -------------------------------- */
 
 export const DomainsSection = ({ orgId, domains }: { orgId: string; domains: OrgDomain[] }) => {
+  const t = useTranslations("console.sso.domains");
   const [value, setValue] = useState("");
   const add = useAddOrgDomain(orgId);
 
@@ -54,33 +59,29 @@ export const DomainsSection = ({ orgId, domains }: { orgId: string; domains: Org
     <section className="border-hairline bg-card rounded-xs border p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="text-ink text-sm font-medium">Domains</h2>
-          <p className="text-muted-foreground mt-1 max-w-prose text-sm">
-            Claim the domains your people&apos;s email addresses use, then prove you control each
-            one with a DNS record. Single sign-on matches a sign-in to this organization through
-            these — an unverified domain routes nobody.
-          </p>
+          <h2 className="text-ink text-sm font-medium">{t("title")}</h2>
+          <p className="text-muted-foreground mt-1 max-w-prose text-sm">{t("body")}</p>
         </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-end gap-2">
         <div className="min-w-56 flex-1">
-          <Label htmlFor="domain">Add a domain</Label>
+          <Label htmlFor="domain">{t("add")}</Label>
           <Input
             id="domain"
-            placeholder="acme.com"
+            placeholder={t("placeholder")}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && submit()}
           />
         </div>
         <Button disabled={!value.trim() || add.isPending} onClick={submit}>
-          {add.isPending ? "Claiming…" : "Claim"}
+          {add.isPending ? t("claiming") : t("claim")}
         </Button>
       </div>
 
       {domains.length === 0 ? (
-        <p className="text-muted-foreground mt-4 text-sm">No domains claimed yet.</p>
+        <p className="text-muted-foreground mt-4 text-sm">{t("none")}</p>
       ) : (
         <ul className="mt-4 space-y-3">
           {domains.map((domain) => (
@@ -93,6 +94,7 @@ export const DomainsSection = ({ orgId, domains }: { orgId: string; domains: Org
 };
 
 const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
+  const t = useTranslations("console.sso.domains");
   const verify = useVerifyOrgDomain(orgId);
   const remove = useRemoveOrgDomain(orgId);
 
@@ -119,10 +121,10 @@ const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
         {domain.verified ? (
           <Badge variant="success">
             <CheckCircle2 className="size-3" />
-            Verified
+            {t("verified")}
           </Badge>
         ) : (
-          <Badge variant="outline">Pending</Badge>
+          <Badge variant="outline">{t("pending")}</Badge>
         )}
         {!domain.verified && (
           <Button
@@ -131,7 +133,7 @@ const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
             disabled={verify.isPending}
             onClick={() => verify.mutate({ domainId: domain.id })}
           >
-            {verify.isPending ? "Checking…" : "Check DNS"}
+            {verify.isPending ? t("checking") : t("check")}
           </Button>
         )}
         <Button
@@ -139,7 +141,7 @@ const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
           variant="ghost"
           disabled={remove.isPending}
           onClick={() => remove.mutate({ domainId: domain.id })}
-          aria-label={`Remove ${domain.domain}`}
+          aria-label={t("remove", { domain: domain.domain })}
         >
           <Trash2 className="size-3.5" />
         </Button>
@@ -149,28 +151,26 @@ const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
           this is the first thing to check, and hiding it would mean an admin
           has to guess what record we look for. */}
       <div className="bg-muted/40 mt-3 space-y-2 rounded-xs p-3 text-xs">
-        <p className="text-muted-foreground">
-          Publish this TXT record, then press Check DNS. It can take a few minutes to propagate.
-        </p>
+        <p className="text-muted-foreground">{t("publish")}</p>
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground w-12 shrink-0">Host</span>
+          <span className="text-muted-foreground w-12 shrink-0">{t("host")}</span>
           <span className="mono-data text-ink min-w-0 flex-1 truncate">{domain.txtHost}</span>
           <Button
             size="sm"
             variant="ghost"
-            aria-label="Copy host"
+            aria-label={t("copyHost")}
             onClick={() => copy(domain.txtHost, "host")}
           >
             {copied === "host" ? <Check className="size-3" /> : <Copy className="size-3" />}
           </Button>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground w-12 shrink-0">Value</span>
+          <span className="text-muted-foreground w-12 shrink-0">{t("value")}</span>
           <span className="mono-data text-ink min-w-0 flex-1 truncate">{domain.txtRecord}</span>
           <Button
             size="sm"
             variant="ghost"
-            aria-label="Copy value"
+            aria-label={t("copyValue")}
             onClick={() => copy(domain.txtRecord, "value")}
           >
             {copied === "value" ? <Check className="size-3" /> : <Copy className="size-3" />}
@@ -180,7 +180,7 @@ const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
 
       {verify.error && (
         <p className="text-error mt-2 text-xs">
-          {verify.error.message} — the record isn&apos;t visible to us yet.
+          {t("notVisible", { error: verify.error.message })}
         </p>
       )}
     </li>
@@ -198,6 +198,9 @@ export const SsoSection = ({
   hasVerifiedDomain: boolean;
   roles: string[];
 }) => {
+  const t = useTranslations("console.sso.connection");
+  const tc = useTranslations("console.common");
+  const roleLabel = useRoleLabel();
   const { data: sso } = useOrgSso(orgId);
   const upsert = useUpsertOrgSso(orgId);
   const setEnabled = useSetOrgSsoEnabled(orgId);
@@ -249,17 +252,13 @@ export const SsoSection = ({
     <section className="border-hairline bg-card rounded-xs border p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="text-ink text-sm font-medium">Single sign-on</h2>
-          <p className="text-muted-foreground mt-1 max-w-prose text-sm">
-            Federate sign-in to your own identity provider over OpenID Connect. People whose email
-            matches a verified domain above are sent to your IdP instead of entering a password
-            here, and are provisioned into this organization on first sign-in.
-          </p>
+          <h2 className="text-ink text-sm font-medium">{t("title")}</h2>
+          <p className="text-muted-foreground mt-1 max-w-prose text-sm">{t("body")}</p>
         </div>
         {sso && (
           <div className="flex shrink-0 items-center gap-2">
             <Label htmlFor="sso-enabled" className="text-sm">
-              {sso.enabled ? "Enabled" : "Disabled"}
+              {sso.enabled ? t("enabled") : t("disabled")}
             </Label>
             <Switch
               id="sso-enabled"
@@ -274,54 +273,46 @@ export const SsoSection = ({
       {!hasVerifiedDomain && (
         <div className="border-hairline bg-muted/40 mt-4 flex gap-3 rounded-xs border p-3">
           <AlertTriangle className="text-muted-foreground mt-0.5 size-4 shrink-0" />
-          <p className="text-muted-foreground text-sm">
-            No verified domain yet. You can save a connection now, but nobody will be routed to it
-            until at least one domain above is verified — matching an email to this organization is
-            what the verification proves.
-          </p>
+          <p className="text-muted-foreground text-sm">{t("noDomain")}</p>
         </div>
       )}
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <div>
-          <Label htmlFor="authority">Issuer URL</Label>
+          <Label htmlFor="authority">{t("issuer")}</Label>
           <Input
             id="authority"
-            placeholder="https://login.microsoftonline.com/<tenant>/v2.0"
+            placeholder={ISSUER_EXAMPLE}
             value={authority}
             onChange={(e) => setAuthority(e.target.value)}
           />
-          <p className="text-muted-foreground mt-1 text-xs">
-            We read your IdP&apos;s discovery document and signing keys from here.
-          </p>
+          <p className="text-muted-foreground mt-1 text-xs">{t("issuerHint")}</p>
         </div>
         <div>
-          <Label htmlFor="clientId">Client ID</Label>
+          <Label htmlFor="clientId">{t("clientId")}</Label>
           <Input
             id="clientId"
             value={clientId}
             onChange={(e) => setClientId(e.target.value)}
-            placeholder="The application you registered for Datarango"
+            placeholder={t("clientIdPlaceholder")}
           />
         </div>
         <div>
-          <Label htmlFor="clientSecret">Client secret</Label>
+          <Label htmlFor="clientSecret">{t("secret")}</Label>
           <Input
             id="clientSecret"
             type="password"
             autoComplete="off"
             value={clientSecret}
             onChange={(e) => setClientSecret(e.target.value)}
-            placeholder={secretRequired ? "Required" : "Leave blank to keep the stored secret"}
+            placeholder={secretRequired ? t("required") : t("keepSecret")}
           />
           <p className="text-muted-foreground mt-1 text-xs">
-            {secretRequired
-              ? "Stored encrypted and never shown again."
-              : "A secret is stored. Leave this blank unless you're rotating it."}
+            {secretRequired ? t("secretNew") : t("secretStored")}
           </p>
         </div>
         <div>
-          <Label htmlFor="defaultRole">Role for new members</Label>
+          <Label htmlFor="defaultRole">{t("defaultRole")}</Label>
           <select
             id="defaultRole"
             className="border-hairline bg-card focus-visible:ring-ring h-9 w-full rounded-xs border px-3 text-sm focus-visible:ring-1 focus-visible:outline-none"
@@ -330,19 +321,17 @@ export const SsoSection = ({
           >
             {roleOptions.map((role) => (
               <option key={role} value={role}>
-                {role}
+                {roleLabel(role)}
               </option>
             ))}
           </select>
-          <p className="text-muted-foreground mt-1 text-xs">
-            Applied when somebody signs in through your IdP for the first time.
-          </p>
+          <p className="text-muted-foreground mt-1 text-xs">{t("defaultRoleHint")}</p>
         </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Button disabled={!canSave || upsert.isPending} onClick={save}>
-          {upsert.isPending ? "Saving…" : isCreate ? "Save connection" : "Save changes"}
+          {upsert.isPending ? tc("saving") : isCreate ? t("save") : t("saveChanges")}
         </Button>
         {sso && (
           <Button
@@ -352,7 +341,7 @@ export const SsoSection = ({
             className="text-error"
           >
             <Trash2 className="size-3.5" />
-            Remove connection
+            {t("remove")}
           </Button>
         )}
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 
 import { getApi } from "@datarango/api";
@@ -64,7 +65,7 @@ const toBase64 = (buffer: ArrayBuffer | null) =>
 export const useWebPush = () => {
   const [state, setState] = useState<PushState>("loading");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<"enableFailed" | "disableFailed" | null>(null);
 
   const refresh = useCallback(async () => {
     if (!supported()) return setState("unsupported");
@@ -104,7 +105,7 @@ export const useWebPush = () => {
       });
       setState("on");
     } catch {
-      setError("Push couldn't be turned on in this browser.");
+      setError("enableFailed");
     } finally {
       setBusy(false);
     }
@@ -124,7 +125,7 @@ export const useWebPush = () => {
       }
       setState("off");
     } catch {
-      setError("Push couldn't be turned off. Try again.");
+      setError("disableFailed");
     } finally {
       setBusy(false);
     }
@@ -133,26 +134,19 @@ export const useWebPush = () => {
   return { state, busy, error, enable, disable };
 };
 
-const HINT: Record<PushState, string> = {
-  loading: "",
-  unsupported: "This browser doesn't support push notifications.",
-  unconfigured: "Push notifications aren't set up on this server yet.",
-  denied: "Notifications are blocked for this site. Allow them in your browser's site settings.",
-  off: "Get notifications on this device even when Datarango isn't open.",
-  on: "This device gets push notifications. Other devices are set separately.",
-};
-
 /** The on/off switch for push on this browser, for a settings page. */
 export const WebPushToggle = () => {
+  const t = useTranslations("notifications.push");
   const { state, busy, error, enable, disable } = useWebPush();
+  const hint = error ?? (state === "loading" ? null : state);
   const usable = state === "on" || state === "off";
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="space-y-0.5">
         <Label htmlFor="web-push" className="text-sm font-medium">
-          Push notifications on this device
+          {t("label")}
         </Label>
-        <p className="text-muted-foreground text-sm">{error ?? HINT[state]}</p>
+        <p className="text-muted-foreground text-sm">{hint && t(hint)}</p>
       </div>
       <Switch
         id="web-push"

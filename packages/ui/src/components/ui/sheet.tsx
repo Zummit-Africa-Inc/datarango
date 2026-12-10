@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Dialog as SheetPrimitive } from "radix-ui";
 import { XIcon } from "lucide-react";
 import * as React from "react";
@@ -66,7 +67,9 @@ function SheetContent({
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
             <Button variant="ghost" className="absolute top-3 right-3" size="icon-sm">
               <XIcon />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">
+                <CloseLabel />
+              </span>
             </Button>
           </SheetPrimitive.Close>
         )}
@@ -128,3 +131,6 @@ export {
   SheetTitle,
   SheetDescription,
 };
+
+/** "Close" in the reader's language; a component so the primitives stay hook-free. */
+const CloseLabel = () => useTranslations("common")("close");

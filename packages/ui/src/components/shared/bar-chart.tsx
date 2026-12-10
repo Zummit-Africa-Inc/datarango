@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter } from "next-intl";
 import {
   Bar,
   BarChart as RechartsBarChart,
@@ -43,10 +44,12 @@ export const BarChart = ({
   highlightIndex,
   accent = "primary",
   height = 180,
-  formatValue = (v) => v.toLocaleString("en-GB"),
+  formatValue: formatValueProp,
   label,
   className,
 }: BarChartProps) => {
+  const format = useFormatter();
+  const formatValue = formatValueProp ?? ((v: number) => format.number(v));
   const lastActive = data.reduce((last, d, i) => (d.inactive ? last : i), -1);
   const highlight = highlightIndex ?? lastActive;
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 
@@ -15,20 +16,25 @@ const AUTO_CHECKS = 4;
  * organization gets the course.
  */
 export default function OrgPaystackReturnPage() {
+  const { copy, assign } = useCopy();
   return (
-    <Suspense fallback={<CheckoutReturn state="checking" {...COPY} primary={ASSIGN} />}>
+    <Suspense fallback={<CheckoutReturn state="checking" {...copy} primary={assign} />}>
       <PaystackReturn />
     </Suspense>
   );
 }
 
-const COPY = {
-  doneTitle: "Your organization owns this course",
-  doneBody: "Payment received. You can assign the course to any member now.",
+const useCopy = () => {
+  const t = useTranslations("console.paystackReturn");
+  return {
+    t,
+    copy: { doneTitle: t("doneTitle"), doneBody: t("doneBody") },
+    assign: { href: "/assignments/new", label: t("assign") },
+  };
 };
-const ASSIGN = { href: "/assignments/new", label: "Assign it" };
 
 const PaystackReturn = () => {
+  const { t, copy, assign } = useCopy();
   const params = useSearchParams();
   const reference = params.get("reference") ?? params.get("trxref");
   const confirm = useConfirmOrgCoursePurchase();
@@ -73,12 +79,12 @@ const PaystackReturn = () => {
   return (
     <CheckoutReturn
       state={state}
-      {...COPY}
+      {...copy}
       message={state === "declined" ? result?.purchase.failureMessage : error}
       primary={
-        state === "done" ? ASSIGN : { href: "/assignments/new", label: "Back to assignments" }
+        state === "done" ? assign : { href: "/assignments/new", label: t("backToAssignments") }
       }
-      secondary={state === "done" ? { href: "/billing", label: "Billing" } : undefined}
+      secondary={state === "done" ? { href: "/billing", label: t("billing") } : undefined}
       onRetry={check}
       retrying={confirm.isPending}
     />

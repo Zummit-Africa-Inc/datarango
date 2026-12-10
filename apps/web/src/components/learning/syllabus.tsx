@@ -1,21 +1,12 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { CheckCircle2, Circle, FileQuestion, Lock } from "lucide-react";
 import { useMemo } from "react";
 import Link from "next/link";
 
 import { Badge, Button, cn } from "@datarango/ui";
-import { CourseTree, ModuleProgress, ProgressSnapshot, type LessonKind } from "@/hooks/learning";
-
-const KIND_LABEL: Record<LessonKind, string> = {
-  video: "Video",
-  text: "Reading",
-  audio: "Audio",
-  quiz: "Quiz",
-  notebook: "Notebook",
-  slides: "Slides",
-  external: "External",
-};
+import { CourseTree, ModuleProgress, ProgressSnapshot } from "@/hooks/learning";
 
 /** Lessons left in a module. Zero when progress hasn't loaded — the exercise link is harmless. */
 const lessonsRemaining = (progress: ModuleProgress | undefined) =>
@@ -30,6 +21,9 @@ interface Props {
 }
 
 export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: Props) => {
+  const t = useTranslations("syllabus");
+  const tk = useTranslations("lessonKind");
+  const format = useFormatter();
   const progressByModule = useMemo(
     () => new Map((progress?.modules ?? []).map((m) => [m.moduleId, m])),
     [progress],
@@ -44,15 +38,14 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
   return (
     <div>
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="font-display text-foreground text-lg font-semibold">Syllabus</h2>
+        <h2 className="font-display text-foreground text-lg font-semibold">{t("title")}</h2>
         <span className="text-foreground-muted text-sm">
-          {tree.modules.length} module{tree.modules.length === 1 ? "" : "s"} · {lessonCount} lesson
-          {lessonCount === 1 ? "" : "s"}
+          {t("counts", { modules: tree.modules.length, lessons: lessonCount })}
         </span>
       </div>
       {tree.modules.length === 0 ? (
         <p className="text-foreground-muted border-border bg-card rounded-lg border px-4 py-8 text-center text-sm">
-          This course has no published modules yet.
+          {t("empty")}
         </p>
       ) : (
         <div className="space-y-3">
@@ -69,14 +62,17 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
                     <Circle className="text-foreground-muted size-4 shrink-0" />
                   )}
                   <span className="text-foreground-muted w-6 shrink-0 text-xs tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
+                    {format.number(index + 1, { minimumIntegerDigits: 2 })}
                   </span>
                   <h3 className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
                     {module.title}
                   </h3>
                   {moduleProgress && (
                     <span className="text-foreground-muted text-xs">
-                      {moduleProgress.lessonsCompleted}/{moduleProgress.lessonsTotal}
+                      {t("progress", {
+                        done: moduleProgress.lessonsCompleted,
+                        total: moduleProgress.lessonsTotal,
+                      })}
                     </span>
                   )}
                 </div>
@@ -89,7 +85,7 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
                           lessonDone ? (
                             <CheckCircle2
                               className="size-3.5 shrink-0 text-emerald-600"
-                              aria-label="Completed"
+                              aria-label={t("completed")}
                             />
                           ) : (
                             <Circle className="text-foreground-muted size-3.5 shrink-0" />
@@ -101,7 +97,7 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
                           <span className="size-3.5 shrink-0" />
                         )}
                         <Badge variant="ghost" className="w-16 justify-center">
-                          {KIND_LABEL[lesson.kind]}
+                          {tk(lesson.kind)}
                         </Badge>
                         <span
                           className={cn(
@@ -114,13 +110,13 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
                         {isEnrolled ? (
                           <Button asChild size="sm" variant="ghost">
                             <Link href={`/dashboard/courses/${courseId}/lessons/${lesson.id}`}>
-                              {lessonDone ? "Review" : "Open"}
+                              {lessonDone ? t("review") : t("open")}
                             </Link>
                           </Button>
                         ) : (
                           <Lock
                             className="text-foreground-muted size-3.5"
-                            aria-label="Enrol to start"
+                            aria-label={t("enroll")}
                           />
                         )}
                       </li>
@@ -140,7 +136,7 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
                     {isEnrolled && moduleProgress?.exercisePassed ? (
                       <CheckCircle2
                         className="size-3.5 shrink-0 text-emerald-600"
-                        aria-label="Passed"
+                        aria-label={t("passed")}
                       />
                     ) : isEnrolled ? (
                       <Circle className="text-foreground-muted size-3.5 shrink-0" />
@@ -148,31 +144,28 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
                       <span className="size-3.5 shrink-0" />
                     )}
                     <Badge variant="outline" className="w-16 justify-center">
-                      Exercise
+                      {t("exercise")}
                     </Badge>
                     <span className="flex min-w-0 flex-1 items-center gap-1.5 truncate">
                       <FileQuestion className="size-3.5 shrink-0" />
-                      End-of-module exercise
+                      {t("exerciseTitle")}
                     </span>
                     {isEnrolled && module.exerciseId ? (
                       lessonsRemaining(moduleProgress) > 0 ? (
                         <span className="shrink-0 text-xs">
-                          {lessonsRemaining(moduleProgress)} lesson
-                          {lessonsRemaining(moduleProgress) === 1 ? "" : "s"} to go
+                          {t("toGo", { count: lessonsRemaining(moduleProgress) })}
                         </span>
                       ) : (
                         <Button asChild size="sm" variant="ghost">
                           <Link
                             href={`/dashboard/courses/${courseId}/modules/${module.id}/exercise`}
                           >
-                            {moduleProgress?.exercisePassed ? "Review" : "Take it"}
+                            {moduleProgress?.exercisePassed ? t("review") : t("takeIt")}
                           </Link>
                         </Button>
                       )
                     ) : (
-                      !isEnrolled && (
-                        <Lock className="size-3.5 shrink-0" aria-label="Enrol to start" />
-                      )
+                      !isEnrolled && <Lock className="size-3.5 shrink-0" aria-label={t("enroll")} />
                     )}
                   </li>
                 </ul>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode } from "react";
@@ -26,6 +27,7 @@ const CAN_PAY = new Set(["owner", "admin"]);
 export const SuspendedOrgGate = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
   const { membership } = useActiveOrg();
+  const t = useTranslations("console.suspended");
 
   if (!membership?.suspended) {
     return <>{children}</>;
@@ -42,11 +44,7 @@ export const SuspendedOrgGate = ({ children }: { children: ReactNode }) => {
           role="alert"
         >
           <CircleAlert className="text-destructive mt-0.5 size-4 shrink-0" aria-hidden />
-          <p>
-            {membership.orgName}&apos;s subscription is suspended. Members can&apos;t use the
-            platform until the outstanding invoice is paid. Everything is kept and comes back as it
-            was.
-          </p>
+          <p>{t("banner", { org: membership.orgName })}</p>
         </div>
         {children}
       </>
@@ -57,15 +55,15 @@ export const SuspendedOrgGate = ({ children }: { children: ReactNode }) => {
     <div className="grid flex-1 place-items-center">
       <div className="max-w-md space-y-4 text-center">
         <CircleAlert className="text-destructive mx-auto size-8" aria-hidden />
-        <h1 className="font-heading text-ink text-xl">Subscription suspended</h1>
+        <h1 className="font-heading text-ink text-xl">{t("title")}</h1>
         <p className="text-muted-foreground text-sm">
           {canPay
-            ? `${membership.orgName}'s subscription is suspended, so its members, courses and reports are paused. Pay the outstanding invoice to restore everything as it was.`
-            : `${membership.orgName}'s subscription is suspended. Contact your organization's administrator to restore access.`}
+            ? t("payerBody", { org: membership.orgName })
+            : t("memberBody", { org: membership.orgName })}
         </p>
         {canPay && (
           <Button asChild>
-            <Link href="/billing">Go to billing</Link>
+            <Link href="/billing">{t("goToBilling")}</Link>
           </Button>
         )}
       </div>

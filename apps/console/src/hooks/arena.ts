@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
 /**
@@ -30,15 +31,6 @@ export const HIGHER_IS_BETTER: Record<Metric, boolean> = {
   mae: false,
   rmse: false,
   logLoss: false,
-};
-
-export const METRIC_LABEL: Record<Metric, string> = {
-  accuracy: "Accuracy",
-  f1: "F1",
-  rocAuc: "ROC AUC",
-  mae: "MAE",
-  rmse: "RMSE",
-  logLoss: "Log loss",
 };
 
 export interface Competition {
@@ -174,21 +166,33 @@ export interface CreateCompetitionInput {
  * stamps after proving membership, so a caller cannot name an org they do not
  * belong to.
  */
-export const useCreateOrgCompetition = () =>
-  useApi.mutation<CreateCompetitionInput, { competition: Competition }>("/arena/competitions", {
-    invalidates: [COMPETITIONS],
-    toast: { success: "Competition created" },
-  });
+export const useCreateOrgCompetition = () => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<CreateCompetitionInput, { competition: Competition }>(
+    "/arena/competitions",
+    {
+      invalidates: [COMPETITIONS],
+      toast: { success: t("competitionCreated") },
+    },
+  );
+};
 
-export const useOpenCompetition = (competitionId: string) =>
-  useApi.mutation<void, { competition: Competition }>(`/arena/competitions/${competitionId}/open`, {
-    invalidates: [COMPETITIONS],
-    toast: { success: "Competition opened" },
-  });
+export const useOpenCompetition = (competitionId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<void, { competition: Competition }>(
+    `/arena/competitions/${competitionId}/open`,
+    {
+      invalidates: [COMPETITIONS],
+      toast: { success: t("competitionOpened") },
+    },
+  );
+};
 
 /** Closing is final — a closed competition cannot reopen, and its leaderboard is the record. */
-export const useCloseCompetition = (competitionId: string) =>
-  useApi.mutation<void, { competition: Competition }>(
+export const useCloseCompetition = (competitionId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<void, { competition: Competition }>(
     `/arena/competitions/${competitionId}/close`,
-    { invalidates: [COMPETITIONS], toast: { success: "Competition closed" } },
+    { invalidates: [COMPETITIONS], toast: { success: t("competitionClosed") } },
   );
+};

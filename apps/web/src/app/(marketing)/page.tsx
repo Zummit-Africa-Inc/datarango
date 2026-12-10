@@ -1,4 +1,5 @@
 import { Hero } from "@/components/marketing/hero";
+import { getTranslations } from "next-intl/server";
 import { PricingPlans } from "@/components/marketing/pricing";
 import {
   FinalCta,
@@ -21,6 +22,7 @@ export const dynamic = "force-dynamic";
  * from `content/marketing.ts`. A section with nothing real to show is left out.
  */
 export default async function Home() {
+  const t = await getTranslations("home.pricing");
   const catalog = await getPublicCatalog(1);
 
   return (
@@ -34,11 +36,9 @@ export default async function Home() {
       <section className="container mx-auto px-4 pt-4 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <h2 className="font-display text-foreground text-3xl font-semibold tracking-tight lg:text-5xl">
-            Start free, pay when it helps
+            {t("title")}
           </h2>
-          <p className="text-foreground-muted mt-4 text-lg">
-            Free for individuals, Pro for the whole catalogue, per seat for teams.
-          </p>
+          <p className="text-foreground-muted mt-4 text-lg">{t("lede")}</p>
         </div>
       </section>
       <PricingPlans />

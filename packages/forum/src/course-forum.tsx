@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import {
   ArrowLeft,
   Bell,
@@ -59,7 +60,7 @@ import {
   useUnfollow,
   type ThreadQuery,
 } from "./hooks";
-import { Author, Body, Composer, ModerationNote, ReasonDialog, ago } from "./forum-ui";
+import { Author, Body, Composer, ModerationNote, ReasonDialog, useAgo } from "./forum-ui";
 import {
   NEGATIVE_ACTIONS,
   type ModerateAction,
@@ -104,12 +105,7 @@ export const CourseForum = ({
 
 type FilterValue = NonNullable<ThreadQuery["filter"]> | "all";
 
-const FILTERS: { value: FilterValue; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "following", label: "Following" },
-  { value: "mine", label: "Mine" },
-  { value: "unanswered", label: "Unanswered" },
-];
+const FILTERS: FilterValue[] = ["all", "following", "mine", "unanswered"];
 
 const ForumHome = ({
   courseId,
@@ -120,6 +116,7 @@ const ForumHome = ({
   onOpen: (id: string) => void;
   moderatorTools: boolean;
 }) => {
+  const t = useTranslations("forum");
   const [filter, setFilter] = useState<FilterValue>("all");
   const [tag, setTag] = useState<string | undefined>();
   const [search, setSearch] = useState("");
@@ -142,25 +139,17 @@ const ForumHome = ({
     return (
       <EmptyState
         icon={MessagesSquare}
-        title="Discussion is for enrolled learners"
-        hint="Enroll in this course to read and join the discussion."
+        title={t("enrolledOnlyTitle")}
+        hint={t("enrolledOnlyHint")}
       />
     );
   }
   if (!data) {
-    return (
-      <EmptyState
-        icon={MessagesSquare}
-        title="The discussion couldn't be loaded"
-        hint="Try again shortly."
-      />
-    );
+    return <EmptyState icon={MessagesSquare} title={t("loadFailed")} hint={t("tryAgainShortly")} />;
   }
 
   const { viewer } = data;
-  const filters: { value: FilterValue; label: string }[] = viewer.canModerate
-    ? [...FILTERS, { value: "hidden", label: "Hidden" }]
-    : FILTERS;
+  const filters: FilterValue[] = viewer.canModerate ? [...FILTERS, "hidden"] : FILTERS;
   const pages = Math.max(1, Math.ceil(data.total / data.pageSize));
   const unfiltered = filter === "all" && !tag && !q;
 
@@ -179,8 +168,8 @@ const ForumHome = ({
         >
           <Input
             type="search"
-            aria-label="Search discussions"
-            placeholder="Search discussions"
+            aria-label={t("search")}
+            placeholder={t("search")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -190,51 +179,51 @@ const ForumHome = ({
           size="sm"
           onClick={() => setSort(sort === "active" ? "new" : "active")}
         >
-          {sort === "active" ? "Recent activity" : "Newest"}
+          {sort === "active" ? t("sortActive") : t("sortNew")}
         </Button>
         {viewer.canPost && (
           <Button size="sm" onClick={() => setComposing(true)}>
             <Plus />
-            New thread
+            {t("newThread")}
           </Button>
         )}
       </div>
 
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter threads">
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("filterThreads")}>
         {filters.map((f) => (
           <Button
-            key={f.value}
+            key={f}
             size="xs"
-            variant={filter === f.value ? "soft" : "ghost"}
-            aria-pressed={filter === f.value}
+            variant={filter === f ? "soft" : "ghost"}
+            aria-pressed={filter === f}
             onClick={() => {
-              setFilter(f.value);
+              setFilter(f);
               setPage(1);
             }}
           >
-            {f.label}
+            {t(`filters.${f}`)}
           </Button>
         ))}
       </div>
 
       {data.tags.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-foreground-subtle text-xs">Tags</span>
-          {data.tags.map((t) => (
+          <span className="text-foreground-subtle text-xs">{t("tags")}</span>
+          {data.tags.map((tg) => (
             <button
-              key={t.tag}
+              key={tg.tag}
               type="button"
-              aria-pressed={tag === t.tag}
+              aria-pressed={tag === tg.tag}
               onClick={() => {
-                setTag(tag === t.tag ? undefined : t.tag);
+                setTag(tag === tg.tag ? undefined : tg.tag);
                 setPage(1);
               }}
             >
               <Badge
-                tone={tag === t.tag ? "primary" : "neutral"}
-                appearance={tag === t.tag ? "solid" : "soft"}
+                tone={tag === tg.tag ? "primary" : "neutral"}
+                appearance={tag === tg.tag ? "solid" : "soft"}
               >
-                #{t.tag} · {t.count}
+                #{tg.tag} · {tg.count}
               </Badge>
             </button>
           ))}
@@ -245,17 +234,13 @@ const ForumHome = ({
         <EmptyState
           variant="inline"
           icon={MessagesSquare}
-          title={unfiltered ? "No threads yet" : "Nothing matches"}
-          hint={
-            unfiltered && viewer.canPost
-              ? "Ask a question or start a conversation about the course."
-              : undefined
-          }
+          title={unfiltered ? t("noThreads") : t("nothingMatches")}
+          hint={unfiltered && viewer.canPost ? t("noThreadsHint") : undefined}
         />
       ) : (
         <ul className="divide-border border-border divide-y rounded-md border">
-          {data.threads.map((t) => (
-            <ThreadRow key={t.id} thread={t} onOpen={() => onOpen(t.id)} />
+          {data.threads.map((th) => (
+            <ThreadRow key={th.id} thread={th} onOpen={() => onOpen(th.id)} />
           ))}
         </ul>
       )}
@@ -279,9 +264,9 @@ const ForumHome = ({
         activeTab={tab}
         onTabChange={setTab}
         tabs={[
-          { value: "threads", label: "Threads" },
-          { value: "restrictions", label: "Restrictions" },
-          { value: "followers", label: "Followers" },
+          { value: "threads", label: t("tabs.threads") },
+          { value: "restrictions", label: t("tabs.restrictions") },
+          { value: "followers", label: t("tabs.followers") },
         ]}
       />
       <TabPanel selected={tab} value="threads" className="pt-4" animated={false}>
@@ -301,82 +286,97 @@ const Pager = ({
   page,
   pages,
   onPage,
-  labels = ["Previous", "Next"],
+  labels,
 }: {
   page: number;
   pages: number;
   onPage: (page: number) => void;
   labels?: [string, string];
-}) =>
-  pages > 1 ? (
+}) => {
+  const t = useTranslations("forum");
+  const [previous, next] = labels ?? [t("previous"), t("next")];
+  return pages > 1 ? (
     <div className="flex items-center justify-between text-sm">
       <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>
-        {labels[0]}
+        {previous}
       </Button>
-      <span className="text-foreground-muted">
-        Page {page} of {pages}
-      </span>
+      <span className="text-foreground-muted">{t("page", { page, pages })}</span>
       <Button variant="outline" size="sm" disabled={page >= pages} onClick={() => onPage(page + 1)}>
-        {labels[1]}
+        {next}
       </Button>
     </div>
   ) : null;
+};
 
 const Restriction = ({ viewer }: { viewer: Viewer }) => {
+  const t = useTranslations("forum");
+  const format = useFormatter();
   if (!viewer.restriction) return null;
   return (
     <div className="border-warning/40 bg-warning-soft text-warning flex items-start gap-2 rounded-md border px-3 py-2 text-sm">
       <ShieldAlert className="mt-0.5 size-4 shrink-0" />
       <p>
         {viewer.restriction === "banned" || !viewer.restrictedUntil
-          ? "You've been banned from posting in this discussion. You can still read it."
-          : `You can't post in this discussion until ${new Date(viewer.restrictedUntil).toLocaleString("en-US")}.`}
+          ? t("banned")
+          : t("suspendedUntil", {
+              until: format.dateTime(new Date(viewer.restrictedUntil), {
+                dateStyle: "medium",
+                timeStyle: "short",
+              }),
+            })}
       </p>
     </div>
   );
 };
 
-const ThreadRow = ({ thread, onOpen }: { thread: ThreadSummary; onOpen: () => void }) => (
-  <li>
-    <button
-      type="button"
-      onClick={onOpen}
-      className="hover:bg-muted/50 block w-full px-4 py-3 text-left"
-    >
-      <div className="flex items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="text-foreground flex items-center gap-1.5 font-medium">
-            {thread.pinned && (
-              <Pin aria-label="Pinned" className="text-primary size-3.5 shrink-0" />
+const ThreadRow = ({ thread, onOpen }: { thread: ThreadSummary; onOpen: () => void }) => {
+  const t = useTranslations("forum");
+  const ago = useAgo();
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="hover:bg-muted/50 block w-full px-4 py-3 text-start"
+      >
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-foreground flex items-center gap-1.5 font-medium">
+              {thread.pinned && (
+                <Pin aria-label={t("pinned")} className="text-primary size-3.5 shrink-0" />
+              )}
+              {thread.locked && (
+                <Lock
+                  aria-label={t("locked")}
+                  className="text-foreground-subtle size-3.5 shrink-0"
+                />
+              )}
+              {thread.moderation && thread.moderation.visibility !== "visible" && (
+                <EyeOff aria-label={t("hidden")} className="text-warning size-3.5 shrink-0" />
+              )}
+              <span className="truncate">{thread.title}</span>
+            </p>
+            {thread.excerpt && (
+              <p className="text-foreground-muted mt-0.5 line-clamp-1 text-sm">{thread.excerpt}</p>
             )}
-            {thread.locked && (
-              <Lock aria-label="Locked" className="text-foreground-subtle size-3.5 shrink-0" />
-            )}
-            {thread.moderation && thread.moderation.visibility !== "visible" && (
-              <EyeOff aria-label="Hidden" className="text-warning size-3.5 shrink-0" />
-            )}
-            <span className="truncate">{thread.title}</span>
-          </p>
-          {thread.excerpt && (
-            <p className="text-foreground-muted mt-0.5 line-clamp-1 text-sm">{thread.excerpt}</p>
-          )}
-          <p className="text-foreground-subtle mt-1 flex flex-wrap items-center gap-x-2 text-xs">
-            <span>{thread.author.name}</span>
-            <span>· active {ago(thread.lastActivityAt)}</span>
-            {thread.tags.map((t) => (
-              <span key={t}>#{t}</span>
-            ))}
-            {thread.following && <span>· following</span>}
-          </p>
+            <p className="text-foreground-subtle mt-1 flex flex-wrap items-center gap-x-2 text-xs">
+              <span>{thread.author.name}</span>
+              <span>· {t("active", { when: ago(thread.lastActivityAt) })}</span>
+              {thread.tags.map((tg) => (
+                <span key={tg}>#{tg}</span>
+              ))}
+              {thread.following && <span>· {t("followingTag")}</span>}
+            </p>
+          </div>
+          <span className="text-foreground-muted flex shrink-0 items-center gap-1 text-sm">
+            <MessageSquare className="size-4" />
+            {thread.replyCount}
+          </span>
         </div>
-        <span className="text-foreground-muted flex shrink-0 items-center gap-1 text-sm">
-          <MessageSquare className="size-4" />
-          {thread.replyCount}
-        </span>
-      </div>
-    </button>
-  </li>
-);
+      </button>
+    </li>
+  );
+};
 
 const parseTags = (text: string) =>
   text
@@ -396,6 +396,7 @@ const NewThreadDialog = ({
   onOpenChange: (open: boolean) => void;
   onCreated: (threadId: string) => void;
 }) => {
+  const t = useTranslations("forum");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [tags, setTags] = useState("");
@@ -416,24 +417,22 @@ const NewThreadDialog = ({
     >
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>New thread</DialogTitle>
-          <DialogDescription>
-            Everyone on the course can read it. You&apos;ll be notified of replies.
-          </DialogDescription>
+          <DialogTitle>{t("newThread")}</DialogTitle>
+          <DialogDescription>{t("newThreadDescription")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <Label htmlFor="thread-title">Title</Label>
+            <Label htmlFor="thread-title">{t("title")}</Label>
             <Input
               id="thread-title"
               maxLength={150}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="What's it about?"
+              placeholder={t("titlePlaceholder")}
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="thread-body">Message</Label>
+            <Label htmlFor="thread-body">{t("message")}</Label>
             <Composer
               id="thread-body"
               courseId={courseId}
@@ -443,18 +442,18 @@ const NewThreadDialog = ({
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="thread-tags">Tags (optional, up to 5)</Label>
+            <Label htmlFor="thread-tags">{t("tagsLabel", { max: 5 })}</Label>
             <Input
               id="thread-tags"
               value={tags}
               onChange={(e) => setTags(e.target.value)}
-              placeholder="question, module-2"
+              placeholder={t("tagsPlaceholder")}
             />
           </div>
         </div>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">{t("cancel")}</Button>
           </DialogClose>
           <Button
             disabled={create.isPending || title.trim().length < 3 || !body.trim()}
@@ -471,7 +470,7 @@ const NewThreadDialog = ({
               )
             }
           >
-            {create.isPending ? "Posting…" : "Post thread"}
+            {create.isPending ? t("posting") : t("postThread")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -482,14 +481,15 @@ const NewThreadDialog = ({
 // ── Thread ───────────────────────────────────────────────────────────────────
 
 const ThreadPage = ({ threadId, onBack }: { threadId: string; onBack: () => void }) => {
+  const t = useTranslations("forum");
   const [page, setPage] = useState(1);
   const { data, isLoading, error } = useThread(threadId, page);
   const [replyTo, setReplyTo] = useState<Post | null>(null);
 
   const back = (
     <Button variant="ghost" size="sm" onClick={onBack}>
-      <ArrowLeft />
-      All threads
+      <ArrowLeft className="rtl:rotate-180" />
+      {t("allThreads")}
     </Button>
   );
 
@@ -501,8 +501,8 @@ const ThreadPage = ({ threadId, onBack }: { threadId: string; onBack: () => void
         {back}
         <EmptyState
           icon={MessagesSquare}
-          title={missing ? "This thread isn't available" : "The thread couldn't be loaded"}
-          hint={missing ? "It may have been hidden or removed." : "Try again shortly."}
+          title={missing ? t("threadMissing") : t("threadLoadFailed")}
+          hint={missing ? t("threadMissingHint") : t("tryAgainShortly")}
         />
       </div>
     );
@@ -516,9 +516,9 @@ const ThreadPage = ({ threadId, onBack }: { threadId: string; onBack: () => void
       {back}
       <ThreadHead thread={thread} viewer={viewer} onDeleted={onBack} />
 
-      <section aria-label="Replies" className="space-y-3">
+      <section aria-label={t("replies")} className="space-y-3">
         <h3 className="text-foreground text-sm font-semibold">
-          {data.totalPosts} {data.totalPosts === 1 ? "reply" : "replies"}
+          {t("replyCount", { count: data.totalPosts })}
         </h3>
         {posts.map((post) => (
           <PostCard
@@ -529,7 +529,7 @@ const ThreadPage = ({ threadId, onBack }: { threadId: string; onBack: () => void
             onReply={() => setReplyTo(post)}
           />
         ))}
-        <Pager page={page} pages={pages} onPage={setPage} labels={["Earlier", "Later"]} />
+        <Pager page={page} pages={pages} onPage={setPage} labels={[t("earlier"), t("later")]} />
       </section>
 
       <ReplyBox
@@ -551,6 +551,8 @@ const ThreadHead = ({
   viewer: Viewer;
   onDeleted: () => void;
 }) => {
+  const t = useTranslations("forum");
+  const ago = useAgo();
   const follow = useFollow(thread.id);
   const unfollow = useUnfollow(thread.id);
   const [editing, setEditing] = useState(false);
@@ -563,15 +565,17 @@ const ThreadHead = ({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <h2 className="font-display text-foreground flex items-center gap-2 text-xl font-semibold">
-            {thread.pinned && <Pin aria-label="Pinned" className="text-primary size-4 shrink-0" />}
+            {thread.pinned && (
+              <Pin aria-label={t("pinned")} className="text-primary size-4 shrink-0" />
+            )}
             {thread.locked && (
-              <Lock aria-label="Locked" className="text-foreground-subtle size-4 shrink-0" />
+              <Lock aria-label={t("locked")} className="text-foreground-subtle size-4 shrink-0" />
             )}
             {thread.title}
           </h2>
           <p className="text-foreground-subtle text-xs">
             <Author person={thread.author} /> · {ago(thread.createdAt)}
-            {thread.editedAt && " · edited"}
+            {thread.editedAt && ` · ${t("edited")}`}
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -584,7 +588,7 @@ const ThreadHead = ({
                 onClick={() => unfollow.mutate()}
               >
                 <BellOff />
-                Unfollow
+                {t("unfollow")}
               </Button>
             ) : (
               <Button
@@ -594,7 +598,7 @@ const ThreadHead = ({
                 onClick={() => follow.mutate()}
               >
                 <Bell />
-                Follow
+                {t("follow")}
               </Button>
             ))}
           <ItemMenu
@@ -616,9 +620,9 @@ const ThreadHead = ({
       </div>
       {thread.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
-          {thread.tags.map((t) => (
-            <Badge key={t} tone="neutral">
-              #{t}
+          {thread.tags.map((tg) => (
+            <Badge key={tg} tone="neutral">
+              #{tg}
             </Badge>
           ))}
         </div>
@@ -631,7 +635,7 @@ const ThreadHead = ({
       )}
       <p className="text-foreground-subtle flex items-center gap-1 text-xs">
         <Users className="size-3.5" />
-        {thread.followerCount} following
+        {t("followerCount", { count: thread.followerCount })}
       </p>
       {showFollowers && (
         <ThreadFollowersDialog threadId={thread.id} onClose={() => setShowFollowers(false)} />
@@ -641,6 +645,7 @@ const ThreadHead = ({
 };
 
 const EditThread = ({ thread, onDone }: { thread: Thread; onDone: () => void }) => {
+  const t = useTranslations("forum");
   const [title, setTitle] = useState(thread.title);
   const [body, setBody] = useState(thread.body ?? "");
   const [tags, setTags] = useState(thread.tags.join(", "));
@@ -648,13 +653,13 @@ const EditThread = ({ thread, onDone }: { thread: Thread; onDone: () => void }) 
   return (
     <div className="space-y-3">
       <Input
-        aria-label="Title"
+        aria-label={t("title")}
         value={title}
         maxLength={150}
         onChange={(e) => setTitle(e.target.value)}
       />
       <Composer courseId={thread.courseId} value={body} onChange={setBody} rows={5} />
-      <Input aria-label="Tags" value={tags} onChange={(e) => setTags(e.target.value)} />
+      <Input aria-label={t("tags")} value={tags} onChange={(e) => setTags(e.target.value)} />
       <div className="flex gap-2">
         <Button
           size="sm"
@@ -666,10 +671,10 @@ const EditThread = ({ thread, onDone }: { thread: Thread; onDone: () => void }) 
             )
           }
         >
-          Save
+          {t("save")}
         </Button>
         <Button size="sm" variant="ghost" onClick={onDone}>
-          Cancel
+          {t("cancel")}
         </Button>
       </div>
     </div>
@@ -687,6 +692,8 @@ const PostCard = ({
   thread: Thread;
   onReply: () => void;
 }) => {
+  const t = useTranslations("forum");
+  const ago = useAgo();
   const [editing, setEditing] = useState(false);
   const [body, setBody] = useState(post.body ?? "");
   const edit = useEditPost();
@@ -700,7 +707,7 @@ const PostCard = ({
       <div className="flex items-start justify-between gap-3">
         <p className="text-foreground-subtle text-xs">
           <Author person={post.author} /> · {ago(post.createdAt)}
-          {post.editedAt && " · edited"}
+          {post.editedAt && ` · ${t("edited")}`}
         </p>
         <ItemMenu
           kind="post"
@@ -719,7 +726,7 @@ const PostCard = ({
           href={`#post-${post.replyingTo.id}`}
           className="border-border text-foreground-muted block border-l-2 pl-2 text-xs"
         >
-          Replying to {post.replyingTo.author.name}
+          {t("replyingTo", { name: post.replyingTo.author.name })}
           {post.replyingTo.excerpt && `: ${post.replyingTo.excerpt}`}
         </a>
       )}
@@ -738,10 +745,10 @@ const PostCard = ({
                 )
               }
             >
-              Save
+              {t("save")}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>
-              Cancel
+              {t("cancel")}
             </Button>
           </div>
         </div>
@@ -750,13 +757,13 @@ const PostCard = ({
       ) : (
         <p className="text-foreground-subtle text-sm italic">
           {post.moderation?.visibility === "deleted"
-            ? "Deleted by its author."
-            : "Removed by a moderator."}
+            ? t("deletedByAuthor")
+            : t("removedByModerator")}
         </p>
       )}
       {viewer.canPost && !thread.locked && !gone && !editing && (
         <Button variant="ghost" size="xs" onClick={onReply}>
-          Reply
+          {t("reply")}
         </Button>
       )}
     </article>
@@ -774,13 +781,14 @@ const ReplyBox = ({
   replyTo: Post | null;
   onClearReplyTo: () => void;
 }) => {
+  const t = useTranslations("forum");
   const [body, setBody] = useState("");
   const reply = useReply(thread.id);
 
   if (thread.locked) {
     return (
       <p className="text-foreground-muted flex items-center gap-2 text-sm">
-        <Lock className="size-4" /> This thread is locked. No new replies.
+        <Lock className="size-4" /> {t("threadLocked")}
       </p>
     );
   }
@@ -790,9 +798,9 @@ const ReplyBox = ({
     <div className="border-border space-y-2 rounded-md border p-4">
       {replyTo && (
         <p className="text-foreground-muted flex items-center justify-between text-xs">
-          Replying to {replyTo.author.name}
+          {t("replyingTo", { name: replyTo.author.name })}
           <Button variant="ghost" size="xs" onClick={onClearReplyTo}>
-            Cancel
+            {t("cancel")}
           </Button>
         </p>
       )}
@@ -800,7 +808,7 @@ const ReplyBox = ({
         courseId={thread.courseId}
         value={body}
         onChange={setBody}
-        placeholder="Write a reply"
+        placeholder={t("replyPlaceholder")}
         rows={3}
       />
       <div className="flex justify-end">
@@ -819,7 +827,7 @@ const ReplyBox = ({
             )
           }
         >
-          {reply.isPending ? "Posting…" : "Reply"}
+          {reply.isPending ? t("posting") : t("reply")}
         </Button>
       </div>
     </div>
@@ -832,41 +840,6 @@ type Pending =
   | { kind: "moderate"; action: ModerateAction }
   | { kind: "sanction"; sanction: "kick" | "ban" }
   | { kind: "delete" };
-
-const ACTION_COPY: Record<ModerateAction, { label: string; title: string; description: string }> = {
-  hide: {
-    label: "Hide",
-    title: "Hide this?",
-    description: "Only moderators and the author will see it. The author is told why.",
-  },
-  unhide: {
-    label: "Unhide",
-    title: "Show this again?",
-    description: "Everyone on the course will see it again.",
-  },
-  remove: {
-    label: "Remove",
-    title: "Remove this?",
-    description: "Its text is taken down for everyone but moderators. The author is told why.",
-  },
-  restore: { label: "Restore", title: "Restore this?", description: "Its text is shown again." },
-  pin: {
-    label: "Pin",
-    title: "Pin this thread?",
-    description: "It stays at the top of the list.",
-  },
-  unpin: {
-    label: "Unpin",
-    title: "Unpin this thread?",
-    description: "It goes back to its place in the list.",
-  },
-  lock: {
-    label: "Lock",
-    title: "Lock this thread?",
-    description: "Nobody can reply until it's unlocked. The author is told why.",
-  },
-  unlock: { label: "Unlock", title: "Unlock this thread?", description: "Replies are open again." },
-};
 
 const ItemMenu = ({
   kind,
@@ -897,6 +870,7 @@ const ItemMenu = ({
   onDeleted?: () => void;
   onFollowers?: () => void;
 }) => {
+  const t = useTranslations("forum");
   const [pending, setPending] = useState<Pending | null>(null);
   const [days, setDays] = useState(7);
   const moderate = useModerate();
@@ -934,28 +908,34 @@ const ItemMenu = ({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon-sm" aria-label={`Actions for this ${kind}`}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={kind === "thread" ? t("threadActions") : t("postActions")}
+          >
             <MoreHorizontal />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          {editable && <DropdownMenuItem onSelect={onEdit}>Edit</DropdownMenuItem>}
+          {editable && <DropdownMenuItem onSelect={onEdit}>{t("edit")}</DropdownMenuItem>}
           {deletable && (
             <DropdownMenuItem onSelect={() => setPending({ kind: "delete" })}>
-              Delete
+              {t("delete")}
             </DropdownMenuItem>
           )}
-          {onFollowers && <DropdownMenuItem onSelect={onFollowers}>Followers</DropdownMenuItem>}
+          {onFollowers && (
+            <DropdownMenuItem onSelect={onFollowers}>{t("tabs.followers")}</DropdownMenuItem>
+          )}
           {actions.length > 0 && (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>Moderate</DropdownMenuLabel>
+              <DropdownMenuLabel>{t("moderate")}</DropdownMenuLabel>
               {actions.map((a) => (
                 <DropdownMenuItem
                   key={a}
                   onSelect={() => setPending({ kind: "moderate", action: a })}
                 >
-                  {ACTION_COPY[a].label}
+                  {t(`actions.${a}.label`)}
                 </DropdownMenuItem>
               ))}
             </>
@@ -965,10 +945,10 @@ const ItemMenu = ({
               <DropdownMenuSeparator />
               <DropdownMenuLabel>{author.name}</DropdownMenuLabel>
               <DropdownMenuItem onSelect={() => setPending({ kind: "sanction", sanction: "kick" })}>
-                Suspend from posting…
+                {t("suspendMenu")}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setPending({ kind: "sanction", sanction: "ban" })}>
-                Ban from discussion…
+                {t("banMenu")}
               </DropdownMenuItem>
             </>
           )}
@@ -979,9 +959,9 @@ const ItemMenu = ({
         <ReasonDialog
           open
           onOpenChange={(o) => !o && close()}
-          title={ACTION_COPY[pending.action].title}
-          description={ACTION_COPY[pending.action].description}
-          confirmLabel={ACTION_COPY[pending.action].label}
+          title={t(`actions.${pending.action}.title`)}
+          description={t(`actions.${pending.action}.description`)}
+          confirmLabel={t(`actions.${pending.action}.label`)}
           reasonRequired={reasonRequired(pending.action)}
           destructive={NEGATIVE_ACTIONS.has(pending.action)}
           pending={moderate.isPending}
@@ -1003,13 +983,13 @@ const ItemMenu = ({
         <ReasonDialog
           open
           onOpenChange={(o) => !o && close()}
-          title={pending.sanction === "kick" ? `Suspend ${author.name}?` : `Ban ${author.name}?`}
-          description={
+          title={
             pending.sanction === "kick"
-              ? "They can still read the discussion but can't post until the suspension ends. They're told why."
-              : "They can still read the discussion but can't post until the ban is lifted. They're told why."
+              ? t("suspendTitle", { name: author.name })
+              : t("banTitle", { name: author.name })
           }
-          confirmLabel={pending.sanction === "kick" ? "Suspend" : "Ban"}
+          description={pending.sanction === "kick" ? t("suspendDescription") : t("banDescription")}
+          confirmLabel={pending.sanction === "kick" ? t("suspend") : t("ban")}
           reasonRequired
           destructive
           pending={sanction.isPending}
@@ -1027,8 +1007,8 @@ const ItemMenu = ({
         >
           {pending.sanction === "kick" && (
             <div className="space-y-1.5">
-              <Label>For</Label>
-              <div className="flex gap-1.5" role="group" aria-label="Suspension length">
+              <Label>{t("for")}</Label>
+              <div className="flex gap-1.5" role="group" aria-label={t("suspensionLength")}>
                 {[1, 7, 30].map((d) => (
                   <Button
                     key={d}
@@ -1037,7 +1017,7 @@ const ItemMenu = ({
                     aria-pressed={days === d}
                     onClick={() => setDays(d)}
                   >
-                    {d} {d === 1 ? "day" : "days"}
+                    {t("days", { count: d })}
                   </Button>
                 ))}
               </div>
@@ -1050,16 +1030,16 @@ const ItemMenu = ({
         <Dialog open onOpenChange={(o) => !o && close()}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Delete your {kind}?</DialogTitle>
+              <DialogTitle>
+                {kind === "thread" ? t("deleteThreadTitle") : t("deletePostTitle")}
+              </DialogTitle>
               <DialogDescription>
-                {kind === "thread"
-                  ? "Its text is taken down. Replies stay so the conversation still makes sense."
-                  : "Its text is taken down for everyone."}
+                {kind === "thread" ? t("deleteThreadDescription") : t("deletePostDescription")}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant="outline">Cancel</Button>
+                <Button variant="outline">{t("cancel")}</Button>
               </DialogClose>
               <Button
                 variant="destructive"
@@ -1076,7 +1056,7 @@ const ItemMenu = ({
                   )
                 }
               >
-                Delete
+                {t("delete")}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -1089,6 +1069,9 @@ const ItemMenu = ({
 // ── Moderator panels ─────────────────────────────────────────────────────────
 
 const Restrictions = ({ courseId, viewer }: { courseId: string; viewer: Viewer }) => {
+  const t = useTranslations("forum");
+  const format = useFormatter();
+  const ago = useAgo();
   const { data, isLoading } = useSanctions(courseId, true);
   const lift = useLiftSanction();
   const [lifting, setLifting] = useState<string | null>(null);
@@ -1100,8 +1083,8 @@ const Restrictions = ({ courseId, viewer }: { courseId: string; viewer: Viewer }
       <EmptyState
         variant="inline"
         icon={ShieldAlert}
-        title="No restrictions"
-        hint="Suspensions and bans are made from a post's menu and appear here."
+        title={t("noRestrictions")}
+        hint={t("noRestrictionsHint")}
       />
     );
   }
@@ -1113,24 +1096,26 @@ const Restrictions = ({ courseId, viewer }: { courseId: string; viewer: Viewer }
           <li key={s.id} className="flex items-start justify-between gap-3 px-4 py-3 text-sm">
             <div className="min-w-0 space-y-0.5">
               <p className="text-foreground flex items-center gap-2 font-medium">
-                {s.userName ?? "Learner"}
+                {s.userName ?? t("learner")}
                 <Badge tone={s.active ? "danger" : "neutral"} size="sm">
-                  {s.kind === "ban" ? "Banned" : "Suspended"}
-                  {!s.active && " · ended"}
+                  {s.kind === "ban" ? t("bannedBadge") : t("suspendedBadge")}
+                  {!s.active && ` · ${t("ended")}`}
                 </Badge>
               </p>
               <p className="text-foreground-muted">{s.reason}</p>
               <p className="text-foreground-subtle text-xs">
-                By {s.imposedBy} · {ago(s.createdAt)}
-                {s.until && s.active && ` · until ${new Date(s.until).toLocaleDateString("en-US")}`}
+                {t("imposedBy", { name: s.imposedBy })} · {ago(s.createdAt)}
+                {s.until &&
+                  s.active &&
+                  ` · ${t("until", { date: format.dateTime(new Date(s.until), { dateStyle: "medium" }) })}`}
                 {s.liftedAt &&
-                  ` · lifted by ${s.liftedBy ?? "a moderator"}${s.liftReason ? `: ${s.liftReason}` : ""}`}
-                {s.staffLocked && " · staff decision"}
+                  ` · ${t("liftedBy", { name: s.liftedBy ?? t("aModerator") })}${s.liftReason ? `: ${s.liftReason}` : ""}`}
+                {s.staffLocked && ` · ${t("staffDecision")}`}
               </p>
             </div>
             {s.active && (!s.staffLocked || staff) && (
               <Button size="sm" variant="outline" onClick={() => setLifting(s.id)}>
-                Lift
+                {t("lift")}
               </Button>
             )}
           </li>
@@ -1140,9 +1125,9 @@ const Restrictions = ({ courseId, viewer }: { courseId: string; viewer: Viewer }
         <ReasonDialog
           open
           onOpenChange={(o) => !o && setLifting(null)}
-          title="Lift this restriction?"
-          description="They can post again straight away."
-          confirmLabel="Lift"
+          title={t("liftTitle")}
+          description={t("liftDescription")}
+          confirmLabel={t("lift")}
           reasonRequired={staff}
           pending={lift.isPending}
           onConfirm={(reason) =>
@@ -1158,10 +1143,12 @@ const Restrictions = ({ courseId, viewer }: { courseId: string; viewer: Viewer }
 };
 
 const CourseFollowers = ({ courseId }: { courseId: string }) => {
+  const t = useTranslations("forum");
+  const ago = useAgo();
   const { data, isLoading } = useCourseFollowers(courseId, true);
   if (isLoading) return <Skeleton skeleton="list" />;
   if (!data || data.length === 0) {
-    return <EmptyState variant="inline" icon={Users} title="Nobody follows a thread yet" />;
+    return <EmptyState variant="inline" icon={Users} title={t("noFollowers")} />;
   }
   return (
     <ul className="divide-border border-border divide-y rounded-md border">
@@ -1169,7 +1156,7 @@ const CourseFollowers = ({ courseId }: { courseId: string }) => {
         <li key={f.userId} className="flex items-center justify-between px-4 py-2.5 text-sm">
           <span className="text-foreground font-medium">{f.name}</span>
           <span className="text-foreground-subtle text-xs">
-            {f.threads} {f.threads === 1 ? "thread" : "threads"} · since {ago(f.since)}
+            {t("threadCount", { count: f.threads })} · {t("since", { when: ago(f.since) })}
           </span>
         </li>
       ))}
@@ -1184,22 +1171,26 @@ const ThreadFollowersDialog = ({
   threadId: string;
   onClose: () => void;
 }) => {
+  const t = useTranslations("forum");
+  const ago = useAgo();
   const { data } = useThreadFollowers(threadId, true);
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Following this thread</DialogTitle>
-          <DialogDescription>They&apos;re notified of every new reply.</DialogDescription>
+          <DialogTitle>{t("followersTitle")}</DialogTitle>
+          <DialogDescription>{t("followersDescription")}</DialogDescription>
         </DialogHeader>
         <ul className="max-h-80 space-y-1 overflow-y-auto text-sm">
           {(data ?? []).map((f) => (
             <li key={f.userId} className="flex justify-between">
               <span className="text-foreground">{f.name}</span>
-              <span className="text-foreground-subtle text-xs">since {ago(f.since)}</span>
+              <span className="text-foreground-subtle text-xs">
+                {t("since", { when: ago(f.since) })}
+              </span>
             </li>
           ))}
-          {data?.length === 0 && <li className="text-foreground-muted">Nobody yet.</li>}
+          {data?.length === 0 && <li className="text-foreground-muted">{t("nobodyYet")}</li>}
         </ul>
       </DialogContent>
     </Dialog>

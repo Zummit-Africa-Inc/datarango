@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { WebPushToggle } from "@datarango/realtime";
 import { Skeleton, Switch } from "@datarango/ui";
 
@@ -14,30 +15,17 @@ import {
  * toggle for a category nothing produces would be a control that does
  * nothing. The server accepts more (grading, marketing) for when they exist.
  */
-const ROWS: { category: string; label: string; detail: string; channels: PreferenceChannel[] }[] = [
-  {
-    category: "general",
-    label: "Courses and certificates",
-    detail: "Assignments, completions, certificates, review decisions and upload problems.",
-    channels: ["email", "inApp"],
-  },
-  {
-    category: "discussions",
-    label: "Course discussions",
-    detail: "Replies to threads you follow, mentions, and moderation of your posts.",
-    channels: ["inApp"],
-  },
-  {
-    category: "gamification",
-    label: "Levels and badges",
-    detail: "When you level up or earn a badge.",
-    channels: ["inApp"],
-  },
+const ROWS: {
+  category: "general" | "discussions" | "gamification";
+  channels: PreferenceChannel[];
+}[] = [
+  { category: "general", channels: ["email", "inApp"] },
+  { category: "discussions", channels: ["inApp"] },
+  { category: "gamification", channels: ["inApp"] },
 ];
 
-const CHANNEL_LABEL: Record<PreferenceChannel, string> = { email: "Email", inApp: "In-app" };
-
 export const NotificationPreferences = () => {
+  const t = useTranslations("settings");
   const { data, isLoading } = useNotificationPreferences();
   const save = useSetNotificationPreferences();
 
@@ -56,11 +44,8 @@ export const NotificationPreferences = () => {
         <WebPushToggle />
       </div>
       <div className="border-hairline border-b px-4 py-3">
-        <p className="text-ink font-medium">What we send you</p>
-        <p className="text-muted-foreground mt-0.5 text-sm">
-          Security, system and billing notices are always sent: sign-in verification, password
-          resets, outages and invoices.
-        </p>
+        <p className="text-ink font-medium">{t("prefs.title")}</p>
+        <p className="text-muted-foreground mt-0.5 text-sm">{t("prefs.body")}</p>
       </div>
       {ROWS.map((row) => (
         <div
@@ -68,19 +53,22 @@ export const NotificationPreferences = () => {
           key={row.category}
         >
           <div className="min-w-0 flex-1">
-            <p className="text-ink text-sm">{row.label}</p>
-            <p className="text-muted-foreground text-xs">{row.detail}</p>
+            <p className="text-ink text-sm">{t(`prefs.${row.category}.label`)}</p>
+            <p className="text-muted-foreground text-xs">{t(`prefs.${row.category}.detail`)}</p>
           </div>
           <div className="flex items-center gap-5">
             {row.channels.map((channel) => (
               <label className="flex items-center gap-2 text-sm" key={channel}>
                 <Switch
-                  aria-label={`${row.label} by ${CHANNEL_LABEL[channel]}`}
+                  aria-label={t("prefs.switch", {
+                    category: t(`prefs.${row.category}.label`),
+                    channel: t(`prefs.channel.${channel}`),
+                  })}
                   checked={enabled(row.category, channel)}
                   disabled={save.isPending}
                   onCheckedChange={(value) => toggle(row.category, channel, value)}
                 />
-                {CHANNEL_LABEL[channel]}
+                {t(`prefs.channel.${channel}`)}
               </label>
             ))}
           </div>

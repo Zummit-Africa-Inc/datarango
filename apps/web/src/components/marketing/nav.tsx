@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   ArrowRight,
   BadgeCheck,
@@ -34,86 +35,66 @@ import { PHOTOS } from "@/content/marketing";
 interface ExploreItem {
   href: string;
   icon: LucideIcon;
-  label: string;
-  description: string;
+  key: "courses" | "quizzes" | "datasets" | "competitions";
   accent: AccentToken;
 }
 
-const EXPLORE: { heading: string; items: ExploreItem[] }[] = [
+const EXPLORE: { heading: "learn" | "practice"; items: ExploreItem[] }[] = [
   {
-    heading: "Learn",
+    heading: "learn",
     items: [
-      {
-        href: "/courses",
-        icon: BookOpen,
-        label: "Courses",
-        description: "Structured paths with graded notebook exercises",
-        accent: "violet",
-      },
-      {
-        href: "/quizzes",
-        icon: NotebookPen,
-        label: "Quizzes",
-        description: "Ten-minute checks that earn you tokens",
-        accent: "amber",
-      },
+      { href: "/courses", icon: BookOpen, key: "courses", accent: "violet" },
+      { href: "/quizzes", icon: NotebookPen, key: "quizzes", accent: "amber" },
     ],
   },
   {
-    heading: "Practise",
+    heading: "practice",
     items: [
-      {
-        href: "/datasets",
-        icon: Database,
-        label: "Datasets",
-        description: "Versioned data that mounts into your notebook",
-        accent: "sky",
-      },
-      {
-        href: "/competitions",
-        icon: Trophy,
-        label: "Competitions",
-        description: "Score your models against everyone else's",
-        accent: "rose",
-      },
+      { href: "/datasets", icon: Database, key: "datasets", accent: "sky" },
+      { href: "/competitions", icon: Trophy, key: "competitions", accent: "rose" },
     ],
   },
 ];
 
 const LINKS = [
-  { href: "/for-teams", label: "For teams" },
-  { href: "/for-creators", label: "For creators" },
-  { href: "/pricing", label: "Pricing" },
-];
+  { href: "/for-teams", key: "forTeams" },
+  { href: "/for-creators", key: "forCreators" },
+  { href: "/pricing", key: "pricing" },
+] as const;
 
-const ExploreLink = ({ item, onNavigate }: { item: ExploreItem; onNavigate: () => void }) => (
-  <Link
-    className="hover:bg-muted focus-visible:ring-ring group flex items-start gap-3 rounded-xl p-2.5 transition-colors outline-none focus-visible:ring-2"
-    href={item.href}
-    onClick={onNavigate}
-  >
-    <span
-      className={cn(
-        "grid size-10 shrink-0 place-items-center rounded-lg",
-        ACCENT_CLASSES[item.accent].tile,
-      )}
+const ExploreLink = ({ item, onNavigate }: { item: ExploreItem; onNavigate: () => void }) => {
+  const t = useTranslations("marketingNav.explore");
+  return (
+    <Link
+      className="hover:bg-muted focus-visible:ring-ring group flex items-start gap-3 rounded-xl p-2.5 transition-colors outline-none focus-visible:ring-2"
+      href={item.href}
+      onClick={onNavigate}
     >
-      <item.icon className="size-5" strokeWidth={1.75} />
-    </span>
-    <span>
-      <span className="text-foreground flex items-center gap-1 text-sm font-semibold">
-        {item.label}
-        <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none" />
+      <span
+        className={cn(
+          "grid size-10 shrink-0 place-items-center rounded-lg",
+          ACCENT_CLASSES[item.accent].tile,
+        )}
+      >
+        <item.icon className="size-5" strokeWidth={1.75} />
       </span>
-      <span className="text-foreground-muted mt-0.5 block text-xs leading-relaxed">
-        {item.description}
+      <span>
+        <span className="text-foreground flex items-center gap-1 text-sm font-semibold">
+          {t(`${item.key}.label`)}
+          <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none rtl:rotate-180" />
+        </span>
+        <span className="text-foreground-muted mt-0.5 block text-xs leading-relaxed">
+          {t(`${item.key}.description`)}
+        </span>
       </span>
-    </span>
-  </Link>
-);
+    </Link>
+  );
+};
 
 /** Sticky marketing navigation: grouped Explore menu with a featured card; disclosure on mobile. */
 export const MarketingNav = () => {
+  const t = useTranslations("marketingNav");
+  const tp = useTranslations("photos");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
@@ -131,11 +112,11 @@ export const MarketingNav = () => {
   return (
     <header className="border-border/60 bg-background/90 sticky top-0 z-50 border-b backdrop-blur-md">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 lg:px-8">
-        <Link aria-label="Datarango home" href="/">
+        <Link aria-label={t("home")} href="/">
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-x-1 lg:flex">
+        <nav aria-label={t("main")} className="hidden items-center gap-x-1 lg:flex">
           <Popover onOpenChange={setExploreOpen} open={exploreOpen}>
             <PopoverTrigger
               className={cn(
@@ -144,7 +125,7 @@ export const MarketingNav = () => {
                 exploreOpen && "bg-muted",
               )}
             >
-              Explore
+              {t("explore.title")}
               <ChevronDown
                 className={cn(
                   "size-3.5 transition-transform motion-reduce:transition-none",
@@ -161,7 +142,7 @@ export const MarketingNav = () => {
                 {EXPLORE.map((group) => (
                   <div key={group.heading}>
                     <p className="text-foreground-muted px-2.5 pt-1.5 pb-2 text-xs font-medium">
-                      {group.heading}
+                      {t(`explore.${group.heading}`)}
                     </p>
                     <div className="space-y-1">
                       {group.items.map((item) => (
@@ -181,7 +162,7 @@ export const MarketingNav = () => {
                 >
                   <div className="relative h-32">
                     <Image
-                      alt={PHOTOS.campus.alt}
+                      alt={tp(PHOTOS.campus.alt)}
                       className="object-cover"
                       fill
                       sizes="15rem"
@@ -189,27 +170,27 @@ export const MarketingNav = () => {
                     />
                   </div>
                   <div className="p-3.5">
-                    <p className="text-sm font-semibold">New to data?</p>
+                    <p className="text-sm font-semibold">{t("newToData")}</p>
                     <p className="mt-0.5 text-xs leading-relaxed opacity-85">
-                      Start with a free course and your first notebook today.
+                      {t("newToDataBody")}
                     </p>
                     <p className="mt-2 flex items-center gap-1 text-xs font-semibold">
-                      Start free
-                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                      {t("startFree")}
+                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180" />
                     </p>
                   </div>
                 </Link>
               </div>
               <div className="border-border text-foreground-muted mt-3 flex items-center justify-between border-t px-2.5 pt-3 text-xs">
                 <span className="flex items-center gap-1.5">
-                  <BadgeCheck className="size-3.5" /> Every certificate can be checked online
+                  <BadgeCheck className="size-3.5" /> {t("certificatesChecked")}
                 </span>
                 <Link
                   className="text-foreground font-medium hover:underline"
                   href="/about"
                   onClick={() => setExploreOpen(false)}
                 >
-                  About Datarango
+                  {t("about")}
                 </Link>
               </div>
             </PopoverContent>
@@ -226,7 +207,7 @@ export const MarketingNav = () => {
                 href={link.href}
                 key={link.href}
               >
-                {link.label}
+                {t(link.key)}
               </Link>
             );
           })}
@@ -235,10 +216,10 @@ export const MarketingNav = () => {
         <div className="hidden items-center gap-x-2 lg:flex">
           <ThemeToggle />
           <Button asChild shape="pill" variant="ghost">
-            <Link href="/signin">Log in</Link>
+            <Link href="/signin">{t("logIn")}</Link>
           </Button>
           <Button asChild shape="pill">
-            <Link href="/signup">Sign up</Link>
+            <Link href="/signup">{t("signUp")}</Link>
           </Button>
         </div>
 
@@ -246,7 +227,7 @@ export const MarketingNav = () => {
           <ThemeToggle />
           <button
             aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t("closeMenu") : t("openMenu")}
             className="hover:bg-muted grid size-10 place-items-center rounded-full"
             onClick={() => setOpen((prev) => !prev)}
             type="button"
@@ -262,11 +243,11 @@ export const MarketingNav = () => {
           !open && "hidden",
         )}
       >
-        <nav aria-label="Main" className="space-y-4">
+        <nav aria-label={t("main")} className="space-y-4">
           {EXPLORE.map((group) => (
             <div key={group.heading}>
               <p className="text-foreground-muted px-2.5 pb-1 text-xs font-medium">
-                {group.heading}
+                {t(`explore.${group.heading}`)}
               </p>
               {group.items.map((item) => (
                 <ExploreLink item={item} key={item.href} onNavigate={() => setOpen(false)} />
@@ -281,17 +262,17 @@ export const MarketingNav = () => {
                 key={link.href}
                 onClick={() => setOpen(false)}
               >
-                {link.label}
+                {t(link.key)}
               </Link>
             ))}
           </div>
         </nav>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <Button asChild shape="pill" variant="secondary">
-            <Link href="/signin">Log in</Link>
+            <Link href="/signin">{t("logIn")}</Link>
           </Button>
           <Button asChild shape="pill">
-            <Link href="/signup">Sign up</Link>
+            <Link href="/signup">{t("signUp")}</Link>
           </Button>
         </div>
       </div>

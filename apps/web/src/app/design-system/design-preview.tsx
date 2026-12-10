@@ -1,3 +1,4 @@
+/* eslint-disable i18next/no-literal-string -- an internal, unlinked showcase of components with sample copy, not a page users see. */
 "use client";
 
 import {

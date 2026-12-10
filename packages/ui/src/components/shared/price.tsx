@@ -1,4 +1,5 @@
 import { Coins } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { cn, formatMoney, type Pricing } from "../../lib";
 import { Badge } from "../ui/badge";
@@ -16,18 +17,21 @@ export interface PriceProps {
  * through and an optional "or N tokens" line. Free → lime chip; included → primary chip.
  * When the learner already has access, render "Enrolled"/progress instead of this.
  */
-export const Price = ({ pricing, size = "card", locale, className }: PriceProps) => {
+export const Price = ({ pricing, size = "card", locale: localeProp, className }: PriceProps) => {
+  const t = useTranslations("price");
+  const activeLocale = useLocale();
+  const locale = localeProp ?? activeLocale;
   if (pricing.kind === "free") {
     return (
       <Badge tone="lime" appearance="soft" className={className}>
-        Free
+        {t("free")}
       </Badge>
     );
   }
   if (pricing.kind === "included") {
     return (
       <Badge tone="primary" appearance="soft" className={className}>
-        Included with {pricing.plan === "pro" ? "Pro" : "your organisation"}
+        {pricing.plan === "pro" ? t("includedPro") : t("includedOrganization")}
       </Badge>
     );
   }
@@ -48,19 +52,16 @@ export const Price = ({ pricing, size = "card", locale, className }: PriceProps)
         )}
         {pricing.compareAtMinor !== undefined && pricing.compareAtMinor > pricing.amountMinor && (
           <s className="text-foreground-subtle text-sm tabular-nums">
-            <span className="sr-only">was </span>
+            <span className="sr-only">{t("was")} </span>
             {formatMoney(pricing.compareAtMinor, pricing.currency, locale)}
           </s>
         )}
       </p>
       {pricing.tokenPrice !== undefined && pricing.tokenPrice > 0 && (
         <p className="text-foreground-muted flex items-center gap-1 text-xs">
-          {pricing.amountMinor > 0 && "or "}
+          {pricing.amountMinor > 0 && `${t("or")} `}
           <Coins aria-hidden="true" className="text-amber-soft-foreground size-3.5" />
-          <span className="tabular-nums">
-            {pricing.tokenPrice.toLocaleString(locale ?? "en-GB")}
-          </span>{" "}
-          tokens
+          <span className="tabular-nums">{t("tokens", { count: pricing.tokenPrice })}</span>
         </p>
       )}
     </div>

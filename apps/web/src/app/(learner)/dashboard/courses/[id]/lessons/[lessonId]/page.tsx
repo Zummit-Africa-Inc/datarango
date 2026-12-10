@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import MuxPlayer from "@mux/mux-player-react";
 import { useEffect, useMemo, useState } from "react";
@@ -41,6 +42,7 @@ import { embedUrl, slidesEmbedUrl } from "@/lib/media-embed";
 
 /** Course view (§7.4): the lesson in the main column, progress and curriculum in the rail. */
 export default function LessonPlayerPage() {
+  const t = useTranslations("lesson");
   const params = useParams<{ id: string; lessonId: string }>();
   const courseId = params.id;
   const lessonId = params.lessonId;
@@ -87,11 +89,11 @@ export default function LessonPlayerPage() {
     return (
       <EmptyState
         icon={BookOpen}
-        title="Lesson not found"
-        hint="It may have moved to a new course version."
+        title={t("notFound")}
+        hint={t("notFoundHint")}
         action={
           <Button asChild variant="outline">
-            <Link href={`/dashboard/courses/${courseId}`}>Back to the course</Link>
+            <Link href={`/dashboard/courses/${courseId}`}>{t("backToCourse")}</Link>
           </Button>
         }
       />
@@ -103,10 +105,10 @@ export default function LessonPlayerPage() {
       <EmptyState
         icon={Lock}
         title={current.lesson.title}
-        hint="Enrol to start this course."
+        hint={t("enrollHint")}
         action={
           <Button asChild>
-            <Link href={`/dashboard/courses/${courseId}`}>Go to the course</Link>
+            <Link href={`/dashboard/courses/${courseId}`}>{t("goToCourse")}</Link>
           </Button>
         }
       />
@@ -150,11 +152,11 @@ export default function LessonPlayerPage() {
             href={`/dashboard/courses/${courseId}`}
             className="text-foreground-muted hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
           >
-            <ArrowLeft className="size-3.5" />
+            <ArrowLeft className="size-3.5 rtl:rotate-180" />
             {tree.course.title}
           </Link>
           <p className="text-primary-soft-foreground mt-3 text-xs font-semibold tracking-[0.06em] uppercase">
-            {current.moduleTitle} · Lesson {index + 1} of {ordered.length}
+            {t("position", { module: current.moduleTitle, n: index + 1, total: ordered.length })}
           </p>
           <h1 className="font-display text-foreground mt-1 text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">
             {current.lesson.title}
@@ -164,10 +166,7 @@ export default function LessonPlayerPage() {
         {courseDone && (
           <div className="border-border bg-success-soft text-success flex items-start gap-3 rounded-lg border p-4 text-sm">
             <BadgeCheck className="mt-0.5 size-4 shrink-0" />
-            <p>
-              You&apos;ve completed this course. Watch, listen and read as much as you like; quizzes
-              and exercises are closed.
-            </p>
+            <p>{t("courseDoneNote")}</p>
           </div>
         )}
 
@@ -205,10 +204,12 @@ export default function LessonPlayerPage() {
 
       <aside className="space-y-4 lg:sticky lg:top-0 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain">
         <section className="border-border bg-card space-y-3 rounded-lg border p-4">
-          <h2 className="font-display text-foreground text-sm font-semibold">Study progress</h2>
+          <h2 className="font-display text-foreground text-sm font-semibold">
+            {t("studyProgress")}
+          </h2>
           <SteppedProgress
             value={progress?.completed ? 100 : (progress?.percentComplete ?? 0)}
-            label={`${progress?.percentComplete ?? 0}% complete`}
+            label={t("percentComplete", { percent: progress?.percentComplete ?? 0 })}
           />
         </section>
         <Curriculum
@@ -258,6 +259,8 @@ const Curriculum = ({
   progress: ProgressSnapshot | undefined;
   completedLessonIds: Set<string>;
 }) => {
+  const t = useTranslations("lesson.curriculum");
+  const format = useFormatter();
   const [open, setOpen] = useState<Set<string>>(() => new Set([currentModuleId]));
 
   // Moving to a lesson in another module opens that module too.
@@ -274,9 +277,9 @@ const Curriculum = ({
     });
 
   return (
-    <nav aria-label="Curriculum" className="border-border bg-card rounded-lg border p-2">
+    <nav aria-label={t("title")} className="border-border bg-card rounded-lg border p-2">
       <h2 className="font-display text-foreground px-2 pt-2 pb-1 text-sm font-semibold">
-        Curriculum
+        {t("title")}
       </h2>
       <ol className="space-y-1">
         {tree.modules.map((mod, modIndex) => {
@@ -297,11 +300,11 @@ const Curriculum = ({
                 aria-controls={panelId}
                 disabled={isLocked}
                 onClick={() => toggle(mod.id)}
-                className="hover:bg-muted focus-visible:ring-ring flex w-full items-center gap-2 rounded-md px-2 py-2 text-left outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-60"
+                className="hover:bg-muted focus-visible:ring-ring flex w-full items-center gap-2 rounded-md px-2 py-2 text-start outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <span className="min-w-0 flex-1">
                   <span className="text-foreground-subtle block text-[0.6875rem] font-medium tracking-[0.06em] uppercase">
-                    Module {modIndex + 1}
+                    {t("module", { n: modIndex + 1 })}
                   </span>
                   <span className="text-foreground block truncate text-sm font-medium">
                     {mod.title}
@@ -309,11 +312,17 @@ const Curriculum = ({
                 </span>
                 {modProgress && (
                   <span className="text-foreground-muted font-mono text-xs tabular-nums">
-                    {modProgress.lessonsCompleted}/{modProgress.lessonsTotal}
+                    {t("count", {
+                      done: format.number(modProgress.lessonsCompleted),
+                      total: format.number(modProgress.lessonsTotal),
+                    })}
                   </span>
                 )}
                 {isLocked ? (
-                  <Lock aria-label="Locked" className="text-foreground-subtle size-4 shrink-0" />
+                  <Lock
+                    aria-label={t("locked")}
+                    className="text-foreground-subtle size-4 shrink-0"
+                  />
                 ) : (
                   <ChevronDown
                     aria-hidden="true"
@@ -357,7 +366,7 @@ const Curriculum = ({
                           >
                             {lesson.title}
                           </span>
-                          {isDone && !isActive && <span className="sr-only">(completed)</span>}
+                          {isDone && !isActive && <span className="sr-only">{t("completed")}</span>}
                         </Link>
                       </li>
                     );
@@ -380,13 +389,13 @@ const Curriculum = ({
                           />
                         )}
                         <span className="text-foreground min-w-0 flex-1 truncate">
-                          Module exercise
+                          {t("exercise")}
                         </span>
                         {modProgress?.exercisePassed ? (
-                          <span className="sr-only">(passed)</span>
+                          <span className="sr-only">{t("passed")}</span>
                         ) : (
                           <Badge tone="warning" appearance="soft" size="sm">
-                            Required
+                            {t("required")}
                           </Badge>
                         )}
                       </Link>
@@ -436,6 +445,7 @@ const LessonFooter = ({
   exercisePassed: boolean;
   hasExercise: boolean;
 }) => {
+  const t = useTranslations("lesson.footer");
   // The exercise is offered once the module's lessons are done: that is when it
   // becomes takeable. Offering it earlier would spend an attempt that couldn't count.
   const offerExercise = !courseDone && hasExercise && moduleLessonsDone && !exercisePassed;
@@ -446,19 +456,17 @@ const LessonFooter = ({
         {courseDone ? (
           <p className="text-foreground flex items-center gap-2 text-sm font-medium">
             <BadgeCheck className="text-success size-4 shrink-0" />
-            Course complete · reviewing
+            {t("reviewing")}
           </p>
         ) : completed ? (
           <p className="text-foreground flex items-center gap-2 text-sm font-medium">
             <CheckCircle2 className="text-success size-4 shrink-0" />
-            {isQuiz ? "Quiz passed · lesson complete" : "Lesson complete"}
+            {isQuiz ? t("quizPassed") : t("complete")}
           </p>
         ) : (
           <>
-            <p className="text-foreground text-sm font-medium">Finished this lesson?</p>
-            <p className="text-foreground-muted mt-1 text-sm">
-              Marking it done records your progress and takes you to what&apos;s next.
-            </p>
+            <p className="text-foreground text-sm font-medium">{t("finished")}</p>
+            <p className="text-foreground-muted mt-1 text-sm">{t("finishedHint")}</p>
           </>
         )}
       </div>
@@ -467,11 +475,11 @@ const LessonFooter = ({
         {!completed && !courseDone && (
           <Button onClick={onComplete} disabled={pending}>
             {pending ? (
-              "Saving…"
+              t("saving")
             ) : (
               <>
                 <Check className="size-3.5" />
-                Mark complete
+                {t("markComplete")}
               </>
             )}
           </Button>
@@ -480,7 +488,7 @@ const LessonFooter = ({
           <Button asChild variant={completed ? "default" : "outline"}>
             <Link href={`/dashboard/courses/${courseId}/modules/${moduleId}/exercise`}>
               <FileQuestion className="size-3.5" />
-              Take the exercise
+              {t("takeExercise")}
             </Link>
           </Button>
         )}
@@ -490,8 +498,8 @@ const LessonFooter = ({
             variant={(completed || courseDone) && !offerExercise ? "default" : "outline"}
           >
             <Link href={`/dashboard/courses/${courseId}/lessons/${next.lesson.id}`}>
-              Next lesson
-              <ArrowRight className="size-3.5" />
+              {t("next")}
+              <ArrowRight className="size-3.5 rtl:rotate-180" />
             </Link>
           </Button>
         )}
@@ -516,6 +524,7 @@ const LessonBody = ({
   quizClosed: boolean;
   courseDone: boolean;
 }) => {
+  const t = useTranslations("lesson.body");
   // Set when an attempt is submitted on this visit, so the runner stays up to
   // show its result even though the pass has just closed the quiz.
   const [submitted, setSubmitted] = useState(false);
@@ -524,12 +533,8 @@ const LessonBody = ({
     return (
       <EmptyState
         icon={courseDone ? Lock : CheckCircle2}
-        title={courseDone ? "Quizzes are closed" : "You've passed this quiz"}
-        hint={
-          courseDone
-            ? "You've completed this course, so its quizzes no longer take attempts."
-            : "The lesson is complete. Carry on with the next lesson."
-        }
+        title={courseDone ? t("quizzesClosed") : t("quizPassed")}
+        hint={courseDone ? t("quizzesClosedHint") : t("quizPassedHint")}
       />
     );
   }
@@ -570,11 +575,11 @@ const LessonBody = ({
       return (
         <EmptyState
           icon={Icon}
-          title={`${lesson.kind === "video" ? "Video" : "Audio"} isn't available yet`}
-          hint="The creator hasn't finished adding it. The rest of the course is unaffected."
+          title={t("mediaMissing", { kind: lesson.kind })}
+          hint={t("mediaMissingHint")}
           action={
             lesson.body ? (
-              <Markdown className="text-foreground-muted mx-auto max-w-prose text-left text-sm leading-relaxed">
+              <Markdown className="text-foreground-muted mx-auto max-w-prose text-start text-sm leading-relaxed">
                 {lesson.body}
               </Markdown>
             ) : undefined
@@ -617,7 +622,7 @@ const LessonBody = ({
           // Creator bodies are untrusted input; Markdown has no raw-HTML pass.
           <Markdown>{lesson.body}</Markdown>
         ) : (
-          <p className="text-foreground-muted text-sm">This lesson has no content yet.</p>
+          <p className="text-foreground-muted text-sm">{t("empty")}</p>
         )}
       </article>
       <Extras lesson={lesson} />
@@ -627,6 +632,7 @@ const LessonBody = ({
 
 /** A video or audio lesson hosted elsewhere, in that platform's player. */
 const LinkedMedia = ({ lesson }: { lesson: Lesson }) => {
+  const t = useTranslations("lesson.body");
   const url = (lesson.kind === "audio" ? lesson.audioUrl : lesson.videoUrl) ?? "";
   const platform = lesson.mediaPlatform ?? "direct";
   const embed = embedUrl(platform, url);
@@ -637,8 +643,8 @@ const LinkedMedia = ({ lesson }: { lesson: Lesson }) => {
       {!url ? (
         <EmptyState
           icon={isVideo ? Clapperboard : Volume2}
-          title={`${isVideo ? "Video" : "Audio"} isn't available yet`}
-          hint="The creator hasn't added the link."
+          title={t("mediaMissing", { kind: lesson.kind })}
+          hint={t("linkMissingHint")}
         />
       ) : embed ? (
         <div
@@ -678,6 +684,7 @@ const LinkedMedia = ({ lesson }: { lesson: Lesson }) => {
 
 /** Slides inline; an external page or a notebook opened from here. */
 const ResourceLesson = ({ lesson }: { lesson: Lesson }) => {
+  const t = useTranslations("lesson.body");
   const deck =
     lesson.kind === "slides" && lesson.slidesUrl ? slidesEmbedUrl(lesson.slidesUrl) : null;
 
@@ -697,8 +704,8 @@ const ResourceLesson = ({ lesson }: { lesson: Lesson }) => {
         ) : (
           <EmptyState
             icon={Presentation}
-            title="Slides aren't available yet"
-            hint="The creator hasn't added the deck."
+            title={t("slidesMissing")}
+            hint={t("slidesMissingHint")}
           />
         ))}
       {lesson.kind === "external" &&
@@ -706,31 +713,27 @@ const ResourceLesson = ({ lesson }: { lesson: Lesson }) => {
           <section className="border-border bg-card flex flex-wrap items-center gap-4 rounded-lg border p-5">
             <AppWindow className="text-foreground-muted size-6 shrink-0" />
             <div className="min-w-0 flex-1">
-              <p className="text-foreground text-sm font-medium">
-                This lesson happens on another site
-              </p>
+              <p className="text-foreground text-sm font-medium">{t("external")}</p>
               <p className="text-foreground-muted truncate text-xs">
                 {new URL(lesson.externalUrl).hostname}
               </p>
             </div>
             <Button asChild>
               <a href={lesson.externalUrl} target="_blank" rel="noreferrer nofollow">
-                Open
+                {t("open")}
                 <Link2 className="size-4" />
               </a>
             </Button>
           </section>
         ) : (
-          <EmptyState icon={AppWindow} title="Link not added yet" />
+          <EmptyState icon={AppWindow} title={t("linkMissing")} />
         ))}
       {lesson.kind === "notebook" && (
         <section className="border-border bg-card flex flex-wrap items-center gap-4 rounded-lg border p-5">
           <NotebookPen className="text-foreground-muted size-6 shrink-0" />
           <div className="min-w-0 flex-1">
-            <p className="text-foreground text-sm font-medium">Hands-on notebook</p>
-            <p className="text-foreground-muted text-xs">
-              Work through it in your notebook workspace, then come back and mark it done.
-            </p>
+            <p className="text-foreground text-sm font-medium">{t("notebook")}</p>
+            <p className="text-foreground-muted text-xs">{t("notebookHint")}</p>
           </div>
           <Button asChild>
             <Link
@@ -740,7 +743,7 @@ const ResourceLesson = ({ lesson }: { lesson: Lesson }) => {
                   : "/dashboard/notebooks"
               }
             >
-              Open notebooks
+              {t("openNotebooks")}
             </Link>
           </Button>
         </section>
@@ -757,6 +760,7 @@ const ResourceLesson = ({ lesson }: { lesson: Lesson }) => {
 
 /** Transcript and attachments, wherever the lesson has them. */
 const Extras = ({ lesson }: { lesson: Lesson }) => {
+  const t = useTranslations("lesson.body");
   const links = (lesson.attachments ?? []).filter((a) => a.url);
   const files = (lesson.attachments ?? []).filter((a) => !a.url);
   if (!lesson.transcript && links.length === 0 && files.length === 0) return null;
@@ -767,7 +771,7 @@ const Extras = ({ lesson }: { lesson: Lesson }) => {
         <section className="border-border bg-card space-y-2 rounded-lg border p-4">
           <h2 className="text-foreground flex items-center gap-2 text-sm font-semibold">
             <Paperclip className="size-4" />
-            Resources
+            {t("resources")}
           </h2>
           <ul className="space-y-1.5 text-sm">
             {links.map((a) => (
@@ -795,7 +799,7 @@ const Extras = ({ lesson }: { lesson: Lesson }) => {
       {lesson.transcript && (
         <details className="border-border bg-card rounded-lg border p-4">
           <summary className="text-foreground cursor-pointer text-sm font-semibold">
-            Transcript
+            {t("transcript")}
           </summary>
           <p className="text-foreground-muted mt-3 text-sm leading-relaxed whitespace-pre-line">
             {lesson.transcript}

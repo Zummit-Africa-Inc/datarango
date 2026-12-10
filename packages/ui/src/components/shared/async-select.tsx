@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Check, ChevronsUpDown, Plus, Search } from "lucide-react";
 import { useState } from "react";
 
@@ -40,9 +41,10 @@ export const AsyncSelect = ({
   displayValue,
   error,
   onAdd,
-  placeholder = "Select...",
+  placeholder,
   value,
 }: AsyncSelectProps) => {
+  const t = useTranslations("common");
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
 
@@ -88,7 +90,7 @@ export const AsyncSelect = ({
             error && "border-destructive",
           )}
         >
-          <span className="truncate">{selectedOption?.label ?? placeholder}</span>
+          <span className="truncate">{selectedOption?.label ?? placeholder ?? t("select")}</span>
           <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
@@ -98,7 +100,7 @@ export const AsyncSelect = ({
             <Search className="text-muted-foreground absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2" />
             <Input
               className="h-8 pl-8 text-sm"
-              placeholder="Search..."
+              placeholder={t("search")}
               value={search}
               onChange={(e) => handleSearch(e.target.value)}
             />
@@ -106,9 +108,9 @@ export const AsyncSelect = ({
         </div>
         <div className="max-h-52 overflow-y-auto overscroll-contain p-1">
           {loading ? (
-            <p className="text-muted-foreground py-4 text-center text-xs">Loading...</p>
+            <p className="text-muted-foreground py-4 text-center text-xs">{t("loading")}</p>
           ) : options.length === 0 ? (
-            <p className="text-muted-foreground py-4 text-center text-xs">No results found.</p>
+            <p className="text-muted-foreground py-4 text-center text-xs">{t("noResultsFound")}</p>
           ) : (
             options.map((opt) => (
               <button

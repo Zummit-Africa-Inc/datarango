@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -53,6 +54,7 @@ const RECENT_ATTEMPTS = 5;
 
 /** Learner home (§7.2). Every number on it comes from a service; nothing is placeholder data. */
 export default function DashboardPage() {
+  const t = useTranslations("learnerHome");
   const { data: enrolled, isLoading: enrollmentsLoading } = useMyEnrollments();
   const { data: certificates } = useMyCertificates();
   const { data: attempts } = useMyAttempts();
@@ -85,16 +87,20 @@ export default function DashboardPage() {
             <span className="bg-rose-soft text-rose-soft-foreground inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-semibold">
               <Flame aria-hidden="true" className="size-4" />
               {standing.currentStreak > 0
-                ? `${standing.currentStreak}-day streak`
-                : "Start a streak today"}
+                ? t("streak", { days: standing.currentStreak })
+                : t("startStreak")}
             </span>
             <span className="bg-violet-soft text-violet-soft-foreground inline-flex h-8 items-center gap-2 rounded-full px-3 text-sm font-semibold">
-              Level {standing.level}
+              {t("level", { level: standing.level })}
               <ProgressBar
                 value={(standing.xpIntoLevel / Math.max(1, standing.xpForLevel)) * 100}
                 accent="violet"
                 size="sm"
-                label={`${standing.xpIntoLevel} of ${standing.xpForLevel} XP to level ${standing.level + 1}`}
+                label={t("levelProgress", {
+                  xp: standing.xpIntoLevel,
+                  needed: standing.xpForLevel,
+                  next: standing.level + 1,
+                })}
                 className="w-20"
               />
             </span>
@@ -109,19 +115,11 @@ export default function DashboardPage() {
           <EmptyState
             icon={BookOpenCheck}
             accent="lime"
-            title={
-              enrollments.length > 0
-                ? "You've finished everything you started"
-                : "You're not enrolled in anything yet"
-            }
-            hint={
-              enrollments.length > 0
-                ? "Browse the catalogue for something new."
-                : "Find a course and enrol. Your progress will show up here."
-            }
+            title={enrollments.length > 0 ? t("empty.allDoneTitle") : t("empty.noneTitle")}
+            hint={enrollments.length > 0 ? t("empty.allDoneHint") : t("empty.noneHint")}
             action={
               <Button asChild size="sm">
-                <Link href="/dashboard/courses">Browse courses</Link>
+                <Link href="/dashboard/courses">{t("browseCourses")}</Link>
               </Button>
             }
           />
@@ -129,25 +127,25 @@ export default function DashboardPage() {
 
         <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
           <StatCard
-            label="Lessons completed"
+            label={t("stats.lessons")}
             value={standing?.lessonsCompleted ?? "–"}
             icon={BookOpenCheck}
             accent="sky"
           />
           <StatCard
-            label="Quizzes passed"
+            label={t("stats.quizzes")}
             value={standing?.quizzesPassed ?? "–"}
             icon={ListChecks}
             accent="amber"
           />
           <StatCard
-            label="Courses completed"
+            label={t("stats.courses")}
             value={standing?.coursesCompleted ?? "–"}
             icon={CheckCircle2}
             accent="lime"
           />
           <StatCard
-            label="Certificates"
+            label={t("stats.certificates")}
             value={certificates?.certificates.length ?? "–"}
             icon={FileBadge}
             accent="violet"
@@ -158,10 +156,10 @@ export default function DashboardPage() {
 
         <div className={cn("grid gap-6", current && "lg:grid-cols-2")}>
           {current && (
-            <Section title="Also in progress" href="/dashboard/my-courses" link="My courses">
+            <Section title={t("alsoInProgress")} href="/dashboard/my-courses" link={t("myCourses")}>
               {others.length === 0 ? (
                 <p className="text-foreground-muted border-border rounded-lg border border-dashed px-4 py-8 text-center text-sm">
-                  Just the one course on the go.
+                  {t("justOne")}
                 </p>
               ) : (
                 <ul className="border-border bg-card divide-border divide-y overflow-hidden rounded-lg border">
@@ -176,7 +174,7 @@ export default function DashboardPage() {
         </div>
 
         {recommended.length > 0 && (
-          <Section title="Recommended for you" href="/dashboard/courses" link="All courses">
+          <Section title={t("recommended")} href="/dashboard/courses" link={t("allCourses")}>
             <ul className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-4">
               {recommended.map((course) => (
                 <li key={course.id}>
@@ -187,16 +185,16 @@ export default function DashboardPage() {
           </Section>
         )}
 
-        <Section title="Recent quiz attempts" href="/dashboard/quizzes" link="Quiz library">
+        <Section title={t("recentAttempts")} href="/dashboard/quizzes" link={t("quizLibrary")}>
           {attemptList.length === 0 ? (
             <EmptyState
               icon={ListChecks}
               accent="amber"
-              title="No attempts yet"
-              hint="Practise with quizzes from the library, or take one inside a course."
+              title={t("noAttempts")}
+              hint={t("noAttemptsHint")}
               action={
                 <Button asChild size="sm" variant="outline">
-                  <Link href="/dashboard/quizzes">Browse quizzes</Link>
+                  <Link href="/dashboard/quizzes">{t("browseQuizzes")}</Link>
                 </Button>
               }
             />
@@ -249,6 +247,7 @@ const Section = ({
  * lessons are done.
  */
 const ContinueHero = ({ enrollment }: { enrollment: Enrollment }) => {
+  const t = useTranslations("learnerHome");
   const { data: tree } = useCourseTree(enrollment.courseId);
   const { data: progress } = useCourseProgress(enrollment.courseId, true);
   const percent = progress?.percentComplete ?? 0;
@@ -261,12 +260,12 @@ const ContinueHero = ({ enrollment }: { enrollment: Enrollment }) => {
       .find((lesson) => !done.has(lesson.id));
   }, [tree, progress]);
 
-  const title = tree?.course.title ?? "Your course";
+  const title = tree?.course.title ?? t("yourCourse");
   const href = `/dashboard/courses/${enrollment.courseId}`;
 
   return (
     <section
-      aria-label="Continue learning"
+      aria-label={t("continue")}
       className="border-border bg-primary-soft relative overflow-hidden rounded-lg border p-5 sm:p-6"
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
@@ -278,7 +277,7 @@ const ContinueHero = ({ enrollment }: { enrollment: Enrollment }) => {
         />
         <div className="min-w-0 flex-1">
           <p className="text-primary-soft-foreground text-xs font-semibold tracking-[0.06em] uppercase">
-            Continue learning
+            {t("continue")}
           </p>
           <h2 className="font-display text-foreground mt-1 line-clamp-2 text-2xl leading-tight font-semibold">
             {title}
@@ -286,18 +285,21 @@ const ContinueHero = ({ enrollment }: { enrollment: Enrollment }) => {
           <p className="text-foreground-muted mt-1 truncate text-sm">
             {nextLesson ? (
               <>
-                Next: <span className="text-foreground font-medium">{nextLesson.title}</span>
+                {t.rich("next", {
+                  lesson: nextLesson.title,
+                  b: (chunks) => <span className="text-foreground font-medium">{chunks}</span>,
+                })}
               </>
             ) : enrollment.grantedByOrgId ? (
-              "Assigned by your organisation"
+              t("assigned")
             ) : (
-              "Pick up where you left off"
+              t("pickUp")
             )}
           </p>
           <Button asChild className="mt-4">
             <Link href={href}>
               <Play className="size-4" />
-              Resume
+              {t("resume")}
             </Link>
           </Button>
         </div>
@@ -305,7 +307,7 @@ const ContinueHero = ({ enrollment }: { enrollment: Enrollment }) => {
           value={percent}
           size={96}
           accent="lime"
-          label={`${percent}% complete`}
+          label={t("percentComplete", { percent })}
           showValue
           className="hidden shrink-0 sm:block"
         />
@@ -315,10 +317,12 @@ const ContinueHero = ({ enrollment }: { enrollment: Enrollment }) => {
 };
 
 const ProgressRow = ({ enrollment }: { enrollment: Enrollment }) => {
+  const t = useTranslations("learnerHome");
+  const format = useFormatter();
   const { data: tree } = useCourseTree(enrollment.courseId);
   const { data: progress } = useCourseProgress(enrollment.courseId, true);
   const percent = progress?.percentComplete ?? 0;
-  const title = tree?.course.title ?? "Untitled course";
+  const title = tree?.course.title ?? t("untitled");
 
   return (
     <li>
@@ -334,20 +338,25 @@ const ProgressRow = ({ enrollment }: { enrollment: Enrollment }) => {
         />
         <div className="min-w-0 flex-1">
           <p className="text-foreground truncate text-sm font-medium">{title}</p>
-          <ProgressBar value={percent} size="sm" label={`${percent}% complete`} className="mt-2" />
+          <ProgressBar
+            value={percent}
+            size="sm"
+            label={t("percentComplete", { percent })}
+            className="mt-2"
+          />
         </div>
-        <span className="text-foreground-muted w-10 shrink-0 text-right text-xs tabular-nums">
-          {percent}%
+        <span className="text-foreground-muted w-10 shrink-0 text-end text-xs tabular-nums">
+          {format.number(percent / 100, { style: "percent" })}
         </span>
       </Link>
     </li>
   );
 };
 
-const dayFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
-
 /** Open competitions by closing date, soonest first. Deadlines and live sessions arrive when those exist. */
 const Upcoming = () => {
+  const t = useTranslations("learnerHome");
+  const format = useFormatter();
   // Live and soonest-ending first, from the API (one page of 20 sorted
   // client-side missed deadlines on later pages).
   const { data } = useDiscoverCompetitions({ status: "live", sort: "endingSoon", pageSize: 8 });
@@ -357,10 +366,10 @@ const Upcoming = () => {
   );
 
   return (
-    <Section title="Upcoming" href="/dashboard/competitions" link="Competitions">
+    <Section title={t("upcoming")} href="/dashboard/competitions" link={t("competitions")}>
       {closing.length === 0 ? (
         <p className="text-foreground-muted border-border rounded-lg border border-dashed px-4 py-8 text-center text-sm">
-          No deadlines coming up.
+          {t("noDeadlines")}
         </p>
       ) : (
         <ul className="border-border bg-card divide-border divide-y overflow-hidden rounded-lg border">
@@ -379,7 +388,12 @@ const Upcoming = () => {
                   </span>
                   <span className="text-foreground-muted flex items-center gap-1 text-xs">
                     <CalendarClock aria-hidden="true" className="size-3.5" />
-                    Closes {dayFormat.format(new Date(competition.endsAt!))}
+                    {t("closes", {
+                      date: format.dateTime(new Date(competition.endsAt!), {
+                        day: "numeric",
+                        month: "short",
+                      }),
+                    })}
                   </span>
                 </span>
               </Link>
@@ -392,22 +406,24 @@ const Upcoming = () => {
 };
 
 const Leaderboard = () => {
+  const t = useTranslations("learnerHome");
+  const format = useFormatter();
   const { data } = useLeaderboard(5);
   const players = data?.players ?? [];
 
   return (
     <section className="border-border bg-card rounded-lg border p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-display text-foreground font-semibold">Leaderboard</h2>
+        <h2 className="font-display text-foreground font-semibold">{t("leaderboard")}</h2>
         <Link
           href="/dashboard/leaderboard"
           className="text-primary text-xs font-medium hover:underline"
         >
-          See all
+          {t("seeAll")}
         </Link>
       </div>
       {players.length === 0 ? (
-        <p className="text-foreground-muted py-4 text-center text-sm">No rankings yet.</p>
+        <p className="text-foreground-muted py-4 text-center text-sm">{t("noRankings")}</p>
       ) : (
         <ol className="space-y-1">
           {players.map((player) => (
@@ -419,15 +435,17 @@ const Leaderboard = () => {
               )}
             >
               <span className="text-foreground-subtle w-5 text-center font-mono text-xs">
-                {player.rank}
+                {format.number(player.rank)}
               </span>
               <UserAvatar name={player.displayName} size="sm" />
               <span className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
                 {player.displayName}
-                {player.isYou && <span className="text-foreground-muted font-normal"> (you)</span>}
+                {player.isYou && (
+                  <span className="text-foreground-muted font-normal"> {t("you")}</span>
+                )}
               </span>
               <span className="text-foreground-muted font-mono text-xs tabular-nums">
-                {player.xp.toLocaleString("en-GB")}
+                {format.number(player.xp)}
               </span>
             </li>
           ))}
@@ -438,6 +456,7 @@ const Leaderboard = () => {
 };
 
 const RecentBadges = () => {
+  const t = useTranslations("learnerHome");
   const { data } = useBadges();
   const earned = useMemo(
     () =>
@@ -451,18 +470,16 @@ const RecentBadges = () => {
   return (
     <section className="border-border bg-card rounded-lg border p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-display text-foreground font-semibold">Recent badges</h2>
+        <h2 className="font-display text-foreground font-semibold">{t("recentBadges")}</h2>
         <Link
           href="/dashboard/achievements"
           className="text-primary text-xs font-medium hover:underline"
         >
-          All {data ? `(${data.earned})` : ""}
+          {data ? t("allCount", { count: data.earned }) : t("all")}
         </Link>
       </div>
       {earned.length === 0 ? (
-        <p className="text-foreground-muted py-4 text-center text-sm">
-          Finish a lesson to earn your first badge.
-        </p>
+        <p className="text-foreground-muted py-4 text-center text-sm">{t("firstBadge")}</p>
       ) : (
         <ul className="grid grid-cols-2 gap-2">
           {earned.map((badge) => (
@@ -481,44 +498,46 @@ const RecentBadges = () => {
   );
 };
 
-const AttemptRow = ({ attempt }: { attempt: QuizAttempt }) => (
-  <li className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
-    <Link
-      href={`/dashboard/quizzes/${attempt.quizId}`}
-      className="text-foreground min-w-0 flex-1 truncate hover:underline"
-    >
-      {/* Attempts carry a quiz id, not a title; the context is the useful thing to show anyway. */}
-      {attempt.contextKind === "standalone"
-        ? "Practice quiz"
-        : attempt.contextKind === "lesson"
-          ? "Quiz lesson"
-          : "Module exercise"}
-    </Link>
-    <span className="text-foreground-muted shrink-0 text-xs">
-      {dayFormat.format(new Date(attempt.startedAt))}
-    </span>
-    {/* A pending attempt's score is only the auto-graded floor, so it shows a status instead. */}
-    {attempt.status === "pendingReview" ? (
-      <Badge appearance="outline" className="shrink-0">
-        Being marked
-      </Badge>
-    ) : attempt.status === "pendingAutoGrade" ? (
-      <Badge appearance="outline" className="shrink-0">
-        Running tests
-      </Badge>
-    ) : (
-      <Badge
-        tone={attempt.passed ? "success" : "neutral"}
-        appearance="soft"
-        className="shrink-0 tabular-nums"
+const AttemptRow = ({ attempt }: { attempt: QuizAttempt }) => {
+  const t = useTranslations("learnerHome");
+  const format = useFormatter();
+  return (
+    <li className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+      <Link
+        href={`/dashboard/quizzes/${attempt.quizId}`}
+        className="text-foreground min-w-0 flex-1 truncate hover:underline"
       >
-        {attempt.scorePercent}%
-      </Badge>
-    )}
-  </li>
-);
-
-const weekdayFormat = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" });
+        {/* Attempts carry a quiz id, not a title; the context is the useful thing to show anyway. */}
+        {attempt.contextKind === "standalone"
+          ? t("attempt.practice")
+          : attempt.contextKind === "lesson"
+            ? t("attempt.lesson")
+            : t("attempt.exercise")}
+      </Link>
+      <span className="text-foreground-muted shrink-0 text-xs">
+        {format.dateTime(new Date(attempt.startedAt), { day: "numeric", month: "short" })}
+      </span>
+      {/* A pending attempt's score is only the auto-graded floor, so it shows a status instead. */}
+      {attempt.status === "pendingReview" ? (
+        <Badge appearance="outline" className="shrink-0">
+          {t("attempt.marking")}
+        </Badge>
+      ) : attempt.status === "pendingAutoGrade" ? (
+        <Badge appearance="outline" className="shrink-0">
+          {t("attempt.testing")}
+        </Badge>
+      ) : (
+        <Badge
+          tone={attempt.passed ? "success" : "neutral"}
+          appearance="soft"
+          className="shrink-0 tabular-nums"
+        >
+          {format.number(attempt.scorePercent / 100, { style: "percent" })}
+        </Badge>
+      )}
+    </li>
+  );
+};
 
 /** Seven UTC days ending today, from the daily breakdown or, from an older API, the bare active days. */
 const lastSevenDays = (daily: DailyActivity[] | undefined, active: string[]): DailyActivity[] => {
@@ -536,6 +555,8 @@ const lastSevenDays = (daily: DailyActivity[] | undefined, active: string[]): Da
 
 /** XP earned per day over the last week, with the week's lesson and quiz counts. */
 const WeeklyActivity = () => {
+  const t = useTranslations("learnerHome.weekly");
+  const format = useFormatter();
   const { data, isLoading } = useWeeklyActivity();
   const week = useMemo(() => lastSevenDays(data?.daily, data?.days ?? []), [data]);
   const hasBreakdown = !!data?.daily?.length;
@@ -551,7 +572,7 @@ const WeeklyActivity = () => {
   );
 
   const bars = week.map((d) => ({
-    label: weekdayFormat.format(new Date(`${d.day}T00:00:00Z`)),
+    label: format.dateTime(new Date(`${d.day}T00:00:00Z`), { weekday: "short", timeZone: "UTC" }),
     value: d.xp,
     inactive: d.xp === 0,
   }));
@@ -568,19 +589,19 @@ const WeeklyActivity = () => {
           </span>
           <div>
             <h2 id="weekly-activity" className="font-display text-foreground text-lg font-semibold">
-              Weekly activity
+              {t("title")}
             </h2>
             <p className="text-foreground-muted text-sm">
-              {hasBreakdown ? "XP earned over the last 7 days" : "Days you learned this week"}
+              {hasBreakdown ? t("xpLede") : t("daysLede")}
             </p>
           </div>
         </div>
         {hasBreakdown && (
-          <div className="text-right">
+          <div className="text-end">
             <p className="font-display text-foreground text-2xl leading-none font-semibold tabular-nums">
-              {totals.xp.toLocaleString("en-US")}
+              {format.number(totals.xp)}
             </p>
-            <p className="text-foreground-muted mt-1 text-xs">XP this week</p>
+            <p className="text-foreground-muted mt-1 text-xs">{t("xpThisWeek")}</p>
           </div>
         )}
       </div>
@@ -589,24 +610,24 @@ const WeeklyActivity = () => {
         <Shimmer className="mt-5 h-44 rounded-md" />
       ) : totals.active === 0 ? (
         <p className="text-foreground-muted border-border mt-5 rounded-md border border-dashed px-4 py-12 text-center text-sm">
-          No activity in the last 7 days. Finish a lesson or pass a quiz to fill this in.
+          {t("empty")}
         </p>
       ) : (
         <BarChart
           data={bars}
           highlightIndex={bars.length - 1}
           height={176}
-          label="Weekly learning activity"
-          formatValue={(v) => (hasBreakdown ? `${v.toLocaleString("en-US")} XP` : "Active")}
+          label={t("chartLabel")}
+          formatValue={(v) => (hasBreakdown ? t("xp", { xp: v }) : t("active"))}
           className="mt-5"
         />
       )}
 
       <dl className="border-border mt-5 grid grid-cols-3 gap-4 border-t pt-4">
         {[
-          { label: "Active days", value: `${totals.active}/7` },
-          { label: "Lessons", value: hasBreakdown ? totals.lessons : "–" },
-          { label: "Quizzes passed", value: hasBreakdown ? totals.quizzes : "–" },
+          { label: t("activeDays"), value: t("ofSeven", { days: totals.active }) },
+          { label: t("lessons"), value: hasBreakdown ? format.number(totals.lessons) : "–" },
+          { label: t("quizzes"), value: hasBreakdown ? format.number(totals.quizzes) : "–" },
         ].map((stat) => (
           <div key={stat.label}>
             <dt className="text-foreground-muted text-xs">{stat.label}</dt>

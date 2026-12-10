@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { Coins } from "lucide-react";
 import { useState } from "react";
 
@@ -14,17 +15,10 @@ import {
   DialogTitle,
   Skeleton,
   cn,
+  useFormatMoney,
 } from "@datarango/ui";
 
 import { useBuyTokens, useTokenPacks, type TokenPack } from "@/hooks/economy";
-
-const SYMBOL: Record<string, string> = { NGN: "₦", USD: "$" };
-
-const formatCash = (amountMinor: number, currency: string) =>
-  `${SYMBOL[currency] ?? `${currency} `}${(amountMinor / 100).toLocaleString("en-GB", {
-    minimumFractionDigits: amountMinor % 100 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  })}`;
 
 /**
  * Pick a pack, pay on Paystack. Fixed packs only (PRICING.md §6.5): bigger
@@ -32,6 +26,9 @@ const formatCash = (amountMinor: number, currency: string) =>
  * it twice. The tokens land when the payment is confirmed, not before.
  */
 export const BuyTokensDialog = ({ variant = "default" }: { variant?: "default" | "outline" }) => {
+  const t = useTranslations("buyTokens");
+  const format = useFormatter();
+  const formatCash = useFormatMoney();
   const [open, setOpen] = useState(false);
   const [chosen, setChosen] = useState<string | null>(null);
   const [redirecting, setRedirecting] = useState(false);
@@ -45,26 +42,21 @@ export const BuyTokensDialog = ({ variant = "default" }: { variant?: "default" |
     <>
       <Button variant={variant} onClick={() => setOpen(true)}>
         <Coins className="size-4" />
-        Buy tokens
+        {t("title")}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Buy tokens</DialogTitle>
-            <DialogDescription>
-              Spend them to unlock courses. Bigger packs cost less per token. You&apos;ll pay on
-              Paystack, and the tokens arrive as soon as the payment is confirmed.
-            </DialogDescription>
+            <DialogTitle>{t("title")}</DialogTitle>
+            <DialogDescription>{t("description")}</DialogDescription>
           </DialogHeader>
 
           {isLoading ? (
             <Skeleton skeleton="table" rows={3} columns={2} />
           ) : packs.length === 0 ? (
-            <p className="text-muted-foreground py-6 text-center text-sm">
-              Token packs aren&apos;t on sale right now. Check back soon.
-            </p>
+            <p className="text-muted-foreground py-6 text-center text-sm">{t("none")}</p>
           ) : (
-            <div role="radiogroup" aria-label="Token packs" className="grid gap-2 sm:grid-cols-2">
+            <div role="radiogroup" aria-label={t("packs")} className="grid gap-2 sm:grid-cols-2">
               {packs.map((p) => {
                 const active = key(p) === chosen;
                 return (
@@ -75,25 +67,29 @@ export const BuyTokensDialog = ({ variant = "default" }: { variant?: "default" |
                     aria-checked={active}
                     onClick={() => setChosen(key(p))}
                     className={cn(
-                      "border-hairline hover:bg-muted/50 flex items-start justify-between gap-3 rounded-xs border p-3 text-left transition-colors",
+                      "border-hairline hover:bg-muted/50 flex items-start justify-between gap-3 rounded-xs border p-3 text-start transition-colors",
                       active && "border-primary bg-primary-soft",
                     )}
                   >
                     <span>
                       <span className="text-ink block font-medium tabular-nums">
-                        {p.tokens.toLocaleString()} tokens
+                        {t("tokens", { count: p.tokens })}
                       </span>
                       <span className="text-muted-foreground block text-xs">
-                        {formatCash(Math.round(p.amountMinor / p.tokens), p.currency)} per token
+                        {t("perToken", {
+                          price: formatCash(Math.round(p.amountMinor / p.tokens), p.currency),
+                        })}
                       </span>
                     </span>
-                    <span className="text-right">
+                    <span className="text-end">
                       <span className="text-ink block font-medium tabular-nums">
                         {formatCash(p.amountMinor, p.currency)}
                       </span>
                       {p.discountBps > 0 && (
                         <span className="text-success block text-xs">
-                          Save {p.discountBps / 100}%
+                          {t("save", {
+                            percent: format.number(p.discountBps / 10000, { style: "percent" }),
+                          })}
                         </span>
                       )}
                     </span>
@@ -105,7 +101,7 @@ export const BuyTokensDialog = ({ variant = "default" }: { variant?: "default" |
 
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">{t("cancel")}</Button>
             </DialogClose>
             <Button
               disabled={!pack || buy.isPending || redirecting}
@@ -125,12 +121,12 @@ export const BuyTokensDialog = ({ variant = "default" }: { variant?: "default" |
               }
             >
               {redirecting
-                ? "Opening the payment page…"
+                ? t("redirecting")
                 : buy.isPending
-                  ? "Starting…"
+                  ? t("starting")
                   : pack
-                    ? `Pay ${formatCash(pack.amountMinor, pack.currency)}`
-                    : "Choose a pack"}
+                    ? t("pay", { price: formatCash(pack.amountMinor, pack.currency) })
+                    : t("choose")}
             </Button>
           </DialogFooter>
         </DialogContent>

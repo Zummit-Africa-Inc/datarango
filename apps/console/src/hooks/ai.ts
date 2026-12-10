@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
 /**
@@ -23,7 +24,7 @@ export const AI_PROVIDERS: { id: AiProvider; label: string }[] = [
 ];
 
 export const providerLabel = (id: AiProvider | null | undefined): string =>
-  AI_PROVIDERS.find((p) => p.id === id)?.label ?? "Automatic";
+  AI_PROVIDERS.find((p) => p.id === id)?.label ?? id ?? "";
 
 /** A model tier. Features name a tier, never a model; an org may pin a model per tier. */
 export type AiTier = "standard" | "light";
@@ -94,25 +95,29 @@ export const useAiUsage = (enabled: boolean) =>
  * refuses a key that doesn't answer, so a failure here is worth showing
  * verbatim next to the form.
  */
-export const usePutAiCredential = () =>
-  useApi.mutation<PutAiCredentialRequest, { credential: AiCredential }>(
+export const usePutAiCredential = () => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<PutAiCredentialRequest, { credential: AiCredential }>(
     (v) => `/ai/providers/credentials/${v.provider}`,
     {
       method: "PUT",
       invalidates: [credentialsKey, usageKey],
-      toast: { success: "Key verified and saved", error: false },
+      toast: { success: t("keySaved"), error: false },
     },
   );
+};
 
-export const useDeleteAiCredential = () =>
-  useApi.mutation<{ provider: AiProvider }, { deleted: boolean }>(
+export const useDeleteAiCredential = () => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ provider: AiProvider }, { deleted: boolean }>(
     (v) => `/ai/providers/credentials/${v.provider}`,
     {
       method: "DELETE",
       invalidates: [credentialsKey, settingsKey, usageKey],
-      toast: { success: "Key removed" },
+      toast: { success: t("keyRemoved") },
     },
   );
+};
 
 export const useSetAiMetering = () =>
   useApi.mutation<{ optIn: boolean }, { settings: AiSettings }>("/ai/providers/settings/metering", {
@@ -120,12 +125,14 @@ export const useSetAiMetering = () =>
     invalidates: [settingsKey, usageKey],
   });
 
-export const useSetPreferredAiProvider = () =>
-  useApi.mutation<{ provider: AiProvider | null }, { settings: AiSettings }>(
+export const useSetPreferredAiProvider = () => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ provider: AiProvider | null }, { settings: AiSettings }>(
     "/ai/providers/settings/preferred-provider",
     {
       method: "PUT",
       invalidates: [settingsKey, usageKey],
-      toast: { success: "Preferred provider saved" },
+      toast: { success: t("providerSaved") },
     },
   );
+};

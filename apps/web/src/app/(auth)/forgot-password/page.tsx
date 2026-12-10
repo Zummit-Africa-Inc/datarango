@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import React, { useState } from "react";
 
@@ -10,6 +11,7 @@ import { AuthCard } from "@/components/auth/auth-card";
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
 const Page = () => {
+  const t = useTranslations("auth");
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -29,44 +31,36 @@ const Page = () => {
 
   if (sent) {
     return (
-      <AuthCard
-        cell="reset"
-        title="Check your email"
-        subtitle="If an account exists for that address, we've sent a link to reset your password."
-      >
+      <AuthCard cell="reset" title={t("forgot.sentTitle")} subtitle={t("forgot.sentSubtitle")}>
         <Button className="w-full" variant="outline" asChild>
-          <Link href="/signin">Back to sign in</Link>
+          <Link href="/signin">{t("backToSignIn")}</Link>
         </Button>
       </AuthCard>
     );
   }
 
   return (
-    <AuthCard
-      cell="reset"
-      title="Reset your password"
-      subtitle="Enter your account email and we'll send you a reset link."
-    >
+    <AuthCard cell="reset" title={t("forgot.title")} subtitle={t("forgot.subtitle")}>
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div className="space-y-1.5">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">{t("email")}</Label>
           <Input
             autoComplete="email"
             id="email"
             name="email"
-            placeholder="you@example.com"
+            placeholder={t("emailPlaceholder")}
             required
             type="email"
           />
         </div>
         <Button className="w-full" disabled={submitting} type="submit">
-          {submitting ? "Sending…" : "Send reset link"}
+          {submitting ? t("forgot.sending") : t("forgot.submit")}
         </Button>
       </form>
       <p className="text-muted-foreground mt-6 text-center text-sm">
-        Remembered it?{" "}
+        {t("forgot.remembered")}{" "}
         <Link className="link before:bg-band text-foreground" href="/signin">
-          Back to sign in
+          {t("backToSignIn")}
         </Link>
       </p>
     </AuthCard>

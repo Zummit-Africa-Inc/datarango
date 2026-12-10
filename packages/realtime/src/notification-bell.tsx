@@ -1,13 +1,13 @@
 "use client";
 
-import { formatDistanceToNow } from "date-fns";
+import { useFormatter, useTranslations } from "next-intl";
 import { Bell } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 
 import { Button, Popover, PopoverContent, PopoverTrigger, ScrollArea, cn } from "@datarango/ui";
 import { useNotificationSocket } from "./use-notification-socket";
-import { notificationCopy } from "./notification-copy";
+import { useNotificationCopy } from "./notification-copy";
 import type { InboxEntry } from "./types";
 import {
   useInbox,
@@ -24,6 +24,7 @@ import {
  * which is the split the two endpoints exist for.
  */
 export const NotificationBell = () => {
+  const t = useTranslations("notifications");
   const [open, setOpen] = useState(false);
 
   // The socket is opened here, once, by the component that is mounted for the
@@ -49,22 +50,22 @@ export const NotificationBell = () => {
           className="hover:bg-muted relative grid size-9 place-items-center rounded-md"
           // The count belongs in the label, not just the badge — a screen reader
           // otherwise announces "Notifications" whether there are none or nine.
-          aria-label={hasUnread ? `Notifications, ${count} unread` : "Notifications, none unread"}
+          aria-label={t("bell.label", { count })}
         >
           <Bell className="size-4" />
           {hasUnread && (
             <span
               aria-hidden
-              className="bg-primary text-primary-foreground absolute -top-0.5 -right-0.5 grid min-w-4 place-items-center rounded-full px-1 text-[8px] leading-4 font-medium"
+              className="bg-primary text-primary-foreground absolute -end-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full px-1 text-[8px] leading-4 font-medium"
             >
               {count > 9 ? "9+" : count}
             </span>
           )}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-125 p-0">
+      <PopoverContent align="end" className="min-w-125 p-0">
         <div className="flex items-center justify-between border-b px-4 py-3">
-          <p className="font-heading text-sm">Notifications</p>
+          <p className="font-heading text-sm">{t("bell.title")}</p>
           {hasUnread && (
             <Button
               size="sm"
@@ -72,17 +73,15 @@ export const NotificationBell = () => {
               disabled={markAllRead.isPending}
               onClick={() => markAllRead.mutate()}
             >
-              Mark all read
+              {t("markAllRead")}
             </Button>
           )}
         </div>
         <ScrollArea className="max-h-96">
           {inbox.isPending && open ? (
-            <p className="text-muted-foreground px-4 py-8 text-center text-sm">Loading…</p>
+            <p className="text-muted-foreground px-4 py-8 text-center text-sm">{t("loading")}</p>
           ) : entries.length === 0 ? (
-            <p className="text-muted-foreground px-4 py-8 text-center text-sm">
-              Nothing yet. Course completions, assignments and certificates land here.
-            </p>
+            <p className="text-muted-foreground px-4 py-8 text-center text-sm">{t("bell.empty")}</p>
           ) : (
             <ul className="divide-y">
               {entries.map((entry) => (
@@ -106,7 +105,7 @@ export const NotificationBell = () => {
                 disabled={inbox.isFetchingNextPage}
                 onClick={() => inbox.fetchNextPage()}
               >
-                {inbox.isFetchingNextPage ? "Loading…" : "Older notifications"}
+                {inbox.isFetchingNextPage ? t("loading") : t("older")}
               </Button>
             </div>
           )}
@@ -117,10 +116,11 @@ export const NotificationBell = () => {
 };
 
 const NotificationRow = ({ entry, onOpen }: { entry: InboxEntry; onOpen: () => void }) => {
-  const copy = notificationCopy(entry);
+  const format = useFormatter();
+  const copy = useNotificationCopy()(entry);
 
   const body = (
-    <div className="flex gap-x-3 px-4 py-3 text-left">
+    <div className="flex gap-x-3 px-4 py-3 text-start">
       <span
         aria-hidden
         className={cn(
@@ -132,7 +132,7 @@ const NotificationRow = ({ entry, onOpen }: { entry: InboxEntry; onOpen: () => v
         <p className={cn("text-sm", !entry.readAt && "font-medium")}>{copy.title}</p>
         {copy.body && <p className="text-muted-foreground mt-0.5 text-xs">{copy.body}</p>}
         <p className="text-muted-foreground mt-1 text-[11px]">
-          {formatDistanceToNow(new Date(entry.createdAt), { addSuffix: true })}
+          {format.relativeTime(new Date(entry.createdAt))}
         </p>
       </div>
     </div>

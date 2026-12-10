@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { GitHubIcon, GoogleIcon, MicrosoftIcon } from "../../assets/icons";
 import { Button } from "../ui/button";
 
@@ -22,18 +23,22 @@ export const SsoLogin = ({
   onLogin,
   providers = ["google", "github"],
   isLoading = false,
-}: Props) => (
-  <div className="grid w-full gap-2">
-    {providers.map((provider) => (
-      <Button
-        className="w-full"
-        disabled={isLoading}
-        key={provider}
-        onClick={() => onLogin(provider)}
-        variant="outline"
-      >
-        {PROVIDER_META[provider].icon} Continue with {PROVIDER_META[provider].label}
-      </Button>
-    ))}
-  </div>
-);
+}: Props) => {
+  const t = useTranslations("signIn");
+  return (
+    <div className="grid w-full gap-2">
+      {providers.map((provider) => (
+        <Button
+          className="w-full"
+          disabled={isLoading}
+          key={provider}
+          onClick={() => onLogin(provider)}
+          variant="outline"
+        >
+          {PROVIDER_META[provider].icon}{" "}
+          {t("continueWith", { provider: PROVIDER_META[provider].label })}
+        </Button>
+      ))}
+    </div>
+  );
+};

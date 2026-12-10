@@ -21,6 +21,7 @@ import {
   Layers,
   ListChecks,
   MailWarning,
+  Megaphone,
   NotebookPen,
   ScrollText,
   Settings,
@@ -80,7 +81,7 @@ export const LEARNER_NAV: NavGroup[] = [
         ],
       },
       {
-        label: "Practise",
+        label: "Practice",
         href: "/dashboard/practise",
         icon: NotebookPen,
         children: [
@@ -339,6 +340,13 @@ export const ADMIN_NAV: NavGroup[] = [
         icon: Shield,
         children: [
           {
+            label: "Broadcasts",
+            href: "/broadcasts",
+            icon: Megaphone,
+            keywords: ["announce", "email", "push", "message"],
+            permission: "notifications:broadcasts:view",
+          },
+          {
             label: "Notifications",
             href: "/notifications",
             icon: MailWarning,
@@ -380,7 +388,7 @@ export const ADMIN_NAV: NavGroup[] = [
         keywords: ["account", "profile", "me"],
         children: [
           { label: "Profile", href: "/settings/profile", icon: User },
-          { label: "Sign-in & sessions", href: "/settings/security", icon: LockKeyhole },
+          { label: "Sign-in & Sessions", href: "/settings/security", icon: LockKeyhole },
           { label: "Notifications", href: "/settings/notifications", icon: Bell },
         ],
       },

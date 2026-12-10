@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
 /**
@@ -74,43 +75,56 @@ export const useOrgPolicy = (orgId: string | null, policyId: string | null) =>
     { enabled: !!orgId && !!policyId },
   );
 
-export const useCreatePolicy = (orgId: string) =>
-  useApi.mutation<PolicyInput, OrgPolicy>(`/orgs/${orgId}/policies`, {
+export const useCreatePolicy = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<PolicyInput, OrgPolicy>(`/orgs/${orgId}/policies`, {
     invalidates: [policiesKey(orgId)],
-    toast: { success: "Policy created" },
+    toast: { success: t("policyCreated") },
   });
+};
 
-export const useUpdatePolicy = (orgId: string) =>
-  useApi.mutation<PolicyInput & { policyId: string }, OrgPolicy>(
+export const useUpdatePolicy = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<PolicyInput & { policyId: string }, OrgPolicy>(
     (v) => `/orgs/${orgId}/policies/${v.policyId}`,
-    { method: "PUT", invalidates: [policiesKey(orgId)], toast: { success: "Policy saved" } },
+    { method: "PUT", invalidates: [policiesKey(orgId)], toast: { success: t("policySaved") } },
   );
+};
 
-export const useDeletePolicy = (orgId: string) =>
-  useApi.mutation<{ policyId: string }, unknown>((v) => `/orgs/${orgId}/policies/${v.policyId}`, {
-    method: "DELETE",
-    invalidates: [policiesKey(orgId)],
-    toast: { success: "Policy deleted" },
-  });
+export const useDeletePolicy = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ policyId: string }, unknown>(
+    (v) => `/orgs/${orgId}/policies/${v.policyId}`,
+    {
+      method: "DELETE",
+      invalidates: [policiesKey(orgId)],
+      toast: { success: t("policyDeleted") },
+    },
+  );
+};
 
-export const useAttachPolicy = (orgId: string) =>
-  useApi.mutation<
+export const useAttachPolicy = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<
     { policyId: string; targetType: PolicyTargetType; target: string },
     PolicyAttachment
   >((v) => `/orgs/${orgId}/policies/${v.policyId}/attachments`, {
     invalidates: [policiesKey(orgId), ["member-access", orgId]],
-    toast: { success: "Policy attached" },
+    toast: { success: t("policyAttached") },
   });
+};
 
-export const useDetachPolicy = (orgId: string) =>
-  useApi.mutation<{ policyId: string; attachmentId: string }, unknown>(
+export const useDetachPolicy = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ policyId: string; attachmentId: string }, unknown>(
     (v) => `/orgs/${orgId}/policies/${v.policyId}/attachments/${v.attachmentId}`,
     {
       method: "DELETE",
       invalidates: [policiesKey(orgId), ["member-access", orgId]],
-      toast: { success: "Policy detached" },
+      toast: { success: t("policyDetached") },
     },
   );
+};
 
 export const useMemberAccess = (orgId: string | null, userId: string | null) =>
   useApi.query<MemberAccess>(
@@ -119,19 +133,23 @@ export const useMemberAccess = (orgId: string | null, userId: string | null) =>
     { enabled: !!orgId && !!userId },
   );
 
-/** One line describing a statement, for tables and summaries. */
-export const describeStatement = (s: PolicyStatement, courseTitle?: (id: string) => string) => {
-  const verb = s.effect === "allow" ? "Allow" : "Deny";
-  const actions = s.actions.includes("*")
-    ? "everything"
-    : s.actions.length === 1
-      ? s.actions[0]
-      : `${s.actions.length} actions`;
-  const where =
-    s.resources.length === 0 || s.resources.includes("*")
-      ? "across the organization"
-      : s.resources.length === 1
-        ? `on ${courseTitle?.(s.resources[0]!.slice(COURSE_PREFIX.length)) ?? "1 course"}`
-        : `on ${s.resources.length} courses`;
-  return `${verb} ${actions} ${where}`;
+/** What a statement covers ("3 actions on 2 courses"), without its allow/deny verb. */
+export const useDescribeStatement = () => {
+  const t = useTranslations("console.statementSummary");
+  return (s: PolicyStatement, courseTitle?: (id: string) => string) => {
+    const actions = s.actions.includes("*")
+      ? t("everything")
+      : s.actions.length === 1
+        ? s.actions[0]!
+        : t("actions", { count: s.actions.length });
+    const where =
+      s.resources.length === 0 || s.resources.includes("*")
+        ? t("org")
+        : s.resources.length === 1
+          ? t("onCourse", {
+              course: courseTitle?.(s.resources[0]!.slice(COURSE_PREFIX.length)) ?? t("oneCourse"),
+            })
+          : t("onCourses", { count: s.resources.length });
+    return t("summary", { actions, where });
+  };
 };
