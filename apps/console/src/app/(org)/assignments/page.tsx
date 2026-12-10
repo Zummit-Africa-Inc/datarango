@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ClipboardList } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -19,7 +20,13 @@ import {
   TableRow,
 } from "@datarango/ui";
 
-import { Notice, Permission, formatDate, formatRelative, matches } from "@/components/console-ui";
+import {
+  Notice,
+  Permission,
+  matches,
+  useFormatDate,
+  useFormatRelative,
+} from "@/components/console-ui";
 import { useCourseTitles } from "@/hooks/course-titles";
 import { memberLabel, useOrgMembers } from "@/hooks/orgs";
 import { useOrgAssignments } from "@/hooks/learning";
@@ -30,6 +37,10 @@ import { useOrgAssignments } from "@/hooks/learning";
  */
 export default function AssignmentsPage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.assignments");
+  const tc = useTranslations("console.common");
+  const formatDate = useFormatDate();
+  const formatRelative = useFormatRelative();
   const canAssign = usePermissionSomewhere("org.courses.assign");
   const canViewMembers = usePermission("org.members.view");
 
@@ -65,25 +76,18 @@ export default function AssignmentsPage() {
 
   if (!activeOrgId) {
     return (
-      <PageLayout title="Assignments" subtitle="Pick an organization to see its assignments.">
-        <Notice title="No organization selected" body="Switch to an organization first." />
+      <PageLayout title={t("title")} subtitle={t("pickOrg")}>
+        <Notice title={tc("noOrg")} body={tc("noOrgHint")} />
       </PageLayout>
     );
   }
 
   if (!canAssign && !canViewMembers) {
     return (
-      <PageLayout
-        title="Assignments"
-        subtitle="Courses this organization has asked members to take."
-      >
+      <PageLayout title={t("title")} subtitle={t("subtitle")}>
         <Notice
-          title="You don't have access to assignments"
-          body={
-            <>
-              Assigning needs <Permission name="org.courses.assign" />.
-            </>
-          }
+          title={t("noAccess")}
+          body={t.rich("needs", { p: () => <Permission name="org.courses.assign" /> })}
         />
       </PageLayout>
     );
@@ -101,24 +105,24 @@ export default function AssignmentsPage() {
 
   return (
     <PageLayout
-      title="Assignments"
-      subtitle="Courses this organization has asked members to take."
+      title={t("title")}
+      subtitle={t("subtitle")}
       actions={
         canAssign
           ? [
               <Button key="new" asChild>
-                <Link href="/assignments/new">New assignment</Link>
+                <Link href="/assignments/new">{t("new")}</Link>
               </Button>,
             ]
           : []
       }
     >
       <ListToolbar
-        search={{ value: search, onChange: setSearch, placeholder: "Search course or member…" }}
+        search={{ value: search, onChange: setSearch, placeholder: t("search") }}
         filters={[
           {
             key: "course",
-            label: "Course",
+            label: t("course"),
             options: courseOptions,
             value: course,
             multiple: true,
@@ -126,7 +130,7 @@ export default function AssignmentsPage() {
           },
           {
             key: "member",
-            label: "Member",
+            label: t("member"),
             options: memberOptions,
             value: member,
             multiple: true,
@@ -134,10 +138,10 @@ export default function AssignmentsPage() {
           },
           {
             key: "state",
-            label: "Status",
+            label: t("status"),
             options: [
-              { value: "active", label: "Active" },
-              { value: "pending", label: "Not activated" },
+              { value: "active", label: t("active") },
+              { value: "pending", label: t("pending") },
             ],
             value: state,
             multiple: true,
@@ -159,16 +163,12 @@ export default function AssignmentsPage() {
           icon={
             <ClipboardList className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
           }
-          title={assignments.length === 0 ? "Nothing assigned yet" : "No assignments match"}
-          body={
-            assignments.length === 0
-              ? "Assign a course to put it in front of your members."
-              : "Try a different search or clear the filters."
-          }
+          title={assignments.length === 0 ? t("none") : t("noMatch")}
+          body={assignments.length === 0 ? t("noneHint") : t("noMatchHint")}
           action={
             assignments.length === 0 && canAssign ? (
               <Button asChild>
-                <Link href="/assignments/new">New assignment</Link>
+                <Link href="/assignments/new">{t("new")}</Link>
               </Button>
             ) : undefined
           }
@@ -178,10 +178,10 @@ export default function AssignmentsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="min-w-56">Course</TableHead>
-                <TableHead className="min-w-48">Member</TableHead>
-                <TableHead>Assigned</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead className="min-w-56">{t("course")}</TableHead>
+                <TableHead className="min-w-48">{t("member")}</TableHead>
+                <TableHead>{t("assigned")}</TableHead>
+                <TableHead>{t("status")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -205,7 +205,7 @@ export default function AssignmentsPage() {
                           )}
                         </>
                       ) : (
-                        <span className="text-muted-foreground text-xs">Not a current member</span>
+                        <span className="text-muted-foreground text-xs">{t("former")}</span>
                       )}
                     </TableCell>
                     <TableCell
@@ -217,11 +217,11 @@ export default function AssignmentsPage() {
                     <TableCell>
                       {a.activatedAt ? (
                         <Badge appearance="soft" tone="success">
-                          Active
+                          {t("active")}
                         </Badge>
                       ) : (
                         <Badge appearance="outline" tone="neutral">
-                          Not activated
+                          {t("pending")}
                         </Badge>
                       )}
                     </TableCell>
@@ -234,11 +234,16 @@ export default function AssignmentsPage() {
       )}
 
       <p className="text-muted-foreground text-xs">
-        {rows.length} of {assignments.length} assignments. Progress per course is on{" "}
-        <Link href="/progress" className="text-ink underline underline-offset-2">
-          Reports
-        </Link>
-        , which needs <Permission name="org.reports.view" />.
+        {t.rich("footer", {
+          shown: rows.length,
+          count: assignments.length,
+          link: (chunks) => (
+            <Link href="/progress" className="text-ink underline underline-offset-2">
+              {chunks}
+            </Link>
+          ),
+          p: () => <Permission name="org.reports.view" />,
+        })}
       </p>
     </PageLayout>
   );

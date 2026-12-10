@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { BookOpen, CheckCircle2, CircleDashed, EyeOff, Users } from "lucide-react";
 
@@ -21,7 +22,8 @@ type Bucket = "all" | "completed" | "inProgress" | "notStarted" | "notVisible";
 
 export default function ProgressPage() {
   const { activeOrgId } = useActiveOrg();
-
+  const t = useTranslations("console.progress");
+  const ts = useTranslations("console.progressStatus");
   const canViewReports = usePermissionSomewhere("org.reports.view");
   const canViewMembers = usePermission("org.members.view");
 
@@ -90,41 +92,35 @@ export default function ProgressPage() {
 
   if (!canViewReports) {
     return (
-      <PageLayout title="Reports" subtitle="How your members are doing on assigned courses.">
-        <Notice title="You don't have access to progress reporting">
-          Reading how members are doing needs the <Code>org.reports.view</Code> permission. It is
-          deliberately separate from <Code>org.courses.assign</Code> — putting a course in front of
-          people and reading everyone&apos;s progress are different powers. An owner or admin can
-          grant it from Roles.
+      <PageLayout title={t("title")} subtitle={t("subtitleShort")}>
+        <Notice title={t("noAccess")}>
+          {t.rich("noAccessBody", {
+            view: () => <Code>org.reports.view</Code>,
+            assign: () => <Code>org.courses.assign</Code>,
+          })}
         </Notice>
       </PageLayout>
     );
   }
 
   return (
-    <PageLayout
-      title="Reports"
-      subtitle="How your members are doing on the courses this organization assigned."
-    >
+    <PageLayout title={t("title")} subtitle={t("subtitle")}>
       {/*
         Always shown: with nothing assigned the charts sit at zero, which tells
         a new organization what this page will report once members are learning.
       */}
       {activeOrgId && <OrgReportsPanel orgId={activeOrgId} members={byUserId} />}
 
-      <h2 className="font-heading text-ink pt-4 text-lg">By course</h2>
+      <h2 className="font-heading text-ink pt-4 text-lg">{t("byCourse")}</h2>
 
       {assignmentsLoading ? (
         <Skeleton skeleton="table" rows={3} columns={2} />
       ) : assignedCourses.length === 0 ? (
-        <Notice title="Nothing assigned yet">
-          Progress is reported per assigned course. Assign a course to your members first and their
-          standing will appear here.
-        </Notice>
+        <Notice title={t("nothing")}>{t("nothingBody")}</Notice>
       ) : (
         <>
           <section className="space-y-2">
-            <p className="caption-upper text-muted-foreground">Assigned courses</p>
+            <p className="caption-upper text-muted-foreground">{t("assignedCourses")}</p>
             <div className="flex flex-wrap gap-2">
               {assignedCourses.map((course) => (
                 <button
@@ -152,7 +148,7 @@ export default function ProgressPage() {
           </section>
 
           {reportError ? (
-            <Notice title="Couldn't load this report">{reportError.message}</Notice>
+            <Notice title={t("loadFailed")}>{reportError.message}</Notice>
           ) : reportLoading || !report ? (
             <>
               <Skeleton skeleton="statistics" />
@@ -163,18 +159,18 @@ export default function ProgressPage() {
               {report.summary && (
                 <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   <Statistics
-                    label="Assigned"
+                    label={t("assigned")}
                     value={String(report.summary.assigned)}
                     icon={Users}
-                    description="members"
+                    description={t("members")}
                   />
                   <Statistics
-                    label="Completed"
+                    label={ts("completed")}
                     value={String(report.summary.completed)}
                     icon={CheckCircle2}
                   />
                   <Statistics
-                    label="In progress"
+                    label={ts("inProgress")}
                     value={String(report.summary.inProgress)}
                     icon={CircleDashed}
                   />
@@ -185,16 +181,16 @@ export default function ProgressPage() {
                     exactly the misreading the flag exists to prevent.
                   */}
                   <Statistics
-                    label="Not started"
+                    label={ts("notStarted")}
                     value={String(report.summary.notStarted)}
                     icon={CircleDashed}
                   />
                   {report.summary.progressNotVisible > 0 && (
                     <Statistics
-                      label="Not visible"
+                      label={ts("notVisible")}
                       value={String(report.summary.progressNotVisible)}
                       icon={EyeOff}
-                      description="own enrolment"
+                      description={t("ownEnrollment")}
                     />
                   )}
                 </section>
@@ -206,14 +202,12 @@ export default function ProgressPage() {
 
               <section className="border-hairline bg-card overflow-hidden rounded-xs border">
                 <div className="border-hairline text-muted-foreground grid grid-cols-[1.5fr_2fr_auto] gap-4 border-b px-4 py-2 text-xs font-medium uppercase">
-                  <span>Member</span>
-                  <span>Progress</span>
-                  <span className="text-right">Last activity</span>
+                  <span>{t("member")}</span>
+                  <span>{t("progress")}</span>
+                  <span className="text-end">{t("lastActivity")}</span>
                 </div>
                 {rows.length === 0 ? (
-                  <p className="text-muted-foreground px-4 py-6 text-sm">
-                    No members in this group.
-                  </p>
+                  <p className="text-muted-foreground px-4 py-6 text-sm">{t("emptyGroup")}</p>
                 ) : (
                   rows.map((member) => (
                     <MemberProgressRow
@@ -234,11 +228,7 @@ export default function ProgressPage() {
               */}
               {(report.summary?.progressNotVisible ?? 0) > 0 && (
                 <p className="text-muted-foreground text-xs">
-                  {report.summary!.progressNotVisible} member
-                  {report.summary!.progressNotVisible === 1 ? " was" : "s were"} already enrolled
-                  when you assigned this course, so that enrolment is personally theirs — the
-                  organization can&apos;t read its progress. They may have finished; there is no way
-                  to tell from here.
+                  {t("notVisibleNote", { count: report.summary!.progressNotVisible })}
                 </p>
               )}
             </>
@@ -264,12 +254,14 @@ const BucketFilter = ({
   active: Bucket;
   onChange: (next: Bucket) => void;
 }) => {
+  const t = useTranslations("console.progress");
+  const ts = useTranslations("console.progressStatus");
   const options: { key: Bucket; label: string; count: number }[] = [
-    { key: "all", label: "All", count: summary.assigned },
-    { key: "completed", label: "Completed", count: summary.completed },
-    { key: "inProgress", label: "In progress", count: summary.inProgress },
-    { key: "notStarted", label: "Not started", count: summary.notStarted },
-    { key: "notVisible", label: "Not visible", count: summary.progressNotVisible },
+    { key: "all", label: t("all"), count: summary.assigned },
+    { key: "completed", label: ts("completed"), count: summary.completed },
+    { key: "inProgress", label: ts("inProgress"), count: summary.inProgress },
+    { key: "notStarted", label: ts("notStarted"), count: summary.notStarted },
+    { key: "notVisible", label: ts("notVisible"), count: summary.progressNotVisible },
   ];
 
   return (
@@ -285,7 +277,7 @@ const BucketFilter = ({
             onClick={() => onChange(option.key)}
           >
             {option.label}
-            <span className="ml-1.5 opacity-70">{option.count}</span>
+            <span className="ms-1.5 opacity-70">{option.count}</span>
           </Button>
         ))}
     </div>
@@ -300,80 +292,85 @@ const MemberProgressRow = ({
   progress: OrgMemberProgress;
   member: OrgMember | undefined;
   canViewMembers: boolean;
-}) => (
-  <div className="border-hairline grid grid-cols-[1.5fr_2fr_auto] items-center gap-4 border-b px-4 py-3 text-sm last:border-0">
-    <span className="min-w-0">
-      {member ? (
-        <>
-          <span className="text-ink block truncate">{memberLabel(member)}</span>
-          {member.displayName && member.email && (
-            <span className="text-muted-foreground block truncate text-xs">{member.email}</span>
-          )}
-        </>
-      ) : (
-        // Assigned before they left, or a role that can't list members — say
-        // which rather than rendering a bare uuid as if it were a name.
-        <span className="text-muted-foreground font-mono text-xs">
-          {progress.userId.slice(0, 8)}…{" "}
-          <span className="font-sans">
-            {canViewMembers ? "(not a current member)" : "(name needs org.members.view)"}
+}) => {
+  const t = useTranslations("console.progress.row");
+  const format = useFormatter();
+  const day = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
+  return (
+    <div className="border-hairline grid grid-cols-[1.5fr_2fr_auto] items-center gap-4 border-b px-4 py-3 text-sm last:border-0">
+      <span className="min-w-0">
+        {member ? (
+          <>
+            <span className="text-ink block truncate">{memberLabel(member)}</span>
+            {member.displayName && member.email && (
+              <span className="text-muted-foreground block truncate text-xs">{member.email}</span>
+            )}
+          </>
+        ) : (
+          // Assigned before they left, or a role that can't list members — say
+          // which rather than rendering a bare uuid as if it were a name.
+          <span className="text-muted-foreground font-mono text-xs">
+            {progress.userId.slice(0, 8)}…{" "}
+            <span className="font-sans">{canViewMembers ? t("former") : t("nameNeeds")}</span>
           </span>
-        </span>
-      )}
-    </span>
+        )}
+      </span>
 
-    <span className="min-w-0">
-      {!progress.progressVisible ? (
-        <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
-          <EyeOff className="size-3.5 shrink-0" />
-          Their own enrolment — progress not visible to the organization
-        </span>
-      ) : (
-        <>
-          <span className="flex items-center justify-between text-xs">
-            <span className="text-muted-foreground">
-              {progress.lessonsCompleted} of {progress.lessonsTotal} lesson
-              {progress.lessonsTotal === 1 ? "" : "s"}
-              {progress.modulesTotal > 0 &&
-                ` · ${progress.modulesCompleted}/${progress.modulesTotal} modules`}
+      <span className="min-w-0">
+        {!progress.progressVisible ? (
+          <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
+            <EyeOff className="size-3.5 shrink-0" />
+            {t("private")}
+          </span>
+        ) : (
+          <>
+            <span className="flex items-center justify-between text-xs">
+              <span className="text-muted-foreground">
+                {t("lessons", { done: progress.lessonsCompleted, count: progress.lessonsTotal })}
+                {progress.modulesTotal > 0 &&
+                  ` · ${t("modules", { done: progress.modulesCompleted, count: progress.modulesTotal })}`}
+              </span>
+              <span className="text-muted-foreground">
+                {format.number(progress.percentComplete / 100, { style: "percent" })}
+              </span>
             </span>
-            <span className="text-muted-foreground">{progress.percentComplete}%</span>
-          </span>
-          <span
-            role="progressbar"
-            aria-valuenow={progress.percentComplete}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${progress.percentComplete}% complete`}
-            className="bg-muted mt-1.5 block h-2 rounded-full"
-          >
             <span
-              className={`block h-2 rounded-full transition-all ${
-                progress.completed ? "bg-green-500" : "bg-primary-500"
-              }`}
-              style={{ width: `${progress.percentComplete}%` }}
-            />
-          </span>
-        </>
-      )}
-    </span>
+              role="progressbar"
+              aria-valuenow={progress.percentComplete}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={t("complete", { percent: progress.percentComplete / 100 })}
+              className="bg-muted mt-1.5 block h-2 rounded-full"
+            >
+              <span
+                className={`block h-2 rounded-full transition-all ${
+                  progress.completed ? "bg-green-500" : "bg-primary-500"
+                }`}
+                style={{ width: `${progress.percentComplete}%` }}
+              />
+            </span>
+          </>
+        )}
+      </span>
 
-    <span className="text-muted-foreground text-right text-xs">
-      {progress.completed ? (
-        <Badge variant="success">
-          Completed{" "}
-          {progress.completedAt ? new Date(progress.completedAt).toLocaleDateString() : ""}
-        </Badge>
-      ) : !progress.progressVisible ? (
-        <span>assigned {new Date(progress.assignedAt).toLocaleDateString()}</span>
-      ) : progress.lastActivityAt ? (
-        new Date(progress.lastActivityAt).toLocaleDateString()
-      ) : (
-        <Badge variant="outline">Not started</Badge>
-      )}
-    </span>
-  </div>
-);
+      <span className="text-muted-foreground text-end text-xs">
+        {progress.completed ? (
+          <Badge variant="success">
+            {progress.completedAt
+              ? t("completedOn", { date: day(progress.completedAt) })
+              : t("completed")}
+          </Badge>
+        ) : !progress.progressVisible ? (
+          <span>{t("assignedOn", { date: day(progress.assignedAt) })}</span>
+        ) : progress.lastActivityAt ? (
+          day(progress.lastActivityAt)
+        ) : (
+          <Badge variant="outline">{t("notStarted")}</Badge>
+        )}
+      </span>
+    </div>
+  );
+};
 
 const Notice = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">

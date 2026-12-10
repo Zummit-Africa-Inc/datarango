@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { ArrowLeft, Check, Copy } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
@@ -119,7 +120,8 @@ export const ToggleRow = ({
 );
 
 /** Copies a value, confirming in place rather than with a toast. */
-export const CopyButton = ({ value, label = "Copy" }: { value: string; label?: string }) => {
+export const CopyButton = ({ value, label }: { value: string; label?: string }) => {
+  const t = useTranslations("console.common");
   const [copied, setCopied] = useState(false);
   return (
     <Button
@@ -137,25 +139,38 @@ export const CopyButton = ({ value, label = "Copy" }: { value: string; label?: s
       }}
     >
       {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-      {copied ? "Copied" : label}
+      {copied ? t("copied") : (label ?? t("copy"))}
     </Button>
   );
 };
 
-export const formatDate = (iso: string | null | undefined) =>
-  iso ? new Date(iso).toLocaleDateString(undefined, { dateStyle: "medium" }) : "—";
-
-/** "3 days ago" for recent dates, the date itself for older ones. */
-export const formatRelative = (iso: string | null | undefined) => {
-  if (!iso) return "—";
-  const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
-  if (days < 1) return "Today";
-  if (days === 1) return "Yesterday";
-  if (days < 30) return `${days} days ago`;
-  return formatDate(iso);
+/** A date in the reader's locale; "—" when there is none. */
+export const useFormatDate = () => {
+  const format = useFormatter();
+  return (iso: string | null | undefined) =>
+    iso ? format.dateTime(new Date(iso), { dateStyle: "medium" }) : "—";
 };
 
-export const roleLabel = (role: string) => role.charAt(0).toUpperCase() + role.slice(1);
+/** "3 days ago" for recent dates, the date itself for older ones. */
+export const useFormatRelative = () => {
+  const t = useTranslations("console.common");
+  const formatDate = useFormatDate();
+  return (iso: string | null | undefined) => {
+    if (!iso) return "—";
+    const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
+    if (days < 1) return t("today");
+    if (days === 1) return t("yesterday");
+    if (days < 30) return t("daysAgo", { count: days });
+    return formatDate(iso);
+  };
+};
+
+/** The built-in roles by name; a custom role shows as its owner wrote it. */
+export const useRoleLabel = () => {
+  const t = useTranslations("console.roleNames");
+  return (role: string) =>
+    t.has(role as "owner") ? t(role as "owner") : role.charAt(0).toUpperCase() + role.slice(1);
+};
 
 /** Case-insensitive match of a search term against any of the given texts. */
 export const matches = (term: string, ...texts: (string | null | undefined)[]) => {
@@ -180,14 +195,14 @@ export const Steps = ({
       return (
         <li
           key={label}
-          className="border-hairline border-b last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0"
+          className="border-hairline border-b last:border-b-0 sm:border-e sm:border-b-0 sm:last:border-e-0"
         >
           <button
             type="button"
             disabled={index > current}
             onClick={() => onGo(index)}
             aria-current={active ? "step" : undefined}
-            className="flex w-full items-center gap-3 px-4 py-3 text-left disabled:cursor-default"
+            className="flex w-full items-center gap-3 px-4 py-3 text-start disabled:cursor-default"
           >
             <span
               className={cn(
@@ -215,7 +230,7 @@ export const Steps = ({
 export const BackButton = ({ href, label }: { href: string; label: string }) => (
   <Button asChild variant="ghost">
     <Link href={href}>
-      <ArrowLeft className="size-4" />
+      <ArrowLeft className="size-4 rtl:rotate-180" />
       {label}
     </Link>
   </Button>

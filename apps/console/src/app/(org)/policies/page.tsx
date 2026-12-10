@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Check, ShieldCheck, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -29,15 +30,15 @@ import {
   FormSection,
   Notice,
   Permission,
-  formatRelative,
   matches,
-  roleLabel,
+  useFormatRelative,
+  useRoleLabel,
 } from "@/components/console-ui";
 import { useCourseTitles } from "@/hooks/course-titles";
-import { memberLabel, permissionLabel, useOrgMembers } from "@/hooks/orgs";
+import { memberLabel, useOrgMembers, usePermissionLabel } from "@/hooks/orgs";
 import {
   COURSE_PREFIX,
-  describeStatement,
+  useDescribeStatement,
   useMemberAccess,
   useOrgPolicies,
   type OrgPolicy,
@@ -51,6 +52,8 @@ import {
 export default function PoliciesPage() {
   const router = useRouter();
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.policies");
+  const formatRelative = useFormatRelative();
   const canManage = usePermission("org.roles.manage");
   const canView = usePermission("org.members.view");
   const { data: policies, isLoading } = useOrgPolicies(canView ? activeOrgId : null);
@@ -60,20 +63,16 @@ export default function PoliciesPage() {
 
   if (!activeOrgId || !canView) {
     return (
-      <PageLayout title="Access Policies">
+      <PageLayout title={t("title")}>
         <Notice
-          title="You can't see access policies"
-          body={
-            <>
-              Viewing them needs <Permission name="org.members.view" />.
-            </>
-          }
+          title={t("cantSee")}
+          body={t.rich("viewNeeds", { p: () => <Permission name="org.members.view" /> })}
         />
       </PageLayout>
     );
   }
 
-  const courseTitle = (id: string) => titles.get(id) ?? "a course";
+  const courseTitle = (id: string) => titles.get(id) ?? t("aCourse");
   const rows = (policies ?? []).filter(
     (p) =>
       matches(search, p.name, p.description) &&
@@ -82,13 +81,13 @@ export default function PoliciesPage() {
 
   return (
     <PageLayout
-      title="Access policies"
-      subtitle="Fine-tune what roles and members can do. Policies add or remove permissions on top of a role, across the organization or on specific courses. A deny always wins, and owners are never affected."
+      title={t("title")}
+      subtitle={t("subtitle")}
       actions={
         canManage
           ? [
               <Button key="new" asChild>
-                <Link href="/policies/new">New policy</Link>
+                <Link href="/policies/new">{t("new")}</Link>
               </Button>,
             ]
           : []
@@ -96,20 +95,19 @@ export default function PoliciesPage() {
     >
       {!canManage && (
         <p className="text-muted-foreground text-sm">
-          You can look but not change policies. Editing needs <Permission name="org.roles.manage" />
-          .
+          {t.rich("readOnly", { p: () => <Permission name="org.roles.manage" /> })}
         </p>
       )}
 
       <ListToolbar
-        search={{ value: search, onChange: setSearch, placeholder: "Search policies…" }}
+        search={{ value: search, onChange: setSearch, placeholder: t("search") }}
         filters={[
           {
             key: "effect",
-            label: "Contains",
+            label: t("contains"),
             options: [
-              { value: "allow", label: "Allow statements" },
-              { value: "deny", label: "Deny statements" },
+              { value: "allow", label: t("allowStatements") },
+              { value: "deny", label: t("denyStatements") },
             ],
             value: effect,
             multiple: true,
@@ -123,32 +121,30 @@ export default function PoliciesPage() {
       ) : (policies ?? []).length === 0 ? (
         <Notice
           icon={<ShieldCheck className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-          title="No policies yet"
+          title={t("none")}
           body={
-            canManage ? (
-              <>
-                Members get exactly their role&apos;s permissions until you add a policy.{" "}
-                <Link href="/policies/new" className="text-ink underline underline-offset-2">
-                  Create one
-                </Link>{" "}
-                to, for example, let someone manage just a few courses.
-              </>
-            ) : (
-              "Members get exactly their role's permissions."
-            )
+            canManage
+              ? t.rich("noneManage", {
+                  link: (chunks) => (
+                    <Link href="/policies/new" className="text-ink underline underline-offset-2">
+                      {chunks}
+                    </Link>
+                  ),
+                })
+              : t("noneView")
           }
         />
       ) : rows.length === 0 ? (
-        <Notice title="No policies match" body="Try a different search or clear the filter." />
+        <Notice title={t("noMatch")} body={t("noMatchHint")} />
       ) : (
         <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="min-w-56">Policy</TableHead>
-                <TableHead className="min-w-64">Statements</TableHead>
-                <TableHead>Attached to</TableHead>
-                <TableHead>Updated</TableHead>
+                <TableHead className="min-w-56">{t("policy")}</TableHead>
+                <TableHead className="min-w-64">{t("statements")}</TableHead>
+                <TableHead>{t("attachedTo")}</TableHead>
+                <TableHead>{t("updated")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -170,7 +166,7 @@ export default function PoliciesPage() {
                     <StatementSummary policy={p} courseTitle={courseTitle} />
                   </TableCell>
                   <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
-                    {attachedSummary(p)}
+                    <AttachedSummary policy={p} />
                   </TableCell>
                   <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
                     {formatRelative(p.updatedAt ?? p.createdAt)}
@@ -187,16 +183,18 @@ export default function PoliciesPage() {
   );
 }
 
-const attachedSummary = (p: OrgPolicy) => {
-  const roles = p.attachments.filter((a) => a.targetType === "role").length;
-  const members = p.attachments.length - roles;
-  if (roles + members === 0) return "Not attached";
-  return [
-    roles && `${roles} role${roles === 1 ? "" : "s"}`,
-    members && `${members} member${members === 1 ? "" : "s"}`,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+const AttachedSummary = ({ policy }: { policy: OrgPolicy }) => {
+  const t = useTranslations("console.policies");
+  const roles = policy.attachments.filter((a) => a.targetType === "role").length;
+  const members = policy.attachments.length - roles;
+  if (roles + members === 0) return <>{t("notAttached")}</>;
+  return (
+    <>
+      {[roles && t("roleCount", { count: roles }), members && t("memberCount", { count: members })]
+        .filter(Boolean)
+        .join(" · ")}
+    </>
+  );
 };
 
 const StatementSummary = ({
@@ -206,17 +204,19 @@ const StatementSummary = ({
   policy: OrgPolicy;
   courseTitle: (id: string) => string;
 }) => {
+  const t = useTranslations("console.policies");
+  const describeStatement = useDescribeStatement();
   const [first, ...rest] = policy.statements;
   if (!first) return null;
   return (
     <span className="flex flex-wrap items-center gap-1.5">
       <Badge tone={first.effect === "deny" ? "danger" : "success"} appearance="soft">
-        {first.effect === "deny" ? "Deny" : "Allow"}
+        {first.effect === "deny" ? t("deny") : t("allow")}
       </Badge>
-      <span className="text-ink">
-        {describeStatement(first, courseTitle).replace(/^(Allow|Deny) /, "")}
-      </span>
-      {rest.length > 0 && <span className="text-muted-foreground">+{rest.length} more</span>}
+      <span className="text-ink">{describeStatement(first, courseTitle)}</span>
+      {rest.length > 0 && (
+        <span className="text-muted-foreground">{t("more", { count: rest.length })}</span>
+      )}
     </span>
   );
 };
@@ -229,6 +229,9 @@ const AccessChecker = ({
   orgId: string;
   courseTitle: (id: string) => string;
 }) => {
+  const t = useTranslations("console.policies.checker");
+  const roleLabel = useRoleLabel();
+  const permissionLabel = usePermissionLabel();
   const { data: members } = useOrgMembers(orgId);
   const [userId, setUserId] = useState<string>("");
   const { data: access, isLoading } = useMemberAccess(orgId, userId || null);
@@ -254,15 +257,11 @@ const AccessChecker = ({
   };
 
   return (
-    <FormSection
-      title="Check a member's access"
-      cols={1}
-      description="What someone can do right now: their role's permissions, changed by any policies on them or their role."
-    >
+    <FormSection title={t("title")} cols={1} description={t("description")}>
       <div className="max-w-sm">
         <Select value={userId} onValueChange={setUserId}>
-          <SelectTrigger className="w-full" aria-label="Member">
-            <SelectValue placeholder="Choose a member" />
+          <SelectTrigger className="w-full" aria-label={t("member")}>
+            <SelectValue placeholder={t("choose")} />
           </SelectTrigger>
           <SelectContent>
             {active.map((m) => (
@@ -279,20 +278,23 @@ const AccessChecker = ({
       ) : access && parsed ? (
         <div className="space-y-4">
           <p className="text-sm">
-            Role <span className="text-ink font-medium">{roleLabel(access.role)}</span>
-            {access.ownerExempt
-              ? ". Owners always have every permission; policies don't apply to them."
-              : access.policies.length === 0
-                ? ". No policies apply, so they have exactly the role's permissions."
-                : "."}
+            {t.rich(
+              access.ownerExempt
+                ? "roleOwner"
+                : access.policies.length === 0
+                  ? "roleNoPolicies"
+                  : "role",
+              {
+                role: roleLabel(access.role),
+                b: (chunks) => <span className="text-ink font-medium">{chunks}</span>,
+              },
+            )}
           </p>
           {access.policies.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {access.policies.map((p) => (
                 <Badge key={`${p.id}-${p.via}`} appearance="outline" tone="neutral" asChild>
-                  <Link href={`/policies/${p.id}`}>
-                    {p.name} · via {p.via === "role" ? "role" : "member"}
-                  </Link>
+                  <Link href={`/policies/${p.id}`}>{t("via", { name: p.name, via: p.via })}</Link>
                 </Badge>
               ))}
             </div>
@@ -305,7 +307,7 @@ const AccessChecker = ({
                 <span>
                   <span className="text-ink">{permissionLabel(p)}</span>
                   {parsed.added.includes(p) && (
-                    <span className="text-muted-foreground"> · added by policy</span>
+                    <span className="text-muted-foreground"> · {t("added")}</span>
                   )}
                   <span className="text-muted-foreground block font-mono text-xs">{p}</span>
                 </span>
@@ -316,7 +318,7 @@ const AccessChecker = ({
                 <X className="text-danger mt-0.5 size-4 shrink-0" />
                 <span>
                   <span className="text-muted-foreground line-through">{permissionLabel(p)}</span>
-                  <span className="text-muted-foreground"> · denied by policy</span>
+                  <span className="text-muted-foreground"> · {t("denied")}</span>
                   <span className="text-muted-foreground block font-mono text-xs">{p}</span>
                 </span>
               </li>
@@ -326,7 +328,7 @@ const AccessChecker = ({
           {(parsed.grants.length > 0 || parsed.carved.length > 0) && (
             <div>
               <h3 className="text-muted-foreground mb-2 text-xs font-medium uppercase">
-                Course-specific
+                {t("courseSpecific")}
               </h3>
               <ul className="space-y-1.5 text-sm">
                 {parsed.grants.map((g) => {
@@ -334,7 +336,11 @@ const AccessChecker = ({
                   return (
                     <li key={g} className="flex items-center gap-2">
                       <Check className="text-success size-4 shrink-0" />
-                      {permissionLabel(perm)} on <span className="text-ink">{course}</span> only
+                      {t.rich("onlyOn", {
+                        permission: permissionLabel(perm),
+                        course,
+                        b: (chunks) => <span className="text-ink">{chunks}</span>,
+                      })}
                     </li>
                   );
                 })}
@@ -343,8 +349,11 @@ const AccessChecker = ({
                   return (
                     <li key={g} className="flex items-center gap-2">
                       <X className="text-danger size-4 shrink-0" />
-                      {permissionLabel(perm)} everywhere except{" "}
-                      <span className="text-ink">{course}</span>
+                      {t.rich("except", {
+                        permission: permissionLabel(perm),
+                        course,
+                        b: (chunks) => <span className="text-ink">{chunks}</span>,
+                      })}
                     </li>
                   );
                 })}

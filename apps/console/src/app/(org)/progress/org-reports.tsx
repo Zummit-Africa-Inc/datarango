@@ -1,11 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { BookOpen, CheckCircle2, Clock, GraduationCap, TrendingUp } from "lucide-react";
 import { useState } from "react";
 
 import { Button, Skeleton, Statistics, WidgetRenderer } from "@datarango/ui";
 
-import { delta, percent, reportWidgets } from "@/components/report-widgets";
+import { delta, usePercent, useReportWidgets } from "@/components/report-widgets";
 import { useCourseTitles } from "@/hooks/course-titles";
 import { useOrgReports, type OrgReportPeriod } from "@/hooks/learning";
 import { memberLabel, type OrgMember } from "@/hooks/orgs";
@@ -27,11 +28,13 @@ export const OrgReportsPanel = ({
   const [weeks, setWeeks] = useState<(typeof RANGES)[number]>(12);
   const { data: reports, isLoading, error } = useOrgReports(orgId, weeks);
   const titles = useCourseTitles(orgId);
-
+  const t = useTranslations("console.orgReports");
+  const percent = usePercent();
+  const reportWidgets = useReportWidgets();
   if (error) {
     return (
       <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-        <p className="text-ink font-medium">Couldn&apos;t load the reports</p>
+        <p className="text-ink font-medium">{t("loadFailed")}</p>
         <p className="text-muted-foreground mt-1">{error.message}</p>
       </div>
     );
@@ -51,7 +54,7 @@ export const OrgReportsPanel = ({
     const member = members.get(userId);
     return member ? memberLabel(member) : `${userId.slice(0, 8)}…`;
   };
-  const w = reportWidgets(reports, (id) => titles.get(id) ?? "Course", nameOf);
+  const w = reportWidgets(reports, (id) => titles.get(id) ?? t("course"), nameOf);
 
   const period = (pick: (p: OrgReportPeriod) => number) =>
     delta(pick(summary.current), pick(summary.previous));
@@ -60,11 +63,9 @@ export const OrgReportsPanel = ({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="caption-upper text-muted-foreground">
-          All assigned courses · {summary.membersAssigned} member
-          {summary.membersAssigned === 1 ? "" : "s"} · {summary.courses} course
-          {summary.courses === 1 ? "" : "s"}
+          {t("scope", { members: summary.membersAssigned, courses: summary.courses })}
         </p>
-        <div className="flex gap-1" role="group" aria-label="Trend range">
+        <div className="flex gap-1" role="group" aria-label={t("range")}>
           {RANGES.map((range) => (
             <Button
               key={range}
@@ -73,7 +74,7 @@ export const OrgReportsPanel = ({
               aria-pressed={range === weeks}
               onClick={() => setWeeks(range)}
             >
-              {range} weeks
+              {t("weeks", { count: range })}
             </Button>
           ))}
         </div>
@@ -81,40 +82,43 @@ export const OrgReportsPanel = ({
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <Statistics
-          label="Active learners"
+          label={t("activeLearners")}
           icon={GraduationCap}
           value={String(summary.current.activeLearners)}
           delta={period((p) => p.activeLearners)}
-          description="last 30 days"
+          description={t("last30")}
         />
         <Statistics
-          label="Lessons completed"
+          label={t("lessonsCompleted")}
           icon={TrendingUp}
           value={String(summary.current.lessonsCompleted)}
           delta={period((p) => p.lessonsCompleted)}
-          description="last 30 days"
+          description={t("last30")}
         />
         <Statistics
-          label="Completion rate"
+          label={t("completionRate")}
           icon={CheckCircle2}
           value={percent(summary.completionRate)}
-          description={`${summary.completed} of ${summary.assignments - summary.notVisible} visible`}
+          description={t("visibleOf", {
+            completed: summary.completed,
+            visible: summary.assignments - summary.notVisible,
+          })}
         />
         <Statistics
-          label="Average progress"
+          label={t("averageProgress")}
           icon={BookOpen}
           value={percent(summary.averageProgress)}
-          description="across visible assignments"
+          description={t("acrossVisible")}
         />
         <Statistics
-          label="Time to complete"
+          label={t("timeToComplete")}
           icon={Clock}
           value={
             summary.medianDaysToComplete === null
               ? "—"
-              : `${summary.medianDaysToComplete} day${summary.medianDaysToComplete === 1 ? "" : "s"}`
+              : t("days", { count: summary.medianDaysToComplete })
           }
-          description="median, from assignment"
+          description={t("median")}
         />
       </section>
 

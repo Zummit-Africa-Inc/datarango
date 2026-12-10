@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { CheckCircle2, Clock, XCircle } from "lucide-react";
 
@@ -27,6 +28,9 @@ export const GradingAnswerRow = ({
   pending: boolean;
   disabled: boolean;
 }) => {
+  const t = useTranslations("console.gradingAnswer");
+  const tc = useTranslations("console.common");
+  const format = useFormatter();
   const [points, setPoints] = useState(answer.pointsAwarded);
   const [feedback, setFeedback] = useState(answer.feedback ?? "");
 
@@ -37,14 +41,14 @@ export const GradingAnswerRow = ({
     <li className="border-hairline bg-card rounded-xs border">
       <div className="flex items-start gap-3 px-4 py-3">
         <span className="text-muted-foreground w-6 shrink-0 pt-0.5 text-xs tabular-nums">
-          {String(index + 1).padStart(2, "0")}
+          {format.number(index + 1, { minimumIntegerDigits: 2 })}
         </span>
 
         <div className="min-w-0 flex-1">
           <p className="text-ink text-sm font-medium">{answer.prompt}</p>
 
           <div className="mt-2">
-            <p className="text-muted-foreground text-xs">Their answer</p>
+            <p className="text-muted-foreground text-xs">{t("theirAnswer")}</p>
             {response ? (
               <p
                 className={cn(
@@ -55,32 +59,35 @@ export const GradingAnswerRow = ({
                 {response}
               </p>
             ) : (
-              <p className="text-muted-foreground mt-1 text-sm italic">Left blank</p>
+              <p className="text-muted-foreground mt-1 text-sm italic">{t("blank")}</p>
             )}
           </div>
         </div>
 
-        <div className="shrink-0 text-right">
+        <div className="shrink-0 text-end">
           {outstanding ? (
             <Badge variant="outline">
               <Clock className="size-3" />
-              To mark
+              {t("toMark")}
             </Badge>
           ) : answer.needsManualGrading ? (
-            <Badge variant="ghost">Marked</Badge>
+            <Badge variant="ghost">{t("marked")}</Badge>
           ) : answer.pointsAwarded === answer.pointsAvailable ? (
             <Badge variant="success">
               <CheckCircle2 className="size-3" />
-              Auto
+              {t("auto")}
             </Badge>
           ) : (
             <Badge variant="ghost">
               <XCircle className="size-3" />
-              Auto
+              {t("auto")}
             </Badge>
           )}
           <p className="text-muted-foreground mt-1 text-xs tabular-nums">
-            {outstanding ? "—" : answer.pointsAwarded}/{answer.pointsAvailable}
+            {t("points", {
+              points: outstanding ? "—" : String(answer.pointsAwarded),
+              total: answer.pointsAvailable,
+            })}
           </p>
         </div>
       </div>
@@ -96,7 +103,7 @@ export const GradingAnswerRow = ({
           <div className="flex flex-wrap items-end gap-3">
             <div className="w-28 space-y-1.5">
               <label className="text-xs font-medium" htmlFor={`points-${answer.answerId}`}>
-                Points
+                {t("pointsLabel")}
               </label>
               <Input
                 id={`points-${answer.answerId}`}
@@ -114,35 +121,38 @@ export const GradingAnswerRow = ({
                 }
               />
             </div>
-            <p className="text-muted-foreground pb-2 text-xs">out of {answer.pointsAvailable}</p>
+            <p className="text-muted-foreground pb-2 text-xs">
+              {t("outOf", { total: answer.pointsAvailable })}
+            </p>
           </div>
 
           <div className="space-y-1.5">
             <label className="text-xs font-medium" htmlFor={`feedback-${answer.answerId}`}>
-              Feedback <span className="text-muted-foreground font-normal">(optional)</span>
+              {t.rich("feedback", {
+                muted: (chunks) => (
+                  <span className="text-muted-foreground font-normal">{chunks}</span>
+                ),
+              })}
             </label>
             <Textarea
               id={`feedback-${answer.answerId}`}
               rows={2}
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}
-              placeholder="What was good, what was missing…"
+              placeholder={t("feedbackPlaceholder")}
             />
-            <p className="text-muted-foreground text-xs">
-              The learner sees this. A bare score explains nothing — it&apos;s the reason marking by
-              hand is worth the wait.
-            </p>
+            <p className="text-muted-foreground text-xs">{t("feedbackHint")}</p>
           </div>
 
           <Button type="submit" size="sm" disabled={pending || disabled}>
-            {pending ? "Saving…" : "Record mark"}
+            {pending ? tc("saving") : t("record")}
           </Button>
         </form>
       )}
 
       {answer.needsManualGrading && answer.graded && answer.feedback && (
         <p className="border-hairline text-muted-foreground border-t px-4 py-2 text-xs">
-          Feedback given: {answer.feedback}
+          {t("given", { feedback: answer.feedback })}
         </p>
       )}
     </li>

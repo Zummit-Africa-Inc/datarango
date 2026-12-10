@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -24,11 +25,10 @@ import {
   Notice,
   Permission,
   Steps,
-  formatDate,
+  useFormatDate,
 } from "@/components/console-ui";
 import {
   HIGHER_IS_BETTER,
-  METRIC_LABEL,
   useCreateOrgCompetition,
   useDatasetVersions,
   useMyDatasets,
@@ -37,7 +37,9 @@ import {
 } from "@/hooks/arena";
 
 const METRICS: Metric[] = ["accuracy", "f1", "rocAuc", "mae", "rmse", "logLoss"];
-const STEPS = ["Details", "Data & scoring", "Schedule & rules", "Review"];
+const STEP_KEYS = ["details", "data", "schedule", "review"] as const;
+/** A link name is a URL slug, so its example stays the same in every language. */
+const SLUG_EXAMPLE = "q3-churn-modeling";
 
 const slugify = (text: string) =>
   text
@@ -55,6 +57,11 @@ const slugify = (text: string) =>
  * comes from the org header the gateway stamps after checking membership.
  */
 export default function NewCompetitionPage() {
+  const t = useTranslations("console.newCompetition");
+  const tc = useTranslations("console.common");
+  const tm = useTranslations("competitions.metric");
+  const format = useFormatter();
+  const formatDate = useFormatDate();
   const canManage = usePermission("org.competitions.manage");
   const create = useCreateOrgCompetition();
   const { data: datasetList } = useMyDatasets();
@@ -95,14 +102,10 @@ export default function NewCompetitionPage() {
 
   if (!canManage) {
     return (
-      <PageLayout title="New competition" subtitle="Private to this organization.">
+      <PageLayout title={t("title")} subtitle={t("subtitleShort")}>
         <Notice
-          title="You can't run competitions"
-          body={
-            <>
-              Creating one needs <Permission name="org.competitions.manage" />.
-            </>
-          }
+          title={t("cantRun")}
+          body={t.rich("needs", { p: () => <Permission name="org.competitions.manage" /> })}
         />
       </PageLayout>
     );
@@ -110,18 +113,14 @@ export default function NewCompetitionPage() {
 
   if (created) {
     return (
-      <PageLayout title="New competition" subtitle="Private to this organization.">
+      <PageLayout title={t("title")} subtitle={t("subtitleShort")}>
         <Notice
           icon={<CheckCircle2 className="text-success mx-auto size-8" strokeWidth={1.5} />}
-          title={`${created.title} is saved as a draft`}
-          body={
-            created.endsAt
-              ? "Open it from the list when you're ready for entries."
-              : "Set an end date, then open it from the list when you're ready for entries."
-          }
+          title={t("saved", { title: created.title })}
+          body={created.endsAt ? t("savedHint") : t("savedNoEnd")}
           action={
             <Button asChild>
-              <Link href="/competitions">Go to competitions</Link>
+              <Link href="/competitions">{t("goTo")}</Link>
             </Button>
           }
         />
@@ -152,44 +151,40 @@ export default function NewCompetitionPage() {
 
   return (
     <PageLayout
-      title="New competition"
-      subtitle="Private to this organization. It starts as a draft, so nobody sees it until you open it."
-      actions={[<BackButton key="back" href="/competitions" label="All competitions" />]}
+      title={t("title")}
+      subtitle={t("subtitle")}
+      actions={[<BackButton key="back" href="/competitions" label={t("all")} />]}
     >
-      <Steps steps={STEPS} current={step} onGo={setStep} />
+      <Steps steps={STEP_KEYS.map((k) => t(`steps.${k}`))} current={step} onGo={setStep} />
 
       {step === 0 && (
-        <FormSection title="Details" description="What competitors see first.">
-          <Field label="Title" htmlFor="c-title">
+        <FormSection title={t("steps.details")} description={t("detailsHint")}>
+          <Field label={t("fieldTitle")} htmlFor="c-title">
             <Input
               id="c-title"
               autoFocus
               value={title}
-              placeholder="Q3 churn modelling challenge"
+              placeholder={t("titlePlaceholder")}
               onChange={(e) => setTitle(e.target.value)}
             />
           </Field>
-          <Field
-            label="Link name"
-            htmlFor="c-slug"
-            hint="Unique across Datarango, because competitions are shared by link."
-          >
+          <Field label={t("slug")} htmlFor="c-slug" hint={t("slugHint")}>
             <Input
               id="c-slug"
               value={effectiveSlug}
-              placeholder="q3-churn-modelling"
+              placeholder={SLUG_EXAMPLE}
               onChange={(e) => {
                 setSlugTouched(true);
                 setSlug(slugify(e.target.value));
               }}
             />
           </Field>
-          <Field label="Summary" htmlFor="c-summary" span="full">
+          <Field label={t("summary")} htmlFor="c-summary" span="full">
             <Textarea
               id="c-summary"
               className="min-h-28"
               value={summary}
-              placeholder="What competitors are predicting, and how it's judged."
+              placeholder={t("summaryPlaceholder")}
               onChange={(e) => setSummary(e.target.value)}
             />
           </Field>
@@ -197,14 +192,8 @@ export default function NewCompetitionPage() {
       )}
 
       {step === 1 && (
-        <FormSection
-          title="Data & scoring"
-          description="A competition pins one published version, so the problem can't change mid-run."
-        >
-          <Field
-            label="Dataset"
-            hint={datasets.length === 0 ? "You have no published datasets yet." : undefined}
-          >
+        <FormSection title={t("steps.data")} description={t("dataHint")}>
+          <Field label={t("dataset")} hint={datasets.length === 0 ? t("noDatasets") : undefined}>
             <Select
               value={datasetId}
               onValueChange={(v) => {
@@ -212,8 +201,8 @@ export default function NewCompetitionPage() {
                 setVersionId("");
               }}
             >
-              <SelectTrigger className="w-full" aria-label="Dataset">
-                <SelectValue placeholder="Choose a published dataset" />
+              <SelectTrigger className="w-full" aria-label={t("dataset")}>
+                <SelectValue placeholder={t("chooseDataset")} />
               </SelectTrigger>
               <SelectContent>
                 {datasets.map((d) => (
@@ -224,33 +213,33 @@ export default function NewCompetitionPage() {
               </SelectContent>
             </Select>
           </Field>
-          <Field label="Version" hint="Pinned for the whole run.">
+          <Field label={t("version")} hint={t("versionHint")}>
             <Select value={versionId} onValueChange={setVersionId} disabled={!datasetId}>
-              <SelectTrigger className="w-full" aria-label="Version">
-                <SelectValue
-                  placeholder={datasetId ? "Choose a version" : "Pick a dataset first"}
-                />
+              <SelectTrigger className="w-full" aria-label={t("version")}>
+                <SelectValue placeholder={datasetId ? t("chooseVersion") : t("datasetFirst")} />
               </SelectTrigger>
               <SelectContent>
                 {versions.map((v) => (
                   <SelectItem key={v.id} value={v.id}>
-                    v{v.number}
+                    {t("versionNumber", { number: v.number })}
                     {v.notes ? ` · ${v.notes}` : ""}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </Field>
-          <Field label="Metric" hint="How entries are ranked on the leaderboard.">
+          <Field label={t("metric")} hint={t("metricHint")}>
             <Select value={metric} onValueChange={(v) => setMetric(v as Metric)}>
-              <SelectTrigger className="w-full" aria-label="Metric">
+              <SelectTrigger className="w-full" aria-label={t("metric")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {METRICS.map((m) => (
                   <SelectItem key={m} value={m}>
-                    {METRIC_LABEL[m]} ·{" "}
-                    {HIGHER_IS_BETTER[m] ? "higher is better" : "lower is better"}
+                    {t("metricOption", {
+                      metric: tm(m),
+                      direction: HIGHER_IS_BETTER[m] ? "higher" : "lower",
+                    })}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -261,16 +250,11 @@ export default function NewCompetitionPage() {
 
       {step === 2 && (
         <div className="space-y-4">
-          <FormSection
-            title="Schedule"
-            description="You can leave the end date for later while it's a draft."
-          >
+          <FormSection title={t("schedule")} description={t("scheduleHint")}>
             <Field
-              label="Ends"
+              label={t("ends")}
               htmlFor="c-ends"
-              hint={
-                endsAt && !endsInFuture ? "Must be in the future." : "Needed before it can open."
-              }
+              hint={endsAt && !endsInFuture ? t("future") : t("neededToOpen")}
             >
               <Input
                 id="c-ends"
@@ -279,7 +263,7 @@ export default function NewCompetitionPage() {
                 onChange={(e) => setEndsAt(e.target.value)}
               />
             </Field>
-            <Field label="Entries per person per day" htmlFor="c-limit">
+            <Field label={t("perPerson")} htmlFor="c-limit">
               <Input
                 id="c-limit"
                 type="number"
@@ -289,11 +273,8 @@ export default function NewCompetitionPage() {
               />
             </Field>
           </FormSection>
-          <FormSection
-            title="Rewards"
-            description="Recorded now and paid out when token rewards launch. Leave at 0 for none."
-          >
-            <Field label="Total tokens" htmlFor="c-reward">
+          <FormSection title={t("rewards")} description={t("rewardsHint")}>
+            <Field label={t("totalTokens")} htmlFor="c-reward">
               <Input
                 id="c-reward"
                 type="number"
@@ -302,7 +283,7 @@ export default function NewCompetitionPage() {
                 onChange={(e) => setRewardTotal(Math.max(0, Number(e.target.value) || 0))}
               />
             </Field>
-            <Field label="Paying places" htmlFor="c-places">
+            <Field label={t("places")} htmlFor="c-places">
               <Input
                 id="c-places"
                 type="number"
@@ -317,35 +298,34 @@ export default function NewCompetitionPage() {
       )}
 
       {step === 3 && (
-        <FormSection
-          title="Review"
-          description="Saved as a draft. You open it from the list."
-          cols={1}
-        >
+        <FormSection title={t("steps.review")} description={t("reviewHint")} cols={1}>
           <dl className="grid gap-3 text-sm sm:grid-cols-[12rem_1fr]">
-            <dt className="text-muted-foreground">Title</dt>
+            <dt className="text-muted-foreground">{t("fieldTitle")}</dt>
             <dd className="text-ink">{title}</dd>
-            <dt className="text-muted-foreground">Link name</dt>
+            <dt className="text-muted-foreground">{t("slug")}</dt>
             <dd className="mono-data">{effectiveSlug}</dd>
-            <dt className="text-muted-foreground">Data</dt>
+            <dt className="text-muted-foreground">{t("data")}</dt>
             <dd className="text-ink">
-              {dataset?.title} · v{version?.number}
+              {dataset?.title} · {t("versionNumber", { number: version?.number ?? 0 })}
             </dd>
-            <dt className="text-muted-foreground">Scoring</dt>
+            <dt className="text-muted-foreground">{t("scoring")}</dt>
             <dd className="text-ink">
-              {METRIC_LABEL[metric]} ({HIGHER_IS_BETTER[metric] ? "higher" : "lower"} is better)
+              {t("scoringValue", {
+                metric: tm(metric),
+                direction: HIGHER_IS_BETTER[metric] ? "higher" : "lower",
+              })}
             </dd>
-            <dt className="text-muted-foreground">Ends</dt>
+            <dt className="text-muted-foreground">{t("ends")}</dt>
             <dd className="text-ink">
-              {endsAt ? formatDate(new Date(endsAt).toISOString()) : "Not set"}
+              {endsAt ? formatDate(new Date(endsAt).toISOString()) : t("notSet")}
             </dd>
-            <dt className="text-muted-foreground">Entries per day</dt>
-            <dd className="text-ink">{maxPerDay}</dd>
-            <dt className="text-muted-foreground">Rewards</dt>
+            <dt className="text-muted-foreground">{t("perDay")}</dt>
+            <dd className="text-ink">{format.number(maxPerDay)}</dd>
+            <dt className="text-muted-foreground">{t("rewards")}</dt>
             <dd className="text-ink">
               {rewardTotal > 0
-                ? `${rewardTotal.toLocaleString()} tokens across the top ${placements}`
-                : "None"}
+                ? t("rewardValue", { tokens: rewardTotal, places: placements })
+                : t("none")}
             </dd>
           </dl>
         </FormSection>
@@ -353,15 +333,15 @@ export default function NewCompetitionPage() {
 
       <div className="flex items-center justify-between gap-3">
         <Button variant="ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>
-          Back
+          {tc("back")}
         </Button>
-        {step < STEPS.length - 1 ? (
+        {step < STEP_KEYS.length - 1 ? (
           <Button disabled={!stepValid[step]} onClick={() => setStep(step + 1)}>
-            Continue
+            {tc("continue")}
           </Button>
         ) : (
           <Button disabled={create.isPending || !stepValid.every(Boolean)} onClick={submit}>
-            {create.isPending ? "Creating…" : "Create draft"}
+            {create.isPending ? t("creating") : t("create")}
           </Button>
         )}
       </div>

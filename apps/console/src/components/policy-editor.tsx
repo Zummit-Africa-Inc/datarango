@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -20,9 +21,9 @@ import {
 } from "@datarango/ui";
 
 import { Field, FormSection } from "@/components/console-ui";
-import { byGroup, groupTitle } from "@/components/role-form";
+import { byGroup } from "@/components/role-form";
 import { useCourseTitles } from "@/hooks/course-titles";
-import { permissionLabel } from "@/hooks/orgs";
+import { useGroupTitle, usePermissionLabel } from "@/hooks/orgs";
 import {
   COURSE_PREFIX,
   COURSE_SCOPED_ACTIONS,
@@ -56,44 +57,47 @@ const canScopeToCourses = (s: PolicyStatement, catalog: string[]) => {
 };
 
 /** The first problem with the document, or null. Mirrors the server's checks. */
-const problemWith = (statements: PolicyStatement[], catalog: string[]): string | null => {
-  if (statements.length === 0) return "Add at least one statement.";
-  if (statements.length > MAX_STATEMENTS) return `At most ${MAX_STATEMENTS} statements.`;
+/** What is wrong with a policy document: a dictionary key and its values. */
+type Problem = { key: string; values?: Record<string, string | number> };
+
+const problemWith = (statements: PolicyStatement[], catalog: string[]): Problem | null => {
+  if (statements.length === 0) return { key: "none" };
+  if (statements.length > MAX_STATEMENTS)
+    return { key: "tooMany", values: { max: MAX_STATEMENTS } };
   for (const [i, s] of statements.entries()) {
-    const where = `Statement ${i + 1}`;
-    if (s.effect !== "allow" && s.effect !== "deny")
-      return `${where}: effect must be "allow" or "deny".`;
-    if (s.actions.length === 0) return `${where}: choose at least one action.`;
+    const n = i + 1;
+    if (s.effect !== "allow" && s.effect !== "deny") return { key: "effect", values: { n } };
+    if (s.actions.length === 0) return { key: "noActions", values: { n } };
     const unknown = s.actions.find((a) => expandAction(a, catalog).length === 0);
-    if (unknown) return `${where}: unknown action "${unknown}".`;
+    if (unknown) return { key: "unknownAction", values: { n, action: unknown } };
     if (isOrgWide(s)) {
-      if (s.resources.length > 1) return `${where}: "*" can't be combined with courses.`;
+      if (s.resources.length > 1) return { key: "starWithCourses", values: { n } };
       continue;
     }
-    if (s.resources.length === 0) return `${where}: choose at least one course.`;
+    if (s.resources.length === 0) return { key: "noCourses", values: { n } };
     const bad = s.resources.find(
       (r) =>
         !r.startsWith(COURSE_PREFIX) || !/^[0-9a-f-]{36}$/i.test(r.slice(COURSE_PREFIX.length)),
     );
-    if (bad) return `${where}: resource "${bad}" must be "*" or "course:<id>".`;
-    if (!canScopeToCourses(s, catalog))
-      return `${where}: only course, assignment and report actions can be limited to courses.`;
+    if (bad) return { key: "badResource", values: { n, resource: bad } };
+    if (!canScopeToCourses(s, catalog)) return { key: "notScopable", values: { n } };
   }
   return null;
 };
 
-/** Parses the JSON tab. Accepts `{ statements: [...] }` or a bare array. */
-const parseDocument = (text: string): PolicyStatement[] | string => {
+const isProblem = (value: PolicyStatement[] | Problem): value is Problem => !Array.isArray(value);
+
+const parseDocument = (text: string): PolicyStatement[] | Problem => {
   let value: unknown;
   try {
     value = JSON.parse(text);
   } catch (e) {
-    return `Not valid JSON: ${(e as Error).message}`;
+    return { key: "invalidJson", values: { detail: (e as Error).message } };
   }
   const list = Array.isArray(value)
     ? value
     : (value as { statements?: unknown } | null)?.statements;
-  if (!Array.isArray(list)) return 'Expected { "statements": [ ... ] }.';
+  if (!Array.isArray(list)) return { key: "shape" };
   const out: PolicyStatement[] = [];
   for (const [i, raw] of list.entries()) {
     const s = raw as Partial<Record<keyof PolicyStatement, unknown>>;
@@ -102,7 +106,7 @@ const parseDocument = (text: string): PolicyStatement[] | string => {
     const actions = strings(s.actions);
     const resources = s.resources === undefined ? ["*"] : strings(s.resources);
     if (typeof s.effect !== "string" || !actions || !resources)
-      return `Statement ${i + 1}: needs "effect", "actions" (strings) and optional "resources" (strings).`;
+      return { key: "statementShape", values: { n: i + 1 } };
     out.push({
       effect: s.effect.trim().toLowerCase() as PolicyEffect,
       actions,
@@ -111,6 +115,10 @@ const parseDocument = (text: string): PolicyStatement[] | string => {
   }
   return out;
 };
+
+const EXAMPLE_PERMISSION = "org.reports.view";
+const EXAMPLE_AREA = "org.billing.*";
+const EXAMPLE_COURSE = "course:<id>";
 
 const toJson = (statements: PolicyStatement[]) => JSON.stringify({ statements }, null, 2);
 
@@ -128,6 +136,9 @@ export const PolicyEditor = ({
   existing?: OrgPolicy;
 }) => {
   const router = useRouter();
+  const t = useTranslations("console.policyEditor");
+  const tp = useTranslations("console.policyEditor.problem");
+  const tc = useTranslations("console.common");
   const create = useCreatePolicy(orgId);
   const update = useUpdatePolicy(orgId);
   const titles = useCourseTitles(orgId);
@@ -139,7 +150,7 @@ export const PolicyEditor = ({
   );
   const [mode, setMode] = useState<"visual" | "json">("visual");
   const [json, setJson] = useState("");
-  const [jsonError, setJsonError] = useState<string | null>(null);
+  const [jsonError, setJsonError] = useState<Problem | null>(null);
 
   const courseOptions = useMemo(
     () =>
@@ -158,7 +169,7 @@ export const PolicyEditor = ({
       return;
     }
     const parsed = parseDocument(json);
-    if (typeof parsed === "string") {
+    if (isProblem(parsed)) {
       setJsonError(parsed);
       return;
     }
@@ -166,10 +177,11 @@ export const PolicyEditor = ({
     setMode("visual");
   };
 
-  const current = (): PolicyStatement[] | string =>
+  const current = (): PolicyStatement[] | Problem =>
     mode === "json" ? parseDocument(json) : statements;
   const doc = current();
-  const problem = typeof doc === "string" ? doc : problemWith(doc, catalog);
+  const problem = isProblem(doc) ? doc : problemWith(doc, catalog);
+  const describe = (p: Problem) => tp(p.key as "none", p.values);
   const nameOk = name.trim().length >= 2 && name.trim().length <= 80;
   const pending = create.isPending || update.isPending;
 
@@ -178,7 +190,7 @@ export const PolicyEditor = ({
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (typeof doc === "string" || problem || !nameOk) return;
+    if (isProblem(doc) || problem || !nameOk) return;
     const payload = {
       name: name.trim(),
       description: description.trim() || null,
@@ -193,40 +205,40 @@ export const PolicyEditor = ({
 
   return (
     <form onSubmit={submit} className="space-y-6">
-      <FormSection title="Policy" description="A name people will recognize when attaching it.">
-        <Field label="Name" htmlFor="policy-name">
+      <FormSection title={t("section")} description={t("sectionHint")}>
+        <Field label={t("name")} htmlFor="policy-name">
           <Input
             id="policy-name"
             autoFocus={!existing}
             value={name}
             maxLength={80}
-            placeholder="Course editors: data track"
+            placeholder={t("namePlaceholder")}
             onChange={(e) => setName(e.target.value)}
           />
         </Field>
-        <Field label="Description" htmlFor="policy-description" hint="Optional.">
+        <Field label={t("description")} htmlFor="policy-description" hint={t("optional")}>
           <Input
             id="policy-description"
             value={description}
             maxLength={500}
-            placeholder="Can edit and report on the data track courses only"
+            placeholder={t("descriptionPlaceholder")}
             onChange={(e) => setDescription(e.target.value)}
           />
         </Field>
       </FormSection>
 
       <FormSection
-        title="Statements"
+        title={t("statements")}
         cols={1}
-        description="Each statement allows or denies actions, across the organization or on chosen courses. A deny always wins, and owners are never affected."
+        description={t("statementsHint")}
         action={
           <div>
             <TabList
               activeTab={mode}
               onTabChange={switchMode}
               tabs={[
-                { value: "visual", label: "Visual" },
-                { value: "json", label: "JSON" },
+                { value: "visual", label: t("visual") },
+                { value: "json", label: t("json") },
               ]}
             />
           </div>
@@ -235,7 +247,7 @@ export const PolicyEditor = ({
         {mode === "json" ? (
           <div className="space-y-2">
             <Textarea
-              aria-label="Policy document"
+              aria-label={t("document")}
               className="min-h-80 font-mono text-xs"
               spellCheck={false}
               value={json}
@@ -245,11 +257,14 @@ export const PolicyEditor = ({
               }}
             />
             <p className="text-muted-foreground text-xs">
-              Actions: a permission such as <code>org.reports.view</code>, an area wildcard such as{" "}
-              <code>org.billing.*</code>, or <code>*</code>. Resources: <code>*</code> or{" "}
-              <code>course:&lt;id&gt;</code>.
+              {t.rich("syntax", {
+                code: (chunks) => <code>{chunks}</code>,
+                permission: () => <code>{EXAMPLE_PERMISSION}</code>,
+                area: () => <code>{EXAMPLE_AREA}</code>,
+                course: () => <code>{EXAMPLE_COURSE}</code>,
+              })}
             </p>
-            {jsonError && <p className="text-danger text-sm">{jsonError}</p>}
+            {jsonError && <p className="text-danger text-sm">{describe(jsonError)}</p>}
           </div>
         ) : (
           <div className="space-y-4">
@@ -274,23 +289,21 @@ export const PolicyEditor = ({
               disabled={statements.length >= MAX_STATEMENTS}
               onClick={() => setStatements((list) => [...list, blankStatement()])}
             >
-              <Plus className="size-4" /> Add statement
+              <Plus className="size-4" /> {t("add")}
             </Button>
           </div>
         )}
       </FormSection>
 
       <div className="flex flex-wrap items-center justify-end gap-2">
-        <span className="text-muted-foreground mr-auto text-sm">
-          {!nameOk
-            ? "Give the policy a name of 2 to 80 characters."
-            : (problem ?? "Ready to save.")}
+        <span className="text-muted-foreground me-auto text-sm">
+          {!nameOk ? t("nameRule") : problem ? describe(problem) : t("ready")}
         </span>
         <Button type="button" variant="ghost" onClick={() => router.push("/policies")}>
-          {existing ? "Back" : "Cancel"}
+          {existing ? tc("back") : tc("cancel")}
         </Button>
         <Button type="submit" disabled={!nameOk || !!problem || pending}>
-          {pending ? "Saving…" : existing ? "Save policy" : "Create policy"}
+          {pending ? tc("saving") : existing ? t("save") : t("create")}
         </Button>
       </div>
     </form>
@@ -312,6 +325,9 @@ const StatementCard = ({
   onChange: (next: Partial<PolicyStatement>) => void;
   onRemove?: () => void;
 }) => {
+  const t = useTranslations("console.policyEditor.statement");
+  const groupTitle = useGroupTitle();
+  const permissionLabel = usePermissionLabel();
   const groups = useMemo(() => byGroup(catalog), [catalog]);
   const all = statement.actions.includes("*");
   const selected = new Set(statement.actions);
@@ -344,40 +360,40 @@ const StatementCard = ({
   return (
     <div className="border-hairline rounded-xs border p-4">
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <span className="text-ink text-sm font-medium">Statement {index + 1}</span>
+        <span className="text-ink text-sm font-medium">{t("title", { n: index + 1 })}</span>
         <Select
           value={statement.effect}
           onValueChange={(v) => onChange({ effect: v as PolicyEffect })}
         >
-          <SelectTrigger className="w-32" aria-label={`Statement ${index + 1} effect`}>
+          <SelectTrigger className="w-32" aria-label={t("effectLabel", { n: index + 1 })}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="allow">Allow</SelectItem>
-            <SelectItem value="deny">Deny</SelectItem>
+            <SelectItem value="allow">{t("allow")}</SelectItem>
+            <SelectItem value="deny">{t("deny")}</SelectItem>
           </SelectContent>
         </Select>
         <Badge tone={statement.effect === "deny" ? "danger" : "success"} appearance="soft">
-          {statement.effect === "deny" ? "Removes access" : "Adds access"}
+          {statement.effect === "deny" ? t("removes") : t("adds")}
         </Badge>
         {onRemove && (
           <Button
             type="button"
             size="sm"
             variant="ghost"
-            className="ml-auto"
+            className="ms-auto"
             onClick={onRemove}
-            aria-label={`Remove statement ${index + 1}`}
+            aria-label={t("remove", { n: index + 1 })}
           >
             <Trash2 className="size-4" />
           </Button>
         )}
       </div>
 
-      <p className="text-muted-foreground mb-2 text-xs font-medium uppercase">Actions</p>
+      <p className="text-muted-foreground mb-2 text-xs font-medium uppercase">{t("actions")}</p>
       <label className="mb-3 flex items-center gap-2 text-sm">
         <Checkbox checked={all} onCheckedChange={(on) => setActions(on === true ? ["*"] : [])} />
-        <span className="text-ink">Every permission</span>
+        <span className="text-ink">{t("every")}</span>
         <code className="text-muted-foreground text-xs">*</code>
       </label>
 
@@ -396,7 +412,7 @@ const StatementCard = ({
                 <span className="text-ink font-medium">{groupTitle(group)}</span>
                 <code className="text-muted-foreground text-xs">{wildcard}</code>
               </label>
-              <ul className="ml-6 space-y-1.5">
+              <ul className="ms-6 space-y-1.5">
                 {permissions.map((p) => (
                   <li key={p}>
                     <label className="flex items-start gap-2 text-sm">
@@ -419,7 +435,9 @@ const StatementCard = ({
         })}
       </div>
 
-      <p className="text-muted-foreground mt-5 mb-2 text-xs font-medium uppercase">Applies to</p>
+      <p className="text-muted-foreground mt-5 mb-2 text-xs font-medium uppercase">
+        {t("appliesTo")}
+      </p>
       <div className="flex flex-wrap gap-2">
         <Button
           type="button"
@@ -428,7 +446,7 @@ const StatementCard = ({
           aria-pressed={orgWide}
           onClick={() => onChange({ resources: ["*"] })}
         >
-          The whole organization
+          {t("wholeOrg")}
         </Button>
         <Button
           type="button"
@@ -436,27 +454,21 @@ const StatementCard = ({
           variant={!orgWide ? "soft" : "outline"}
           aria-pressed={!orgWide}
           disabled={!scopable}
-          title={
-            scopable
-              ? undefined
-              : "Only course, assignment and report actions can be limited to courses"
-          }
+          title={scopable ? undefined : t("notScopable")}
           onClick={() => onChange({ resources: [] as string[] })}
         >
-          Specific courses
+          {t("specific")}
         </Button>
       </div>
       {!scopable && statement.actions.length > 0 && (
-        <p className="text-muted-foreground mt-2 text-xs">
-          To limit a statement to courses, choose only course, assignment or report actions.
-        </p>
+        <p className="text-muted-foreground mt-2 text-xs">{t("scopeHint")}</p>
       )}
       {!orgWide && (
         <div className="mt-3 max-w-xl">
           <MultiSelect
-            label="Courses"
-            placeholder="Choose courses"
-            searchPlaceholder="Search courses…"
+            label={t("courses")}
+            placeholder={t("chooseCourses")}
+            searchPlaceholder={t("searchCourses")}
             options={courseOptions}
             value={statement.resources.filter((r) => r !== "*")}
             onChange={(resources) => onChange({ resources })}

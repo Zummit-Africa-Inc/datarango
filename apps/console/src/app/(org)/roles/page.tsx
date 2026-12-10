@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Check, KeyRound, Lock } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -25,11 +26,12 @@ import {
   TableRow,
 } from "@datarango/ui";
 
-import { Notice, Permission, matches, roleLabel } from "@/components/console-ui";
-import { byGroup, groupTitle } from "@/components/role-form";
+import { Notice, Permission, matches, useRoleLabel } from "@/components/console-ui";
+import { byGroup } from "@/components/role-form";
 import {
-  permissionLabel,
   useDeleteRole,
+  useGroupTitle,
+  usePermissionLabel,
   useOrgMembers,
   useOrgPermissionCatalog,
   useOrgRoles,
@@ -43,6 +45,10 @@ import {
  */
 export default function RolesPage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.roles");
+  const tc = useTranslations("console.common");
+  const roleLabel = useRoleLabel();
+  const groupTitle = useGroupTitle();
   const canManage = usePermission("org.roles.manage");
   const canViewMembers = usePermission("org.members.view");
 
@@ -69,8 +75,8 @@ export default function RolesPage() {
 
   if (!activeOrgId) {
     return (
-      <PageLayout title="Roles & Permissions" subtitle="Pick an organization to see its roles.">
-        <Notice title="No organization selected" body="Switch to an organization first." />
+      <PageLayout title={t("pageTitle")} subtitle={t("pickOrg")}>
+        <Notice title={tc("noOrg")} body={tc("noOrgHint")} />
       </PageLayout>
     );
   }
@@ -85,13 +91,13 @@ export default function RolesPage() {
 
   return (
     <PageLayout
-      title="Roles & Permissions"
-      subtitle="What each role lets a member do. Access policies can add to or remove from a role's permissions."
+      title={t("pageTitle")}
+      subtitle={t("subtitle")}
       actions={
         canManage
           ? [
               <Button key="new" asChild>
-                <Link href="/roles/new">New role</Link>
+                <Link href="/roles/new">{t("new")}</Link>
               </Button>,
             ]
           : []
@@ -99,19 +105,19 @@ export default function RolesPage() {
     >
       {!canManage && (
         <p className="text-muted-foreground text-sm">
-          You can look but not change roles. Editing needs <Permission name="org.roles.manage" />.
+          {t.rich("readOnly", { p: () => <Permission name="org.roles.manage" /> })}
         </p>
       )}
 
       <ListToolbar
-        search={{ value: search, onChange: setSearch, placeholder: "Search roles…" }}
+        search={{ value: search, onChange: setSearch, placeholder: t("search") }}
         filters={[
           {
             key: "type",
-            label: "Type",
+            label: t("type"),
             options: [
-              { value: "builtIn", label: "Built in" },
-              { value: "custom", label: "Custom" },
+              { value: "builtIn", label: t("builtIn") },
+              { value: "custom", label: t("custom") },
             ],
             value: type,
             multiple: true,
@@ -125,21 +131,21 @@ export default function RolesPage() {
       ) : rows.length === 0 ? (
         <Notice
           icon={<KeyRound className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-          title="No roles match"
-          body="Try a different search or clear the filter."
+          title={t("noMatch")}
+          body={t("noMatchHint")}
         />
       ) : (
         <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="min-w-48">Role</TableHead>
-                <TableHead>Permissions</TableHead>
-                <TableHead className="min-w-48">Areas</TableHead>
-                {canViewMembers && <TableHead>Members</TableHead>}
-                <TableHead>Type</TableHead>
+                <TableHead className="min-w-48">{t("role")}</TableHead>
+                <TableHead>{t("permissions")}</TableHead>
+                <TableHead className="min-w-48">{t("areas")}</TableHead>
+                {canViewMembers && <TableHead>{t("members")}</TableHead>}
+                <TableHead>{t("type")}</TableHead>
                 <TableHead>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{t("actions")}</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -161,7 +167,7 @@ export default function RolesPage() {
                     {total > 0 && <span className="text-muted-foreground"> / {total}</span>}
                   </TableCell>
                   <TableCell className="text-muted-foreground text-xs">
-                    {groupsOf(role) || "None"}
+                    {groupsOf(role) || t("none")}
                   </TableCell>
                   {canViewMembers && (
                     <TableCell className="mono-data">{holders.get(role.name) ?? 0}</TableCell>
@@ -169,15 +175,15 @@ export default function RolesPage() {
                   <TableCell>
                     {role.builtIn ? (
                       <Badge tone="primary" appearance="soft">
-                        Built in
+                        {t("builtIn")}
                       </Badge>
                     ) : (
                       <Badge appearance="outline" tone="neutral">
-                        Custom
+                        {t("custom")}
                       </Badge>
                     )}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <Button
                       size="sm"
                       variant="ghost"
@@ -186,7 +192,7 @@ export default function RolesPage() {
                         setViewing(role.id);
                       }}
                     >
-                      View
+                      {t("view")}
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -222,6 +228,10 @@ const RoleSheet = ({
   canManage: boolean;
   onClose: () => void;
 }) => {
+  const t = useTranslations("console.roles.sheet");
+  const roleLabel = useRoleLabel();
+  const groupTitle = useGroupTitle();
+  const permissionLabel = usePermissionLabel();
   const remove = useDeleteRole(orgId);
   const groups = byGroup(role.permissions);
   const inUse = (holders ?? 0) > 0;
@@ -235,19 +245,14 @@ const RoleSheet = ({
             {roleLabel(role.name)}
           </SheetTitle>
           <SheetDescription>
-            {role.builtIn
-              ? "Built in. Defined by the platform, so it means the same in every organization."
-              : "Custom to this organization."}
-            {holders !== null &&
-              ` ${holders === 1 ? "1 member holds it." : `${holders} members hold it.`}`}
+            {role.builtIn ? t("builtIn") : t("custom")}
+            {holders !== null && ` ${t("holders", { count: holders })}`}
           </SheetDescription>
         </SheetHeader>
 
         <div className="space-y-5 px-4">
           {groups.length === 0 ? (
-            <p className="text-muted-foreground text-sm">
-              No permissions. A member with this role can sign in and see nothing else.
-            </p>
+            <p className="text-muted-foreground text-sm">{t("empty")}</p>
           ) : (
             groups.map(([group, permissions]) => (
               <section key={group}>
@@ -275,13 +280,13 @@ const RoleSheet = ({
             <Button
               variant="destructive"
               disabled={remove.isPending || inUse}
-              title={inUse ? "Move its members to another role first" : undefined}
+              title={inUse ? t("inUse") : undefined}
               onClick={() => remove.mutate({ roleId: role.id }, { onSuccess: onClose })}
             >
-              Delete role
+              {t("delete")}
             </Button>
             <Button asChild>
-              <Link href={`/roles/${role.id}`}>Edit role</Link>
+              <Link href={`/roles/${role.id}`}>{t("edit")}</Link>
             </Button>
           </SheetFooter>
         )}

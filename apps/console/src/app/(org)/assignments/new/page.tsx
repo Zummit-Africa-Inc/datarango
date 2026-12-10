@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { BookOpen, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -31,7 +32,7 @@ import {
   Permission,
   Steps,
   matches,
-  roleLabel,
+  useRoleLabel,
 } from "@/components/console-ui";
 import { memberLabel, useOrgMembers, useOrgSettings, type OrgMember } from "@/hooks/orgs";
 import {
@@ -43,8 +44,6 @@ import {
   type Course,
 } from "@/hooks/learning";
 
-const STEPS = ["Course", "Members", "Review"];
-
 const SOURCES = ["org", "catalogue"] as const;
 
 /**
@@ -53,6 +52,8 @@ const SOURCES = ["org", "catalogue"] as const;
  */
 export default function NewAssignmentPage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.newAssignment");
+  const tc = useTranslations("console.common");
   const orgId = activeOrgId ?? "";
   const canAssign = usePermissionSomewhere("org.courses.assign");
   const canViewMembers = usePermission("org.members.view");
@@ -79,14 +80,10 @@ export default function NewAssignmentPage() {
 
   if (!activeOrgId || !canAssign) {
     return (
-      <PageLayout title="New assignment" subtitle="Put a course in front of your members.">
+      <PageLayout title={t("title")} subtitle={t("subtitle")}>
         <Notice
-          title="You can't assign courses"
-          body={
-            <>
-              Assigning needs <Permission name="org.courses.assign" />.
-            </>
-          }
+          title={t("cantAssign")}
+          body={t.rich("needs", { p: () => <Permission name="org.courses.assign" /> })}
         />
       </PageLayout>
     );
@@ -101,19 +98,14 @@ export default function NewAssignmentPage() {
 
   if (result && course) {
     return (
-      <PageLayout title="New assignment" subtitle="Put a course in front of your members.">
+      <PageLayout title={t("title")} subtitle={t("subtitle")}>
         <Notice
           icon={<CheckCircle2 className="text-success mx-auto size-8" strokeWidth={1.5} />}
-          title={`${course.title} assigned`}
-          body={
-            <>
-              {result.assigned.length} {result.assigned.length === 1 ? "member" : "members"}{" "}
-              assigned
-              {result.alreadyAssigned.length > 0 &&
-                `, ${result.alreadyAssigned.length} already had it`}
-              . It's on their dashboard now.
-            </>
-          }
+          title={t("doneTitle", { course: course.title })}
+          body={t("doneBody", {
+            count: result.assigned.length,
+            already: result.alreadyAssigned.length,
+          })}
           action={
             <div className="flex gap-2">
               <Button
@@ -125,10 +117,10 @@ export default function NewAssignmentPage() {
                   setStep(0);
                 }}
               >
-                Assign another
+                {t("another")}
               </Button>
               <Button asChild>
-                <Link href="/assignments">View assignments</Link>
+                <Link href="/assignments">{t("viewAll")}</Link>
               </Button>
             </div>
           }
@@ -139,11 +131,15 @@ export default function NewAssignmentPage() {
 
   return (
     <PageLayout
-      title="New assignment"
-      subtitle="Put a course in front of your members."
-      actions={[<BackButton key="back" href="/assignments" label="All assignments" />]}
+      title={t("title")}
+      subtitle={t("subtitle")}
+      actions={[<BackButton key="back" href="/assignments" label={t("all")} />]}
     >
-      <Steps steps={STEPS} current={step} onGo={setStep} />
+      <Steps
+        steps={[t("steps.course"), t("steps.members"), t("steps.review")]}
+        current={step}
+        onGo={setStep}
+      />
 
       {step === 0 && (
         <CourseStep
@@ -167,60 +163,51 @@ export default function NewAssignmentPage() {
           />
         ) : (
           <Notice
-            title="You can assign, but not list members"
-            body={
-              <>
-                Picking people needs <Permission name="org.members.view" />.
-              </>
-            }
+            title={t("cantList")}
+            body={t.rich("listNeeds", { p: () => <Permission name="org.members.view" /> })}
           />
         ))}
 
       {step === 2 && course && (
-        <FormSection title="Review" description="Check this before assigning." cols={1}>
+        <FormSection title={t("steps.review")} description={t("reviewHint")} cols={1}>
           <dl className="grid gap-4 text-sm sm:grid-cols-[10rem_1fr]">
-            <dt className="text-muted-foreground">Course</dt>
+            <dt className="text-muted-foreground">{t("steps.course")}</dt>
             <dd className="text-ink">
               {course.title}
               {course.orgId && (
-                <Badge className="ml-2" appearance="soft" tone="primary">
-                  Your organization
+                <Badge className="ms-2" appearance="soft" tone="primary">
+                  {t("yourOrg")}
                 </Badge>
               )}
             </dd>
-            <dt className="text-muted-foreground">Members</dt>
+            <dt className="text-muted-foreground">{t("steps.members")}</dt>
             <dd>
-              <p className="text-ink">
-                {chosen.length} {chosen.length === 1 ? "person" : "people"}
-              </p>
+              <p className="text-ink">{t("people", { count: chosen.length })}</p>
               <p className="text-muted-foreground mt-1 text-xs">
                 {chosen.slice(0, 12).map(memberLabel).join(", ")}
-                {chosen.length > 12 && ` and ${chosen.length - 12} more`}
+                {chosen.length > 12 && ` ${t("andMore", { count: chosen.length - 12 })}`}
               </p>
             </dd>
-            <dt className="text-muted-foreground">What happens</dt>
-            <dd className="text-muted-foreground">
-              Each member gets the course on their dashboard. Anyone who already has it is skipped,
-              so assigning twice is safe.
-            </dd>
+            <dt className="text-muted-foreground">{t("whatHappens")}</dt>
+            <dd className="text-muted-foreground">{t("whatHappensBody")}</dd>
           </dl>
         </FormSection>
       )}
 
       <div className="flex items-center justify-between gap-3">
         <Button variant="ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>
-          Back
+          {tc("back")}
         </Button>
         {step < 2 ? (
           <Button
             disabled={(step === 0 && !course) || (step === 1 && selected.size === 0)}
             onClick={() => setStep(step + 1)}
           >
-            {step === 0 && course ? `Continue with ${course.title}` : "Continue"}
+            {step === 0 && course ? t("continueWith", { course: course.title }) : tc("continue")}
           </Button>
         ) : (
           <Button disabled={assign.isPending || selected.size === 0} onClick={submit}>
-            {assign.isPending ? "Assigning…" : `Assign to ${selected.size}`}
+            {assign.isPending ? t("assigning") : t("assignTo", { count: selected.size })}
           </Button>
         )}
       </div>
@@ -241,6 +228,7 @@ const CourseStep = ({
   selected: Course | null;
   onSelect: (course: Course) => void;
 }) => {
+  const t = useTranslations("console.newAssignment.course");
   const [source, setSource] = useTabParam(SOURCES, "org", "source");
   const [search, setSearch] = useState("");
   const own = useOrgCourses(source === "org" ? orgId : null, { search, status: "published" });
@@ -250,8 +238,8 @@ const CourseStep = ({
 
   return (
     <FormSection
-      title="Choose a course"
-      description="Only published courses can be assigned."
+      title={t("title")}
+      description={t("description")}
       cols={1}
       action={
         allowCatalogue ? (
@@ -260,41 +248,37 @@ const CourseStep = ({
               activeTab={source}
               onTabChange={setSource}
               tabs={[
-                { value: "org", label: "Your organization" },
-                { value: "catalogue", label: "Datarango catalogue" },
+                { value: "org", label: t("org") },
+                { value: "catalogue", label: t("catalog") },
               ]}
             />
           </div>
         ) : undefined
       }
     >
-      <ListToolbar
-        search={{ value: search, onChange: setSearch, placeholder: "Search courses…" }}
-      />
+      <ListToolbar search={{ value: search, onChange: setSearch, placeholder: t("search") }} />
       {query.isLoading ? (
         <Skeleton skeleton="table" rows={4} columns={2} />
       ) : courses.length === 0 ? (
         <Notice
           icon={<BookOpen className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-          title="No courses here"
+          title={t("none")}
           body={
-            source === "org" ? (
-              <>
-                Your organization hasn&apos;t published a course yet.{" "}
-                <Link href="/courses" className="text-ink underline underline-offset-2">
-                  Make one
-                </Link>
-                .
-              </>
-            ) : search ? (
-              "Try a different search."
-            ) : (
-              "Nothing published in the catalogue yet."
-            )
+            source === "org"
+              ? t.rich("noneOrg", {
+                  link: (chunks) => (
+                    <Link href="/courses" className="text-ink underline underline-offset-2">
+                      {chunks}
+                    </Link>
+                  ),
+                })
+              : search
+                ? t("noMatch")
+                : t("noneCatalog")
           }
         />
       ) : (
-        <ul className="grid gap-2 md:grid-cols-2" role="radiogroup" aria-label="Course">
+        <ul className="grid gap-2 md:grid-cols-2" role="radiogroup" aria-label={t("label")}>
           {courses.map((course) => {
             const active = selected?.id === course.id;
             return (
@@ -305,7 +289,7 @@ const CourseStep = ({
                   aria-checked={active}
                   onClick={() => onSelect(course)}
                   className={cn(
-                    "border-hairline hover:bg-muted/40 w-full rounded-xs border p-3 text-left transition-colors",
+                    "border-hairline hover:bg-muted/40 w-full rounded-xs border p-3 text-start transition-colors",
                     active && "border-primary bg-primary-soft/40",
                   )}
                 >
@@ -342,6 +326,8 @@ const MemberStep = ({
   onChange: (next: Set<string>) => void;
 }) => {
   const [search, setSearch] = useState("");
+  const t = useTranslations("console.newAssignment.members");
+  const roleLabel = useRoleLabel();
   const [roles, setRoles] = useState<string[]>([]);
   const roleOptions = [...new Set(members.map((m) => m.role))]
     .sort()
@@ -365,16 +351,16 @@ const MemberStep = ({
 
   return (
     <FormSection
-      title="Choose members"
-      description={`${selected.size} selected. People who already have this course are marked and skipped.`}
+      title={t("title")}
+      description={t("description", { count: selected.size })}
       cols={1}
     >
       <ListToolbar
-        search={{ value: search, onChange: setSearch, placeholder: "Search name or email…" }}
+        search={{ value: search, onChange: setSearch, placeholder: t("search") }}
         filters={[
           {
             key: "role",
-            label: "Role",
+            label: t("role"),
             options: roleOptions,
             value: roles,
             multiple: true,
@@ -383,7 +369,7 @@ const MemberStep = ({
         ]}
       />
       {members.length === 0 ? (
-        <Notice title="No active members" body="Invite people from Members first." />
+        <Notice title={t("none")} body={t("noneHint")} />
       ) : (
         <div className="border-hairline max-h-112 overflow-auto rounded-xs border">
           <Table>
@@ -391,7 +377,7 @@ const MemberStep = ({
               <TableRow>
                 <TableHead className="w-10">
                   <Checkbox
-                    aria-label="Select everyone shown"
+                    aria-label={t("selectAll")}
                     checked={allChosen}
                     disabled={open.length === 0}
                     onCheckedChange={(on) =>
@@ -402,10 +388,10 @@ const MemberStep = ({
                     }
                   />
                 </TableHead>
-                <TableHead>Member</TableHead>
-                <TableHead>Role</TableHead>
+                <TableHead>{t("member")}</TableHead>
+                <TableHead>{t("role")}</TableHead>
                 <TableHead>
-                  <span className="sr-only">Status</span>
+                  <span className="sr-only">{t("status")}</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -420,7 +406,7 @@ const MemberStep = ({
                   >
                     <TableCell onClick={(e) => e.stopPropagation()}>
                       <Checkbox
-                        aria-label={`Select ${memberLabel(m)}`}
+                        aria-label={t("select", { name: memberLabel(m) })}
                         checked={has || selected.has(m.userId)}
                         disabled={has}
                         onCheckedChange={(on) => toggle([m.userId], on === true)}
@@ -433,10 +419,10 @@ const MemberStep = ({
                       )}
                     </TableCell>
                     <TableCell className="text-muted-foreground">{roleLabel(m.role)}</TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-end">
                       {has && (
                         <Badge appearance="outline" tone="neutral">
-                          Already assigned
+                          {t("already")}
                         </Badge>
                       )}
                     </TableCell>

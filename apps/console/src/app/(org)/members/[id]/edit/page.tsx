@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -21,20 +22,24 @@ import {
   FormSection,
   Notice,
   Permission,
-  roleLabel,
+  useRoleLabel,
 } from "@/components/console-ui";
 import {
   memberLabel,
-  permissionLabel,
   useChangeMemberRole,
   useOrgMember,
   useOrgRoles,
+  usePermissionLabel,
 } from "@/hooks/orgs";
 
 export default function EditMemberPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.memberEdit");
+  const tc = useTranslations("console.common");
+  const roleLabel = useRoleLabel();
+  const permissionLabel = usePermissionLabel();
   const { data: member, isLoading } = useOrgMember(activeOrgId, id);
   const { data: roles } = useOrgRoles(activeOrgId);
   const can = useMemberActions(member);
@@ -47,11 +52,11 @@ export default function EditMemberPage() {
   const chosenRole = assignable.find((r) => r.name === chosen);
   const memberPage = `/members/${id}`;
 
-  const back = <BackButton key="back" href={memberPage} label="Back to member" />;
+  const back = <BackButton key="back" href={memberPage} label={t("back")} />;
 
   if (!activeOrgId || isLoading) {
     return (
-      <PageLayout title="Edit member" actions={[back]}>
+      <PageLayout title={t("title")} actions={[back]}>
         <Skeleton skeleton="page" />
       </PageLayout>
     );
@@ -59,30 +64,25 @@ export default function EditMemberPage() {
 
   if (!member) {
     return (
-      <PageLayout title="Edit member" actions={[back]}>
-        <Notice title="Member not found" body="They may have been removed, or the link is wrong." />
+      <PageLayout title={t("title")} actions={[back]}>
+        <Notice title={t("notFound")} body={t("notFoundHint")} />
       </PageLayout>
     );
   }
 
   if (!can.edit) {
     return (
-      <PageLayout title={`Edit ${memberLabel(member)}`} actions={[back]}>
+      <PageLayout title={t("editName", { name: memberLabel(member) })} actions={[back]}>
         <Notice
-          title="You can't edit this member"
+          title={t("cantEdit")}
           body={
-            member.role === "owner" ? (
-              "The owner's role can't be changed."
-            ) : !member.active ? (
-              "They've been removed from the organization. Invite them again to give them a role."
-            ) : member.suspended ? (
-              "They're suspended. Restore them first."
-            ) : (
-              <>
-                Editing members needs <Permission name="org.members.manage" />, and you can&apos;t
-                change your own role.
-              </>
-            )
+            member.role === "owner"
+              ? t("owner")
+              : !member.active
+                ? t("removed")
+                : member.suspended
+                  ? t("suspended")
+                  : t.rich("needs", { p: () => <Permission name="org.members.manage" /> })
           }
         />
       </PageLayout>
@@ -91,24 +91,20 @@ export default function EditMemberPage() {
 
   return (
     <PageLayout
-      title={`Edit ${memberLabel(member)}`}
+      title={t("editName", { name: memberLabel(member) })}
       subtitle={member.email ?? undefined}
       actions={[back]}
     >
-      <FormSection
-        title="Role"
-        description="Decides what they can do in this organization. Access policies attached to them still apply."
-      >
-        <Field label="Role" htmlFor="m-role">
+      <FormSection title={t("role")} description={t("roleHint")}>
+        <Field label={t("role")} htmlFor="m-role">
           <Select value={chosen} onValueChange={setRole}>
             <SelectTrigger id="m-role" className="w-full">
-              <SelectValue placeholder="Pick a role" />
+              <SelectValue placeholder={t("pick")} />
             </SelectTrigger>
             <SelectContent>
               {assignable.map((r) => (
                 <SelectItem key={r.name} value={r.name}>
-                  {roleLabel(r.name)}
-                  {!r.builtIn && " (custom)"}
+                  {r.builtIn ? roleLabel(r.name) : t("custom", { role: roleLabel(r.name) })}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -117,7 +113,7 @@ export default function EditMemberPage() {
         {chosenRole && (
           <div className="text-muted-foreground text-xs sm:col-span-2">
             {chosenRole.permissions.length === 0
-              ? "Learning only — no organization permissions."
+              ? t("learningOnly")
               : chosenRole.permissions.map(permissionLabel).join(" · ")}
           </div>
         )}
@@ -125,7 +121,7 @@ export default function EditMemberPage() {
 
       <div className="flex justify-end gap-2">
         <Button variant="ghost" onClick={() => router.push(memberPage)}>
-          Cancel
+          {tc("cancel")}
         </Button>
         <Button
           disabled={chosen === member.role || !chosen || changeRole.isPending}
@@ -136,7 +132,7 @@ export default function EditMemberPage() {
             )
           }
         >
-          {changeRole.isPending ? "Saving…" : "Save"}
+          {changeRole.isPending ? tc("saving") : tc("save")}
         </Button>
       </div>
     </PageLayout>

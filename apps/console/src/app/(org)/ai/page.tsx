@@ -1,12 +1,13 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { AlertTriangle, CheckCircle2, KeyRound, ShieldCheck, Sparkles, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
 import { Badge, Button, Input, Label, PageLayout, Skeleton, Switch } from "@datarango/ui";
 
-import { formatDate } from "@/hooks/billing";
+import { useFormatDate } from "@/components/console-ui";
 import {
   AI_PROVIDERS,
   providerLabel,
@@ -39,6 +40,7 @@ import {
  */
 export default function AiSettingsPage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.ai");
   const canManageSettings = usePermission("org.settings.manage");
   const canViewBilling = usePermission("org.billing.view");
   const canManageBilling = usePermission("org.billing.manage");
@@ -54,24 +56,23 @@ export default function AiSettingsPage() {
 
   if (!activeOrgId) {
     return (
-      <PageLayout title="AI" subtitle="Pick an organization to manage its AI settings.">
-        <p className="text-muted-foreground text-sm">
-          You&apos;re in your personal context. Switch to an organization to configure it.
-        </p>
+      <PageLayout title={t("title")} subtitle={t("pickOrg")}>
+        <p className="text-muted-foreground text-sm">{t("personal")}</p>
       </PageLayout>
     );
   }
 
   if (!canSeeSettings) {
     return (
-      <PageLayout title="AI" subtitle="How this organization's AI is funded.">
+      <PageLayout title={t("title")} subtitle={t("subtitleShort")}>
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
           <ShieldCheck className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="text-ink font-heading mt-3 text-lg">You can&apos;t see AI settings here</p>
+          <p className="text-ink font-heading mt-3 text-lg">{t("cantSee")}</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">
-            This page needs <span className="mono-data text-ink">org.settings.manage</span> or{" "}
-            <span className="mono-data text-ink">org.billing.view</span>. An owner can grant either
-            from Roles.
+            {t.rich("cantSeeBody", {
+              settings: () => <span className="mono-data text-ink">org.settings.manage</span>,
+              billing: () => <span className="mono-data text-ink">org.billing.view</span>,
+            })}
           </p>
         </div>
       </PageLayout>
@@ -84,8 +85,8 @@ export default function AiSettingsPage() {
 
   return (
     <PageLayout
-      title="AI"
-      subtitle="How this organization's AI is paid for, its provider keys, and its usage."
+      title={t("title")}
+      subtitle={t("subtitle")}
       actions={[usage ? <FundingBadge key="funding" source={usage.fundingSource} /> : null].filter(
         Boolean,
       )}
@@ -121,61 +122,62 @@ export default function AiSettingsPage() {
 
 /* --------------------------------- funding -------------------------------- */
 
-const FUNDING: Record<AiFundingSource, { label: string; detail: string }> = {
-  byok: {
-    label: "Your own key",
-    detail: "Calls use your organization's provider key and are billed by that provider, not us.",
-  },
-  platform_metered: {
-    label: "Metered",
-    detail:
-      "Calls use Datarango's keys with every AI feature available, billed per token on your next invoice.",
-  },
-  platform_limited: {
-    label: "Included allowance",
-    detail:
-      "Calls use Datarango's keys within a shared daily and monthly allowance, with a limited set of features.",
-  },
-  platform_free: {
-    label: "Free tier",
-    detail: "Calls use Datarango's keys within a small free allowance.",
-  },
-};
+/** An Azure endpoint is a URL pattern, so its example is the same in every language. */
+const AZURE_ENDPOINT_EXAMPLE = "https://<resource>.openai.azure.com";
 
-const FundingBadge = ({ source }: { source: AiFundingSource }) => (
-  <Badge variant={source === "platform_limited" ? "outline" : "success"}>
-    {FUNDING[source]?.label ?? source}
-  </Badge>
-);
+const FUNDING_SOURCES: AiFundingSource[] = [
+  "byok",
+  "platform_metered",
+  "platform_limited",
+  "platform_free",
+];
+/** A funding source's name and what it means, or null for one this build doesn't know. */
+const useFunding = () => {
+  const t = useTranslations("console.ai.funding");
+  return (source: AiFundingSource) =>
+    FUNDING_SOURCES.includes(source)
+      ? { label: t(`${source}.label`), detail: t(`${source}.detail`) }
+      : null;
+};
+const FundingBadge = ({ source }: { source: AiFundingSource }) => {
+  const funding = useFunding();
+  return (
+    <Badge variant={source === "platform_limited" ? "outline" : "success"}>
+      {funding(source)?.label ?? source}
+    </Badge>
+  );
+};
 
 /* ---------------------------------- usage --------------------------------- */
 
 const UsageSection = ({ usage }: { usage: AiUsage }) => {
-  const funding = FUNDING[usage.fundingSource];
+  const t = useTranslations("console.ai.usage");
+  const funding = useFunding()(usage.fundingSource);
 
   return (
     <section className="border-hairline bg-card rounded-xs border p-4">
-      <h2 className="font-heading text-ink text-lg">Usage</h2>
+      <h2 className="font-heading text-ink text-lg">{t("title")}</h2>
       <p className="text-muted-foreground mt-1 max-w-prose text-sm">
         <span className="text-ink font-medium">{funding?.label ?? usage.fundingSource}.</span>{" "}
         {funding?.detail}
       </p>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <Meter label="Today" used={usage.tokensUsed} limit={usage.dailyLimit} />
-        <Meter label="This month" used={usage.tokensUsedThisMonth} limit={usage.monthlyLimit} />
+        <Meter label={t("today")} used={usage.tokensUsed} limit={usage.dailyLimit} />
+        <Meter label={t("month")} used={usage.tokensUsedThisMonth} limit={usage.monthlyLimit} />
       </div>
     </section>
   );
 };
-
-const tokens = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
 
 /**
  * Tokens against a limit. No limit (your own key) shows the count alone —
  * a bar against nothing would suggest a ceiling that doesn't exist.
  */
 const Meter = ({ label, used, limit }: { label: string; used: number; limit: number | null }) => {
+  const t = useTranslations("console.ai.usage");
+  const format = useFormatter();
+  const tokens = (n: number) => format.number(n, { notation: "compact", maximumFractionDigits: 1 });
   const share = limit ? Math.min(1, used / limit) : 0;
   const near = limit !== null && share >= 0.8;
 
@@ -184,18 +186,18 @@ const Meter = ({ label, used, limit }: { label: string; used: number; limit: num
       <div className="flex items-baseline justify-between gap-2 text-sm">
         <span className="text-muted-foreground">{label}</span>
         <span className="mono-data text-ink">
-          {tokens.format(used)}
-          {limit !== null && (
-            <span className="text-muted-foreground"> / {tokens.format(limit)} tokens</span>
-          )}
-          {limit === null && <span className="text-muted-foreground"> tokens · no limit</span>}
+          {tokens(used)}
+          <span className="text-muted-foreground">
+            {" "}
+            {limit !== null ? t("ofLimit", { limit: tokens(limit) }) : t("noLimit")}
+          </span>
         </span>
       </div>
       {limit !== null && (
         <div
           className="bg-muted mt-2 h-1.5 overflow-hidden rounded-full"
           role="meter"
-          aria-label={`${label} usage`}
+          aria-label={t("meter", { label })}
           aria-valuemin={0}
           aria-valuemax={limit}
           aria-valuenow={used}
@@ -208,9 +210,7 @@ const Meter = ({ label, used, limit }: { label: string; used: number; limit: num
       )}
       {near && (
         <p className="text-muted-foreground mt-1 text-xs">
-          {share >= 1
-            ? "Limit reached — AI calls are refused until it resets."
-            : "Nearing the limit."}
+          {share >= 1 ? t("reached") : t("near")}
         </p>
       )}
     </div>
@@ -228,6 +228,7 @@ const MeteringSection = ({
   hasKey: boolean;
   canManage: boolean;
 }) => {
+  const t = useTranslations("console.ai.metering");
   const setMetering = useSetAiMetering();
 
   return (
@@ -236,23 +237,16 @@ const MeteringSection = ({
         <div className="min-w-0">
           <h2 className="font-heading text-ink flex items-center gap-2 text-lg">
             <Sparkles className="size-4" />
-            Metered AI
+            {t("title")}
           </h2>
-          <p className="text-muted-foreground mt-1 max-w-prose text-sm">
-            Unlock every AI feature on Datarango&apos;s keys and pay for what you use. Usage is
-            priced per token for each model and added to your next invoice, alongside your seats.
-            Turning it off stops new charges; usage so far is still billed.
-          </p>
+          <p className="text-muted-foreground mt-1 max-w-prose text-sm">{t("body")}</p>
           {hasKey && (
-            <p className="text-muted-foreground mt-2 max-w-prose text-sm">
-              Your own key is used first. Metered calls only happen if it stops working or is
-              removed.
-            </p>
+            <p className="text-muted-foreground mt-2 max-w-prose text-sm">{t("keyFirst")}</p>
           )}
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Label htmlFor="metered" className="text-sm">
-            {optIn ? "On" : "Off"}
+            {optIn ? t("on") : t("off")}
           </Label>
           <Switch
             id="metered"
@@ -264,7 +258,7 @@ const MeteringSection = ({
       </div>
       {!canManage && (
         <p className="text-muted-foreground mt-3 text-xs">
-          Changing this needs <span className="mono-data">org.billing.manage</span>.
+          {t.rich("needs", { p: () => <span className="mono-data">org.billing.manage</span> })}
         </p>
       )}
     </section>
@@ -274,6 +268,7 @@ const MeteringSection = ({
 /* ---------------------------------- keys ---------------------------------- */
 
 const KeysSection = ({ credentials }: { credentials: AiCredential[] }) => {
+  const t = useTranslations("console.ai.keys");
   const [editing, setEditing] = useState<AiProvider | null>(null);
   const byProvider = new Map(credentials.map((c) => [c.provider, c]));
 
@@ -281,13 +276,9 @@ const KeysSection = ({ credentials }: { credentials: AiCredential[] }) => {
     <section className="border-hairline bg-card rounded-xs border p-4">
       <h2 className="font-heading text-ink flex items-center gap-2 text-lg">
         <KeyRound className="size-4" />
-        Your provider keys
+        {t("title")}
       </h2>
-      <p className="text-muted-foreground mt-1 max-w-prose text-sm">
-        Bring your own key and your organization&apos;s AI runs on your provider account, at your
-        provider&apos;s prices, with no limits from us. Each key is checked with the provider before
-        it&apos;s saved, stored encrypted, and never shown again.
-      </p>
+      <p className="text-muted-foreground mt-1 max-w-prose text-sm">{t("body")}</p>
 
       <ul className="mt-4 space-y-3">
         {AI_PROVIDERS.map(({ id, label }) => (
@@ -321,6 +312,8 @@ const ProviderRow = ({
   onEdit: () => void;
   onDone: () => void;
 }) => {
+  const t = useTranslations("console.ai.keys");
+  const formatDate = useFormatDate();
   const remove = useDeleteAiCredential();
 
   return (
@@ -333,21 +326,25 @@ const ProviderRow = ({
             {credential.status === "valid" ? (
               <Badge variant="success">
                 <CheckCircle2 className="size-3" />
-                Verified{credential.validatedAt ? ` ${formatDate(credential.validatedAt)}` : ""}
+                {credential.validatedAt
+                  ? t("verifiedOn", { date: formatDate(credential.validatedAt) })
+                  : t("verified")}
               </Badge>
             ) : (
               <Badge variant="outline">
                 <AlertTriangle className="size-3" />
-                {credential.status}
+                {t.has(`status.${credential.status}` as "status.invalid")
+                  ? t(`status.${credential.status}` as "status.invalid")
+                  : credential.status}
               </Badge>
             )}
           </>
         ) : (
-          <span className="text-muted-foreground text-xs">Not set</span>
+          <span className="text-muted-foreground text-xs">{t("notSet")}</span>
         )}
         {!editing && (
           <Button size="sm" variant="outline" onClick={onEdit}>
-            {credential ? "Replace" : "Add key"}
+            {credential ? t("replace") : t("add")}
           </Button>
         )}
         {credential && !editing && (
@@ -356,7 +353,7 @@ const ProviderRow = ({
             variant="ghost"
             disabled={remove.isPending}
             onClick={() => remove.mutate({ provider })}
-            aria-label={`Remove ${label} key`}
+            aria-label={t("remove", { provider: label })}
           >
             <Trash2 className="size-3.5" />
           </Button>
@@ -389,6 +386,8 @@ const KeyForm = ({
   credential: AiCredential | undefined;
   onDone: () => void;
 }) => {
+  const t = useTranslations("console.ai.form");
+  const tc = useTranslations("console.common");
   const put = usePutAiCredential();
   const azure = provider === "azure_openai";
 
@@ -421,63 +420,60 @@ const KeyForm = ({
     <div className="bg-muted/40 mt-3 space-y-3 rounded-xs p-3">
       <div className="grid gap-3 md:grid-cols-2">
         <div className="md:col-span-2">
-          <Label htmlFor={`${provider}-key`}>API key</Label>
+          <Label htmlFor={`${provider}-key`}>{t("apiKey")}</Label>
           <Input
             id={`${provider}-key`}
             type="password"
             autoComplete="off"
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
-            placeholder={credential ? "Paste the new key" : "Paste your key"}
+            placeholder={credential ? t("pasteNew") : t("paste")}
           />
         </div>
         {azure && (
           <div className="md:col-span-2">
-            <Label htmlFor={`${provider}-endpoint`}>Resource endpoint</Label>
+            <Label htmlFor={`${provider}-endpoint`}>{t("endpoint")}</Label>
             <Input
               id={`${provider}-endpoint`}
               value={endpoint}
               onChange={(e) => setEndpoint(e.target.value)}
-              placeholder="https://<resource>.openai.azure.com"
+              placeholder={AZURE_ENDPOINT_EXAMPLE}
             />
           </div>
         )}
         <div>
           <Label htmlFor={`${provider}-standard`}>
-            {azure ? "Standard deployment" : "Standard model (optional)"}
+            {azure ? t("standardDeployment") : t("standardModel")}
           </Label>
           <Input
             id={`${provider}-standard`}
             value={standard}
             onChange={(e) => setStandard(e.target.value)}
-            placeholder={azure ? "Required" : "Our default"}
+            placeholder={azure ? t("required") : t("ourDefault")}
           />
         </div>
         <div>
           <Label htmlFor={`${provider}-light`}>
-            {azure ? "Light deployment (optional)" : "Light model (optional)"}
+            {azure ? t("lightDeployment") : t("lightModel")}
           </Label>
           <Input
             id={`${provider}-light`}
             value={light}
             onChange={(e) => setLight(e.target.value)}
-            placeholder="Our default"
+            placeholder={t("ourDefault")}
           />
         </div>
       </div>
-      <p className="text-muted-foreground text-xs">
-        Standard is used for quiz generation, grading help and the org copilot; light for the
-        learner helper and analytics.
-      </p>
+      <p className="text-muted-foreground text-xs">{t("tiers")}</p>
 
       {put.error && <p className="text-error text-xs">{put.error.message}</p>}
 
       <div className="flex flex-wrap gap-2">
         <Button size="sm" disabled={!canSave || put.isPending} onClick={save}>
-          {put.isPending ? "Checking with the provider…" : "Verify and save"}
+          {put.isPending ? t("checking") : t("save")}
         </Button>
         <Button size="sm" variant="ghost" disabled={put.isPending} onClick={onDone}>
-          Cancel
+          {tc("cancel")}
         </Button>
       </div>
     </div>
@@ -493,6 +489,7 @@ const PreferredSection = ({
   preferred: AiProvider | null;
   credentials: AiCredential[];
 }) => {
+  const t = useTranslations("console.ai.preferred");
   const set = useSetPreferredAiProvider();
   const usable = credentials.filter((c) => c.status === "valid");
 
@@ -503,26 +500,25 @@ const PreferredSection = ({
 
   return (
     <section className="border-hairline bg-card rounded-xs border p-4">
-      <h2 className="font-heading text-ink text-lg">Preferred provider</h2>
-      <p className="text-muted-foreground mt-1 max-w-prose text-sm">
-        With keys for more than one provider, choose which one calls use. Automatic picks one of
-        your verified keys.
-      </p>
+      <h2 className="font-heading text-ink text-lg">{t("title")}</h2>
+      <p className="text-muted-foreground mt-1 max-w-prose text-sm">{t("body")}</p>
       <select
-        aria-label="Preferred provider"
+        aria-label={t("title")}
         className="border-hairline bg-card focus-visible:ring-ring mt-3 h-9 w-full max-w-xs rounded-xs border px-3 text-sm focus-visible:ring-1 focus-visible:outline-none"
         value={preferred ?? ""}
         disabled={set.isPending}
         onChange={(e) => set.mutate({ provider: (e.target.value || null) as AiProvider | null })}
       >
-        <option value="">Automatic</option>
+        <option value="">{t("automatic")}</option>
         {usable.map((c) => (
           <option key={c.provider} value={c.provider}>
             {providerLabel(c.provider)}
           </option>
         ))}
         {preferred && !usable.some((c) => c.provider === preferred) && (
-          <option value={preferred}>{providerLabel(preferred)} (no verified key)</option>
+          <option value={preferred}>
+            {t("unverified", { provider: providerLabel(preferred) })}
+          </option>
         )}
       </select>
     </section>

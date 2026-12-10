@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { CheckCircle2, CreditCard } from "lucide-react";
 import { useState } from "react";
 
@@ -14,10 +15,10 @@ import {
   DialogHeader,
   DialogTitle,
   toast,
+  useFormatMoney,
 } from "@datarango/ui";
 
 import { Permission } from "@/components/console-ui";
-import { formatMoney } from "@/hooks/billing";
 import {
   useBuyCourseForOrg,
   useCatalogueCoursePrice,
@@ -31,6 +32,8 @@ import {
  * server decides at assignment either way.
  */
 export const OrgCoursePurchase = ({ courseId, title }: { courseId: string; title: string }) => {
+  const t = useTranslations("console.coursePurchase");
+  const formatMoney = useFormatMoney();
   const canView = usePermission("org.billing.view");
   const canBuy = usePermission("org.billing.manage");
   const { data: priceData } = useCatalogueCoursePrice(courseId);
@@ -52,37 +55,31 @@ export const OrgCoursePurchase = ({ courseId, title }: { courseId: string; title
       {owned ? (
         <>
           <CheckCircle2 className="text-success size-5 shrink-0" />
-          <p className="text-ink text-sm">Your organization owns this course.</p>
+          <p className="text-ink text-sm">{t("owned")}</p>
         </>
       ) : (
         <>
           <CreditCard className="text-muted-foreground size-5 shrink-0" />
           <div className="min-w-0 flex-1 text-sm">
-            <p className="text-ink font-medium">Paid course · {amount}</p>
-            <p className="text-muted-foreground">
-              Covered if your plan includes the catalogue. Otherwise, buy it once for your
-              organization and assign it to anyone.
-            </p>
+            <p className="text-ink font-medium">{t("paid", { amount })}</p>
+            <p className="text-muted-foreground">{t("paidHint")}</p>
           </div>
           {canBuy ? (
-            <Button onClick={() => setOpen(true)}>Buy for {amount}</Button>
+            <Button onClick={() => setOpen(true)}>{t("buyFor", { amount })}</Button>
           ) : (
             <p className="text-muted-foreground text-xs">
-              Buying needs <Permission name="org.billing.manage" />.
+              {t.rich("needs", { p: () => <Permission name="org.billing.manage" /> })}
             </p>
           )}
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Buy {title} for your organization?</DialogTitle>
-                <DialogDescription>
-                  {amount} is charged to your organization&apos;s billing. Afterwards you can assign
-                  the course to any member.
-                </DialogDescription>
+                <DialogTitle>{t("confirmTitle", { title })}</DialogTitle>
+                <DialogDescription>{t("confirmBody", { amount })}</DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <DialogClose asChild>
-                  <Button variant="outline">Cancel</Button>
+                  <Button variant="outline">{t("cancel")}</Button>
                 </DialogClose>
                 <Button
                   disabled={buy.isPending || redirecting}
@@ -96,7 +93,7 @@ export const OrgCoursePurchase = ({ courseId, title }: { courseId: string; title
                             window.location.assign(result.checkoutUrl);
                             return;
                           }
-                          toast.success("Course bought. You can assign it to members now.");
+                          toast.success(t("bought"));
                           setOpen(false);
                         },
                       },
@@ -104,10 +101,10 @@ export const OrgCoursePurchase = ({ courseId, title }: { courseId: string; title
                   }
                 >
                   {redirecting
-                    ? "Opening the payment page…"
+                    ? t("redirecting")
                     : buy.isPending
-                      ? "Paying…"
-                      : `Pay ${amount}`}
+                      ? t("paying")
+                      : t("pay", { amount })}
                 </Button>
               </DialogFooter>
             </DialogContent>
