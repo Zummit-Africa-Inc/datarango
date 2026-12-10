@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 import { FacebookIcon, InstagramIcon, TwitterIcon, YouTubeIcon } from "@datarango/ui";
@@ -5,41 +6,41 @@ import { Logo } from "@datarango/ui";
 
 const COLUMNS = [
   {
-    heading: "Product",
+    heading: "product",
     links: [
-      { href: "/courses", label: "Courses" },
-      { href: "/quizzes", label: "Quizzes" },
-      { href: "/datasets", label: "Datasets" },
-      { href: "/competitions", label: "Competitions" },
-      { href: "/pricing", label: "Pricing" },
+      { href: "/courses", key: "courses" },
+      { href: "/quizzes", key: "quizzes" },
+      { href: "/datasets", key: "datasets" },
+      { href: "/competitions", key: "competitions" },
+      { href: "/pricing", key: "pricing" },
     ],
   },
   {
-    heading: "For organizations",
+    heading: "organizations",
     links: [
-      { href: "/for-teams", label: "Teams & schools" },
-      { href: "/for-creators", label: "For creators" },
-      { href: "/contact", label: "Book a demo" },
-      { href: "/signup?intent=org", label: "Create an organization" },
+      { href: "/for-teams", key: "teams" },
+      { href: "/for-creators", key: "creators" },
+      { href: "/contact", key: "demo" },
+      { href: "/signup?intent=org", key: "createOrg" },
     ],
   },
   {
-    heading: "Company",
+    heading: "company",
     links: [
-      { href: "/about", label: "About" },
-      { href: "/blog", label: "Blog" },
-      { href: "/careers", label: "Careers" },
-      { href: "/contact", label: "Contact" },
+      { href: "/about", key: "about" },
+      { href: "/blog", key: "blog" },
+      { href: "/careers", key: "careers" },
+      { href: "/contact", key: "contact" },
     ],
   },
   {
-    heading: "Legal",
+    heading: "legal",
     links: [
-      { href: "/privacy-policy", label: "Privacy policy" },
-      { href: "/terms-of-use", label: "Terms of use" },
+      { href: "/privacy-policy", key: "privacy" },
+      { href: "/terms-of-use", key: "terms" },
     ],
   },
-];
+] as const;
 
 const ROWS = [
   {
@@ -65,53 +66,55 @@ const ROWS = [
 ];
 
 /** The ink footer — the closing dark band of every marketing page. */
-export const MarketingFooter = () => (
-  <footer className="bg-band text-on-band">
-    <div className="container mx-auto grid gap-12 px-4 py-16 lg:grid-cols-6 lg:px-8">
-      <div className="space-y-16 lg:col-span-2">
-        <div>
-          <Logo onInk />
-          <p className="text-on-band-muted mt-4 max-w-xs text-sm leading-relaxed">
-            Learn data analytics, AI and ML by doing — courses, notebooks, datasets and competitions
-            in one place.
-          </p>
-        </div>
-        <div className="flex items-center gap-x-4">
-          {ROWS.map((row) => (
-            <Link
-              className="text-on-band hover:text-primary-400 link before:bg-primary-400 text-sm font-light"
-              href={row.href}
-              key={row.label}
-              target="_blank"
-            >
-              {row.label}
-            </Link>
-          ))}
-        </div>
-      </div>
-      {COLUMNS.map((column) => (
-        <div key={column.heading}>
-          <p className="text-on-band text-sm font-medium">{column.heading}</p>
-          <ul className="mt-4 space-y-2.5">
-            {column.links.map((link) => (
-              <li key={link.label}>
-                <Link
-                  className="text-on-band-muted link before:bg-on-band-muted hover:text-on-band text-sm transition-colors"
-                  href={link.href}
-                >
-                  {link.label}
-                </Link>
-              </li>
+export const MarketingFooter = () => {
+  const t = useTranslations("footer");
+  return (
+    <footer className="bg-band text-on-band">
+      <div className="container mx-auto grid gap-12 px-4 py-16 lg:grid-cols-6 lg:px-8">
+        <div className="space-y-16 lg:col-span-2">
+          <div>
+            <Logo onInk />
+            <p className="text-on-band-muted mt-4 max-w-xs text-sm leading-relaxed">
+              {t("tagline")}
+            </p>
+          </div>
+          <div className="flex items-center gap-x-4">
+            {ROWS.map((row) => (
+              <Link
+                className="text-on-band hover:text-primary-400 link before:bg-primary-400 text-sm font-light"
+                href={row.href}
+                key={row.label}
+                target="_blank"
+              >
+                {row.label}
+              </Link>
             ))}
-          </ul>
+          </div>
         </div>
-      ))}
-    </div>
-    <div className="border-t border-white/5">
-      <div className="text-on-band-muted container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs lg:px-8">
-        <span>© {new Date().getFullYear()} Datarango. All rights reserved.</span>
-        <span>Made for builders, everywhere.</span>
+        {COLUMNS.map((column) => (
+          <div key={column.heading}>
+            <p className="text-on-band text-sm font-medium">{t(`headings.${column.heading}`)}</p>
+            <ul className="mt-4 space-y-2.5">
+              {column.links.map((link) => (
+                <li key={link.key}>
+                  <Link
+                    className="text-on-band-muted link before:bg-on-band-muted hover:text-on-band text-sm transition-colors"
+                    href={link.href}
+                  >
+                    {t(`links.${link.key}`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </div>
-  </footer>
-);
+      <div className="border-t border-white/5">
+        <div className="text-on-band-muted container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs lg:px-8">
+          <span>{t("copyright", { year: new Date().getFullYear() })}</span>
+          <span>{t("madeFor")}</span>
+        </div>
+      </div>
+    </footer>
+  );
+};

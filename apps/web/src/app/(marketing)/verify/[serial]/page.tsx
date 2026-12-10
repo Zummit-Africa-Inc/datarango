@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { BadgeCheck, ShieldAlert } from "lucide-react";
 
@@ -56,15 +57,21 @@ export const generateMetadata = async ({
 }): Promise<Metadata> => {
   const { serial } = await params;
   const certificate = await verify(serial);
+  const t = await getTranslations("verify");
+  const format = await getFormatter();
 
   return certificate
     ? {
-        title: `${certificate.courseTitle} — verified certificate`,
-        description: `Datarango certificate ${certificate.serial} for ${certificate.courseTitle}, issued ${new Date(certificate.issuedAt).toLocaleDateString()}.`,
+        title: t("metaTitle", { course: certificate.courseTitle }),
+        description: t("metaDescription", {
+          serial: certificate.serial,
+          course: certificate.courseTitle,
+          date: format.dateTime(new Date(certificate.issuedAt), { dateStyle: "medium" }),
+        }),
       }
     : {
-        title: "Certificate not found",
-        description: "This Datarango certificate serial could not be verified.",
+        title: t("notFoundTitle"),
+        description: t("notFoundDescription"),
         // Nothing to index on a dead serial.
         robots: { index: false },
       };
@@ -77,6 +84,8 @@ export default async function VerifyCertificatePage({
 }) {
   const { serial } = await params;
   const certificate = await verify(serial);
+  const t = await getTranslations("verify");
+  const format = await getFormatter();
 
   return (
     <main className="container mx-auto px-4 py-24 lg:px-8">
@@ -85,18 +94,15 @@ export default async function VerifyCertificatePage({
           <div className="border-border bg-card rounded-2xl border p-8 text-center">
             <BadgeCheck className="mx-auto size-12 text-emerald-600" strokeWidth={1.5} />
             <p className="mt-4 text-sm font-semibold tracking-widest text-emerald-700 uppercase">
-              Verified certificate
+              {t("verified")}
             </p>
 
             <h1 className="font-display text-foreground mt-3 text-3xl font-semibold tracking-tight">
               {certificate.courseTitle}
             </h1>
             <p className="text-foreground-muted mt-3 text-sm">
-              Issued{" "}
-              {new Date(certificate.issuedAt).toLocaleDateString(undefined, {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
+              {t("issued", {
+                date: format.dateTime(new Date(certificate.issuedAt), { dateStyle: "long" }),
               })}
             </p>
 
@@ -104,25 +110,23 @@ export default async function VerifyCertificatePage({
               {certificate.serial}
             </p>
 
-            <p className="text-foreground-muted mt-6 text-sm leading-relaxed">
-              This certificate was issued by Datarango on completion of every lesson and
-              end-of-module exercise in the course.
-            </p>
+            <p className="text-foreground-muted mt-6 text-sm leading-relaxed">{t("explainer")}</p>
           </div>
         ) : (
           <div className="border-border bg-card rounded-2xl border p-8 text-center">
             <ShieldAlert className="text-foreground-muted mx-auto size-12" strokeWidth={1.5} />
             <h1 className="font-display text-foreground mt-4 text-2xl font-semibold tracking-tight">
-              We couldn&apos;t verify that serial
+              {t("failedTitle")}
             </h1>
             <p className="text-foreground-muted mt-3 text-sm leading-relaxed">
-              No Datarango certificate matches <span className="font-mono break-all">{serial}</span>
-              . Check for a typo — serials look like{" "}
-              <span className="font-mono">DR-XXXX-XXXX-XXXX</span> and never contain the letters I,
-              L, O or U.
+              {t.rich("failedBody", {
+                serial,
+                pattern: "DR-XXXX-XXXX-XXXX",
+                code: (chunks) => <span className="font-mono break-all">{chunks}</span>,
+              })}
             </p>
             <Button asChild className="mt-6" variant="outline">
-              <Link href="/">Back to Datarango</Link>
+              <Link href="/">{t("back")}</Link>
             </Button>
           </div>
         )}

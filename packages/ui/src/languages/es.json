@@ -1047,5 +1047,873 @@
         "other": "Un moderador moderó {what}"
       }
     }
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "updated": "Última actualización: {date}"
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "description": "Cómo Datarango recopila, usa y protege tu información personal.",
+    "intro": "Esta política describe qué recopila Datarango, por qué y qué opciones tienes. En resumen: recopilamos lo que el producto necesita para funcionar, nunca lo vendemos y tu historial de aprendizaje te pertenece.",
+    "sections": {
+      "s1": {
+        "heading": "Información que recopilamos",
+        "p1": "Información de la cuenta: tu nombre, correo electrónico y contraseña al registrarte y, de forma opcional, un número de teléfono y datos del perfil. Si inicias sesión con Google o GitHub, recibimos el nombre y el correo que esos proveedores comparten.",
+        "p2": "Actividad de aprendizaje: cursos en los que te inscribes, progreso en las lecciones, intentos y puntuaciones en cuestionarios, notebooks que creas, envíos a competiciones y tokens ganados o canjeados. Es el núcleo del servicio: así funcionan el progreso, los certificados y las recompensas.",
+        "p3": "Datos de la organización: si te unes a una organización (una empresa o un centro educativo), sus administradores pueden ver tu pertenencia, tu rol y tu progreso en los cursos que te asignaron. Nunca pueden abrir tus notebooks personales ni ver la actividad de tu contexto personal.",
+        "p4": "Información de pago: los pagos los procesan nuestros proveedores de pago. Guardamos el registro de tus transacciones, pero nunca los datos completos de tu tarjeta."
+      },
+      "s2": {
+        "heading": "Cómo usamos tu información",
+        "p1": "Para operar la plataforma: ofrecer cursos, ejecutar notebooks, puntuar competiciones, emitir certificados, abonar tokens de recompensa y generar los informes de progreso en los que confían las organizaciones.",
+        "p2": "Para comunicarnos contigo: correos transaccionales (verificación, restablecimiento de contraseña, resultados de calificación, facturas) y, con tu consentimiento, novedades del producto. Puedes cambiar tus preferencias de notificación en cualquier momento en la configuración.",
+        "p3": "Para mantener la plataforma segura: detectar abusos, aplicar cuotas y reglas del entorno aislado y proteger los datos de otros usuarios."
+      },
+      "s3": {
+        "heading": "Lo que nunca hacemos",
+        "p1": "No vendemos tu información personal. No la compartimos con terceros para su marketing. El código y el contenido de los notebooks de los estudiantes nunca se usan para nada más que ejecutar y calificar tu trabajo."
+      },
+      "s4": {
+        "heading": "Conservación y eliminación de datos",
+        "p1": "Puedes solicitar la eliminación de tu cuenta en cualquier momento desde la configuración o contactando con soporte. La eliminación anonimiza tu información personal y conserva los registros agregados que la plataforma debe mantener coherentes (por ejemplo, libros contables y resultados de competiciones), que se guardan sin ningún vínculo con tu identidad."
+      },
+      "s5": {
+        "heading": "Seguridad",
+        "p1": "Los datos se cifran en tránsito y en reposo. El acceso a los sistemas de producción está restringido, registrado y auditado. El código de los estudiantes se ejecuta en entornos aislados que no pueden acceder a los datos de otros usuarios."
+      },
+      "s6": {
+        "heading": "Tus derechos",
+        "p1": "De acuerdo con la Ley de Protección de Datos de Nigeria (NDPA) y, cuando corresponda, el RGPD, puedes solicitar el acceso, la rectificación o la eliminación de tu información personal, y oponerte a ciertos tratamientos o limitarlos. Escribe a privacy@datarango.com para ejercer estos derechos."
+      },
+      "s7": {
+        "heading": "Contacto",
+        "p1": "Preguntas sobre esta política o tus datos: privacy@datarango.com. Actualizaremos esta política a medida que evolucione el producto e indicaremos arriba la fecha de la última revisión."
+      }
+    }
+  },
+  "terms": {
+    "title": "Términos de uso",
+    "description": "Los términos que rigen tu uso de Datarango.",
+    "intro": "Estos términos rigen tu uso de Datarango: la plataforma de aprendizaje, los notebooks, las competiciones, la billetera y la consola de organización. Al crear una cuenta los aceptas.",
+    "sections": {
+      "s1": {
+        "heading": "Tu cuenta",
+        "p1": "Debes proporcionar información veraz al crear una cuenta y mantener seguras tus credenciales. Eres responsable de la actividad de tu cuenta. Una persona, una cuenta: las cuentas creadas para acumular tokens de recompensa se cerrarán."
+      },
+      "s2": {
+        "heading": "Uso aceptable",
+        "p1": "Los notebooks ejecutan código real y te damos libertad real, dentro de unos límites. No puedes usar los recursos de cómputo para nada que no sea aprender y competir (nada de minería, de atacar otros sistemas ni de intentar salir del entorno aislado), no puedes extraer ni redistribuir contenido de la plataforma y no puedes interferir en el trabajo de otros usuarios."
+      },
+      "s3": {
+        "heading": "Cursos, compras y tokens",
+        "p1": "Al contenido premium se accede mediante una suscripción individual, la compra puntual de un curso concreto o el canje de tokens. Una compra puntual otorga una licencia personal e intransferible sobre ese curso, en la versión comprada, y se mantiene aunque venza cualquier suscripción. El acceso por suscripción dura mientras la suscripción esté activa.",
+        "p2": "Los tokens son una recompensa interna de la plataforma sin valor monetario; se ganan con la actividad de aprendizaje y se canjean por cursos y ventajas, pero no se pueden transferir entre usuarios ni cambiar por dinero. Las reglas de recompensa incluyen límites contra abusos, y podemos revertir los créditos obtenidos de forma abusiva.",
+        "p3": "Los cursos en los que estás inscrito a través de una organización siguen disponibles aunque venza la cuenta de esa organización."
+      },
+      "s4": {
+        "heading": "Competiciones",
+        "p1": "Cada competición establece sus propias reglas: límites de envíos, normas de equipo y uso de datos. Incumplirlas (compartir soluciones en privado, usar varias cuentas, sondear el conjunto de prueba) supone la retirada de la clasificación y puede suponer el cierre de la cuenta."
+      },
+      "s5": {
+        "heading": "Tu contenido",
+        "p1": "Conservas la propiedad del código, los notebooks y los conjuntos de datos que subes. Concedes a Datarango la licencia necesaria para almacenarlos, ejecutarlos, calificarlos y mostrarlos como parte del servicio. Los conjuntos de datos que publicas de forma pública se comparten con la licencia que elijas al publicarlos."
+      },
+      "s6": {
+        "heading": "Creadores",
+        "p1": "Los creadores que publican cursos, cuestionarios o ejercicios garantizan que tienen los derechos sobre su contenido y conceden a Datarango la licencia para distribuirlo a los estudiantes inscritos. Las condiciones de pago y reparto de ingresos de los creadores figuran en el Acuerdo de Creador, aparte."
+      },
+      "s7": {
+        "heading": "Organizaciones",
+        "p1": "Las suscripciones de organización se cobran por puesto con licencia en cada ciclo de facturación. Cada membresía activa ocupa un puesto; los miembros añadidos a mitad de ciclo se cobran de forma proporcional, los puestos liberados al quitar a un miembro quedan disponibles de inmediato, y las reducciones del número de puestos se aplican en la siguiente renovación. Los propietarios de la organización son responsables de estos cargos.",
+        "p2": "Las facturas vencidas provocan la suspensión de las funciones de la organización tras el periodo de reclamación; nunca se revoca el acceso personal de los miembros a los cursos en los que ya están inscritos."
+      },
+      "s8": {
+        "heading": "Exenciones y responsabilidad",
+        "p1": "El servicio se ofrece tal cual. Trabajamos mucho en su disponibilidad, pero no garantizamos un acceso ininterrumpido: las sesiones de notebook, en particular, tienen límites de inactividad y de duración, y el estado no guardado fuera de tu almacenamiento persistente puede perderse. En la medida máxima permitida por la ley, la responsabilidad de Datarango se limita a las cantidades que nos pagaste en los doce meses anteriores a una reclamación."
+      },
+      "s9": {
+        "heading": "Cambios y terminación",
+        "p1": "Podemos actualizar estos términos a medida que evolucione el producto; los cambios importantes se anunciarán con antelación. Puedes cerrar tu cuenta en cualquier momento. Podemos suspender las cuentas que incumplan estos términos, con aviso previo cuando sea posible.",
+        "p2": "Preguntas sobre estos términos: legal@datarango.com."
+      }
+    }
+  },
+  "home": {
+    "proof": {
+      "notebooks": "Notebooks en vivo en el navegador",
+      "graded": "Ejercicios calificados en cada módulo",
+      "competitions": "Competiciones con datos reales",
+      "tokens": "Tokens por aprender, para gastar en cursos"
+    },
+    "overlay": {
+      "ready": "listo",
+      "exerciseHeading": "Módulo 3 · ejercicio calificado",
+      "check1": "Carga el conjunto de datos",
+      "check2": "Maneja los valores faltantes",
+      "check3": "Supera la referencia",
+      "passed": "Aprobado: módulo desbloqueado",
+      "leaderboard": "Clasificación",
+      "you": "Tú",
+      "streak": "Racha de {days} días",
+      "quizPassed": "Cuestionario aprobado: tokens añadidos a tu billetera.",
+      "spend": "Gástalos en cualquier curso con precio en tokens"
+    },
+    "propositions": {
+      "title": "Por qué los estudiantes eligen Datarango",
+      "lede": "Hecho para quienes aprenden haciendo: la práctica es el curso, todo lo demás la apoya.",
+      "doing": {
+        "eyebrow": "Aprender haciendo",
+        "title": "Cada lección termina en código real",
+        "body": "Las lecciones se abren directamente en un notebook de Jupyter en vivo con el conjunto de datos ya montado. Sin instalaciones ni configuración, y tu trabajo se guarda donde lo dejaste.",
+        "point1": "Python y pandas en el navegador",
+        "point2": "Conjuntos de datos alojados y versionados",
+        "point3": "Sesiones que se reanudan",
+        "cta": "Cómo funcionan los cursos"
+      },
+      "proof": {
+        "eyebrow": "Pruebas, no horas de video",
+        "title": "Habilidades que puedes demostrar, no solo decir",
+        "body": "Cada módulo termina con un ejercicio calificado que debes aprobar para avanzar. Termina un curso y obtén un certificado que cualquiera puede verificar en línea.",
+        "point1": "Calificado automáticamente en segundos",
+        "point2": "Certificados con página de verificación pública",
+        "point3": "Requisitos previos indicados desde el inicio",
+        "cta": "Ver qué se califica"
+      },
+      "real": {
+        "eyebrow": "Problemas reales",
+        "title": "Compite con datos que importan",
+        "body": "Evalúa tus modelos con datos reales frente a todos los demás, mira cómo se mueve la clasificación y aprende de lo que hacen distinto los primeros puestos.",
+        "point1": "Clasificaciones pública y privada",
+        "point2": "Premios para los primeros puestos",
+        "point3": "Competiciones privadas para tu organización",
+        "cta": "Ver competiciones"
+      },
+      "earn": {
+        "eyebrow": "Aprendizaje que recompensa",
+        "title": "Gana mientras aprendes",
+        "body": "Aprobar cuestionarios, mantener rachas y clasificarte en competiciones acredita tokens en tu billetera. Gástalos en cursos: un progreso que no se compra, y que no hace falta comprar.",
+        "point1": "Tokens por cuestionarios y rachas",
+        "point2": "Recompensas por puestos en competiciones",
+        "point3": "Sin tarjeta para empezar",
+        "cta": "Cómo funcionan los tokens"
+      }
+    },
+    "teams": {
+      "eyebrow": "Para equipos y escuelas",
+      "title": "Forma a un equipo en serio",
+      "body": "Incorpora a tu organización, asigna cursos y ve un progreso real. Tu gente conserva todo lo que gana, aunque se vaya.",
+      "point1": "Invita a personas una a una o por CSV, con roles",
+      "point2": "Asigna cursos a miembros o grupos",
+      "point3": "Sigue el progreso de cada miembro desde un solo panel",
+      "point4": "Una tarifa fija por puesto: asignar más cursos no cambia la factura",
+      "cta": "Datarango para equipos",
+      "demo": "Reservar una demostración"
+    },
+    "instructors": {
+      "title": "Aprende de profesionales",
+      "lede": "Personas que hacen este trabajo, enseñándolo.",
+      "courses": "{count, plural, one {# curso} other {# cursos}}"
+    },
+    "testimonials": "Lo que dicen los estudiantes",
+    "finalCta": {
+      "title": "Tu primer notebook está a un clic",
+      "body": "Regístrate gratis, abre un curso y ejecuta código real en minutos.",
+      "join": "Regístrate gratis",
+      "teams": "Para equipos y escuelas",
+      "certificate": "Certificado obtenido"
+    },
+    "hero": {
+      "pillCourses": "{count, plural, one {# curso para empezar hoy, registro gratuito} other {# cursos para empezar hoy, registro gratuito}}",
+      "pillFree": "Registro gratuito, sin tarjeta",
+      "headline": "Aprende datos<br></br>haciendo el trabajo.",
+      "subhead": "Cursos con ejercicios calificados en notebooks, conjuntos de datos alojados y competiciones en vivo. Una cuenta para ti, una consola para tu equipo.",
+      "cta": "Empieza a aprender gratis",
+      "teams": "Datarango para equipos"
+    },
+    "pricing": {
+      "title": "Empieza gratis, paga cuando te sirva",
+      "lede": "Gratis para personas, Pro para todo el catálogo, por puesto para equipos."
+    }
+  },
+  "photos": {
+    "campus": "Una estudiante sonriente con mochila y apuntes frente a un edificio universitario",
+    "laptop": "Una mujer con trenzas largas trabajando en una laptop junto a una ventana",
+    "analyst": "Una mujer con una tableta en un pasillo junto a una sala de servidores",
+    "professional": "Una mujer sonriente detrás de su laptop, rodeada de plantas",
+    "graduate": "Una graduada con toga y birrete sonriendo por encima del hombro",
+    "coding": "Un desarrollador con auriculares escribiendo código en un escritorio",
+    "studying": "Una mujer repasando apuntes en un escritorio con una laptop",
+    "earning": "Una mujer sonriente en su escritorio con una laptop y un cuaderno abierto",
+    "team": "Un equipo reunido alrededor de una mesa trabajando en planos",
+    "lecture": "Estudiantes conversando en sus pupitres en un aula magna",
+    "training": "Un equipo alrededor de una larga mesa de reuniones, cada uno con una laptop",
+    "colleagues": "Dos colegas mirando juntos una laptop",
+    "pair": "Dos amigos inclinados sobre la pantalla de una laptop",
+    "monitor": "Un hombre con auriculares al cuello trabajando frente a un monitor"
+  },
+  "marketingNav": {
+    "home": "Inicio de Datarango",
+    "main": "Principal",
+    "explore": {
+      "title": "Explorar",
+      "learn": "Aprender",
+      "practice": "Practicar",
+      "courses": {
+        "label": "Cursos",
+        "description": "Rutas estructuradas con ejercicios calificados en notebooks"
+      },
+      "quizzes": {
+        "label": "Cuestionarios",
+        "description": "Pruebas de diez minutos que te dan tokens"
+      },
+      "datasets": {
+        "label": "Conjuntos de datos",
+        "description": "Datos versionados que se montan en tu notebook"
+      },
+      "competitions": {
+        "label": "Competiciones",
+        "description": "Evalúa tus modelos frente a los de todos los demás"
+      }
+    },
+    "forTeams": "Para equipos",
+    "forCreators": "Para creadores",
+    "pricing": "Precios",
+    "newToData": "¿Nuevo en datos?",
+    "newToDataBody": "Empieza hoy con un curso gratis y tu primer notebook.",
+    "startFree": "Empieza gratis",
+    "certificatesChecked": "Todos los certificados se pueden verificar en línea",
+    "about": "Acerca de Datarango",
+    "logIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "closeMenu": "Cerrar menú",
+    "openMenu": "Abrir menú"
+  },
+  "footer": {
+    "tagline": "Aprende análisis de datos, IA y ML haciendo — cursos, notebooks, conjuntos de datos y competiciones en un solo lugar.",
+    "headings": {
+      "product": "Producto",
+      "organizations": "Para organizaciones",
+      "company": "Empresa",
+      "legal": "Legal"
+    },
+    "links": {
+      "courses": "Cursos",
+      "quizzes": "Cuestionarios",
+      "datasets": "Conjuntos de datos",
+      "competitions": "Competiciones",
+      "pricing": "Precios",
+      "teams": "Equipos y escuelas",
+      "creators": "Para creadores",
+      "demo": "Reservar una demostración",
+      "createOrg": "Crear una organización",
+      "about": "Acerca de",
+      "blog": "Blog",
+      "careers": "Empleo",
+      "contact": "Contacto",
+      "privacy": "Política de privacidad",
+      "terms": "Términos de uso"
+    },
+    "copyright": "© {year} Datarango. Todos los derechos reservados.",
+    "madeFor": "Hecho para quienes construyen, en todas partes."
+  },
+  "cookies": {
+    "open": "Abrir preferencias de cookies",
+    "title": "Preferencias de cookies",
+    "description": "Elige qué cookies opcionales quieres permitir.",
+    "essential": {
+      "label": "Esenciales",
+      "description": "Necesarias para que el sitio funcione de forma segura."
+    },
+    "functional": {
+      "label": "Funcionales",
+      "description": "Recuerdan preferencias y mejoran funciones."
+    },
+    "analytics": {
+      "label": "Analíticas",
+      "description": "Nos ayudan a entender cómo se usa el sitio."
+    },
+    "marketing": {
+      "label": "Marketing",
+      "description": "Se usan para mostrar marketing relevante."
+    },
+    "rejectAll": "Rechazar todo",
+    "acceptAll": "Aceptar todo",
+    "save": "Guardar"
+  },
+  "joinBand": {
+    "title": "Aprende haciendo, gratis",
+    "body": "Regístrate gratis, abre un curso y ejecuta código real en minutos.",
+    "join": "Regístrate gratis",
+    "teams": "Para equipos y escuelas",
+    "startFree": "Empieza gratis",
+    "member": "¿Ya eres miembro? Ábrelo"
+  },
+  "pricing": {
+    "plans": {
+      "individuals": {
+        "name": "Personas",
+        "price": "Gratis",
+        "period": "para empezar, sin tarjeta",
+        "description": "Quédate en el plan gratuito todo el tiempo que quieras. Cuando quieras el catálogo premium, elige la vía que te convenga: suscríbete, compra un curso o gasta los tokens que ganaste.",
+        "cta": "Empieza gratis",
+        "features": {
+          "f1": "Plan gratuito: cursos marcados como gratis, cuestionarios estándar, competiciones públicas",
+          "f2": "Notebooks de Jupyter en el navegador, con un cupo mensual de horas",
+          "f3": "Suscríbete para acceso ilimitado a todos los cursos premium",
+          "f4": "O compra un curso suelto, sin suscripción",
+          "f5": "O canjea tokens ganados en cuestionarios, rachas y competiciones",
+          "f6": "Certificados verificables al terminar"
+        }
+      },
+      "teams": {
+        "name": "Equipos y escuelas",
+        "price": "Por puesto",
+        "period": "por miembro, al mes",
+        "description": "Una suscripción, un puesto por miembro activo. Los miembros con puesto tienen todo el catálogo. Asignar cursos sirve para orientarlos, no para cobrarte.",
+        "cta": "Crear una organización",
+        "features": {
+          "f1": "Todo lo que tienen las personas, para cada miembro con puesto",
+          "f2": "Consola de organización: invitaciones, roles, asignaciones, informes de progreso",
+          "f3": "Competiciones privadas para tu organización",
+          "f4": "Añade personas a mitad de ciclo; los nuevos puestos se prorratean",
+          "f5": "Quita a alguien y su puesto se libera al instante",
+          "f6": "Los miembros conservan siempre sus certificados y su billetera"
+        }
+      },
+      "enterprise": {
+        "name": "Empresas e instituciones",
+        "price": "A medida",
+        "period": "hablemos",
+        "description": "¿Vas a implementar Datarango en una empresa, universidad o red de escuelas? Adaptamos el contrato a ti.",
+        "cta": "Reservar una demostración",
+        "features": {
+          "f1": "SSO de organización (Entra ID, Google Workspace) y política de MFA",
+          "f2": "Roles personalizados a partir del catálogo de permisos",
+          "f3": "Tarifa por puesto, ciclo de facturación y condiciones de pago negociados",
+          "f4": "Recompensas en tokens financiadas por la organización para tus miembros",
+          "f5": "Soporte e incorporación prioritarios"
+        }
+      }
+    },
+    "footnote": "El precio de cada curso lo fija su creador. Los tokens ganados en cuestionarios, rachas y competiciones se pueden canjear por cualquier curso con precio en tokens, tengas suscripción o no.",
+    "faqTitle": "Preguntas frecuentes",
+    "faqLede": "¿Tienes otra duda?",
+    "talkToUs": "Habla con nosotros.",
+    "faq": {
+      "q1": {
+        "question": "¿Qué es Datarango?",
+        "answer": "Datarango es una plataforma de aprendizaje de análisis de datos, IA y ML — cursos estructurados con ejercicios calificados, notebooks de Jupyter reales en el navegador, conjuntos de datos alojados y competiciones en vivo con clasificaciones."
+      },
+      "q2": {
+        "question": "¿Hay un plan gratuito?",
+        "answer": "Sí, y puedes quedarte en él indefinidamente. Incluye cursos marcados como gratis, cuestionarios estándar, competiciones públicas y un cupo mensual de horas de notebook. Los cursos premium requieren una de tres cosas: una suscripción, la compra única de ese curso o tokens ganados en la plataforma."
+      },
+      "q3": {
+        "question": "¿Me suscribo o compro solo un curso?",
+        "answer": "Suscríbete si piensas hacer varios cursos — desbloquea todo el catálogo premium por un precio mensual fijo. Compra un curso si buscas algo concreto; sigue siendo tuyo te suscribas o no. Los tokens son una tercera vía que no cuesta dinero: gánalos aprobando cuestionarios, manteniendo rachas y clasificándote en competiciones, y canjéalos por cursos con precio en tokens."
+      },
+      "q4": {
+        "question": "¿Cómo funcionan los tokens?",
+        "answer": "La actividad de aprendizaje — aprobar cuestionarios, mantener rachas, clasificarte en competiciones — acredita tokens en tu billetera, según tarifas fijadas por los creadores y la plataforma. Los tokens se canjean por cursos y ventajas dentro de Datarango; no son una criptomoneda y no se pueden cobrar en efectivo."
+      },
+      "q5": {
+        "question": "¿Cómo funciona la facturación para organizaciones?",
+        "answer": "Una suscripción mensual por puesto. Contratas un número de puestos y cada miembro activo ocupa uno. Los miembros con puesto tienen acceso ilimitado al catálogo, así que asignar un curso sirve para dirigir y seguir su aprendizaje — nunca aumenta la factura. Las personas añadidas a mitad de ciclo se prorratean; quitar a alguien libera su puesto de inmediato, y una reducción de puestos se aplica en la siguiente renovación."
+      },
+      "q6": {
+        "question": "¿Qué pasa si nuestra organización deja de pagar?",
+        "answer": "Las funciones de organización se congelan — nuevas asignaciones, invitaciones, paneles — pero los miembros conservan acceso personal a los cursos en los que ya estaban inscritos. Su historial, certificados y billetera siempre siguen siendo suyos, y reanudar la suscripción lo restaura todo intacto."
+      },
+      "q7": {
+        "question": "¿Necesito experiencia en programación?",
+        "answer": "No. Los cursos van desde principiante total hasta avanzado. Cada curso indica sus requisitos previos desde el inicio, y los ejercicios en notebook incluyen código de plantilla para que nunca empieces con un archivo en blanco."
+      },
+      "q8": {
+        "question": "¿Puedo obtener un certificado?",
+        "answer": "Completar un curso — todas las lecciones y cada ejercicio de fin de módulo — emite un certificado con una URL de verificación pública que puedes poner en tu CV o en LinkedIn."
+      },
+      "q9": {
+        "question": "¿Cómo enseño en Datarango?",
+        "answer": "Los creadores externos son bienvenidos. Creas cursos, cuestionarios y ejercicios en notebook en Datarango Studio, los envías a revisión y fijas tus precios y las recompensas en tokens de cada ejercicio."
+      }
+    },
+    "hero": {
+      "eyebrow": "Precios",
+      "lede": "Un plan gratuito que nunca caduca y, después, tú eliges: suscríbete a todo, compra un curso o gasta los tokens que ganaste. Las organizaciones pagan una tarifa mensual fija por puesto, y cada miembro con puesto tiene todo el catálogo.",
+      "title": "Empieza gratis. Mejora como prefieras"
+    }
+  },
+  "forTeams": {
+    "hero": {
+      "createOrg": "Crear una organización",
+      "demo": "Reservar una demostración",
+      "eyebrow": "Para equipos y escuelas",
+      "footnote": "Tarifa fija por puesto. Asignar más cursos nunca cambia la factura.",
+      "lede": "Una consola para incorporar a tu organización, asignar formación real y ver un progreso medible, mientras tu gente conserva todo lo que gana, aunque se vaya.",
+      "thisCycle": "Este ciclo",
+      "sample": {
+        "analysis": "Fundamentos de análisis de datos",
+        "ml": "Machine learning",
+        "sql": "SQL para analistas"
+      },
+      "title": "Forma a un equipo en serio"
+    },
+    "features": {
+      "invites": {
+        "title": "Invitaciones a cualquier escala",
+        "body": "Invita a un responsable o a una promoción entera por CSV. Los miembros entran con los roles que elegiste."
+      },
+      "roles": {
+        "title": "Roles construidos con permisos",
+        "body": "Propietario, administrador, responsable, instructor, miembro, o roles personalizados compuestos a partir del catálogo de permisos."
+      },
+      "assignments": {
+        "title": "Asignación de cursos",
+        "body": "Asigna cursos a miembros o grupos. Los ejercicios calificados condicionan la finalización, así que el progreso significa algo."
+      },
+      "progress": {
+        "title": "Un progreso que puedes defender",
+        "body": "Detalle por miembro y por curso, y exportaciones CSV para los informes que lee la dirección."
+      },
+      "competitions": {
+        "title": "Competiciones privadas",
+        "body": "Organiza competiciones solo para tu organización con tus propios datos, evaluadas como las públicas."
+      },
+      "sso": {
+        "title": "SSO de organización y política de MFA",
+        "body": "Usa tu proveedor de identidad (Entra ID, Google Workspace), aprovisiona miembros, exige MFA."
+      }
+    },
+    "steps": {
+      "eyebrow": "Primeros pasos",
+      "title": "En marcha en una tarde",
+      "create": {
+        "title": "Crea tu organización",
+        "body": "Configura tu organización, conecta el SSO si lo tienes y define roles y políticas."
+      },
+      "invite": {
+        "title": "Invita a tu gente",
+        "body": "Invitaciones individuales o un CSV con cientos: cada miembro llega con el rol correcto."
+      },
+      "assign": {
+        "title": "Asigna cursos",
+        "body": "A miembros o grupos. La inscripción es inmediata, y asignar nunca cambia tu factura."
+      },
+      "track": {
+        "title": "Sigue e informa",
+        "body": "Mira cómo sube la finalización, revisa entregas, exporta informes."
+      }
+    },
+    "billing": {
+      "title": "Una facturación que respeta tu presupuesto",
+      "rate": {
+        "title": "Una tarifa, por puesto",
+        "body": "Un puesto es un miembro activo, con todo el catálogo. Asigna todo lo que quieras sin tocar la factura."
+      },
+      "seats": {
+        "title": "Puestos a la vista",
+        "body": "La consola muestra los puestos contratados frente a los usados, para que sepas dónde estás antes de renovar."
+      },
+      "predictable": {
+        "title": "Predecible en cada ciclo",
+        "body": "Mensual por defecto. Quienes entran a mitad de ciclo se prorratean; quienes se van liberan su puesto al instante."
+      }
+    },
+    "cta": {
+      "body": "Crea tu organización ahora, o habla con nosotros sobre implementar Datarango en tu escuela o empresa.",
+      "createOrg": "Crear una organización",
+      "demo": "Reservar una demostración",
+      "title": "Pon a todo tu equipo en la misma curva"
+    }
+  },
+  "forCreators": {
+    "hero": {
+      "apply": "Postúlate como creador",
+      "eyebrow": "Para creadores",
+      "footnote": "Los creadores se unen por invitación. Postúlate y te contactaremos.",
+      "lede": "Publica cursos, cuestionarios y ejercicios en notebook en Datarango Studio. Fija tus precios, premia a los estudiantes con tokens y enseña a personas que aprenden haciendo.",
+      "yourCourse": "Tu curso",
+      "sample": {
+        "status": {
+          "label": "Estado",
+          "value": "Publicado"
+        },
+        "exercises": {
+          "label": "Ejercicios",
+          "value": "Calificados automáticamente"
+        },
+        "price": {
+          "label": "Precio",
+          "value": "Tú decides"
+        }
+      },
+      "title": "Enseña datos. Gana haciéndolo."
+    },
+    "features": {
+      "formats": {
+        "title": "Formatos de lección variados",
+        "body": "Crea lecciones en video, texto y audio, y combina formatos libremente dentro de un módulo."
+      },
+      "notebooks": {
+        "title": "Ejercicios en notebook en vivo",
+        "body": "Adjunta notebooks de Jupyter a cualquier lección. Los estudiantes ejecutan código real; tú escribes el evaluador."
+      },
+      "tokens": {
+        "title": "Fija recompensas en tokens",
+        "body": "Decide cuántos tokens otorga cada ejercicio. Los estudiantes pueden gastar tokens en tus cursos."
+      },
+      "competitions": {
+        "title": "Organiza competiciones",
+        "body": "Crea competiciones con tus propios datos y evaluación automática. Públicas o privadas de una organización."
+      },
+      "analytics": {
+        "title": "Estadísticas de creador",
+        "body": "Inscripciones, finalización, tasas de aprobación de ejercicios e ingresos por curso, en un solo panel."
+      },
+      "audience": {
+        "title": "Un público listo",
+        "body": "Tus cursos son visibles para todos los estudiantes de Datarango en cuanto superan la revisión."
+      }
+    },
+    "steps": {
+      "eyebrow": "Cómo funciona",
+      "title": "De la idea al curso publicado",
+      "apply": {
+        "title": "Postúlate",
+        "body": "Cuéntanos tu experiencia y qué te gustaría enseñar. Revisamos cada solicitud personalmente."
+      },
+      "onboard": {
+        "title": "Incorpórate",
+        "body": "Una vez aceptado, te guiamos por Datarango Studio y configuramos tu cuenta de creador."
+      },
+      "build": {
+        "title": "Crea y publica",
+        "body": "Escribe lecciones, adjunta notebooks, fija precios y recompensas en tokens, y envía a revisión."
+      },
+      "paid": {
+        "title": "Cobra",
+        "body": "Tus ganancias crecen a medida que los estudiantes se inscriben, y se pagan mensualmente en tu cuenta bancaria."
+      }
+    },
+    "earnings": {
+      "title": "Gana en tus propios términos",
+      "lede": "Las recompensas en tokens que fijas para los ejercicios salen del fondo de la plataforma: no te cuestan nada y animan a los estudiantes a terminar tu curso.",
+      "price": {
+        "title": "Tú fijas el precio",
+        "body": "Pon precio a tu curso en naira. Los estudiantes pagan con dinero o con tokens que ganaron en la plataforma."
+      },
+      "share": {
+        "title": "Reparto de ingresos transparente",
+        "body": "Un porcentaje claro de cada inscripción es para ti. Sin cargos ocultos."
+      },
+      "payouts": {
+        "title": "Pagos mensuales",
+        "body": "Las ganancias se liquidan mensualmente en tu cuenta bancaria, con un total actualizado en tu panel."
+      }
+    },
+    "cta": {
+      "body": "Convierte lo que sabes en un curso que la gente termina. Postúlate al programa de creadores de Datarango.",
+      "apply": "Postúlate como creador",
+      "pricing": "Ver cómo funcionan los precios",
+      "title": "Tu conocimiento vale más que una entrada de blog"
+    }
+  },
+  "product": {
+    "courses": {
+      "eyebrow": "Cursos",
+      "lede": "Aprendizaje estructurado en análisis de datos, IA y ML, de nuestro equipo y de creadores invitados. Cada módulo termina con un ejercicio que debes aprobar.",
+      "title": "Cursos que te hacen trabajar",
+      "points": {
+        "p1": {
+          "title": "Todos los formatos que funcionan",
+          "body": "Lecciones en video, texto y audio, cuestionarios como lecciones y ejercicios en notebook — combinados por el creador según el contenido."
+        },
+        "p2": {
+          "title": "Módulos que hay que ganarse",
+          "body": "Cada módulo termina con un ejercicio calificado obligatorio. Aquí no se llega al certificado a base de clics."
+        },
+        "p3": {
+          "title": "Notebooks integrados",
+          "body": "Las lecciones en notebook se abren directamente en una sesión de Jupyter en vivo con los conjuntos de datos del curso ya montados."
+        },
+        "p4": {
+          "title": "Contenido versionado",
+          "body": "Sigues una versión fija de cada curso — los creadores pueden seguir mejorándolo sin moverte el suelo."
+        },
+        "p5": {
+          "title": "De principiante a avanzado",
+          "body": "Los cursos indican sus requisitos previos desde el inicio, desde los primeros pasos sin código hasta ML en producción."
+        },
+        "p6": {
+          "title": "Certificados verificables",
+          "body": "Termínalo todo y obtén un certificado con una URL de verificación pública — compartible, comprobable, real."
+        }
+      },
+      "story": {
+        "eyebrow": "En la práctica",
+        "title": "Apréndelo y luego demuéstralo",
+        "body": "Las lecciones combinan video, texto y audio con ejercicios en notebook. Avanzas aprobando el ejercicio calificado, así que terminar un curso significa que sabes hacer el trabajo.",
+        "b1": "Ejercicios calificados en cada módulo",
+        "b2": "Certificados que cualquiera puede verificar",
+        "b3": "Una versión fija del curso, para que nada cambie bajo tus pies"
+      },
+      "overlay": {
+        "module": "Módulo {n} de {total}",
+        "lesson": "Limpiar datos desordenados",
+        "next": "Siguiente ejercicio: manejar valores faltantes"
+      }
+    },
+    "datasets": {
+      "eyebrow": "Conjuntos de datos",
+      "lede": "Conjuntos de datos alojados y versionados que se montan directamente en tus notebooks. La parte de preparación del trabajo con datos, eliminada.",
+      "title": "Datos listos para usar",
+      "points": {
+        "p1": {
+          "title": "Alojados por nosotros",
+          "body": "Sube los conjuntos de datos una vez; nosotros los guardamos, versionamos y servimos. Explora lo que ha publicado la comunidad."
+        },
+        "p2": {
+          "title": "Versiones inmutables",
+          "body": "Cada versión publicada queda congelada para siempre — los análisis y las competiciones saben exactamente con qué datos se ejecutaron."
+        },
+        "p3": {
+          "title": "Monta, no descargues",
+          "body": "Los conjuntos de datos se montan en solo lectura en tus sesiones de notebook en /data — cero copias, cero cupo gastado."
+        },
+        "p4": {
+          "title": "Cupos justos",
+          "body": "Los cupos de almacenamiento personales y de organización mantienen el alojamiento sostenible — y tus propias subidas bajo control."
+        },
+        "p5": {
+          "title": "Hechos para competiciones",
+          "body": "Los conjuntos de datos de competiciones usan el mismo mecanismo — un clic de la página del conjunto de datos a un notebook funcionando."
+        },
+        "p6": {
+          "title": "Analizados y seguros",
+          "body": "Las subidas se validan y analizan antes de publicarse. Lo que montas es lo que se revisó."
+        }
+      },
+      "story": {
+        "eyebrow": "Sin descargas",
+        "title": "Abre un notebook, los datos ya están",
+        "body": "Los conjuntos de datos se montan en solo lectura en tu sesión en una versión fija, así que tus resultados son reproducibles y ninguna laptop se llena.",
+        "b1": "Versiones fijas que puedes citar",
+        "b2": "Montados, no descargados",
+        "b3": "Los mismos datos con los que evalúan las competiciones"
+      },
+      "overlay": {
+        "meta": "{version} · {rows, number} filas · {format}",
+        "mounted": "Montado en solo lectura en tu notebook"
+      }
+    },
+    "quizzes": {
+      "eyebrow": "Cuestionarios",
+      "lede": "Cuestionarios cortos sobre datos, IA y ML. Hazlos por tu cuenta para ganar tokens, encuéntralos dentro de los cursos o enfréntalos como requisito de módulo.",
+      "title": "Demuéstralo en diez preguntas",
+      "points": {
+        "p1": {
+          "title": "Una biblioteca propia",
+          "body": "Los cuestionarios no son solo un accesorio de los cursos — explora la biblioteca y haz directamente cualquier cuestionario publicado."
+        },
+        "p2": {
+          "title": "Tipos de pregunta reales",
+          "body": "Opción múltiple, selección múltiple, respuesta corta con coincidencia de patrones y fragmentos de código — calificados al instante."
+        },
+        "p3": {
+          "title": "Recompensas en tokens",
+          "body": "Los creadores asignan recompensas en tokens a los cuestionarios. Aprueba y tu billetera se acredita — canjeable por cursos."
+        },
+        "p4": {
+          "title": "Límites que mantienen la honestidad",
+          "body": "Los límites de intentos, de tiempo y las notas mínimas se fijan por cuestionario; los temporizadores se verifican en el servidor."
+        },
+        "p5": {
+          "title": "El contexto cuenta",
+          "body": "Un mismo cuestionario puede ser un reto independiente, una lección de curso o un requisito de módulo — tus intentos cuentan donde los hiciste."
+        },
+        "p6": {
+          "title": "Sin farmeo de recompensas",
+          "body": "Las recompensas son únicas por regla y tienen tope — aprobar el mismo cuestionario en varios contextos nunca paga dos veces."
+        }
+      },
+      "story": {
+        "eyebrow": "Victorias rápidas",
+        "title": "Diez minutos, progreso real",
+        "body": "Un cuestionario es la forma más rápida de comprobar lo que se quedó. Aprueba uno y los tokens llegan a tu billetera, listos para gastar en un curso.",
+        "b1": "Calificado en cuanto lo envías",
+        "b2": "Tokens por aprobar",
+        "b3": "Límites justos, cronometrados en el servidor"
+      },
+      "overlay": {
+        "question": "Pregunta {n} de {total}",
+        "prompt": "¿Qué join conserva todas las filas de la tabla izquierda?"
+      }
+    },
+    "competitions": {
+      "eyebrow": "Competiciones",
+      "lede": "Datos reales, evaluación automática y clasificaciones en vivo. La competición es lo que hace que la práctica deje de ser opcional.",
+      "title": "Práctica, pero como deporte",
+      "points": {
+        "p1": {
+          "title": "Evaluación automática",
+          "body": "Envía predicciones; un proceso de evaluación aislado las compara con la verdad oculta en minutos."
+        },
+        "p2": {
+          "title": "Dos clasificaciones",
+          "body": "Una clasificación pública evalúa una parte de los datos de prueba mientras dura la competición; los puestos finales salen de la parte privada al cierre."
+        },
+        "p3": {
+          "title": "Reglas por competición",
+          "body": "Los límites diarios de envíos, las reglas de equipo y los plazos se fijan por competición y se aplican automáticamente."
+        },
+        "p4": {
+          "title": "La verdad sigue oculta",
+          "body": "Las respuestas nunca salen del contenedor de evaluación — sondear el conjunto de prueba te expulsa, no te clasifica."
+        },
+        "p5": {
+          "title": "Competiciones privadas de organización",
+          "body": "Equipos y escuelas pueden organizar competiciones solo para miembros con sus propios datos, evaluadas con el mismo proceso."
+        },
+        "p6": {
+          "title": "Alimenta tu racha",
+          "body": "Los envíos cuentan como actividad de aprendizaje — XP, rachas e insignias avanzan cuando compites."
+        }
+      },
+      "story": {
+        "eyebrow": "Mejor juntos",
+        "title": "Aprende de los primeros de la tabla",
+        "body": "Envía predicciones, mira cómo cambia tu puesto y descubre qué hicieron distinto los líderes. Los premios van para los primeros puestos cuando cierra la competición.",
+        "b1": "Clasificaciones pública y privada",
+        "b2": "Premios en tokens para los primeros puestos",
+        "b3": "Competiciones privadas para tu organización"
+      },
+      "overlay": {
+        "leaderboard": "Clasificación",
+        "you": "Tú"
+      }
+    }
+  },
+  "about": {
+    "cta": "Empieza a aprender gratis",
+    "eyebrow": "Acerca de Datarango",
+    "lede": "La distancia entre ver tutoriales y hacer trabajo real con datos es donde la mayoría abandona. La cerramos con notebooks reales, ejercicios calificados y una competencia que te mantiene honesto.",
+    "title": "Habilidades prácticas en datos, a tu alcance",
+    "storyTitle": "Nuestra historia",
+    "story1": "Creamos Datarango después de ver a demasiadas personas capaces estancarse entre “terminé el curso” y “sé hacer el trabajo”. Lo que faltaba nunca fue más contenido. Era un lugar donde escribir código real con datos reales es lo normal, no el proyecto final.",
+    "story2": "Así que construimos una plataforma en torno a esa idea: cursos cuyos módulos no se terminan sin aprobar un ejercicio práctico, notebooks que viven en tu navegador y recuerdan dónde te quedaste, conjuntos de datos que se montan en lugar de descargarse, y competiciones que convierten la práctica en un deporte.",
+    "story3": "Hoy Datarango sirve a estudiantes individuales y a los equipos y escuelas que los forman: la misma plataforma, la misma cuenta, una medida honesta del progreso.",
+    "valuesTitle": "Lo que nos exigimos",
+    "values": {
+      "doing": {
+        "title": "Hacer es mejor que mirar",
+        "body": "Nadie aprende ciencia de datos solo con videos. Cada módulo termina con ejercicios prácticos calificados, porque la habilidad está en hacer."
+      },
+      "proof": {
+        "title": "Pruebas antes que promesas",
+        "body": "Los certificados se verifican públicamente. Las clasificaciones se ganan. Los informes de progreso reflejan trabajo real, no tiempo en la página."
+      },
+      "yours": {
+        "title": "Tu aprendizaje es tuyo",
+        "body": "Los cursos que se te conceden siguen siendo tuyos, aunque la organización que los pagó siga adelante. Notebooks, billetera, historial: tuyos."
+      },
+      "market": {
+        "title": "Hecho para nuestro mercado",
+        "body": "Estudiantes, escuelas y empresas africanas son nuestro primer público, desde precios en naira hasta competiciones con datos locales."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "lede": "Ventas, soporte, alianzas o prensa: elige un tema abajo y una persona real te responderá, normalmente en un día hábil.",
+    "title": "Habla con una persona",
+    "demo": "Reservar una demostración",
+    "channels": {
+      "teams": {
+        "title": "Equipos y escuelas",
+        "body": "¿Vas a implementar Datarango en una organización? Reserva una demostración y te mostraremos la consola, la facturación y la incorporación."
+      },
+      "support": {
+        "title": "Soporte",
+        "body": "¿Atascado con algo: una cuenta, un curso, una sesión de notebook? Intentamos responder en un día hábil."
+      },
+      "other": {
+        "title": "Todo lo demás",
+        "body": "Alianzas, prensa, enseñar en Datarango o simplemente saludar. Lo leemos todo."
+      }
+    }
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Notas desde el taller",
+    "lede": "Análisis a fondo sobre habilidades de datos e IA, crónicas de competiciones y cómo construimos Datarango.",
+    "soonTitle": "Los primeros artículos llegan pronto",
+    "soonBody": "Estamos escribiendo la primera tanda. Únete a la plataforma y te enterarás de los nuevos artículos en tus notificaciones.",
+    "join": "Únete a Datarango"
+  },
+  "careers": {
+    "eyebrow": "Empleo",
+    "title": "Construye el lugar donde se aprende haciendo",
+    "lede": "Somos un equipo pequeño que entrega un producto grande — aprendizaje, notebooks, competiciones, pagos. Si ese es tu tipo de reto, queremos saber de ti incluso antes de publicar un puesto.",
+    "noRolesTitle": "No hay puestos abiertos ahora mismo",
+    "noRolesBody": "Contratamos a personas excepcionales antes de necesitarlas. Envíanos tu CV y unas líneas sobre lo que te gustaría asumir — ingeniería, contenido o crecimiento."
+  },
+  "verify": {
+    "metaTitle": "{course} — certificado verificado",
+    "metaDescription": "Certificado de Datarango {serial} para {course}, emitido el {date}.",
+    "notFoundTitle": "Certificado no encontrado",
+    "notFoundDescription": "No se pudo verificar este número de certificado de Datarango.",
+    "verified": "Certificado verificado",
+    "issued": "Emitido el {date}",
+    "explainer": "Datarango emitió este certificado al completar todas las lecciones y todos los ejercicios de fin de módulo del curso.",
+    "failedTitle": "No pudimos verificar ese número",
+    "failedBody": "Ningún certificado de Datarango coincide con <code>{serial}</code>. Revisa si hay errores — los números tienen el formato <code>{pattern}</code> y nunca contienen las letras I, L, O ni U.",
+    "back": "Volver a Datarango"
+  },
+  "meta": {
+    "about": {
+      "title": "Acerca de",
+      "description": "Datarango existe para poner las habilidades prácticas de datos e IA al alcance de cualquiera con curiosidad y un navegador."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Escritos sobre datos, IA y aprender haciendo — del equipo de Datarango."
+    },
+    "careers": {
+      "title": "Empleo",
+      "description": "Ayúdanos a construir el lugar donde África aprende datos e IA haciendo."
+    },
+    "competitions": {
+      "title": "Competiciones",
+      "description": "Competiciones al estilo Kaggle con evaluación automática, clasificaciones pública y privada, y eventos privados para organizaciones."
+    },
+    "contact": {
+      "title": "Contacto",
+      "description": "Habla con el equipo de Datarango: ventas, demostraciones, soporte o cualquier otra cosa."
+    },
+    "courses": {
+      "title": "Cursos",
+      "description": "Cursos estructurados de análisis de datos, IA y ML — lecciones en video, texto y audio con ejercicios calificados en cada módulo."
+    },
+    "datasets": {
+      "title": "Conjuntos de datos",
+      "description": "Conjuntos de datos alojados y versionados que se montan directamente en tus notebooks — sin descargas ni configuración."
+    },
+    "forCreators": {
+      "title": "Para creadores",
+      "description": "Publica cursos, cuestionarios y ejercicios en notebook en Datarango Studio. Fija tus precios, premia a los estudiantes con tokens y llega a miles de profesionales de datos."
+    },
+    "forTeams": {
+      "title": "Para equipos y escuelas",
+      "description": "Incorpora a tu organización, asigna cursos, sigue un progreso real y paga solo por lo que asignas — Datarango para equipos y escuelas."
+    },
+    "pricing": {
+      "title": "Precios",
+      "description": "Un plan gratuito para personas; después suscríbete, compra un curso o gasta tokens ganados. Los equipos y escuelas pagan una tarifa mensual fija por puesto."
+    },
+    "quizzes": {
+      "title": "Cuestionarios",
+      "description": "Cuestionarios independientes con recompensas en tokens — ponte a prueba en datos, IA y ML, o encuéntralos dentro de los cursos."
+    }
   }
 }

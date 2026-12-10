@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Cookie } from "lucide-react";
 import { useState } from "react";
 
@@ -15,58 +16,39 @@ import {
 } from "@datarango/ui";
 
 export const CookiePreferences = () => {
+  const t = useTranslations("cookies");
   const [open, setOpen] = useState(false);
   const preferences = useCookiePreferences((state) => state.preferences);
   const onPreferenceChange = useCookiePreferences((state) => state.onPreferenceChange);
 
   const COOKIES_OPTIONS = [
-    {
-      id: "essential",
-      label: "Essential",
-      required: true,
-      description: "Required for the site to work securely.",
-    },
-    {
-      id: "functional",
-      label: "Functional",
-      required: false,
-      description: "Remembers preferences and enhances features.",
-    },
-    {
-      id: "analytics",
-      label: "Analytics",
-      required: false,
-      description: "Helps us understand how the site is used.",
-    },
-    {
-      id: "marketing",
-      label: "Marketing",
-      required: false,
-      description: "Used to show relevant marketing.",
-    },
+    { id: "essential", required: true },
+    { id: "functional", required: false },
+    { id: "analytics", required: false },
+    { id: "marketing", required: false },
   ] as const;
 
   return (
     <Dialog onOpenChange={(open) => setOpen(open)} open={open}>
       <DialogTrigger>
         <button
-          aria-label="Open cookie preferences"
-          className="bg-background fixed right-4 bottom-4 rounded-full border px-4 py-2 text-sm shadow"
+          aria-label={t("open")}
+          className="bg-background fixed end-4 bottom-4 rounded-full border px-4 py-2 text-sm shadow"
         >
           <Cookie />
         </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Cookie preferences</DialogTitle>
-          <DialogDescription>Choose which optional cookies you want to allow.</DialogDescription>
+          <DialogTitle>{t("title")}</DialogTitle>
+          <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           {COOKIES_OPTIONS.map((option) => (
             <div className="flex items-center justify-between" key={option.id}>
               <div className="max-w-2/3">
-                <h4>{option.label}</h4>
-                <p className="text-foreground-muted text-xs">{option.description}</p>
+                <h4>{t(`${option.id}.label`)}</h4>
+                <p className="text-foreground-muted text-xs">{t(`${option.id}.description`)}</p>
               </div>
               <Switch
                 checked={preferences[option.id]}
@@ -89,7 +71,7 @@ export const CookiePreferences = () => {
               setOpen(false);
             }}
           >
-            Reject All
+            {t("rejectAll")}
           </Button>
           <Button
             onClick={() => {
@@ -102,10 +84,10 @@ export const CookiePreferences = () => {
               setOpen(false);
             }}
           >
-            Accept All
+            {t("acceptAll")}
           </Button>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Save
+            {t("save")}
           </Button>
         </DialogFooter>
       </DialogContent>

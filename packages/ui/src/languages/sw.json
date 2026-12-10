@@ -1047,5 +1047,873 @@
         "other": "Msimamizi amesimamia {what}"
       }
     }
+  },
+  "legal": {
+    "eyebrow": "Kisheria",
+    "updated": "Ilisasishwa mwisho: {date}"
+  },
+  "privacy": {
+    "title": "Sera ya Faragha",
+    "description": "Jinsi Datarango inavyokusanya, kutumia na kulinda taarifa zako binafsi.",
+    "intro": "Sera hii inaeleza kile Datarango inachokusanya, kwa nini, na chaguo ulizonazo. Kwa ufupi: tunakusanya kile ambacho huduma inahitaji ili ifanye kazi, hatuuzi kamwe, na rekodi yako ya kujifunza ni mali yako.",
+    "sections": {
+      "s1": {
+        "heading": "Taarifa tunazokusanya",
+        "p1": "Taarifa za akaunti: jina lako, anwani ya barua pepe na nenosiri unapojisajili, na kwa hiari namba ya simu na maelezo ya wasifu. Ukiingia kwa Google au GitHub, tunapokea jina na anwani ya barua pepe ambayo watoa huduma hao wanashiriki.",
+        "p2": "Shughuli za kujifunza: kozi unazojiandikisha, maendeleo ya masomo, majaribio na alama za maswali, notebook unazounda, mawasilisho ya mashindano, na tokeni ulizopata au kutumia. Huu ndio msingi wa huduma — ndivyo maendeleo, vyeti na zawadi vinavyofanya kazi.",
+        "p3": "Data ya shirika: ukijiunga na shirika (kampuni au shule), wasimamizi wa shirika hilo wanaweza kuona uanachama wako, jukumu lako, na maendeleo yako katika kozi walizokupangia. Hawawezi kamwe kufungua notebook zako binafsi wala kuona shughuli zako binafsi.",
+        "p4": "Taarifa za malipo: malipo yanashughulikiwa na watoa huduma wetu wa malipo. Tunahifadhi rekodi za miamala yako lakini kamwe si maelezo kamili ya kadi yako."
+      },
+      "s2": {
+        "heading": "Jinsi tunavyotumia taarifa zako",
+        "p1": "Kuendesha jukwaa: kutoa kozi, kuendesha notebook, kupima mashindano, kutoa vyeti, kuweka tokeni za zawadi, na kutengeneza ripoti za maendeleo ambazo mashirika yanategemea.",
+        "p2": "Kuwasiliana nawe: barua pepe za huduma (uthibitishaji, kuweka upya nenosiri, matokeo ya upimaji, ankara) na, kwa idhini yako, habari za huduma. Unaweza kubadilisha mapendeleo ya arifa wakati wowote kwenye mipangilio.",
+        "p3": "Kulinda usalama wa jukwaa: kugundua matumizi mabaya, kutekeleza viwango na sheria za mazingira yaliyotengwa, na kulinda data ya watumiaji wengine."
+      },
+      "s3": {
+        "heading": "Tusichofanya kamwe",
+        "p1": "Hatuuzi taarifa zako binafsi. Hatuzishiriki na wahusika wengine kwa ajili ya matangazo yao. Msimbo na maudhui ya notebook za wanafunzi hayatumiki kwa kitu kingine chochote isipokuwa kuendesha na kupima kazi yako."
+      },
+      "s4": {
+        "heading": "Uhifadhi na ufutaji wa data",
+        "p1": "Unaweza kuomba akaunti yako ifutwe wakati wowote kutoka kwenye mipangilio au kwa kuwasiliana na huduma kwa wateja. Ufutaji huondoa utambulisho kwenye taarifa zako binafsi huku ukihifadhi rekodi za jumla ambazo jukwaa linapaswa kuziweka sawa (kwa mfano, leja za fedha na matokeo ya mashindano), ambazo huhifadhiwa bila uhusiano wowote na utambulisho wako."
+      },
+      "s5": {
+        "heading": "Usalama",
+        "p1": "Data husimbwa inaposafirishwa na ikiwa imehifadhiwa. Ufikiaji wa mifumo ya uzalishaji umezuiliwa, unarekodiwa na kukaguliwa. Msimbo wa wanafunzi huendeshwa katika mazingira yaliyotengwa yasiyoweza kufikia data ya watumiaji wengine."
+      },
+      "s6": {
+        "heading": "Haki zako",
+        "p1": "Kwa mujibu wa Sheria ya Ulinzi wa Data ya Nigeria (NDPA) na, inapohusika, GDPR, unaweza kuomba kupata, kusahihisha au kufuta taarifa zako binafsi, na unaweza kupinga au kuzuia uchakataji fulani. Wasiliana na privacy@datarango.com ili kutumia haki hizi."
+      },
+      "s7": {
+        "heading": "Mawasiliano",
+        "p1": "Maswali kuhusu sera hii au data yako: privacy@datarango.com. Tutasasisha sera hii kadri huduma inavyobadilika na kuonyesha tarehe ya marekebisho ya mwisho hapo juu."
+      }
+    }
+  },
+  "terms": {
+    "title": "Masharti ya Matumizi",
+    "description": "Masharti yanayoongoza matumizi yako ya Datarango.",
+    "intro": "Masharti haya yanaongoza matumizi yako ya Datarango — jukwaa la kujifunzia, notebook, mashindano, pochi na dashibodi ya shirika. Kwa kufungua akaunti unayakubali.",
+    "sections": {
+      "s1": {
+        "heading": "Akaunti yako",
+        "p1": "Lazima utoe taarifa sahihi unapofungua akaunti na kulinda vitambulisho vyako. Unawajibika kwa shughuli zinazofanyika kwenye akaunti yako. Mtu mmoja, akaunti moja — akaunti zilizofunguliwa ili kujikusanyia tokeni za zawadi zitafungwa."
+      },
+      "s2": {
+        "heading": "Matumizi yanayokubalika",
+        "p1": "Notebook huendesha msimbo halisi, na tunakupa uhuru halisi — ndani ya mipaka. Huruhusiwi kutumia rasilimali za kompyuta kwa kitu kingine isipokuwa kujifunza na mashindano (hakuna uchimbaji wa sarafu, hakuna kushambulia mifumo mingine, hakuna kujaribu kutoka nje ya mazingira yaliyotengwa), huruhusiwi kunakili au kusambaza upya maudhui ya jukwaa, na huruhusiwi kuingilia kazi ya watumiaji wengine."
+      },
+      "s3": {
+        "heading": "Kozi, ununuzi na tokeni",
+        "p1": "Maudhui ya hadhi ya juu yanaweza kupatikana kupitia usajili binafsi, ununuzi wa mara moja wa kozi fulani, au kutumia tokeni. Ununuzi wa mara moja hukupa leseni binafsi isiyohamishika ya kozi hiyo kwa toleo ulilonunua, na inaendelea hata usajili wowote ukiisha. Ufikiaji kwa usajili hudumu muda wote usajili ukiwa hai.",
+        "p2": "Tokeni ni zawadi ya ndani ya jukwaa isiyo na thamani ya fedha; zinapatikana kupitia shughuli za kujifunza na zinaweza kutumika kwa kozi na manufaa mengine, lakini haziwezi kuhamishwa kati ya watumiaji wala kubadilishwa kuwa pesa. Sheria za zawadi zina mipaka dhidi ya matumizi mabaya, na tunaweza kurudisha nyuma tokeni zilizopatikana kwa udanganyifu.",
+        "p3": "Kozi ulizojiandikisha kupitia shirika zinaendelea kupatikana kwako hata akaunti ya shirika hilo ikiisha."
+      },
+      "s4": {
+        "heading": "Mashindano",
+        "p1": "Kila shindano linaweka sheria zake — mipaka ya mawasilisho, sera za timu, matumizi ya data. Kuvunja sheria za shindano (kushiriki suluhisho kwa siri, akaunti nyingi, kuchunguza seti ya majaribio) husababisha kuondolewa kwenye jedwali la viongozi na kunaweza kusababisha akaunti kufungwa."
+      },
+      "s5": {
+        "heading": "Maudhui yako",
+        "p1": "Unabaki kuwa mmiliki wa msimbo, notebook na seti za data unazopakia. Unaipa Datarango leseni inayohitajika kuzihifadhi, kuziendesha, kuzipima na kuzionyesha kama sehemu ya kuendesha huduma. Seti za data unazochapisha hadharani hushirikiwa chini ya leseni unayochagua wakati wa kuchapisha."
+      },
+      "s6": {
+        "heading": "Watayarishi",
+        "p1": "Watayarishi wanaochapisha kozi, maswali au mazoezi wanathibitisha kuwa wanamiliki haki za maudhui yao na wanaipa Datarango leseni ya kuyasambaza kwa wanafunzi waliojiandikisha. Masharti ya malipo na mgao wa mapato kwa watayarishi yameelezwa katika Mkataba wa Mtayarishi tofauti."
+      },
+      "s7": {
+        "heading": "Mashirika",
+        "p1": "Usajili wa mashirika hulipiwa kwa kila nafasi yenye leseni katika kila mzunguko wa malipo. Kila uanachama hai hutumia nafasi moja; wanachama wanaoongezwa katikati ya mzunguko hutozwa kwa uwiano, nafasi zinazoachwa wazi kwa kuondoa mwanachama zinapatikana mara moja, na upunguzaji wa idadi ya nafasi huanza kutumika kwenye usasishaji unaofuata. Wamiliki wa shirika wanawajibika kwa gharama hizi.",
+        "p2": "Ankara zilizopitwa na muda husababisha kusimamishwa kwa vipengele vya shirika baada ya kipindi cha ukumbusho; ufikiaji binafsi wa wanachama kwa kozi ambazo tayari wamejiandikisha haufutwi kamwe."
+      },
+      "s8": {
+        "heading": "Kanusho na dhima",
+        "p1": "Huduma inatolewa kama ilivyo. Tunajitahidi kuhakikisha inapatikana lakini hatuhakikishi ufikiaji usiokatizwa — vipindi vya notebook hasa vina mipaka ya kutotumika na ya muda, na hali isiyohifadhiwa nje ya hifadhi yako ya kudumu inaweza kupotea. Kwa kiwango cha juu kinachoruhusiwa na sheria, dhima ya Datarango ni kiasi ulichotulipa katika miezi kumi na miwili kabla ya dai."
+      },
+      "s9": {
+        "heading": "Mabadiliko na usitishaji",
+        "p1": "Tunaweza kusasisha masharti haya kadri huduma inavyobadilika; mabadiliko makubwa yatatangazwa mapema. Unaweza kufunga akaunti yako wakati wowote. Tunaweza kusimamisha akaunti zinazokiuka masharti haya, kwa taarifa pale inapowezekana.",
+        "p2": "Maswali kuhusu masharti haya: legal@datarango.com."
+      }
+    }
+  },
+  "home": {
+    "proof": {
+      "notebooks": "Notebook hai ndani ya kivinjari",
+      "graded": "Mazoezi yanayopimwa katika kila moduli",
+      "competitions": "Mashindano kwa data halisi",
+      "tokens": "Tokeni kwa kujifunza, za kutumia kwenye kozi"
+    },
+    "overlay": {
+      "ready": "tayari",
+      "exerciseHeading": "Moduli 3 · zoezi linalopimwa",
+      "check1": "Inapakia seti ya data",
+      "check2": "Inashughulikia thamani zinazokosekana",
+      "check3": "Inashinda kiwango cha msingi",
+      "passed": "Umefaulu: moduli imefunguliwa",
+      "leaderboard": "Ubao wa viongozi",
+      "you": "Wewe",
+      "streak": "Mfululizo wa siku {days}",
+      "quizPassed": "Jaribio limefaulu: tokeni zimeongezwa kwenye pochi yako.",
+      "spend": "Zitumie kwenye kozi yoyote yenye bei ya tokeni"
+    },
+    "propositions": {
+      "title": "Kwa nini wanafunzi huchagua Datarango",
+      "lede": "Imejengwa kwa wanaojifunza kwa kutenda: mazoezi ndiyo kozi, kila kitu kingine kinayaunga mkono.",
+      "doing": {
+        "eyebrow": "Jifunze kwa kutenda",
+        "title": "Kila somo linaishia kwa msimbo halisi",
+        "body": "Masomo hufunguka moja kwa moja ndani ya notebook hai ya Jupyter, seti ya data ikiwa tayari imewekwa. Hakuna kusakinisha, hakuna kusanidi, na kazi yako huhifadhiwa ulipoachia.",
+        "point1": "Python na pandas ndani ya kivinjari",
+        "point2": "Seti za data zilizohifadhiwa na zenye matoleo",
+        "point3": "Vipindi vinavyoendelea ulipoachia",
+        "cta": "Jinsi kozi zinavyofanya kazi"
+      },
+      "proof": {
+        "eyebrow": "Ushahidi, si muda wa kutazama",
+        "title": "Ujuzi unaoweza kuonyesha, si kusema tu",
+        "body": "Kila moduli inaishia kwa zoezi linalopimwa ambalo lazima ufaulu ili kuendelea. Maliza kozi upate cheti ambacho mtu yeyote anaweza kuthibitisha mtandaoni.",
+        "point1": "Hupimwa kiotomatiki kwa sekunde",
+        "point2": "Vyeti vyenye ukurasa wa uthibitisho wa umma",
+        "point3": "Mahitaji ya awali yanaelezwa mapema",
+        "cta": "Ona kinachopimwa"
+      },
+      "real": {
+        "eyebrow": "Matatizo halisi",
+        "title": "Shindana kwa data yenye maana",
+        "body": "Pima modeli zako kwa seti za data halisi dhidi ya wengine wote, tazama ubao wa viongozi ukibadilika, na ujifunze kutoka kwa walio juu ya jedwali.",
+        "point1": "Ubao wa viongozi wa umma na wa faragha",
+        "point2": "Zawadi kwa nafasi za juu",
+        "point3": "Mashindano ya faragha kwa shirika lako",
+        "cta": "Ona mashindano"
+      },
+      "earn": {
+        "eyebrow": "Kujifunza kunakolipa",
+        "title": "Pata unapojifunza",
+        "body": "Kufaulu majaribio, kudumisha mfululizo na kushika nafasi katika mashindano huweka tokeni kwenye pochi yako. Zitumie kwenye kozi: maendeleo yasiyonunuliwa, na hayahitaji kununuliwa.",
+        "point1": "Tokeni kwa majaribio na mfululizo",
+        "point2": "Zawadi kwa nafasi za mashindano",
+        "point3": "Hakuna kadi inayohitajika kuanza",
+        "cta": "Jinsi tokeni zinavyofanya kazi"
+      }
+    },
+    "teams": {
+      "eyebrow": "Kwa timu na shule",
+      "title": "Fundisha timu kwa dhati",
+      "body": "Ingiza shirika lako, kabidhi kozi na uone maendeleo halisi. Watu wako hubaki na kila wanachopata, hata wakiondoka.",
+      "point1": "Alika watu mmoja mmoja au kwa CSV, wakiwa na majukumu",
+      "point2": "Kabidhi kozi kwa wanachama au vikundi",
+      "point3": "Fuatilia maendeleo ya kila mwanachama kutoka dashibodi moja",
+      "point4": "Kiwango kimoja kwa kila kiti: kukabidhi kozi zaidi hakubadilishi bili",
+      "cta": "Datarango kwa timu",
+      "demo": "Panga onyesho"
+    },
+    "instructors": {
+      "title": "Jifunze kutoka kwa wataalamu",
+      "lede": "Watu wanaofanya kazi hii, wakiifundisha.",
+      "courses": "{count, plural, one {kozi #} other {kozi #}}"
+    },
+    "testimonials": "Wanafunzi wanasema nini",
+    "finalCta": {
+      "title": "Notebook yako ya kwanza iko umbali wa kubofya mara moja",
+      "body": "Jiunge bure, fungua kozi, na uendeshe msimbo halisi ndani ya dakika chache.",
+      "join": "Jiunge bure",
+      "teams": "Kwa timu na shule",
+      "certificate": "Cheti kimepatikana"
+    },
+    "hero": {
+      "pillCourses": "{count, plural, one {Kozi # ya kuanza leo, kujiunga ni bure} other {Kozi # za kuanza leo, kujiunga ni bure}}",
+      "pillFree": "Kujiunga ni bure, hakuna kadi",
+      "headline": "Jifunze ujuzi wa data<br></br>kwa kufanya kazi yenyewe.",
+      "subhead": "Kozi zenye mazoezi ya notebook yanayopimwa, seti za data zilizohifadhiwa na mashindano hai. Akaunti moja kwako, dashibodi moja kwa timu yako.",
+      "cta": "Anza kujifunza bure",
+      "teams": "Datarango kwa timu"
+    },
+    "pricing": {
+      "title": "Anza bure, lipa inapokusaidia",
+      "lede": "Bure kwa watu binafsi, Pro kwa katalogi nzima, kwa kila kiti kwa timu."
+    }
+  },
+  "photos": {
+    "campus": "Mwanafunzi anayetabasamu akiwa na begi na madaftari mbele ya jengo la chuo",
+    "laptop": "Mwanamke mwenye misuko mirefu akifanya kazi kwenye kompyuta mpakato karibu na dirisha",
+    "analyst": "Mwanamke akiwa na tableti kwenye korido karibu na chumba cha seva",
+    "professional": "Mwanamke anayetabasamu nyuma ya kompyuta mpakato, akiwa amezungukwa na mimea",
+    "graduate": "Mhitimu aliyevaa joho na kofia akitabasamu akitazama nyuma",
+    "coding": "Msanidi programu mwenye vipokea sauti akiandika msimbo mezani",
+    "studying": "Mwanamke akipitia maandishi yake mezani akiwa na kompyuta mpakato",
+    "earning": "Mwanamke anayetabasamu mezani akiwa na kompyuta mpakato na daftari lililofunguliwa",
+    "team": "Timu iliyokusanyika kuzunguka meza ikifanyia kazi mipango",
+    "lecture": "Wanafunzi wakizungumza kwenye madawati ya ukumbi wa mihadhara",
+    "training": "Timu kuzunguka meza ndefu ya mikutano, kila mmoja akiwa na kompyuta mpakato",
+    "colleagues": "Wenzake wawili wakitazama kompyuta mpakato pamoja",
+    "pair": "Marafiki wawili wakiinamia skrini ya kompyuta mpakato",
+    "monitor": "Mwanamume mwenye vipokea sauti shingoni akifanya kazi kwenye skrini"
+  },
+  "marketingNav": {
+    "home": "Mwanzo wa Datarango",
+    "main": "Kuu",
+    "explore": {
+      "title": "Gundua",
+      "learn": "Jifunze",
+      "practice": "Fanya mazoezi",
+      "courses": {
+        "label": "Kozi",
+        "description": "Njia zilizopangwa zenye mazoezi ya notebook yanayopimwa"
+      },
+      "quizzes": {
+        "label": "Majaribio",
+        "description": "Majaribio ya dakika kumi yanayokupa tokeni"
+      },
+      "datasets": {
+        "label": "Seti za data",
+        "description": "Data yenye matoleo inayowekwa ndani ya notebook yako"
+      },
+      "competitions": {
+        "label": "Mashindano",
+        "description": "Pima modeli zako dhidi ya za wengine wote"
+      }
+    },
+    "forTeams": "Kwa timu",
+    "forCreators": "Kwa waundaji",
+    "pricing": "Bei",
+    "newToData": "Mgeni kwenye data?",
+    "newToDataBody": "Anza leo kwa kozi ya bure na notebook yako ya kwanza.",
+    "startFree": "Anza bure",
+    "certificatesChecked": "Kila cheti kinaweza kuthibitishwa mtandaoni",
+    "about": "Kuhusu Datarango",
+    "logIn": "Ingia",
+    "signUp": "Jisajili",
+    "closeMenu": "Funga menyu",
+    "openMenu": "Fungua menyu"
+  },
+  "footer": {
+    "tagline": "Jifunze uchambuzi wa data, AI na ML kwa kutenda — kozi, notebook, seti za data na mashindano mahali pamoja.",
+    "headings": {
+      "product": "Bidhaa",
+      "organizations": "Kwa mashirika",
+      "company": "Kampuni",
+      "legal": "Kisheria"
+    },
+    "links": {
+      "courses": "Kozi",
+      "quizzes": "Majaribio",
+      "datasets": "Seti za data",
+      "competitions": "Mashindano",
+      "pricing": "Bei",
+      "teams": "Timu na shule",
+      "creators": "Kwa waundaji",
+      "demo": "Panga onyesho",
+      "createOrg": "Unda shirika",
+      "about": "Kuhusu",
+      "blog": "Blogu",
+      "careers": "Ajira",
+      "contact": "Wasiliana nasi",
+      "privacy": "Sera ya faragha",
+      "terms": "Masharti ya matumizi"
+    },
+    "copyright": "© {year} Datarango. Haki zote zimehifadhiwa.",
+    "madeFor": "Imetengenezwa kwa wajenzi, kila mahali."
+  },
+  "cookies": {
+    "open": "Fungua mapendeleo ya vidakuzi",
+    "title": "Mapendeleo ya vidakuzi",
+    "description": "Chagua vidakuzi vya hiari unavyoruhusu.",
+    "essential": {
+      "label": "Muhimu",
+      "description": "Vinahitajika ili tovuti ifanye kazi kwa usalama."
+    },
+    "functional": {
+      "label": "Vya utendaji",
+      "description": "Hukumbuka mapendeleo na kuboresha vipengele."
+    },
+    "analytics": {
+      "label": "Takwimu",
+      "description": "Hutusaidia kuelewa jinsi tovuti inavyotumika."
+    },
+    "marketing": {
+      "label": "Masoko",
+      "description": "Hutumika kuonyesha matangazo yanayofaa."
+    },
+    "rejectAll": "Kataa vyote",
+    "acceptAll": "Kubali vyote",
+    "save": "Hifadhi"
+  },
+  "joinBand": {
+    "title": "Anza kujifunza kwa kutenda, bure",
+    "body": "Jiunge bure, fungua kozi, na uendeshe msimbo halisi ndani ya dakika chache.",
+    "join": "Jiunge bure",
+    "teams": "Kwa timu na shule",
+    "startFree": "Anza bure",
+    "member": "Tayari ni mwanachama? Ifungue"
+  },
+  "pricing": {
+    "plans": {
+      "individuals": {
+        "name": "Watu binafsi",
+        "price": "Bure",
+        "period": "kuanza, bila kadi",
+        "description": "Baki kwenye kiwango cha bure kwa muda wowote unaotaka. Ukitaka katalogi ya premium, chagua njia inayokufaa: jisajili, nunua kozi moja, au tumia tokeni ulizopata.",
+        "cta": "Anza bure",
+        "features": {
+          "f1": "Kiwango cha bure: kozi zilizowekwa alama ya bure, majaribio ya kawaida, mashindano ya umma",
+          "f2": "Notebook za Jupyter ndani ya kivinjari, na kiasi cha saa kwa mwezi",
+          "f3": "Jisajili upate ufikiaji usio na kikomo wa kila kozi ya premium",
+          "f4": "Au nunua kozi moja moja kwa moja, bila usajili",
+          "f5": "Au tumia tokeni ulizopata kutoka majaribio, mfululizo na mashindano",
+          "f6": "Vyeti vinavyothibitishwa ukimaliza"
+        }
+      },
+      "teams": {
+        "name": "Timu na shule",
+        "price": "Kwa kila kiti",
+        "period": "kwa kila mwanachama, kila mwezi",
+        "description": "Usajili mmoja, kiti kimoja kwa kila mwanachama hai. Wanachama wenye viti hupata katalogi nzima. Kukabidhi kozi ni njia ya kuwaelekeza, si ya kukutoza.",
+        "cta": "Unda shirika",
+        "features": {
+          "f1": "Kila kitu ambacho watu binafsi hupata, kwa kila mwanachama mwenye kiti",
+          "f2": "Dashibodi ya shirika: mialiko, majukumu, ukabidhi, ripoti za maendeleo",
+          "f3": "Mashindano ya faragha kwa shirika lako",
+          "f4": "Ongeza watu katikati ya mzunguko; viti vipya hutozwa kwa uwiano",
+          "f5": "Ondoa mtu na kiti chake kinaachiliwa mara moja",
+          "f6": "Wanachama hubaki na vyeti na pochi zao, daima"
+        }
+      },
+      "enterprise": {
+        "name": "Kampuni na taasisi",
+        "price": "Maalum",
+        "period": "tuzungumze",
+        "description": "Unasambaza Datarango katika kampuni, chuo kikuu au mfumo wa shule? Tutaunda mkataba unaokufaa.",
+        "cta": "Panga onyesho",
+        "features": {
+          "f1": "SSO ya shirika (Entra ID, Google Workspace) na sera ya MFA",
+          "f2": "Majukumu maalum kutoka katalogi ya ruhusa",
+          "f3": "Kiwango cha kila kiti, mzunguko wa malipo na masharti ya ankara yaliyojadiliwa",
+          "f4": "Zawadi za tokeni zinazofadhiliwa na shirika kwa wanachama wako",
+          "f5": "Msaada na uingizaji wa kipaumbele"
+        }
+      }
+    },
+    "footnote": "Bei za kozi binafsi huwekwa na waundaji wake. Tokeni zilizopatikana kutoka majaribio, mfululizo na mashindano zinaweza kutumika kwenye kozi yoyote yenye bei ya tokeni, uwe umejisajili au la.",
+    "faqTitle": "Maswali yanayoulizwa mara kwa mara",
+    "faqLede": "Una swali lingine?",
+    "talkToUs": "Ongea nasi.",
+    "faq": {
+      "q1": {
+        "question": "Datarango ni nini?",
+        "answer": "Datarango ni jukwaa la kujifunza uchambuzi wa data, AI na ML — kozi zilizopangwa zenye mazoezi yanayopimwa, notebook halisi za Jupyter ndani ya kivinjari, seti za data zilizohifadhiwa, na mashindano hai yenye ubao wa viongozi."
+      },
+      "q2": {
+        "question": "Je, kuna kiwango cha bure?",
+        "answer": "Ndiyo, na unaweza kubaki nacho bila kikomo. Kinajumuisha kozi zilizowekwa alama ya bure, majaribio ya kawaida, mashindano ya umma, na kiasi cha saa za notebook kwa mwezi. Kozi za premium zinahitaji moja kati ya mambo matatu: usajili, ununuzi wa kozi hiyo mara moja, au tokeni ulizopata kwenye jukwaa."
+      },
+      "q3": {
+        "question": "Nijisajili au ninunue kozi moja tu?",
+        "answer": "Jisajili ukitarajia kusoma kozi kadhaa — unafungua katalogi nzima ya premium kwa bei moja ya kila mwezi. Nunua kozi moja ukiwa unatafuta kitu maalum; inabaki yako uwe umejisajili au la. Tokeni ni njia ya tatu isiyogharimu pesa kabisa: zipate kwa kufaulu majaribio, kudumisha mfululizo na kushika nafasi katika mashindano, kisha uzitumie kwenye kozi zenye bei ya tokeni."
+      },
+      "q4": {
+        "question": "Tokeni zinafanyaje kazi?",
+        "answer": "Shughuli za kujifunza — kufaulu majaribio, kudumisha mfululizo, kushika nafasi katika mashindano — huweka tokeni kwenye pochi yako kwa viwango vilivyowekwa na waundaji wa kozi na jukwaa. Tokeni zinatumika kwa kozi na manufaa ndani ya Datarango; si sarafu ya kidijitali na haziwezi kubadilishwa kuwa pesa."
+      },
+      "q5": {
+        "question": "Malipo yanafanyaje kazi kwa mashirika?",
+        "answer": "Usajili wa kila mwezi kwa kila kiti. Unanunua idadi ya viti na kila mwanachama hai anatumia kimoja. Wanachama wenye viti wana ufikiaji usio na kikomo wa katalogi, kwa hiyo kukabidhi kozi ni njia ya kuelekeza na kufuatilia kujifunza kwao — haiongezi bili kamwe. Kuongeza watu katikati ya mzunguko hutozwa kwa uwiano; kuondoa mtu huachilia kiti chake mara moja, na kupunguza idadi ya viti kunaanza kutumika katika usasishaji unaofuata."
+      },
+      "q6": {
+        "question": "Itakuwaje shirika letu likiacha kulipa?",
+        "answer": "Vipengele vya shirika husimamishwa — ukabidhi mpya, mialiko, dashibodi — lakini wanachama hubaki na ufikiaji binafsi wa kozi walizokuwa wamejiandikisha tayari. Historia yao ya kujifunza, vyeti na pochi daima hubaki vyao, na kurejesha usajili kunarudisha kila kitu kikiwa salama."
+      },
+      "q7": {
+        "question": "Je, ninahitaji uzoefu wa kupanga programu?",
+        "answer": "Hapana. Kozi zinaanzia kwa wanaoanza kabisa hadi viwango vya juu. Kila kozi inaeleza mahitaji yake ya awali mapema, na mazoezi ya notebook huja na msimbo wa kiolezo ili usianze kamwe na faili tupu."
+      },
+      "q8": {
+        "question": "Je, naweza kupata cheti?",
+        "answer": "Kukamilisha kozi — masomo yote pamoja na kila zoezi la mwisho wa moduli — kunatoa cheti chenye URL ya uthibitisho wa umma unayoweza kuweka kwenye CV au LinkedIn yako."
+      },
+      "q9": {
+        "question": "Nafundishaje kwenye Datarango?",
+        "answer": "Waundaji wa nje wanakaribishwa. Unaandaa kozi, majaribio na mazoezi ya notebook kwenye Datarango Studio, unayawasilisha kwa ukaguzi, na unaweka bei zako na zawadi za tokeni kwa kila zoezi."
+      }
+    },
+    "hero": {
+      "eyebrow": "Bei",
+      "lede": "Kiwango cha bure kisichoisha, kisha chaguo ni lako: jisajili upate kila kitu, nunua kozi moja, au tumia tokeni ulizopata. Mashirika hulipa kiwango kimoja cha kila mwezi kwa kila kiti, na kila mwanachama mwenye kiti hupata katalogi nzima.",
+      "title": "Anza bure. Panda kiwango upendavyo"
+    }
+  },
+  "forTeams": {
+    "hero": {
+      "createOrg": "Unda shirika",
+      "demo": "Panga onyesho",
+      "eyebrow": "Kwa timu na shule",
+      "footnote": "Kiwango kimoja kwa kila kiti. Kukabidhi kozi zaidi hakubadilishi bili kamwe.",
+      "lede": "Dashibodi moja ya kuingiza shirika lako, kukabidhi kazi halisi za kozi na kuona maendeleo yanayopimika, huku watu wako wakibaki na kila wanachopata, hata wakiondoka.",
+      "thisCycle": "Mzunguko huu",
+      "sample": {
+        "analysis": "Misingi ya uchambuzi wa data",
+        "ml": "Machine learning",
+        "sql": "SQL kwa wachambuzi"
+      },
+      "title": "Fundisha timu kwa dhati"
+    },
+    "features": {
+      "invites": {
+        "title": "Mialiko kwa ukubwa wowote",
+        "body": "Alika meneja mmoja au kundi zima kwa CSV. Wanachama hujiunga wakiwa na majukumu uliyochagua."
+      },
+      "roles": {
+        "title": "Majukumu yaliyojengwa kwa ruhusa",
+        "body": "Mmiliki, msimamizi, meneja, mkufunzi, mwanachama, au majukumu maalum yaliyoundwa kutoka katalogi ya ruhusa."
+      },
+      "assignments": {
+        "title": "Ukabidhi wa kozi",
+        "body": "Kabidhi kozi kwa wanachama au vikundi. Mazoezi yanayopimwa huamua ukamilishaji, kwa hiyo maendeleo yana maana."
+      },
+      "progress": {
+        "title": "Maendeleo unayoweza kutetea",
+        "body": "Uchambuzi wa kina kwa kila mwanachama na kila kozi, na uhamishaji wa CSV kwa ripoti ambazo uongozi husoma."
+      },
+      "competitions": {
+        "title": "Mashindano ya faragha",
+        "body": "Endesha mashindano ya shirika pekee kwa seti zako za data, yanayopimwa kama ya umma."
+      },
+      "sso": {
+        "title": "SSO ya shirika na sera ya MFA",
+        "body": "Tumia mtoa utambulisho wako (Entra ID, Google Workspace), ingiza wanachama, lazimisha MFA."
+      }
+    },
+    "steps": {
+      "eyebrow": "Kuanza",
+      "title": "Tayari ndani ya mchana mmoja",
+      "create": {
+        "title": "Unda shirika lako",
+        "body": "Sanidi shirika lako, unganisha SSO ukiwa nayo, na uweke majukumu na sera."
+      },
+      "invite": {
+        "title": "Alika watu wako",
+        "body": "Mialiko ya mmoja mmoja au CSV ya mamia: wanachama huingia katika jukumu sahihi."
+      },
+      "assign": {
+        "title": "Kabidhi kozi",
+        "body": "Kwa wanachama au vikundi. Uandikishaji ni wa papo hapo, na kukabidhi hakubadilishi bili yako kamwe."
+      },
+      "track": {
+        "title": "Fuatilia na toa ripoti",
+        "body": "Tazama ukamilishaji ukipanda, kagua mawasilisho, hamisha ripoti."
+      }
+    },
+    "billing": {
+      "title": "Malipo yanayoheshimu bajeti yako",
+      "rate": {
+        "title": "Kiwango kimoja, kwa kila kiti",
+        "body": "Kiti ni mwanachama mmoja hai, mwenye katalogi nzima. Kabidhi kadiri upendavyo bila kugusa bili."
+      },
+      "seats": {
+        "title": "Viti unavyoweza kuona",
+        "body": "Dashibodi inaonyesha viti vilivyonunuliwa dhidi ya vilivyotumika, ili ujue ulipo kabla ya usasishaji."
+      },
+      "predictable": {
+        "title": "Inatabirika kila mzunguko",
+        "body": "Kila mwezi kwa chaguo-msingi. Wanaojiunga katikati ya mzunguko hutozwa kwa uwiano; wanaoondoka huachilia kiti mara moja."
+      }
+    },
+    "cta": {
+      "body": "Unda shirika lako sasa, au ongea nasi kuhusu kusambaza Datarango katika shule au kampuni yako.",
+      "createOrg": "Unda shirika",
+      "demo": "Panga onyesho",
+      "title": "Weka timu yako yote kwenye mkondo mmoja"
+    }
+  },
+  "forCreators": {
+    "hero": {
+      "apply": "Omba kuwa muundaji",
+      "eyebrow": "Kwa waundaji",
+      "footnote": "Waundaji hujiunga kwa mwaliko. Tuma ombi nasi tutawasiliana nawe.",
+      "lede": "Chapisha kozi, majaribio na mazoezi ya notebook kwenye Datarango Studio. Weka bei zako, wape wanafunzi zawadi za tokeni, na ufundishe watu wanaojifunza kwa kutenda.",
+      "yourCourse": "Kozi yako",
+      "sample": {
+        "status": {
+          "label": "Hali",
+          "value": "Imechapishwa"
+        },
+        "exercises": {
+          "label": "Mazoezi",
+          "value": "Yanapimwa kiotomatiki"
+        },
+        "price": {
+          "label": "Bei",
+          "value": "Wewe unaamua"
+        }
+      },
+      "title": "Fundisha data. Pata kipato kwa hilo."
+    },
+    "features": {
+      "formats": {
+        "title": "Miundo mingi ya masomo",
+        "body": "Andaa masomo kwa video, maandishi na sauti, na uchanganye miundo kwa uhuru ndani ya moduli."
+      },
+      "notebooks": {
+        "title": "Mazoezi hai ya notebook",
+        "body": "Ambatisha notebook za Jupyter kwenye somo lolote. Wanafunzi huendesha msimbo halisi; wewe unaandika kipimaji."
+      },
+      "tokens": {
+        "title": "Weka zawadi za tokeni",
+        "body": "Amua kila zoezi litoe tokeni ngapi. Wanafunzi wanaweza kutumia tokeni kwenye kozi zako."
+      },
+      "competitions": {
+        "title": "Andaa mashindano",
+        "body": "Unda mashindano kwa seti zako za data yenye upimaji wa kiotomatiki. Ya umma au ya faragha ya shirika."
+      },
+      "analytics": {
+        "title": "Takwimu za muundaji",
+        "body": "Uandikishaji, ukamilishaji, viwango vya kufaulu mazoezi na mapato kwa kila kozi, kwenye dashibodi moja."
+      },
+      "audience": {
+        "title": "Hadhira iliyo tayari",
+        "body": "Kozi zako zinaonekana kwa kila mwanafunzi wa Datarango punde zinapopita ukaguzi."
+      }
+    },
+    "steps": {
+      "eyebrow": "Jinsi inavyofanya kazi",
+      "title": "Kutoka wazo hadi kozi iliyochapishwa",
+      "apply": {
+        "title": "Tuma ombi",
+        "body": "Tuambie kuhusu utaalamu wako na unachopenda kufundisha. Tunakagua kila ombi binafsi."
+      },
+      "onboard": {
+        "title": "Anza rasmi",
+        "body": "Ukishakubaliwa, tunakuongoza kwenye Datarango Studio na kukuundia akaunti ya muundaji."
+      },
+      "build": {
+        "title": "Jenga na uchapishe",
+        "body": "Andaa masomo, ambatisha notebook, weka bei na zawadi za tokeni, kisha wasilisha kwa ukaguzi."
+      },
+      "paid": {
+        "title": "Lipwa",
+        "body": "Mapato huongezeka wanafunzi wanapojiandikisha, na hulipwa kwenye akaunti yako ya benki kila mwezi."
+      }
+    },
+    "earnings": {
+      "title": "Pata kipato kwa masharti yako",
+      "lede": "Zawadi za tokeni unazoweka kwa mazoezi hutoka kwenye hazina ya jukwaa: hazikugharimu chochote na huwahamasisha wanafunzi kumaliza kozi yako.",
+      "price": {
+        "title": "Wewe unaweka bei",
+        "body": "Weka bei ya kozi yako kwa naira. Wanafunzi hulipa kwa pesa, au kwa tokeni walizopata kwenye jukwaa."
+      },
+      "share": {
+        "title": "Mgawanyo wa mapato ulio wazi",
+        "body": "Asilimia iliyo wazi ya kila uandikishaji ni yako. Hakuna ada zilizofichwa."
+      },
+      "payouts": {
+        "title": "Malipo ya kila mwezi",
+        "body": "Mapato hulipwa kila mwezi kwenye akaunti yako ya benki, na jumla inayosasishwa kwenye dashibodi yako."
+      }
+    },
+    "cta": {
+      "body": "Geuza unachojua kuwa kozi ambayo watu huimaliza. Omba kujiunga na programu ya waundaji wa Datarango.",
+      "apply": "Omba kuwa muundaji",
+      "pricing": "Ona jinsi bei zinavyofanya kazi",
+      "title": "Maarifa yako yana thamani kuliko makala ya blogu"
+    }
+  },
+  "product": {
+    "courses": {
+      "eyebrow": "Kozi",
+      "lede": "Kujifunza kwa mpangilio katika uchambuzi wa data, AI na ML, kutoka kwa timu yetu na waundaji walioalikwa. Kila moduli inaishia kwa zoezi ambalo lazima ufaulu.",
+      "title": "Kozi zinazokufanya ufanye kazi",
+      "points": {
+        "p1": {
+          "title": "Kila muundo unaofaa",
+          "body": "Masomo ya video, maandishi na sauti, majaribio kama masomo, na mazoezi ya notebook — yaliyochanganywa na muundaji kulingana na maudhui."
+        },
+        "p2": {
+          "title": "Moduli unazopaswa kustahili",
+          "body": "Kila moduli inaishia kwa zoezi la lazima linalopimwa. Huwezi kufika kwenye cheti kwa kubofya tu hapa."
+        },
+        "p3": {
+          "title": "Notebook zimejengwa ndani",
+          "body": "Masomo ya notebook hufunguka moja kwa moja kwenye kipindi hai cha Jupyter, seti za data za kozi zikiwa tayari zimewekwa."
+        },
+        "p4": {
+          "title": "Maudhui yenye matoleo",
+          "body": "Unatumia toleo lililofungwa la kila kozi — waundaji wanaweza kuendelea kuiboresha bila kukuvuruga."
+        },
+        "p5": {
+          "title": "Kutoka mwanzo hadi juu",
+          "body": "Kozi zinaeleza mahitaji yake ya awali mapema, kuanzia mwanzo bila msimbo hadi ML ya uzalishaji."
+        },
+        "p6": {
+          "title": "Vyeti vinavyothibitishwa",
+          "body": "Maliza kila kitu upate cheti chenye URL ya uthibitisho wa umma — kinachoshirikiwa, kinachokaguliwa, halisi."
+        }
+      },
+      "story": {
+        "eyebrow": "Kwa vitendo",
+        "title": "Jifunze, kisha uthibitishe",
+        "body": "Masomo huchanganya video, maandishi na sauti na mazoezi ya notebook. Unasonga mbele kwa kufaulu zoezi linalopimwa, kwa hiyo kumaliza kozi kunamaanisha unaweza kufanya kazi.",
+        "b1": "Mazoezi yanayopimwa katika kila moduli",
+        "b2": "Vyeti ambavyo yeyote anaweza kuthibitisha",
+        "b3": "Toleo la kozi lililofungwa, ili kisibadilike chochote chini yako"
+      },
+      "overlay": {
+        "module": "Moduli {n} kati ya {total}",
+        "lesson": "Kusafisha data chafu",
+        "next": "Zoezi linalofuata: shughulikia thamani zinazokosekana"
+      }
+    },
+    "datasets": {
+      "eyebrow": "Seti za data",
+      "lede": "Seti za data zilizohifadhiwa na zenye matoleo zinazowekwa moja kwa moja kwenye notebook zako. Sehemu ya maandalizi ya kazi ya data, imeondolewa.",
+      "title": "Data iliyo tayari kutumika",
+      "points": {
+        "p1": {
+          "title": "Tunazihifadhi kwa ajili yako",
+          "body": "Pakia seti za data mara moja; sisi tunazihifadhi, tunaweka matoleo na kuzitoa. Vinjari kile ambacho jumuiya imechapisha."
+        },
+        "p2": {
+          "title": "Matoleo yasiyobadilika",
+          "body": "Kila toleo lililochapishwa hufungwa milele — uchambuzi na mashindano hujua daima ni data gani hasa yaliyotumia."
+        },
+        "p3": {
+          "title": "Weka, usipakue",
+          "body": "Seti za data huwekwa kwa kusoma tu kwenye vipindi vyako vya notebook katika /data — hakuna nakala, hakuna kiasi kinachotumika."
+        },
+        "p4": {
+          "title": "Viwango vya haki",
+          "body": "Viwango vya hifadhi binafsi na vya shirika huweka uhifadhi kuwa endelevu — na upakiaji wako mwenyewe chini ya udhibiti."
+        },
+        "p5": {
+          "title": "Zimejengwa kwa mashindano",
+          "body": "Seti za data za mashindano hutumia mfumo uleule — kubofya mara moja kutoka ukurasa wa seti ya data hadi notebook inayofanya kazi."
+        },
+        "p6": {
+          "title": "Zimekaguliwa na salama",
+          "body": "Upakiaji huthibitishwa na kukaguliwa kabla ya kuchapishwa. Unachoweka ndicho kilichokaguliwa."
+        }
+      },
+      "story": {
+        "eyebrow": "Bila kupakua",
+        "title": "Fungua notebook, data iko pale",
+        "body": "Seti za data huwekwa kwa kusoma tu kwenye kipindi chako katika toleo lililofungwa, kwa hiyo matokeo yako yanaweza kurudiwa na hakuna kompyuta inayojaa.",
+        "b1": "Matoleo yaliyofungwa unayoweza kunukuu",
+        "b2": "Zimewekwa, hazijapakuliwa",
+        "b3": "Data ileile ambayo mashindano hupimia"
+      },
+      "overlay": {
+        "meta": "{version} · safu {rows, number} · {format}",
+        "mounted": "Imewekwa kwa kusoma tu kwenye notebook yako"
+      }
+    },
+    "quizzes": {
+      "eyebrow": "Majaribio",
+      "lede": "Majaribio mafupi kuhusu data, AI na ML. Yafanye peke yake upate tokeni, yakute ndani ya kozi, au uyakabili kama kizuizi cha moduli.",
+      "title": "Thibitisha kwa maswali kumi",
+      "points": {
+        "p1": {
+          "title": "Maktaba yake yenyewe",
+          "body": "Majaribio si pambo la kozi tu — vinjari maktaba ya majaribio ya kujitegemea na ufanye jaribio lolote lililochapishwa moja kwa moja."
+        },
+        "p2": {
+          "title": "Aina halisi za maswali",
+          "body": "Chaguo moja, machaguo mengi, jibu fupi lenye ulinganishaji wa ruwaza, na vipande vya msimbo — vinapimwa papo hapo."
+        },
+        "p3": {
+          "title": "Zawadi za tokeni",
+          "body": "Waundaji huambatisha zawadi za tokeni kwenye majaribio. Faulu na pochi yako inaongezewa — zinazotumika kwa kozi."
+        },
+        "p4": {
+          "title": "Mipaka inayodumisha uaminifu",
+          "body": "Mipaka ya majaribio, ya muda na alama za kufaulu huwekwa kwa kila jaribio; vipima muda huthibitishwa kwenye seva."
+        },
+        "p5": {
+          "title": "Muktadha una maana",
+          "body": "Jaribio lilelile linaweza kuwa changamoto ya kujitegemea, somo la kozi, au kizuizi cha moduli — majaribio yako huhesabiwa ulipoyafanya."
+        },
+        "p6": {
+          "title": "Hakuna kuvuna zawadi",
+          "body": "Zawadi hutolewa mara moja kwa kila kanuni na zina kikomo — kufaulu jaribio lilelile katika miktadha tofauti hakulipi mara mbili kamwe."
+        }
+      },
+      "story": {
+        "eyebrow": "Ushindi wa haraka",
+        "title": "Dakika kumi, maendeleo halisi",
+        "body": "Jaribio ndiyo njia ya haraka zaidi ya kuangalia kilichobaki akilini. Faulu moja na tokeni zinaingia kwenye pochi yako, tayari kutumika kwenye kozi.",
+        "b1": "Hupimwa papo hapo unapowasilisha",
+        "b2": "Tokeni kwa kufaulu",
+        "b3": "Mipaka ya haki, inayopimwa muda kwenye seva"
+      },
+      "overlay": {
+        "question": "Swali {n} kati ya {total}",
+        "prompt": "Join ipi inahifadhi kila safu ya jedwali la kushoto?"
+      }
+    },
+    "competitions": {
+      "eyebrow": "Mashindano",
+      "lede": "Seti za data halisi, upimaji wa kiotomatiki na ubao wa viongozi hai. Ushindani ndio unaofanya mazoezi yasiwe ya hiari.",
+      "title": "Mazoezi, lakini kama mchezo",
+      "points": {
+        "p1": {
+          "title": "Upimaji wa kiotomatiki",
+          "body": "Wasilisha utabiri; mfumo wa upimaji uliotengwa huulinganisha na majibu sahihi yaliyofichwa ndani ya dakika chache."
+        },
+        "p2": {
+          "title": "Ubao wa viongozi miwili",
+          "body": "Ubao wa umma hupima sehemu ya data ya majaribio wakati mashindano yanaendelea; nafasi za mwisho hutoka sehemu ya faragha mashindano yanapofungwa."
+        },
+        "p3": {
+          "title": "Kanuni kwa kila shindano",
+          "body": "Mipaka ya mawasilisho kwa siku, sera za timu na ratiba huwekwa kwa kila shindano na kutekelezwa kiotomatiki."
+        },
+        "p4": {
+          "title": "Majibu sahihi hubaki yamefichwa",
+          "body": "Majibu hayatoki kamwe kwenye kontena la upimaji — kuchunguza seti ya majaribio kunakuondoa, si kukupa nafasi."
+        },
+        "p5": {
+          "title": "Mashindano ya faragha ya shirika",
+          "body": "Timu na shule zinaweza kuendesha mashindano ya wanachama pekee kwa seti zao za data, yakipimwa kwa mfumo uleule."
+        },
+        "p6": {
+          "title": "Yanalisha mfululizo wako",
+          "body": "Mawasilisho huhesabiwa kama shughuli ya kujifunza — XP, mfululizo na beji zote husonga unaposhindana."
+        }
+      },
+      "story": {
+        "eyebrow": "Bora pamoja",
+        "title": "Jifunze kutoka kwa walio juu ya jedwali",
+        "body": "Wasilisha utabiri, tazama nafasi yako ikibadilika, na uone viongozi walifanya nini tofauti. Zawadi huenda kwa nafasi za juu shindano linapofungwa.",
+        "b1": "Ubao wa viongozi wa umma na wa faragha",
+        "b2": "Zawadi za tokeni kwa nafasi za juu",
+        "b3": "Mashindano ya faragha kwa shirika lako"
+      },
+      "overlay": {
+        "leaderboard": "Ubao wa viongozi",
+        "you": "Wewe"
+      }
+    }
+  },
+  "about": {
+    "cta": "Anza kujifunza bure",
+    "eyebrow": "Kuhusu Datarango",
+    "lede": "Pengo kati ya kutazama mafunzo na kufanya kazi halisi ya data ndipo wanafunzi wengi hukata tamaa. Tunaliziba kwa notebook halisi, mazoezi yanayopimwa, na ushindani unaokuweka mkweli.",
+    "title": "Ujuzi wa vitendo wa data, unaofikika",
+    "storyTitle": "Hadithi yetu hadi sasa",
+    "story1": "Tulianzisha Datarango baada ya kuona watu wengi wenye uwezo wakikwama kati ya “nimemaliza kozi” na “ninaweza kufanya kazi.” Kilichokosekana hakikuwa maudhui zaidi. Kilikuwa mahali ambapo kuandika msimbo halisi kwa data halisi ni jambo la kawaida, si hitimisho.",
+    "story2": "Kwa hiyo tulijenga jukwaa moja kuzunguka wazo hilo: kozi ambazo moduli zake huwezi kumaliza bila kufaulu zoezi la vitendo, notebook zinazoishi ndani ya kivinjari chako na kukumbuka ulipoachia, seti za data unazoweka badala ya kupakua, na mashindano yanayogeuza mazoezi kuwa mchezo.",
+    "story3": "Leo Datarango inahudumia wanafunzi binafsi pamoja na timu na shule zinazowafundisha: jukwaa moja, akaunti moja, kipimo kimoja cha kweli cha maendeleo.",
+    "valuesTitle": "Tunachojiwekea",
+    "values": {
+      "doing": {
+        "title": "Kutenda kunashinda kutazama",
+        "body": "Hakuna anayejifunza sayansi ya data kwa video pekee. Kila kozi inamaliza moduli zake kwa mazoezi ya vitendo yanayopimwa, kwa sababu ujuzi uko katika kutenda."
+      },
+      "proof": {
+        "title": "Ushahidi kuliko ahadi",
+        "body": "Vyeti vinathibitishwa hadharani. Nafasi za ubao wa viongozi hupatikana kwa juhudi. Ripoti za maendeleo huonyesha kazi halisi, si muda kwenye ukurasa."
+      },
+      "yours": {
+        "title": "Kujifunza kwako ni kwako",
+        "body": "Kozi ulizopewa hubaki zako, hata kama shirika lililozilipia litaondoka. Notebook, pochi, historia: ni zako."
+      },
+      "market": {
+        "title": "Imejengwa kwa soko letu",
+        "body": "Wanafunzi, shule na kampuni za Afrika ndio hadhira yetu ya kwanza, kuanzia bei kwa naira hadi mashindano kwa data za ndani."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Wasiliana nasi",
+    "lede": "Mauzo, msaada, ushirikiano au vyombo vya habari: chagua njia hapa chini na mtu halisi atakujibu, kwa kawaida ndani ya siku moja ya kazi.",
+    "title": "Ongea na mtu",
+    "demo": "Panga onyesho",
+    "channels": {
+      "teams": {
+        "title": "Timu na shule",
+        "body": "Unasambaza Datarango katika shirika? Panga onyesho tukuonyeshe dashibodi, malipo na jinsi ya kuanza."
+      },
+      "support": {
+        "title": "Msaada",
+        "body": "Umekwama kwenye chochote: akaunti, kozi, kipindi cha notebook? Tunalenga kujibu ndani ya siku moja ya kazi."
+      },
+      "other": {
+        "title": "Mengine yote",
+        "body": "Ushirikiano, vyombo vya habari, kufundisha kwenye Datarango, au kusalimia tu. Tunasoma kila kitu."
+      }
+    }
+  },
+  "blog": {
+    "eyebrow": "Blogu",
+    "title": "Maandishi kutoka karakana",
+    "lede": "Uchambuzi wa kina kuhusu ujuzi wa data na AI, maelezo ya mashindano, na jinsi tunavyojenga Datarango yenyewe.",
+    "soonTitle": "Makala za kwanza zinakuja hivi karibuni",
+    "soonBody": "Tunaandika kundi la kwanza sasa. Jiunge na jukwaa na utapata habari za makala mpya kwenye arifa zako.",
+    "join": "Jiunge na Datarango"
+  },
+  "careers": {
+    "eyebrow": "Ajira",
+    "title": "Jenga mahali ambapo watu hujifunza kwa kutenda",
+    "lede": "Sisi ni timu ndogo inayojenga bidhaa kubwa — kujifunza, notebook, mashindano, malipo. Kama hiyo ndiyo aina ya changamoto unayoipenda, tungependa kusikia kutoka kwako hata kabla nafasi haijatangazwa.",
+    "noRolesTitle": "Hakuna nafasi wazi kwa sasa",
+    "noRolesBody": "Tunaajiri watu wa kipekee hata kabla ya hitaji. Tutumie CV yako na maelezo mafupi ya unachotaka kusimamia — uhandisi, maudhui au ukuaji."
+  },
+  "verify": {
+    "metaTitle": "{course} — cheti kilichothibitishwa",
+    "metaDescription": "Cheti cha Datarango {serial} cha {course}, kilichotolewa {date}.",
+    "notFoundTitle": "Cheti hakijapatikana",
+    "notFoundDescription": "Nambari hii ya cheti cha Datarango haikuweza kuthibitishwa.",
+    "verified": "Cheti kimethibitishwa",
+    "issued": "Kimetolewa {date}",
+    "explainer": "Cheti hiki kilitolewa na Datarango baada ya kukamilisha kila somo na kila zoezi la mwisho wa moduli katika kozi.",
+    "failedTitle": "Hatukuweza kuthibitisha nambari hiyo",
+    "failedBody": "Hakuna cheti cha Datarango kinacholingana na <code>{serial}</code>. Angalia kama kuna kosa la uchapaji — nambari zinaonekana kama <code>{pattern}</code> na hazina kamwe herufi I, L, O au U.",
+    "back": "Rudi Datarango"
+  },
+  "meta": {
+    "about": {
+      "title": "Kuhusu",
+      "description": "Datarango ipo ili kufanya ujuzi wa vitendo wa data na AI ufikike kwa yeyote mwenye udadisi na kivinjari."
+    },
+    "blog": {
+      "title": "Blogu",
+      "description": "Maandishi kuhusu data, AI, na kujifunza kwa kutenda — kutoka kwa timu ya Datarango."
+    },
+    "careers": {
+      "title": "Ajira",
+      "description": "Tusaidie kujenga mahali ambapo Afrika hujifunza data na AI kwa kutenda."
+    },
+    "competitions": {
+      "title": "Mashindano",
+      "description": "Mashindano ya mtindo wa Kaggle yenye upimaji wa kiotomatiki, ubao wa viongozi wa umma na wa faragha, na matukio ya faragha ya mashirika."
+    },
+    "contact": {
+      "title": "Wasiliana nasi",
+      "description": "Ongea na timu ya Datarango: mauzo, maonyesho, msaada, au kitu kingine chochote."
+    },
+    "courses": {
+      "title": "Kozi",
+      "description": "Kozi zilizopangwa za uchambuzi wa data, AI na ML — masomo ya video, maandishi na sauti yenye mazoezi yanayopimwa katika kila moduli."
+    },
+    "datasets": {
+      "title": "Seti za data",
+      "description": "Seti za data zilizohifadhiwa na zenye matoleo zinazowekwa moja kwa moja kwenye notebook zako — bila kupakua, bila kusanidi."
+    },
+    "forCreators": {
+      "title": "Kwa waundaji",
+      "description": "Chapisha kozi, majaribio na mazoezi ya notebook kwenye Datarango Studio. Weka bei zako, wape wanafunzi zawadi za tokeni, na uwafikie maelfu ya wataalamu wa data."
+    },
+    "forTeams": {
+      "title": "Kwa timu na shule",
+      "description": "Ingiza shirika lako, kabidhi kozi, fuatilia maendeleo halisi na ulipe tu unachokabidhi — Datarango kwa timu na shule."
+    },
+    "pricing": {
+      "title": "Bei",
+      "description": "Kiwango cha bure kwa watu binafsi, kisha jisajili, nunua kozi moja, au tumia tokeni ulizopata. Timu na shule hulipa kiwango cha kila mwezi kwa kila kiti."
+    },
+    "quizzes": {
+      "title": "Majaribio",
+      "description": "Majaribio ya kujitegemea yenye zawadi za tokeni — jipime kwenye mada za data, AI na ML, au yakute ndani ya kozi."
+    }
   }
 }

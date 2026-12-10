@@ -10,10 +10,27 @@ import type { AccentToken } from "@datarango/ui";
  * sections hidden) until then. Nothing here is ever invented.
  */
 
+/** Each photo's description for screen readers, by key, in the `photos` messages. */
+export type PhotoAlt =
+  | "campus"
+  | "laptop"
+  | "analyst"
+  | "professional"
+  | "graduate"
+  | "coding"
+  | "studying"
+  | "earning"
+  | "team"
+  | "lecture"
+  | "training"
+  | "colleagues"
+  | "pair"
+  | "monitor";
+
 export interface Photo {
   src: string;
-  /** What the photo shows, for screen readers. */
-  alt: string;
+  /** What the photo shows, for screen readers: `t(`photos.${alt}`)`. */
+  alt: PhotoAlt;
 }
 
 export interface HeroPhoto extends Photo {
@@ -42,27 +59,27 @@ const img = (file: string) => `/assets/marketing/${file}`;
 export const HERO_PHOTOS: HeroPhoto[] = [
   {
     src: img("student-campus.jpg"),
-    alt: "A smiling student with a backpack and notes outside a campus building",
+    alt: "campus",
     accent: "amber",
   },
   {
     src: img("learner-laptop.jpg"),
-    alt: "A woman with long braids working on a laptop by a window",
+    alt: "laptop",
     accent: "violet",
   },
   {
     src: img("analyst-tablet.jpg"),
-    alt: "A woman with a tablet in a corridor beside a server room",
+    alt: "analyst",
     accent: "sky",
   },
   {
     src: img("professional-laptop.jpg"),
-    alt: "A woman smiling behind her laptop, surrounded by plants",
+    alt: "professional",
     accent: "lime",
   },
   {
     src: img("graduate.jpg"),
-    alt: "A graduate in cap and gown smiling over her shoulder",
+    alt: "graduate",
     accent: "rose",
   },
 ];
@@ -71,59 +88,59 @@ export const HERO_PHOTOS: HeroPhoto[] = [
 export const PHOTOS = {
   coding: {
     src: img("developer-coding.jpg"),
-    alt: "A developer in headphones writing code at a desk",
+    alt: "coding",
   },
   studying: {
     src: img("learner-notes.jpg"),
-    alt: "A woman reviewing her notes at a desk with a laptop",
+    alt: "studying",
   },
   analyst: {
     src: img("analyst-tablet.jpg"),
-    alt: "A woman with a tablet in a corridor beside a server room",
+    alt: "analyst",
   },
   earning: {
     src: img("learner-smiling.jpg"),
-    alt: "A woman smiling at her desk with a laptop and open notebook",
+    alt: "earning",
   },
   team: {
     src: img("team-table.jpg"),
-    alt: "A team gathered round a table working through plans together",
+    alt: "team",
   },
   lecture: {
     src: img("students-lecture.jpg"),
-    alt: "Students chatting at their desks in a lecture hall",
+    alt: "lecture",
   },
   training: {
     src: img("team-training.jpg"),
-    alt: "A team round a long meeting table, each with a laptop",
+    alt: "training",
   },
   colleagues: {
     src: img("colleagues-laptop.jpg"),
-    alt: "Two colleagues looking at a laptop together",
+    alt: "colleagues",
   },
   pair: {
     src: img("pair-laptop.jpg"),
-    alt: "Two friends leaning in to look at a laptop screen",
+    alt: "pair",
   },
   monitor: {
     src: img("analyst-monitor.jpg"),
-    alt: "A man with headphones round his neck working at a monitor",
+    alt: "monitor",
   },
   campus: {
     src: img("student-campus.jpg"),
-    alt: "A smiling student with a backpack and notes outside a campus building",
+    alt: "campus",
   },
   laptop: {
     src: img("learner-laptop.jpg"),
-    alt: "A woman with long braids working on a laptop by a window",
+    alt: "laptop",
   },
   professional: {
     src: img("professional-laptop.jpg"),
-    alt: "A woman smiling behind her laptop, surrounded by plants",
+    alt: "professional",
   },
   graduate: {
     src: img("graduate.jpg"),
-    alt: "A graduate in cap and gown smiling over her shoulder",
+    alt: "graduate",
   },
 } satisfies Record<string, Photo>;
 
