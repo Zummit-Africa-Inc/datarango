@@ -7,7 +7,9 @@
     "./styles/tokens.css": "./src/styles/tokens.css",
     "./fonts": "./src/fonts.ts",
     "./accents": "./src/config/accents.ts",
-    "./brand-theme": "./src/lib/brand-theme.ts"
+    "./brand-theme": "./src/lib/brand-theme.ts",
+    "./i18n/request": "./src/i18n/request.ts",
+    "./i18n": "./src/i18n/config.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

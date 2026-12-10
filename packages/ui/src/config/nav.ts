@@ -81,7 +81,7 @@ export const LEARNER_NAV: NavGroup[] = [
         ],
       },
       {
-        label: "Practise",
+        label: "Practice",
         href: "/dashboard/practise",
         icon: NotebookPen,
         children: [
