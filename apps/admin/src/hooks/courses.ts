@@ -2,6 +2,8 @@
 
 import { useApi } from "@datarango/api";
 
+import type { ReviewModule } from "@/hooks/review";
+
 /**
  * Courses across the platform, for staff. Every course can be read with
  * learning:courses:view; only Datarango's own (owner "platform") can be
@@ -54,13 +56,8 @@ export interface StaffCourseDetail {
   learningOutcomes: string[];
   prerequisites: string[];
   targetAudience: string | null;
-  modules: {
-    id: string;
-    position: number;
-    title: string;
-    summary: string;
-    lessons: { id: string; position: number; title: string }[];
-  }[];
+  /** Every module and lesson in full, as the creator saved them. */
+  modules: ReviewModule[];
 }
 
 export interface CourseInput {
@@ -109,6 +106,41 @@ export const useStaffCourses = (filters: {
 export const useStaffCourse = (courseId: string) =>
   useApi.query<StaffCourseDetail>([...COURSES, "one", courseId], `/staff/courses/${courseId}`, {
     orgScoped: false,
+  });
+
+export type QuestionKind = "mcq" | "multiSelect" | "shortAnswer" | "codeSnippet" | "notebook";
+
+/** A quiz as its author sees it, answer keys included. */
+export interface StaffQuiz {
+  quizId: string;
+  title: string;
+  description: string;
+  status: "draft" | "published" | "archived";
+  passThresholdPercent: number;
+  /** 0 means unlimited. */
+  maxAttempts: number;
+  timeLimitSeconds: number | null;
+  pointsAvailable: number;
+  updatedAt: string;
+  questions: {
+    id: string;
+    position: number;
+    kind: QuestionKind;
+    prompt: string;
+    points: number;
+    options: { id: string; text: string }[];
+    /** Option ids for choice questions; accepted answers otherwise. */
+    correct: string[];
+    requiresManualGrading: boolean;
+    starterCode: string;
+  }[];
+}
+
+/** Any quiz a course uses, for staff with learning:courses:view. */
+export const useStaffQuiz = (quizId: string | null | undefined) =>
+  useApi.query<StaffQuiz>([...COURSES, "quiz", quizId ?? ""], `/staff/quizzes/${quizId}`, {
+    orgScoped: false,
+    enabled: !!quizId,
   });
 
 export const useCreateCourse = () =>
