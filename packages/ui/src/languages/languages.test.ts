@@ -21,8 +21,18 @@ const flatten = (tree: Tree, prefix = ""): Record<string, string> =>
     ),
   );
 
-/** {placeholders} and <tags> a message uses, order-free. */
-const tokens = (message: string) => (message.match(/\{\w+\}|<\/?\w+>/g) ?? []).sort();
+/**
+ * The arguments and tags a message uses: `{name}` and the `count` in
+ * `{count, plural, …}` alike (a language may pluralize where English needn't),
+ * and `<b>`-style tags. Each named once.
+ */
+const tokens = (message: string) =>
+  [
+    ...new Set([
+      ...[...message.matchAll(/\{\s*(\w+)\s*[,}]/g)].map((m) => `{${m[1]}}`),
+      ...(message.match(/<\/?\w+>/g) ?? []),
+    ]),
+  ].sort();
 
 const english = flatten(en);
 

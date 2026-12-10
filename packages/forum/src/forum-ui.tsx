@@ -1,6 +1,6 @@
 "use client";
 
-import { formatDistanceToNowStrict } from "date-fns";
+import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 
 import {
@@ -21,7 +21,11 @@ import {
 import { useParticipants } from "./hooks";
 import { REASON_MAX, REASON_MIN, type ModerationView, type PersonRef } from "./types";
 
-export const ago = (iso: string) => `${formatDistanceToNowStrict(new Date(iso))} ago`;
+/** "3 hours ago", in the reader's language. */
+export const useAgo = () => {
+  const format = useFormatter();
+  return (iso: string) => format.relativeTime(new Date(iso));
+};
 
 const MENTION = /@\[([^\]\n]{1,80})\]\(([0-9a-f-]{36})\)/gi;
 
@@ -50,49 +54,53 @@ export const Body = ({ text, className }: { text: string; className?: string }) 
   );
 };
 
-export const Author = ({ person }: { person: PersonRef }) => (
-  <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
-    {person.name}
-    {person.isCourseAuthor && (
-      <Badge tone="primary" size="sm">
-        Instructor
-      </Badge>
-    )}
-  </span>
-);
-
-const ROLE_LABEL: Record<string, string> = {
-  creator: "the instructor",
-  organization: "the organization",
-  staff: "Datarango staff",
+export const Author = ({ person }: { person: PersonRef }) => {
+  const t = useTranslations("forum");
+  return (
+    <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
+      {person.name}
+      {person.isCourseAuthor && (
+        <Badge tone="primary" size="sm">
+          {t("instructor")}
+        </Badge>
+      )}
+    </span>
+  );
 };
 
-const STATE_LABEL: Record<string, string> = {
-  hidden: "Hidden",
-  removed: "Removed",
-  deleted: "Deleted by author",
-  visible: "Restored",
-};
+const ROLES = ["creator", "organization", "staff"] as const;
+const STATES = ["hidden", "removed", "deleted", "visible"] as const;
+const isOneOf = <T extends string>(list: readonly T[], value: string): value is T =>
+  (list as readonly string[]).includes(value);
 
 /** Why something looks the way it does, for the people allowed to know. */
-export const ModerationNote = ({ moderation }: { moderation: ModerationView }) => (
-  <div
-    className={cn(
-      "rounded-md border px-3 py-2 text-xs",
-      moderation.visibility === "visible"
-        ? "border-border bg-muted/50 text-foreground-muted"
-        : "border-warning/40 bg-warning-soft text-warning",
-    )}
-  >
-    <span className="font-medium">
-      {STATE_LABEL[moderation.visibility] ?? moderation.visibility}
-    </span>
-    {moderation.by && <> by {ROLE_LABEL[moderation.by] ?? moderation.by}</>}
-    {moderation.at && <> · {ago(moderation.at)}</>}
-    {moderation.staffLocked && <> · Locked by staff</>}
-    {moderation.reason && <p className="mt-1">Reason: {moderation.reason}</p>}
-  </div>
-);
+export const ModerationNote = ({ moderation }: { moderation: ModerationView }) => {
+  const t = useTranslations("forum");
+  const ago = useAgo();
+  const by = moderation.by;
+  return (
+    <div
+      className={cn(
+        "rounded-md border px-3 py-2 text-xs",
+        moderation.visibility === "visible"
+          ? "border-border bg-muted/50 text-foreground-muted"
+          : "border-warning/40 bg-warning-soft text-warning",
+      )}
+    >
+      <span className="font-medium">
+        {isOneOf(STATES, moderation.visibility)
+          ? t(`moderationState.${moderation.visibility}`)
+          : moderation.visibility}
+      </span>
+      {by && <> {t("moderatedBy", { who: isOneOf(ROLES, by) ? t(`moderatorRole.${by}`) : by })}</>}
+      {moderation.at && <> · {ago(moderation.at)}</>}
+      {moderation.staffLocked && <> · {t("lockedByStaff")}</>}
+      {moderation.reason && (
+        <p className="mt-1">{t("reasonLine", { reason: moderation.reason })}</p>
+      )}
+    </div>
+  );
+};
 
 /**
  * A text box that offers people to mention after "@". The pick is written
@@ -114,6 +122,7 @@ export const Composer = ({
   rows?: number;
   id?: string;
 }) => {
+  const t = useTranslations("forum");
   const ref = useRef<HTMLTextAreaElement>(null);
   const [query, setQuery] = useState<{ start: number; text: string } | null>(null);
   const { data: people } = useParticipants(courseId, query !== null);
@@ -173,7 +182,7 @@ export const Composer = ({
       {query && matches.length > 0 && (
         <ul
           role="listbox"
-          aria-label="Mention someone"
+          aria-label={t("mention")}
           className="border-border bg-popover absolute z-20 mt-1 w-64 overflow-hidden rounded-md border shadow-md"
         >
           {matches.map((p) => (
@@ -182,7 +191,7 @@ export const Composer = ({
                 type="button"
                 role="option"
                 aria-selected={false}
-                className="hover:bg-muted flex w-full items-center justify-between px-3 py-2 text-left text-sm"
+                className="hover:bg-muted flex w-full items-center justify-between px-3 py-2 text-start text-sm"
                 onMouseDown={(e) => {
                   e.preventDefault();
                   pick(p);
@@ -190,16 +199,14 @@ export const Composer = ({
               >
                 {p.name}
                 {p.isCourseAuthor && (
-                  <span className="text-foreground-subtle text-xs">Instructor</span>
+                  <span className="text-foreground-subtle text-xs">{t("instructor")}</span>
                 )}
               </button>
             </li>
           ))}
         </ul>
       )}
-      <p className="text-foreground-subtle mt-1 text-xs">
-        Type @ to mention someone in this discussion.
-      </p>
+      <p className="text-foreground-subtle mt-1 text-xs">{t("mentionHint")}</p>
     </div>
   );
 };
@@ -216,21 +223,22 @@ export const ReasonField = ({
   required: boolean;
   id?: string;
 }) => {
+  const t = useTranslations("forum");
   const length = value.trim().length;
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={id}>Reason{required ? "" : " (optional)"}</Label>
+      <Label htmlFor={id}>{required ? t("reason") : t("reasonOptional")}</Label>
       <Textarea
         id={id}
         rows={3}
         maxLength={REASON_MAX}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="The person affected will see this."
+        placeholder={t("reasonPlaceholder")}
       />
       <p className="text-foreground-subtle text-xs">
         {required && length < REASON_MIN
-          ? `At least ${REASON_MIN} characters.`
+          ? t("reasonMin", { min: REASON_MIN })
           : `${length}/${REASON_MAX}`}
       </p>
     </div>
@@ -266,6 +274,7 @@ export const ReasonDialog = ({
   onConfirm: (reason: string) => void;
   children?: ReactNode;
 }) => {
+  const t = useTranslations("forum");
   const [reason, setReason] = useState("");
   return (
     <Dialog
@@ -286,14 +295,14 @@ export const ReasonDialog = ({
         </div>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">{t("cancel")}</Button>
           </DialogClose>
           <Button
             variant={destructive ? "destructive" : "default"}
             disabled={pending || !reasonOk(reason, reasonRequired)}
             onClick={() => onConfirm(reason.trim())}
           >
-            {pending ? "Working…" : confirmLabel}
+            {pending ? t("working") : confirmLabel}
           </Button>
         </DialogFooter>
       </DialogContent>

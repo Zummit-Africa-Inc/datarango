@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { Check, FileText, Loader2, Pencil, RefreshCw, Trash2, X } from "lucide-react";
 
@@ -59,12 +60,13 @@ export const NotebookWorkspace = ({
   historyOpen,
   onHistoryOpenChange,
 }: NotebookWorkspaceProps) => {
+  const t = useTranslations("notebook");
   const { kernel, status, error } = useKernel(sessionId);
 
   return (
     <section className="min-w-0">
       {error && (
-        <p className="text-destructive mb-3 text-sm">Could not connect to the kernel: {error}</p>
+        <p className="text-destructive mb-3 text-sm">{t("kernelConnectFailed", { error })}</p>
       )}
       {path ? (
         <NotebookEditor
@@ -77,10 +79,8 @@ export const NotebookWorkspace = ({
       ) : (
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
           <FileText className="text-muted-foreground mx-auto size-7" strokeWidth={1.5} />
-          <p className="text-ink mt-3 font-medium">No notebook open</p>
-          <p className="text-muted-foreground mt-1 text-sm">
-            Start a new notebook, or open one from History.
-          </p>
+          <p className="text-ink mt-3 font-medium">{t("noneOpen")}</p>
+          <p className="text-muted-foreground mt-1 text-sm">{t("noneOpenHint")}</p>
           <div className="mt-3 flex justify-center">
             <KernelBadge status={status} />
           </div>
@@ -117,6 +117,7 @@ const NotebookHistory = ({
   activePath,
   onOpen,
 }: NotebookHistoryProps) => {
+  const t = useTranslations("notebook");
   const [files, setFiles] = useState<ContentsEntry[] | null>(null);
   const [listError, setListError] = useState<string | null>(null);
 
@@ -130,9 +131,9 @@ const NotebookHistory = ({
       );
       setListError(null);
     } catch (err) {
-      setListError(err instanceof Error ? err.message : "Could not list your files");
+      setListError(err instanceof Error ? err.message : t("listFailed"));
     }
-  }, [sessionId]);
+  }, [sessionId, t]);
 
   // Listed on open rather than kept live: saves happen every few seconds and
   // nobody is looking at the list while they do.
@@ -145,20 +146,18 @@ const NotebookHistory = ({
       <SheetContent side="right" className="w-80 gap-0 p-0 sm:max-w-80">
         <SheetHeader className="border-hairline border-b">
           <div className="flex items-center justify-between pr-8">
-            <SheetTitle>Notebook history</SheetTitle>
+            <SheetTitle>{t("history")}</SheetTitle>
             <Button
               size="icon-xs"
               variant="ghost"
-              aria-label="Refresh"
-              title="Refresh"
+              aria-label={t("refresh")}
+              title={t("refresh")}
               onClick={() => void refresh()}
             >
               <RefreshCw />
             </Button>
           </div>
-          <SheetDescription>
-            Saved to your home folder — kept when the session ends.
-          </SheetDescription>
+          <SheetDescription>{t("historyDescription")}</SheetDescription>
         </SheetHeader>
 
         <div className="overflow-y-auto">
@@ -166,10 +165,10 @@ const NotebookHistory = ({
             <p className="text-destructive px-4 py-3 text-xs">{listError}</p>
           ) : !files ? (
             <p className="text-muted-foreground flex items-center gap-2 px-4 py-3 text-xs">
-              <Loader2 className="size-3 animate-spin" /> Loading…
+              <Loader2 className="size-3 animate-spin" /> {t("loading")}
             </p>
           ) : files.length === 0 ? (
-            <p className="text-muted-foreground px-4 py-6 text-center text-sm">No notebooks yet.</p>
+            <p className="text-muted-foreground px-4 py-6 text-center text-sm">{t("noneYet")}</p>
           ) : (
             <ul className="py-1">
               {files.map((file) => (
@@ -198,9 +197,6 @@ const NotebookHistory = ({
   );
 };
 
-const modified = (iso: string) =>
-  new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-
 const FileRow = ({
   file,
   active,
@@ -214,6 +210,8 @@ const FileRow = ({
   onRename: (to: string) => Promise<void>;
   onDelete: () => Promise<void>;
 }) => {
+  const t = useTranslations("notebook");
+  const format = useFormatter();
   const [mode, setMode] = useState<"view" | "rename" | "confirm-delete">("view");
   const [name, setName] = useState(file.name.replace(/\.ipynb$/, ""));
   const [busy, setBusy] = useState(false);
@@ -226,7 +224,7 @@ const FileRow = ({
       await action();
       setMode("view");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "That didn't work");
+      setError(err instanceof Error ? err.message : t("failed"));
     } finally {
       setBusy(false);
     }
@@ -257,7 +255,7 @@ const FileRow = ({
             size="icon-xs"
             variant="ghost"
             type="submit"
-            aria-label="Save name"
+            aria-label={t("saveName")}
             disabled={busy}
           >
             <Check />
@@ -266,7 +264,7 @@ const FileRow = ({
             size="icon-xs"
             variant="ghost"
             type="button"
-            aria-label="Cancel"
+            aria-label={t("cancel")}
             onClick={() => setMode("view")}
           >
             <X />
@@ -282,13 +280,16 @@ const FileRow = ({
       <button
         type="button"
         onClick={onOpen}
-        className="text-ink hover:text-ink/80 flex min-w-0 flex-1 items-start gap-2 py-1.5 text-left"
+        className="text-ink hover:text-ink/80 flex min-w-0 flex-1 items-start gap-2 py-1.5 text-start"
       >
         <FileText className="text-muted-foreground mt-0.5 size-3.5 shrink-0" />
         <span className="min-w-0">
           <span className="block truncate text-sm">{file.name}</span>
           <span className="text-muted-foreground block text-[11px]">
-            {modified(file.last_modified)}
+            {format.dateTime(new Date(file.last_modified), {
+              dateStyle: "medium",
+              timeStyle: "short",
+            })}
           </span>
         </span>
       </button>
@@ -300,12 +301,12 @@ const FileRow = ({
             disabled={busy}
             onClick={() => void act(onDelete)}
           >
-            Delete
+            {t("delete")}
           </Button>
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label="Cancel"
+            aria-label={t("cancel")}
             onClick={() => setMode("view")}
           >
             <X />
@@ -316,8 +317,8 @@ const FileRow = ({
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label="Rename"
-            title="Rename"
+            aria-label={t("rename")}
+            title={t("rename")}
             onClick={() => setMode("rename")}
           >
             <Pencil />
@@ -325,8 +326,8 @@ const FileRow = ({
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label="Delete"
-            title="Delete"
+            aria-label={t("delete")}
+            title={t("delete")}
             onClick={() => setMode("confirm-delete")}
           >
             <Trash2 />
