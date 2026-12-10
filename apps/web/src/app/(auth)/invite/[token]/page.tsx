@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
@@ -20,6 +21,7 @@ export default function InvitePage() {
   const params = useSearchParams();
   const status = useAuthStatus();
   const user = useUser();
+  const t = useTranslations("inviteDone");
 
   const preview = useApi.query<InvitePreview>(
     ["invite-preview", token, user?.id ?? "guest"],
@@ -60,10 +62,10 @@ export default function InvitePage() {
         params.get("accept") === "1" ? { acceptPolicy: params.get("policy") === "1" } : null
       }
       homeHref="/dashboard"
-      homeLabel="Go to your dashboard"
+      homeLabel={t("home")}
       done={{
-        label: "Go to your dashboard",
-        description: "Courses they assign you will show on your dashboard.",
+        label: t("home"),
+        description: t("description"),
         onClick: () => window.location.assign("/dashboard"),
       }}
     />

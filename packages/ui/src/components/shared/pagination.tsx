@@ -7,6 +7,19 @@ import { cn } from "../../lib";
 import { Button } from "../ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 
+/** What's being paged, as a key into `pagination.nouns` (pluralized per language). */
+export type PaginationNoun =
+  | "broadcast"
+  | "competition"
+  | "course"
+  | "creator"
+  | "dataset"
+  | "organization"
+  | "quiz"
+  | "rule"
+  | "subscription"
+  | "user";
+
 interface Props {
   page: number;
   pageSize: number;
@@ -15,10 +28,8 @@ interface Props {
   /** Shows a rows-per-page select when given. */
   onPageSizeChange?: (pageSize: number) => void;
   className?: string;
-  /** Noun for the count, already translated, e.g. "course" → "1–20 of 134 courses". */
-  noun?: string;
-  /** The plural, already translated; defaults to `noun` + "s", which only suits English. */
-  plural?: string;
+  /** What's counted, e.g. "course" → "1–20 of 134 courses". */
+  noun?: PaginationNoun;
   /** Options for the size select. The current size is always included. */
   pageSizes?: number[];
   showPageSizeChange?: boolean;
@@ -34,7 +45,6 @@ export const Pagination = ({
   onPageChange,
   onPageSizeChange,
   noun,
-  plural,
   pageSizes = PAGE_SIZES,
   className,
 }: Props) => {
@@ -45,7 +55,7 @@ export const Pagination = ({
 
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);
-  const label = noun ? ` ${total === 1 ? noun : (plural ?? `${noun}s`)}` : "";
+  const label = noun ? ` ${t(`nouns.${noun}`, { count: total })}` : "";
 
   return (
     <nav

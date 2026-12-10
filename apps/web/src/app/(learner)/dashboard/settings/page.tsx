@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { PageLayout, TabList, TabPanel, ThemeSelect } from "@datarango/ui";
@@ -12,30 +13,25 @@ import { EmailStatus } from "@/components/settings/email-status";
 import { ProfileForm } from "@/components/settings/profile-form";
 import { MfaSection } from "@/components/settings/mfa-section";
 
-const TABS = [
-  { label: "Profile", value: "profile" },
-  { label: "Account", value: "account" },
-  { label: "Appearance", value: "appearance" },
-  { label: "Security", value: "security" },
-  { label: "Billing", value: "billing" },
-  { label: "Notifications", value: "notifications" },
-];
+const TABS = ["profile", "account", "appearance", "security", "billing", "notifications"] as const;
 
 export default function SettingsPage() {
-  const [activeTab, setActiveTab] = useState("profile");
+  const t = useTranslations("settings");
+  const [activeTab, setActiveTab] = useState<string>("profile");
+  const tabs = TABS.map((value) => ({ value, label: t(`tabs.${value}`) }));
 
   // ?tab=notifications is where every email's unsubscribe link lands. Read
   // after mount rather than with useSearchParams, which would need a Suspense
   // boundary around the whole page for static rendering.
   useEffect(() => {
     const tab = new URLSearchParams(window.location.search).get("tab");
-    if (tab && TABS.some((t) => t.value === tab)) setActiveTab(tab);
+    if (tab && (TABS as readonly string[]).includes(tab)) setActiveTab(tab);
   }, []);
 
   return (
-    <PageLayout title="Settings" subtitle="Manage your profile, account and security.">
+    <PageLayout title={t("title")} subtitle={t("subtitle")}>
       <div className="space-y-6">
-        <TabList activeTab={activeTab} onTabChange={setActiveTab} tabs={TABS} />
+        <TabList activeTab={activeTab} onTabChange={setActiveTab} tabs={tabs} />
         <div>
           {/*
             Both of these components existed and were imported by nothing, so
@@ -54,10 +50,8 @@ export default function SettingsPage() {
           </TabPanel>
           <TabPanel selected={activeTab} value="appearance">
             <section className="border-hairline rounded-xs border p-5">
-              <h2 className="text-base">Theme</h2>
-              <p className="text-muted-foreground mt-1 text-sm">
-                System follows your device&apos;s light or dark setting.
-              </p>
+              <h2 className="text-base">{t("theme.title")}</h2>
+              <p className="text-muted-foreground mt-1 text-sm">{t("theme.body")}</p>
               <ThemeSelect className="mt-4" />
             </section>
           </TabPanel>
@@ -72,11 +66,8 @@ export default function SettingsPage() {
                 subjects and no routes — so this says so plainly rather than
                 rendering controls that would fail, or a fake plan. */}
             <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-              <p className="text-ink font-medium">Billing isn&apos;t live yet</p>
-              <p className="text-muted-foreground mt-1">
-                Everything on the platform is free while billing is being built. There is no plan,
-                no card on file and nothing to cancel.
-              </p>
+              <p className="text-ink font-medium">{t("billing.title")}</p>
+              <p className="text-muted-foreground mt-1">{t("billing.body")}</p>
             </div>
           </TabPanel>
           <TabPanel selected={activeTab} value="notifications">

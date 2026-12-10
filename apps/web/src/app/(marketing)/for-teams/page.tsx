@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
 import {
   TeamsBilling,
@@ -8,10 +9,9 @@ import {
   TeamsSteps,
 } from "@/components/marketing/for-teams";
 
-export const metadata: Metadata = {
-  title: "For Teams & Schools",
-  description:
-    "Onboard your organization, assign courses, track real progress and pay only for what you assign — Datarango for teams and schools.",
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations("meta.forTeams");
+  return { title: t("title"), description: t("description") };
 };
 
 export default function ForTeamsPage() {

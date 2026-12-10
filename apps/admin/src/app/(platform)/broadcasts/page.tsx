@@ -136,7 +136,7 @@ export default function BroadcastsPage() {
             page={page}
             pages={Math.max(1, Math.ceil((data?.total ?? 0) / (data?.pageSize ?? 25)))}
             total={data?.total ?? 0}
-            noun="broadcasts"
+            noun="broadcast"
             onPage={setPage}
           />
         </>

@@ -1,24 +1,26 @@
+import { useTranslations } from "next-intl";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
 import { PageHero } from "@/components/marketing/page-hero";
 import { PricingFaq, PricingPlans } from "@/components/marketing/pricing";
 import { PHOTOS } from "@/content/marketing";
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  description:
-    "A free tier for individuals, then subscribe, buy a single course, or spend earned tokens. Teams and schools pay a flat monthly rate per seat.",
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations("meta.pricing");
+  return { title: t("title"), description: t("description") };
 };
 
 export default function PricingPage() {
+  const t = useTranslations("pricing.hero");
   return (
     <main>
       <PageHero
         accent="lime"
-        eyebrow="Pricing"
-        lede="A free tier that never expires, then your choice: subscribe for everything, buy a single course, or spend tokens you earned. Organisations pay a flat monthly rate per seat, and every seated member gets the whole catalogue."
+        eyebrow={t("eyebrow")}
+        lede={t("lede")}
         photo={PHOTOS.graduate}
-        title="Start free. Upgrade however suits you"
+        title={t("title")}
       />
       <PricingPlans />
       <PricingFaq />

@@ -1,12 +1,13 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import { Bell, Check, CheckCheck } from "lucide-react";
 
 import {
-  NOTIFICATION_CATEGORY_LABEL,
   isLoud,
-  notificationCopy,
+  useCategoryLabel,
+  useNotificationCopy,
   useInbox,
   useMarkAllNotificationsRead,
   useMarkNotificationsRead,
@@ -27,12 +28,6 @@ import {
 type Tab = "all" | "unread" | "read";
 const TABS: Tab[] = ["all", "unread", "read"];
 
-const TAB_LABELS: Record<Tab, string> = {
-  all: "All",
-  unread: "Unread",
-  read: "Read",
-};
-
 /**
  * The full inbox: every notification, newest first, with All / Unread / Read
  * tabs, mark one or all as read, and older pages on demand.
@@ -43,6 +38,7 @@ const TAB_LABELS: Record<Tab, string> = {
  * the server's total, not the loaded subset.
  */
 export function NotificationList() {
+  const t = useTranslations("notifications");
   const { params, set } = useListParams({ tab: listParam.oneOf(TABS, "all") });
   const { tab } = params;
 
@@ -66,8 +62,8 @@ export function NotificationList() {
 
   return (
     <PageLayout
-      title="Notifications"
-      subtitle="Course approvals, certificates, levels and badges."
+      title={t("page.title")}
+      subtitle={t("page.subtitle")}
       actions={
         unreadCount > 0
           ? [
@@ -79,7 +75,7 @@ export function NotificationList() {
                 onClick={() => markAllRead.mutate()}
               >
                 <CheckCheck className="size-4" />
-                Mark all as read
+                {t("markAllRead")}
               </Button>,
             ]
           : []
@@ -93,9 +89,9 @@ export function NotificationList() {
             value: value,
             label: (
               <>
-                {TAB_LABELS[value]}
+                {t(`page.tabs.${value}`)}
                 {value === "unread" && unreadCount > 0 && (
-                  <span className="text-foreground-subtle ml-1.5 font-mono text-xs">
+                  <span className="text-foreground-subtle ms-1.5 font-mono text-xs">
                     {unreadCount}
                   </span>
                 )}
@@ -113,16 +109,12 @@ export function NotificationList() {
             icon={Bell}
             title={
               tab === "unread"
-                ? "You're all caught up"
+                ? t("page.empty.unread")
                 : tab === "read"
-                  ? "Nothing read yet"
-                  : "Nothing here yet"
+                  ? t("page.empty.read")
+                  : t("page.empty.all")
             }
-            hint={
-              tab === "unread"
-                ? "No unread notifications."
-                : "You'll hear about course approvals, certificates, levels and badges here."
-            }
+            hint={tab === "unread" ? t("page.empty.unreadHint") : t("page.empty.hint")}
           />
         ) : (
           <ul className="border-hairline bg-card divide-hairline divide-y rounded-xs border">
@@ -136,7 +128,7 @@ export function NotificationList() {
             ))}
             {shown.length === 0 && (
               <li className="text-muted-foreground px-4 py-6 text-center text-sm">
-                None in what&apos;s loaded. Load older notifications to see more.
+                {t("page.noneLoaded")}
               </li>
             )}
           </ul>
@@ -150,7 +142,7 @@ export function NotificationList() {
               disabled={inbox.isFetchingNextPage}
               onClick={() => inbox.fetchNextPage()}
             >
-              {inbox.isFetchingNextPage ? "Loading…" : "Load older notifications"}
+              {inbox.isFetchingNextPage ? t("loading") : t("page.loadOlder")}
             </Button>
           </div>
         )}
@@ -168,7 +160,17 @@ function NotificationRow({
   marking: boolean;
   onRead: () => void;
 }) {
-  const copy = notificationCopy(entry);
+  const t = useTranslations("notifications");
+  const format = useFormatter();
+  const categoryLabel = useCategoryLabel();
+  const copy = useNotificationCopy()(entry);
+  /** "5 minutes ago", "yesterday"; a date once it's more than a week old. */
+  const timeAgo = (iso: string) => {
+    const date = new Date(iso);
+    return Date.now() - date.getTime() < 7 * 86_400_000
+      ? format.relativeTime(date)
+      : format.dateTime(date, { dateStyle: "medium" });
+  };
   const unread = !entry.readAt;
 
   const text = (
@@ -176,13 +178,19 @@ function NotificationRow({
       <p className={unread ? "text-ink text-sm font-medium" : "text-ink text-sm"}>{copy.title}</p>
       {copy.body && <p className="text-muted-foreground mt-0.5 text-sm">{copy.body}</p>}
       <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-xs">
-        <time dateTime={entry.createdAt} title={new Date(entry.createdAt).toLocaleString()}>
+        <time
+          dateTime={entry.createdAt}
+          title={format.dateTime(new Date(entry.createdAt), {
+            dateStyle: "medium",
+            timeStyle: "short",
+          })}
+        >
           {timeAgo(entry.createdAt)}
         </time>
-        <span>{NOTIFICATION_CATEGORY_LABEL[entry.category] ?? "General"}</span>
+        <span>{categoryLabel(entry.category)}</span>
         {isLoud(entry.priority) && (
           <Badge appearance="soft" tone={entry.priority === "urgent" ? "danger" : "warning"}>
-            {entry.priority === "urgent" ? "Urgent" : "Important"}
+            {entry.priority === "urgent" ? t("priority.urgent") : t("priority.high")}
           </Badge>
         )}
       </p>
@@ -197,7 +205,7 @@ function NotificationRow({
             ? "bg-primary-500 mt-1.5 size-2 shrink-0 rounded-full"
             : "mt-1.5 size-2 shrink-0 rounded-full bg-transparent"
         }
-        aria-label={unread ? "Unread" : "Read"}
+        aria-label={unread ? t("unread") : t("read")}
       />
       {/* Opening a notification counts as reading it. */}
       {copy.href ? (
@@ -213,29 +221,12 @@ function NotificationRow({
           variant="ghost"
           disabled={marking}
           onClick={onRead}
-          aria-label={`Mark "${copy.title}" as read`}
+          aria-label={t("page.markOneRead", { title: copy.title })}
         >
           <Check className="size-4" />
-          Mark as read
+          {t("page.markRead")}
         </Button>
       )}
     </li>
   );
-}
-
-const relative = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
-
-/** "5 minutes ago", "yesterday"; a date once it's more than a week old. */
-function timeAgo(iso: string): string {
-  const seconds = Math.round((new Date(iso).getTime() - Date.now()) / 1000);
-  const abs = Math.abs(seconds);
-  if (abs < 60) return relative.format(seconds, "second");
-  if (abs < 3600) return relative.format(Math.round(seconds / 60), "minute");
-  if (abs < 86_400) return relative.format(Math.round(seconds / 3600), "hour");
-  if (abs < 7 * 86_400) return relative.format(Math.round(seconds / 86_400), "day");
-  return new Date(iso).toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
 }

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
@@ -29,44 +30,47 @@ export const PhotoFrame = ({
   priority?: boolean;
   sizes?: string;
   className?: string;
-}) => (
-  <div className={cn("relative", className)}>
-    {side === "right" ? (
-      <HalfMoon accent={accent} className="absolute -bottom-8 -left-8" size={140} />
-    ) : (
-      <Circle accent={accent} className="absolute -top-8 -right-8" size={140} />
-    )}
-    <div
-      className={cn(
-        "relative overflow-hidden rounded-3xl p-2.5",
-        aspect,
-        ACCENT_CLASSES[accent].soft,
+}) => {
+  const t = useTranslations("photos");
+  return (
+    <div className={cn("relative", className)}>
+      {side === "right" ? (
+        <HalfMoon accent={accent} className="absolute -start-8 -bottom-8" size={140} />
+      ) : (
+        <Circle accent={accent} className="absolute -end-8 -top-8" size={140} />
       )}
-    >
-      <div className="relative h-full overflow-hidden rounded-2xl">
-        <Image
-          alt={photo.alt}
-          className="object-cover"
-          fill
-          priority={priority}
-          sizes={sizes}
-          src={photo.src}
-        />
-      </div>
-    </div>
-    {overlay && (
       <div
-        aria-hidden
         className={cn(
-          "border-border bg-card text-foreground absolute -bottom-8 hidden w-64 rounded-2xl border p-4 shadow-(--shadow-high) sm:block",
-          side === "right" ? "-right-6" : "-left-6",
+          "relative overflow-hidden rounded-3xl p-2.5",
+          aspect,
+          ACCENT_CLASSES[accent].soft,
         )}
       >
-        {overlay}
+        <div className="relative h-full overflow-hidden rounded-2xl">
+          <Image
+            alt={t(photo.alt)}
+            className="object-cover"
+            fill
+            priority={priority}
+            sizes={sizes}
+            src={photo.src}
+          />
+        </div>
       </div>
-    )}
-  </div>
-);
+      {overlay && (
+        <div
+          aria-hidden
+          className={cn(
+            "border-border bg-card text-foreground absolute -bottom-8 hidden w-64 rounded-2xl border p-4 shadow-(--shadow-high) sm:block",
+            side === "right" ? "-end-6" : "-start-6",
+          )}
+        >
+          {overlay}
+        </div>
+      )}
+    </div>
+  );
+};
 
 /** Small accent pill above a heading. */
 export const Eyebrow = ({ accent, children }: { accent: AccentToken; children: ReactNode }) => (

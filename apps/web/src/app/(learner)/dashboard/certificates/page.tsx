@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import Link from "next/link";
 import { BadgeCheck, Check, Copy, Download, ExternalLink, Loader2 } from "lucide-react";
@@ -9,26 +10,22 @@ import { Button, PageLayout, Skeleton } from "@datarango/ui";
 import { requestCertificatePdfUrl, useMyCertificates } from "@/hooks/learning";
 
 export default function CertificatesPage() {
+  const t = useTranslations("certificates");
+  const format = useFormatter();
   const { data, isLoading } = useMyCertificates();
   const certificates = data?.certificates ?? [];
 
   return (
-    <PageLayout
-      title="Certificates"
-      subtitle="Earned by completing every lesson and end-of-module exercise."
-    >
+    <PageLayout title={t("title")} subtitle={t("subtitle")}>
       {isLoading ? (
         <Skeleton skeleton="list" rows={3} />
       ) : certificates.length === 0 ? (
         <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
           <BadgeCheck className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">No certificates yet</p>
-          <p className="text-muted-foreground mt-1 text-sm">
-            Finish a course — every lesson plus each module&apos;s exercise — and one is issued
-            automatically.
-          </p>
+          <p className="font-heading text-ink mt-3 text-lg">{t("empty")}</p>
+          <p className="text-muted-foreground mt-1 text-sm">{t("emptyHint")}</p>
           <Button asChild className="mt-6" variant="outline">
-            <Link href="/dashboard/courses">Browse courses</Link>
+            <Link href="/dashboard/courses">{t("browse")}</Link>
           </Button>
         </div>
       ) : (
@@ -45,11 +42,8 @@ export default function CertificatesPage() {
                   {certificate.courseTitle}
                 </h2>
                 <p className="text-muted-foreground mt-0.5 text-sm">
-                  Issued{" "}
-                  {new Date(certificate.issuedAt).toLocaleDateString(undefined, {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
+                  {t("issued", {
+                    date: format.dateTime(new Date(certificate.issuedAt), { dateStyle: "long" }),
                   })}
                 </p>
                 <p className="mono-data text-muted-foreground mt-1 text-xs">{certificate.serial}</p>
@@ -62,7 +56,7 @@ export default function CertificatesPage() {
                   {/* The public page — what a hiring manager actually opens. */}
                   <Link href={`/verify/${certificate.serial}`} target="_blank">
                     <ExternalLink className="size-3.5" />
-                    View
+                    {t("view")}
                   </Link>
                 </Button>
               </div>
@@ -80,14 +74,15 @@ export default function CertificatesPage() {
  * rather than disappearing, so the learner knows one is coming.
  */
 const DownloadPdfButton = ({ assetId }: { assetId: string | null }) => {
+  const t = useTranslations("certificates");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   if (!assetId) {
     return (
-      <Button disabled size="sm" title="Your PDF is being prepared" variant="ghost">
+      <Button disabled size="sm" title={t("preparing")} variant="ghost">
         <Download className="size-3.5" />
-        PDF soon
+        {t("pdfSoon")}
       </Button>
     );
   }
@@ -108,7 +103,7 @@ const DownloadPdfButton = ({ assetId }: { assetId: string | null }) => {
   return (
     <Button disabled={busy} onClick={download} size="sm" variant="ghost">
       {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
-      {failed ? "Try again" : "PDF"}
+      {failed ? t("retry") : t("pdf")}
     </Button>
   );
 };
@@ -118,6 +113,7 @@ const DownloadPdfButton = ({ assetId }: { assetId: string | null }) => {
  * link into a CV or a message is the actual thing people want to do with this.
  */
 const CopyLinkButton = ({ serial }: { serial: string }) => {
+  const t = useTranslations("certificates");
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -135,7 +131,7 @@ const CopyLinkButton = ({ serial }: { serial: string }) => {
   return (
     <Button onClick={copy} size="sm" variant="ghost">
       {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-      {copied ? "Copied" : "Copy link"}
+      {copied ? t("copied") : t("copy")}
     </Button>
   );
 };

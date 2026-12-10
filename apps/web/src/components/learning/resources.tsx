@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Paperclip } from "lucide-react";
 
 /**
@@ -11,12 +12,13 @@ import { Paperclip } from "lucide-react";
  *
  * When the slice lands this takes `courseId` and lists the attachments for it.
  */
-export const Resources = () => (
-  <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-    <Paperclip className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-    <p className="text-ink font-heading mt-3 text-lg">No resources yet</p>
-    <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">
-      Slides, datasets and any files the creator attaches to this course will appear here.
-    </p>
-  </div>
-);
+export const Resources = () => {
+  const t = useTranslations("resources");
+  return (
+    <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+      <Paperclip className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
+      <p className="text-ink font-heading mt-3 text-lg">{t("empty")}</p>
+      <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">{t("emptyHint")}</p>
+    </div>
+  );
+};

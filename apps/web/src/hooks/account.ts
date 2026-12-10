@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
 /** Your own profile, as accounts' `/auth/profile` returns it. */
@@ -21,28 +22,36 @@ const PROFILE = ["account-profile"];
 export const useAccountProfile = () =>
   useApi.query<AccountProfile>(PROFILE, "/auth/profile", { orgScoped: false });
 
-export const useUpdateProfile = () =>
-  useApi.mutation<ProfileEdit, AccountProfile>("/auth/profile", {
+export const useUpdateProfile = () => {
+  const t = useTranslations("settings");
+  return useApi.mutation<ProfileEdit, AccountProfile>("/auth/profile", {
     method: "PUT",
     invalidates: [PROFILE],
-    toast: { success: "Profile saved" },
+    toast: { success: t("toast.profileSaved") },
   });
+};
 
 /** Changes a password you know; other devices are signed out. */
-export const useChangePassword = () =>
-  useApi.mutation<{ currentPassword: string; newPassword: string }, unknown>(
+export const useChangePassword = () => {
+  const t = useTranslations("settings");
+  return useApi.mutation<{ currentPassword: string; newPassword: string }, unknown>(
     "/auth/password/change",
-    { toast: { success: "Password changed. Other devices have been signed out." } },
+    { toast: { success: t("toast.passwordChanged") } },
   );
+};
 
 /** For accounts with no password yet. */
-export const useSetPassword = () =>
-  useApi.mutation<{ password: string }, unknown>("/auth/password/set", {
+export const useSetPassword = () => {
+  const t = useTranslations("settings");
+  return useApi.mutation<{ password: string }, unknown>("/auth/password/set", {
     invalidates: [PROFILE],
-    toast: { success: "Password set" },
+    toast: { success: t("toast.passwordSet") },
   });
+};
 
-export const useSignOutOtherDevices = () =>
-  useApi.mutation<void, unknown>("/auth/sessions/sign-out-others", {
-    toast: { success: "Other devices will be signed out within 10 minutes." },
+export const useSignOutOtherDevices = () => {
+  const t = useTranslations("settings");
+  return useApi.mutation<void, unknown>("/auth/sessions/sign-out-others", {
+    toast: { success: t("toast.othersSignedOut") },
   });
+};

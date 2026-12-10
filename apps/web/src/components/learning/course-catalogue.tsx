@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { BookOpen, Search } from "lucide-react";
 import { useMemo } from "react";
 import Link from "next/link";
@@ -31,12 +32,6 @@ import {
 const TABS = ["all", "in-progress", "completed"] as const;
 type Tab = (typeof TABS)[number];
 
-const TAB_LABELS: Record<Tab, string> = {
-  all: "All",
-  "in-progress": "In progress",
-  completed: "Completed",
-};
-
 const PAGE_SIZES = [12, 24, 48];
 
 const GRID = "grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4";
@@ -49,6 +44,8 @@ const GRID = "grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4";
  * "Saved" waits for bookmarks to exist (contract-gaps.md).
  */
 export const CourseCatalogue = ({ defaultTab }: { defaultTab: Tab }) => {
+  const t = useTranslations("catalog");
+  const format = useFormatter();
   const { params, set } = useListParams({
     tab: listParam.oneOf(TABS, defaultTab),
     q: listParam.string(),
@@ -68,12 +65,8 @@ export const CourseCatalogue = ({ defaultTab }: { defaultTab: Tab }) => {
 
   return (
     <PageLayout
-      title={defaultTab === "all" ? "All courses" : "My courses"}
-      subtitle={
-        defaultTab === "all"
-          ? "Everything published on Datarango."
-          : "Courses you've enrolled in, and how far you've got."
-      }
+      title={defaultTab === "all" ? t("allTitle") : t("mineTitle")}
+      subtitle={defaultTab === "all" ? t("allSubtitle") : t("mineSubtitle")}
     >
       <div>
         <TabList
@@ -83,10 +76,10 @@ export const CourseCatalogue = ({ defaultTab }: { defaultTab: Tab }) => {
             value: value,
             label: (
               <>
-                {TAB_LABELS[value]}
+                {t(`tabs.${value}`)}
                 {value !== "all" && (
-                  <span className="text-foreground-subtle ml-1.5 font-mono text-xs">
-                    {counts[value]}
+                  <span className="text-foreground-subtle ms-1.5 font-mono text-xs">
+                    {format.number(counts[value])}
                   </span>
                 )}
               </>
@@ -98,7 +91,7 @@ export const CourseCatalogue = ({ defaultTab }: { defaultTab: Tab }) => {
       <ListToolbar
         search={
           tab === "all"
-            ? { value: q, onChange: (next) => set({ q: next }), placeholder: "Search courses…" }
+            ? { value: q, onChange: (next) => set({ q: next }), placeholder: t("search") }
             : undefined
         }
         view={{ value: view, onChange: (next) => set({ view: next }) }}
@@ -149,6 +142,7 @@ const AllCourses = ({
   onPage,
   onSize,
 }: PagingProps & { search: string; enrolledIds: Set<string> }) => {
+  const t = useTranslations("catalog");
   const { data, isLoading } = useDiscoverCourses({ search, page, pageSize: size });
   const courses = data?.courses ?? [];
   const total = data?.total ?? 0;
@@ -158,10 +152,8 @@ const AllCourses = ({
     return (
       <EmptyState
         icon={search ? Search : BookOpen}
-        title={search ? "Nothing matches that search" : "No courses published yet"}
-        hint={
-          search ? "Try a different term." : "Once creators publish, their courses show up here."
-        }
+        title={search ? t("noMatch") : t("noneYet")}
+        hint={search ? t("noMatchHint") : t("noneYetHint")}
       />
     );
   }
@@ -206,6 +198,7 @@ const EnrolledCourses = ({
   onPage,
   onSize,
 }: PagingProps & { enrollments: Enrollment[]; loading: boolean; tab: Tab }) => {
+  const t = useTranslations("catalog");
   const sorted = useMemo(
     () => [...enrollments].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
     [enrollments],
@@ -218,15 +211,11 @@ const EnrolledCourses = ({
       <EmptyState
         icon={BookOpen}
         accent="lime"
-        title={tab === "completed" ? "Nothing completed yet" : "Nothing in progress"}
-        hint={
-          tab === "completed"
-            ? "Finish every lesson in a course and it lands here, with its certificate."
-            : "Enrol in a course and it shows up here with your progress."
-        }
+        title={tab === "completed" ? t("noneCompleted") : t("noneInProgress")}
+        hint={tab === "completed" ? t("noneCompletedHint") : t("noneInProgressHint")}
         action={
           <Button asChild size="sm">
-            <Link href="/dashboard/courses">Browse courses</Link>
+            <Link href="/dashboard/courses">{t("browse")}</Link>
           </Button>
         }
       />
@@ -264,43 +253,47 @@ const EnrolledCourses = ({
 };
 
 /** List view row (§7.3): 120px thumbnail, title and summary, then price or status. */
-const CourseRow = ({ course, enrolled }: { course: Course; enrolled: boolean }) => (
-  <li>
-    <Link
-      href={`/dashboard/courses/${course.id}`}
-      className="hover:bg-muted/60 flex items-center gap-4 p-3 transition-colors sm:p-4"
-    >
-      <CatalogueThumbnail
-        id={course.id}
-        title={course.title}
-        imageUrl={course.imageUrl}
-        className="w-24 shrink-0 rounded-md sm:w-30"
-      />
-      <div className="min-w-0 flex-1">
-        <p className="font-display text-foreground truncate font-semibold">{course.title}</p>
-        <p className="text-foreground-muted mt-0.5 line-clamp-2 text-sm">
-          {course.summary || "No summary yet."}
-        </p>
-      </div>
-      <div className="shrink-0">
-        {enrolled ? (
-          <Badge tone="success" appearance="soft">
-            Enrolled
-          </Badge>
-        ) : (
-          <CoursePrice pricesJson={course.pricesJson} />
-        )}
-      </div>
-    </Link>
-  </li>
-);
+const CourseRow = ({ course, enrolled }: { course: Course; enrolled: boolean }) => {
+  const t = useTranslations("catalog");
+  return (
+    <li>
+      <Link
+        href={`/dashboard/courses/${course.id}`}
+        className="hover:bg-muted/60 flex items-center gap-4 p-3 transition-colors sm:p-4"
+      >
+        <CatalogueThumbnail
+          id={course.id}
+          title={course.title}
+          imageUrl={course.imageUrl}
+          className="w-24 shrink-0 rounded-md sm:w-30"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="font-display text-foreground truncate font-semibold">{course.title}</p>
+          <p className="text-foreground-muted mt-0.5 line-clamp-2 text-sm">
+            {course.summary || t("noSummary")}
+          </p>
+        </div>
+        <div className="shrink-0">
+          {enrolled ? (
+            <Badge tone="success" appearance="soft">
+              {t("enrolled")}
+            </Badge>
+          ) : (
+            <CoursePrice pricesJson={course.pricesJson} />
+          )}
+        </div>
+      </Link>
+    </li>
+  );
+};
 
 /** An enrolment resolved through its course tree (works even if the course left the catalogue). */
 const useEnrolledCourse = (enrollment: Enrollment) => {
+  const t = useTranslations("catalog");
   const { data: tree } = useCourseTree(enrollment.courseId);
   const { data: progress } = useCourseProgress(enrollment.courseId, true);
   return {
-    title: tree?.course.title ?? "Untitled course",
+    title: tree?.course.title ?? t("untitled"),
     summary: tree?.course.summary ?? "",
     imageUrl: tree?.course.imageUrl ?? null,
     // Finished means the enrolment says so, never a percentage that rounds to 100.
@@ -310,18 +303,21 @@ const useEnrolledCourse = (enrollment: Enrollment) => {
   };
 };
 
-const EnrolledStatus = ({ percent, completed }: { percent: number; completed: boolean }) =>
-  completed ? (
+const EnrolledStatus = ({ percent, completed }: { percent: number; completed: boolean }) => {
+  const t = useTranslations("catalog");
+  return completed ? (
     <Badge tone="success" appearance="soft">
-      Completed
+      {t("tabs.completed")}
     </Badge>
   ) : percent === 0 ? (
-    <span className="text-foreground-muted text-sm">Not started</span>
+    <span className="text-foreground-muted text-sm">{t("notStarted")}</span>
   ) : (
     <ProgressRing value={Math.min(percent, 99)} size={40} thickness={5} accent="lime" showValue />
   );
+};
 
 const EnrolledCard = ({ enrollment }: { enrollment: Enrollment }) => {
+  const t = useTranslations("catalog");
   const course = useEnrolledCourse(enrollment);
   return (
     <Link
@@ -338,11 +334,11 @@ const EnrolledCard = ({ enrollment }: { enrollment: Enrollment }) => {
           {course.title}
         </h3>
         <p className="text-foreground-muted line-clamp-2 flex-1 text-sm">
-          {enrollment.grantedByOrgId ? "Assigned by your organisation" : course.summary}
+          {enrollment.grantedByOrgId ? t("assigned") : course.summary}
         </p>
         <div className="mt-2 flex items-center justify-between gap-3">
           <span className="text-primary text-sm font-medium">
-            {course.completed ? "Review" : course.percent > 0 ? "Continue" : "Start"}
+            {course.completed ? t("review") : course.percent > 0 ? t("continue") : t("start")}
           </span>
           <EnrolledStatus percent={course.percent} completed={course.completed} />
         </div>
@@ -352,6 +348,7 @@ const EnrolledCard = ({ enrollment }: { enrollment: Enrollment }) => {
 };
 
 const EnrolledRow = ({ enrollment }: { enrollment: Enrollment }) => {
+  const t = useTranslations("catalog");
   const course = useEnrolledCourse(enrollment);
   return (
     <li>
@@ -368,7 +365,7 @@ const EnrolledRow = ({ enrollment }: { enrollment: Enrollment }) => {
         <div className="min-w-0 flex-1">
           <p className="font-display text-foreground truncate font-semibold">{course.title}</p>
           <p className="text-foreground-muted mt-0.5 line-clamp-2 text-sm">
-            {enrollment.grantedByOrgId ? "Assigned by your organisation" : course.summary}
+            {enrollment.grantedByOrgId ? t("assigned") : course.summary}
           </p>
         </div>
         <div className="shrink-0">

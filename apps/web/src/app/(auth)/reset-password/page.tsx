@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -11,6 +12,7 @@ import { AuthCard } from "@/components/auth/auth-card";
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
 const Page = () => {
+  const t = useTranslations("auth");
   const token = useSearchParams().get("token");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -23,11 +25,11 @@ const Page = () => {
     setError(null);
 
     if (password.length < 8) {
-      setError("Password must be at least 8 characters.");
+      setError(t("reset.tooShort", { min: 8 }));
       return;
     }
     if (password !== confirm) {
-      setError("Passwords don't match.");
+      setError(t("reset.mismatch"));
       return;
     }
 
@@ -41,7 +43,7 @@ const Page = () => {
 
     if (!res?.ok) {
       const problem = res ? await res.json().catch(() => null) : null;
-      setError(problem?.title ?? "This reset link is invalid or has expired.");
+      setError(problem?.title ?? t("reset.expired"));
       return;
     }
 
@@ -50,13 +52,9 @@ const Page = () => {
 
   if (!token) {
     return (
-      <AuthCard
-        cell="reset"
-        title="Invalid link"
-        subtitle="This password reset link is missing or malformed."
-      >
+      <AuthCard cell="reset" title={t("reset.invalidTitle")} subtitle={t("reset.invalidSubtitle")}>
         <Button className="w-full" variant="outline" asChild>
-          <Link href="/forgot-password">Request a new link</Link>
+          <Link href="/forgot-password">{t("reset.requestNew")}</Link>
         </Button>
       </AuthCard>
     );
@@ -64,27 +62,19 @@ const Page = () => {
 
   if (done) {
     return (
-      <AuthCard
-        cell="reset"
-        title="Password updated"
-        subtitle="Your password has been changed. Sign in with your new password."
-      >
+      <AuthCard cell="reset" title={t("reset.doneTitle")} subtitle={t("reset.doneSubtitle")}>
         <Button className="w-full" asChild>
-          <Link href="/signin">Back to sign in</Link>
+          <Link href="/signin">{t("backToSignIn")}</Link>
         </Button>
       </AuthCard>
     );
   }
 
   return (
-    <AuthCard
-      cell="reset"
-      title="Set a new password"
-      subtitle="Choose a strong password you haven't used here before."
-    >
+    <AuthCard cell="reset" title={t("reset.title")} subtitle={t("reset.subtitle")}>
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div className="space-y-1.5">
-          <Label htmlFor="password">New password</Label>
+          <Label htmlFor="password">{t("reset.newPassword")}</Label>
           <Input
             autoComplete="new-password"
             id="password"
@@ -95,7 +85,7 @@ const Page = () => {
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="confirm-password">Confirm password</Label>
+          <Label htmlFor="confirm-password">{t("reset.confirmPassword")}</Label>
           <Input
             autoComplete="new-password"
             id="confirm-password"
@@ -107,7 +97,7 @@ const Page = () => {
         </div>
         {error && <p className="text-error text-sm">{error}</p>}
         <Button className="w-full" disabled={submitting} type="submit">
-          {submitting ? "Updating…" : "Set new password"}
+          {submitting ? t("reset.submitting") : t("reset.submit")}
         </Button>
       </form>
     </AuthCard>

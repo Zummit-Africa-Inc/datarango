@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -14,6 +15,7 @@ const EMPTY: ProfileEdit = { displayName: "", phone: null, location: null, bio: 
 
 /** Name, phone, location and bio. Email is shown here but changed nowhere yet. */
 export const ProfileForm = () => {
+  const t = useTranslations("settings");
   const { data: profile, isLoading } = useAccountProfile();
   const save = useUpdateProfile();
   const [draft, setDraft] = useState<ProfileEdit>(EMPTY);
@@ -57,14 +59,12 @@ export const ProfileForm = () => {
   return (
     <form onSubmit={submit} className="border-hairline bg-card space-y-5 rounded-xs border p-6">
       <div className="space-y-1">
-        <h2 className="font-heading text-ink text-lg">Personal information</h2>
-        <p className="text-muted-foreground text-sm">
-          Your name shows on your certificates, leaderboards and to organizations you join.
-        </p>
+        <h2 className="font-heading text-ink text-lg">{t("profile.title")}</h2>
+        <p className="text-muted-foreground text-sm">{t("profile.body")}</p>
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="p-name">Name</Label>
+        <Label htmlFor="p-name">{t("profile.name")}</Label>
         <Input
           id="p-name"
           value={draft.displayName}
@@ -74,24 +74,23 @@ export const ProfileForm = () => {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="p-email">Email address</Label>
+        <Label htmlFor="p-email">{t("profile.email")}</Label>
         <IconInput icon={Mail}>
-          <Input id="p-email" value={profile.email} disabled className="pl-9" />
+          <Input id="p-email" value={profile.email} disabled className="ps-9" />
         </IconInput>
         <p className="text-muted-foreground text-xs">
-          Your sign-in email.{" "}
-          {profile.emailVerified ? "Verified." : "Not verified yet — see Account."}
+          {profile.emailVerified ? t("profile.emailVerified") : t("profile.emailUnverified")}
         </p>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor="p-phone">Phone number</Label>
+          <Label htmlFor="p-phone">{t("profile.phone")}</Label>
           <IconInput icon={Phone}>
             <Input
               id="p-phone"
               type="tel"
-              className="pl-9"
+              className="ps-9"
               placeholder="+234 800 000 0000"
               value={draft.phone ?? ""}
               onChange={set("phone")}
@@ -100,12 +99,12 @@ export const ProfileForm = () => {
           </IconInput>
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="p-location">Location</Label>
+          <Label htmlFor="p-location">{t("profile.location")}</Label>
           <IconInput icon={MapPin}>
             <Input
               id="p-location"
-              className="pl-9"
-              placeholder="Lagos, Nigeria"
+              className="ps-9"
+              placeholder={t("profile.locationPlaceholder")}
               value={draft.location ?? ""}
               onChange={set("location")}
               maxLength={120}
@@ -115,25 +114,25 @@ export const ProfileForm = () => {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="p-bio">Bio</Label>
+        <Label htmlFor="p-bio">{t("profile.bio")}</Label>
         <Textarea
           id="p-bio"
           className="min-h-24"
-          placeholder="A line or two about you and what you're learning."
+          placeholder={t("profile.bioPlaceholder")}
           value={bio}
           onChange={set("bio")}
         />
         <p className={`text-xs ${bio.length > BIO_MAX ? "text-danger" : "text-muted-foreground"}`}>
-          {BIO_MAX - bio.length} characters remaining
+          {t("profile.remaining", { count: BIO_MAX - bio.length })}
         </p>
       </div>
 
       <div className="flex gap-2">
         <Button type="submit" disabled={!dirty || !valid || save.isPending}>
-          {save.isPending ? "Saving…" : "Save changes"}
+          {save.isPending ? t("saving") : t("saveChanges")}
         </Button>
         <Button type="button" variant="ghost" disabled={!dirty || save.isPending} onClick={reset}>
-          Cancel
+          {t("cancel")}
         </Button>
       </div>
     </form>
@@ -148,7 +147,7 @@ const IconInput = ({
   children: React.ReactNode;
 }) => (
   <div className="relative">
-    <Icon className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+    <Icon className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2" />
     {children}
   </div>
 );

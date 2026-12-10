@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { getApi, useApi } from "@datarango/api";
 
 /**
@@ -182,11 +183,13 @@ export const useMyEnrollments = () =>
     orgScoped: false,
   });
 
-export const useEnroll = (courseId: string) =>
-  useApi.mutation<void, Enrollment>(`/learning/enrollment/courses/${courseId}`, {
+export const useEnroll = (courseId: string) => {
+  const t = useTranslations("toasts");
+  return useApi.mutation<void, Enrollment>(`/learning/enrollment/courses/${courseId}`, {
     invalidates: [ENROLLMENTS, progressKey(courseId)],
-    toast: { success: "You're enrolled" },
+    toast: { success: t("enrolled") },
   });
+};
 
 /**
  * Progress for a course the learner is enrolled in. Disabled when not enrolled —

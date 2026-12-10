@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { Bell, CheckCheck } from "lucide-react";
 
 import { Badge, Button, Skeleton } from "@datarango/ui";
@@ -19,6 +20,9 @@ import { useInbox, useMarkAllRead, useMarkRead, type InboxEntry } from "@/hooks/
  * An unknown template shows its own name rather than nothing.
  */
 export const NotificationInbox = () => {
+  const t = useTranslations("settings.inbox");
+  const format = useFormatter();
+  const describe = useDescribe();
   const { data, isLoading } = useInbox();
   const markRead = useMarkRead();
   const markAllRead = useMarkAllRead();
@@ -32,8 +36,8 @@ export const NotificationInbox = () => {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <h3 className="text-ink text-sm font-medium">Your notifications</h3>
-          {unread > 0 && <Badge variant="success">{unread} unread</Badge>}
+          <h3 className="text-ink text-sm font-medium">{t("title")}</h3>
+          {unread > 0 && <Badge variant="success">{t("unread", { count: unread })}</Badge>}
         </div>
         {unread > 0 && (
           <Button
@@ -43,7 +47,7 @@ export const NotificationInbox = () => {
             onClick={() => markAllRead.mutate()}
           >
             <CheckCheck className="size-3.5" />
-            Mark all read
+            {t("markAllRead")}
           </Button>
         )}
       </div>
@@ -51,10 +55,8 @@ export const NotificationInbox = () => {
       {items.length === 0 ? (
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
           <Bell className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">Nothing here yet</p>
-          <p className="text-muted-foreground mt-1 text-sm">
-            You&apos;ll hear about course approvals, certificates and competition results here.
-          </p>
+          <p className="font-heading text-ink mt-3 text-lg">{t("emptyTitle")}</p>
+          <p className="text-muted-foreground mt-1 text-sm">{t("emptyBody")}</p>
         </div>
       ) : (
         <ul className="border-hairline bg-card rounded-xs border">
@@ -69,12 +71,16 @@ export const NotificationInbox = () => {
                     ? "bg-muted mt-1.5 size-2 shrink-0 rounded-full"
                     : "bg-primary-500 mt-1.5 size-2 shrink-0 rounded-full"
                 }
-                aria-label={entry.readAt ? "Read" : "Unread"}
+                aria-label={entry.readAt ? t("read") : t("unreadDot")}
               />
               <div className="min-w-0 flex-1">
                 <p className="text-ink">{describe(entry)}</p>
                 <p className="text-muted-foreground mt-0.5 text-xs">
-                  {new Date(entry.createdAt).toLocaleString()} · {entry.category}
+                  {format.dateTime(new Date(entry.createdAt), {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  })}{" "}
+                  · {entry.category}
                 </p>
               </div>
               {!entry.readAt && (
@@ -84,7 +90,7 @@ export const NotificationInbox = () => {
                   disabled={markRead.isPending}
                   onClick={() => markRead.mutate({ ids: [entry.id] })}
                 >
-                  Mark read
+                  {t("markRead")}
                 </Button>
               )}
             </li>
@@ -96,9 +102,7 @@ export const NotificationInbox = () => {
         // Deliberately not a pager yet: the cursor is opaque and this surface
         // shows the most recent page, which is what an inbox is for. Saying more
         // exists beats silently truncating.
-        <p className="text-muted-foreground text-xs">
-          Showing your most recent {items.length}. Older notifications aren&apos;t listed here.
-        </p>
+        <p className="text-muted-foreground text-xs">{t("mostRecent", { count: items.length })}</p>
       )}
     </div>
   );
@@ -120,45 +124,62 @@ export const NotificationInbox = () => {
  * Payload field names come from the consumer that writes them, so they are
  * read defensively and each case names the one it needs.
  */
-const describe = (entry: InboxEntry): string => {
-  const payload = entry.payload ?? {};
-  const text = (key: string) =>
-    typeof payload[key] === "string" ? (payload[key] as string) : null;
-  const num = (key: string) => (typeof payload[key] === "number" ? (payload[key] as number) : null);
+const useDescribe = () => {
+  const t = useTranslations("settings.inbox");
+  return (entry: InboxEntry): string => {
+    const payload = entry.payload ?? {};
+    const text = (key: string) =>
+      typeof payload[key] === "string" ? (payload[key] as string) : null;
+    const num = (key: string) =>
+      typeof payload[key] === "number" ? (payload[key] as number) : null;
+    // A missing title leaves a double space; close it up.
+    const tidy = (line: string) => line.replace(/\s{2,}/g, " ");
+    const title = text("title") ?? "";
+    const reason = text("reason");
 
-  switch (entry.template) {
-    // `title` — see ReviewNotificationConsumer.
-    case "course-published":
-      return `Your course ${text("title") ?? ""} is published.`.replace(/\s{2,}/g, " ");
-    case "course-rejected":
-      return `Your course ${text("title") ?? ""} needs changes${
-        text("reason") ? `: ${text("reason")}` : "."
-      }`.replace(/\s{2,}/g, " ");
-    case "course-unpublished":
-      return `${text("by") === "staff" ? "Datarango" : "Your organization"} unpublished your course ${
-        text("title") ?? ""
-      }${text("reason") ? `: ${text("reason")}` : "."}`.replace(/\s{2,}/g, " ");
-    case "course-completed":
-      return "You finished a course — nice work.";
-    case "course-assigned":
-      return "A course was assigned to you.";
-    case "certificate":
-      return `Certificate issued for ${text("courseTitle") ?? "a completed course"}.`;
-    case "media-failed":
-      return `An upload could not be processed${text("error") ? `: ${text("error")}` : "."}`;
+    switch (entry.template) {
+      // `title` — see ReviewNotificationConsumer.
+      case "course-published":
+        return tidy(t("coursePublished", { title }));
+      case "course-rejected":
+        return tidy(
+          reason ? t("courseRejectedReason", { title, reason }) : t("courseRejected", { title }),
+        );
+      case "course-unpublished": {
+        const by = text("by") === "staff" ? "staff" : "organization";
+        return tidy(
+          reason
+            ? t("courseUnpublishedReason", { by, title, reason })
+            : t("courseUnpublished", { by, title }),
+        );
+      }
+      case "course-completed":
+        return t("courseCompleted");
+      case "course-assigned":
+        return t("courseAssigned");
+      case "certificate":
+        return t("certificate", { course: text("courseTitle") ?? t("aCompletedCourse") });
+      case "media-failed": {
+        const error = text("error");
+        return error ? t("mediaFailedReason", { error }) : t("mediaFailed");
+      }
 
-    // Phase 5 — the two celebrations. Everything they render rides on the
-    // event, so neither needs a lookup.
-    case "level-up": {
-      const to = num("toLevel");
-      return to === null ? "You levelled up." : `You reached level ${to}.`;
+      // Phase 5 — the two celebrations. Everything they render rides on the
+      // event, so neither needs a lookup.
+      case "level-up": {
+        const to = num("toLevel");
+        return to === null ? t("levelUp") : t("levelUpTo", { level: to });
+      }
+      case "badge-earned": {
+        const name = text("name") ?? t("aNewBadge");
+        const description = text("description");
+        return description
+          ? t("badgeEarnedDescription", { name, description })
+          : t("badgeEarned", { name });
+      }
+
+      default:
+        return text("message") ?? text("title") ?? entry.template;
     }
-    case "badge-earned":
-      return `Badge earned: ${text("name") ?? "a new badge"}${
-        text("description") ? ` — ${text("description")}` : "."
-      }`;
-
-    default:
-      return text("message") ?? text("title") ?? entry.template;
-  }
+  };
 };
