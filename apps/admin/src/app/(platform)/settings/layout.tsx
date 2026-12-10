@@ -8,7 +8,7 @@ import { PageLayout, cn } from "@datarango/ui";
 
 const TABS = [
   { href: "/settings/profile", label: "Profile" },
-  { href: "/settings/security", label: "Sign-in & sessions" },
+  { href: "/settings/security", label: "Sign-in & Sessions" },
   { href: "/settings/notifications", label: "Notifications" },
 ];
 
