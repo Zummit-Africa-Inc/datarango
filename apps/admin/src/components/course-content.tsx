@@ -174,7 +174,7 @@ const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {
       <div
         className={cn(
           "border-hairline overflow-hidden rounded-xs border bg-black",
-          isVideo ? "aspect-video" : platform === "spotify" ? "h-[232px]" : "h-44",
+          isVideo ? "aspect-video" : platform === "spotify" ? "h-58" : "h-44",
         )}
       >
         <iframe
