@@ -1,6 +1,7 @@
 "use client";
 
 import { Monitor, Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -30,6 +31,7 @@ const useMounted = () => {
 
 /** Icon button that flips between light and dark. */
 export const ThemeToggle = ({ className }: { className?: string }) => {
+  const t = useTranslations("theme");
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useMounted();
   const dark = mounted && resolvedTheme === "dark";
@@ -37,8 +39,8 @@ export const ThemeToggle = ({ className }: { className?: string }) => {
   return (
     <button
       type="button"
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      title={dark ? "Light theme" : "Dark theme"}
+      aria-label={dark ? t("switchToLight") : t("switchToDark")}
+      title={dark ? t("lightTheme") : t("darkTheme")}
       onClick={() => setTheme(dark ? "light" : "dark")}
       className={cn(
         "text-foreground-muted hover:bg-muted hover:text-foreground focus-visible:ring-ring inline-flex size-9 items-center justify-center rounded-sm",
@@ -51,13 +53,14 @@ export const ThemeToggle = ({ className }: { className?: string }) => {
 };
 
 const OPTIONS = [
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
-  { value: "system", label: "System", icon: Monitor },
+  { value: "light", icon: Sun },
+  { value: "dark", icon: Moon },
+  { value: "system", icon: Monitor },
 ] as const;
 
 /** Light / Dark / System segmented control for settings → appearance. */
 export const ThemeSelect = ({ className }: { className?: string }) => {
+  const t = useTranslations("theme");
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
   const current = mounted ? (theme ?? "system") : "system";
@@ -65,10 +68,11 @@ export const ThemeSelect = ({ className }: { className?: string }) => {
   return (
     <div
       role="radiogroup"
-      aria-label="Theme"
+      aria-label={t("label")}
       className={cn("bg-muted inline-flex gap-1 rounded-md p-1", className)}
     >
-      {OPTIONS.map(({ value, label, icon: Icon }) => {
+      {OPTIONS.map(({ value, icon: Icon }) => {
+        const label = t(value);
         const selected = current === value;
         return (
           <button

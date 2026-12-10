@@ -1,3 +1,4 @@
+import type {} from "./next-intl";
 /**
  * The languages Datarango ships in. Safe for client and server: no Next.js
  * server APIs here (those live in `./request`).

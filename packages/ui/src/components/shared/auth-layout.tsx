@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import {
@@ -48,50 +49,32 @@ export interface AuthAsideContent {
 }
 
 /**
- * Default panel copy per audience. Every point describes something the
+ * Default panel per audience: icons and accent here, words in the
+ * dictionary (`authAside.<audience>`). Every point describes something the
  * product does today; keep it that way when editing.
  */
-export const AUTH_ASIDE: Record<AuthAudience, AuthAsideContent> = {
-  learner: {
-    kicker: "Datarango",
-    headline: "Learn data skills by doing them.",
-    accent: "amber",
-    points: [
-      { icon: NotebookPen, label: "Courses with hands-on notebook exercises" },
-      { icon: BadgeCheck, label: "Certificates anyone can verify" },
-      { icon: Trophy, label: "Competitions on real datasets" },
-    ],
-  },
-  creator: {
-    kicker: "Datarango Studio",
-    headline: "Build courses people finish.",
-    accent: "violet",
-    points: [
-      { icon: Blocks, label: "A step-by-step builder that saves as you go" },
-      { icon: NotebookPen, label: "Notebook exercises graded automatically" },
-      { icon: FileCheck2, label: "Reviewed before it goes live" },
-    ],
-  },
-  org: {
-    kicker: "Datarango for teams",
-    headline: "Train your team on real data work.",
-    accent: "teal",
-    points: [
-      { icon: Users, label: "Assign courses and follow progress" },
-      { icon: KeyRound, label: "Single sign-on with your identity provider" },
-      { icon: ChartNoAxesColumn, label: "Seats and invoices in one place" },
-    ],
-  },
-  admin: {
-    kicker: "Datarango Admin",
-    headline: "Platform operations.",
-    accent: "band",
-    points: [
-      { icon: ShieldCheck, label: "Platform staff only" },
-      { icon: Building2, label: "Users, organisations and moderation" },
-      { icon: KeyRound, label: "Passwordless sign-in with Trustaige" },
-    ],
-  },
+const AUTH_ASIDE: Record<
+  AuthAudience,
+  { accent: AuthAsideContent["accent"]; icons: [LucideIcon, LucideIcon, LucideIcon] }
+> = {
+  learner: { accent: "amber", icons: [NotebookPen, BadgeCheck, Trophy] },
+  creator: { accent: "violet", icons: [Blocks, NotebookPen, FileCheck2] },
+  org: { accent: "teal", icons: [Users, KeyRound, ChartNoAxesColumn] },
+  admin: { accent: "band", icons: [ShieldCheck, Building2, KeyRound] },
+};
+
+const useAuthAside = (audience: AuthAudience): AuthAsideContent => {
+  const t = useTranslations("authAside");
+  const { accent, icons } = AUTH_ASIDE[audience];
+  return {
+    kicker: t(`${audience}.kicker`),
+    headline: t(`${audience}.headline`),
+    accent,
+    points: icons.map((icon, i) => ({
+      icon,
+      label: t(`${audience}.point${(i + 1) as 1 | 2 | 3}`),
+    })),
+  };
 };
 
 const AuthAside = ({ content }: { content: AuthAsideContent }) => {
@@ -161,7 +144,7 @@ const AuthAside = ({ content }: { content: AuthAsideContent }) => {
           >
             <Sparkle accent={shapeAccent} className="mb-2" size={18} tone="solid" />
             <blockquote className="text-sm leading-relaxed">
-              “{content.testimonial.quote}”
+              <Quoted text={content.testimonial.quote} />
             </blockquote>
             <figcaption className="mt-3 flex items-center gap-2.5 text-xs">
               {content.testimonial.avatarSrc && (
@@ -173,7 +156,10 @@ const AuthAside = ({ content }: { content: AuthAsideContent }) => {
               )}
               <span>
                 <span className="font-semibold">{content.testimonial.name}</span>
-                <span className="opacity-70"> · {content.testimonial.role}</span>
+                <span className="opacity-70">
+                  {" · "}
+                  {content.testimonial.role}
+                </span>
               </span>
             </figcaption>
           </figure>
@@ -205,23 +191,27 @@ export const AuthSplitLayout = ({
   aside,
   homeHref = "/",
   footer,
-}: AuthSplitLayoutProps) => (
-  <div className="bg-background text-foreground grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-4 lg:p-4">
-    <main className="flex min-h-dvh flex-col px-4 py-6 sm:px-8 lg:min-h-0 lg:px-12">
-      <header className="flex items-center justify-between">
-        <Link aria-label="Datarango home" href={homeHref}>
-          <Logo />
-        </Link>
-        <ThemeToggle />
-      </header>
-      <div className="flex flex-1 items-center justify-center py-10">
-        <div className="w-full max-w-sm">{children}</div>
-      </div>
-      {footer && <footer className="text-muted-foreground text-center text-xs">{footer}</footer>}
-    </main>
-    <AuthAside content={{ ...AUTH_ASIDE[audience], ...aside }} />
-  </div>
-);
+}: AuthSplitLayoutProps) => {
+  const t = useTranslations("authAside");
+  const content = useAuthAside(audience);
+  return (
+    <div className="bg-background text-foreground grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-4 lg:p-4">
+      <main className="flex min-h-dvh flex-col px-4 py-6 sm:px-8 lg:min-h-0 lg:px-12">
+        <header className="flex items-center justify-between">
+          <Link aria-label={t("home")} href={homeHref}>
+            <Logo />
+          </Link>
+          <ThemeToggle />
+        </header>
+        <div className="flex flex-1 items-center justify-center py-10">
+          <div className="w-full max-w-sm">{children}</div>
+        </div>
+        {footer && <footer className="text-muted-foreground text-center text-xs">{footer}</footer>}
+      </main>
+      <AuthAside content={{ ...content, ...aside }} />
+    </div>
+  );
+};
 
 export interface AuthHeadingProps {
   title: string;
@@ -238,3 +228,6 @@ export const AuthHeading = ({ title, subtitle, badge }: AuthHeadingProps) => (
     {subtitle && <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{subtitle}</p>}
   </div>
 );
+
+/** A quotation in the reader's quotation marks. */
+const Quoted = ({ text }: { text: string }) => useTranslations("authAside")("quoted", { text });

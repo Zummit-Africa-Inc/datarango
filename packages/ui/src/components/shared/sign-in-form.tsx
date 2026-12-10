@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import React, { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, Building2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
@@ -16,28 +17,28 @@ import { Label } from "../ui/label";
  * raw slug tells somebody locked out of work nothing, and these differ in
  * what you'd do next: retrying helps an expired flow, never a domain mismatch.
  */
-export const SIGN_IN_ERRORS: Record<string, string> = {
-  sso_email_required: "Enter your email address first.",
-  sso_unavailable: "Single sign-on isn't available for that organisation.",
-  sso_idp_unreachable:
-    "We couldn't reach your organisation's identity provider. Try again shortly.",
-  sso_state_missing: "That sign-in didn't start here, or it expired. Please try again.",
-  sso_idp_denied: "Your identity provider refused the sign-in.",
-  sso_state_mismatch: "We couldn't verify that sign-in. Please start again.",
-  sso_expired: "That sign-in took too long. Please try again.",
-  sso_token_exchange_failed: "We couldn't complete sign-in with your identity provider.",
-  sso_token_invalid: "Your identity provider's response couldn't be verified.",
-  sso_no_email: "Your identity provider didn't share an email address with us.",
-  sso_domain_mismatch:
-    "That account's email domain isn't verified for the organisation you signed in to.",
-  org_suspended:
-    "Your organisation's access to Datarango is suspended. Contact your organisation's administrator.",
+export const SIGN_IN_ERROR_CODES = [
+  "sso_email_required",
+  "sso_unavailable",
+  "sso_idp_unreachable",
+  "sso_state_missing",
+  "sso_idp_denied",
+  "sso_state_mismatch",
+  "sso_expired",
+  "sso_token_exchange_failed",
+  "sso_token_invalid",
+  "sso_no_email",
+  "sso_domain_mismatch",
+  "org_suspended",
   // From the app's own /api/auth/callback.
-  missing_flow_state: "That sign-in expired. Please sign in again.",
-  invalid_flow_state: "That sign-in expired. Please sign in again.",
-  state_mismatch: "We couldn't verify that sign-in. Please sign in again.",
-  token_exchange_failed: "We couldn't finish signing you in. Please try again.",
-};
+  "missing_flow_state",
+  "invalid_flow_state",
+  "state_mismatch",
+  "token_exchange_failed",
+] as const;
+
+const isSignInErrorCode = (code: string): code is (typeof SIGN_IN_ERROR_CODES)[number] =>
+  (SIGN_IN_ERROR_CODES as readonly string[]).includes(code);
 
 /** Enough of an address to be worth asking about, not a validity check. */
 const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
@@ -119,9 +120,10 @@ export const SignInForm = ({
   social,
   forgotPasswordHref,
   footer,
-  emailLabel = "Email",
-  emailPlaceholder = "you@example.com",
+  emailLabel,
+  emailPlaceholder,
 }: SignInFormProps) => {
+  const t = useTranslations("signIn");
   const searchParams = useSearchParams();
   const returnTo = searchParams.get("returnTo");
   const errorParam = searchParams.get("error");
@@ -137,8 +139,8 @@ export const SignInForm = ({
 
   useEffect(() => {
     if (errorParam)
-      setError(SIGN_IN_ERRORS[errorParam] ?? "Sign-in didn't complete. Please try again.");
-  }, [errorParam]);
+      setError(isSignInErrorCode(errorParam) ? t(`errors.${errorParam}`) : t("errors.unknown"));
+  }, [errorParam, t]);
 
   const discover = async (address: string, signal?: AbortSignal): Promise<string | null> => {
     // Answers a domain question only (has an org claimed this domain and
@@ -149,7 +151,7 @@ export const SignInForm = ({
       { signal },
     ).catch(() => null);
     const data = res?.ok ? await res.json().catch(() => null) : null;
-    return data?.ssoAvailable ? (data.organization ?? "your organisation") : null;
+    return data?.ssoAvailable ? (data.organization ?? t("yourOrganization")) : null;
   };
 
   // Combined step: offer SSO as the address is typed (debounced).
@@ -201,7 +203,7 @@ export const SignInForm = ({
     }).catch(() => null);
 
     if (!res?.ok) {
-      setError(await problemTitle(res, "Something went wrong. Please try again."));
+      setError(await problemTitle(res, res ? t("errors.generic") : t("errors.unreachable")));
       setBusy(false);
       return;
     }
@@ -230,7 +232,7 @@ export const SignInForm = ({
     }).catch(() => null);
 
     if (!res?.ok) {
-      setError(await problemTitle(res, "That code is incorrect or has expired."));
+      setError(await problemTitle(res, t("errors.badCode")));
       setBusy(false);
       return;
     }
@@ -245,14 +247,14 @@ export const SignInForm = ({
 
   const emailField = (
     <div className="space-y-1.5">
-      <Label htmlFor="email">{emailLabel}</Label>
+      <Label htmlFor="email">{emailLabel ?? t("email")}</Label>
       <Input
         autoComplete="email"
         autoFocus
         id="email"
         name="email"
         onChange={(e) => setEmail(e.target.value)}
-        placeholder={emailPlaceholder}
+        placeholder={emailPlaceholder ?? t("emailPlaceholder")}
         required
         type="email"
         value={email}
@@ -264,10 +266,10 @@ export const SignInForm = ({
     <div className="border-border bg-background-subtle rounded-lg border p-3">
       <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
         <Building2 className="size-3.5 shrink-0" />
-        {ssoOrg} uses single sign-on
+        {t("ssoUses", { org: ssoOrg })}
       </p>
       <Button asChild className="mt-2 w-full" variant={emailFirst ? "primary" : "secondary"}>
-        <a href={ssoHref}>Continue with {ssoOrg}</a>
+        <a href={ssoHref}>{t("ssoContinue", { org: ssoOrg })}</a>
       </Button>
     </div>
   );
@@ -282,7 +284,7 @@ export const SignInForm = ({
       }}
       type="button"
     >
-      <ArrowLeft className="size-4" />
+      <ArrowLeft className="size-4 rtl:rotate-180" />
       {label}
     </button>
   );
@@ -290,19 +292,15 @@ export const SignInForm = ({
   if (step === "mfa") {
     return (
       <div>
-        {back("password", "Back")}
+        {back("password", t("back"))}
         <AuthHeading
-          title="Two-factor authentication"
-          subtitle={
-            useRecovery
-              ? "Enter one of the recovery codes you saved when you set up two-factor authentication."
-              : "Enter the 6-digit code from your authenticator app."
-          }
+          title={t("mfa.title")}
+          subtitle={useRecovery ? t("mfa.recoveryBody") : t("mfa.appBody")}
         />
         <form className="space-y-4" onSubmit={submitCode}>
           {useRecovery ? (
             <div className="space-y-1.5">
-              <Label htmlFor="recovery">Recovery code</Label>
+              <Label htmlFor="recovery">{t("mfa.recoveryLabel")}</Label>
               <Input
                 autoComplete="one-time-code"
                 autoFocus
@@ -316,7 +314,7 @@ export const SignInForm = ({
           )}
           {errorLine}
           <Button className="w-full" disabled={busy} type="submit">
-            {busy ? "Verifying…" : "Verify"}
+            {busy ? t("mfa.verifying") : t("mfa.verify")}
           </Button>
           <button
             className="text-muted-foreground hover:text-foreground w-full text-center text-sm"
@@ -326,7 +324,7 @@ export const SignInForm = ({
             }}
             type="button"
           >
-            {useRecovery ? "Use your authenticator app" : "Use a recovery code"}
+            {useRecovery ? t("mfa.useApp") : t("mfa.useRecovery")}
           </button>
         </form>
       </div>
@@ -347,12 +345,12 @@ export const SignInForm = ({
                 onClick={() => setStep("password")}
                 type="button"
               >
-                Sign in with a password instead
+                {t("passwordInstead")}
               </button>
             </>
           ) : (
             <Button className="w-full" disabled={busy || !looksLikeEmail(email)} type="submit">
-              {busy ? "Checking…" : "Continue"}
+              {busy ? t("checking") : t("continue")}
             </Button>
           )}
           {errorLine}
@@ -364,13 +362,15 @@ export const SignInForm = ({
 
   return (
     <div>
-      {emailFirst && back("email", "Use a different email")}
+      {emailFirst && back("email", t("differentEmail"))}
       <AuthHeading {...heading} />
       {social && (
         <>
           {social}
           <div className="before:bg-border relative my-6 flex items-center justify-center before:absolute before:top-1/2 before:left-0 before:h-px before:w-full">
-            <span className="bg-background text-muted-foreground relative px-3 text-xs">or</span>
+            <span className="bg-background text-muted-foreground relative px-3 text-xs">
+              {t("or")}
+            </span>
           </div>
         </>
       )}
@@ -383,13 +383,13 @@ export const SignInForm = ({
         {!emailFirst && ssoOffer}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">{t("password")}</Label>
             {forgotPasswordHref && (
               <Link
                 className="text-muted-foreground hover:text-foreground text-sm"
                 href={forgotPasswordHref}
               >
-                Forgot password?
+                {t("forgotPassword")}
               </Link>
             )}
           </div>
@@ -404,7 +404,7 @@ export const SignInForm = ({
         </div>
         {errorLine}
         <Button className="w-full" disabled={busy} type="submit">
-          {busy ? "Signing in…" : "Sign in"}
+          {busy ? t("signingIn") : t("submit")}
         </Button>
       </form>
       {footer && <div className="text-muted-foreground mt-8 text-center text-sm">{footer}</div>}

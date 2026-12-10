@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Eye, EyeOff, Search } from "lucide-react";
 import * as React from "react";
 
@@ -23,13 +24,14 @@ function getPasswordStrength(password: string): PasswordStrength | null {
   return "weak";
 }
 
-const strengthConfig: Record<PasswordStrength, { label: string; className: string }> = {
-  weak: { label: "Weak", className: "bg-error-soft text-error" },
-  fair: { label: "Fair", className: "bg-warning-soft text-warning" },
-  strong: { label: "Strong", className: "bg-success-soft text-success" },
+const strengthConfig: Record<PasswordStrength, { className: string }> = {
+  weak: { className: "bg-error-soft text-error" },
+  fair: { className: "bg-warning-soft text-warning" },
+  strong: { className: "bg-success-soft text-success" },
 };
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+  const t = useTranslations("input");
   const [showPassword, setShowPassword] = React.useState(false);
   const [passwordValue, setPasswordValue] = React.useState("");
 
@@ -72,7 +74,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
                 strengthConfig[strength].className,
               )}
             >
-              {strengthConfig[strength].label}
+              {t(`strength.${strength}`)}
             </span>
           )}
           <button
@@ -80,7 +82,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
             onClick={() => setShowPassword((prev) => !prev)}
             className="text-muted-foreground cursor-pointer"
             tabIndex={-1}
-            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-label={showPassword ? t("hidePassword") : t("showPassword")}
           >
             {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
           </button>

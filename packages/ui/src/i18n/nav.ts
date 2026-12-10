@@ -25,7 +25,8 @@ export const useTranslatedNav = (nav: NavGroup[]): NavGroup[] => {
   const t = useTranslations("nav");
   return useMemo(() => {
     const label = (text: string) => {
-      const key = navKey(text);
+      // Keys come from the English label, so they are checked at run time.
+      const key = navKey(text) as Parameters<typeof t>[0];
       return t.has(key) ? t(key) : text;
     };
     const item = (i: NavItem): NavItem => ({

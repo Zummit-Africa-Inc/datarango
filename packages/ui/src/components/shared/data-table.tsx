@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { SearchX } from "lucide-react";
@@ -136,6 +137,7 @@ export const DataTable = <TData extends RowData>({
   onRowClick,
   empty,
 }: Props<TData>) => {
+  const t = useTranslations("common");
   // An explicit prop beats whatever `createColumns` attached, so a page can override
   // the factory's default for one table without rebuilding its columns.
   const handleRowClick = onRowClick ?? (columns as Partial<ColumnsWithRowClick<TData>>).onRowClick;
@@ -228,11 +230,8 @@ export const DataTable = <TData extends RowData>({
                 <EmptyState
                   variant="inline"
                   icon={empty?.icon ?? SearchX}
-                  title={empty?.title ?? "No results"}
-                  description={
-                    empty?.description ??
-                    "Nothing here matches the current filters. Try clearing them or searching for something broader."
-                  }
+                  title={empty?.title ?? t("noResults")}
+                  description={empty?.description ?? t("noResultsBody")}
                   action={empty?.action}
                 />
               </TableCell>

@@ -1,6 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
+
+import { COUNTRIES } from "../../constants/countries";
+import { useRegionName } from "../../i18n/regions";
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { DIAL_CODES } from "../../constants/dial-code";
@@ -26,6 +30,16 @@ function parse(full: string): { dialCode: string; phoneNumber: string } {
   return { dialCode: DEFAULT_DIAL_CODE, phoneNumber: full };
 }
 
+/** The dial list names countries in English; show them in the reader's language. */
+const ISO_BY_NAME = new Map([
+  ...COUNTRIES.map((c) => [c.name, c.iso2] as const),
+  ["Ivory Coast", "CI"] as const,
+]);
+const nameOf = (english: string, regionName: (iso2: string, fallback: string) => string) => {
+  const iso2 = ISO_BY_NAME.get(english);
+  return iso2 ? regionName(iso2, english) : english;
+};
+
 export const PhoneInput = ({
   className,
   label,
@@ -35,6 +49,8 @@ export const PhoneInput = ({
   error,
   disabled,
 }: Props) => {
+  const t = useTranslations("phoneInput");
+  const regionName = useRegionName();
   const isControlled = value !== undefined;
 
   const [internalDialCode, setInternalDialCode] = useState(DEFAULT_DIAL_CODE);
@@ -84,7 +100,7 @@ export const PhoneInput = ({
           <SelectContent className="max-h-64">
             {DIAL_CODES.map((country) => (
               <SelectItem key={country.code} value={country.code}>
-                {country.name} ({country.code})
+                {nameOf(country.name, regionName)} ({country.code})
               </SelectItem>
             ))}
           </SelectContent>
@@ -94,16 +110,14 @@ export const PhoneInput = ({
           className="placeholder:text-muted-foreground h-full flex-1 bg-transparent text-sm outline-none disabled:cursor-not-allowed"
           type="text"
           inputMode="numeric"
-          placeholder="Phone number"
+          placeholder={t("placeholder")}
           value={phoneNumber}
           onChange={handleNumberChange}
           disabled={disabled}
           maxLength={15}
         />
       </div>
-      {isInvalid && (
-        <p className="text-danger text-xs">Phone number must be between 7 and 15 digits.</p>
-      )}
+      {isInvalid && <p className="text-danger text-xs">{t("length", { min: 7, max: 15 })}</p>}
       {error && !isInvalid && <p className="text-danger text-xs">{error}</p>}
     </div>
   );

@@ -13,6 +13,7 @@ import Highlight from "@tiptap/extension-highlight";
 import Paragraph from "@tiptap/extension-paragraph";
 import Subscript from "@tiptap/extension-subscript";
 import Underline from "@tiptap/extension-underline";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import Document from "@tiptap/extension-document";
 import Heading from "@tiptap/extension-heading";
@@ -28,7 +29,33 @@ import { EDITOR_BUTTON_GROUPS, TABLE_CONTEXT_ACTIONS } from "../../config/editor
 import type { Maybe } from "../../types";
 import { cn } from "../../lib/utils";
 
+/**
+ * The toolbar's labels in the reader's language. The editor config keeps
+ * English labels (they double as React keys); the dictionary is keyed by them.
+ */
+const useEditorLabel = () => {
+  const t = useTranslations("editor");
+  return (label: string) => {
+    const key = label
+      .replace(/[^A-Za-z0-9]+(.)?/g, (_, c: string | undefined) => (c ? c.toUpperCase() : ""))
+      .replace(/^./, (c) => c.toLowerCase()) as Parameters<typeof t>[0];
+    return t.has(key) ? t(key) : label;
+  };
+};
+
+/** Labels are English keys for `useEditorLabel`. */
+const HEADING_OPTIONS = [
+  { level: 1, label: "Heading 1", size: "text-base font-bold" },
+  { level: 2, label: "Heading 2", size: "text-sm font-bold" },
+  { level: 3, label: "Heading 3", size: "text-sm font-semibold" },
+  { level: 4, label: "Heading 4", size: "text-xs font-semibold" },
+  { level: 5, label: "Heading 5", size: "text-xs font-medium" },
+  { level: 6, label: "Heading 6", size: "text-xs" },
+  { level: 0, label: "Paragraph", size: "text-xs text-muted-foreground" },
+] as const;
+
 const HeadingDropdown = ({ editor }: { editor: Editor }) => {
+  const tl = useEditorLabel();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -48,7 +75,7 @@ const HeadingDropdown = ({ editor }: { editor: Editor }) => {
       <button
         className="hover:bg-muted active:bg-accent text-foreground flex h-7 min-w-8 items-center justify-center rounded px-1.5 text-xs font-semibold transition-colors"
         onClick={() => setOpen((v) => !v)}
-        title="Heading"
+        title={tl("Heading")}
         type="button"
       >
         {label}
@@ -64,15 +91,7 @@ const HeadingDropdown = ({ editor }: { editor: Editor }) => {
       </button>
       {open && (
         <div className="border-border bg-card absolute top-full left-0 z-50 mt-1 flex flex-col overflow-hidden rounded-md border shadow-md">
-          {[
-            { level: 1, label: "Heading 1", size: "text-base font-bold" },
-            { level: 2, label: "Heading 2", size: "text-sm font-bold" },
-            { level: 3, label: "Heading 3", size: "text-sm font-semibold" },
-            { level: 4, label: "Heading 4", size: "text-xs font-semibold" },
-            { level: 5, label: "Heading 5", size: "text-xs font-medium" },
-            { level: 6, label: "Heading 6", size: "text-xs" },
-            { level: 0, label: "Paragraph", size: "text-xs text-muted-foreground" },
-          ].map(({ level, label, size }) => (
+          {HEADING_OPTIONS.map(({ level, label, size }) => (
             <button
               className={cn(
                 "hover:bg-muted flex items-center gap-2 px-3 py-1.5 text-left whitespace-nowrap transition-colors",
@@ -96,7 +115,7 @@ const HeadingDropdown = ({ editor }: { editor: Editor }) => {
               }}
               type="button"
             >
-              {label}
+              {tl(label)}
             </button>
           ))}
         </div>
@@ -106,6 +125,7 @@ const HeadingDropdown = ({ editor }: { editor: Editor }) => {
 };
 
 const AlignmentGroup = ({ editor }: { editor: Editor }) => {
+  const tl = useEditorLabel();
   const groups = EDITOR_BUTTON_GROUPS(editor);
   const alignmentGroup = groups.find((g) => g.label === "alignment");
   if (!alignmentGroup) return null;
@@ -120,7 +140,7 @@ const AlignmentGroup = ({ editor }: { editor: Editor }) => {
           )}
           key={btn.label}
           onClick={btn.onClick}
-          title={btn.label}
+          title={tl(btn.label)}
           type="button"
         >
           <btn.icon className="size-3.5" />
@@ -131,6 +151,7 @@ const AlignmentGroup = ({ editor }: { editor: Editor }) => {
 };
 
 const TableContextMenu = ({ editor }: { editor: Editor }) => {
+  const tl = useEditorLabel();
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -172,7 +193,7 @@ const TableContextMenu = ({ editor }: { editor: Editor }) => {
     >
       <div className="border-border border-b px-3 py-1.5">
         <span className="text-muted-foreground text-[10px] font-semibold tracking-widest uppercase">
-          Table
+          {tl("Table")}
         </span>
       </div>
       {actions.map((group, gi) => (
@@ -192,7 +213,7 @@ const TableContextMenu = ({ editor }: { editor: Editor }) => {
               type="button"
             >
               <action.icon className="size-3.5 shrink-0" />
-              {action.label}
+              {tl(action.label)}
             </button>
           ))}
         </div>
@@ -202,6 +223,7 @@ const TableContextMenu = ({ editor }: { editor: Editor }) => {
 };
 
 const TopBar = ({ editor }: { editor: Maybe<Editor> }) => {
+  const tl = useEditorLabel();
   if (!editor) return null;
 
   const groups = EDITOR_BUTTON_GROUPS(editor);
@@ -225,7 +247,7 @@ const TopBar = ({ editor }: { editor: Maybe<Editor> }) => {
               disabled={btn.disabled}
               key={btn.label}
               onClick={btn.onClick}
-              title={btn.label}
+              title={tl(btn.label)}
               type="button"
             >
               <btn.icon className="size-3.5" />
@@ -250,7 +272,7 @@ const TopBar = ({ editor }: { editor: Maybe<Editor> }) => {
               disabled={btn.disabled}
               key={btn.label}
               onClick={btn.onClick}
-              title={btn.label}
+              title={tl(btn.label)}
               type="button"
             >
               <btn.icon className="size-3.5" />
@@ -273,7 +295,7 @@ const TopBar = ({ editor }: { editor: Maybe<Editor> }) => {
               )}
               key={btn.label}
               onClick={btn.onClick}
-              title={btn.label}
+              title={tl(btn.label)}
               type="button"
             >
               <btn.icon className="size-3.5" />
@@ -296,7 +318,7 @@ const TopBar = ({ editor }: { editor: Maybe<Editor> }) => {
               disabled={btn.disabled}
               key={btn.label}
               onClick={btn.onClick}
-              title={btn.label}
+              title={tl(btn.label)}
               type="button"
             >
               <btn.icon className="size-3.5" />
@@ -310,7 +332,7 @@ const TopBar = ({ editor }: { editor: Maybe<Editor> }) => {
         onClick={() =>
           editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()
         }
-        title="Insert Table (right-click inside table for options)"
+        title={tl("Insert table hint")}
         type="button"
       >
         <TableIcon className="size-4" />
@@ -381,7 +403,6 @@ const extensions = [
   ListItem,
   OrderedList,
   Paragraph,
-  Placeholder.configure({ placeholder: "Start typing here..." }),
   Strikethrough,
   Subscript,
   Superscript,
@@ -416,24 +437,30 @@ export const TextEditor = ({
   editorClassName,
   initialValue,
 }: Props) => {
-  const editor = useEditor({
-    extensions,
-    content: initialValue || value,
-    editable,
-    onUpdate: ({ editor }) => {
-      onValueChange(editor.getHTML());
-    },
-    editorProps: {
-      attributes: {
-        class: cn(
-          "prose dark:prose-invert prose-sm w-full prose-p:text-sm prose-p:leading-relaxed prose-headings:font-semibold prose-li:list-disc prose-li:list-outside prose-blockquote:border-l-2 prose-blockquote:border-border prose-blockquote:pl-4 prose-blockquote:text-muted-foreground focus:outline-none min-h-28",
-          editorClassName,
-          !editable && "opacity-60",
-        ),
+  const t = useTranslations("editor");
+  const placeholder = t("placeholder");
+  const editor = useEditor(
+    {
+      extensions: [...extensions, Placeholder.configure({ placeholder })],
+      content: initialValue || value,
+      editable,
+      onUpdate: ({ editor }) => {
+        onValueChange(editor.getHTML());
       },
+      editorProps: {
+        attributes: {
+          class: cn(
+            "prose dark:prose-invert prose-sm w-full prose-p:text-sm prose-p:leading-relaxed prose-headings:font-semibold prose-li:list-disc prose-li:list-outside prose-blockquote:border-l-2 prose-blockquote:border-border prose-blockquote:pl-4 prose-blockquote:text-muted-foreground focus:outline-none min-h-28",
+            editorClassName,
+            !editable && "opacity-60",
+          ),
+        },
+      },
+      immediatelyRender: false,
     },
-    immediatelyRender: false,
-  });
+    // A new language means a new placeholder, which tiptap only reads at creation.
+    [placeholder],
+  );
 
   useEffect(() => {
     if (!editor) return;

@@ -1,6 +1,7 @@
 "use client";
 
-import { addMonths, format, subMonths, isAfter, isBefore, isSameDay, startOfMonth } from "date-fns";
+import { addMonths, subMonths, isAfter, isBefore, isSameDay, startOfMonth } from "date-fns";
+import { useFormatter, useTranslations } from "next-intl";
 import { ChevronLeftIcon } from "lucide-react";
 import React from "react";
 
@@ -14,9 +15,12 @@ interface CalendarProps {
   minDate?: Date;
 }
 
-const DAYS_OF_WEEK = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] as const;
+/** Sunday to Saturday, for naming the weekdays in the reader's language (2023-01-01 was a Sunday). */
+const WEEK = Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + i));
 
 export const Calendar = ({ onSelect, value, className, maxDate, minDate }: CalendarProps) => {
+  const t = useTranslations("calendar");
+  const format = useFormatter();
   const [currentMonth, setCurrentMonth] = React.useState(() => new Date());
 
   const isDateDisabled = React.useCallback(
@@ -92,13 +96,13 @@ export const Calendar = ({ onSelect, value, className, maxDate, minDate }: Calen
           onClick={handlePreviousMonth}
           disabled={isPrevDisabled}
           type="button"
-          aria-label="Previous month"
+          aria-label={t("previousMonth")}
         >
-          <ChevronLeftIcon className="size-4" />
+          <ChevronLeftIcon className="size-4 rtl:rotate-180" />
         </button>
 
         <div className="flex-1 text-center text-sm font-medium">
-          {format(currentMonth, "MMMM, yyyy")}
+          {format.dateTime(currentMonth, { month: "long", year: "numeric" })}
         </div>
 
         <button
@@ -109,19 +113,19 @@ export const Calendar = ({ onSelect, value, className, maxDate, minDate }: Calen
           onClick={handleNextMonth}
           disabled={isNextDisabled}
           type="button"
-          aria-label="Next month"
+          aria-label={t("nextMonth")}
         >
-          <ChevronLeftIcon className="size-4 rotate-180" />
+          <ChevronLeftIcon className="size-4 rotate-180 rtl:rotate-0" />
         </button>
       </div>
 
       <div className="grid w-full grid-cols-7 gap-x-1">
-        {DAYS_OF_WEEK.map((day) => (
+        {WEEK.map((day) => (
           <div
-            key={day}
+            key={day.getDay()}
             className="text-foreground-subtle flex aspect-square items-center justify-center text-sm font-medium"
           >
-            {day}
+            {format.dateTime(day, { weekday: "narrow" })}
           </div>
         ))}
       </div>
@@ -143,9 +147,9 @@ export const Calendar = ({ onSelect, value, className, maxDate, minDate }: Calen
               disabled={!day || disabled}
               onClick={() => handleDayClick(day)}
               type="button"
-              aria-label={day ? format(day, "EEEE, MMMM do, yyyy") : undefined}
+              aria-label={day ? format.dateTime(day, { dateStyle: "full" }) : undefined}
             >
-              {day && format(day, "d")}
+              {day && format.dateTime(day, { day: "numeric" })}
             </button>
           );
         })}
