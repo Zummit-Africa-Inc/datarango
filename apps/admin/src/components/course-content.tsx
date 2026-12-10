@@ -107,6 +107,12 @@ export const formatDuration = (seconds: number) => {
   return `${seconds}s`;
 };
 
+/**
+ * A text field trimmed, treating missing as empty. Lesson and quiz rows come
+ * from another service; an older or partial reply must not take the page down.
+ */
+const text = (value?: string | null) => (value ?? "").trim();
+
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /* --------------------------------- lessons ---------------------------------- */
@@ -128,7 +134,7 @@ export const kindOf = (kind: string) =>
 export const missingContent = (lesson: ReviewLesson): string | null => {
   switch (lesson.kind) {
     case "text":
-      return lesson.body.trim() ? null : "Empty article";
+      return text(lesson.body) ? null : "Empty article";
     case "video":
       return lesson.muxPlaybackId || lesson.videoUrl ? null : "No video attached";
     case "audio":
@@ -174,7 +180,7 @@ const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {
       <div
         className={cn(
           "border-hairline overflow-hidden rounded-xs border bg-black",
-          isVideo ? "aspect-video" : platform === "spotify" ? "h-[232px]" : "h-44",
+          isVideo ? "aspect-video" : platform === "spotify" ? "h-58" : "h-44",
         )}
       >
         <iframe
@@ -204,8 +210,8 @@ const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {
 export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
   switch (lesson.kind) {
     case "text":
-      return lesson.body.trim() ? (
-        <Markdown>{lesson.body}</Markdown>
+      return text(lesson.body) ? (
+        <Markdown>{lesson.body ?? ""}</Markdown>
       ) : (
         <Missing>Nothing written yet</Missing>
       );
@@ -225,7 +231,7 @@ export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
               </p>
             )
           )}
-          {lesson.body.trim() && <Markdown>{lesson.body}</Markdown>}
+          {text(lesson.body) && <Markdown>{lesson.body ?? ""}</Markdown>}
         </div>
       );
     }
@@ -257,7 +263,7 @@ export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
             {lesson.slideCount ? `${lesson.slideCount} slides: ` : ""}
             <ExternalAnchor href={lesson.slidesUrl}>{lesson.slidesUrl}</ExternalAnchor>
           </p>
-          {lesson.body.trim() && <Markdown>{lesson.body}</Markdown>}
+          {text(lesson.body) && <Markdown>{lesson.body ?? ""}</Markdown>}
         </div>
       );
     }
@@ -265,7 +271,7 @@ export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
       return lesson.externalUrl ? (
         <div className="space-y-2 text-sm">
           <ExternalAnchor href={lesson.externalUrl}>{lesson.externalUrl}</ExternalAnchor>
-          {lesson.body.trim() && <Markdown>{lesson.body}</Markdown>}
+          {text(lesson.body) && <Markdown>{lesson.body ?? ""}</Markdown>}
         </div>
       ) : (
         <Missing>No link</Missing>
@@ -280,13 +286,13 @@ export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
             </span>
             .
           </p>
-          {lesson.body.trim() && <Markdown>{lesson.body}</Markdown>}
+          {text(lesson.body) && <Markdown>{lesson.body ?? ""}</Markdown>}
         </div>
       ) : (
         <Missing>No notebook</Missing>
       );
     default:
-      return lesson.body.trim() ? <Markdown>{lesson.body}</Markdown> : null;
+      return text(lesson.body) ? <Markdown>{lesson.body ?? ""}</Markdown> : null;
   }
 };
 
@@ -378,7 +384,7 @@ const QuizDetail = ({
           value={quiz.timeLimitSeconds ? formatDuration(quiz.timeLimitSeconds) : "None"}
         />
       </dl>
-      {quiz.description.trim() && <Markdown>{quiz.description}</Markdown>}
+      {text(quiz.description) && <Markdown>{quiz.description}</Markdown>}
 
       <ol className="space-y-3">
         {quiz.questions.map((q, i) => (

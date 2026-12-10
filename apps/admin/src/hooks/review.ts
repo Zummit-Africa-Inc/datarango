@@ -45,7 +45,8 @@ export interface ReviewLesson {
   position: number;
   kind: LessonKind;
   title: string;
-  body: string;
+  /** Missing from older replies; treat as empty. */
+  body?: string | null;
   muxPlaybackId: string | null;
   /** "upload" for a file in the media library, else the host of a link (youtube, vimeo, …). */
   mediaPlatform?: string | null;
