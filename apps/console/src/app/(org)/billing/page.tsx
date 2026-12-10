@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AlertTriangle, CreditCard, Minus, Plus, Receipt, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -22,12 +23,12 @@ import {
   TableHeader,
   TableRow,
   formatInvoiceNumber,
+  useFormatMoney,
 } from "@datarango/ui";
 import { InvoiceBadge } from "@/components/invoice-badge";
+import { useFormatDate } from "@/components/console-ui";
 import { useTabParam } from "@/hooks/use-tab-param";
 import {
-  formatDate,
-  formatMoney,
   useCancelSubscription,
   useInvoices,
   usePayInvoice,
@@ -59,6 +60,8 @@ const BILLING_TABS = ["overview", "invoices", "plan"] as const;
 
 export default function BillingPage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.billing");
+  const tc = useTranslations("console.common");
   const [tab, setTab] = useTabParam(BILLING_TABS, "overview");
   const canView = usePermission("org.billing.view");
   const canManage = usePermission("org.billing.manage");
@@ -73,9 +76,9 @@ export default function BillingPage() {
 
   if (!activeOrgId) {
     return (
-      <PageLayout title="Billing" subtitle="Pick an organization to see its billing.">
+      <PageLayout title={t("title")} subtitle={t("pickOrg")}>
         <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
-          No organization selected.
+          {tc("noOrg")}
         </p>
       </PageLayout>
     );
@@ -83,12 +86,13 @@ export default function BillingPage() {
 
   if (!canView) {
     return (
-      <PageLayout title="Billing" subtitle="What this organization is paying for.">
+      <PageLayout title={t("title")} subtitle={t("subtitleShort")}>
         <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-          <p className="text-ink font-medium">You can&apos;t see billing here</p>
+          <p className="text-ink font-medium">{t("cantSee")}</p>
           <p className="text-muted-foreground mt-1">
-            Viewing billing needs the <code className="font-code text-xs">org.billing.view</code>{" "}
-            permission — ask an owner or admin.
+            {t.rich("needs", {
+              code: () => <code className="font-code text-xs">org.billing.view</code>,
+            })}
           </p>
         </div>
       </PageLayout>
@@ -96,7 +100,7 @@ export default function BillingPage() {
   }
 
   return (
-    <PageLayout title="Billing" subtitle="Seats, invoices and what renews when.">
+    <PageLayout title={t("title")} subtitle={t("subtitle")}>
       {isLoading ? (
         <Skeleton skeleton="page" />
       ) : subscription === null ? (
@@ -109,12 +113,14 @@ export default function BillingPage() {
               activeTab={tab}
               onTabChange={setTab}
               tabs={[
-                { value: "overview", label: "Overview" },
+                { value: "overview", label: t("tabs.overview") },
                 {
                   value: "invoices",
-                  label: <>Invoices{invoices.length ? ` (${invoices.length})` : ""}</>,
+                  label: invoices.length
+                    ? t("tabs.invoicesCount", { count: invoices.length })
+                    : t("tabs.invoices"),
                 },
-                { value: "plan", label: "Plan & payment" },
+                { value: "plan", label: t("tabs.plan") },
               ]}
             />
 
@@ -139,15 +145,12 @@ export default function BillingPage() {
   );
 }
 
-const STATUS_LABEL: Record<Subscription["status"], string> = {
-  active: "Active",
-  pastDue: "Payment overdue",
-  suspended: "Suspended",
-  cancelled: "Cancelled",
+/** "per seat / month", "year" and so on, for a plan or the subscription made from one. */
+const usePerPeriod = () => {
+  const t = useTranslations("console.billing");
+  return ({ kind, interval }: Pick<Plan, "kind" | "interval">) =>
+    t("perPeriod", { seat: kind === "perSeat" ? "yes" : "no", interval });
 };
-
-const perPeriod = (subscription: Subscription) =>
-  `${subscription.kind === "perSeat" ? "per seat / " : ""}${subscription.interval === "yearly" ? "year" : "month"}`;
 
 /** The three things people check first: the plan, seat use, and what's due next. */
 const Summary = ({
@@ -159,6 +162,10 @@ const Summary = ({
   seats: SeatLedger | null;
   invoices: Invoice[];
 }) => {
+  const t = useTranslations("console.billing.summary");
+  const formatDate = useFormatDate();
+  const formatMoney = useFormatMoney();
+  const perPeriod = usePerPeriod();
   const licensed = seats?.licensed ?? subscription.licensedSeats;
   const used = seats?.consumed ?? subscription.consumedSeats;
   const share = licensed > 0 ? Math.min(100, Math.round((used / licensed) * 100)) : 0;
@@ -169,7 +176,7 @@ const Summary = ({
     <div className="grid gap-4 lg:grid-cols-3">
       <section className="border-hairline bg-card rounded-xs border p-5">
         <p className="text-muted-foreground flex items-center gap-2 text-xs">
-          <CreditCard className="size-3.5" /> Plan
+          <CreditCard className="size-3.5" /> {t("plan")}
         </p>
         <p className="font-heading text-ink mt-2 text-xl">{subscription.planName}</p>
         <p className="text-muted-foreground mt-1 text-sm">
@@ -188,17 +195,21 @@ const Summary = ({
           }
         >
           {subscription.cancelAtPeriodEnd
-            ? "Ends at period end"
-            : STATUS_LABEL[subscription.status]}
+            ? t("endsAtPeriodEnd")
+            : t(`status.${subscription.status}`)}
         </Badge>
       </section>
 
       <section className="border-hairline bg-card rounded-xs border p-5">
         <p className="text-muted-foreground flex items-center gap-2 text-xs">
-          <Users className="size-3.5" /> Seats
+          <Users className="size-3.5" /> {t("seats")}
         </p>
         <p className="font-heading text-ink mt-2 text-xl">
-          {used} <span className="text-muted-foreground text-base">of {licensed} in use</span>
+          {t.rich("inUse", {
+            used,
+            licensed,
+            muted: (chunks) => <span className="text-muted-foreground text-base">{chunks}</span>,
+          })}
         </p>
         <div
           className="bg-muted mt-3 h-2 overflow-hidden rounded-full"
@@ -206,7 +217,7 @@ const Summary = ({
           aria-valuemin={0}
           aria-valuemax={licensed}
           aria-valuenow={used}
-          aria-label="Seats in use"
+          aria-label={t("seatsInUse")}
         >
           <div
             className={`h-full rounded-full ${share >= 90 ? "bg-warning-solid" : "bg-primary"}`}
@@ -214,15 +225,15 @@ const Summary = ({
           />
         </div>
         <p className="text-muted-foreground mt-2 text-xs">
-          {seats ? `${seats.available} free for new members` : ""}
+          {seats ? t("free", { count: seats.available }) : ""}
           {seats?.pendingLicensed != null &&
-            ` · ${seats.pendingLicensed} from ${formatDate(seats.renewsOn)}`}
+            ` · ${t("pendingFrom", { count: seats.pendingLicensed, date: formatDate(seats.renewsOn) })}`}
         </p>
       </section>
 
       <section className="border-hairline bg-card rounded-xs border p-5">
         <p className="text-muted-foreground flex items-center gap-2 text-xs">
-          <Receipt className="size-3.5" /> {due.length ? "Amount due" : "Next renewal"}
+          <Receipt className="size-3.5" /> {due.length ? t("amountDue") : t("nextRenewal")}
         </p>
         <p className="font-heading text-ink mt-2 text-xl">
           {due.length
@@ -233,47 +244,51 @@ const Summary = ({
         </p>
         <p className="text-muted-foreground mt-1 text-sm">
           {due.length
-            ? `${due.length} unpaid ${due.length === 1 ? "invoice" : "invoices"}`
+            ? t("unpaid", { count: due.length })
             : subscription.cancelAtPeriodEnd
-              ? `Ends ${formatDate(subscription.currentPeriodEnd)}`
-              : `Renews ${formatDate(subscription.currentPeriodEnd)}`}
+              ? t("ends", { date: formatDate(subscription.currentPeriodEnd) })
+              : t("renews", { date: formatDate(subscription.currentPeriodEnd) })}
         </p>
       </section>
     </div>
   );
 };
 
-const PlanDetails = ({ subscription }: { subscription: Subscription }) => (
-  <section className="border-hairline bg-card rounded-xs border p-5">
-    <h2 className="text-ink text-sm font-medium">Current plan</h2>
-    <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
-      <div>
-        <dt className="text-muted-foreground text-xs">Plan</dt>
-        <dd className="text-ink mt-0.5">{subscription.planName}</dd>
-      </div>
-      <div>
-        <dt className="text-muted-foreground text-xs">Price</dt>
-        <dd className="text-ink mt-0.5">
-          {formatMoney(subscription.unitAmountMinor, subscription.currency)}{" "}
-          {perPeriod(subscription)}
-        </dd>
-      </div>
-      <div>
-        <dt className="text-muted-foreground text-xs">This period</dt>
-        <dd className="text-ink mt-0.5">
-          {formatDate(subscription.currentPeriodStart)} –{" "}
-          {formatDate(subscription.currentPeriodEnd)}
-        </dd>
-      </div>
-      <div>
-        <dt className="text-muted-foreground text-xs">Billed</dt>
-        <dd className="text-ink mt-0.5">
-          {subscription.interval === "yearly" ? "Yearly" : "Monthly"}
-        </dd>
-      </div>
-    </dl>
-  </section>
-);
+const PlanDetails = ({ subscription }: { subscription: Subscription }) => {
+  const t = useTranslations("console.billing.planDetails");
+  const formatDate = useFormatDate();
+  const formatMoney = useFormatMoney();
+  const perPeriod = usePerPeriod();
+  return (
+    <section className="border-hairline bg-card rounded-xs border p-5">
+      <h2 className="text-ink text-sm font-medium">{t("title")}</h2>
+      <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <dt className="text-muted-foreground text-xs">{t("plan")}</dt>
+          <dd className="text-ink mt-0.5">{subscription.planName}</dd>
+        </div>
+        <div>
+          <dt className="text-muted-foreground text-xs">{t("price")}</dt>
+          <dd className="text-ink mt-0.5">
+            {formatMoney(subscription.unitAmountMinor, subscription.currency)}{" "}
+            {perPeriod(subscription)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-muted-foreground text-xs">{t("period")}</dt>
+          <dd className="text-ink mt-0.5">
+            {formatDate(subscription.currentPeriodStart)} –{" "}
+            {formatDate(subscription.currentPeriodEnd)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-muted-foreground text-xs">{t("billed")}</dt>
+          <dd className="text-ink mt-0.5">{t("interval", { interval: subscription.interval })}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+};
 
 /**
  * The dunning banner.
@@ -292,6 +307,9 @@ const StatusBanner = ({
   invoices: Invoice[];
   canManage: boolean;
 }) => {
+  const t = useTranslations("console.billing.banner");
+  const formatDate = useFormatDate();
+  const formatMoney = useFormatMoney();
   const pay = usePayInvoice();
   const unpaid = invoices.find((i) => i.status === "open" || i.status === "uncollectible");
 
@@ -303,12 +321,9 @@ const StatusBanner = ({
     return (
       <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
         <p className="text-ink font-medium">
-          Cancelled — active until {formatDate(subscription.currentPeriodEnd)}
+          {t("cancelled", { date: formatDate(subscription.currentPeriodEnd) })}
         </p>
-        <p className="text-muted-foreground mt-1">
-          This period is paid for, so nothing changes until then. Members keep their access and
-          their seats for the rest of it.
-        </p>
+        <p className="text-muted-foreground mt-1">{t("cancelledBody")}</p>
       </div>
     );
   }
@@ -323,22 +338,14 @@ const StatusBanner = ({
     >
       <p className="text-ink flex items-center gap-2 font-medium">
         <AlertTriangle className={`size-4 ${suspended ? "text-danger" : "text-warning"}`} />
-        {suspended ? "Subscription suspended" : "Payment didn't go through"}
+        {suspended ? t("suspended") : t("failed")}
       </p>
       <p className="text-muted-foreground mt-1">
-        {suspended ? (
-          <>
-            We tried four times over a fortnight and couldn&apos;t collect, so seat access has
-            stopped. Paying the outstanding invoice reinstates it immediately — nobody has to be
-            re-invited, and courses your members already started stay theirs.
-          </>
-        ) : (
-          <>
-            <strong className="text-ink">Your members keep working.</strong> Nothing has been
-            switched off — we&apos;ll retry automatically over the next two weeks, and paying now
-            stops the retries.
-          </>
-        )}
+        {suspended
+          ? t("suspendedBody")
+          : t.rich("failedBody", {
+              strong: (chunks) => <strong className="text-ink">{chunks}</strong>,
+            })}
       </p>
 
       {canManage && unpaid && (
@@ -349,7 +356,9 @@ const StatusBanner = ({
           size="sm"
           variant="outline"
         >
-          {pay.isPending ? "Retrying…" : `Retry ${formatMoney(unpaid.totalMinor, unpaid.currency)}`}
+          {pay.isPending
+            ? t("retrying")
+            : t("retry", { amount: formatMoney(unpaid.totalMinor, unpaid.currency) })}
         </Button>
       )}
     </div>
@@ -357,6 +366,7 @@ const StatusBanner = ({
 };
 
 const NoSubscription = ({ canManage }: { canManage: boolean }) => {
+  const t = useTranslations("console.billing.free");
   const { data } = usePlans("business");
   const subscribe = useSubscribe();
   const [seats, setSeats] = useState("5");
@@ -368,17 +378,15 @@ const NoSubscription = ({ canManage }: { canManage: boolean }) => {
   return (
     <>
       <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-        <p className="text-ink font-medium">This organization is on the free tier</p>
-        <p className="text-muted-foreground mt-1">
-          Members can join and learn freely. A paid plan licenses seats — a seat is consumed per
-          active membership, and joiners take a free one whenever the org has spare capacity.
-        </p>
+        <p className="text-ink font-medium">{t("title")}</p>
+        <p className="text-muted-foreground mt-1">{t("body")}</p>
       </div>
 
       {!canManage ? (
         <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
-          Starting a subscription needs{" "}
-          <code className="font-code text-xs">org.billing.manage</code>.
+          {t.rich("needs", {
+            code: () => <code className="font-code text-xs">org.billing.manage</code>,
+          })}
         </p>
       ) : (
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -391,7 +399,7 @@ const NoSubscription = ({ canManage }: { canManage: boolean }) => {
               seatInput={
                 plan.kind === "perSeat" ? (
                   <div className="w-24 space-y-1.5">
-                    <Label htmlFor={`seats-${plan.code}`}>Seats</Label>
+                    <Label htmlFor={`seats-${plan.code}`}>{t("seats")}</Label>
                     <Input
                       id={`seats-${plan.code}`}
                       min={1}
@@ -423,25 +431,27 @@ const PlanCard = ({
   valid: boolean;
   pending: boolean;
   onSubscribe: () => void;
-}) => (
-  <div className="border-hairline bg-card flex flex-col gap-3 rounded-xs border p-4">
-    <div>
-      <h2 className="font-heading text-ink text-lg">{plan.name}</h2>
-      <p className="text-muted-foreground mt-0.5 text-sm">{plan.description}</p>
+}) => {
+  const t = useTranslations("console.billing.free");
+  const formatMoney = useFormatMoney();
+  const perPeriod = usePerPeriod();
+  return (
+    <div className="border-hairline bg-card flex flex-col gap-3 rounded-xs border p-4">
+      <div>
+        <h2 className="font-heading text-ink text-lg">{plan.name}</h2>
+        <p className="text-muted-foreground mt-0.5 text-sm">{plan.description}</p>
+      </div>
+      <p className="text-ink mono-data text-xl">
+        {formatMoney(plan.unitAmountMinor, plan.currency)}
+        <span className="text-muted-foreground ms-1 text-sm">{perPeriod(plan)}</span>
+      </p>
+      {seatInput}
+      <Button className="mt-auto" disabled={!valid || pending} onClick={onSubscribe}>
+        {pending ? t("starting") : t("choose")}
+      </Button>
     </div>
-    <p className="text-ink mono-data text-xl">
-      {formatMoney(plan.unitAmountMinor, plan.currency)}
-      <span className="text-muted-foreground ml-1 text-sm">
-        {plan.kind === "perSeat" ? "per seat / " : ""}
-        {plan.interval === "yearly" ? "year" : "month"}
-      </span>
-    </p>
-    {seatInput}
-    <Button className="mt-auto" disabled={!valid || pending} onClick={onSubscribe}>
-      {pending ? "Starting…" : "Choose plan"}
-    </Button>
-  </div>
-);
+  );
+};
 
 /**
  * Seat changes.
@@ -453,6 +463,10 @@ const PlanCard = ({
  * confiscating something bought.
  */
 const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boolean }) => {
+  const t = useTranslations("console.billing.seats");
+  const tc = useTranslations("console.common");
+  const formatDate = useFormatDate();
+  const formatMoney = useFormatMoney();
   const setSeats = useSetSeats();
   const [value, setValue] = useState(String(seats.licensed));
 
@@ -469,9 +483,9 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
     <div className="border-hairline bg-card rounded-xs border p-5">
       <div className="mb-3 flex items-center gap-2">
         <Users className="text-muted-foreground size-4" strokeWidth={1.5} />
-        <h2 className="text-ink text-sm font-medium">Change seats</h2>
+        <h2 className="text-ink text-sm font-medium">{t("title")}</h2>
         <span className="text-muted-foreground text-xs">
-          {seats.consumed} of {seats.licensed} in use
+          {t("inUse", { used: seats.consumed, licensed: seats.licensed })}
         </span>
       </div>
 
@@ -479,7 +493,7 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
         <>
           <div className="flex flex-wrap items-end gap-2">
             <Button
-              aria-label="One fewer seat"
+              aria-label={t("fewer")}
               disabled={!valid || next <= 0}
               onClick={() => setValue(String(Math.max(0, next - 1)))}
               size="sm"
@@ -488,7 +502,7 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
               <Minus className="size-3.5" />
             </Button>
             <div className="w-24 space-y-1.5">
-              <Label htmlFor="licensed-seats">Licensed</Label>
+              <Label htmlFor="licensed-seats">{t("licensed")}</Label>
               <Input
                 id="licensed-seats"
                 min={0}
@@ -498,7 +512,7 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
               />
             </div>
             <Button
-              aria-label="One more seat"
+              aria-label={t("more")}
               disabled={!valid}
               onClick={() => setValue(String(next + 1))}
               size="sm"
@@ -511,42 +525,36 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
               onClick={() => setSeats.mutate({ seats: next })}
               size="sm"
             >
-              {setSeats.isPending ? "Saving…" : "Update seats"}
+              {setSeats.isPending ? tc("saving") : t("update")}
             </Button>
           </div>
 
           <p className="text-muted-foreground mt-2 text-xs">
             {belowConsumed ? (
-              <span className="text-danger">
-                {seats.consumed} seat{seats.consumed === 1 ? " is" : "s are"} in use. Remove members
-                before reducing below that.
-              </span>
+              <span className="text-danger">{t("belowConsumed", { count: seats.consumed })}</span>
             ) : next > seats.licensed ? (
-              <>Adding seats takes effect now, charged pro-rata for the rest of this period.</>
+              t("adding")
             ) : next < seats.licensed ? (
-              <>
-                Reducing takes effect on {formatDate(seats.renewsOn)}. The seats you have are paid
-                for until then, so nobody loses one early.
-              </>
+              t("reducing", { date: formatDate(seats.renewsOn) })
             ) : (
-              <>
-                Adding takes effect immediately and is prorated; reducing applies at renewal on{" "}
-                {formatDate(seats.renewsOn)}.
-              </>
+              t("rules", { date: formatDate(seats.renewsOn) })
             )}
           </p>
         </>
       ) : (
         <p className="text-muted-foreground text-xs">
-          Changing seats needs <code className="font-code">org.billing.manage</code>.
+          {t.rich("needs", { code: () => <code className="font-code">org.billing.manage</code> })}
         </p>
       )}
 
       {seats.pendingLicensed != null && (
         <p className="text-muted-foreground border-hairline mt-3 border-t pt-3 text-xs">
-          Queued: dropping to <strong className="text-ink">{seats.pendingLicensed}</strong> seats on{" "}
-          {formatDate(seats.renewsOn)} — {formatMoney(seats.renewalAmountMinor, seats.currency)} at
-          renewal.
+          {t.rich("queued", {
+            count: seats.pendingLicensed,
+            date: formatDate(seats.renewsOn),
+            amount: formatMoney(seats.renewalAmountMinor, seats.currency),
+            strong: (chunks) => <strong className="text-ink">{chunks}</strong>,
+          })}
         </p>
       )}
     </div>
@@ -554,6 +562,10 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
 };
 
 const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: boolean }) => {
+  const t = useTranslations("console.billing.invoices");
+  const ts = useTranslations("console.invoiceStatus");
+  const formatDate = useFormatDate();
+  const formatMoney = useFormatMoney();
   const pay = usePayInvoice();
   const router = useRouter();
   const [status, setStatus] = useState<string[]>([]);
@@ -563,8 +575,8 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
     return (
       <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
         <Receipt className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-        <p className="font-heading text-ink mt-3 text-lg">No invoices yet</p>
-        <p className="text-muted-foreground mt-1 text-sm">The first one is issued at renewal.</p>
+        <p className="font-heading text-ink mt-3 text-lg">{t("none")}</p>
+        <p className="text-muted-foreground mt-1 text-sm">{t("noneHint")}</p>
       </div>
     );
   }
@@ -575,14 +587,10 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
         filters={[
           {
             key: "status",
-            label: "Status",
-            options: [
-              { value: "open", label: "Due" },
-              { value: "uncollectible", label: "Unpaid" },
-              { value: "paid", label: "Paid" },
-              { value: "noCharge", label: "No charge" },
-              { value: "void", label: "Void" },
-            ],
+            label: t("status"),
+            options: (["open", "uncollectible", "paid", "noCharge", "void"] as const).map(
+              (value) => ({ value, label: ts(value) }),
+            ),
             value: status,
             multiple: true,
             onChange: setStatus,
@@ -593,14 +601,14 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Invoice</TableHead>
-              <TableHead className="min-w-48">Period</TableHead>
-              <TableHead>Issued</TableHead>
-              <TableHead>Due</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Amount</TableHead>
+              <TableHead>{t("invoice")}</TableHead>
+              <TableHead className="min-w-48">{t("period")}</TableHead>
+              <TableHead>{t("issued")}</TableHead>
+              <TableHead>{t("due")}</TableHead>
+              <TableHead>{t("status")}</TableHead>
+              <TableHead className="text-end">{t("amount")}</TableHead>
               <TableHead>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{t("actions")}</span>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -622,16 +630,16 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
                 </TableCell>
                 <TableCell className="text-muted-foreground whitespace-nowrap">
                   {invoice.paidAt
-                    ? `Paid ${formatDate(invoice.paidAt)}`
+                    ? t("paidOn", { date: formatDate(invoice.paidAt) })
                     : formatDate(invoice.dueOn)}
                 </TableCell>
                 <TableCell>
                   <InvoiceBadge status={invoice.status} />
                 </TableCell>
-                <TableCell className="text-ink mono-data text-right font-medium whitespace-nowrap">
+                <TableCell className="text-ink mono-data text-end font-medium whitespace-nowrap">
                   {formatMoney(invoice.totalMinor, invoice.currency)}
                 </TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   {canManage &&
                     (invoice.status === "open" || invoice.status === "uncollectible") && (
                       <Button
@@ -643,7 +651,7 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
                         size="sm"
                         variant="outline"
                       >
-                        Pay
+                        {t("pay")}
                       </Button>
                     )}
                 </TableCell>
@@ -666,32 +674,28 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
  * Paystack for NGN and Stripe for everything else, behind an interface that is
  * already wired; what is missing is the API keys and the two adapters.
  */
-const PaymentMethods = () => (
-  <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-    <p className="text-ink flex items-center gap-2 font-medium">
-      <CreditCard className="text-muted-foreground size-4" strokeWidth={1.5} />
-      Payment methods aren&apos;t connected yet
-    </p>
-    <p className="text-muted-foreground mt-1">
-      Invoices are issued, collected and chased on the real schedule, but against a development
-      processor — so there is no card on file to show you, and nothing here is charging anyone. Card
-      and bank details arrive with the payment provider.
-    </p>
-  </div>
-);
+const PaymentMethods = () => {
+  const t = useTranslations("console.billing.payment");
+  return (
+    <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+      <p className="text-ink flex items-center gap-2 font-medium">
+        <CreditCard className="text-muted-foreground size-4" strokeWidth={1.5} />
+        {t("title")}
+      </p>
+      <p className="text-muted-foreground mt-1">{t("body")}</p>
+    </div>
+  );
+};
 
 const CancelCard = () => {
+  const t = useTranslations("console.billing.cancel");
   const cancel = useCancelSubscription();
   const [confirming, setConfirming] = useState(false);
 
   return (
     <div className="border-hairline bg-card rounded-xs border p-5">
-      <h2 className="text-ink text-sm font-medium">Cancel subscription</h2>
-      <p className="text-muted-foreground mt-1 text-xs">
-        Cancelling stops the next renewal. This period is already paid for, so members keep their
-        seats and their access until {""}
-        it ends — cancelling is never a way to lose something you have bought.
-      </p>
+      <h2 className="text-ink text-sm font-medium">{t("title")}</h2>
+      <p className="text-muted-foreground mt-1 text-xs">{t("body")}</p>
 
       {confirming ? (
         <div className="mt-3 flex flex-wrap gap-2">
@@ -701,15 +705,15 @@ const CancelCard = () => {
             size="sm"
             variant="destructive"
           >
-            {cancel.isPending ? "Cancelling…" : "Yes, cancel at period end"}
+            {cancel.isPending ? t("cancelling") : t("confirm")}
           </Button>
           <Button onClick={() => setConfirming(false)} size="sm" variant="ghost">
-            Keep it
+            {t("keep")}
           </Button>
         </div>
       ) : (
         <Button className="mt-3" onClick={() => setConfirming(true)} size="sm" variant="outline">
-          Cancel subscription
+          {t("title")}
         </Button>
       )}
     </div>

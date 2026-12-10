@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import { usePathname } from "next/navigation";
 
@@ -21,19 +22,12 @@ import {
   type Tenant,
 } from "@datarango/ui";
 
+import { useRoleLabel } from "@/components/console-ui";
 import { CreateFirstOrg } from "@/components/create-first-org";
 import { SuspendedOrgGate } from "@/components/suspended-org";
 import { useMyOrgs } from "@/hooks/orgs";
 
 const auth = createAuthClient();
-
-const ROLE_LABELS: Record<string, string> = {
-  owner: "Owner",
-  admin: "Org admin",
-  manager: "Manager",
-  instructor: "Instructor",
-  member: "Member",
-};
 
 /**
  * Org-admin shell. Every hook runs before the first early return: hooks after a
@@ -42,6 +36,8 @@ const ROLE_LABELS: Record<string, string> = {
  */
 export default function OrgLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const t = useTranslations("console.shell");
+  const roleLabel = useRoleLabel();
   const status = useAuthStatus();
   const user = useUser();
   const { activeOrgId, membership, setOrgContext } = useActiveOrg();
@@ -110,7 +106,7 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
     <AppShell
       nav={nav}
       homeHref="/overview"
-      product="Console"
+      product={t("product")}
       orgSwitcher={(collapsed) => (
         <OrgSwitcher
           collapsed={collapsed}
@@ -120,13 +116,13 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
         />
       )}
       overviewPaths={["/overview"]}
-      greeting={{ title: activeTenant.name, subtitle: "Organization dashboard" }}
-      searchPlaceholder="Search console…"
+      greeting={{ title: activeTenant.name, subtitle: t("subtitle") }}
+      searchPlaceholder={t("search")}
       user={{
         name: user?.name ?? "…",
         email: user?.email ?? "",
         avatarUrl: user?.avatarUrl,
-        role: membership ? (ROLE_LABELS[membership.role] ?? membership.role) : undefined,
+        role: membership ? roleLabel(membership.role) : undefined,
       }}
       onSignOut={() => {
         clearBrandTheme();

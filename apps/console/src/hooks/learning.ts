@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
 /**
@@ -163,11 +164,13 @@ export const useOrgCourses = (
   );
 
 /** Publishes a draft straight to the org's members. No platform review. */
-export const usePublishOrgCourse = (orgId: string) =>
-  useApi.mutation<{ courseId: string }, Course>(
+export const usePublishOrgCourse = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ courseId: string }, Course>(
     (v) => `/learning/catalog/orgs/${orgId}/courses/${v.courseId}/publish`,
-    { invalidates: [orgCoursesKey(orgId)], toast: { success: "Published to your members" } },
+    { invalidates: [orgCoursesKey(orgId)], toast: { success: t("published") } },
   );
+};
 
 export interface UnpublishCheck {
   courseId: string;
@@ -185,14 +188,16 @@ export const useOrgUnpublishCheck = (orgId: string, courseId: string, enabled: b
   );
 
 /** Takes one of the org's courses back to draft; `force` lets it go while members are part-way through. */
-export const useOrgUnpublishCourse = (orgId: string) =>
-  useApi.mutation<
+export const useOrgUnpublishCourse = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<
     { courseId: string; reason: string; force: boolean },
     { course: Course; activeLearners: number }
   >((v) => `/learning/catalog/orgs/${orgId}/courses/${v.courseId}/unpublish`, {
     invalidates: [orgCoursesKey(orgId)],
-    toast: { success: "Unpublished. The course is a draft again and its author was told." },
+    toast: { success: t("unpublished") },
   });
+};
 
 export const useOrgAssignments = (orgId: string | null, courseId?: string) =>
   useApi.query<{ assignments: OrgAssignment[] }>(

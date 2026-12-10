@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -8,8 +9,9 @@ import { Button, Checkbox, Input } from "@datarango/ui";
 import { Field, FormSection } from "@/components/console-ui";
 import {
   permissionGroup,
-  permissionLabel,
   useCreateRole,
+  useGroupTitle,
+  usePermissionLabel,
   useUpdateRole,
   type OrgRole,
 } from "@/hooks/orgs";
@@ -26,8 +28,6 @@ export const byGroup = (permissions: string[]) => {
   return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
 };
 
-export const groupTitle = (group: string) => group.charAt(0).toUpperCase() + group.slice(1);
-
 /**
  * Create or edit a custom role: a name, then permissions grouped by area,
  * each area in its own card with a select-all.
@@ -42,6 +42,10 @@ export const RoleForm = ({
   existing?: OrgRole;
 }) => {
   const router = useRouter();
+  const t = useTranslations("console.roleForm");
+  const tc = useTranslations("console.common");
+  const groupTitle = useGroupTitle();
+  const permissionLabel = usePermissionLabel();
   const create = useCreateRole(orgId);
   const update = useUpdateRole(orgId);
 
@@ -74,17 +78,13 @@ export const RoleForm = ({
 
   return (
     <form onSubmit={submit} className="space-y-6">
-      <FormSection title="Role" description="What members see next to their name.">
-        <Field
-          label="Name"
-          htmlFor="role-name"
-          hint={clash ? "That's a built-in role's name. Choose another." : undefined}
-        >
+      <FormSection title={t("section")} description={t("sectionHint")}>
+        <Field label={t("name")} htmlFor="role-name" hint={clash ? t("clash") : undefined}>
           <Input
             id="role-name"
             autoFocus
             value={name}
-            placeholder="Training coordinator"
+            placeholder={t("placeholder")}
             onChange={(e) => setName(e.target.value)}
             aria-invalid={clash || undefined}
           />
@@ -106,7 +106,7 @@ export const RoleForm = ({
                   variant="ghost"
                   onClick={() => setMany(permissions, !all)}
                 >
-                  {all ? "Clear" : "Select all"}
+                  {all ? t("clear") : t("selectAll")}
                 </Button>
               }
             >
@@ -134,14 +134,14 @@ export const RoleForm = ({
       </div>
 
       <div className="flex flex-wrap items-center justify-end gap-2">
-        <span className="text-muted-foreground mr-auto text-sm">
-          {selected.size} of {catalog.length} permissions. Nothing else is implied.
+        <span className="text-muted-foreground me-auto text-sm">
+          {t("count", { selected: selected.size, count: catalog.length })}
         </span>
         <Button type="button" variant="ghost" onClick={() => router.push("/roles")}>
-          Cancel
+          {tc("cancel")}
         </Button>
         <Button type="submit" disabled={!valid || pending}>
-          {pending ? "Saving…" : existing ? "Save role" : "Create role"}
+          {pending ? tc("saving") : existing ? t("save") : t("create")}
         </Button>
       </div>
     </form>

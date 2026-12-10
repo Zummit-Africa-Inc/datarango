@@ -1,11 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Ban, Pencil, RotateCcw, Trash2, Users } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
 import Link from "next/link";
 
-import { memberLabel, memberStatus, permissionLabel, useOrgMember } from "@/hooks/orgs";
+import { memberLabel, memberStatus, useOrgMember, usePermissionLabel } from "@/hooks/orgs";
 import { Badge, Button, PageLayout, PropertyList, Skeleton } from "@datarango/ui";
 import { useCourseTitles } from "@/hooks/course-titles";
 import { useOrgAssignments } from "@/hooks/learning";
@@ -16,9 +17,9 @@ import {
   FormSection,
   Notice,
   Permission,
-  formatDate,
-  formatRelative,
-  roleLabel,
+  useFormatDate,
+  useFormatRelative,
+  useRoleLabel,
 } from "@/components/console-ui";
 import {
   MemberActionDialog,
@@ -26,32 +27,32 @@ import {
   useMemberActions,
 } from "@/components/member-actions";
 
-const STATUS = {
-  active: { tone: "success", label: "Active" },
-  suspended: { tone: "warning", label: "Suspended" },
-  removed: { tone: "neutral", label: "Removed" },
+const STATUS_TONE = {
+  active: "success",
+  suspended: "warning",
+  removed: "neutral",
 } as const;
 
 export default function MemberPage() {
   const { id } = useParams<{ id: string }>();
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.member");
+  const tm = useTranslations("console.members");
+  const formatDate = useFormatDate();
+  const roleLabel = useRoleLabel();
   const { data: member, isLoading, error } = useOrgMember(activeOrgId, id);
   const can = useMemberActions(member);
   const [pending, setPending] = useMemberActionDialog();
 
-  const back = <BackButton key="back" href="/members" label="All members" />;
+  const back = <BackButton key="back" href="/members" label={t("all")} />;
 
   if (!activeOrgId || !can.view) {
     return (
-      <PageLayout title="Member" actions={[back]}>
+      <PageLayout title={t("title")} actions={[back]}>
         <Notice
           icon={<Users className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-          title="You can't see members"
-          body={
-            <>
-              Seeing members needs <Permission name="org.members.view" />. Ask an owner or admin.
-            </>
-          }
+          title={tm("cantSee")}
+          body={tm.rich("cantSeeBody", { p: () => <Permission name="org.members.view" /> })}
         />
       </PageLayout>
     );
@@ -59,7 +60,7 @@ export default function MemberPage() {
 
   if (isLoading) {
     return (
-      <PageLayout title="Member" actions={[back]}>
+      <PageLayout title={t("title")} actions={[back]}>
         <Skeleton skeleton="page" />
       </PageLayout>
     );
@@ -67,23 +68,20 @@ export default function MemberPage() {
 
   if (error || !member) {
     return (
-      <PageLayout title="Member" actions={[back]}>
-        <Notice
-          title="Member not found"
-          body="They may never have been in this organization, or the link is wrong."
-        />
+      <PageLayout title={t("title")} actions={[back]}>
+        <Notice title={t("notFound")} body={t("notFoundHint")} />
       </PageLayout>
     );
   }
 
-  const status = STATUS[memberStatus(member)];
+  const status = memberStatus(member);
   const actions = [
     back,
     can.edit && (
       <Button key="edit" variant="outline" asChild>
         <Link href={`/members/${member.userId}/edit`}>
           <Pencil className="size-4" />
-          Edit
+          {tm("edit")}
         </Link>
       </Button>
     ),
@@ -94,13 +92,13 @@ export default function MemberPage() {
         onClick={() => setPending({ member, action: "suspend" })}
       >
         <Ban className="size-4" />
-        Suspend
+        {tm("suspend")}
       </Button>
     ),
     can.restore && (
       <Button key="restore" onClick={() => setPending({ member, action: "restore" })}>
         <RotateCcw className="size-4" />
-        Restore
+        {tm("restore")}
       </Button>
     ),
     can.delete && (
@@ -110,7 +108,7 @@ export default function MemberPage() {
         onClick={() => setPending({ member, action: "delete" })}
       >
         <Trash2 className="size-4" />
-        Delete
+        {tm("delete")}
       </Button>
     ),
   ].filter(Boolean);
@@ -119,33 +117,33 @@ export default function MemberPage() {
     <PageLayout title={memberLabel(member)} subtitle={member.email ?? undefined} actions={actions}>
       {member.suspended && (
         <Notice
-          title="Suspended"
-          body={`Since ${formatDate(member.suspendedAt)}. They can't use this organization until they're restored; their role and progress are kept.`}
+          title={tm("statuses.suspended")}
+          body={t("suspendedBody", { date: formatDate(member.suspendedAt) })}
         />
       )}
 
-      <FormSection title="Membership">
+      <FormSection title={t("membership")}>
         <PropertyList
           className="sm:col-span-2"
           items={[
-            { label: "Name", value: member.displayName },
-            { label: "Email", value: member.email },
-            { label: "Role", value: roleLabel(member.role) },
+            { label: t("name"), value: member.displayName },
+            { label: t("email"), value: member.email },
+            { label: t("role"), value: roleLabel(member.role) },
             {
-              label: "Status",
+              label: t("status"),
               value: (
-                <Badge appearance="soft" tone={status.tone}>
-                  {status.label}
+                <Badge appearance="soft" tone={STATUS_TONE[status]}>
+                  {tm(`statuses.${status}`)}
                 </Badge>
               ),
             },
-            { label: "Joined", value: formatDate(member.joinedAt) },
+            { label: t("joined"), value: formatDate(member.joinedAt) },
             {
-              label: "Accepted policy",
+              label: t("acceptedPolicy"),
               value: member.policyAcceptedAt ? formatDate(member.policyAcceptedAt) : null,
             },
             ...(member.removedAt
-              ? [{ label: "Removed", value: formatDate(member.removedAt) }]
+              ? [{ label: tm("statuses.removed"), value: formatDate(member.removedAt) }]
               : []),
           ]}
         />
@@ -171,6 +169,9 @@ export default function MemberPage() {
 }
 
 const AssignedCourses = ({ orgId, userId }: { orgId: string; userId: string }) => {
+  const t = useTranslations("console.member");
+  const formatDate = useFormatDate();
+  const formatRelative = useFormatRelative();
   const { data, isLoading } = useOrgAssignments(orgId);
   const titles = useCourseTitles(orgId);
   const mine = useMemo(
@@ -179,22 +180,22 @@ const AssignedCourses = ({ orgId, userId }: { orgId: string; userId: string }) =
   );
 
   return (
-    <FormSection title="Assigned courses" description="Courses this organization gave them.">
+    <FormSection title={t("assigned")} description={t("assignedHint")}>
       <div className="sm:col-span-2">
         {isLoading ? (
           <Skeleton skeleton="table" rows={2} columns={2} />
         ) : mine.length === 0 ? (
-          <p className="text-muted-foreground text-sm">No courses assigned yet.</p>
+          <p className="text-muted-foreground text-sm">{t("noneAssigned")}</p>
         ) : (
           <ul className="divide-hairline divide-y text-sm">
             {mine.map((a) => (
               <li key={a.id} className="flex items-center justify-between gap-4 py-2">
-                <span className="text-ink truncate">{titles.get(a.courseId) ?? "Course"}</span>
+                <span className="text-ink truncate">{titles.get(a.courseId) ?? t("course")}</span>
                 <span
                   className="text-muted-foreground shrink-0 text-xs"
                   title={formatDate(a.assignedAt)}
                 >
-                  assigned {formatRelative(a.assignedAt)}
+                  {t("assignedWhen", { when: formatRelative(a.assignedAt) })}
                 </span>
               </li>
             ))}
@@ -206,21 +207,20 @@ const AssignedCourses = ({ orgId, userId }: { orgId: string; userId: string }) =
 };
 
 const Access = ({ orgId, userId }: { orgId: string; userId: string }) => {
+  const t = useTranslations("console.member");
+  const permissionLabel = usePermissionLabel();
   const { data: access, isLoading } = useMemberAccess(orgId, userId);
   const plain = (access?.effective ?? []).filter((p) => !p.includes("@"));
 
   return (
-    <FormSection
-      title="What they can do"
-      description="Their role's permissions after any access policies are applied."
-    >
+    <FormSection title={t("access")} description={t("accessHint")}>
       <div className="space-y-3 text-sm sm:col-span-2">
         {isLoading || !access ? (
           <Skeleton skeleton="table" rows={3} columns={1} />
         ) : (
           <>
             {plain.length === 0 ? (
-              <p className="text-muted-foreground">Learning only — no organization permissions.</p>
+              <p className="text-muted-foreground">{t("learningOnly")}</p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {plain.map((p) => (
@@ -232,7 +232,7 @@ const Access = ({ orgId, userId }: { orgId: string; userId: string }) => {
             )}
             {access.policies.length > 0 && (
               <p className="text-muted-foreground text-xs">
-                Policies applied:{" "}
+                {t("policiesApplied")}{" "}
                 {access.policies.map((policy, i) => (
                   <span key={policy.id}>
                     {i > 0 && ", "}
@@ -242,7 +242,7 @@ const Access = ({ orgId, userId }: { orgId: string; userId: string }) => {
                     >
                       {policy.name}
                     </Link>{" "}
-                    (via {policy.via})
+                    {t("via", { via: policy.via })}
                   </span>
                 ))}
               </p>

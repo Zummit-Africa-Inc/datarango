@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 import {
   ORG_NAME_MAX,
@@ -122,11 +123,13 @@ export const useOrgNameCheck = (
   });
 };
 
-export const useCreateOrg = () =>
-  useApi.mutation<{ name: string }, OrgSummary>("/orgs", {
+export const useCreateOrg = () => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ name: string }, OrgSummary>("/orgs", {
     invalidates: [["orgs"]],
-    toast: { success: "Organization created" },
+    toast: { success: t("orgCreated") },
   });
+};
 
 export const useOrgMembers = (orgId: string | null) =>
   useApi.query<OrgMember[]>(["org-members", orgId ?? ""], `/orgs/${orgId}/members`, {
@@ -158,18 +161,22 @@ export interface RoleInput {
   permissions: string[];
 }
 
-export const useCreateRole = (orgId: string) =>
-  useApi.mutation<RoleInput, OrgRole>(`/orgs/${orgId}/roles`, {
+export const useCreateRole = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<RoleInput, OrgRole>(`/orgs/${orgId}/roles`, {
     invalidates: [["org-roles", orgId]],
-    toast: { success: "Role created" },
+    toast: { success: t("roleCreated") },
   });
+};
 
 /** Set-only: the permission list sent replaces the stored one wholesale. */
-export const useUpdateRole = (orgId: string) =>
-  useApi.mutation<RoleInput & { roleId: string }, OrgRole>(
+export const useUpdateRole = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<RoleInput & { roleId: string }, OrgRole>(
     (v) => `/orgs/${orgId}/roles/${v.roleId}`,
-    { method: "PUT", invalidates: [["org-roles", orgId]], toast: { success: "Role updated" } },
+    { method: "PUT", invalidates: [["org-roles", orgId]], toast: { success: t("roleUpdated") } },
   );
+};
 
 /**
  * Deleting a role is **refused while anyone still holds it**
@@ -179,15 +186,17 @@ export const useUpdateRole = (orgId: string) =>
  * role *name*, so deleting a role out from under its holders would leave them
  * on a name that resolves to no permissions at all.
  */
-export const useDeleteRole = (orgId: string) =>
-  useApi.mutation<{ roleId: string }, unknown>((v) => `/orgs/${orgId}/roles/${v.roleId}`, {
+export const useDeleteRole = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ roleId: string }, unknown>((v) => `/orgs/${orgId}/roles/${v.roleId}`, {
     method: "DELETE",
     invalidates: [
       ["org-roles", orgId],
       ["org-members", orgId],
     ],
-    toast: { success: "Role deleted" },
+    toast: { success: t("roleDeleted") },
   });
+};
 
 /**
  * Human-readable labels for the catalog.
@@ -196,30 +205,24 @@ export const useDeleteRole = (orgId: string) =>
  * exhaustive `Record`: a new server-side permission must render as something
  * readable the day it ships, not as a blank row or a type error.
  */
-const PERMISSION_LABELS: Record<string, string> = {
-  "org.members.view": "View members",
-  "org.members.invite": "Invite members",
-  "org.members.manage": "Edit members (change role)",
-  "org.members.suspend": "Suspend and restore members",
-  "org.members.delete": "Remove members",
-  "org.roles.manage": "Manage roles",
-  "org.courses.assign": "Assign courses",
-  "org.courses.manage": "Create and publish org courses",
-  "org.reports.view": "View progress reports",
-  "org.competitions.manage": "Run competitions",
-  "org.rewards.manage": "Manage rewards",
-  "org.billing.view": "View billing",
-  "org.billing.manage": "Manage billing",
-  "org.settings.manage": "Manage settings",
-  "org.grading.grade": "Grade submissions",
+export const usePermissionLabel = () => {
+  const t = useTranslations("console.permissions");
+  return (permission: string) => {
+    const key = permission.replace(/^org\./, "");
+    return t.has(key as "members.view")
+      ? t(key as "members.view")
+      : key.replace(/\./g, " ").replace(/^./, (c) => c.toUpperCase());
+  };
 };
 
-export const permissionLabel = (permission: string) =>
-  PERMISSION_LABELS[permission] ??
-  permission
-    .replace(/^org\./, "")
-    .replace(/\./g, " ")
-    .replace(/^./, (c) => c.toUpperCase());
+/** The title of a permission group ("members"), falling back to the group's own name. */
+export const useGroupTitle = () => {
+  const t = useTranslations("console.permissionGroups");
+  return (group: string) =>
+    t.has(group as "members")
+      ? t(group as "members")
+      : group.charAt(0).toUpperCase() + group.slice(1);
+};
 
 /** The group a permission belongs to, taken from its own namespace. */
 export const permissionGroup = (permission: string) => permission.split(".")[1] ?? "other";
@@ -237,19 +240,26 @@ export const useOrgInvites = (orgId: string | null) =>
     enabled: !!orgId,
   });
 
-export const useRevokeInvite = (orgId: string) =>
-  useApi.mutation<{ inviteId: string }, unknown>((v) => `/orgs/${orgId}/invites/${v.inviteId}`, {
-    method: "DELETE",
-    invalidates: [invitesKey(orgId)],
-    toast: { success: "Invitation revoked" },
-  });
+export const useRevokeInvite = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ inviteId: string }, unknown>(
+    (v) => `/orgs/${orgId}/invites/${v.inviteId}`,
+    {
+      method: "DELETE",
+      invalidates: [invitesKey(orgId)],
+      toast: { success: t("inviteRevoked") },
+    },
+  );
+};
 
 /** A fresh link and expiry; the old link stops working. */
-export const useResendInvite = (orgId: string) =>
-  useApi.mutation<{ inviteId: string }, InviteInfo>(
+export const useResendInvite = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ inviteId: string }, InviteInfo>(
     (v) => `/orgs/${orgId}/invites/${v.inviteId}/resend`,
-    { invalidates: [invitesKey(orgId)], toast: { success: "Invitation sent again" } },
+    { invalidates: [invitesKey(orgId)], toast: { success: t("inviteResent") } },
   );
+};
 
 /* -------------------------------- settings -------------------------------- */
 
@@ -328,13 +338,15 @@ export const useOrgSettings = (orgId: string | null) =>
     enabled: !!orgId,
   });
 
-export const useUpdateOrgSettings = (orgId: string) =>
-  useApi.mutation<OrgSettingsEdit, OrgSettings>(`/orgs/${orgId}/settings`, {
+export const useUpdateOrgSettings = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<OrgSettingsEdit, OrgSettings>(`/orgs/${orgId}/settings`, {
     method: "PUT",
     // The org list carries the name and branding the shell shows.
     invalidates: [settingsKey(orgId), ["orgs"]],
-    toast: { success: "Settings saved" },
+    toast: { success: t("settingsSaved") },
   });
+};
 
 /** One member, for their own page. Needs `org.members.view`, like the list. */
 export const useOrgMember = (orgId: string | null, userId: string | null) =>
@@ -354,33 +366,41 @@ const memberKeys = (orgId: string) => [
 ];
 
 /** Needs `org.members.manage`. */
-export const useChangeMemberRole = (orgId: string) =>
-  useApi.mutation<{ targetUserId: string; role: string }, OrgMember>(
+export const useChangeMemberRole = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ targetUserId: string; role: string }, OrgMember>(
     (v) => `/orgs/${orgId}/members/${v.targetUserId}/role`,
-    { method: "PUT", invalidates: memberKeys(orgId), toast: { success: "Role updated" } },
+    { method: "PUT", invalidates: memberKeys(orgId), toast: { success: t("roleUpdated") } },
   );
+};
 
 /** Needs `org.members.suspend`. */
-export const useSuspendMember = (orgId: string) =>
-  useApi.mutation<{ targetUserId: string }, unknown>(
+export const useSuspendMember = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ targetUserId: string }, unknown>(
     (v) => `/orgs/${orgId}/members/${v.targetUserId}/suspend`,
-    { invalidates: memberKeys(orgId), toast: { success: "Member suspended" } },
+    { invalidates: memberKeys(orgId), toast: { success: t("memberSuspended") } },
   );
+};
 
 /** Needs `org.members.suspend`. */
-export const useRestoreMember = (orgId: string) =>
-  useApi.mutation<{ targetUserId: string }, unknown>(
+export const useRestoreMember = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ targetUserId: string }, unknown>(
     (v) => `/orgs/${orgId}/members/${v.targetUserId}/restore`,
-    { invalidates: memberKeys(orgId), toast: { success: "Member restored" } },
+    { invalidates: memberKeys(orgId), toast: { success: t("memberRestored") } },
   );
+};
 
 /** Needs `org.members.delete`. */
-export const useDeactivateMember = (orgId: string) =>
-  useApi.mutation<{ targetUserId: string }, unknown>(
+export const useDeactivateMember = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ targetUserId: string }, unknown>(
     (v) => `/orgs/${orgId}/members/${v.targetUserId}`,
     {
       method: "DELETE",
       invalidates: memberKeys(orgId),
-      toast: { success: "Member removed" },
+      toast: { success: t("memberRemoved") },
     },
   );
+};

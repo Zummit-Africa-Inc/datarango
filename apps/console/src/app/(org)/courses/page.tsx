@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { BookOpen, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -20,7 +21,7 @@ import {
   UnpublishCourseDialog,
 } from "@datarango/ui";
 
-import { Notice, Permission, formatRelative } from "@/components/console-ui";
+import { Notice, Permission, useFormatRelative } from "@/components/console-ui";
 import { studioUrl } from "@/lib/studio-url";
 import {
   useOrgCourses,
@@ -38,6 +39,8 @@ import {
  */
 export default function OrgCoursesPage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.courses");
+  const tc = useTranslations("console.common");
   const canManage = usePermissionSomewhere("org.courses.manage");
   const user = useUser();
 
@@ -50,23 +53,18 @@ export default function OrgCoursesPage() {
 
   if (!activeOrgId) {
     return (
-      <PageLayout title="Courses" subtitle="Pick an organization to see its courses.">
-        <Notice title="No organization selected" body="Switch to an organization first." />
+      <PageLayout title={t("title")} subtitle={t("pickOrg")}>
+        <Notice title={tc("noOrg")} body={tc("noOrgHint")} />
       </PageLayout>
     );
   }
 
   if (!canManage) {
     return (
-      <PageLayout title="Courses" subtitle="Courses made for this organization's members.">
+      <PageLayout title={t("title")} subtitle={t("subtitleShort")}>
         <Notice
-          title="You can't manage courses here"
-          body={
-            <>
-              Creating and publishing the organization&apos;s courses needs{" "}
-              <Permission name="org.courses.manage" />.
-            </>
-          }
+          title={t("cantManage")}
+          body={t.rich("needs", { p: () => <Permission name="org.courses.manage" /> })}
         />
       </PageLayout>
     );
@@ -79,27 +77,27 @@ export default function OrgCoursesPage() {
 
   return (
     <PageLayout
-      title="Courses"
-      subtitle="Training made for your members only. It publishes straight to them, with no Datarango review."
+      title={t("title")}
+      subtitle={t("subtitle")}
       actions={[
         <Button key="new" asChild>
           <a href={create} target="_blank" rel="noreferrer">
-            Create in Studio
+            {t("create")}
             <ExternalLink className="size-3.5" />
           </a>
         </Button>,
       ]}
     >
       <ListToolbar
-        search={{ value: search, onChange: setSearch, placeholder: "Search courses…" }}
+        search={{ value: search, onChange: setSearch, placeholder: t("search") }}
         filters={[
           {
             key: "status",
-            label: "Status",
+            label: t("status"),
             options: [
-              { value: "draft", label: "Draft" },
-              { value: "published", label: "Published" },
-              { value: "archived", label: "Archived" },
+              { value: "draft", label: t("statuses.draft") },
+              { value: "published", label: t("statuses.published") },
+              { value: "archived", label: t("statuses.archived") },
             ],
             value: status,
             multiple: true,
@@ -113,17 +111,13 @@ export default function OrgCoursesPage() {
       ) : courses.length === 0 ? (
         <Notice
           icon={<BookOpen className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-          title={search || status.length ? "No courses match" : "No courses yet"}
-          body={
-            search || status.length
-              ? "Try a different search or clear the filter."
-              : "Write your first course in Studio. Choose this organization as its owner, then publish it here or from Studio."
-          }
+          title={search || status.length ? t("noMatch") : t("none")}
+          body={search || status.length ? t("noMatchHint") : t("noneHint")}
           action={
             !search && !status.length ? (
               <Button asChild>
                 <a href={create} target="_blank" rel="noreferrer">
-                  Create in Studio
+                  {t("create")}
                 </a>
               </Button>
             ) : undefined
@@ -134,11 +128,11 @@ export default function OrgCoursesPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="min-w-72">Course</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Updated</TableHead>
+                <TableHead className="min-w-72">{t("course")}</TableHead>
+                <TableHead>{t("status")}</TableHead>
+                <TableHead>{t("updated")}</TableHead>
                 <TableHead>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{t("actions")}</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -157,18 +151,21 @@ export default function OrgCoursesPage() {
       )}
 
       <p className="text-muted-foreground text-xs">
-        You see every published course plus your own drafts. Colleagues&apos; drafts stay with them
-        until they publish. Published courses are assigned from{" "}
-        <Link href="/assignments/new" className="text-ink underline underline-offset-2">
-          Assignments
-        </Link>
-        .
+        {t.rich("footer", {
+          link: (chunks) => (
+            <Link href="/assignments/new" className="text-ink underline underline-offset-2">
+              {chunks}
+            </Link>
+          ),
+        })}
       </p>
     </PageLayout>
   );
 }
 
 const CourseRow = ({ orgId, course, mine }: { orgId: string; course: Course; mine: boolean }) => {
+  const t = useTranslations("console.courses");
+  const formatRelative = useFormatRelative();
   const publish = usePublishOrgCourse(orgId);
   const [unpublishing, setUnpublishing] = useState(false);
   const check = useOrgUnpublishCheck(orgId, course.id, unpublishing);
@@ -186,22 +183,22 @@ const CourseRow = ({ orgId, course, mine }: { orgId: string; course: Course; min
       <TableCell>
         {course.status === "published" ? (
           <Badge appearance="soft" tone="success">
-            Published
+            {t("statuses.published")}
           </Badge>
         ) : course.status === "draft" ? (
           <Badge appearance="soft" tone="neutral">
-            Draft
+            {t("statuses.draft")}
           </Badge>
         ) : (
           <Badge appearance="outline" tone="neutral">
-            {course.status.charAt(0).toUpperCase() + course.status.slice(1)}
+            {t(`statuses.${course.status}`)}
           </Badge>
         )}
       </TableCell>
       <TableCell className="text-muted-foreground whitespace-nowrap">
         {formatRelative(course.updatedAt)}
       </TableCell>
-      <TableCell className="text-right whitespace-nowrap">
+      <TableCell className="text-end whitespace-nowrap">
         <div className="flex justify-end gap-1">
           {mine && course.status === "draft" && (
             <Button
@@ -209,18 +206,18 @@ const CourseRow = ({ orgId, course, mine }: { orgId: string; course: Course; min
               disabled={publish.isPending}
               onClick={() => publish.mutate({ courseId: course.id })}
             >
-              {publish.isPending ? "Publishing…" : "Publish"}
+              {publish.isPending ? t("publishing") : t("publish")}
             </Button>
           )}
           {course.status === "published" && (
             <Button size="sm" variant="ghost" onClick={() => setUnpublishing(true)}>
-              Unpublish
+              {t("unpublish")}
             </Button>
           )}
           {mine && (
             <Button size="sm" variant="ghost" asChild>
               <a href={studioUrl(`/courses/${course.id}`)} target="_blank" rel="noreferrer">
-                Edit in Studio
+                {t("edit")}
               </a>
             </Button>
           )}

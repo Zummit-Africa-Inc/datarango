@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
 import { BRAND_BOOT_SCRIPT } from "@datarango/ui/brand-theme";
 import { fontVariables } from "@datarango/ui/fonts";
@@ -9,12 +9,12 @@ import "./globals.css";
 
 import { Providers } from "@/providers";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Datarango Console",
-    template: "%s · Datarango Console",
-  },
-  description: "Organization dashboard — members, assignments, progress, billing.",
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations("console.meta");
+  return {
+    title: { default: t("title"), template: t("template", { page: "%s" }) },
+    description: t("description"),
+  };
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

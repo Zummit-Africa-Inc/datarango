@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { BookOpen, CreditCard, GraduationCap, Users } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
@@ -8,24 +9,18 @@ import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Skeleton,
   Statistics,
+  useFormatMoney,
   WidgetRenderer,
   type ChartWidget,
   type TableWidget,
 } from "@datarango/ui";
 
-import { Notice, Permission, formatRelative } from "@/components/console-ui";
-import { formatMoney, useSeatLedger } from "@/hooks/billing";
+import { Notice, Permission, useFormatRelative } from "@/components/console-ui";
+import { useSeatLedger } from "@/hooks/billing";
 import { useCourseTitles } from "@/hooks/course-titles";
 import { memberLabel, useOrgInvites, useOrgMembers } from "@/hooks/orgs";
-import { useOrgOverview, useOrgReports, type OrgProgressStatus } from "@/hooks/learning";
-import { reportWidgets } from "@/components/report-widgets";
-
-const STATUS_LABEL: Record<OrgProgressStatus, string> = {
-  completed: "Completed",
-  inProgress: "In progress",
-  notStarted: "Not started",
-  notVisible: "Not visible",
-};
+import { useOrgOverview, useOrgReports } from "@/hooks/learning";
+import { usePercent, useReportWidgets } from "@/components/report-widgets";
 
 /**
  * The org dashboard, on live data. Each panel needs its own permission
@@ -34,6 +29,13 @@ const STATUS_LABEL: Record<OrgProgressStatus, string> = {
  */
 export default function OverviewPage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.overview");
+  const tc = useTranslations("console.common");
+  const ts = useTranslations("console.progressStatus");
+  const formatRelative = useFormatRelative();
+  const formatMoney = useFormatMoney();
+  const percent = usePercent();
+  const reportWidgets = useReportWidgets();
   const canMembers = usePermission("org.members.view");
   const canBilling = usePermission("org.billing.view");
   const canReports = usePermission("org.reports.view");
@@ -56,7 +58,7 @@ export default function OverviewPage() {
   };
 
   if (!activeOrgId) {
-    return <Notice title="No organization selected" body="Switch to an organization first." />;
+    return <Notice title={tc("noOrg")} body={tc("noOrgHint")} />;
   }
 
   const seats = seatData?.seats ?? null;
@@ -70,41 +72,41 @@ export default function OverviewPage() {
   const seatWidget: ChartWidget | null = seats
     ? {
         id: "seats",
-        name: "Seat use",
+        name: t("seatUse"),
         type: "data",
         dataType: "chart",
         chartType: "donut",
         data: {
-          labels: ["In use", "Available"],
-          series: [{ name: "Seats", data: [seats.consumed, seats.available] }],
+          labels: [t("inUse"), t("available")],
+          series: [{ name: t("seats"), data: [seats.consumed, seats.available] }],
         },
       }
     : null;
 
   const charts = reports
-    ? reportWidgets(reports, (id) => titles.get(id) ?? "Course", nameOf)
+    ? reportWidgets(reports, (id) => titles.get(id) ?? t("course"), nameOf)
     : null;
 
   const recentWidget: TableWidget | null =
     overview && overview.recent.length > 0
       ? {
           id: "recent-assignments",
-          name: "Recent assignments",
+          name: t("recent"),
           type: "data",
           dataType: "table",
           columns: [
-            { key: "member", label: "Member" },
-            { key: "course", label: "Course" },
-            { key: "assignedBy", label: "Assigned by" },
-            { key: "when", label: "When" },
-            { key: "status", label: "Status" },
+            { key: "member", label: t("member") },
+            { key: "course", label: t("course") },
+            { key: "assignedBy", label: t("assignedBy") },
+            { key: "when", label: t("when") },
+            { key: "status", label: t("status") },
           ],
           rows: overview.recent.map((r) => ({
             member: nameOf(r.userId),
-            course: titles.get(r.courseId) ?? "Course",
+            course: titles.get(r.courseId) ?? t("course"),
             assignedBy: nameOf(r.assignedBy),
             when: formatRelative(r.assignedAt),
-            status: STATUS_LABEL[r.status],
+            status: ts(r.status),
           })),
         }
       : null;
@@ -114,35 +116,39 @@ export default function OverviewPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {canMembers ? (
           <Statistics
-            label="Members"
+            label={t("members")}
             icon={Users}
             value={membersLoading ? "…" : String(active)}
-            description={
-              pending
-                ? `${pending} invitation${pending === 1 ? "" : "s"} pending`
-                : "No pending invitations"
-            }
+            description={t("pending", { count: pending })}
           />
         ) : (
-          <Statistics label="Members" icon={Users} value="—" description="Needs org.members.view" />
+          <Statistics
+            label={t("members")}
+            icon={Users}
+            value="—"
+            description={t("needs", { permission: "org.members.view" })}
+          />
         )}
         {seats ? (
           <Statistics
-            label="Seats in use"
+            label={t("seatsInUse")}
             icon={CreditCard}
             value={`${seats.consumed} / ${seats.licensed}`}
-            description={`${seats.available} available · renews ${formatMoney(seats.renewalAmountMinor, seats.currency)}`}
+            description={t("seatsDescription", {
+              available: seats.available,
+              amount: formatMoney(seats.renewalAmountMinor, seats.currency),
+            })}
           />
         ) : (
           <Statistics
-            label="Seats in use"
+            label={t("seatsInUse")}
             icon={CreditCard}
             value="—"
-            description={canBilling ? "No paid plan" : "Needs org.billing.view"}
+            description={canBilling ? t("noPlan") : t("needs", { permission: "org.billing.view" })}
           />
         )}
         <Statistics
-          label="Active learners (30 days)"
+          label={t("activeLearners")}
           icon={GraduationCap}
           value={overview ? String(overview.activeLearners30d) : "—"}
           delta={
@@ -151,19 +157,23 @@ export default function OverviewPage() {
               : undefined
           }
           description={
-            overview ? "vs the 30 days before" : canReports ? "Loading…" : "Needs org.reports.view"
+            overview
+              ? t("vsBefore")
+              : canReports
+                ? tc("loading")
+                : t("needs", { permission: "org.reports.view" })
           }
         />
         <Statistics
-          label="Completion rate"
+          label={t("completionRate")}
           icon={BookOpen}
-          value={completionRate === null ? "—" : `${completionRate}%`}
+          value={percent(completionRate)}
           description={
             overview
-              ? `${overview.completed} of ${visible} visible assignments`
+              ? t("completedOf", { completed: overview.completed, count: visible })
               : canReports
-                ? "Loading…"
-                : "Needs org.reports.view"
+                ? tc("loading")
+                : t("needs", { permission: "org.reports.view" })
           }
         />
       </div>
@@ -172,12 +182,8 @@ export default function OverviewPage() {
         <Skeleton skeleton="page" />
       ) : !canReports ? (
         <Notice
-          title="Learning reports are hidden"
-          body={
-            <>
-              Charts of who is learning need <Permission name="org.reports.view" />.
-            </>
-          }
+          title={t("hidden")}
+          body={t.rich("hiddenBody", { p: () => <Permission name="org.reports.view" /> })}
         />
       ) : (
         <>
@@ -185,16 +191,14 @@ export default function OverviewPage() {
           {overview && overview.assignments === 0 && (
             <Notice
               icon={<BookOpen className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-              title="Nothing assigned yet"
-              body={
-                <>
-                  Charts fill in once members are learning.{" "}
+              title={t("nothing")}
+              body={t.rich("nothingBody", {
+                link: (chunks) => (
                   <Link href="/assignments/new" className="text-ink underline underline-offset-2">
-                    Assign a course
-                  </Link>{" "}
-                  to get started.
-                </>
-              }
+                    {chunks}
+                  </Link>
+                ),
+              })}
             />
           )}
           {charts ? (
@@ -222,12 +226,14 @@ export default function OverviewPage() {
                 </div>
               )}
               <p className="text-sm">
-                <Link href="/progress" className="text-ink underline underline-offset-2">
-                  Open the full reports
-                </Link>{" "}
-                <span className="text-muted-foreground">
-                  for every course, other time ranges and each member&apos;s progress.
-                </span>
+                {t.rich("fullReports", {
+                  link: (chunks) => (
+                    <Link href="/progress" className="text-ink underline underline-offset-2">
+                      {chunks}
+                    </Link>
+                  ),
+                  muted: (chunks) => <span className="text-muted-foreground">{chunks}</span>,
+                })}
               </p>
             </>
           ) : (
@@ -235,9 +241,7 @@ export default function OverviewPage() {
           )}
           {overview && overview.notVisible > 0 && (
             <p className="text-muted-foreground text-xs">
-              {overview.notVisible} assignment{overview.notVisible === 1 ? " is" : "s are"} for
-              people who had already started the course on their own, so their progress stays
-              private.
+              {t("notVisible", { count: overview.notVisible })}
             </p>
           )}
         </>

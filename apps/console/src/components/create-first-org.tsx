@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { useActiveOrg } from "@datarango/auth";
@@ -12,6 +13,7 @@ import { useCreateOrg, useOrgNameCheck } from "@/hooks/orgs";
  * and switch into its context. The backend makes the creator the owner.
  */
 export const CreateFirstOrg = () => {
+  const t = useTranslations("console.createOrg");
   const [name, setName] = useState("");
   const { setOrgContext } = useActiveOrg();
   const createOrg = useCreateOrg();
@@ -31,20 +33,18 @@ export const CreateFirstOrg = () => {
       <div className="w-full max-w-md space-y-6">
         <Logo />
         <div className="space-y-1">
-          <h1 className="font-heading text-ink text-2xl">Create your organization</h1>
-          <p className="text-muted-foreground text-sm">
-            Organizations let you invite members, assign courses, and manage seats.
-          </p>
+          <h1 className="font-heading text-ink text-2xl">{t("title")}</h1>
+          <p className="text-muted-foreground text-sm">{t("body")}</p>
         </div>
         <form className="space-y-4" onSubmit={submit}>
           <div className="space-y-1.5">
             <label className="text-sm font-medium" htmlFor="org-name">
-              Organization name
+              {t("name")}
             </label>
             <Input
               id="org-name"
               autoFocus
-              placeholder="Acme Academy"
+              placeholder={t("placeholder")}
               value={name}
               aria-invalid={status.state === "taken" || status.state === "invalid"}
               onChange={(e) => setName(e.target.value)}
@@ -56,7 +56,7 @@ export const CreateFirstOrg = () => {
             type="submit"
             disabled={createOrg.isPending || !orgNameOk(status)}
           >
-            {createOrg.isPending ? "Creating…" : "Create organization"}
+            {createOrg.isPending ? t("creating") : t("create")}
           </Button>
         </form>
       </div>

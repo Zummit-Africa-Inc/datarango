@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
 /**
@@ -126,14 +127,16 @@ export const useInvoice = (invoiceId: string | null) =>
     { enabled: !!invoiceId },
   );
 
-export const useSubscribe = () =>
-  useApi.mutation<{ planCode: string; seats: number }, { subscription: Subscription }>(
+export const useSubscribe = () => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ planCode: string; seats: number }, { subscription: Subscription }>(
     "/economy/billing",
     {
       invalidates: [BILLING],
-      toast: { success: "Subscription started." },
+      toast: { success: t("subscriptionStarted") },
     },
   );
+};
 
 /**
  * Changes the licensed seat count.
@@ -150,42 +153,22 @@ export const useSetSeats = () =>
   });
 
 /** What a customer presses after fixing their card. */
-export const usePayInvoice = () =>
-  useApi.mutation<{ invoiceId: string }, { invoice: Invoice }>(
+export const usePayInvoice = () => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ invoiceId: string }, { invoice: Invoice }>(
     (v) => `/economy/billing/invoices/${v.invoiceId}/pay`,
     {
       invalidates: [BILLING],
-      toast: { success: "Payment went through." },
+      toast: { success: t("paymentDone") },
     },
   );
-
-export const useCancelSubscription = () =>
-  useApi.mutation<void, { cancelAtPeriodEnd: boolean }>("/economy/billing", {
-    method: "DELETE",
-    invalidates: [BILLING],
-    toast: { success: "Cancelled — access continues to the end of this period." },
-  });
-
-/**
- * Formats minor units for display.
- *
- * Divides by 100 exactly once, at the edge, which is the whole reason the wire
- * format is integer minor units: no arithmetic anywhere else in the app can
- * introduce a rounding error, because nothing else ever sees a fraction.
- */
-export const formatMoney = (minorUnits: number, currency: string): string => {
-  try {
-    return new Intl.NumberFormat(undefined, {
-      style: "currency",
-      currency,
-      minimumFractionDigits: 2,
-    }).format(minorUnits / 100);
-  } catch {
-    // An unknown ISO code should degrade to something readable rather than
-    // throwing inside a render.
-    return `${currency} ${(minorUnits / 100).toFixed(2)}`;
-  }
 };
 
-export const formatDate = (iso: string): string =>
-  new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+export const useCancelSubscription = () => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<void, { cancelAtPeriodEnd: boolean }>("/economy/billing", {
+    method: "DELETE",
+    invalidates: [BILLING],
+    toast: { success: t("cancelled") },
+  });
+};

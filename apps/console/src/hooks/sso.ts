@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
 /**
@@ -55,11 +56,13 @@ export const useOrgDomains = (orgId: string | null) =>
     enabled: !!orgId,
   });
 
-export const useAddOrgDomain = (orgId: string) =>
-  useApi.mutation<{ domain: string }, OrgDomain>(`/orgs/${orgId}/domains`, {
+export const useAddOrgDomain = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ domain: string }, OrgDomain>(`/orgs/${orgId}/domains`, {
     invalidates: [domainsKey(orgId)],
-    toast: { success: "Domain claimed — now publish the TXT record" },
+    toast: { success: t("domainClaimed") },
   });
+};
 
 /**
  * Re-checks DNS. Not a toggle the admin flips: the server resolves the record
@@ -72,12 +75,17 @@ export const useVerifyOrgDomain = (orgId: string) =>
     { invalidates: [domainsKey(orgId), ["org-sso", orgId]] },
   );
 
-export const useRemoveOrgDomain = (orgId: string) =>
-  useApi.mutation<{ domainId: string }, unknown>((v) => `/orgs/${orgId}/domains/${v.domainId}`, {
-    method: "DELETE",
-    invalidates: [domainsKey(orgId)],
-    toast: { success: "Domain removed" },
-  });
+export const useRemoveOrgDomain = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ domainId: string }, unknown>(
+    (v) => `/orgs/${orgId}/domains/${v.domainId}`,
+    {
+      method: "DELETE",
+      invalidates: [domainsKey(orgId)],
+      toast: { success: t("domainRemoved") },
+    },
+  );
+};
 
 const ssoKey = (orgId: string) => ["org-sso", orgId];
 
@@ -91,12 +99,14 @@ const ssoKey = (orgId: string) => ["org-sso", orgId];
 export const useOrgSso = (orgId: string | null) =>
   useApi.query<SsoConfig | null>(ssoKey(orgId ?? ""), `/orgs/${orgId}/sso`, { enabled: !!orgId });
 
-export const useUpsertOrgSso = (orgId: string) =>
-  useApi.mutation<UpsertSsoRequest, SsoConfig>(`/orgs/${orgId}/sso`, {
+export const useUpsertOrgSso = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<UpsertSsoRequest, SsoConfig>(`/orgs/${orgId}/sso`, {
     method: "PUT",
     invalidates: [ssoKey(orgId)],
-    toast: { success: "SSO connection saved" },
+    toast: { success: t("ssoSaved") },
   });
+};
 
 /**
  * Enable/disable, kept separate from the upsert for the reason the server keeps
@@ -108,9 +118,11 @@ export const useSetOrgSsoEnabled = (orgId: string) =>
     invalidates: [ssoKey(orgId)],
   });
 
-export const useDeleteOrgSso = (orgId: string) =>
-  useApi.mutation<void, unknown>(`/orgs/${orgId}/sso`, {
+export const useDeleteOrgSso = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<void, unknown>(`/orgs/${orgId}/sso`, {
     method: "DELETE",
     invalidates: [ssoKey(orgId)],
-    toast: { success: "SSO connection removed" },
+    toast: { success: t("ssoRemoved") },
   });
+};

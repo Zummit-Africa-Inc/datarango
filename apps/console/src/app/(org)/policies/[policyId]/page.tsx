@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Trash2, UserRound, UsersRound } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -27,8 +28,8 @@ import {
   FormSection,
   Notice,
   Permission,
-  formatRelative,
-  roleLabel,
+  useFormatRelative,
+  useRoleLabel,
 } from "@/components/console-ui";
 import { PolicyEditor } from "@/components/policy-editor";
 import { memberLabel, useOrgMembers, useOrgPermissionCatalog, useOrgRoles } from "@/hooks/orgs";
@@ -45,6 +46,8 @@ export default function PolicyPage() {
   const { policyId } = useParams<{ policyId: string }>();
   const router = useRouter();
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.policies");
+  const tc = useTranslations("console.common");
   const canManage = usePermission("org.roles.manage");
   const canView = usePermission("org.members.view");
   const { data: catalog } = useOrgPermissionCatalog();
@@ -54,14 +57,14 @@ export default function PolicyPage() {
 
   return (
     <PageLayout
-      title={policy?.name ?? "Access policy"}
-      subtitle={policy?.description ?? "Statements, and who the policy applies to."}
+      title={policy?.name ?? t("one")}
+      subtitle={policy?.description ?? t("detailSubtitle")}
       actions={[
-        <BackButton key="back" href="/policies" label="All policies" />,
+        <BackButton key="back" href="/policies" label={t("all")} />,
         ...(canManage && policy
           ? [
               <Button key="delete" variant="destructive" onClick={() => setConfirming(true)}>
-                Delete
+                {t("delete")}
               </Button>,
             ]
           : []),
@@ -69,17 +72,13 @@ export default function PolicyPage() {
     >
       {!activeOrgId || !canView ? (
         <Notice
-          title="You can't see access policies"
-          body={
-            <>
-              Viewing them needs <Permission name="org.members.view" />.
-            </>
-          }
+          title={t("cantSee")}
+          body={t.rich("viewNeeds", { p: () => <Permission name="org.members.view" /> })}
         />
       ) : isLoading || !catalog ? (
         <Skeleton skeleton="page" />
       ) : !policy ? (
-        <Notice title="Policy not found" body="It may have been deleted." />
+        <Notice title={t("notFound")} body={t("notFoundHint")} />
       ) : (
         <div className="space-y-6">
           <Attachments orgId={activeOrgId} policy={policy} canManage={canManage} />
@@ -91,7 +90,7 @@ export default function PolicyPage() {
               existing={policy}
             />
           ) : (
-            <FormSection title="Document" cols={1}>
+            <FormSection title={t("document")} cols={1}>
               <pre className="bg-muted overflow-x-auto rounded-xs p-4 font-mono text-xs">
                 {JSON.stringify({ statements: policy.statements }, null, 2)}
               </pre>
@@ -104,17 +103,14 @@ export default function PolicyPage() {
         <Dialog open onOpenChange={(open) => !open && setConfirming(false)}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Delete {policy.name}?</DialogTitle>
+              <DialogTitle>{t("deleteTitle", { name: policy.name })}</DialogTitle>
               <DialogDescription>
-                {policy.attachments.length > 0
-                  ? `It's attached to ${policy.attachments.length} role${policy.attachments.length === 1 ? "" : "s"} or member${policy.attachments.length === 1 ? "" : "s"}. Their access goes back to what their roles and other policies give them.`
-                  : "It isn't attached to anyone, so nobody's access changes."}{" "}
-                This can't be undone.
+                {t("deleteBody", { count: policy.attachments.length })}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
               <Button variant="ghost" onClick={() => setConfirming(false)}>
-                Cancel
+                {tc("cancel")}
               </Button>
               <Button
                 variant="destructive"
@@ -126,7 +122,7 @@ export default function PolicyPage() {
                   )
                 }
               >
-                Delete policy
+                {t("deletePolicy")}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -146,6 +142,9 @@ const Attachments = ({
   policy: OrgPolicy;
   canManage: boolean;
 }) => {
+  const t = useTranslations("console.policies.attachments");
+  const roleLabel = useRoleLabel();
+  const formatRelative = useFormatRelative();
   const { data: roles } = useOrgRoles(orgId);
   const { data: members } = useOrgMembers(orgId);
   const attach = useAttachPolicy(orgId);
@@ -168,19 +167,13 @@ const Attachments = ({
   const labelOf = (targetType: PolicyTargetType, value: string) => {
     if (targetType === "role") return roleLabel(value);
     const m = byUser.get(value);
-    return m ? memberLabel(m) : "Former member";
+    return m ? memberLabel(m) : t("former");
   };
 
   return (
-    <FormSection
-      title="Attached to"
-      cols={1}
-      description="Attach to a role to apply it to everyone who holds that role, or to one member. Changes reach signed-in members within about 30 seconds."
-    >
+    <FormSection title={t("title")} cols={1} description={t("description")}>
       {policy.attachments.length === 0 ? (
-        <p className="text-muted-foreground text-sm">
-          Not attached yet, so it doesn&apos;t affect anyone.
-        </p>
+        <p className="text-muted-foreground text-sm">{t("none")}</p>
       ) : (
         <ul className="divide-hairline divide-y">
           {policy.attachments.map((a) => (
@@ -193,17 +186,16 @@ const Attachments = ({
               <div className="min-w-0">
                 <p className="text-ink text-sm">{labelOf(a.targetType, a.target)}</p>
                 <p className="text-muted-foreground text-xs">
-                  {a.targetType === "role" ? "Role" : "Member"} · attached{" "}
-                  {formatRelative(a.createdAt)}
+                  {t("attachedWhen", { type: a.targetType, when: formatRelative(a.createdAt) })}
                 </p>
               </div>
               {canManage && (
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="ml-auto"
+                  className="ms-auto"
                   disabled={detach.isPending}
-                  aria-label={`Detach from ${labelOf(a.targetType, a.target)}`}
+                  aria-label={t("detach", { name: labelOf(a.targetType, a.target) })}
                   onClick={() => detach.mutate({ policyId: policy.id, attachmentId: a.id })}
                 >
                   <Trash2 className="size-4" />
@@ -223,25 +215,25 @@ const Attachments = ({
               setTarget("");
             }}
           >
-            <SelectTrigger className="w-36" aria-label="Attach to">
+            <SelectTrigger className="w-36" aria-label={t("attachTo")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="role">A role</SelectItem>
-              <SelectItem value="member">A member</SelectItem>
+              <SelectItem value="role">{t("aRole")}</SelectItem>
+              <SelectItem value="member">{t("aMember")}</SelectItem>
             </SelectContent>
           </Select>
           <Select value={target} onValueChange={setTarget} disabled={options.length === 0}>
-            <SelectTrigger className="w-72" aria-label={type === "role" ? "Role" : "Member"}>
+            <SelectTrigger className="w-72" aria-label={type === "role" ? t("role") : t("member")}>
               <SelectValue
                 placeholder={
                   options.length === 0
                     ? type === "role"
-                      ? "No more roles to attach"
-                      : "No more members to attach"
+                      ? t("noMoreRoles")
+                      : t("noMoreMembers")
                     : type === "role"
-                      ? "Choose a role"
-                      : "Choose a member"
+                      ? t("chooseRole")
+                      : t("chooseMember")
                 }
               />
             </SelectTrigger>
@@ -262,7 +254,7 @@ const Attachments = ({
               )
             }
           >
-            Attach
+            {t("attach")}
           </Button>
         </div>
       )}

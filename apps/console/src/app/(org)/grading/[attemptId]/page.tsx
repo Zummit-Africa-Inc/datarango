@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { ArrowLeft, CheckCircle2, XCircle } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -23,6 +24,9 @@ export default function GradeAttemptPage() {
   const attemptId = params.attemptId;
 
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.gradeAttempt");
+  const tg = useTranslations("console.grading");
+  const format = useFormatter();
   const canGrade = usePermission("org.grading.grade");
   const canViewMembers = usePermission("org.members.view");
 
@@ -44,12 +48,13 @@ export default function GradeAttemptPage() {
 
   if (!canGrade) {
     return (
-      <PageLayout title="Grading">
+      <PageLayout title={tg("title")}>
         <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-          <p className="text-ink font-medium">You don&apos;t have access to grading</p>
+          <p className="text-ink font-medium">{tg("noAccess")}</p>
           <p className="text-muted-foreground mt-1">
-            Marking submissions needs the <code className="font-mono">org.grading.grade</code>{" "}
-            permission.
+            {t.rich("needs", {
+              code: () => <code className="font-mono">org.grading.grade</code>,
+            })}
           </p>
         </div>
       </PageLayout>
@@ -58,7 +63,7 @@ export default function GradeAttemptPage() {
 
   if (isLoading) {
     return (
-      <PageLayout title="Grading">
+      <PageLayout title={tg("title")}>
         <Skeleton skeleton="list" count={4} />
       </PageLayout>
     );
@@ -66,15 +71,12 @@ export default function GradeAttemptPage() {
 
   if (!attempt) {
     return (
-      <PageLayout title="Grading">
+      <PageLayout title={tg("title")}>
         <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">Not yours to mark</p>
-          <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
-            This submission either doesn&apos;t exist, or it isn&apos;t on a course this
-            organization assigned to that member.
-          </p>
+          <p className="font-heading text-ink text-lg">{t("notYours")}</p>
+          <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">{t("notYoursBody")}</p>
           <Button asChild variant="outline" className="mt-4">
-            <Link href="/grading">Back to the queue</Link>
+            <Link href="/grading">{t("backToQueue")}</Link>
           </Button>
         </div>
       </PageLayout>
@@ -87,12 +89,18 @@ export default function GradeAttemptPage() {
   return (
     <PageLayout
       title={attempt.quizTitle}
-      subtitle={`${who} · submitted ${new Date(attempt.submittedAt).toLocaleString()}`}
+      subtitle={t("submitted", {
+        who,
+        when: format.dateTime(new Date(attempt.submittedAt), {
+          dateStyle: "medium",
+          timeStyle: "short",
+        }),
+      })}
     >
       <Button asChild size="sm" variant="ghost" className="self-start">
         <Link href="/grading">
-          <ArrowLeft className="size-4" />
-          Grading queue
+          <ArrowLeft className="size-4 rtl:rotate-180" />
+          {t("queue")}
         </Link>
       </Button>
 
@@ -109,7 +117,10 @@ export default function GradeAttemptPage() {
           )}
           <div>
             <p className="font-heading text-ink text-lg">
-              Marked — {outcome.passed ? "passed" : "did not pass"} at {outcome.scorePercent}%
+              {t("marked", {
+                result: outcome.passed ? "passed" : "failed",
+                score: outcome.scorePercent / 100,
+              })}
             </p>
             <p className="text-muted-foreground mt-1 text-sm">
               {/*
@@ -118,25 +129,24 @@ export default function GradeAttemptPage() {
                 Claiming their module is complete would be a promise this screen
                 can't keep.
               */}
-              {outcome.courseProgressQueued
-                ? "Their course progress will update shortly."
-                : "This wasn't taken inside a course, so it doesn't change any course progress."}
+              {outcome.courseProgressQueued ? t("progressQueued") : t("noCourse")}
             </p>
           </div>
         </div>
       ) : (
         <div className="border-hairline bg-card flex flex-wrap items-center gap-3 rounded-xs border px-4 py-3">
-          <Badge variant="outline">
-            {outstanding} answer{outstanding === 1 ? "" : "s"} left to mark
-          </Badge>
+          <Badge variant="outline">{t("left", { count: outstanding })}</Badge>
           <p className="text-muted-foreground text-sm">
             {/*
               The running score is only what the auto-graded questions already
               earned. Saying so stops an instructor reading it as a verdict they
               are about to rubber-stamp.
             */}
-            {attempt.pointsAwarded} of {attempt.pointsAvailable} points decided so far ·{" "}
-            {attempt.passThresholdPercent}% needed to pass
+            {t("soFar", {
+              awarded: attempt.pointsAwarded,
+              available: attempt.pointsAvailable,
+              threshold: attempt.passThresholdPercent / 100,
+            })}
           </p>
         </div>
       )}

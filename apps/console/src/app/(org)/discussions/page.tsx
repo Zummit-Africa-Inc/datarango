@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useActiveOrg, usePermission } from "@datarango/auth";
 import { ForumBaseContext, ForumDashboard, forumBase } from "@datarango/forum";
 import { EmptyState, PageLayout } from "@datarango/ui";
@@ -11,23 +12,17 @@ import { MessagesSquare } from "lucide-react";
  */
 export default function OrgDiscussionsPage() {
   const { activeOrgId } = useActiveOrg();
+  const t = useTranslations("console.discussions");
   const canManage = usePermission("org.courses.manage");
 
   return (
-    <PageLayout
-      title="Discussions"
-      subtitle="Conversations on your organization's courses. Every moderation step needs a reason the learner sees."
-    >
+    <PageLayout title={t("title")} subtitle={t("subtitle")}>
       {canManage && activeOrgId ? (
         <ForumBaseContext.Provider value={forumBase(activeOrgId)}>
           <ForumDashboard scope="org" />
         </ForumBaseContext.Provider>
       ) : (
-        <EmptyState
-          icon={MessagesSquare}
-          title="You can't moderate discussions here"
-          hint="This needs permission to manage the organization's courses."
-        />
+        <EmptyState icon={MessagesSquare} title={t("cantModerate")} hint={t("cantModerateHint")} />
       )}
     </PageLayout>
   );

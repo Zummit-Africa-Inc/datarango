@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { MailCheck, Plus } from "lucide-react";
 import { useState } from "react";
 
@@ -20,7 +21,7 @@ import {
   SelectValue,
 } from "@datarango/ui";
 
-import { CopyButton, Field, formatDate, roleLabel } from "@/components/console-ui";
+import { CopyButton, Field, useFormatDate, useRoleLabel } from "@/components/console-ui";
 import { useInviteMember, type InviteInfo } from "@/hooks/orgs";
 
 /**
@@ -29,6 +30,10 @@ import { useInviteMember, type InviteInfo } from "@/hooks/orgs";
  * setting.
  */
 export const InviteMemberDialog = ({ orgId, roles }: { orgId: string; roles: string[] }) => {
+  const t = useTranslations("console.invite");
+  const tc = useTranslations("console.common");
+  const formatDate = useFormatDate();
+  const roleLabel = useRoleLabel();
   const invite = useInviteMember(orgId);
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
@@ -59,7 +64,7 @@ export const InviteMemberDialog = ({ orgId, roles }: { orgId: string; roles: str
       <DialogTrigger asChild>
         <Button>
           <Plus className="size-4" />
-          Invite member
+          {t("title")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
@@ -68,12 +73,12 @@ export const InviteMemberDialog = ({ orgId, roles }: { orgId: string; roles: str
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <MailCheck className="text-success size-5" />
-                Invitation ready
+                {t("ready")}
               </DialogTitle>
               <DialogDescription>
                 {sent.emailed
-                  ? `We've emailed ${sent.email}. You can also share the link yourself.`
-                  : `Invitation emails are off for this organization, so share this link with ${sent.email}.`}
+                  ? t("emailed", { email: sent.email })
+                  : t("notEmailed", { email: sent.email })}
               </DialogDescription>
             </DialogHeader>
             {sent.acceptUrl && (
@@ -82,41 +87,42 @@ export const InviteMemberDialog = ({ orgId, roles }: { orgId: string; roles: str
                   <span className="mono-data text-ink min-w-0 flex-1 truncate text-xs">
                     {sent.acceptUrl}
                   </span>
-                  <CopyButton value={sent.acceptUrl} label="Copy link" />
+                  <CopyButton value={sent.acceptUrl} label={t("copyLink")} />
                 </div>
                 <p className="text-muted-foreground text-xs">
-                  Joins as {roleLabel(sent.role)}. Works until {formatDate(sent.expiresAt)}, and
-                  only for {sent.email}.
+                  {t("terms", {
+                    role: roleLabel(sent.role),
+                    date: formatDate(sent.expiresAt),
+                    email: sent.email,
+                  })}
                 </p>
               </div>
             )}
             <DialogFooter>
               <Button variant="ghost" onClick={() => setSent(null)}>
-                Invite someone else
+                {t("another")}
               </Button>
-              <Button onClick={() => close(false)}>Done</Button>
+              <Button onClick={() => close(false)}>{t("done")}</Button>
             </DialogFooter>
           </>
         ) : (
           <form onSubmit={submit} className="space-y-5">
             <DialogHeader>
-              <DialogTitle>Invite member</DialogTitle>
-              <DialogDescription>
-                They join when they open the link and sign in with this email address.
-              </DialogDescription>
+              <DialogTitle>{t("title")}</DialogTitle>
+              <DialogDescription>{t("description")}</DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 sm:grid-cols-[1fr_11rem]">
-              <Field label="Email" htmlFor="invite-email">
+              <Field label={t("email")} htmlFor="invite-email">
                 <Input
                   id="invite-email"
                   type="email"
                   autoFocus
-                  placeholder="person@company.com"
+                  placeholder={t("emailPlaceholder")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </Field>
-              <Field label="Role" htmlFor="invite-role">
+              <Field label={t("role")} htmlFor="invite-role">
                 <Select value={role} onValueChange={setRole}>
                   <SelectTrigger id="invite-role" className="w-full">
                     <SelectValue />
@@ -133,10 +139,10 @@ export const InviteMemberDialog = ({ orgId, roles }: { orgId: string; roles: str
             </div>
             <DialogFooter>
               <Button type="button" variant="ghost" onClick={() => close(false)}>
-                Cancel
+                {tc("cancel")}
               </Button>
               <Button type="submit" disabled={!valid || invite.isPending}>
-                {invite.isPending ? "Sending…" : "Send invitation"}
+                {invite.isPending ? t("sending") : t("send")}
               </Button>
             </DialogFooter>
           </form>
