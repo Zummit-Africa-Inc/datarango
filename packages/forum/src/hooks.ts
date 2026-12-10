@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { createContext, useContext } from "react";
 import { useApiMutation, useApiQuery } from "@datarango/api";
 
@@ -90,9 +91,10 @@ export interface NewThread {
 
 export const useCreateThread = (courseId: string) => {
   const base = useBase();
+  const t = useTranslations("forum");
   return useApiMutation<NewThread, ThreadDetail>(`${base}/courses/${courseId}/threads`, {
     invalidates: everything,
-    toast: { success: "Thread posted" },
+    toast: { success: t("toast.threadPosted") },
   });
 };
 
@@ -106,25 +108,28 @@ export const useReply = (threadId: string) => {
 
 export const useEditThread = (threadId: string) => {
   const base = useBase();
+  const t = useTranslations("forum");
   return useApiMutation<{ title: string; body: string; tags: string[] }, unknown>(
     `${base}/threads/${threadId}`,
-    { method: "PATCH", invalidates: everything, toast: { success: "Saved" } },
+    { method: "PATCH", invalidates: everything, toast: { success: t("toast.saved") } },
   );
 };
 
 export const useEditPost = () => {
   const base = useBase();
+  const t = useTranslations("forum");
   return useApiMutation<{ postId: string; body: string }, unknown>(
     (v) => `${base}/posts/${v.postId}`,
-    { method: "PATCH", invalidates: everything, toast: { success: "Saved" } },
+    { method: "PATCH", invalidates: everything, toast: { success: t("toast.saved") } },
   );
 };
 
 export const useDeleteOwn = () => {
   const base = useBase();
+  const t = useTranslations("forum");
   return useApiMutation<{ type: "thread" | "post"; id: string }, unknown>(
     (v) => `${base}/${v.type === "thread" ? "threads" : "posts"}/${v.id}`,
-    { method: "DELETE", invalidates: everything, toast: { success: "Deleted" } },
+    { method: "DELETE", invalidates: everything, toast: { success: t("toast.deleted") } },
   );
 };
 
@@ -154,9 +159,10 @@ export interface ModerateInput {
 
 export const useModerate = () => {
   const base = useBase();
+  const t = useTranslations("forum");
   return useApiMutation<ModerateInput, ModerationLogEntry>(`${base}/moderate`, {
     invalidates: everything,
-    toast: { success: "Done" },
+    toast: { success: t("toast.done") },
   });
 };
 
@@ -169,17 +175,19 @@ export interface SanctionInput {
 
 export const useSanction = (courseId: string) => {
   const base = useBase();
+  const t = useTranslations("forum");
   return useApiMutation<SanctionInput, Sanction>(`${base}/courses/${courseId}/sanctions`, {
     invalidates: everything,
-    toast: { success: "Restriction applied" },
+    toast: { success: t("toast.restrictionApplied") },
   });
 };
 
 export const useLiftSanction = () => {
   const base = useBase();
+  const t = useTranslations("forum");
   return useApiMutation<{ sanctionId: string; reason?: string }, Sanction>(
     (v) => `${base}/sanctions/${v.sanctionId}/lift`,
-    { invalidates: everything, toast: { success: "Restriction lifted" } },
+    { invalidates: everything, toast: { success: t("toast.restrictionLifted") } },
   );
 };
 

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { ChevronRight, Home, LucideIcon } from "lucide-react";
 import * as React from "react";
 import Link from "next/link";
@@ -87,6 +88,7 @@ const CollapsedItems = ({
   items: BreadcrumbItem[];
   collapsedLabel?: string;
 }) => {
+  const t = useTranslations("common");
   const [isOpen, setIsOpen] = React.useState(false);
 
   return (
@@ -95,7 +97,7 @@ const CollapsedItems = ({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="text-foreground-subtle hover:text-foreground text-sm font-medium transition-colors"
-        aria-label="Show more breadcrumbs"
+        aria-label={t("showMoreBreadcrumbs")}
       >
         {collapsedLabel}
       </button>
@@ -141,6 +143,7 @@ export const Breadcrumb = ({
   separatorClassName,
   collapsedLabel,
 }: BreadcrumbProps) => {
+  const t = useTranslations("common");
   const allItems = React.useMemo(() => {
     const crumbs = [...items];
 
@@ -168,7 +171,7 @@ export const Breadcrumb = ({
   }, [allItems, maxItems]);
 
   return (
-    <nav aria-label="Breadcrumb" className={cn("flex items-center", className)}>
+    <nav aria-label={t("breadcrumb")} className={cn("flex items-center", className)}>
       <ol className="flex items-center gap-2">
         {displayItems.map((item, index) => {
           const isLast = index === displayItems.length - 1;

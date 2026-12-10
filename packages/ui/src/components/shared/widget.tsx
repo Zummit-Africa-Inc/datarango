@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { RefreshCw, X } from "lucide-react";
 import Image from "next/image";
 import {
@@ -227,7 +228,7 @@ function TableBodyWidget({ widget }: { widget: TableWidget }) {
               colSpan={widget.columns.length}
               className="text-muted-foreground py-6 text-center text-xs whitespace-normal"
             >
-              {widget.emptyMessage ?? "Nothing here yet."}
+              {widget.emptyMessage ?? <NothingYet />}
             </TableCell>
           </TableRow>
         )}
@@ -396,6 +397,7 @@ export const WidgetRenderer = ({
   onRemove,
   className,
 }: WidgetConfig) => {
+  const t = useTranslations("common");
   return (
     <Card className={cn("@container/card", className)}>
       <CardHeader>
@@ -407,13 +409,18 @@ export const WidgetRenderer = ({
                 variant="ghost"
                 size="icon-sm"
                 onClick={onRefresh}
-                aria-label="Refresh widget"
+                aria-label={t("refreshWidget")}
               >
                 <RefreshCw className={cn(loading && "animate-spin")} />
               </Button>
             )}
             {onRemove && (
-              <Button variant="ghost" size="icon-sm" onClick={onRemove} aria-label="Remove widget">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                onClick={onRemove}
+                aria-label={t("removeWidget")}
+              >
                 <X />
               </Button>
             )}
@@ -424,7 +431,7 @@ export const WidgetRenderer = ({
         {error ? (
           <p className="text-destructive text-sm">{error}</p>
         ) : loading ? (
-          <p className="text-muted-foreground text-sm">Loading…</p>
+          <p className="text-muted-foreground text-sm">{t("loading")}</p>
         ) : widget.type === "data" ? (
           <DataBody widget={widget} />
         ) : widget.type === "news" ? (
@@ -440,3 +447,5 @@ export const WidgetRenderer = ({
     </Card>
   );
 };
+
+const NothingYet = () => useTranslations("common")("nothingYet");

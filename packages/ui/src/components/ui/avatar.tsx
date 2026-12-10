@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Avatar as AvatarPrimitive } from "radix-ui";
 import * as React from "react";
 
@@ -139,6 +140,7 @@ function AvatarStack({
   size?: "default" | "sm" | "lg";
   className?: string;
 }) {
+  const t = useTranslations("common");
   const shown = people.slice(0, max);
   const rest = people.length - shown.length;
   return (
@@ -147,7 +149,7 @@ function AvatarStack({
         <UserAvatar key={`${person.name}-${i}`} size={size} {...person} />
       ))}
       {rest > 0 && (
-        <AvatarGroupCount aria-label={`${rest} more`} className="text-xs font-medium">
+        <AvatarGroupCount aria-label={t("more", { count: rest })} className="text-xs font-medium">
           +{rest}
         </AvatarGroupCount>
       )}

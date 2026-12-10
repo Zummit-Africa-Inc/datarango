@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ChevronDownIcon } from "lucide-react";
 import { toast } from "sonner";
 import * as React from "react";
@@ -46,11 +47,12 @@ export const MultiSelect = ({
   onChange,
   options,
   placeholder,
-  searchPlaceholder = "Search...",
+  searchPlaceholder,
   required,
   value = [],
   wrapperClassName,
 }: Props) => {
+  const t = useTranslations("common");
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   const handleValueChange = React.useCallback(
@@ -103,17 +105,17 @@ export const MultiSelect = ({
             <span className={value.length === 0 ? "text-muted-foreground" : undefined}>
               {selectedLabels.length > 0
                 ? selectedLabels.join(", ")
-                : (placeholder ?? "Select values...")}
+                : (placeholder ?? t("selectValues"))}
             </span>
             <ChevronDownIcon className="text-foreground-subtle shrink-0" />
           </button>
         </PopoverTrigger>
         <PopoverContent className="p-0" style={{ width: "var(--radix-popper-anchor-width)" }}>
           <Command loop className="min-w-fit">
-            <CommandInput ref={inputRef} placeholder={searchPlaceholder} />
+            <CommandInput ref={inputRef} placeholder={searchPlaceholder ?? t("search")} />
             <CommandList>
               <CommandEmpty className="text-foreground-subtle text-center text-xs">
-                No results found.
+                {t("noResultsFound")}
               </CommandEmpty>
               <CommandGroup>
                 {options.map((option) => {

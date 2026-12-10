@@ -1,10 +1,13 @@
 "use client";
 
-import { ChevronsUpDown, LogOut, Monitor, Moon, Settings, Sun } from "lucide-react";
+import { ChevronsUpDown, Languages, LogOut, Monitor, Moon, Settings, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
+import { useI18n } from "../../../hooks/use-i18n";
+import { LOCALE_LABEL, isEnabledLocale } from "../../../i18n/config";
 import { cn } from "../../../lib";
 import { UserAvatar } from "../../ui/avatar";
 import {
@@ -46,6 +49,8 @@ const UserMenuContent = ({
   side,
 }: UserMenuProps & { side: "top" | "bottom" }) => {
   const { theme, setTheme } = useTheme();
+  const { locale, locales, setLocale } = useI18n();
+  const t = useTranslations("userMenu");
   const [pending, setPending] = useState(false);
 
   const signOut = async () => {
@@ -69,7 +74,7 @@ const UserMenuContent = ({
           <DropdownMenuItem asChild>
             <Link href={settingsHref}>
               <Settings />
-              Settings
+              {t("settings")}
             </Link>
           </DropdownMenuItem>
         )}
@@ -77,19 +82,37 @@ const UserMenuContent = ({
           <DropdownMenuSubTrigger>
             <Sun className="dark:hidden" />
             <Moon className="hidden dark:block" />
-            Theme
+            {t("theme")}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <DropdownMenuRadioGroup value={theme ?? "system"} onValueChange={setTheme}>
               <DropdownMenuRadioItem value="light">
-                <Sun /> Light
+                <Sun /> {t("light")}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="dark">
-                <Moon /> Dark
+                <Moon /> {t("dark")}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="system">
-                <Monitor /> System
+                <Monitor /> {t("system")}
               </DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>
+            <Languages />
+            {t("language")}
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuRadioGroup
+              value={locale}
+              onValueChange={(next) => isEnabledLocale(next) && setLocale(next)}
+            >
+              {locales.map((l) => (
+                <DropdownMenuRadioItem key={l} value={l} lang={l}>
+                  {LOCALE_LABEL[l]}
+                </DropdownMenuRadioItem>
+              ))}
             </DropdownMenuRadioGroup>
           </DropdownMenuSubContent>
         </DropdownMenuSub>
@@ -105,56 +128,65 @@ const UserMenuContent = ({
         }}
       >
         <LogOut />
-        {pending ? "Signing out…" : "Sign out"}
+        {pending ? t("signingOut") : t("signOut")}
       </DropdownMenuItem>
     </DropdownMenuContent>
   );
 };
 
 /** Sidebar footer card: avatar, name, role and a chevron menu (§9). */
-export const UserCard = ({ collapsed, ...props }: UserMenuProps & { collapsed?: boolean }) => (
-  <DropdownMenu>
-    <DropdownMenuTrigger asChild>
-      <button
-        type="button"
-        aria-label={`Account menu for ${props.user.name}`}
-        className={cn(
-          "hover:bg-muted focus-visible:ring-ring data-[state=open]:bg-muted flex w-full items-center gap-3 rounded-sm text-left outline-none focus-visible:ring-2",
-          collapsed ? "justify-center p-1.5" : "p-2",
-        )}
-      >
-        <UserAvatar name={props.user.name} src={props.user.avatarUrl} />
-        {!collapsed && (
-          <>
-            <span className="min-w-0 flex-1">
-              <span className="text-foreground block truncate text-sm font-medium">
-                {props.user.name}
+export const UserCard = ({ collapsed, ...props }: UserMenuProps & { collapsed?: boolean }) => {
+  const t = useTranslations("userMenu");
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label={t("accountMenu", { name: props.user.name })}
+          className={cn(
+            "hover:bg-muted focus-visible:ring-ring data-[state=open]:bg-muted flex w-full items-center gap-3 rounded-sm text-left outline-none focus-visible:ring-2",
+            collapsed ? "justify-center p-1.5" : "p-2",
+          )}
+        >
+          <UserAvatar name={props.user.name} src={props.user.avatarUrl} />
+          {!collapsed && (
+            <>
+              <span className="min-w-0 flex-1">
+                <span className="text-foreground block truncate text-sm font-medium">
+                  {props.user.name}
+                </span>
+                <span className="text-foreground-muted block truncate text-xs">
+                  {props.user.role ?? props.user.email}
+                </span>
               </span>
-              <span className="text-foreground-muted block truncate text-xs">
-                {props.user.role ?? props.user.email}
-              </span>
-            </span>
-            <ChevronsUpDown aria-hidden="true" className="text-foreground-subtle size-4 shrink-0" />
-          </>
-        )}
-      </button>
-    </DropdownMenuTrigger>
-    <UserMenuContent {...props} side="top" />
-  </DropdownMenu>
-);
+              <ChevronsUpDown
+                aria-hidden="true"
+                className="text-foreground-subtle size-4 shrink-0"
+              />
+            </>
+          )}
+        </button>
+      </DropdownMenuTrigger>
+      <UserMenuContent {...props} side="top" />
+    </DropdownMenu>
+  );
+};
 
 /** Avatar-only trigger for the top bar on small screens, where the sidebar is hidden. */
-export const UserAvatarMenu = (props: UserMenuProps) => (
-  <DropdownMenu>
-    <DropdownMenuTrigger asChild>
-      <button
-        type="button"
-        aria-label={`Account menu for ${props.user.name}`}
-        className="focus-visible:ring-ring rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-      >
-        <UserAvatar name={props.user.name} src={props.user.avatarUrl} />
-      </button>
-    </DropdownMenuTrigger>
-    <UserMenuContent {...props} side="bottom" />
-  </DropdownMenu>
-);
+export const UserAvatarMenu = (props: UserMenuProps) => {
+  const t = useTranslations("userMenu");
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label={t("accountMenu", { name: props.user.name })}
+          className="focus-visible:ring-ring rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+        >
+          <UserAvatar name={props.user.name} src={props.user.avatarUrl} />
+        </button>
+      </DropdownMenuTrigger>
+      <UserMenuContent {...props} side="bottom" />
+    </DropdownMenu>
+  );
+};

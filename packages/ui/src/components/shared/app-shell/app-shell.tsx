@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { CommandPaletteProvider, type PaletteCommandGroup } from "./command-palette";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "../../ui/sheet";
@@ -10,6 +11,8 @@ import { UserCard, type UserMenuProps } from "./user-menu";
 import type { NavGroup } from "../../../config/nav";
 import { TooltipProvider } from "../../ui/tooltip";
 import { TopBar } from "./top-bar";
+import { useI18n } from "../../../hooks/use-i18n";
+import { useTranslatedNav } from "../../../i18n/nav";
 
 const COLLAPSED_KEY = "datarango.sidebar.collapsed";
 
@@ -43,7 +46,7 @@ const readCollapsed = () => {
  * Collapsed state is remembered per browser.
  */
 export const AppShell = ({
-  nav,
+  nav: navConfig,
   homeHref,
   product,
   primaryAction,
@@ -58,6 +61,9 @@ export const AppShell = ({
   ...userMenu
 }: AppShellProps) => {
   const pathname = usePathname();
+  const nav = useTranslatedNav(navConfig);
+  const t = useTranslations("shell");
+  const { dir } = useI18n();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -93,9 +99,12 @@ export const AppShell = ({
           <AppSidebar {...sidebarProps} collapsed={collapsed} onCollapsedChange={changeCollapsed} />
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetContent side="left" className="bg-sidebar w-72 p-0 sm:max-w-72">
-              <SheetTitle className="sr-only">Navigation</SheetTitle>
-              <SheetDescription className="sr-only">Main navigation</SheetDescription>
+            <SheetContent
+              side={dir === "rtl" ? "right" : "left"}
+              className="bg-sidebar w-72 p-0 sm:max-w-72"
+            >
+              <SheetTitle className="sr-only">{t("navigation")}</SheetTitle>
+              <SheetDescription className="sr-only">{t("mainNavigation")}</SheetDescription>
               <AppSidebar {...sidebarProps} collapsed={false} variant="sheet" />
             </SheetContent>
           </Sheet>

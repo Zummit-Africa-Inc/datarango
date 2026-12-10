@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -13,29 +14,27 @@ import { useState } from "react";
 import { Badge, Button, EmptyState, Skeleton, StatCard, TabList, TabPanel } from "@datarango/ui";
 
 import { CourseForum } from "./course-forum";
-import { ago } from "./forum-ui";
+import { useAgo } from "./forum-ui";
 import { useForumDashboard, useModerationLog } from "./hooks";
 import type { DashboardScope, ModerationLogEntry } from "./types";
 
-const ROLE: Record<string, string> = {
-  creator: "Instructor",
-  organization: "Organization",
-  staff: "Staff",
-};
-
-const ACTION: Record<string, string> = {
-  hide: "Hid",
-  unhide: "Unhid",
-  remove: "Removed",
-  restore: "Restored",
-  pin: "Pinned",
-  unpin: "Unpinned",
-  lock: "Locked",
-  unlock: "Unlocked",
-  kick: "Suspended",
-  ban: "Banned",
-  lift: "Lifted a restriction on",
-};
+const ROLES = ["creator", "organization", "staff"] as const;
+const ACTIONS = [
+  "hide",
+  "unhide",
+  "remove",
+  "restore",
+  "pin",
+  "unpin",
+  "lock",
+  "unlock",
+  "kick",
+  "ban",
+  "lift",
+] as const;
+const VISIBILITIES = ["hidden", "removed", "deleted", "visible"] as const;
+const isOneOf = <T extends string>(list: readonly T[], value: string): value is T =>
+  (list as readonly string[]).includes(value);
 
 /**
  * Every course forum a moderator looks after: totals, each course, what's new
@@ -45,6 +44,8 @@ const ACTION: Record<string, string> = {
  * (rendered under its org route), or every course for staff.
  */
 export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
+  const t = useTranslations("forum");
+  const ago = useAgo();
   const [course, setCourse] = useState<{ id: string; title: string } | null>(null);
   const [thread, setThread] = useState<string | null>(null);
   const [tab, setTab] = useState("overview");
@@ -62,8 +63,8 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
               setThread(null);
             }}
           >
-            <ArrowLeft />
-            All courses
+            <ArrowLeft className="rtl:rotate-180" />
+            {t("dashboard.allCourses")}
           </Button>
           <h2 className="font-display text-foreground text-lg font-semibold">{course.title}</h2>
         </div>
@@ -77,12 +78,8 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
     return (
       <EmptyState
         icon={MessagesSquare}
-        title={
-          error?.status === 403
-            ? "You can't see these discussions"
-            : "Discussions couldn't be loaded"
-        }
-        hint={error?.status === 403 ? undefined : "Try again shortly."}
+        title={error?.status === 403 ? t("dashboard.forbidden") : t("dashboard.loadFailed")}
+        hint={error?.status === 403 ? undefined : t("tryAgainShortly")}
       />
     );
   }
@@ -98,45 +95,49 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
         activeTab={tab}
         onTabChange={setTab}
         tabs={[
-          { value: "overview", label: "Overview" },
-          { value: "log", label: "Moderation log" },
+          { value: "overview", label: t("dashboard.overview") },
+          { value: "log", label: t("dashboard.log") },
         ]}
       />
 
       <TabPanel selected={tab} value="overview" className="space-y-6 pt-4" animated={false}>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Threads" value={data.threads} icon={MessagesSquare} />
-          <StatCard label="Replies" value={data.replies} icon={MessageSquare} />
-          <StatCard label="Followers" value={data.followers} icon={Users} />
+          <StatCard label={t("tabs.threads")} value={data.threads} icon={MessagesSquare} />
+          <StatCard label={t("replies")} value={data.replies} icon={MessageSquare} />
+          <StatCard label={t("tabs.followers")} value={data.followers} icon={Users} />
           <StatCard
-            label="Needs attention"
+            label={t("dashboard.needsAttention")}
             value={data.needsAttention}
-            hint={`${data.activeRestrictions} active restriction${data.activeRestrictions === 1 ? "" : "s"}`}
+            hint={t("dashboard.activeRestrictions", { count: data.activeRestrictions })}
             icon={AlertTriangle}
           />
         </div>
 
         <section className="space-y-3">
-          <h2 className="font-display text-foreground font-semibold">Courses</h2>
+          <h2 className="font-display text-foreground font-semibold">{t("dashboard.courses")}</h2>
           {data.courses.length === 0 ? (
             <EmptyState
               variant="inline"
               icon={MessagesSquare}
-              title="No discussions yet"
-              hint="Threads appear here once learners start talking."
+              title={t("dashboard.noDiscussions")}
+              hint={t("dashboard.noDiscussionsHint")}
             />
           ) : (
             <div className="border-border overflow-x-auto rounded-md border">
               <table className="w-full text-sm">
-                <thead className="bg-muted/50 text-foreground-muted text-left text-xs">
+                <thead className="bg-muted/50 text-foreground-muted text-start text-xs">
                   <tr>
-                    <th className="px-4 py-2 font-medium">Course</th>
-                    <th className="px-4 py-2 text-right font-medium">Threads</th>
-                    <th className="px-4 py-2 text-right font-medium">Replies</th>
-                    <th className="px-4 py-2 text-right font-medium">Followers</th>
-                    <th className="px-4 py-2 text-right font-medium">Participants</th>
-                    <th className="px-4 py-2 text-right font-medium">Attention</th>
-                    <th className="px-4 py-2 font-medium">Last activity</th>
+                    <th className="px-4 py-2 text-start font-medium">{t("dashboard.course")}</th>
+                    <th className="px-4 py-2 text-end font-medium">{t("tabs.threads")}</th>
+                    <th className="px-4 py-2 text-end font-medium">{t("replies")}</th>
+                    <th className="px-4 py-2 text-end font-medium">{t("tabs.followers")}</th>
+                    <th className="px-4 py-2 text-end font-medium">
+                      {t("dashboard.participants")}
+                    </th>
+                    <th className="px-4 py-2 text-end font-medium">{t("dashboard.attention")}</th>
+                    <th className="px-4 py-2 text-start font-medium">
+                      {t("dashboard.lastActivity")}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-border divide-y">
@@ -145,17 +146,17 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
                       <td className="px-4 py-2.5">
                         <button
                           type="button"
-                          className="text-foreground hover:text-primary text-left font-medium"
+                          className="text-foreground hover:text-primary text-start font-medium"
                           onClick={() => open(c.courseId, c.courseTitle)}
                         >
                           {c.courseTitle}
                         </button>
                       </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">{c.threads}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">{c.replies}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">{c.followers}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">{c.participants}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">
+                      <td className="px-4 py-2.5 text-end tabular-nums">{c.threads}</td>
+                      <td className="px-4 py-2.5 text-end tabular-nums">{c.replies}</td>
+                      <td className="px-4 py-2.5 text-end tabular-nums">{c.followers}</td>
+                      <td className="px-4 py-2.5 text-end tabular-nums">{c.participants}</td>
+                      <td className="px-4 py-2.5 text-end tabular-nums">
                         {c.needsAttention > 0 ? (
                           <Badge tone="warning" size="sm">
                             {c.needsAttention}
@@ -177,29 +178,33 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
 
         <div className="grid gap-6 lg:grid-cols-2">
           <section className="space-y-3">
-            <h2 className="font-display text-foreground font-semibold">Recent threads</h2>
+            <h2 className="font-display text-foreground font-semibold">
+              {t("dashboard.recentThreads")}
+            </h2>
             {data.recentThreads.length === 0 ? (
-              <p className="text-foreground-muted text-sm">Nothing yet.</p>
+              <p className="text-foreground-muted text-sm">{t("dashboard.nothingYet")}</p>
             ) : (
               <ul className="divide-border border-border divide-y rounded-md border">
-                {data.recentThreads.map((t) => (
-                  <li key={t.id}>
+                {data.recentThreads.map((th) => (
+                  <li key={th.id}>
                     <button
                       type="button"
-                      className="hover:bg-muted/50 block w-full px-4 py-2.5 text-left"
-                      onClick={() => open(t.courseId, t.courseTitle, t.id)}
+                      className="hover:bg-muted/50 block w-full px-4 py-2.5 text-start"
+                      onClick={() => open(th.courseId, th.courseTitle, th.id)}
                     >
                       <p className="text-foreground flex items-center gap-2 text-sm font-medium">
-                        <span className="truncate">{t.title}</span>
-                        {t.visibility !== "visible" && (
+                        <span className="truncate">{th.title}</span>
+                        {th.visibility !== "visible" && (
                           <Badge tone="warning" size="sm">
-                            {t.visibility}
+                            {isOneOf(VISIBILITIES, th.visibility)
+                              ? t(`visibility.${th.visibility}`)
+                              : th.visibility}
                           </Badge>
                         )}
                       </p>
                       <p className="text-foreground-subtle text-xs">
-                        {t.courseTitle} · {t.author.name} · {t.replyCount}{" "}
-                        {t.replyCount === 1 ? "reply" : "replies"} · {ago(t.lastActivityAt)}
+                        {th.courseTitle} · {th.author.name} ·{" "}
+                        {t("replyCount", { count: th.replyCount })} · {ago(th.lastActivityAt)}
                       </p>
                     </button>
                   </li>
@@ -209,7 +214,9 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-foreground font-semibold">Recent moderation</h2>
+            <h2 className="font-display text-foreground font-semibold">
+              {t("dashboard.recentModeration")}
+            </h2>
             <LogList entries={data.recentActions} />
           </section>
         </div>
@@ -223,6 +230,7 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
 };
 
 const FullLog = ({ scope }: { scope: DashboardScope }) => {
+  const t = useTranslations("forum");
   const [page, setPage] = useState(1);
   const { data, isLoading } = useModerationLog(scope, undefined, page);
   if (isLoading) return <Skeleton skeleton="list" />;
@@ -231,7 +239,7 @@ const FullLog = ({ scope }: { scope: DashboardScope }) => {
       <LogList entries={data ?? []} />
       <div className="flex justify-between">
         <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-          Newer
+          {t("dashboard.newer")}
         </Button>
         <Button
           variant="outline"
@@ -239,7 +247,7 @@ const FullLog = ({ scope }: { scope: DashboardScope }) => {
           disabled={(data?.length ?? 0) < 50}
           onClick={() => setPage(page + 1)}
         >
-          Older
+          {t("dashboard.older")}
         </Button>
       </div>
     </div>
@@ -247,13 +255,15 @@ const FullLog = ({ scope }: { scope: DashboardScope }) => {
 };
 
 const LogList = ({ entries }: { entries: ModerationLogEntry[] }) => {
+  const t = useTranslations("forum");
+  const ago = useAgo();
   if (entries.length === 0) {
     return (
       <EmptyState
         variant="inline"
         icon={ShieldAlert}
-        title="No moderation yet"
-        hint="Every action and its reason is recorded here."
+        title={t("dashboard.noModeration")}
+        hint={t("dashboard.noModerationHint")}
       />
     );
   }
@@ -263,20 +273,30 @@ const LogList = ({ entries }: { entries: ModerationLogEntry[] }) => {
         <li key={e.id} className="space-y-0.5 px-4 py-2.5 text-sm">
           <p className="text-foreground flex flex-wrap items-center gap-2">
             <span>
-              <span className="font-medium">{ROLE[e.actorRole] ?? e.actorRole}</span>{" "}
-              {(ACTION[e.action] ?? e.action).toLowerCase()}{" "}
-              {e.targetType === "user" ? (e.targetUserName ?? "a learner") : `a ${e.targetType}`}
-              {e.targetType !== "user" && e.targetUserName && ` by ${e.targetUserName}`}
+              {t.rich("log.line", {
+                actor: isOneOf(ROLES, e.actorRole) ? t(`log.role.${e.actorRole}`) : e.actorRole,
+                action: isOneOf(ACTIONS, e.action) ? t(`log.action.${e.action}`) : e.action,
+                target:
+                  e.targetType === "user"
+                    ? (e.targetUserName ?? t("log.aLearner"))
+                    : e.targetType === "thread"
+                      ? t("log.aThread")
+                      : t("log.aPost"),
+                b: (chunks) => <span className="font-medium">{chunks}</span>,
+              })}
+              {e.targetType !== "user" &&
+                e.targetUserName &&
+                ` ${t("log.byAuthor", { name: e.targetUserName })}`}
             </span>
             {e.override && (
               <Badge tone="danger" size="sm">
-                Override
+                {t("log.override")}
               </Badge>
             )}
           </p>
           {e.reason && <p className="text-foreground-muted">{e.reason}</p>}
           <p className="text-foreground-subtle text-xs">
-            {e.courseTitle ?? "Course"} · {ago(e.createdAt)}
+            {e.courseTitle ?? t("dashboard.course")} · {ago(e.createdAt)}
           </p>
         </li>
       ))}

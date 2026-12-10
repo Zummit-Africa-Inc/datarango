@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { GripVertical, MoreVertical, Pencil, Trash2 } from "lucide-react";
 import { type ReactNode, useCallback, useMemo, useState } from "react";
 import { CSS } from "@dnd-kit/utilities";
@@ -134,6 +135,7 @@ function KanbanColumn<T extends KanbanItemBase>({
   columnEmptyState,
   sortableId,
 }: KanbanColumnProps<T>) {
+  const t = useTranslations("common");
   const {
     attributes,
     listeners,
@@ -209,7 +211,7 @@ function KanbanColumn<T extends KanbanItemBase>({
                       className="hover:bg-muted flex items-center gap-x-2 rounded-xs px-2.5 py-1.5 text-sm"
                     >
                       <Pencil className="text-foreground-subtle size-3.5" />
-                      Edit
+                      {t("edit")}
                     </button>
                   )}
                   {onDelete && (
@@ -218,7 +220,7 @@ function KanbanColumn<T extends KanbanItemBase>({
                       className="text-danger flex items-center gap-x-2 rounded-xs px-2.5 py-1.5 text-sm hover:bg-red-50 dark:hover:bg-red-950/30"
                     >
                       <Trash2 className="size-3.5" />
-                      Delete
+                      {t("delete")}
                     </button>
                   )}
                 </div>
@@ -250,7 +252,7 @@ function KanbanColumn<T extends KanbanItemBase>({
                     "border-border-strong",
                   )}
                 >
-                  <p className="text-foreground-subtle text-sm">No items</p>
+                  <p className="text-foreground-subtle text-sm">{t("noItems")}</p>
                 </div>
               ))}
         </SortableContext>

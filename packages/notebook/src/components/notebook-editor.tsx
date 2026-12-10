@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -107,6 +108,7 @@ export interface NotebookEditorProps {
 }
 
 export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: NotebookEditorProps) => {
+  const t = useTranslations("notebook");
   const [cells, setCells] = useState<EditorCell[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -136,8 +138,7 @@ export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: Notebo
         setSaveState("saved");
       })
       .catch((err: unknown) => {
-        if (!cancelled)
-          setLoadError(err instanceof Error ? err.message : "Could not open the notebook");
+        if (!cancelled) setLoadError(err instanceof Error ? err.message : t("openFailed"));
       });
     return () => {
       cancelled = true;
@@ -306,7 +307,7 @@ export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: Notebo
   if (loadError) {
     return (
       <div className="border-hairline bg-card rounded-xs border p-6 text-sm">
-        <p className="text-destructive font-medium">Could not open {path}</p>
+        <p className="text-destructive font-medium">{t("couldNotOpen", { path })}</p>
         <p className="text-muted-foreground mt-1">{loadError}</p>
       </div>
     );
@@ -315,7 +316,7 @@ export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: Notebo
   if (!cells) {
     return (
       <div className="text-muted-foreground flex items-center gap-2 p-6 text-sm">
-        <Loader2 className="size-4 animate-spin" /> Opening {path}…
+        <Loader2 className="size-4 animate-spin" /> {t("opening", { path })}
       </div>
     );
   }
@@ -333,7 +334,7 @@ export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: Notebo
           disabled={!ready}
           onClick={() => enqueue(cells.map((c) => c.id))}
         >
-          <PlayCircle /> Run all
+          <PlayCircle /> {t("runAll")}
         </Button>
         <Button
           size="sm"
@@ -341,17 +342,17 @@ export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: Notebo
           disabled={!kernel || !anyRunning}
           onClick={() => void interrupt()}
         >
-          <Square /> Interrupt
+          <Square /> {t("interrupt")}
         </Button>
         <Button size="sm" variant="ghost" disabled={!kernel} onClick={() => void restart()}>
-          <RotateCcw /> Restart
+          <RotateCcw /> {t("restart")}
         </Button>
         <span className="bg-hairline mx-1 h-5 w-px" />
         <Button size="sm" variant="ghost" onClick={() => insertAfter(selected, "code")}>
-          <Code2 /> Code
+          <Code2 /> {t("code")}
         </Button>
         <Button size="sm" variant="ghost" onClick={() => insertAfter(selected, "markdown")}>
-          <Type /> Text
+          <Type /> {t("text")}
         </Button>
         <div className="ml-auto flex items-center gap-2">
           <SaveIndicator state={saveState} onSave={() => void save()} />
@@ -382,10 +383,10 @@ export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: Notebo
 
       <div className="flex justify-center gap-2 pt-1">
         <Button size="sm" variant="outline" onClick={() => insertAfter(null, "code")}>
-          <Code2 /> Add code
+          <Code2 /> {t("addCode")}
         </Button>
         <Button size="sm" variant="outline" onClick={() => insertAfter(null, "markdown")}>
-          <Type /> Add text
+          <Type /> {t("addText")}
         </Button>
       </div>
     </div>
@@ -423,6 +424,7 @@ const CellView = ({
   onDelete,
   onSetType,
 }: CellViewProps) => {
+  const t = useTranslations("notebook");
   const isCode = cell.type === "code";
   const showRendered = cell.type === "markdown" && !editing;
 
@@ -440,7 +442,7 @@ const CellView = ({
             <>
               <button
                 type="button"
-                aria-label="Run cell"
+                aria-label={t("runCell")}
                 disabled={!canRun}
                 onClick={() => onRun(false)}
                 className="hover:text-ink rounded p-0.5 disabled:opacity-40"
@@ -470,7 +472,7 @@ const CellView = ({
               {cell.source.trim() ? (
                 <Markdown>{cell.source}</Markdown>
               ) : (
-                <p className="text-muted-foreground text-sm italic">Double-click to write text</p>
+                <p className="text-muted-foreground text-sm italic">{t("doubleClickToWrite")}</p>
               )}
             </div>
           ) : (
@@ -483,9 +485,7 @@ const CellView = ({
                 onRunAndAdvance={() => onRun(true)}
                 onFocus={onSelect}
                 autoFocus={selected && cell.source === ""}
-                placeholder={
-                  isCode ? "Python — Shift+Enter to run" : "Markdown — Shift+Enter to render"
-                }
+                placeholder={isCode ? t("codePlaceholder") : t("markdownPlaceholder")}
               />
             </div>
           )}
@@ -500,18 +500,18 @@ const CellView = ({
         )}
       >
         <IconButton
-          label={isCode ? "Make text cell" : "Make code cell"}
+          label={isCode ? t("makeText") : t("makeCode")}
           onClick={() => onSetType(isCode ? "markdown" : "code")}
         >
           {isCode ? <Type /> : <Code2 />}
         </IconButton>
-        <IconButton label="Move up" disabled={index === 0} onClick={() => onMove(-1)}>
+        <IconButton label={t("moveUp")} disabled={index === 0} onClick={() => onMove(-1)}>
           <ArrowUp />
         </IconButton>
-        <IconButton label="Move down" disabled={index === total - 1} onClick={() => onMove(1)}>
+        <IconButton label={t("moveDown")} disabled={index === total - 1} onClick={() => onMove(1)}>
           <ArrowDown />
         </IconButton>
-        <IconButton label="Delete cell" onClick={onDelete}>
+        <IconButton label={t("deleteCell")} onClick={onDelete}>
           <Trash2 />
         </IconButton>
       </div>
@@ -542,38 +542,39 @@ const IconButton = ({
   </Button>
 );
 
-const SaveIndicator = ({ state, onSave }: { state: SaveState; onSave: () => void }) => (
-  <button
-    type="button"
-    onClick={onSave}
-    title="Save (Ctrl+S)"
-    className={cn(
-      "flex items-center gap-1 text-xs",
-      state === "error" ? "text-destructive" : "text-muted-foreground hover:text-ink",
-    )}
-  >
-    {state === "saving" ? <Loader2 className="size-3 animate-spin" /> : <Save className="size-3" />}
-    {state === "saved" && "Saved"}
-    {state === "dirty" && "Unsaved"}
-    {state === "saving" && "Saving…"}
-    {state === "error" && "Save failed — retry"}
-  </button>
-);
+const SaveIndicator = ({ state, onSave }: { state: SaveState; onSave: () => void }) => {
+  const t = useTranslations("notebook");
+  return (
+    <button
+      type="button"
+      onClick={onSave}
+      title={t("saveShortcut")}
+      className={cn(
+        "flex items-center gap-1 text-xs",
+        state === "error" ? "text-destructive" : "text-muted-foreground hover:text-ink",
+      )}
+    >
+      {state === "saving" ? (
+        <Loader2 className="size-3 animate-spin" />
+      ) : (
+        <Save className="size-3" />
+      )}
+      {t(`save.${state}`)}
+    </button>
+  );
+};
 
-const KERNEL_LABEL: Record<
-  KernelStatus,
-  { label: string; variant: "success" | "outline" | "warning" | "destructive" }
-> = {
-  connecting: { label: "Connecting", variant: "outline" },
-  starting: { label: "Starting", variant: "outline" },
-  idle: { label: "Kernel idle", variant: "success" },
-  busy: { label: "Kernel busy", variant: "warning" },
-  restarting: { label: "Restarting", variant: "outline" },
-  disconnected: { label: "Reconnecting", variant: "warning" },
-  dead: { label: "Kernel unavailable", variant: "destructive" },
+const KERNEL_VARIANT: Record<KernelStatus, "success" | "outline" | "warning" | "destructive"> = {
+  connecting: "outline",
+  starting: "outline",
+  idle: "success",
+  busy: "warning",
+  restarting: "outline",
+  disconnected: "warning",
+  dead: "destructive",
 };
 
 export const KernelBadge = ({ status }: { status: KernelStatus }) => {
-  const meta = KERNEL_LABEL[status];
-  return <Badge variant={meta.variant}>{meta.label}</Badge>;
+  const t = useTranslations("notebook");
+  return <Badge variant={KERNEL_VARIANT[status]}>{t(`kernel.${status}`)}</Badge>;
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { format } from "date-fns";
+import { useFormatter, useTranslations } from "next-intl";
 import React from "react";
 
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
@@ -27,8 +27,10 @@ export const DatePicker = ({
   maxDate,
   minDate,
   selected,
-  placeholder = "Pick a date",
+  placeholder,
 }: Props) => {
+  const t = useTranslations("calendar");
+  const format = useFormatter();
   const [open, setOpen] = React.useState(false);
 
   const handleChange = (date: Date | undefined) => {
@@ -46,7 +48,11 @@ export const DatePicker = ({
           )}
           disabled={disabled}
         >
-          {selected ? format(selected, "PPP") : <span>{placeholder || "Pick a date"}</span>}
+          {selected ? (
+            format.dateTime(selected, { dateStyle: "long" })
+          ) : (
+            <span>{placeholder || t("pickDate")}</span>
+          )}
           <CalendarSearchIcon className="text-primary" />
         </button>
       </PopoverTrigger>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { Markdown } from "@datarango/ui";
@@ -62,12 +63,13 @@ const Ansi = ({ text: raw, className }: { text: string; className?: string }) =>
 
 /** Picks the richest MIME type we can show safely, Jupyter-style. */
 const RichOutput = ({ data }: { data: MimeBundle }) => {
+  const t = useTranslations("notebook");
   if (data["text/html"]) return <HtmlFrame html={text(data["text/html"])} />;
   for (const mime of ["image/png", "image/jpeg", "image/gif"]) {
     if (data[mime]) {
       return (
         <img
-          alt="Cell output"
+          alt={t("cellOutput")}
           className="max-w-full"
           src={`data:${mime};base64,${text(data[mime]).replace(/\n/g, "")}`}
         />
@@ -78,7 +80,7 @@ const RichOutput = ({ data }: { data: MimeBundle }) => {
     // As an <img>, an SVG cannot run script — unlike inline markup.
     return (
       <img
-        alt="Cell output"
+        alt={t("cellOutput")}
         className="max-w-full"
         src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(text(data["image/svg+xml"]))}`}
       />
@@ -112,6 +114,7 @@ const RESIZE_SCRIPT = `
 `;
 
 const HtmlFrame = ({ html }: { html: string }) => {
+  const t = useTranslations("notebook");
   const ref = useRef<HTMLIFrameElement>(null);
   const probe = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(40);
@@ -140,7 +143,7 @@ const HtmlFrame = ({ html }: { html: string }) => {
       {color && (
         <iframe
           ref={ref}
-          title="Cell output"
+          title={t("cellOutput")}
           sandbox="allow-scripts"
           className="w-full border-0"
           style={{ height }}

@@ -1,8 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import React, { useState } from "react";
 
-import { LOADING_VERBS } from "../../constants/loading-verbs";
 import { useInterval } from "../../hooks";
 import { cn } from "../../lib";
 import { Logo } from "./logo";
@@ -12,10 +12,12 @@ interface Props {
 }
 
 export const Loader = ({ className }: Props) => {
+  const t = useTranslations("loader");
+  const verbs = t("verbs").split("|");
   const [verb, setVerb] = useState(0);
 
   useInterval(() => {
-    setVerb((v) => (v + 1) % LOADING_VERBS.length);
+    setVerb((v) => (v + 1) % verbs.length);
   }, 2500);
 
   return (
@@ -27,7 +29,9 @@ export const Loader = ({ className }: Props) => {
     >
       <div className="text-center">
         <Logo />
-        <h6 className="text-ink text-xl">{LOADING_VERBS[verb]}...</h6>
+        <h6 className="text-ink text-xl">
+          {t("verbLine", { verb: verbs[verb % verbs.length] ?? "" })}
+        </h6>
       </div>
     </div>
   );

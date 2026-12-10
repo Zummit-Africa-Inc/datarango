@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertTriangle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Button } from "../ui/button";
@@ -31,8 +32,6 @@ export type UnpublishMode =
   /** Platform staff, in an emergency: always forced, with a reason. */
   | "staff";
 
-const people = (n: number) => `${n.toLocaleString()} ${n === 1 ? "person" : "people"}`;
-
 /**
  * Confirmation for taking a published course back to draft. A draft is
  * invisible to learners, so the dialog says who would lose it. A creator
@@ -58,6 +57,7 @@ export const UnpublishCourseDialog = ({
   pending?: boolean;
   onConfirm: (input: { reason?: string; force: boolean }) => void;
 }) => {
+  const t = useTranslations("unpublishCourse");
   const [reason, setReason] = useState("");
   const [force, setForce] = useState(false);
 
@@ -85,31 +85,26 @@ export const UnpublishCourseDialog = ({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {mode === "creator" ? "Unpublish" : "Force unpublish"} {title}?
+            {mode === "creator" ? t("title", { title }) : t("titleForce", { title })}
           </DialogTitle>
           <DialogDescription>
-            It goes back to draft and disappears from the catalog
-            {mode === "organization" ? " and from your members" : ""}. Its author can edit it and
-            publish it again.
+            {mode === "organization" ? t("descriptionOrganization") : t("description")}
           </DialogDescription>
         </DialogHeader>
 
         {checking || !check ? (
-          <p className="text-foreground-muted text-sm">Checking who&apos;s taking it…</p>
+          <p className="text-foreground-muted text-sm">{t("checking")}</p>
         ) : active === 0 ? (
           <p className="text-foreground text-sm">
-            Nobody is part-way through this course.
-            {completed > 0 &&
-              ` ${people(completed)} finished it; they keep their certificates but can no longer open the course.`}
+            {t("nobodyActive")}
+            {completed > 0 && ` ${t("completed", { count: completed })}`}
           </p>
         ) : (
           <div className="border-danger/40 bg-danger-soft/40 flex gap-3 rounded-md border p-3 text-sm">
             <AlertTriangle className="text-danger mt-0.5 size-4 shrink-0" />
             <p className="text-foreground">
-              {people(active)} {active === 1 ? "is" : "are"} part-way through this course.{" "}
-              {mode === "creator"
-                ? "You can unpublish it once nobody is still taking it."
-                : "They lose access straight away, and their progress stays saved in case it's published again."}
+              {t("active", { count: active })}{" "}
+              {mode === "creator" ? t("activeCreator") : t("activeForced")}
             </p>
           </div>
         )}
@@ -121,31 +116,27 @@ export const UnpublishCourseDialog = ({
               onCheckedChange={(v) => setForce(v === true)}
               className="mt-0.5"
             />
-            <span className="text-foreground">Take it from {people(active)} anyway</span>
+            <span className="text-foreground">{t("forceConfirm", { count: active })}</span>
           </label>
         )}
 
         {needsReason && (
           <div className="space-y-1.5">
-            <Label htmlFor="unpublish-reason">Reason</Label>
+            <Label htmlFor="unpublish-reason">{t("reason")}</Label>
             <Textarea
               id="unpublish-reason"
               value={reason}
               maxLength={1000}
               rows={3}
               onChange={(e) => setReason(e.target.value)}
-              placeholder={
-                mode === "staff"
-                  ? "What's wrong, and what the creator needs to fix"
-                  : "Why it's coming down. The author is told."
-              }
+              placeholder={mode === "staff" ? t("reasonPlaceholderStaff") : t("reasonPlaceholder")}
             />
           </div>
         )}
 
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">{blocked ? "Close" : "Cancel"}</Button>
+            <Button variant="outline">{blocked ? t("close") : t("cancel")}</Button>
           </DialogClose>
           {!blocked && (
             <Button
@@ -158,7 +149,7 @@ export const UnpublishCourseDialog = ({
                 })
               }
             >
-              {pending ? "Unpublishing…" : mode === "creator" ? "Unpublish" : "Force unpublish"}
+              {pending ? t("pending") : mode === "creator" ? t("confirm") : t("confirmForce")}
             </Button>
           )}
         </DialogFooter>

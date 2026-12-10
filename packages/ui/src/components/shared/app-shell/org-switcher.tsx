@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ChevronsUpDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { ACCENT_CLASSES, accentFromKey } from "../../../config/accents";
 import { cn, readableOn } from "../../../lib";
@@ -52,13 +53,14 @@ export interface OrgSwitcherProps {
 
 /** Org switcher for the sidebar top (B2B). A single org renders as a plain label. */
 export const OrgSwitcher = ({ current, tenants, onChange, collapsed }: OrgSwitcherProps) => {
+  const t = useTranslations("shell");
   const body = (
     <>
       <TenantMark tenant={current} />
       {!collapsed && (
         <span className="min-w-0 flex-1 text-left">
           <span className="text-foreground block truncate text-sm font-medium">{current.name}</span>
-          <span className="text-foreground-muted block truncate text-xs">Organization</span>
+          <span className="text-foreground-muted block truncate text-xs">{t("organization")}</span>
         </span>
       )}
     </>
@@ -81,7 +83,7 @@ export const OrgSwitcher = ({ current, tenants, onChange, collapsed }: OrgSwitch
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={`Switch organization, current: ${current.name}`}
+          aria-label={t("switchOrganization", { name: current.name })}
           className={cn(
             base,
             "hover:bg-muted focus-visible:ring-ring data-[state=open]:bg-muted focus-visible:ring-2",
@@ -95,7 +97,7 @@ export const OrgSwitcher = ({ current, tenants, onChange, collapsed }: OrgSwitch
       </DropdownMenuTrigger>
       <DropdownMenuContent side="top" align="start" className="w-60">
         <DropdownMenuLabel className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
-          Organizations
+          {t("organizations")}
         </DropdownMenuLabel>
         {tenants.map((tenant) => (
           <DropdownMenuItem key={tenant.id} onSelect={() => onChange(tenant)} className="gap-3">

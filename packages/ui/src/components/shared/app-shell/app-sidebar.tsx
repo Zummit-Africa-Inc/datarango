@@ -3,6 +3,7 @@
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, Search, type LucideIcon } from "lucide-react";
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 import { findActiveHref, type NavGroup, type NavItem } from "../../../config/nav";
@@ -85,6 +86,7 @@ const LeafLink = ({
   nested?: boolean;
 }) => {
   const Icon = item.icon;
+  const t = useTranslations("shell");
   if (item.disabled) {
     const body = (
       <span
@@ -101,12 +103,16 @@ const LeafLink = ({
         {!collapsed && (
           <>
             <span className="truncate">{item.label}</span>
-            <span className="text-foreground-subtle ml-auto text-[0.6875rem]">Soon</span>
+            <span className="text-foreground-subtle ml-auto text-[0.6875rem]">{t("soon")}</span>
           </>
         )}
       </span>
     );
-    return collapsed ? <RailTooltip label={`${item.label} (soon)`}>{body}</RailTooltip> : body;
+    return collapsed ? (
+      <RailTooltip label={t("soonLabel", { label: item.label })}>{body}</RailTooltip>
+    ) : (
+      body
+    );
   }
   const link = (
     <Link
@@ -239,6 +245,7 @@ export const AppSidebar = ({
 }: AppSidebarProps) => {
   const pathname = usePathname();
   const palette = useCommandPalette();
+  const t = useTranslations("shell");
   const activeHref = findActiveHref(nav, pathname);
   const isRail = variant === "rail";
 
@@ -268,7 +275,7 @@ export const AppSidebar = ({
     <button
       type="button"
       onClick={palette.open}
-      aria-label="Search"
+      aria-label={t("search")}
       className={cn(
         itemClass,
         "border-border bg-surface text-foreground-subtle hover:border-border-strong hover:text-foreground-muted border",
@@ -278,7 +285,7 @@ export const AppSidebar = ({
       <Search aria-hidden="true" />
       {!collapsed && (
         <>
-          <span className="font-normal">Search</span>
+          <span className="font-normal">{t("search")}</span>
           <kbd className="border-border text-foreground-subtle ml-auto rounded-xs border px-1.5 font-mono text-[0.6875rem]">
             /
           </kbd>
@@ -289,7 +296,7 @@ export const AppSidebar = ({
 
   return (
     <aside
-      aria-label="Main"
+      aria-label={t("main")}
       className={cn(
         "bg-sidebar text-foreground flex h-full shrink-0 flex-col",
         isRail &&
@@ -307,7 +314,7 @@ export const AppSidebar = ({
         <Link
           href={homeHref}
           className="focus-visible:ring-ring flex min-w-0 items-center gap-2 rounded-sm outline-none focus-visible:ring-2"
-          aria-label={product ? `Datarango ${product}, home` : "Datarango home"}
+          aria-label={product ? t("productHome", { product }) : t("home")}
         >
           <Logo collapsed={collapsed} />
           {product && !collapsed && (
@@ -321,10 +328,10 @@ export const AppSidebar = ({
       <div className={cn("space-y-2 pb-3", collapsed ? "px-3" : "px-4")}>
         {orgSwitch?.(collapsed)}
         {isRail && collapsed && (
-          <RailTooltip label="Expand sidebar">
+          <RailTooltip label={t("expandSidebar")}>
             <button
               type="button"
-              aria-label="Expand sidebar"
+              aria-label={t("expandSidebar")}
               onClick={() => onCollapsedChange?.(false)}
               className={cn(itemClass, idleClass, "justify-center px-0")}
             >
@@ -333,15 +340,15 @@ export const AppSidebar = ({
           </RailTooltip>
         )}
         {collapsed ? (
-          <RailTooltip label="Search (/)">{searchButton}</RailTooltip>
+          <RailTooltip label={t("searchShortcut")}>{searchButton}</RailTooltip>
         ) : (
           <div className="flex items-center gap-2">
             <div className="min-w-0 flex-1">{searchButton}</div>
             {isRail && !collapsed && (
-              <RailTooltip label="Collapse sidebar">
+              <RailTooltip label={t("collapseSidebar")}>
                 <button
                   type="button"
-                  aria-label="Collapse sidebar"
+                  aria-label={t("collapseSidebar")}
                   onClick={() => onCollapsedChange?.(true)}
                   className="text-foreground-subtle hover:bg-muted hover:text-foreground focus-visible:ring-ring inline-flex size-9 shrink-0 items-center justify-center rounded-sm outline-none focus-visible:ring-2"
                 >
@@ -362,7 +369,7 @@ export const AppSidebar = ({
       </div>
 
       <nav
-        aria-label="Primary"
+        aria-label={t("primary")}
         onKeyDown={onNavKeyDown}
         className={cn(
           "custom-scrollbar min-h-0 flex-1 space-y-5 overflow-y-auto py-2",

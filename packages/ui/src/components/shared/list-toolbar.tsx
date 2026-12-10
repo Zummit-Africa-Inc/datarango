@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, LayoutGrid, List, Search, SlidersHorizontal, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useState, type ReactNode } from "react";
 
 import { useDebouncedCallback } from "../../hooks/use-debounce";
@@ -50,8 +51,10 @@ export interface ListToolbarProps {
 const ToolbarSearch = ({
   value,
   onChange,
-  placeholder = "Search…",
+  placeholder: placeholderProp,
 }: NonNullable<ListToolbarProps["search"]>) => {
+  const t = useTranslations("listToolbar");
+  const placeholder = placeholderProp ?? t("search");
   const [draft, setDraft] = useState(value);
   const commit = useDebouncedCallback((next: string) => onChange(next.trim()), 300);
 
@@ -69,7 +72,7 @@ const ToolbarSearch = ({
       <input
         type="search"
         data-list-search=""
-        aria-label={placeholder.replace(/…$/, "")}
+        aria-label={placeholder.replace(/(…|\.\.\.)$/, "")}
         placeholder={placeholder}
         value={draft}
         onChange={(e) => {
@@ -146,6 +149,7 @@ const FilterOptions = ({ filter }: { filter: ListFilter }) => {
 };
 
 const FilterButton = ({ filter }: { filter: ListFilter }) => {
+  const t = useTranslations("listToolbar");
   const count = filter.value.length;
   return (
     <Popover>
@@ -168,7 +172,7 @@ const FilterButton = ({ filter }: { filter: ListFilter }) => {
             onClick={() => filter.onChange([])}
             className="text-foreground-muted hover:text-foreground mt-1 w-full border-t px-2 pt-2 pb-1 text-left text-xs"
           >
-            Clear {filter.label.toLowerCase()}
+            {t("clearFilter", { filter: filter.label })}
           </button>
         )}
       </PopoverContent>
@@ -176,43 +180,49 @@ const FilterButton = ({ filter }: { filter: ListFilter }) => {
   );
 };
 
-const SortSelect = ({ sort }: { sort: NonNullable<ListToolbarProps["sort"]> }) => (
-  <Select value={sort.value} onValueChange={sort.onChange}>
-    <SelectTrigger size="sm" aria-label="Sort by" className="w-auto gap-1.5">
-      <span className="text-foreground-muted">Sort:</span>
-      <SelectValue />
-    </SelectTrigger>
-    <SelectContent align="end">
-      {sort.options.map((option) => (
-        <SelectItem key={option.value} value={option.value}>
-          {option.label}
-        </SelectItem>
-      ))}
-    </SelectContent>
-  </Select>
-);
+const SortSelect = ({ sort }: { sort: NonNullable<ListToolbarProps["sort"]> }) => {
+  const t = useTranslations("listToolbar");
+  return (
+    <Select value={sort.value} onValueChange={sort.onChange}>
+      <SelectTrigger size="sm" aria-label={t("sortBy")} className="w-auto gap-1.5">
+        <span className="text-foreground-muted">{t("sort")}</span>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent align="end">
+        {sort.options.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+};
 
-const ViewToggle = ({ view }: { view: NonNullable<ListToolbarProps["view"]> }) => (
-  <div role="group" aria-label="View" className="border-border flex rounded-md border p-0.5">
-    {(
-      [
-        { value: "grid", label: "Grid view", Icon: LayoutGrid },
-        { value: "list", label: "List view", Icon: List },
-      ] as const
-    ).map(({ value, label, Icon }) => (
-      <button
-        key={value}
-        type="button"
-        aria-label={label}
-        aria-pressed={view.value === value}
-        onClick={() => view.onChange(value)}
-        className="text-foreground-subtle hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground focus-visible:ring-ring inline-flex size-7 items-center justify-center rounded-sm outline-none focus-visible:ring-2"
-      >
-        <Icon className="size-4" />
-      </button>
-    ))}
-  </div>
-);
+const ViewToggle = ({ view }: { view: NonNullable<ListToolbarProps["view"]> }) => {
+  const t = useTranslations("listToolbar");
+  return (
+    <div role="group" aria-label={t("view")} className="border-border flex rounded-md border p-0.5">
+      {(
+        [
+          { value: "grid", label: t("gridView"), Icon: LayoutGrid },
+          { value: "list", label: t("listView"), Icon: List },
+        ] as const
+      ).map(({ value, label, Icon }) => (
+        <button
+          key={value}
+          type="button"
+          aria-label={label}
+          aria-pressed={view.value === value}
+          onClick={() => view.onChange(value)}
+          className="text-foreground-subtle hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground focus-visible:ring-ring inline-flex size-7 items-center justify-center rounded-sm outline-none focus-visible:ring-2"
+        >
+          <Icon className="size-4" />
+        </button>
+      ))}
+    </div>
+  );
+};
 
 /**
  * The shared list toolbar (§8): debounced search (`/` focuses it), filter
@@ -228,6 +238,7 @@ export const ListToolbar = ({
   actions,
   className,
 }: ListToolbarProps) => {
+  const t = useTranslations("listToolbar");
   const [sheetOpen, setSheetOpen] = useState(false);
   const active = filters.flatMap((filter) =>
     filter.value.map((value) => ({
@@ -258,7 +269,7 @@ export const ListToolbar = ({
               onClick={() => setSheetOpen(true)}
             >
               <SlidersHorizontal className="size-4" />
-              Filters{active.length > 0 && ` (${active.length})`}
+              {active.length > 0 ? t("filtersCount", { count: active.length }) : t("filters")}
             </Button>
           </>
         )}
@@ -280,7 +291,7 @@ export const ListToolbar = ({
               <span className="opacity-70">{filter.label}:</span> {label}
               <button
                 type="button"
-                aria-label={`Remove ${filter.label} ${label}`}
+                aria-label={t("removeFilter", { filter: filter.label, value: label })}
                 onClick={() => filter.onChange(filter.value.filter((v) => v !== value))}
                 className="hover:bg-primary/15 focus-visible:ring-ring inline-flex size-5 items-center justify-center rounded-full outline-none focus-visible:ring-2"
               >
@@ -293,7 +304,7 @@ export const ListToolbar = ({
             onClick={clearAll}
             className="text-foreground-muted hover:text-foreground text-xs font-medium underline-offset-2 hover:underline"
           >
-            Clear all
+            {t("clearAll")}
           </button>
         </div>
       )}
@@ -302,8 +313,8 @@ export const ListToolbar = ({
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
           <SheetContent side="bottom" className="max-h-[85dvh] gap-0 rounded-t-lg p-0 md:hidden">
             <SheetHeader className="border-b p-4">
-              <SheetTitle>Filters</SheetTitle>
-              <SheetDescription className="sr-only">Narrow down the list</SheetDescription>
+              <SheetTitle>{t("filters")}</SheetTitle>
+              <SheetDescription className="sr-only">{t("filtersDescription")}</SheetDescription>
             </SheetHeader>
             <div className="flex-1 overflow-y-auto p-4">
               {filters.map((filter) => (
@@ -317,10 +328,10 @@ export const ListToolbar = ({
             </div>
             <SheetFooter className="flex-row border-t p-4">
               <Button variant="outline" className="flex-1" onClick={clearAll}>
-                Clear all
+                {t("clearAll")}
               </Button>
               <Button className="flex-1" onClick={() => setSheetOpen(false)}>
-                Show results
+                {t("showResults")}
               </Button>
             </SheetFooter>
           </SheetContent>

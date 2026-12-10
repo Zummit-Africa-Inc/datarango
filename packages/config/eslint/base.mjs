@@ -2,6 +2,8 @@ import js from "@eslint/js";
 import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
+import i18n from "./i18n.mjs";
+
 /**
  * The shared lint baseline for every workspace package.
  *
@@ -59,4 +61,7 @@ export default tseslint.config(
       "no-console": ["warn", { allow: ["warn", "error"] }],
     },
   },
+  // User-facing text must be translated (see i18n.mjs). A package that is
+  // fully translated raises this to "error" in its own eslint.config.mjs.
+  i18n,
 );

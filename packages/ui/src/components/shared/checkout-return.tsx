@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { CheckCircle2, Clock, Loader2, XCircle } from "lucide-react";
 import Link from "next/link";
 
@@ -32,11 +33,12 @@ export const CheckoutReturn = ({
   onRetry?: () => void;
   retrying?: boolean;
 }) => {
+  const t = useTranslations("checkoutReturn");
   const view = {
     checking: {
       icon: <Loader2 className="text-muted-foreground size-10 animate-spin" />,
-      title: "Checking your payment…",
-      body: "This takes a moment. Please keep this page open.",
+      title: t("checkingTitle"),
+      body: t("checkingBody"),
     },
     done: {
       icon: <CheckCircle2 className="text-success size-10" />,
@@ -45,20 +47,18 @@ export const CheckoutReturn = ({
     },
     processing: {
       icon: <Clock className="text-warning size-10" />,
-      title: "Your payment is still processing",
-      body: "Paystack hasn't confirmed it yet. It usually takes a few seconds; you won't be charged twice.",
+      title: t("processingTitle"),
+      body: t("processingBody"),
     },
     declined: {
       icon: <XCircle className="text-destructive size-10" />,
-      title: "The payment didn't go through",
-      body: message ?? "Nothing was charged. You can try again.",
+      title: t("declinedTitle"),
+      body: message ?? t("declinedBody"),
     },
     unknown: {
       icon: <XCircle className="text-destructive size-10" />,
-      title: "We couldn't find that payment",
-      body:
-        message ??
-        "The link may be incomplete. If you were charged, contact support with your receipt.",
+      title: t("unknownTitle"),
+      body: message ?? t("unknownBody"),
     },
   }[state];
 
@@ -71,7 +71,7 @@ export const CheckoutReturn = ({
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           {state === "processing" && onRetry ? (
             <Button onClick={onRetry} disabled={retrying}>
-              {retrying ? "Checking…" : "Check again"}
+              {retrying ? t("checking") : t("checkAgain")}
             </Button>
           ) : (
             <Button asChild>
