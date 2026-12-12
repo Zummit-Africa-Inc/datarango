@@ -98,8 +98,6 @@ export interface DataTableToolbar {
 const resolveToolbarItem = <TConfig extends object>(item?: ToolbarItem<TConfig>): TConfig | null =>
   item ? (item === true ? ({} as TConfig) : item) : null;
 
-const OUTLINE = "outline";
-
 export interface DataTableHelperProps<TData> {
   bulkActions?: DataTableBulkAction<TData>[];
   selectedRows?: TData[];
@@ -361,7 +359,7 @@ export const DataTableHelper = <TData,>({
     (filterItem.component ?? (
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant={OUTLINE} className="gap-2">
+          <Button variant="outline" className="gap-2">
             Filter
             {activeFilterCount > 0 && (
               <span className="bg-primary text-primary-foreground rounded-full px-1.5 text-xs">
