@@ -379,7 +379,8 @@
     "to": "ل",
     "clearFilters": "مسح عوامل التصفية",
     "import": "يستورد",
-    "export": "يصدّر"
+    "export": "يصدّر",
+    "sort": "الترتيب"
   },
   "input": {
     "hidePassword": "إخفاء كلمة المرور",

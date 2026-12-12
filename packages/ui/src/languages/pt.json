@@ -379,7 +379,8 @@
     "to": "Para",
     "clearFilters": "Limpar filtros",
     "import": "Importação",
-    "export": "Exportar"
+    "export": "Exportar",
+    "sort": "Ordenar"
   },
   "input": {
     "hidePassword": "Ocultar palavra-passe",
