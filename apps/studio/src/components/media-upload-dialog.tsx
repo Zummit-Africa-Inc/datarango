@@ -111,7 +111,7 @@ export const MediaUploadDialog = ({
               setFile(event.target.files?.[0] ?? null);
               upload.reset();
             }}
-            className="border-hairline file:bg-muted file:text-ink hover:file:bg-muted/70 block w-full rounded-xs border px-3 py-2 text-sm file:mr-3 file:cursor-pointer file:rounded-xs file:border-0 file:px-3 file:py-1.5 file:text-sm disabled:opacity-60"
+            className="border-hairline file:bg-muted file:text-ink hover:file:bg-muted/70 block w-full cursor-pointer rounded-xs border px-3 py-2 text-sm file:mr-3 file:cursor-pointer file:rounded-xs file:border-0 file:px-3 file:py-1.5 file:text-sm disabled:opacity-60"
           />
 
           {file && (
@@ -149,7 +149,9 @@ export const MediaUploadDialog = ({
             </p>
           )}
 
-          {upload.phase === "settled" && upload.asset && <Outcome asset={upload.asset} />}
+          {upload.phase === "settled" && upload.asset && (
+            <Outcome asset={upload.asset} simulated={upload.simulated} />
+          )}
         </div>
 
         <DialogFooter>
@@ -177,7 +179,7 @@ export const MediaUploadDialog = ({
  * mismatch — so this is not an error path in the request sense but it is very
  * much a bad outcome, and it carries the reason.
  */
-const Outcome = ({ asset }: { asset: MediaAsset }) => {
+const Outcome = ({ asset, simulated }: { asset: MediaAsset; simulated: boolean }) => {
   if (asset.status === "failed") {
     return (
       <div className="border-destructive/40 bg-destructive/5 rounded-xs border px-3 py-2">
@@ -189,6 +191,15 @@ const Outcome = ({ asset }: { asset: MediaAsset }) => {
           {asset.error ?? "The stored file did not match what was declared."}
         </p>
       </div>
+    );
+  }
+
+  if (simulated) {
+    return (
+      <p role="status" className="text-muted-foreground flex items-start gap-2 text-sm">
+        <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+        Simulated only: Mux is not configured, so the file was not uploaded and will not play.
+      </p>
     );
   }
 

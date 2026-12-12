@@ -65,15 +65,17 @@ export interface MediaLibraryPage {
  *
  * `uploadUrl` is a **different origin** from the gateway — the object store for
  * images and files, Mux for video — and is never stored server-side. It is a
- * signature valid for minutes.
+ * signature valid for minutes. Simulated video uploads have no URL and send no
+ * bytes.
  */
 export interface UploadTicket {
   assetId: string;
-  uploadUrl: string;
+  uploadUrl: string | null;
   method: string;
   /** Must be sent back verbatim on the PUT — see `putToTicket`. */
   contentType: string;
   expiresAt: string;
+  simulated: boolean;
 }
 
 export interface CreateUploadInput {
@@ -305,7 +307,8 @@ export const describeRejection = (kind: MediaKind, file: File): string | null =>
   return null;
 };
 
-export const formatBytes = (bytes: number): string => {
+export const formatBytes = (bytes: number | null): string => {
+  if (!bytes) return "--";
   if (bytes < 1024) return `${bytes} B`;
   const units = ["KB", "MB", "GB"];
   let value = bytes / 1024;
@@ -343,10 +346,15 @@ export const putToTicket = (
   ticket: UploadTicket,
   file: File,
   options: { onProgress?: (fraction: number) => void; signal?: AbortSignal } = {},
-): Promise<void> =>
-  new Promise((resolve, reject) => {
+): Promise<void> => {
+  const uploadUrl = ticket.uploadUrl;
+  if (!uploadUrl) {
+    return Promise.reject(new Error("The upload ticket does not include an upload URL."));
+  }
+
+  return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open(ticket.method, ticket.uploadUrl, true);
+    xhr.open(ticket.method, uploadUrl, true);
     xhr.setRequestHeader("Content-Type", ticket.contentType);
 
     xhr.upload.onprogress = (event) => {
@@ -375,6 +383,7 @@ export const putToTicket = (
 
     xhr.send(file);
   });
+};
 
 /* --------------------------------- queries --------------------------------- */
 
@@ -530,6 +539,7 @@ export const useMediaUpload = () => {
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [asset, setAsset] = useState<MediaAsset | null>(null);
+  const [simulated, setSimulated] = useState(false);
 
   const abort = useRef<AbortController | null>(null);
 
@@ -539,6 +549,7 @@ export const useMediaUpload = () => {
     setProgress(0);
     setError(null);
     setAsset(null);
+    setSimulated(false);
   }, []);
 
   const cancel = useCallback(() => abort.current?.abort(), []);
@@ -556,6 +567,7 @@ export const useMediaUpload = () => {
       abort.current = controller;
       setError(null);
       setProgress(0);
+      setSimulated(false);
       setPhase("requesting");
 
       let ticket: UploadTicket;
@@ -577,12 +589,17 @@ export const useMediaUpload = () => {
         return null;
       }
 
+      setSimulated(ticket.simulated);
       setPhase("sending");
       try {
-        await putToTicket(ticket, file, {
-          onProgress: setProgress,
-          signal: controller.signal,
-        });
+        if (ticket.simulated) {
+          setProgress(1);
+        } else {
+          await putToTicket(ticket, file, {
+            onProgress: setProgress,
+            signal: controller.signal,
+          });
+        }
       } catch (cause) {
         void deleteAsset.mutateAsync({ assetId: ticket.assetId }).catch(() => {});
         const cancelled = cause instanceof DOMException && cause.name === "AbortError";
@@ -610,7 +627,7 @@ export const useMediaUpload = () => {
     [createUpload, completeUpload, deleteAsset],
   );
 
-  return { start, cancel, reset, phase, progress, error, asset };
+  return { start, cancel, reset, phase, progress, error, asset, simulated };
 };
 
 const messageFor = (cause: unknown, fallback: string): string =>

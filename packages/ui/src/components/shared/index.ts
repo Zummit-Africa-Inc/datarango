@@ -4,6 +4,7 @@ export * from "./org-name-hint";
 export * from "./bread-crumb";
 export * from "./calendar";
 export * from "./data-table";
+export * from "./data-table-helpers";
 export * from "./date-picker";
 export * from "./draggable";
 export * from "./kanban";

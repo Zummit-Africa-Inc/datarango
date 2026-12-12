@@ -1,23 +1,19 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { Check, ChevronsUpDown, Plus, Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { Button } from "../ui/button";
 import { useDebouncedCallback } from "../../hooks";
+import { Button } from "../ui/button";
+import { Option } from "../../types";
 import { Input } from "../ui/input";
 import { cn } from "../../lib";
 
-export interface AsyncSelectOption {
-  value: string;
-  label: string;
-}
-
 interface AsyncSelectProps {
   /** Current options for the active search — fetched by the app (useApi). */
-  options: AsyncSelectOption[];
+  options: Option[];
   onChange: (value: string) => void;
   /** Fired (debounced) when the search input changes; drive your query with it. */
   onSearchChange?: (query: string) => void;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -9,14 +10,12 @@ import {
   ShieldAlert,
   Users,
 } from "lucide-react";
-import { useState } from "react";
 
 import { Badge, Button, EmptyState, Skeleton, StatCard, TabList, TabPanel } from "@datarango/ui";
-
+import type { DashboardScope, ModerationLogEntry } from "./types";
+import { useForumDashboard, useModerationLog } from "./hooks";
 import { CourseForum } from "./course-forum";
 import { useAgo } from "./forum-ui";
-import { useForumDashboard, useModerationLog } from "./hooks";
-import type { DashboardScope, ModerationLogEntry } from "./types";
 
 const ROLES = ["creator", "organization", "staff"] as const;
 const ACTIONS = [

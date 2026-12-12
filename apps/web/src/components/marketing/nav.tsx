@@ -7,6 +7,7 @@ import {
   BookOpen,
   ChevronDown,
   Database,
+  Languages,
   Menu,
   NotebookPen,
   Trophy,
@@ -21,6 +22,7 @@ import { useEffect, useState } from "react";
 import {
   ACCENT_CLASSES,
   Button,
+  LOCALE_LABEL,
   Logo,
   Popover,
   PopoverContent,
@@ -28,6 +30,7 @@ import {
   ThemeToggle,
   cn,
   type AccentToken,
+  useI18n,
 } from "@datarango/ui";
 
 import { PHOTOS } from "@/content/marketing";
@@ -88,6 +91,54 @@ const ExploreLink = ({ item, onNavigate }: { item: ExploreItem; onNavigate: () =
         </span>
       </span>
     </Link>
+  );
+};
+
+const LanguageSwitcher = ({ compact = false }: { compact?: boolean }) => {
+  const t = useTranslations("userMenu");
+  const { locale, locales, setLocale, switching } = useI18n();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Popover onOpenChange={setOpen} open={open}>
+      <PopoverTrigger
+        aria-label={t("language")}
+        className={cn(
+          "hover:bg-muted flex items-center justify-center gap-1.5 rounded-full text-sm font-medium transition-colors outline-none",
+          compact ? "size-10" : "h-9 px-3",
+        )}
+        title={LOCALE_LABEL[locale]}
+        type="button"
+      >
+        <Languages className="size-4" />
+        {!compact && <span>{locale.toUpperCase()}</span>}
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-44 rounded-xl p-1.5" sideOffset={8}>
+        <p className="text-foreground-muted px-2.5 py-1.5 text-xs font-medium">{t("language")}</p>
+        <div className="space-y-0.5">
+          {locales.map((item) => (
+            <button
+              aria-current={item === locale ? "true" : undefined}
+              className={cn(
+                "hover:bg-muted flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-sm transition-colors",
+                item === locale ? "text-foreground font-semibold" : "text-foreground-muted",
+              )}
+              disabled={switching}
+              key={item}
+              lang={item}
+              onClick={() => {
+                setLocale(item);
+                setOpen(false);
+              }}
+              type="button"
+            >
+              <span>{LOCALE_LABEL[item]}</span>
+              {item === locale && <span className="text-primary text-xs">✓</span>}
+            </button>
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 };
 
@@ -214,6 +265,7 @@ export const MarketingNav = () => {
         </nav>
 
         <div className="hidden items-center gap-x-2 lg:flex">
+          <LanguageSwitcher />
           <ThemeToggle />
           <Button asChild shape="pill" variant="ghost">
             <Link href="/signin">{t("logIn")}</Link>
@@ -224,6 +276,7 @@ export const MarketingNav = () => {
         </div>
 
         <div className="flex items-center gap-x-1 lg:hidden">
+          <LanguageSwitcher compact />
           <ThemeToggle />
           <button
             aria-expanded={open}

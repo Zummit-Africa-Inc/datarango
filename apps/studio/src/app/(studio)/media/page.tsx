@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { Download, FileText, Image as ImageIcon, Trash2, Video } from "lucide-react";
+import { useState } from "react";
 
-import { Button, PageLayout, Skeleton } from "@datarango/ui";
-
-import { MediaLimits } from "@/components/media-limits";
-import { MediaStatusBadge } from "@/components/media-status-badge";
+import { Button, DataTable, Maybe, PageLayout, Skeleton, TabList } from "@datarango/ui";
 import { MediaUploadDialog } from "@/components/media-upload-dialog";
+import { createMediaColumns } from "@/config/columns/media-library";
+import { MediaStatusBadge } from "@/components/media-status-badge";
+import { MediaPreview } from "@/components/media-preview";
+import { MediaLimits } from "@/components/media-limits";
 import {
   formatBytes,
   requestDownloadUrl,
@@ -29,6 +30,8 @@ const FILTERS: { label: string; value: MediaKind | "all" }[] = [
 const KIND_ICON = { video: Video, image: ImageIcon, file: FileText } as const;
 
 export default function MediaPage() {
+  const [deleting, setDeleting] = useState<Maybe<MediaAsset>>(null);
+  const [viewing, setViewing] = useState<Maybe<MediaAsset>>(null);
   const [kind, setKind] = useState<MediaKind | "all">("all");
   const [page, setPage] = useState(1);
 
@@ -47,6 +50,16 @@ export default function MediaPage() {
     setPage(1);
   };
 
+  const handleDownload = (media: MediaAsset) => {};
+
+  const handleDelete = (media: MediaAsset) => {};
+
+  const columns = createMediaColumns({
+    onDelete: handleDelete,
+    onDownload: handleDownload,
+    onView: setViewing,
+  });
+
   return (
     <PageLayout
       title="Media library"
@@ -54,19 +67,11 @@ export default function MediaPage() {
       actions={[<MediaUploadDialog key="upload" />]}
     >
       <MediaLimits />
-      <div className="flex flex-wrap items-center gap-2">
-        {FILTERS.map((filter) => (
-          <Button
-            key={filter.value}
-            size="sm"
-            variant={kind === filter.value ? "default" : "outline"}
-            onClick={() => changeFilter(filter.value)}
-          >
-            {filter.label}
-          </Button>
-        ))}
-      </div>
-
+      <TabList
+        activeTab={kind}
+        onTabChange={(kind) => changeFilter(kind as MediaKind)}
+        tabs={FILTERS}
+      />
       {isLoading ? (
         <Skeleton skeleton="table" rows={5} columns={4} />
       ) : assets.length === 0 ? (
@@ -81,43 +86,16 @@ export default function MediaPage() {
           </p>
         </div>
       ) : (
-        <div className="border-hairline bg-card overflow-hidden rounded-xs border">
-          <div className="border-hairline text-muted-foreground grid grid-cols-[1fr_auto_auto_auto] gap-4 border-b px-4 py-2 text-xs font-medium uppercase">
-            <span>File</span>
-            <span>Used by</span>
-            <span>Status</span>
-            <span className="text-right">Actions</span>
-          </div>
-          {assets.map((asset) => (
-            <AssetRow key={asset.id} asset={asset} />
-          ))}
-        </div>
+        <DataTable
+          columns={columns}
+          data={assets}
+          onPageChange={setPage}
+          total={total}
+          pageSize={PAGE_SIZE}
+        />
       )}
-
-      {lastPage > 1 && (
-        <div className="flex items-center justify-between">
-          <p className="text-muted-foreground text-sm">
-            Page {page} of {lastPage} · {total} item{total === 1 ? "" : "s"}
-          </p>
-          <div className="flex gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={page <= 1}
-              onClick={() => setPage((p) => p - 1)}
-            >
-              Previous
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={page >= lastPage}
-              onClick={() => setPage((p) => p + 1)}
-            >
-              Next
-            </Button>
-          </div>
-        </div>
+      {viewing && (
+        <MediaPreview asset={viewing} onOpenChange={() => setViewing(null)} open={!!viewing} />
       )}
     </PageLayout>
   );

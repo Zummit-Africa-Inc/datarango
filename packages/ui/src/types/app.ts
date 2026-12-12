@@ -1,3 +1,5 @@
+import { LucideIcon } from "lucide-react";
+
 export interface HttpResponse<T> {
   data: T;
   message: string;
@@ -37,3 +39,11 @@ export type StatusVariant =
 export type Maybe<T> = T | null | undefined;
 
 export type MaybePromie<T> = T | Promise<T>;
+
+export type Option = {
+  label: string;
+  value: string;
+  description?: string;
+  disabled?: boolean;
+  icon?: LucideIcon;
+};

@@ -124,16 +124,26 @@ export default function BillingPage() {
               ]}
             />
 
-            <TabPanel selected={tab} value="overview" className="mt-5 space-y-4" animated={false}>
+            <TabPanel
+              selected={tab}
+              value="overview"
+              innerClassName="mt-5 space-y-4"
+              animated={false}
+            >
               <Summary subscription={subscription} seats={seats} invoices={invoices} />
               {seats && <SeatControl canManage={canManage} seats={seats} />}
             </TabPanel>
 
-            <TabPanel selected={tab} value="invoices" className="mt-5 space-y-4" animated={false}>
+            <TabPanel
+              selected={tab}
+              value="invoices"
+              innerClassName="mt-5 space-y-4"
+              animated={false}
+            >
               <InvoiceList canManage={canManage} invoices={invoices} />
             </TabPanel>
 
-            <TabPanel selected={tab} value="plan" className="mt-5 space-y-4" animated={false}>
+            <TabPanel selected={tab} value="plan" innerClassName="mt-5 space-y-4" animated={false}>
               <PlanDetails subscription={subscription} />
               <PaymentMethods />
               {canManage && !subscription.cancelAtPeriodEnd && <CancelCard />}
