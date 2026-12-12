@@ -30,7 +30,10 @@ export const TabList = ({
   return (
     <div
       role="tablist"
-      className={cn("bg-muted inline-flex items-center gap-x-1 rounded-full p-1", tabListClassName)}
+      className={cn(
+        "bg-muted inline-flex w-fit items-center gap-x-1 rounded-full p-1",
+        tabListClassName,
+      )}
     >
       {tabs.map((tab) => (
         <button

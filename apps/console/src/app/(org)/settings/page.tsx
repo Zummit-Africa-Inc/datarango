@@ -137,28 +137,38 @@ export default function SettingsPage() {
             tabs={TAB_VALUES.map((value) => ({ value, label: t(`tabs.${value}`) }))}
             tabListClassName="flex-wrap"
           />
-          <TabPanel selected={tab} value="general" className="mt-5 space-y-4" animated={false}>
+          <TabPanel selected={tab} value="general" innerClassName="mt-5 space-y-4" animated={false}>
             <GeneralTab orgId={activeOrgId} settings={settings} />
           </TabPanel>
-          <TabPanel selected={tab} value="branding" className="mt-5 space-y-4" animated={false}>
+          <TabPanel
+            selected={tab}
+            value="branding"
+            innerClassName="mt-5 space-y-4"
+            animated={false}
+          >
             <BrandingTab orgId={activeOrgId} settings={settings} />
           </TabPanel>
-          <TabPanel selected={tab} value="security" className="mt-5 space-y-4" animated={false}>
+          <TabPanel
+            selected={tab}
+            value="security"
+            innerClassName="mt-5 space-y-4"
+            animated={false}
+          >
             <SecurityTab orgId={activeOrgId} settings={settings} />
             <DomainsAndSso orgId={activeOrgId} roles={(roles ?? []).map((r) => r.name)} />
           </TabPanel>
           <TabPanel
             selected={tab}
             value="notifications"
-            className="mt-5 space-y-4"
+            innerClassName="mt-5 space-y-4"
             animated={false}
           >
             <NotificationsTab orgId={activeOrgId} settings={settings} />
           </TabPanel>
-          <TabPanel selected={tab} value="policy" className="mt-5 space-y-4" animated={false}>
+          <TabPanel selected={tab} value="policy" innerClassName="mt-5 space-y-4" animated={false}>
             <PolicyTab orgId={activeOrgId} settings={settings} />
           </TabPanel>
-          <TabPanel selected={tab} value="courses" className="mt-5 space-y-4" animated={false}>
+          <TabPanel selected={tab} value="courses" innerClassName="mt-5 space-y-4" animated={false}>
             <CoursesTab orgId={activeOrgId} settings={settings} />
           </TabPanel>
         </div>

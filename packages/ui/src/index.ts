@@ -5,6 +5,7 @@
 export * from "./lib";
 export * from "./config/accents";
 export * from "./config/nav";
+export * from "./config/table-helpers";
 export * from "./i18n";
 export * from "./hooks";
 export * from "./types";
