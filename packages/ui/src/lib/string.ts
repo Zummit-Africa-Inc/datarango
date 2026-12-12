@@ -48,3 +48,13 @@ export function toCamelCase(str?: string) {
 export function formatInvoiceNumber(invoiceNo: number) {
   return `DR-${String(invoiceNo).padStart(6, "0")}`;
 }
+
+export function formatInitials(name?: string) {
+  if (!name?.trim()) return "--";
+
+  return name
+    .trim()
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase())
+    .join("");
+}

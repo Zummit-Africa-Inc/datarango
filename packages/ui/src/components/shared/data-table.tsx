@@ -1,10 +1,10 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { ArrowDown, ArrowUp, ArrowUpDown, SearchX } from "lucide-react";
 import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { SearchX } from "lucide-react";
-import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import {
   columnFilteringFeature,
   columnOrderingFeature,
@@ -30,6 +30,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { EmptyState } from "./empty-state";
 import { Pagination } from "./pagination";
 import { cn } from "../../lib/utils";
+import {
+  DataTableHelper,
+  type DataTableBulkAction,
+  type DataTableFilter,
+  type DataTableSort,
+  type DataTableToolbar,
+} from "./data-table-helpers";
 
 /**
  * The feature set this table registers (v9 requires explicit registration). Exported
@@ -121,6 +128,25 @@ interface Props<TData extends RowData> {
     description?: string;
     action?: ReactNode;
   };
+  toolbar?: DataTableToolbar;
+  bulkActions?: DataTableBulkAction<TData>[];
+  filters?: DataTableFilter[];
+  defaultFilters?: ColumnFiltersState;
+  filterValues?: ColumnFiltersState;
+  toolbarExtra?: ReactNode;
+  onSearch?: (query: string) => void;
+  onExport?: (selectedRows: TData[]) => void;
+  exporting?: boolean;
+  onImport?: () => void;
+  onFilter?: (filters: ColumnFiltersState) => void;
+  filtersActive?: boolean;
+  onClearFilters?: () => void;
+  sortable?: boolean;
+  defaultSort?: DataTableSort;
+  sort?: DataTableSort | null;
+  onSortChange?: (sort: DataTableSort | null) => void;
+  title?: string;
+  onSelectionChange?: (selectedRows: TData[]) => void;
 }
 
 export const DataTable = <TData extends RowData>({
@@ -136,15 +162,42 @@ export const DataTable = <TData extends RowData>({
   rowSelection: externalRowSelection,
   onRowClick,
   empty,
+  toolbar,
+  bulkActions,
+  filters,
+  defaultFilters,
+  filterValues,
+  toolbarExtra,
+  onSearch,
+  onExport,
+  exporting,
+  onImport,
+  onFilter,
+  filtersActive,
+  onClearFilters,
+  sortable,
+  defaultSort,
+  sort,
+  onSortChange,
+  title,
+  onSelectionChange,
 }: Props<TData>) => {
   const t = useTranslations("common");
   // An explicit prop beats whatever `createColumns` attached, so a page can override
   // the factory's default for one table without rebuilding its columns.
   const handleRowClick = onRowClick ?? (columns as Partial<ColumnsWithRowClick<TData>>).onRowClick;
 
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [internalFilters, setInternalFilters] = useState<ColumnFiltersState>(defaultFilters ?? []);
+  const columnFilters = filterValues ?? internalFilters;
+  const setColumnFilters = (next: ColumnFiltersState) => {
+    if (filterValues === undefined) setInternalFilters(next);
+  };
   const [columnOrder, setColumnOrder] = useState<ColumnOrderState>([]);
-  const [sorting, setSorting] = useState<SortingState>([]);
+  const [internalSorting, setInternalSorting] = useState<SortingState>(
+    defaultSort ? [defaultSort] : [],
+  );
+  const controlledSort = sort !== undefined;
+  const sorting = controlledSort ? (sort ? [sort] : []) : internalSorting;
   const [internalRowSelection, setInternalRowSelection] = useState<RowSelectionState>({});
 
   const rowSelection = externalRowSelection ?? internalRowSelection;
@@ -160,15 +213,77 @@ export const DataTable = <TData extends RowData>({
     features: dataTableFeatures,
     columns,
     data,
-    state: { columnFilters, columnOrder, rowSelection, sorting },
-    onColumnFiltersChange: setColumnFilters,
+    state: { columnOrder, rowSelection, sorting },
     onColumnOrderChange: setColumnOrder,
-    onSortingChange: setSorting,
+    onSortingChange: (updater) => {
+      const next = typeof updater === "function" ? updater(sorting) : updater;
+      if (!controlledSort) setInternalSorting(next);
+      onSortChange?.(next[0] ? { id: next[0].id, desc: next[0].desc } : null);
+    },
     onRowSelectionChange: handleRowSelectionChange,
+    enableSorting: !!sortable || !!onSortChange,
+    manualSorting: !!onSortChange,
+    enableMultiSort: false,
+    enableSortingRemoval: !controlledSort,
+    sortDescFirst: false,
   });
+
+  const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
+
+  useEffect(() => {
+    onSelectionChange?.(selectedRows);
+  }, [rowSelection, onSelectionChange]);
+
+  const setFilterValues = (next: ColumnFiltersState) => {
+    setColumnFilters(next);
+    onFilter?.(next);
+  };
+
+  const sortOptions =
+    sortable || onSortChange
+      ? table
+          .getAllLeafColumns()
+          .filter((column) => column.getCanSort())
+          .flatMap((column) => [
+            { value: `${column.id}:asc`, label: `${column.id} (ascending)` },
+            { value: `${column.id}:desc`, label: `${column.id} (descending)` },
+          ])
+      : undefined;
+
+  const hasToolbar = !!(
+    title ||
+    toolbar?.search ||
+    toolbar?.filter ||
+    toolbar?.export ||
+    toolbar?.import ||
+    toolbarExtra ||
+    (selectedRows.length > 0 && bulkActions?.length)
+  );
 
   return (
     <div className="w-full rounded-lg border">
+      {hasToolbar && (
+        <DataTableHelper
+          bulkActions={bulkActions}
+          selectedRows={selectedRows}
+          dataEmpty={data.length === 0}
+          isExporting={exporting}
+          filters={filters}
+          filterValues={columnFilters}
+          onFilterChange={setFilterValues}
+          onFiltersClear={onClearFilters}
+          onExport={onExport}
+          onImport={onImport}
+          onSearch={onSearch}
+          toolbar={toolbar}
+          toolbarExtra={toolbarExtra}
+          title={title}
+          sort={sorting[0] ? { id: sorting[0].id, desc: sorting[0].desc } : null}
+          sortOptions={sortOptions}
+          onSortChange={onSortChange}
+          filtersActive={filtersActive}
+        />
+      )}
       <Table>
         <TableHeader className="bg-muted rounded-t-lg">
           {table.getHeaderGroups().map((headerGroup) => (
@@ -178,7 +293,24 @@ export const DataTable = <TData extends RowData>({
                   key={header.id}
                   className="text-primary text-sm font-medium first:rounded-tl-lg last:rounded-tr-lg"
                 >
-                  {header.isPlaceholder ? null : <table.FlexRender header={header} />}
+                  {header.isPlaceholder ? null : header.column.getCanSort?.() ? (
+                    <button
+                      type="button"
+                      className="flex items-center gap-1"
+                      onClick={header.column.getToggleSortingHandler?.()}
+                    >
+                      <table.FlexRender header={header} />
+                      {header.column.getIsSorted?.() === "asc" ? (
+                        <ArrowUp className="size-3" />
+                      ) : header.column.getIsSorted?.() === "desc" ? (
+                        <ArrowDown className="size-3" />
+                      ) : (
+                        <ArrowUpDown className="size-3 opacity-40" />
+                      )}
+                    </button>
+                  ) : (
+                    <table.FlexRender header={header} />
+                  )}
                 </TableHead>
               ))}
             </TableRow>

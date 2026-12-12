@@ -370,7 +370,17 @@
     "empty": "Empty",
     "select": "Select…",
     "selectValues": "Select values…",
-    "search": "Search…"
+    "search": "Search…",
+    "min": "Min.",
+    "minimum": "Minimum",
+    "max": "Max.",
+    "maximum": "Maximum",
+    "from": "From",
+    "to": "To",
+    "clearFilters": "Clear Filters",
+    "import": "Import",
+    "export": "Export",
+    "sort": "Sort"
   },
   "input": {
     "hidePassword": "Hide password",

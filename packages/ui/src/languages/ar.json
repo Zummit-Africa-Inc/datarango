@@ -370,7 +370,17 @@
     "empty": "فارغ",
     "select": "اختر…",
     "selectValues": "اختر القيم…",
-    "search": "بحث…"
+    "search": "بحث…",
+    "min": "دقيقة",
+    "minimum": "الحد الأدنى",
+    "max": "الأعلى",
+    "maximum": "الحد الأقصى",
+    "from": "من",
+    "to": "ل",
+    "clearFilters": "مسح عوامل التصفية",
+    "import": "يستورد",
+    "export": "يصدّر",
+    "sort": "الترتيب"
   },
   "input": {
     "hidePassword": "إخفاء كلمة المرور",
