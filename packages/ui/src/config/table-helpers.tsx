@@ -61,7 +61,7 @@ export const RowActions = <T extends object>({
     <div className="flex justify-end">
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="ghost" size="icon-sm" aria-label="Row actions">
+          <Button variant="ghost" size="icon-sm">
             <MoreVertical className="size-4" />
           </Button>
         </PopoverTrigger>
@@ -121,14 +121,12 @@ export function createColumns<T extends object>({
             table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && undefined)
           }
           onCheckedChange={(checked: boolean) => table.toggleAllPageRowsSelected(checked)}
-          aria-label="Select all rows"
         />
       ),
       cell: ({ row }) => (
         <Checkbox
           checked={row.getIsSelected()}
           onCheckedChange={(checked: boolean) => row.toggleSelected(checked)}
-          aria-label="Select row"
         />
       ),
     });
@@ -215,10 +213,10 @@ export const PercentageCell = ({ value, decimals = 1 }: { value: number; decimal
 
 export const ImageCell = ({ alt, name, src }: { alt?: string; name?: string; src?: string }) => {
   return (
-    <AvatarImage className={cn("size-10")}>
+    <Avatar className={cn("size-10")}>
       <AvatarImage alt={alt} src={src} />
       <AvatarFallback className={cn("text-sm font-bold")}>{formatInitials(name)}</AvatarFallback>
-    </AvatarImage>
+    </Avatar>
   );
 };
 

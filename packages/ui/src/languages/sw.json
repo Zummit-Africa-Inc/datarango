@@ -370,7 +370,16 @@
     "empty": "Tupu",
     "select": "Chagua…",
     "selectValues": "Chagua thamani…",
-    "search": "Tafuta…"
+    "search": "Tafuta…",
+    "min": "Dakika",
+    "minimum": "Kiwango cha chini",
+    "max": "Kiwango cha juu",
+    "maximum": "Kiwango cha juu",
+    "from": "Kutoka",
+    "to": "Kwa",
+    "clearFilters": "Ondoa Vichujio",
+    "import": "Ingiza",
+    "export": "Hamisha"
   },
   "input": {
     "hidePassword": "Ficha nenosiri",

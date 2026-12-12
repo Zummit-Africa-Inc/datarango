@@ -370,7 +370,16 @@
     "empty": "Vide",
     "select": "Sélectionner…",
     "selectValues": "Sélectionner des valeurs…",
-    "search": "Rechercher…"
+    "search": "Rechercher…",
+    "min": "Min.",
+    "minimum": "Minimum",
+    "max": "Max.",
+    "maximum": "Maximum",
+    "from": "Depuis",
+    "to": "À",
+    "clearFilters": "Effacer les filtres",
+    "import": "Exporter",
+    "export": "Importer"
   },
   "input": {
     "hidePassword": "Masquer le mot de passe",

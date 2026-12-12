@@ -4,6 +4,7 @@ import { ChangeEvent, ReactNode, useEffect, useState } from "react";
 import type { ColumnFiltersState } from "@tanstack/react-table";
 import { Download, Loader2, Upload, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useDebouncedCallback } from "../../hooks";
 import { DatePicker } from "./date-picker";
@@ -144,6 +145,7 @@ export const DataTableHelper = <TData,>({
 }: DataTableHelperProps<TData>) => {
   const [internalQuery, setInternalQuery] = useState("");
   const query = controlledQuery ?? internalQuery;
+  const t = useTranslations("common");
 
   const exportItem = resolveToolbarItem(toolbar?.export);
   const filterItem = resolveToolbarItem(toolbar?.filter);
@@ -189,7 +191,7 @@ export const DataTableHelper = <TData,>({
     onFilterChange(next);
   };
 
-  const clearFilter = (key: string) =>
+  const _clearFilter = (key: string) =>
     onFilterChange(filterValues.filter((filter) => filter.id !== key));
 
   const setFilterValue = (key: string, value: unknown) => {
@@ -219,7 +221,7 @@ export const DataTableHelper = <TData,>({
               onValueChange={(value) => setChoiceValue(filter.key, value, "select")}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder={filter.placeholder ?? "Select"} />
+                <SelectValue placeholder={filter.placeholder ?? t("select")} />
               </SelectTrigger>
               <SelectContent>
                 {filter.options.map((option) => (
@@ -249,7 +251,7 @@ export const DataTableHelper = <TData,>({
               value={
                 typeof getValue(filter.key) === "string" ? (getValue(filter.key) as string) : ""
               }
-              placeholder={filter.placeholder ?? "Search"}
+              placeholder={filter.placeholder ?? t("search")}
               onChange={(event) =>
                 setFilterValue(
                   filter.key,
@@ -267,7 +269,7 @@ export const DataTableHelper = <TData,>({
                     type="number"
                     inputMode="decimal"
                     value={value.min ?? ""}
-                    placeholder={filter.placeholderMin ?? "Min"}
+                    placeholder={filter.placeholderMin ?? t("min")}
                     onChange={(event) =>
                       setFilterValue(
                         filter.key,
@@ -281,7 +283,7 @@ export const DataTableHelper = <TData,>({
                     type="number"
                     inputMode="decimal"
                     value={value.max ?? ""}
-                    placeholder={filter.placeholderMax ?? "Max"}
+                    placeholder={filter.placeholderMax ?? t("max")}
                     onChange={(event) =>
                       setFilterValue(
                         filter.key,
@@ -313,7 +315,7 @@ export const DataTableHelper = <TData,>({
                       )
                     }
                     selected={value.from}
-                    placeholder={filter.placeholderFrom ?? "From"}
+                    placeholder={filter.placeholderFrom ?? t("from")}
                   />
                   <DatePicker
                     onSelect={(to) =>
@@ -323,7 +325,7 @@ export const DataTableHelper = <TData,>({
                       )
                     }
                     selected={value.to}
-                    placeholder={filter.placeholderTo ?? "To"}
+                    placeholder={filter.placeholderTo ?? t("to")}
                   />
                 </div>
               );
@@ -370,7 +372,7 @@ export const DataTableHelper = <TData,>({
           {filterFields}
           {activeFilterCount > 0 && (
             <Button variant="ghost" className="mt-3 w-full" onClick={() => onFilterChange([])}>
-              Clear filters
+              {t("clearFilters")}
             </Button>
           )}
         </PopoverContent>
@@ -383,7 +385,7 @@ export const DataTableHelper = <TData,>({
       <Input
         type="search"
         className={cn("max-w-72", searchItem.className)}
-        placeholder={searchItem.placeholder ?? "Search"}
+        placeholder={searchItem.placeholder ?? t("search")}
         value={query}
         onChange={handleQueryChange}
       />
@@ -407,7 +409,7 @@ export const DataTableHelper = <TData,>({
     (importItem.component ?? (
       <Button variant="outline" onClick={onImport}>
         <Download className="size-3" />
-        {importItem.label ?? "Import"}
+        {importItem.label ?? t("import")}
       </Button>
     ));
 
@@ -420,14 +422,14 @@ export const DataTableHelper = <TData,>({
         disabled={dataEmpty || isExporting}
       >
         {isExporting ? <Loader2 className="size-3 animate-spin" /> : <Upload className="size-3" />}
-        {exportItem.label ?? "Export"}
+        {exportItem.label ?? t("export")}
       </Button>
     ));
 
   const clearButton = anyFilterActive && (
     <Button variant="ghost" size="sm" onClick={clearAll}>
       <X className="size-3" />
-      Clear filters
+      {t("clearFilters")}
     </Button>
   );
 
