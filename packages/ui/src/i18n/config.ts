@@ -36,7 +36,7 @@ export const LOCALE_LABEL: Record<Locale, string> = {
   es: "Español",
   sw: "Kiswahili",
   ar: "العربية",
-  de: "Deutsch"
+  de: "Deutsch",
 };
 
 const RTL: readonly Locale[] = ["ar"];
