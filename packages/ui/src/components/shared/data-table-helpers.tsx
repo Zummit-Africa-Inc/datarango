@@ -360,7 +360,7 @@ export const DataTableHelper = <TData,>({
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="outline" className="gap-2">
-            Filter
+            {t("filters")}
             {activeFilterCount > 0 && (
               <span className="bg-primary text-primary-foreground rounded-full px-1.5 text-xs">
                 {activeFilterCount}

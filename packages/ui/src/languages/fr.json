@@ -1,4 +1,18 @@
 {
+  "studio": {
+    "media": {
+      "title": "Médiathèque",
+      "subtitle": "Tous vos contenus importés. Vous pouvez les ajouter à n'importe quel cours depuis l'outil de création de cours : les fichiers vidéo et audio deviennent des éléments, les autres fichiers deviennent des pièces jointes.",
+      "emptyTitle": "Aucun contenu importé pour le moment",
+      "emptyFiltered": "Aucun contenu de type « {kind} » importé",
+      "emptyAll": "Importez une vidéo ici, ou directement dans une leçon via l'outil de création de cours ; dans les deux cas, elle sera ajoutée à cette médiathèque.",
+      "emptyFilteredHint": "Essayez un autre filtre.",
+      "filterAll": "Tout",
+      "filterVideo": "Vidéo",
+      "filterImages": "Images",
+      "filterFiles": "Fichiers"
+    }
+  },
   "shell": {
     "search": "Rechercher",
     "searchPlaceholder": "Rechercher…",
@@ -380,7 +394,8 @@
     "clearFilters": "Effacer les filtres",
     "import": "Exporter",
     "export": "Importer",
-    "sort": "Tri"
+    "sort": "Tri",
+    "filters": "Filtres"
   },
   "input": {
     "hidePassword": "Masquer le mot de passe",

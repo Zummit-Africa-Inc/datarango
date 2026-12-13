@@ -1,4 +1,18 @@
 {
+  "studio": {
+    "media": {
+      "title": "Biblioteca de contenido",
+      "subtitle": "Todo lo que has subido. Puedes añadirlo a cualquier curso desde el creador de cursos: los vídeos y audios se convierten en elementos, y los archivos, en adjuntos.",
+      "emptyTitle": "Aún no has subido nada",
+      "emptyFiltered": "No hay elementos de tipo «{kind}»",
+      "emptyAll": "Sube un vídeo aquí, o directamente a una lección desde el creador de cursos; en ambos casos, el archivo aparecerá en esta biblioteca.",
+      "emptyFilteredHint": "Prueba con otro filtro.",
+      "filterAll": "Todo",
+      "filterVideo": "Vídeo",
+      "filterImages": "Imágenes",
+      "filterFiles": "Archivos"
+    }
+  },
   "shell": {
     "search": "Buscar",
     "searchPlaceholder": "Buscar…",
@@ -380,7 +394,8 @@
     "clearFilters": "Borrar filtros",
     "import": "Importar",
     "export": "Exportar",
-    "sort": "Orden"
+    "sort": "Orden",
+    "filters": "Filtros"
   },
   "input": {
     "hidePassword": "Ocultar contraseña",

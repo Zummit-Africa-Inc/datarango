@@ -1,4 +1,18 @@
 {
+  "studio": {
+    "media": {
+      "title": "Maktaba ya midia",
+      "subtitle": "Kila kitu ulichopakia. Kiweke kwenye kozi yoyote kupitia zana ya kuunda kozi: video na sauti huwa vipengele, na faili huwa viambatisho.",
+      "emptyTitle": "Hakuna kilichopakiwa bado",
+      "emptyFiltered": "Hakuna {kind} zilizopakiwa",
+      "emptyAll": "Pakia video hapa, au moja kwa moja kwenye somo kupitia zana ya kuunda kozi — kwa vyovyote vile, itahifadhiwa katika maktaba hii.",
+      "emptyFilteredHint": "Jaribu kichujio kingine.",
+      "filterAll": "Zote",
+      "filterVideo": "Video",
+      "filterImages": "Picha",
+      "filterFiles": "Faili"
+    }
+  },
   "shell": {
     "search": "Tafuta",
     "searchPlaceholder": "Tafuta…",
@@ -380,7 +394,8 @@
     "clearFilters": "Ondoa Vichujio",
     "import": "Ingiza",
     "export": "Hamisha",
-    "sort": "Panga"
+    "sort": "Panga",
+    "filters": "Vichujio"
   },
   "input": {
     "hidePassword": "Ficha nenosiri",

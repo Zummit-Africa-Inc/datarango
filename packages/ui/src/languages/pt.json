@@ -1,4 +1,18 @@
 {
+  "studio": {
+    "media": {
+      "title": "Biblioteca de multimédia",
+      "subtitle": "Tudo o que carregou. Adicione a qualquer curso a partir do construtor de cursos: o vídeo e o áudio tornam-se itens, os ficheiros tornam-se anexos.",
+      "emptyTitle": "Ainda não carregou nada",
+      "emptyFiltered": "Sem carregamentos de {kind}",
+      "emptyAll": "Carregue um vídeo aqui, ou diretamente numa lição a partir do construtor de cursos — em qualquer dos casos, o ficheiro ficará disponível nesta biblioteca.",
+      "emptyFilteredHint": "Experimente um filtro diferente.",
+      "filterAll": "Todos",
+      "filterVideo": "Vídeo",
+      "filterImages": "Imagens",
+      "filterFiles": "Ficheiros"
+    }
+  },
   "shell": {
     "search": "Pesquisar",
     "searchPlaceholder": "Pesquisar…",
@@ -380,7 +394,8 @@
     "clearFilters": "Limpar filtros",
     "import": "Importação",
     "export": "Exportar",
-    "sort": "Ordenar"
+    "sort": "Ordenar",
+    "filters": "Filtros"
   },
   "input": {
     "hidePassword": "Ocultar palavra-passe",

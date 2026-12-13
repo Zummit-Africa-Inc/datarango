@@ -12,7 +12,7 @@ import type { useTranslations } from "next-intl";
 export type UseTranslations = ReturnType<typeof useTranslations>;
 
 /** Every language with a dictionary in `languages/`, offered or not. */
-export const LOCALES = ["en", "fr", "pt", "es", "sw", "ar"] as const;
+export const LOCALES = ["en", "fr", "pt", "es", "sw", "ar", "de"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
@@ -21,7 +21,7 @@ export type Locale = (typeof LOCALES)[number];
  * dictionary and still wait here for review: Arabic is translated but held
  * back until a native speaker has checked it. Add it to enable it.
  */
-export const ENABLED_LOCALES: readonly Locale[] = ["en", "fr", "pt", "es", "sw", "ar"];
+export const ENABLED_LOCALES: readonly Locale[] = ["en", "fr", "pt", "es", "sw", "ar", "de"];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
@@ -36,6 +36,7 @@ export const LOCALE_LABEL: Record<Locale, string> = {
   es: "Español",
   sw: "Kiswahili",
   ar: "العربية",
+  de: "Deutsch",
 };
 
 const RTL: readonly Locale[] = ["ar"];
