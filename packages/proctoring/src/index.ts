@@ -1,19 +1,13 @@
 /**
- * @datarango/realtime — the notifications channel: inbox client, bell + panel,
- * and arrival toasts.
+ * @datarango/proctoring — learner-side proctoring UI and browser device controls.
  *
- * Transport is the gateway WebSocket, with polling behind it as a
- * reconciliation heartbeat rather than the driver. The inbox row stays the
- * source of truth, so the socket is a latency improvement and never a
- * correctness dependency: if it never connects, everything still arrives — just
- * later. Swapping it in changed nothing above these hooks, exactly as the
- * polling-era note here predicted.
- *
- * The notebook kernel channel is deliberately NOT here — it lives in
- * @datarango/notebook.
+ * This package currently provides local preflight and session monitoring.
+ * Browser media APIs are only requested after learner interaction; server
+ * transport and persistence are intentionally left for a later integration.
  */
 export * from "./types";
 export * from "./hooks";
+export * from "./components/proctoring-learner-flow";
 export * from "./components/shared";
 export * from "./components/motion";
 export * from "./providers";

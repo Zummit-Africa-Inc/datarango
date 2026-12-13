@@ -380,7 +380,8 @@
     "clearFilters": "Clear Filters",
     "import": "Import",
     "export": "Export",
-    "sort": "Sort"
+    "sort": "Sort",
+    "filters": "Filters"
   },
   "input": {
     "hidePassword": "Hide password",
@@ -1078,6 +1079,89 @@
       "on": "This device gets push notifications. Other devices are set separately.",
       "enableFailed": "Push couldn't be turned on in this browser.",
       "disableFailed": "Push couldn't be turned off. Try again."
+    }
+  },
+  "proctoring": {
+    "optional": "Optional",
+    "permissionStatus": {
+      "granted": "Ready",
+      "denied": "Permission denied",
+      "prompt": "Not checked",
+      "unavailable": "Unavailable"
+    },
+    "devices": {
+      "camera": "Camera",
+      "microphone": "Microphone",
+      "screen": "Screen share"
+    },
+    "errors": {
+      "unsupported": "This browser does not support a required media feature.",
+      "insecureContext": "Camera, microphone and screen sharing need a secure connection (HTTPS).",
+      "permissionDenied": "Permission was not granted. Check this site's browser permissions and try again.",
+      "deviceNotFound": "A required camera or microphone could not be found.",
+      "requestFailed": "The device check could not be completed. Check your devices and try again.",
+      "fullscreenUnsupported": "This browser cannot enter fullscreen mode, which this exam requires.",
+      "fullscreenFailed": "Fullscreen could not be started. Use the button below to try again.",
+      "fullscreenExitFailed": "The session ended, but the browser could not leave fullscreen mode."
+    },
+    "videoPreview": "Camera preview",
+    "cameraPaused": "Camera is paused",
+    "status": {
+      "active": "Proctoring active",
+      "attentionNeeded": "Attention needed",
+      "cameraOn": "Camera on",
+      "cameraOff": "Camera off",
+      "cameraOptional": "Camera optional",
+      "microphoneOn": "Microphone on",
+      "microphoneOff": "Microphone off",
+      "microphoneOptional": "Microphone optional",
+      "fullscreen": "Fullscreen",
+      "windowed": "Windowed"
+    },
+    "preflight": {
+      "badge": "Before you begin",
+      "title": "Get ready for your exam",
+      "description": "Check the requirements for {examTitle}. Your browser will ask before it can access your devices.",
+      "requirementsTitle": "Device and browser check",
+      "shareScreen": "Choose a screen to share",
+      "sharingScreen": "Choose a screen…",
+      "checking": "Checking devices…",
+      "checkDevices": "Allow required devices",
+      "fullscreenNotice": "The exam will enter fullscreen when you start. You can leave at any time, but the session will show a warning.",
+      "starting": "Starting…",
+      "start": "Start exam",
+      "cameraOptional": "A camera is not required for this exam.",
+      "privacyTitle": "Your control and privacy",
+      "privacyDescription": "Camera, microphone and screen access are requested by your browser and are visible while in use. You can stop the session at any time.",
+      "browserLimit": "A browser page cannot reliably see other open apps or devices connected to your computer."
+    },
+    "session": {
+      "eyebrow": "Proctored exam",
+      "end": "End session",
+      "tabHidden": "This exam tab is not visible. Return to it to continue.",
+      "windowBlurred": "This browser window is no longer focused. Return to the exam window.",
+      "fullscreenExited": "Fullscreen was exited. Return to fullscreen to continue.",
+      "cameraDisabled": "Your required camera is off. Turn it back on to continue.",
+      "microphoneDisabled": "Your required microphone is off. Turn it back on to continue.",
+      "screenShareStopped": "Screen sharing stopped. Share your screen again to continue.",
+      "returnToFullscreen": "Return to fullscreen",
+      "examArea": "Exam content",
+      "examPlaceholder": "Your exam content will appear here.",
+      "screenSharing": "Screen sharing is active",
+      "stopScreenShare": "Stop sharing",
+      "pauseCamera": "Pause camera",
+      "resumeCamera": "Resume camera",
+      "retryCamera": "Reconnect camera",
+      "muteMicrophone": "Mute microphone",
+      "unmuteMicrophone": "Unmute microphone",
+      "retryMicrophone": "Reconnect microphone",
+      "browserOnly": "This frontend does not yet send media or session data to a server."
+    },
+    "ended": {
+      "badge": "Session ended",
+      "title": "Your proctoring session has ended",
+      "description": "Your camera and microphone have been stopped.",
+      "restart": "Return to device check"
     }
   },
   "legal": {

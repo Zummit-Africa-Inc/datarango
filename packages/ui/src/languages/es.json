@@ -380,7 +380,8 @@
     "clearFilters": "Borrar filtros",
     "import": "Importar",
     "export": "Exportar",
-    "sort": "Orden"
+    "sort": "Orden",
+    "filters": "Filtros"
   },
   "input": {
     "hidePassword": "Ocultar contraseña",

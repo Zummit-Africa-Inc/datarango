@@ -1,4 +1,7 @@
-/**
- * Live proctoring on quizzes that require proctoring
- */
-export function useAiProctoring() {}
+export function useAiProctoring() {
+  return {
+    status: "unconfigured" as const,
+    isAnalyzing: false,
+    limitation: "aiProviderRequired" as const,
+  };
+}

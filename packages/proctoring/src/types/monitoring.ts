@@ -19,6 +19,14 @@ export type ScreenEventType =
   | "screen_share_started"
   | "screen_share_stopped";
 
+export type ProctoringClientEventType = ScreenEventType | "session_started" | "session_ended";
+
+export interface ProctoringClientEvent {
+  id: number;
+  type: ProctoringClientEventType;
+  timestamp: number;
+}
+
 export interface CameraMonitorState {
   status: "inactive" | "requesting" | "active" | "error";
   stream: MediaStream | null;

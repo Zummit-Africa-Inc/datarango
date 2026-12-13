@@ -380,7 +380,8 @@
     "clearFilters": "Ondoa Vichujio",
     "import": "Ingiza",
     "export": "Hamisha",
-    "sort": "Panga"
+    "sort": "Panga",
+    "filters": "Vichujio"
   },
   "input": {
     "hidePassword": "Ficha nenosiri",
