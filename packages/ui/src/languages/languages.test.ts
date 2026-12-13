@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { ENABLED_LOCALES, LOCALES } from "../i18n/config";
 import ar from "./ar.json";
+import de from "./de.json";
 import en from "./en.json";
 import es from "./es.json";
 import fr from "./fr.json";
@@ -10,7 +11,7 @@ import sw from "./sw.json";
 
 type Tree = { [key: string]: string | Tree };
 
-const FILES: Record<string, Tree> = { en, fr, pt, es, sw, ar };
+const FILES: Record<string, Tree> = { en, fr, pt, es, sw, ar, de };
 
 const flatten = (tree: Tree, prefix = ""): Record<string, string> =>
   Object.fromEntries(
