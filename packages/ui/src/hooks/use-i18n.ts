@@ -1,8 +1,7 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
-import { useCallback, useTransition } from "react";
+import { useCallback, useState } from "react";
 
 import { ENABLED_LOCALES, localeDirection, writeLocaleCookie, type Locale } from "../i18n/config";
 
@@ -13,16 +12,18 @@ import { ENABLED_LOCALES, localeDirection, writeLocaleCookie, type Locale } from
  */
 export function useI18n() {
   const locale = useLocale() as Locale;
-  const router = useRouter();
-  const [switching, startTransition] = useTransition();
+  const [switching, setSwitching] = useState(false);
 
   const setLocale = useCallback(
     (next: Locale) => {
       if (next === locale) return;
+      setSwitching(true);
       writeLocaleCookie(next);
-      startTransition(() => router.refresh());
+      // Reload the document instead of refreshing only the RSC tree. A full
+      // request guarantees next-intl reads the new NEXT_LOCALE cookie in every app.
+      window.location.reload();
     },
-    [locale, router],
+    [locale],
   );
 
   return { locale, locales: ENABLED_LOCALES, setLocale, switching, dir: localeDirection(locale) };
