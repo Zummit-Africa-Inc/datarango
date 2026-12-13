@@ -1,4 +1,18 @@
 {
+  "studio": {
+    "media": {
+      "title": "Media library",
+      "subtitle": "Everything you've uploaded. Add it to any course from the course builder: video and audio become items, files become attachments.",
+      "emptyTitle": "Nothing uploaded yet",
+      "emptyFiltered": "No {kind} uploads",
+      "emptyAll": "Upload a video here, or straight onto a lesson from the course builder — either way it lands in this library.",
+      "emptyFilteredHint": "Try a different filter.",
+      "filterAll": "All",
+      "filterVideo": "Video",
+      "filterImages": "Images",
+      "filterFiles": "Files"
+    }
+  },
   "shell": {
     "search": "Search",
     "searchPlaceholder": "Search…",
