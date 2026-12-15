@@ -42,6 +42,7 @@ import {
   useRejectCourse,
   useReviewCoursePrice,
   useReviewCourseTree,
+  type ReviewCoursePrice,
   type ReviewCourseTree,
   type ReviewLesson,
   type ReviewModule,
@@ -569,10 +570,29 @@ const LessonReview = ({ lesson }: { lesson: ReviewLesson }) => {
 
 /* --------------------------------- pricing ---------------------------------- */
 
+/**
+ * The course's cash prices. The listing (`pricesJson`) is only written while
+ * the course is unpublished, and studio keeps the price itself in the wallet,
+ * so a course can be paid with an empty listing. Reading the listing alone
+ * is what showed paid courses as free here.
+ */
+const effectivePrices = (tree: ReviewCourseTree, wallet: ReviewCoursePrice | null | undefined) => {
+  const listed = parsePrices(tree.course.pricesJson) ?? [];
+  if (listed.length > 0) return listed;
+  if (wallet?.enabled && wallet.amountMinor && wallet.currency) {
+    return [{ currency: wallet.currency, amountMinor: wallet.amountMinor }];
+  }
+  return [];
+};
+
+/** Paid in cash, in tokens, or both. */
+const isPaid = (tree: ReviewCourseTree, wallet: ReviewCoursePrice | null | undefined) =>
+  effectivePrices(tree, wallet).length > 0 || (!!wallet?.enabled && wallet.tokenPrice > 0);
+
 const PricingSection = ({ tree }: { tree: ReviewCourseTree }) => {
-  const prices = parsePrices(tree.course.pricesJson);
   const { data } = useReviewCoursePrice(tree.course.id);
   const wallet = data?.price;
+  const prices = effectivePrices(tree, wallet);
 
   return (
     <div className="grid gap-6 xl:grid-cols-3">
@@ -581,7 +601,7 @@ const PricingSection = ({ tree }: { tree: ReviewCourseTree }) => {
           title="Pricing and access"
           hint="Free, or one price that learners and organizations pay in cash or tokens."
         />
-        {prices && prices.length > 0 ? (
+        {isPaid(tree, wallet) ? (
           <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
             {prices.map((p) => (
               <Setting
@@ -850,7 +870,9 @@ const Text = ({ value, empty }: { value?: string | null; empty: string }) =>
   );
 
 const PreviewCard = ({ tree }: { tree: ReviewCourseTree }) => {
-  const prices = parsePrices(tree.course.pricesJson);
+  const { data } = useReviewCoursePrice(tree.course.id);
+  const wallet = data?.price;
+  const prices = effectivePrices(tree, wallet);
   return (
     <div className="border-hairline bg-card overflow-hidden rounded-xs border">
       <CatalogueThumbnail
@@ -867,8 +889,12 @@ const PreviewCard = ({ tree }: { tree: ReviewCourseTree }) => {
         </p>
         <div className="flex items-center justify-between pt-1">
           <span className="text-primary text-sm font-medium">View course</span>
-          {prices && prices.length > 0 ? (
+          {prices.length > 0 ? (
             <Price pricing={pricingFromPrices(prices)} />
+          ) : isPaid(tree, wallet) ? (
+            <span className="text-ink text-sm font-medium">
+              {wallet!.tokenPrice.toLocaleString()} tokens
+            </span>
           ) : (
             <span className="text-ink text-sm font-medium">Free</span>
           )}

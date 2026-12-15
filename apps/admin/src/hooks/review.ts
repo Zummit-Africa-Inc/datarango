@@ -148,7 +148,8 @@ export const useReviewCourseTree = (courseId: string | null) =>
 export const useReviewCoursePrice = (courseId: string) =>
   useApi.query<{ price: ReviewCoursePrice | null }>(
     ["review-course-price", courseId],
-    `/economy/prices/${courseId}`,
+    // Staff tokens can't call /economy/*; this is the read-only staff twin.
+    `/staff/economy/prices/${courseId}`,
     { orgScoped: false },
   );
 
