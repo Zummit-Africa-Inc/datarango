@@ -56,16 +56,19 @@ export const NotificationBell = () => {
           {hasUnread && (
             <span
               aria-hidden
-              className="bg-primary text-primary-foreground absolute -end-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full px-1 text-[8px] leading-4 font-medium"
-            >
-              {count > 9 ? "9+" : count}
-            </span>
+              className="bg-primary text-primary-foreground absolute -end-0.5 -top-0.5 grid size-1 min-w-4 place-items-center rounded-full"
+            />
           )}
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="min-w-125 p-0">
         <div className="flex items-center justify-between border-b px-4 py-3">
-          <p className="font-heading text-sm">{t("bell.title")}</p>
+          <div className="flex items-center gap-2">
+            <p className="font-heading text-sm">{t("bell.title")}</p>
+            <span className="bg-primary text-primary-foreground p-1 text-[8px]">
+              {count > 9 ? "9+" : count}
+            </span>
+          </div>
           {hasUnread && (
             <Button
               size="sm"
