@@ -40,11 +40,11 @@ export default function OrganizationsPage() {
   const orgs = data?.items ?? [];
   const total = data?.total ?? 0;
 
-  const handleDelete = (org: PlatformOrg) => {};
+  const handleDelete = (_org: PlatformOrg) => {};
 
-  const handleRestore = (org: PlatformOrg) => {};
+  const handleRestore = (_org: PlatformOrg) => {};
 
-  const handleSuspend = (org: PlatformOrg) => {};
+  const handleSuspend = (_org: PlatformOrg) => {};
 
   const columns = createOrganizationColumns({
     canManage,
@@ -108,7 +108,7 @@ export default function OrganizationsPage() {
   );
 }
 
-const OrgList = ({ canManage }: { canManage: boolean }) => {
+const _OrgList = ({ canManage }: { canManage: boolean }) => {
   const [input, setInput] = useState("");
   const query = useDebounced(input.trim());
   const [page, setPage] = useState(1);
