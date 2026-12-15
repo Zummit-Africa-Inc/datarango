@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { LEGACY_AUTH_COOKIES, authCookieNames } from "./cookies";
 import { createPkcePair, randomState } from "./pkce";
 
 export interface AuthHandlerConfig {
@@ -31,9 +32,9 @@ export interface AuthHandlerConfig {
   appUrl: string;
   /** OAuth scopes (default: "openid profile email offline_access"). */
   scope?: string;
-  /** Cookie domain, ".datarango.com" in prod so the session spans apps. */
+  /** Cookie domain for the session marker, e.g. ".datarango.com". Every cookie is named per app, so a shared domain doesn't share sessions. */
   cookieDomain?: string;
-  /** Session marker cookie the middleware checks (default "dr_session"). */
+  /** Session marker cookie the middleware checks (default `authCookieNames(clientId).session`). */
   sessionCookie?: string;
   /** Refresh-token cookie lifetime in seconds (default 30 days). */
   refreshMaxAge?: number;
@@ -70,9 +71,11 @@ export const createAuthHandlers = ({
   appUrl,
   scope = "openid profile email offline_access",
   cookieDomain,
-  sessionCookie = "dr_session",
+  sessionCookie,
   refreshMaxAge = 30 * 24 * 60 * 60,
 }: AuthHandlerConfig): { GET: Handler; POST: Handler } => {
+  const names = authCookieNames(clientId);
+  const marker = sessionCookie ?? names.session;
   const redirectUri = `${appUrl}/api/auth/callback`;
   const secure = appUrl.startsWith("https");
   const base = { httpOnly: true, secure, sameSite: "lax" as const };
@@ -98,8 +101,8 @@ export const createAuthHandlers = ({
   };
 
   const clearSession = (response: NextResponse): NextResponse => {
-    response.cookies.set("dr_refresh", "", { ...refreshCookie, maxAge: 0 });
-    response.cookies.set(sessionCookie, "", { ...markerCookie, maxAge: 0 });
+    response.cookies.set(names.refresh, "", { ...refreshCookie, maxAge: 0 });
+    response.cookies.set(marker, "", { ...markerCookie, maxAge: 0 });
     return response;
   };
 
@@ -118,16 +121,16 @@ export const createAuthHandlers = ({
     authorize.searchParams.set("code_challenge_method", "S256");
 
     const response = NextResponse.redirect(authorize);
-    response.cookies.set("dr_pkce", verifier, flowCookie);
-    response.cookies.set("dr_state", JSON.stringify({ state, returnTo }), flowCookie);
+    response.cookies.set(names.pkce, verifier, flowCookie);
+    response.cookies.set(names.state, JSON.stringify({ state, returnTo }), flowCookie);
     return response;
   };
 
   const callback = async (request: NextRequest): Promise<NextResponse> => {
     const code = request.nextUrl.searchParams.get("code");
     const state = request.nextUrl.searchParams.get("state");
-    const verifier = request.cookies.get("dr_pkce")?.value;
-    const stored = request.cookies.get("dr_state")?.value;
+    const verifier = request.cookies.get(names.pkce)?.value;
+    const stored = request.cookies.get(names.state)?.value;
 
     const fail = (reason: string) =>
       NextResponse.redirect(new URL(`/signin?error=${reason}`, appUrl));
@@ -158,15 +161,15 @@ export const createAuthHandlers = ({
         ? candidate
         : "/";
     const response = NextResponse.redirect(new URL(returnTo, appUrl));
-    response.cookies.set("dr_refresh", tokens.refresh_token, refreshCookie);
-    response.cookies.set(sessionCookie, "1", markerCookie);
-    response.cookies.set("dr_pkce", "", { ...flowCookie, maxAge: 0 });
-    response.cookies.set("dr_state", "", { ...flowCookie, maxAge: 0 });
+    response.cookies.set(names.refresh, tokens.refresh_token, refreshCookie);
+    response.cookies.set(marker, "1", markerCookie);
+    response.cookies.set(names.pkce, "", { ...flowCookie, maxAge: 0 });
+    response.cookies.set(names.state, "", { ...flowCookie, maxAge: 0 });
     return response;
   };
 
   const refresh = async (request: NextRequest): Promise<NextResponse> => {
-    const token = request.cookies.get("dr_refresh")?.value;
+    const token = request.cookies.get(names.refresh)?.value;
     if (!token) return clearSession(NextResponse.json({ error: "no_session" }, { status: 401 }));
 
     const tokens = await exchangeToken({ grant_type: "refresh_token", refresh_token: token });
@@ -179,12 +182,20 @@ export const createAuthHandlers = ({
       expiresIn: tokens.expires_in,
     });
     if (tokens.refresh_token)
-      response.cookies.set("dr_refresh", tokens.refresh_token, refreshCookie);
-    response.cookies.set(sessionCookie, "1", markerCookie);
+      response.cookies.set(names.refresh, tokens.refresh_token, refreshCookie);
+    response.cookies.set(marker, "1", markerCookie);
     return response;
   };
 
-  const signout = async (): Promise<NextResponse> => clearSession(NextResponse.json({ ok: true }));
+  const signout = async (): Promise<NextResponse> => {
+    const response = clearSession(NextResponse.json({ ok: true }));
+    // The shared names from before cookies were split per app.
+    for (const legacy of LEGACY_AUTH_COOKIES) {
+      const scope = legacy === "dr_session" ? markerCookie : refreshCookie;
+      response.cookies.set(legacy, "", { ...scope, maxAge: 0 });
+    }
+    return response;
+  };
 
   const route: Handler = async (request, context) => {
     const [action] = (await context.params).auth;
