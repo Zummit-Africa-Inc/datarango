@@ -53,13 +53,13 @@ export function createOrganizationColumns({
         id: "status",
         header: "Status",
         cell: ({ row }) => {
-          const status = Boolean(row.original.suspendedAt) ? "suspended" : "active";
+          const status = row.original.suspendedAt ? "suspended" : "active";
           return <StatusCell status={status} config={{ active: "success", suspended: "amber" }} />;
         },
       },
     ],
     actions: (org) => {
-      const status = Boolean(org.suspendedAt) ? "suspended" : "active";
+      const status = org.suspendedAt ? "suspended" : "active";
 
       return [
         { label: "View", icon: Eye, onClick: onView },
