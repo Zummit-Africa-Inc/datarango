@@ -166,6 +166,14 @@ export const usePublishQuiz = (quizId: string) =>
     toast: { success: "Quiz published" },
   });
 
+/** Drafts only: a published quiz has attempts pointing at it, so learning refuses. */
+export const useDeleteQuiz = () =>
+  useApi.mutation<{ quizId: string }, unknown>((v) => `/learning/assessment/quizzes/${v.quizId}`, {
+    method: "DELETE",
+    invalidates: [QUIZZES],
+    toast: { success: "Quiz deleted" },
+  });
+
 // ── Questions ──────────────────────────────────────────────────────────────
 
 export interface AddQuestionInput {
