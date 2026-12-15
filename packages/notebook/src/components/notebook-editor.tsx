@@ -163,6 +163,42 @@ export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: Notebo
     return () => window.clearTimeout(timer);
   }, [saveState, cells, save]);
 
+  // Autosave waits for a pause in typing, so the last edits are often still
+  // pending when the learner switches file, leaves the page, stops the session
+  // or closes the tab. Each of those used to drop them. Flush instead.
+  const dirtyRef = useRef(false);
+  dirtyRef.current = saveState === "dirty" || saveState === "error";
+
+  useEffect(() => {
+    // Captured now: by cleanup time the props are the next file's.
+    const flushSession = sessionId;
+    const flushPath = path;
+    return () => {
+      if (!dirtyRef.current || !cellsRef.current.length) return;
+      void saveNotebook(flushSession, flushPath, toDocument(base.current, cellsRef.current)).catch(
+        () => undefined,
+      );
+    };
+  }, [sessionId, path]);
+
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === "hidden" && dirtyRef.current) void save();
+    };
+    const onUnload = (event: BeforeUnloadEvent) => {
+      if (!dirtyRef.current) return;
+      void save();
+      // Ask the browser to confirm leaving while a save is outstanding.
+      event.preventDefault();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("beforeunload", onUnload);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("beforeunload", onUnload);
+    };
+  }, [save]);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key === "s") {
