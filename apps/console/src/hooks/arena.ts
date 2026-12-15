@@ -50,6 +50,10 @@ export interface Competition {
   maxSubmissionsPerDay: number;
   tokenRewardTotal: number;
   tokenRewardPlacements: number;
+  /** Whether an answer key is uploaded; submissions can't be scored without one. */
+  hasSolution?: boolean;
+  /** Share of the answer key's rows the live leaderboard scores (the rest decide the final board). */
+  publicSharePercent?: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -95,7 +99,8 @@ export interface Leaderboard {
 }
 
 const COMPETITIONS = ["arena-org-competitions"];
-const competitionKey = (id: string) => ["arena-org-competition", id];
+/** Under COMPETITIONS so every list mutation also refreshes an open detail page. */
+const competitionKey = (id: string) => [...COMPETITIONS, "detail", id];
 
 /**
  * The caller's own competitions.
@@ -195,4 +200,88 @@ export const useCloseCompetition = (competitionId: string) => {
     `/arena/competitions/${competitionId}/close`,
     { invalidates: [COMPETITIONS], toast: { success: t("competitionClosed") } },
   );
+};
+
+export interface CompetitionSubmission {
+  id: string;
+  userId: string;
+  fileName: string;
+  sizeBytes: number;
+  status: "awaitingUpload" | "pendingScoring" | "scored" | "failed" | "scoringFailed";
+  score: string | null;
+  privateScore: string | null;
+  scoredAt: string | null;
+  submittedAt: string | null;
+  scoreError: string | null;
+}
+
+export interface CompetitionEntry {
+  userId: string;
+  displayName: string;
+  joinedAt: string;
+  submissionCount: number;
+  scoredCount: number;
+  pendingCount: number;
+  failedCount: number;
+  bestScore: string | null;
+  lastSubmittedAt: string | null;
+  submissions: CompetitionSubmission[];
+}
+
+export interface CompetitionEntries {
+  participantCount: number;
+  submissionCount: number;
+  scoredCount: number;
+  pendingCount: number;
+  failedCount: number;
+  entries: CompetitionEntry[];
+}
+
+export const useCompetition = (competitionId: string) =>
+  useApi.query<{ competition: Competition; joined: boolean }>(
+    competitionKey(competitionId),
+    `/arena/competitions/${competitionId}`,
+    { enabled: !!competitionId },
+  );
+
+/** Every participant and where each submission stands. Owner only — arena refuses anyone else. */
+export const useCompetitionEntries = (competitionId: string, enabled: boolean) =>
+  useApi.query<CompetitionEntries>(
+    [...competitionKey(competitionId), "entries"],
+    `/arena/competitions/${competitionId}/entries`,
+    // Pending submissions turn into scores as the scorer works through them.
+    { enabled: !!competitionId && enabled, refetchInterval: 30_000 },
+  );
+
+export type UpdateCompetitionInput = Partial<
+  Pick<
+    Competition,
+    | "title"
+    | "summary"
+    | "metric"
+    | "startsAt"
+    | "endsAt"
+    | "maxSubmissionsPerDay"
+    | "tokenRewardTotal"
+    | "tokenRewardPlacements"
+  >
+>;
+
+/** Drafts only: arena refuses to edit an opened competition. */
+export const useUpdateCompetition = (competitionId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<UpdateCompetitionInput, { competition: Competition }>(
+    `/arena/competitions/${competitionId}`,
+    { method: "PATCH", invalidates: [COMPETITIONS], toast: { success: t("competitionSaved") } },
+  );
+};
+
+/** Drafts only: once opened, a competition is a record and can only be closed. */
+export const useDeleteCompetition = (competitionId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<void, { deleted: boolean }>(`/arena/competitions/${competitionId}`, {
+    method: "DELETE",
+    invalidates: [COMPETITIONS],
+    toast: { success: t("competitionDeleted") },
+  });
 };

@@ -66,7 +66,7 @@ export default function DatasetPage() {
     );
   }
 
-  const { dataset } = data;
+  const dataset = data;
   const versions = [...(listing?.versions ?? [])].sort((a, b) => b.number - a.number);
   const files = listing?.files ?? [];
   const hasDraft = versions.some((v) => v.status === "draft");
