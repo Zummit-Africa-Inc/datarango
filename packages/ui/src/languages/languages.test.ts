@@ -101,4 +101,42 @@ describe("language files", () => {
       }
     },
   );
+
+  it("German translates common navigation and forum labels", () => {
+    const german = flatten(de);
+    for (const key of ["nav.notebooks", "nav.dashboard", "invite.roles.admin", "forum.tags"]) {
+      expect(german[key]).not.toBe(english[key]);
+    }
+  });
+
+  it("German marketing messages are complete and keep their placeholders and tags", () => {
+    const german = flatten(de);
+    const namespaces = [
+      "home",
+      "marketingNav",
+      "footer",
+      "joinBand",
+      "photos",
+      "cookies",
+      "product",
+      "forCreators",
+      "forTeams",
+      "about",
+      "blog",
+      "careers",
+      "contact",
+      "pricing",
+      "meta",
+      "legal",
+      "privacy",
+      "terms",
+      "verify",
+    ];
+
+    for (const [key, message] of Object.entries(english)) {
+      if (!namespaces.some((namespace) => key.startsWith(`${namespace}.`))) continue;
+      expect(german[key], key).toBeDefined();
+      expect({ key, tokens: tokens(german[key]!) }).toEqual({ key, tokens: tokens(message) });
+    }
+  });
 });

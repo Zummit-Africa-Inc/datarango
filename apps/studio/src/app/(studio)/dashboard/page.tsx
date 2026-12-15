@@ -4,6 +4,7 @@ import { BookOpen, Coins, GraduationCap, Heart, TrendingUp, Users } from "lucide
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { useCreatorEarnings, useCreatorStats, type StatsWindow } from "@/hooks/creator";
 import {
   Button,
   EmptyState,
@@ -18,8 +19,6 @@ import {
   type ChartWidget,
   type TableWidget,
 } from "@datarango/ui";
-
-import { useCreatorEarnings, useCreatorStats, type StatsWindow } from "@/hooks/creator";
 
 const WINDOWS: { value: StatsWindow; label: string }[] = [
   { value: 7, label: "7 days" },
@@ -261,7 +260,7 @@ const Dashboard = () => {
       actions={[windowPicker]}
     >
       <div className="space-y-6">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           <Statistics
             label="Learners"
             icon={Users}
