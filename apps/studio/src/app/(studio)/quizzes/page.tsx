@@ -1,11 +1,28 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import { ExternalLink, Trash2 } from "lucide-react";
 
-import { Badge, PageLayout, Skeleton } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  DataTable,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  PageLayout,
+  Skeleton,
+  createColumns,
+  type Column,
+} from "@datarango/ui";
 
 import { CreateQuizDialog } from "@/components/create-quiz-dialog";
-import { useMyQuizzes } from "@/hooks/assessment";
+import { useDeleteQuiz, useMyQuizzes, type Quiz } from "@/hooks/assessment";
 
 /** "Unlimited" is the meaning of 0, and reads better than the number. */
 const attemptsLabel = (maxAttempts: number) =>
@@ -16,9 +33,76 @@ const attemptsLabel = (maxAttempts: number) =>
 const timeLabel = (seconds: number | null) =>
   seconds === null ? "Untimed" : `${Math.round(seconds / 60)} min`;
 
+const PAGE_SIZE = 20;
+
 export default function QuizzesPage() {
-  const { data, isLoading } = useMyQuizzes();
+  const router = useRouter();
+  const [page, setPage] = useState(1);
+  const { data, isLoading } = useMyQuizzes({ page, pageSize: PAGE_SIZE });
   const quizzes = data?.quizzes ?? [];
+  const [deleting, setDeleting] = useState<Quiz | null>(null);
+
+  const columns = useMemo(
+    () =>
+      createColumns<Quiz>({
+        columns: [
+          {
+            id: "quiz",
+            header: "Quiz",
+            cell: ({ row }) => (
+              <div className="min-w-0">
+                <p className="text-ink truncate font-medium">{row.original.title}</p>
+                <p className="text-muted-foreground truncate text-xs">
+                  {row.original.description || "No description."}
+                </p>
+              </div>
+            ),
+          },
+          {
+            id: "rules",
+            header: "Rules",
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs">
+                Pass {row.original.passThresholdPercent}% ·{" "}
+                {attemptsLabel(row.original.maxAttempts)} ·{" "}
+                {timeLabel(row.original.timeLimitSeconds)}
+              </span>
+            ),
+          },
+          {
+            id: "status",
+            header: "Status",
+            cell: ({ row }) => (
+              <Badge variant={row.original.status === "published" ? "success" : "outline"}>
+                {row.original.status === "published" ? "Published" : "Draft"}
+              </Badge>
+            ),
+          },
+          {
+            id: "updated",
+            header: "Updated",
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs">
+                {new Date(row.original.updatedAt).toLocaleDateString()}
+              </span>
+            ),
+          },
+        ] satisfies Column<Quiz>[],
+        // Only what this row allows: a published quiz is frozen and can't be deleted.
+        actions: (quiz) => [
+          { label: "Open", icon: ExternalLink, href: `/quizzes/${quiz.id}` },
+          {
+            label: "Delete",
+            icon: Trash2,
+            variant: "destructive",
+            hidden: quiz.status !== "draft",
+            onClick: () => setDeleting(quiz),
+          },
+        ],
+        onRowClick: (row) => router.push(`/quizzes/${row.original.id}`),
+      }),
+    [router],
+  );
 
   return (
     <PageLayout
@@ -28,48 +112,53 @@ export default function QuizzesPage() {
     >
       {isLoading ? (
         <Skeleton skeleton="table" rows={5} columns={3} />
-      ) : quizzes.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">No quizzes yet</p>
-          <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
-            Every module needs an end-of-module exercise before its course can be published, and
-            that exercise is a quiz — so this is usually the first stop.
-          </p>
-        </div>
       ) : (
-        <div className="border-hairline bg-card overflow-hidden rounded-xs border">
-          <div className="border-hairline text-muted-foreground grid grid-cols-[1fr_auto_auto_auto] gap-4 border-b px-4 py-2 text-xs font-medium uppercase">
-            <span>Quiz</span>
-            <span>Rules</span>
-            <span>Status</span>
-            <span className="text-right">Updated</span>
-          </div>
-          {quizzes.map((quiz) => (
-            <Link
-              key={quiz.id}
-              href={`/quizzes/${quiz.id}`}
-              className="border-hairline hover:bg-muted/50 grid grid-cols-[1fr_auto_auto_auto] items-center gap-4 border-b px-4 py-3 text-sm transition-colors last:border-0"
-            >
-              <div className="min-w-0">
-                <p className="text-ink truncate font-medium">{quiz.title}</p>
-                <p className="text-muted-foreground truncate text-xs">
-                  {quiz.description || "No description."}
-                </p>
-              </div>
-              <span className="text-muted-foreground text-xs">
-                Pass {quiz.passThresholdPercent}% · {attemptsLabel(quiz.maxAttempts)} ·{" "}
-                {timeLabel(quiz.timeLimitSeconds)}
-              </span>
-              <Badge variant={quiz.status === "published" ? "success" : "outline"}>
-                {quiz.status === "published" ? "Published" : "Draft"}
-              </Badge>
-              <span className="text-muted-foreground text-right text-xs">
-                {new Date(quiz.updatedAt).toLocaleDateString()}
-              </span>
-            </Link>
-          ))}
-        </div>
+        <DataTable
+          columns={columns}
+          data={quizzes}
+          total={data?.total ?? 0}
+          page={page}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+          showPageSizeChange={false}
+          empty={{
+            title: "No quizzes yet",
+            description:
+              "Every module needs an end-of-module exercise before its course can be published, and that exercise is a quiz — so this is usually the first stop.",
+          }}
+        />
       )}
+
+      {deleting && <DeleteQuizDialog quiz={deleting} onDone={() => setDeleting(null)} />}
     </PageLayout>
   );
 }
+
+const DeleteQuizDialog = ({ quiz, onDone }: { quiz: Quiz; onDone: () => void }) => {
+  const remove = useDeleteQuiz();
+  return (
+    <Dialog open onOpenChange={(o) => !o && onDone()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Delete {quiz.title}?</DialogTitle>
+          <DialogDescription>
+            The draft and its questions are removed for good. A lesson that uses it will show it as
+            unavailable until you pick another quiz.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="ghost">Cancel</Button>
+          </DialogClose>
+          <Button
+            variant="destructive"
+            disabled={remove.isPending}
+            onClick={() => remove.mutate({ quizId: quiz.id }, { onSuccess: onDone })}
+          >
+            {remove.isPending ? "Deleting…" : "Delete quiz"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
