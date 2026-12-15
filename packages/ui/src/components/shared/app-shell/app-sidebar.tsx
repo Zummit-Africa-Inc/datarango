@@ -134,23 +134,26 @@ const LeafLink = ({
   return collapsed ? <RailTooltip label={item.label}>{link}</RailTooltip> : link;
 };
 
+/**
+ * A group with children. Whether it's open is decided by the sidebar, which
+ * keeps exactly one group open at a time: the one holding the current route.
+ */
 const ParentItem = ({
   item,
   activeHref,
   collapsed,
+  open,
+  onToggle,
 }: {
   item: NavItem;
   activeHref: string | null;
   collapsed: boolean;
+  open: boolean;
+  onToggle: () => void;
 }) => {
   const Icon = item.icon;
   const childActive = item.children!.some((c) => c.href === activeHref);
-  const [open, setOpen] = useState(childActive);
   const [flyout, setFlyout] = useState(false);
-
-  useEffect(() => {
-    if (childActive) setOpen(true);
-  }, [childActive]);
 
   if (collapsed) {
     return (
@@ -201,7 +204,7 @@ const ParentItem = ({
         data-nav-item
         type="button"
         aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={onToggle}
         className={cn(itemClass, idleClass, childActive && "text-foreground [&_svg]:text-primary")}
       >
         {Icon && <Icon aria-hidden="true" />}
@@ -247,6 +250,14 @@ export const AppSidebar = ({
   const palette = useCommandPalette();
   const t = useTranslations("shell");
   const activeHref = findActiveHref(nav, pathname);
+  // The group holding the current route. Only one group is ever open: moving
+  // to another route opens its group and closes the rest (none, for a
+  // top-level page); clicking a group opens it and closes the others.
+  const activeGroup =
+    nav.flatMap((g) => g.items).find((item) => item.children?.some((c) => c.href === activeHref))
+      ?.href ?? null;
+  const [openGroup, setOpenGroup] = useState<string | null>(activeGroup);
+  useEffect(() => setOpenGroup(activeGroup), [activeGroup, pathname]);
   const isRail = variant === "rail";
 
   const ActionIcon = primaryAction?.icon;
@@ -390,6 +401,8 @@ export const AppSidebar = ({
                   item={item}
                   activeHref={activeHref}
                   collapsed={collapsed}
+                  open={openGroup === item.href}
+                  onToggle={() => setOpenGroup((g) => (g === item.href ? null : item.href))}
                 />
               ) : (
                 <LeafLink
