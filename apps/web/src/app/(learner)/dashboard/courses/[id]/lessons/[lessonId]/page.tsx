@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 
 import { Badge, Button, EmptyState, Markdown, Skeleton, SteppedProgress, cn } from "@datarango/ui";
-import { QuizRunner } from "@/components/learning/quiz-runner";
+import { LastAttemptReview, QuizRunner } from "@/components/learning/quiz-runner";
 import {
   useCompleteLesson,
   useCourseProgress,
@@ -531,11 +531,19 @@ const LessonBody = ({
 
   if (lesson.kind === "quiz" && quizClosed && !submitted) {
     return (
-      <EmptyState
-        icon={courseDone ? Lock : CheckCircle2}
-        title={courseDone ? t("quizzesClosed") : t("quizPassed")}
-        hint={courseDone ? t("quizzesClosedHint") : t("quizPassedHint")}
-      />
+      <div className="space-y-6">
+        <EmptyState
+          icon={courseDone ? Lock : CheckCircle2}
+          title={courseDone ? t("quizzesClosed") : t("quizPassed")}
+          hint={courseDone ? t("quizzesClosedHint") : t("quizPassedHint")}
+        />
+        {/* The score and every answer stay readable after the quiz closes. */}
+        <LastAttemptReview
+          quizId={lesson.quizId ?? lesson.body.trim()}
+          context="lesson"
+          courseId={courseId}
+        />
+      </div>
     );
   }
 

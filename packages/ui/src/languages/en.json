@@ -2416,7 +2416,9 @@
       "points": "{points}/{total}",
       "markerNote": "Marker's note:",
       "didNotFinish": "Your code didn't run to the end",
-      "testsPassed": "{passed} of {count, plural, one {# test} other {# tests}} passed"
+      "testsPassed": "{passed} of {count, plural, one {# test} other {# tests}} passed",
+      "lastAttempt": "Your last attempt",
+      "tryAgain": "Try again"
     }
   },
   "catalog": {
