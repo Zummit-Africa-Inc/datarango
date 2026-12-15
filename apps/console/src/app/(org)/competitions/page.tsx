@@ -214,7 +214,9 @@ const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose
   return (
     <TableRow>
       <TableCell>
-        <p className="text-ink font-medium">{c.title}</p>
+        <Link href={`/competitions/${c.id}`} className="text-ink font-medium hover:underline">
+          {c.title}
+        </Link>
         {c.summary && (
           <p className="text-muted-foreground mt-0.5 line-clamp-1 max-w-md text-xs">{c.summary}</p>
         )}

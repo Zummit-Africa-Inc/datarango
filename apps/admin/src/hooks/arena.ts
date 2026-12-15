@@ -84,6 +84,9 @@ export interface Competition {
   maxSubmissionsPerDay: number;
   tokenRewardTotal: number;
   tokenRewardPlacements: number;
+  /** Whether the answer key is uploaded; entries can't be scored without it. */
+  hasSolution?: boolean;
+  publicSharePercent?: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -109,12 +112,12 @@ export const useStaffDatasets = (enabled = true) =>
     orgScoped: false,
   });
 
+/** The gateway returns the dataset itself here, not wrapped in `{ dataset }`. */
 export const useStaffDataset = (datasetId: string) =>
-  useApi.query<{ dataset: Dataset }>(
-    [...DATASETS, datasetId],
-    `/staff/arena/datasets/${datasetId}`,
-    { enabled: !!datasetId, orgScoped: false },
-  );
+  useApi.query<Dataset>([...DATASETS, datasetId], `/staff/arena/datasets/${datasetId}`, {
+    enabled: !!datasetId,
+    orgScoped: false,
+  });
 
 export const useDatasetVersions = (datasetId: string) =>
   useApi.query<{ versions: DatasetVersion[]; files: DatasetFile[] }>(
@@ -204,6 +207,89 @@ export const useCloseCompetition = () =>
     (v) => `/staff/arena/competitions/${v.competitionId}/close`,
     { invalidates: [COMPETITIONS], toast: { success: "Competition closed" } },
   );
+
+export const useStaffCompetition = (competitionId: string) =>
+  useApi.query<{ competition: Competition }>(
+    [...COMPETITIONS, "detail", competitionId],
+    `/staff/arena/competitions/${competitionId}`,
+    { enabled: !!competitionId, orgScoped: false },
+  );
+
+export interface CompetitionSubmission {
+  id: string;
+  fileName: string;
+  status: "awaitingUpload" | "pendingScoring" | "scored" | "failed" | "scoringFailed";
+  score: string | null;
+  privateScore: string | null;
+  submittedAt: string | null;
+  scoreError: string | null;
+}
+
+export interface CompetitionEntry {
+  userId: string;
+  displayName: string;
+  joinedAt: string;
+  submissionCount: number;
+  scoredCount: number;
+  pendingCount: number;
+  failedCount: number;
+  bestScore: string | null;
+  lastSubmittedAt: string | null;
+  submissions: CompetitionSubmission[];
+}
+
+export interface CompetitionEntries {
+  participantCount: number;
+  submissionCount: number;
+  scoredCount: number;
+  pendingCount: number;
+  failedCount: number;
+  entries: CompetitionEntry[];
+}
+
+/** Every participant and where their submissions stand. */
+export const useStaffCompetitionEntries = (competitionId: string, enabled: boolean) =>
+  useApi.query<CompetitionEntries>(
+    [...COMPETITIONS, "detail", competitionId, "entries"],
+    `/staff/arena/competitions/${competitionId}/entries`,
+    { enabled: !!competitionId && enabled, orgScoped: false, refetchInterval: 30_000 },
+  );
+
+export const useStaffLeaderboard = (competitionId: string, enabled: boolean) =>
+  useApi.query<{ entries: { userId: string; displayName: string; score: string }[] }>(
+    [...COMPETITIONS, "detail", competitionId, "leaderboard"],
+    `/staff/arena/competitions/${competitionId}/leaderboard`,
+    { enabled: !!competitionId && enabled, orgScoped: false },
+  );
+
+export type CompetitionEdit = Partial<
+  Pick<
+    Competition,
+    | "title"
+    | "summary"
+    | "metric"
+    | "startsAt"
+    | "endsAt"
+    | "maxSubmissionsPerDay"
+    | "tokenRewardTotal"
+    | "tokenRewardPlacements"
+  >
+>;
+
+/** Drafts only; arena refuses once it's open. */
+export const useUpdateCompetition = (competitionId: string) =>
+  useApi.mutation<CompetitionEdit, { competition: Competition }>(
+    `/staff/arena/competitions/${competitionId}`,
+    { method: "PATCH", invalidates: [COMPETITIONS], toast: { success: "Competition saved" } },
+  );
+
+/** Drafts only; an opened competition can only be closed. */
+export const useDeleteCompetition = (competitionId: string) =>
+  useApi.mutation<void, { deleted: boolean }>(`/staff/arena/competitions/${competitionId}`, {
+    method: "DELETE",
+    invalidates: [COMPETITIONS],
+    toast: { success: "Competition deleted" },
+  });
 
 export const useCreateSolutionUpload = () =>
   useApi.mutation<{ competitionId: string }, UploadTicket>(
