@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
-import { ArrowLeft, Download } from "lucide-react";
+import { ArrowLeft, Download, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
 import { Badge, Button, PageLayout, Skeleton } from "@datarango/ui";
@@ -134,9 +134,11 @@ export default function DatasetDetailPage() {
                 <tr key={file.id} className="border-hairline border-b last:border-b-0">
                   <td className="text-ink px-4 py-3 font-medium">{file.path}</td>
                   <td className="text-muted-foreground px-4 py-3">
-                    {formatBytes(format, file.sizeBytes)}
+                    {file.url ? "—" : formatBytes(format, file.sizeBytes)}
                   </td>
-                  <td className="text-muted-foreground px-4 py-3">{file.contentType}</td>
+                  <td className="text-muted-foreground px-4 py-3">
+                    {file.url ? t("link", { host: hostOf(file.url) }) : file.contentType}
+                  </td>
                   <td className="px-4 py-3 text-end">
                     <Button
                       size="sm"
@@ -144,8 +146,12 @@ export default function DatasetDetailPage() {
                       disabled={download.isPending}
                       onClick={() => startDownload(file.id)}
                     >
-                      <Download className="size-3.5" />
-                      {t("download")}
+                      {file.url ? (
+                        <ExternalLink className="size-3.5" />
+                      ) : (
+                        <Download className="size-3.5" />
+                      )}
+                      {file.url ? t("openLink") : t("download")}
                     </Button>
                   </td>
                 </tr>
@@ -180,3 +186,11 @@ export default function DatasetDetailPage() {
     </PageLayout>
   );
 }
+
+const hostOf = (url: string) => {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+};

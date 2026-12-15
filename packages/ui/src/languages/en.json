@@ -2705,7 +2705,7 @@
     "version": "Version {number}",
     "published": "published {date}",
     "noFiles": "No files in this version",
-    "noFilesHint": "The publisher hasn't finished uploading this version's contents.",
+    "noFilesHint": "The publisher hasn't finished adding this version's files or links.",
     "columns": {
       "file": "File",
       "size": "Size",
@@ -2713,7 +2713,9 @@
     },
     "download": "Download",
     "history": "Version history",
-    "draft": "draft"
+    "draft": "draft",
+    "openLink": "Open link",
+    "link": "Link · {host}"
   },
   "notebooks": {
     "title": "Notebooks",

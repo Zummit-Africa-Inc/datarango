@@ -61,6 +61,8 @@ export interface DatasetFile {
   sizeBytes: number;
   status: DatasetFileStatus;
   createdAt: string;
+  /** Set for a link entry: the data lives at this URL, not in our storage. */
+  url?: string | null;
 }
 
 export interface VersionListing {
