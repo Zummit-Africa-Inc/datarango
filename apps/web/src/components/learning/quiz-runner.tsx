@@ -10,9 +10,11 @@ import { CodeEditor } from "@datarango/notebook";
 
 import {
   useAttempt,
+  useMyAttempts,
   useQuiz,
   useSubmitQuiz,
   type AttemptAnswerDetail,
+  type AttemptDetail,
   type AttemptContext,
   type AttemptResult,
   type AttemptStatus,
@@ -63,6 +65,9 @@ export const QuizRunner = ({
 
   const [answers, setAnswers] = useState<Answers>({});
   const [result, setResult] = useState<AttemptResult | null>(null);
+  // The learner chose to try again instead of looking at their last attempt.
+  const [retaking, setRetaking] = useState(false);
+  const last = useLastAttempt(quizId, context, courseId);
   const storageKey = draftKey(quizId, context, lessonId ?? moduleId);
 
   // Restore a draft on mount. Guarded because a malformed or foreign value in
@@ -134,11 +139,42 @@ export const QuizRunner = ({
     );
   }
 
+  const exhausted = attemptsLeft === 0;
+  const retry = () => {
+    setResult(null);
+    setRetaking(true);
+  };
+  // A pass closes a course quiz; a library quiz can be practised until the
+  // attempt limit.
+  const canRetry = (attempt: AttemptResult) =>
+    !exhausted && (context === "standalone" || !attempt.passed);
+
   if (result) {
-    return <QuizResult quiz={quiz} result={result} context={context} />;
+    return (
+      <QuizResult
+        quiz={quiz}
+        result={result}
+        context={context}
+        onRetry={canRetry(result) ? retry : undefined}
+      />
+    );
   }
 
-  const exhausted = attemptsLeft === 0;
+  // Coming back to a quiz: show how the last attempt went (score and every
+  // answer) before offering it again. It used to show only on the visit the
+  // attempt was submitted, and a reload lost it.
+  if (last && !retaking) {
+    return (
+      <QuizResult
+        quiz={quiz}
+        result={last}
+        context={context}
+        alwaysDetail
+        heading={t("result.lastAttempt")}
+        onRetry={canRetry(last) ? retry : undefined}
+      />
+    );
+  }
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
@@ -301,21 +337,30 @@ const QuestionField = ({
 
 /* --------------------------------- result ---------------------------------- */
 
-const QuizResult = ({
+export const QuizResult = ({
   quiz,
   result: submitted,
   context,
+  alwaysDetail = false,
+  heading,
+  onRetry,
 }: {
   quiz: QuizTakeView;
   result: AttemptResult;
   context: AttemptContext;
+  /** Read the full attempt even without notebook questions (a past attempt's review). */
+  alwaysDetail?: boolean;
+  /** A line above the verdict, e.g. "Your last attempt". */
+  heading?: string;
+  /** Offered when the attempt didn't pass and attempts remain. */
+  onRetry?: () => void;
 }) => {
   const t = useTranslations("quiz.result");
   // Notebook answers are graded after the submit returns, by a test run on the
   // notebook service. Their attempt is re-read (and polled while tests run) so
   // the screen follows it to a verdict and can show each test.
   const hasNotebook = quiz.questions.some((q) => q.kind === "notebook");
-  const { data: detail } = useAttempt(submitted.attemptId, hasNotebook);
+  const { data: detail } = useAttempt(submitted.attemptId, hasNotebook || alwaysDetail);
 
   const status: AttemptStatus = detail?.status ?? submitted.status;
   const passed = detail?.passed ?? submitted.passed;
@@ -352,6 +397,7 @@ const QuizResult = ({
 
   return (
     <div className="space-y-4">
+      {heading && <p className="text-muted-foreground text-xs font-medium uppercase">{heading}</p>}
       <div
         className={cn(
           "border-hairline bg-card flex items-start gap-3 rounded-xs border p-5",
@@ -444,7 +490,84 @@ const QuizResult = ({
           ))}
         </ul>
       </div>
+
+      {onRetry && !testing && !reviewing && (
+        <Button type="button" onClick={onRetry}>
+          {t("tryAgain")}
+        </Button>
+      )}
     </div>
+  );
+};
+
+/** An attempt's full read-back, in the shape the result screen takes. */
+const toResult = (detail: AttemptDetail, attemptsUsed: number): AttemptResult => ({
+  attemptId: detail.attemptId,
+  quizId: detail.quizId,
+  passed: detail.passed,
+  scorePercent: detail.scorePercent,
+  pointsAwarded: detail.pointsAwarded,
+  pointsAvailable: detail.pointsAvailable,
+  attemptsUsed,
+  courseProgressAdvanced: detail.passed,
+  status: detail.status,
+  answers: detail.answers.map((a) => ({
+    questionId: a.questionId,
+    correct: a.correct,
+    pointsAwarded: a.pointsAwarded,
+    pointsAvailable: a.pointsAvailable,
+    awaitingReview: a.awaitingReview,
+  })),
+});
+
+/**
+ * The learner's most recent submitted attempt at this quiz in this place
+ * (this course's lesson or exercise, or the library), or null if they have
+ * none yet.
+ */
+const useLastAttempt = (
+  quizId: string,
+  context: AttemptContext,
+  courseId?: string,
+): AttemptResult | null => {
+  const { data } = useMyAttempts(quizId);
+  const attempts = (data?.attempts ?? []).filter(
+    (a) =>
+      a.submittedAt &&
+      a.contextKind === context &&
+      (context === "standalone" || !courseId || a.courseId === courseId),
+  );
+  const latest = attempts[0] ?? null;
+  const { data: detail } = useAttempt(latest?.id ?? null, !!latest);
+  return detail ? toResult(detail, attempts.length) : null;
+};
+
+/**
+ * The last attempt's score and per-question review, for a quiz that can't be
+ * taken again (passed, or the course is finished). Renders nothing until the
+ * learner has an attempt here.
+ */
+export const LastAttemptReview = ({
+  quizId,
+  context,
+  courseId,
+}: {
+  quizId: string;
+  context: AttemptContext;
+  courseId?: string;
+}) => {
+  const t = useTranslations("quiz.result");
+  const { data: quiz } = useQuiz(quizId);
+  const last = useLastAttempt(quizId, context, courseId);
+  if (!quiz || !last) return null;
+  return (
+    <QuizResult
+      quiz={quiz}
+      result={last}
+      context={context}
+      alwaysDetail
+      heading={t("lastAttempt")}
+    />
   );
 };
 

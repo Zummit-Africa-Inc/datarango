@@ -2416,7 +2416,9 @@
       "points": "{points}/{total}",
       "markerNote": "Anmerkung der bewertenden Person:",
       "didNotFinish": "Dein Code ist nicht bis zum Ende durchgelaufen",
-      "testsPassed": "{passed} von {count, plural, one {# Test} other {# Tests}} bestanden"
+      "testsPassed": "{passed} von {count, plural, one {# Test} other {# Tests}} bestanden",
+      "lastAttempt": "Ihr letzter Versuch",
+      "tryAgain": "Erneut versuchen"
     }
   },
   "catalog": {
