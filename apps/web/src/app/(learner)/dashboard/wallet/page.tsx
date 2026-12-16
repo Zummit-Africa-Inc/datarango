@@ -8,11 +8,7 @@ import { Badge, Button, PageLayout, Skeleton, Statistics, StatementRow } from "@
 
 import { BuyTokensDialog } from "@/components/buy-tokens-dialog";
 import { useDiscoverCompetitions } from "@/hooks/arena";
-import {
-  useRedemptions,
-  useWalletStatement,
-  type Redemption,
-} from "@/hooks/economy";
+import { useRedemptions, useWalletStatement, type Redemption } from "@/hooks/economy";
 
 /**
  * The wallet.

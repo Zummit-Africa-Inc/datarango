@@ -65,7 +65,7 @@ export const NotificationBell = () => {
         <div className="flex items-center justify-between border-b px-4 py-3">
           <div className="flex items-center gap-2">
             <p className="font-heading text-sm">{t("bell.title")}</p>
-            <span className="bg-primary text-primary-foreground p-1 text-[8px]">
+            <span className="bg-primary text-primary-foreground p-1 text-[6px] rounded-full">
               {count > 9 ? "9+" : count}
             </span>
           </div>
