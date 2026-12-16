@@ -68,6 +68,8 @@ export interface DatasetFile {
   sizeBytes: number;
   status: "pending" | "ready" | string;
   createdAt: string;
+  /** Set for a link entry: the data lives at this URL, not in our storage. */
+  url?: string | null;
 }
 
 export interface Competition {
@@ -156,6 +158,12 @@ export const useCompleteUpload = (datasetId: string) =>
   useApi.mutation<{ fileId: string }, { file: DatasetFile }>(
     (v) => `/staff/arena/datasets/files/${v.fileId}/complete`,
     { invalidates: [versionsKey(datasetId)] },
+  );
+
+export const useAddDatasetLink = (datasetId: string) =>
+  useApi.mutation<{ versionId: string; name: string; url: string }, { file: DatasetFile }>(
+    (v) => `/staff/arena/datasets/${datasetId}/versions/${v.versionId}/links`,
+    { invalidates: [versionsKey(datasetId)], toast: { success: "Link added" } },
   );
 
 export const usePublishVersion = (datasetId: string) =>

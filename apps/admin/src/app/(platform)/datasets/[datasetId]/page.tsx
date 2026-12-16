@@ -1,12 +1,27 @@
 "use client";
 
-import { ArrowLeft, FileUp } from "lucide-react";
+import { ArrowLeft, ExternalLink, FileUp, Link2 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useRef, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
-import { Badge, Button, Input, PageLayout, Skeleton, toast } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  Label,
+  PageLayout,
+  Skeleton,
+  toast,
+} from "@datarango/ui";
 
 import { FormSection } from "@/components/form";
 import { Notice, formatDate } from "@/components/people-ui";
@@ -14,6 +29,7 @@ import {
   contentTypeFor,
   formatBytes,
   putToTicket,
+  useAddDatasetLink,
   useCompleteUpload,
   useCreateUpload,
   useCreateVersion,
@@ -86,7 +102,7 @@ export default function DatasetPage() {
       {canManage && !hasDraft && (
         <FormSection
           title="New version"
-          description="Upload files into a draft version, then publish it."
+          description="Upload files or add links in a draft version, then publish it."
           cols={1}
         >
           <div className="flex flex-wrap gap-2">
@@ -110,7 +126,10 @@ export default function DatasetPage() {
       )}
 
       {versions.length === 0 ? (
-        <Notice title="No versions yet" body="Create a version to upload the dataset's files." />
+        <Notice
+          title="No versions yet"
+          body="Create a version to upload the dataset's files or add links to them."
+        />
       ) : (
         versions.map((v) => (
           <VersionCard
@@ -142,6 +161,7 @@ const VersionCard = ({
 }) => {
   const input = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState<string | null>(null);
+  const [linking, setLinking] = useState(false);
   const createUpload = useCreateUpload(datasetId);
   const complete = useCompleteUpload(datasetId);
   const publish = usePublishVersion(datasetId);
@@ -179,7 +199,7 @@ const VersionCard = ({
       title={`Version ${version.number}${current ? " (current)" : ""}`}
       description={
         draft
-          ? "Draft. Upload files, then publish. Published versions can't change."
+          ? "Draft. Upload files or add links, then publish. Published versions can't change."
           : `Published ${formatDate(version.publishedAt)}${version.notes ? ` · ${version.notes}` : ""}`
       }
       cols={1}
@@ -204,6 +224,10 @@ const VersionCard = ({
               <FileUp />
               {uploading ? `Uploading ${uploading}…` : "Upload file"}
             </Button>
+            <Button variant="outline" size="sm" onClick={() => setLinking(true)}>
+              <Link2 />
+              Add link
+            </Button>
             <Button
               size="sm"
               disabled={publish.isPending || ready.length === 0}
@@ -215,20 +239,111 @@ const VersionCard = ({
         ) : undefined
       }
     >
+      {linking && (
+        <AddLinkDialog
+          datasetId={datasetId}
+          versionId={version.id}
+          onDone={() => setLinking(false)}
+        />
+      )}
       {files.length === 0 ? (
-        <p className="text-muted-foreground text-sm">No files yet.</p>
+        <p className="text-muted-foreground text-sm">No files or links yet.</p>
       ) : (
         <ul className="divide-hairline divide-y text-sm">
           {files.map((f) => (
             <li key={f.id} className="flex items-center justify-between gap-3 py-2">
-              <span className="mono-data text-ink truncate">{f.path}</span>
+              {f.url ? (
+                <a
+                  href={f.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mono-data text-ink inline-flex min-w-0 items-center gap-1.5 hover:underline"
+                  title={f.url}
+                >
+                  <ExternalLink className="size-3.5 shrink-0" />
+                  <span className="truncate">{f.path}</span>
+                </a>
+              ) : (
+                <span className="mono-data text-ink truncate">{f.path}</span>
+              )}
               <span className="text-muted-foreground shrink-0 text-xs">
-                {formatBytes(f.sizeBytes)} · {f.status === "ready" ? "Ready" : "Uploading"}
+                {f.url
+                  ? `Link · ${new URL(f.url).host}`
+                  : `${formatBytes(f.sizeBytes)} · ${f.status === "ready" ? "Ready" : "Uploading"}`}
               </span>
             </li>
           ))}
         </ul>
       )}
     </FormSection>
+  );
+};
+
+/** A link entry: for data that lives elsewhere (a public bucket, a portal). */
+const AddLinkDialog = ({
+  datasetId,
+  versionId,
+  onDone,
+}: {
+  datasetId: string;
+  versionId: string;
+  onDone: () => void;
+}) => {
+  const add = useAddDatasetLink(datasetId);
+  const [url, setUrl] = useState("");
+  const [name, setName] = useState("");
+  const valid = /^https?:\/\/\S+$/i.test(url.trim());
+
+  return (
+    <Dialog open onOpenChange={(o) => !o && onDone()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Add a link</DialogTitle>
+          <DialogDescription>
+            Point at data hosted elsewhere. Learners open the link instead of downloading a file
+            from us.
+          </DialogDescription>
+        </DialogHeader>
+        <form
+          className="space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!valid) return;
+            add.mutate({ versionId, url: url.trim(), name: name.trim() }, { onSuccess: onDone });
+          }}
+        >
+          <div className="space-y-1.5">
+            <Label htmlFor="link-url">URL</Label>
+            <Input
+              id="link-url"
+              type="url"
+              required
+              placeholder="https://example.org/data.csv"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="link-name">Name (optional)</Label>
+            <Input
+              id="link-name"
+              placeholder="Taken from the URL when left blank"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="ghost">
+                Cancel
+              </Button>
+            </DialogClose>
+            <Button type="submit" disabled={!valid || add.isPending}>
+              {add.isPending ? "Adding…" : "Add link"}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 };
