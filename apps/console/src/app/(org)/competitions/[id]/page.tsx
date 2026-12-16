@@ -77,6 +77,7 @@ import {
   type Metric,
 } from "@/hooks/arena";
 import { AnswerKeyDialog } from "@/components/answer-key";
+import { OrgWalletHint } from "@/components/org-wallet-hint";
 
 const METRICS: Metric[] = ["accuracy", "f1", "rocAuc", "mae", "rmse", "logLoss"];
 
@@ -571,6 +572,7 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
           </Field>
           <Field label={tn("rewards")} span="full">
             <PrizeFields value={prize} onChange={setPrize} idPrefix="e-prize" />
+            <OrgWalletHint prize={prize} />
           </Field>
           <Field label={tn("grading")} span="full">
             <GradingFields value={grading} onChange={setGrading} idPrefix="e-grading" />

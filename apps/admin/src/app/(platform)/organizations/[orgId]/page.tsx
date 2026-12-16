@@ -27,6 +27,7 @@ import {
 } from "@datarango/ui";
 
 import { countryName } from "@/components/org-form";
+import { OrgWalletCard } from "@/components/org-wallet-card";
 import { Notice, formatDate } from "@/components/people-ui";
 import { usePlatformOrg, useSetOrgSuspended } from "@/hooks/operations";
 
@@ -148,6 +149,8 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
           )}
         </section>
       </div>
+
+      <OrgWalletCard orgId={org.id} />
 
       <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
         <h2 className="text-ink px-4 pt-4 text-sm font-medium">Members</h2>

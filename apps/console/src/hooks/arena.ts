@@ -371,3 +371,9 @@ export const usePublishResults = (competitionId: string) => {
 /** A cash prize that a platform admin hasn't approved keeps the competition from opening. */
 export const awaitingPrizeApproval = (c: Pick<Competition, "prize" | "prizeApproval">) =>
   c.prize?.kind === "cash" && c.prizeApproval?.status !== "approved";
+
+/** The organization's token wallet, which funds its competitions' token prizes. */
+export const useOrgWallet = (enabled: boolean) =>
+  useApi.query<{ orgId: string; balance: number }>(["org-wallet"], "/economy/wallet/org", {
+    enabled,
+  });
