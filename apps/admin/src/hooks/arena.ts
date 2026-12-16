@@ -98,6 +98,14 @@ export interface Competition {
   /** What each place receives (tokens or cash); the token fields above mirror token prizes. */
   prize: CompetitionPrize;
   grading: CompetitionGrading;
+  /** Set when an organization runs it (seen on Prize Approvals; Datarango's own have none). */
+  orgId?: string | null;
+  /** Cash prizes only: whether a platform admin has approved the prize money. */
+  prizeApproval?: {
+    status: "notNeeded" | "pending" | "approved" | "rejected";
+    note: string | null;
+    reviewedAt: string | null;
+  };
   /** Whether the answer key is uploaded; entries can't be scored without it. */
   hasSolution?: boolean;
   publicSharePercent?: number;
@@ -410,3 +418,25 @@ export const usePublishResults = (competitionId: string) =>
     `/staff/arena/competitions/${competitionId}/results/publish`,
     { invalidates: [COMPETITIONS], toast: { success: "Results published" } },
   );
+
+export type PrizeReviewStatus = "pending" | "approved" | "rejected";
+
+/** Draft competitions offering prize money, by review status. */
+export const usePrizeReviews = (status: PrizeReviewStatus) =>
+  useApi.query<{ competitions: Competition[] }>(
+    ["staff-prize-reviews", status],
+    `/staff/arena/prize-reviews?status=${status}`,
+  );
+
+export const useReviewPrize = () =>
+  useApi.mutation<
+    { competitionId: string; approve: boolean; note?: string },
+    { competition: Competition }
+  >((v) => `/staff/arena/competitions/${v.competitionId}/prize-review`, {
+    invalidates: [["staff-prize-reviews"], COMPETITIONS],
+    toast: { success: "Decision recorded" },
+  });
+
+/** A cash prize that a platform admin hasn't approved keeps the competition from opening. */
+export const awaitingPrizeApproval = (c: Pick<Competition, "prize" | "prizeApproval">) =>
+  c.prize?.kind === "cash" && c.prizeApproval?.status !== "approved";

@@ -32,6 +32,7 @@ import {
 
 import { Notice, Permission, matches, useFormatDate } from "@/components/console-ui";
 import {
+  awaitingPrizeApproval,
   HIGHER_IS_BETTER,
   useCloseCompetition,
   useMyCompetitions,
@@ -210,7 +211,8 @@ const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose
   const open = useOpenCompetition(c.id);
   const endsInFuture = !!c.endsAt && new Date(c.endsAt) > new Date();
   const tk = useTranslations("console.answerKey");
-  const canOpen = c.status === "draft" && endsInFuture && !!c.hasSolution;
+  const canOpen =
+    c.status === "draft" && endsInFuture && !!c.hasSolution && !awaitingPrizeApproval(c);
 
   return (
     <TableRow>
@@ -259,7 +261,13 @@ const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose
                   disabled={!canOpen || open.isPending}
                   onSelect={() => open.mutate()}
                 >
-                  {canOpen ? t("openEntries") : !c.hasSolution ? tk("needed") : t("openNeedsDate")}
+                  {canOpen
+                    ? t("openEntries")
+                    : !c.hasSolution
+                      ? tk("needed")
+                      : awaitingPrizeApproval(c)
+                        ? t("openNeedsApproval")
+                        : t("openNeedsDate")}
                 </DropdownMenuItem>
               )}
               {c.status === "open" && (

@@ -61,6 +61,12 @@ export interface Competition {
   /** What each place receives (tokens or cash); the token fields above mirror token prizes. */
   prize: CompetitionPrize;
   grading: CompetitionGrading;
+  /** Cash prizes only: whether a platform admin has approved the prize money. */
+  prizeApproval?: {
+    status: "notNeeded" | "pending" | "approved" | "rejected";
+    note: string | null;
+    reviewedAt: string | null;
+  };
   /** Whether an answer key is uploaded; submissions can't be scored without one. */
   hasSolution?: boolean;
   /** Share of the answer key's rows the live leaderboard scores (the rest decide the final board). */
@@ -361,3 +367,7 @@ export const usePublishResults = (competitionId: string) => {
     { invalidates: [COMPETITIONS], toast: { success: t("resultsPublished") } },
   );
 };
+
+/** A cash prize that a platform admin hasn't approved keeps the competition from opening. */
+export const awaitingPrizeApproval = (c: Pick<Competition, "prize" | "prizeApproval">) =>
+  c.prize?.kind === "cash" && c.prizeApproval?.status !== "approved";

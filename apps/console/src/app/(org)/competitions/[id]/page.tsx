@@ -63,6 +63,7 @@ import {
   HIGHER_IS_BETTER,
   useCloseCompetition,
   useCompetition,
+  awaitingPrizeApproval,
   useCompetitionEntries,
   useCompetitionGrades,
   usePublishResults,
@@ -156,9 +157,20 @@ export default function CompetitionDetailPage() {
       </Button>,
       <Button
         key="open"
-        disabled={!endsInFuture || !competition.hasSolution || open.isPending}
+        disabled={
+          !endsInFuture ||
+          !competition.hasSolution ||
+          awaitingPrizeApproval(competition) ||
+          open.isPending
+        }
         title={
-          !competition.hasSolution ? tk("needed") : endsInFuture ? undefined : tl("openNeedsDate")
+          !competition.hasSolution
+            ? tk("needed")
+            : awaitingPrizeApproval(competition)
+              ? t("prizeApproval.blocksOpen")
+              : endsInFuture
+                ? undefined
+                : tl("openNeedsDate")
         }
         onClick={() => open.mutate()}
       >
@@ -200,6 +212,18 @@ export default function CompetitionDetailPage() {
         </Badge>
         <span className="text-muted-foreground font-code text-xs">{competition.slug}</span>
       </div>
+
+      {competition.prize?.kind === "cash" &&
+        competition.prizeApproval &&
+        competition.status === "draft" && (
+          <Notice
+            title={t(`prizeApproval.${competition.prizeApproval.status}`)}
+            body={
+              competition.prizeApproval.note ??
+              t(`prizeApproval.${competition.prizeApproval.status}Hint`)
+            }
+          />
+        )}
 
       {isDraft && manageable && !competition.hasSolution && (
         <Notice title={t("noAnswerKey")} body={t("noAnswerKeyHint")} />

@@ -3655,7 +3655,8 @@
         "keep": "Keep it open",
         "closing": "Closing…",
         "confirm": "Close competition"
-      }
+      },
+      "openNeedsApproval": "Open (prize money not approved yet)"
     },
     "competitionDetail": {
       "back": "All competitions",
@@ -3713,7 +3714,18 @@
       "saving": "Saving…",
       "deleteTitle": "Delete {title}?",
       "deleteBody": "The draft is removed for good. Nobody has seen it yet, so nothing else changes.",
-      "grading": "Grading"
+      "grading": "Grading",
+      "prizeApproval": {
+        "blocksOpen": "The prize money needs a platform admin's approval first.",
+        "notNeeded": "No approval needed",
+        "pending": "Prize money waiting for approval",
+        "approved": "Prize money approved",
+        "rejected": "Prize money not approved",
+        "notNeededHint": "",
+        "pendingHint": "Datarango reviews every competition that pays prize money before it can open. You'll see the decision here.",
+        "approvedHint": "You can open the competition once it has an answer key and a future end date.",
+        "rejectedHint": "Change the prize to send it back for review."
+      }
     },
     "newCompetition": {
       "title": "New competition",
