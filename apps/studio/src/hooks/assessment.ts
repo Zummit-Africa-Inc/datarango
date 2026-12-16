@@ -1,5 +1,6 @@
+"use client";
+
 import type { Difficulty } from "@datarango/ui";
-("use client");
 
 import { useApi } from "@datarango/api";
 
