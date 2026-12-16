@@ -3655,7 +3655,8 @@
         "keep": "Geöffnet lassen",
         "closing": "Wird geschlossen…",
         "confirm": "Wettbewerb schließen"
-      }
+      },
+      "openNeedsApproval": "Öffnen (Preisgeld noch nicht genehmigt)"
     },
     "competitionDetail": {
       "back": "Alle Wettbewerbe",
@@ -3713,7 +3714,18 @@
       "saving": "Wird gespeichert…",
       "deleteTitle": "{title} löschen?",
       "deleteBody": "Der Entwurf wird endgültig entfernt. Niemand hat ihn bisher gesehen, daher ändert sich sonst nichts.",
-      "grading": "Bewertung"
+      "grading": "Bewertung",
+      "prizeApproval": {
+        "blocksOpen": "Das Preisgeld muss zuerst von Datarango genehmigt werden.",
+        "notNeeded": "Keine Genehmigung nötig",
+        "pending": "Preisgeld wartet auf Genehmigung",
+        "approved": "Preisgeld genehmigt",
+        "rejected": "Preisgeld nicht genehmigt",
+        "notNeededHint": "",
+        "pendingHint": "Datarango prüft jeden Wettbewerb mit Preisgeld, bevor er starten kann. Die Entscheidung erscheint hier.",
+        "approvedHint": "Du kannst den Wettbewerb öffnen, sobald er einen Lösungsschlüssel und ein zukünftiges Enddatum hat.",
+        "rejectedHint": "Ändere den Preis, um ihn erneut prüfen zu lassen."
+      }
     },
     "newCompetition": {
       "title": "Neuer Wettbewerb",

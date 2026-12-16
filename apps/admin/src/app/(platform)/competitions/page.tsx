@@ -26,6 +26,7 @@ import {
 import { AnswerKeyDialog, CloseDialog } from "@/components/competition-dialogs";
 import { Notice, formatDate } from "@/components/people-ui";
 import {
+  awaitingPrizeApproval,
   HIGHER_IS_BETTER,
   METRIC_LABEL,
   useOpenCompetition,
@@ -132,7 +133,11 @@ const Row = ({
 }) => {
   const open = useOpenCompetition();
   const canOpen =
-    c.status === "draft" && !!c.hasSolution && !!c.endsAt && new Date(c.endsAt) > new Date();
+    c.status === "draft" &&
+    !!c.hasSolution &&
+    !!c.endsAt &&
+    new Date(c.endsAt) > new Date() &&
+    !awaitingPrizeApproval(c);
 
   return (
     <TableRow>
@@ -179,7 +184,9 @@ const Row = ({
                       ? "Open to entries"
                       : !c.hasSolution
                         ? "Open (needs an answer key)"
-                        : "Open (needs a future end date)"}
+                        : awaitingPrizeApproval(c)
+                          ? "Open (prize money not approved yet)"
+                          : "Open (needs a future end date)"}
                   </DropdownMenuItem>
                 </>
               )}

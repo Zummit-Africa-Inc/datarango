@@ -55,6 +55,7 @@ import {
   METRIC_LABEL,
   useDeleteCompetition,
   useOpenCompetition,
+  awaitingPrizeApproval,
   usePublishResults,
   useSetManualGrade,
   useStaffCompetition,
@@ -157,13 +158,20 @@ export default function CompetitionDetailPage() {
       </Button>,
       <Button
         key="open"
-        disabled={!canOpen || !competition.hasSolution || open.isPending}
+        disabled={
+          !canOpen ||
+          !competition.hasSolution ||
+          awaitingPrizeApproval(competition) ||
+          open.isPending
+        }
         title={
           !competition.hasSolution
             ? "Needs an answer key"
-            : canOpen
-              ? undefined
-              : "Needs a future end date"
+            : awaitingPrizeApproval(competition)
+              ? "The prize money needs approval (Prize Approvals)"
+              : canOpen
+                ? undefined
+                : "Needs a future end date"
         }
         onClick={() => open.mutate({ competitionId })}
       >
@@ -185,6 +193,24 @@ export default function CompetitionDetailPage() {
       subtitle={competition.summary || undefined}
       actions={actions}
     >
+      {competition.prize?.kind === "cash" && isDraft && competition.prizeApproval && (
+        <Notice
+          title={
+            {
+              notNeeded: "Prize money approval",
+              pending: "Prize money waiting for approval",
+              approved: "Prize money approved",
+              rejected: "Prize money not approved",
+            }[competition.prizeApproval.status]
+          }
+          body={
+            competition.prizeApproval.note ??
+            (competition.prizeApproval.status === "approved"
+              ? "It can open once it has an answer key and a future end date."
+              : "A platform admin with arena:prizes:approve decides on Prize Approvals.")
+          }
+        />
+      )}
       <div className="text-muted-foreground flex flex-wrap items-center gap-3 text-sm">
         <Badge
           appearance={competition.status === "closed" ? "outline" : "soft"}
