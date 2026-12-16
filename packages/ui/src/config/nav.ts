@@ -215,6 +215,13 @@ export const ORG_NAV: NavGroup[] = [
         keywords: ["seats", "invoices", "usage"],
       },
       {
+        label: "Token Wallet",
+        href: "/wallet",
+        icon: Coins,
+        permission: "org.billing.view",
+        keywords: ["tokens", "prizes", "buy tokens", "statement"],
+      },
+      {
         label: "Settings",
         href: "/org-settings",
         icon: Settings,

@@ -2584,7 +2584,10 @@
       "redemptionCommit": "Unlock settled",
       "redemptionRelease": "Refunded",
       "adjustment": "Adjustment",
-      "purchase": "Bought"
+      "purchase": "Bought",
+      "prizeHold": "Prize pool held",
+      "prizePayout": "Prize",
+      "prizeRefund": "Prize pool returned"
     },
     "unlockFailed": "Unlock did not complete",
     "unlocked": "Course unlocked",
@@ -4222,7 +4225,35 @@
     },
     "orgWallet": {
       "covered": "Your organization's wallet holds {balance} tokens. The prize pool is taken from it when the competition opens.",
-      "short": "Your organization's wallet holds {balance} tokens, short of the {pool}-token pool. It must cover the pool before the competition can open; ask Datarango to credit it."
+      "short": "Your organization's wallet holds {balance} tokens, short of the {pool}-token pool. It must cover the pool before the competition can open. Buy tokens on the Token Wallet page."
+    },
+    "wallet": {
+      "title": "Token Wallet",
+      "subtitle": "Tokens your organization uses for competition prizes.",
+      "cantView": "You can't see the token wallet",
+      "needs": "This needs the <p></p> permission.",
+      "balance": "Balance",
+      "balanceHint": "Available for new competitions",
+      "committed": "Held for prizes",
+      "committedHint": "Taken when competitions opened, paid to winners at the end",
+      "statement": "Statement",
+      "purchases": "Token purchases",
+      "pack": "{tokens} tokens",
+      "empty": "No tokens yet",
+      "emptyHint": "Buy a pack to fund token prizes for your competitions.",
+      "emptyHintNoBuy": "Someone with billing access can buy tokens for the organization.",
+      "buyDescription": "Paid by your organization. The tokens go to the organization's wallet once the payment is confirmed.",
+      "status": {
+        "pending": "Pending",
+        "paid": "Paid",
+        "declined": "Declined"
+      },
+      "paystackReturn": {
+        "doneTitle": "{count, plural, one {# token} other {# tokens}} added",
+        "doneTitleBare": "Tokens added",
+        "doneBody": "They're in your organization's wallet, ready for competition prizes.",
+        "toWallet": "Go to the wallet"
+      }
     }
   },
   "difficulty": {
