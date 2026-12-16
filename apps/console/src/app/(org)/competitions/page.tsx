@@ -84,7 +84,7 @@ export default function CompetitionsPage() {
       matches(search, c.title, c.summary) &&
       (status.length === 0 || status.includes(c.status)) &&
       (scope.length === 0 ||
-        scope.includes(c.orgId ? "private" : "public") ||
+        scope.includes(c.orgId && !c.isPublic ? "private" : "public") ||
         (scope.includes("yours") && c.yours)),
   );
 
@@ -238,8 +238,8 @@ const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose
       </TableCell>
       <TableCell className="text-xs whitespace-nowrap">
         <span className="text-ink flex items-center gap-1.5">
-          {c.orgId ? <Lock className="size-3.5" /> : <Trophy className="size-3.5" />}
-          {c.orgId ? t("private") : t("public")}
+          {c.orgId && !c.isPublic ? <Lock className="size-3.5" /> : <Trophy className="size-3.5" />}
+          {c.orgId && !c.isPublic ? t("private") : t("public")}
         </span>
         <span className="text-muted-foreground">{c.yours ? t("runByYou") : t("runByOther")}</span>
       </TableCell>

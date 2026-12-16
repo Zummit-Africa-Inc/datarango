@@ -470,7 +470,7 @@ const RulesPanel = ({ competition }: { competition: Competition }) => {
           },
           {
             label: t("whoCanEnter"),
-            value: competition.orgId ? t("orgMembers") : t("everyone"),
+            value: competition.orgId && !competition.isPublic ? t("orgMembers") : t("everyone"),
           },
         ]}
       />

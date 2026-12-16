@@ -3232,7 +3232,8 @@
       "ssoRemoved": "SSO connection removed",
       "competitionSaved": "Competition saved",
       "competitionDeleted": "Competition deleted",
-      "resultsPublished": "Results published"
+      "resultsPublished": "Results published",
+      "visibilityChanged": "Visibility updated"
     },
     "members": {
       "title": "Members",
@@ -3658,7 +3659,15 @@
       "publishing": "Publishing…",
       "publish": "Publish",
       "unpublish": "Unpublish",
-      "edit": "Edit in Studio"
+      "edit": "Edit in Studio",
+      "visibility": {
+        "public": "Public",
+        "private": "Organization only",
+        "makePublic": "Make public",
+        "makePrivate": "Keep in organization",
+        "makePublicHint": "List it on Datarango for anyone to find and enrol in",
+        "makePrivateHint": "Only your organization's members (and people assigned it) can see it"
+      }
     },
     "competitions": {
       "title": "Competitions",
@@ -3770,6 +3779,14 @@
         "pendingHint": "Datarango reviews every competition that pays prize money before it can open. You'll see the decision here.",
         "approvedHint": "You can open the competition once it has an answer key and a future end date.",
         "rejectedHint": "Change the prize to send it back for review."
+      },
+      "visibility": {
+        "title": "Visibility",
+        "public": "Public on Datarango",
+        "private": "Organization only",
+        "makePublic": "Make public",
+        "makePrivate": "Keep in organization",
+        "hint": "Organization competitions are private to your members unless you make them public. A public competition needs a public dataset."
       }
     },
     "newCompetition": {

@@ -44,8 +44,10 @@ export const HIGHER_IS_BETTER: Record<Metric, boolean> = {
 export interface Competition {
   id: string;
   ownerId: string;
-  /** Null for a public competition. Set means org-private — enforced by RLS, not by a filter here. */
+  /** Null for a public competition. Set means the org's — private unless {@link isPublic}. */
   orgId: string | null;
+  /** An org competition the org has made public (listed for everyone). */
+  isPublic?: boolean;
   slug: string;
   title: string;
   summary: string;
@@ -341,6 +343,15 @@ export const useDeleteCompetition = (competitionId: string) => {
     invalidates: [COMPETITIONS],
     toast: { success: t("competitionDeleted") },
   });
+};
+
+/** Public on Datarango or kept to the organization. Owner only; public needs a public dataset. */
+export const useSetCompetitionVisibility = (competitionId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ isPublic: boolean }, { competition: Competition }>(
+    `/arena/competitions/${competitionId}/visibility`,
+    { method: "PUT", invalidates: [COMPETITIONS], toast: { success: t("visibilityChanged") } },
+  );
 };
 
 /** Graded entries after the close, with links to their code. Owner only. */

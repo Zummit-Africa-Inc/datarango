@@ -100,6 +100,8 @@ export interface Competition {
   /** What each place receives. Optional: discover cards from older indexes may lack it. */
   prize?: CompetitionPrize;
   grading?: CompetitionGrading;
+  /** An org competition its org made public (open to everyone). */
+  isPublic?: boolean;
   /** Entries must attach their code (automatic grading weighs readability). */
   requiresCode?: boolean;
   closedAt?: string | null;

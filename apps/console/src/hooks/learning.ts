@@ -29,6 +29,8 @@ export interface Course {
   title: string;
   summary: string;
   status: CourseStatus;
+  /** An org course listed for everyone (true) or kept to the org (false). */
+  isPublic?: boolean;
   currentVersionId: string | null;
   createdAt: string;
   updatedAt: string;
@@ -169,6 +171,19 @@ export const usePublishOrgCourse = (orgId: string) => {
   return useApi.mutation<{ courseId: string }, Course>(
     (v) => `/learning/catalog/orgs/${orgId}/courses/${v.courseId}/publish`,
     { invalidates: [orgCoursesKey(orgId)], toast: { success: t("published") } },
+  );
+};
+
+/** Public (listed, open to anyone) or kept to the organization. */
+export const useSetOrgCourseVisibility = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ courseId: string; isPublic: boolean }, Course>(
+    (v) => `/learning/catalog/orgs/${orgId}/courses/${v.courseId}/visibility`,
+    {
+      method: "PUT",
+      invalidates: [orgCoursesKey(orgId)],
+      toast: { success: t("visibilityChanged") },
+    },
   );
 };
 
