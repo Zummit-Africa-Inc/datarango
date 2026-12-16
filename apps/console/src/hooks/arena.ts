@@ -186,6 +186,41 @@ export const useCreateOrgCompetition = () => {
   );
 };
 
+/** A presigned PUT for the hidden answer key. */
+export interface SolutionTicket {
+  uploadUrl: string;
+  method: string;
+  contentType: string;
+  expiresAt: string;
+}
+
+export const useCreateSolutionUpload = () =>
+  useApi.mutation<{ competitionId: string }, SolutionTicket>(
+    (v) => `/arena/competitions/${v.competitionId}/solution/uploads`,
+    {},
+  );
+
+export const useCompleteSolutionUpload = () =>
+  useApi.mutation<
+    { competitionId: string; idColumn: string; targetColumn: string },
+    { competition: Competition }
+  >((v) => `/arena/competitions/${v.competitionId}/solution/complete`, {
+    invalidates: [COMPETITIONS],
+  });
+
+/**
+ * Sends the file straight to storage. The URL carries its own signature, so
+ * nothing from the API client (auth, org header) belongs on this request.
+ */
+export const putSolution = async (ticket: SolutionTicket, file: File): Promise<void> => {
+  const res = await fetch(ticket.uploadUrl, {
+    method: ticket.method || "PUT",
+    headers: { "Content-Type": ticket.contentType },
+    body: file,
+  });
+  if (!res.ok) throw new Error(`Storage refused the upload (HTTP ${res.status}).`);
+};
+
 export const useOpenCompetition = (competitionId: string) => {
   const t = useTranslations("console.toasts");
   return useApi.mutation<void, { competition: Competition }>(

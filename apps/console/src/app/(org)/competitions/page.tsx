@@ -209,7 +209,8 @@ const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose
   const formatDate = useFormatDate();
   const open = useOpenCompetition(c.id);
   const endsInFuture = !!c.endsAt && new Date(c.endsAt) > new Date();
-  const canOpen = c.status === "draft" && endsInFuture;
+  const tk = useTranslations("console.answerKey");
+  const canOpen = c.status === "draft" && endsInFuture && !!c.hasSolution;
 
   return (
     <TableRow>
@@ -258,7 +259,7 @@ const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose
                   disabled={!canOpen || open.isPending}
                   onSelect={() => open.mutate()}
                 >
-                  {canOpen ? t("openEntries") : t("openNeedsDate")}
+                  {canOpen ? t("openEntries") : !c.hasSolution ? tk("needed") : t("openNeedsDate")}
                 </DropdownMenuItem>
               )}
               {c.status === "open" && (

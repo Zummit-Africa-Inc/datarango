@@ -4166,6 +4166,25 @@
       "title": "Datarango Console",
       "template": "{page} · Datarango Console",
       "description": "Organization dashboard — members, assignments, progress, billing."
+    },
+    "answerKey": {
+      "file": "Answer file (CSV)",
+      "fileHint": "One row per test example: its id and the true value. Entries are scored against it; nobody can download it.",
+      "idColumn": "Id column",
+      "targetColumn": "Answer column",
+      "dialogTitle": "Answer key for {title}",
+      "dialogHint": "Upload the answers entries are scored against. The competition can open once this is in place.",
+      "replaceHint": "Replacing the answer key re-scores every entry against the new one.",
+      "save": "Save answer key",
+      "uploading": "Uploading…",
+      "cancel": "Cancel",
+      "saved": "Answer key saved",
+      "upload": "Upload answer key",
+      "replace": "Replace answer key",
+      "failedAfterCreate": "The competition was created, but the answer key didn't upload: {reason}. Upload it from the competition page.",
+      "needed": "Needs an answer key",
+      "section": "Answer key",
+      "sectionHint": "Entries are scored automatically against this file."
     }
   },
   "difficulty": {

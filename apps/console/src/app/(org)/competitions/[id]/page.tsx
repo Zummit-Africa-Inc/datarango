@@ -60,6 +60,7 @@ import {
   type CompetitionEntry,
   type Metric,
 } from "@/hooks/arena";
+import { AnswerKeyDialog } from "@/components/answer-key";
 
 const METRICS: Metric[] = ["accuracy", "f1", "rocAuc", "mae", "rmse", "logLoss"];
 
@@ -84,6 +85,8 @@ export default function CompetitionDetailPage() {
   const tl = useTranslations("console.competitions");
   const tm = useTranslations("competitions.metric");
   const td = useTranslations("difficulty");
+  const tk = useTranslations("console.answerKey");
+  const [keyOpen, setKeyOpen] = useState(false);
   const format = useFormatter();
   const formatDate = useFormatDate();
   const router = useRouter();
@@ -138,11 +141,20 @@ export default function CompetitionDetailPage() {
       </Button>,
       <Button
         key="open"
-        disabled={!endsInFuture || open.isPending}
-        title={endsInFuture ? undefined : tl("openNeedsDate")}
+        disabled={!endsInFuture || !competition.hasSolution || open.isPending}
+        title={
+          !competition.hasSolution ? tk("needed") : endsInFuture ? undefined : tl("openNeedsDate")
+        }
         onClick={() => open.mutate()}
       >
         {tl("openEntries")}
+      </Button>,
+    );
+  }
+  if (manageable && competition.status !== "closed") {
+    actions.push(
+      <Button key="key" variant="outline" onClick={() => setKeyOpen(true)}>
+        {competition.hasSolution ? tk("replace") : tk("upload")}
       </Button>,
     );
   }
@@ -261,6 +273,7 @@ export default function CompetitionDetailPage() {
       )}
 
       {editing && <EditDialog competition={competition} onDone={() => setEditing(false)} />}
+      {keyOpen && <AnswerKeyDialog competition={competition} onDone={() => setKeyOpen(false)} />}
 
       {confirm === "delete" && (
         <ConfirmDialog
