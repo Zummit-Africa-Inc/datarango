@@ -19,8 +19,12 @@ export const SocialButtons = () => {
 
   const start = (provider: "google" | "github") => {
     const dest = returnTo.startsWith("http") ? "/dashboard" : returnTo;
+    // The origin says which of web's configured addresses to come back to
+    // (one stack can serve localhost and a staging domain); accounts ignores
+    // anything it doesn't know.
     window.location.assign(
-      `${API_URL}/auth/external/${provider}?returnTo=${encodeURIComponent(dest)}`,
+      `${API_URL}/auth/external/${provider}?returnTo=${encodeURIComponent(dest)}` +
+        `&origin=${encodeURIComponent(window.location.origin)}`,
     );
   };
 
