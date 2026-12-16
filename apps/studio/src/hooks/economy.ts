@@ -113,3 +113,44 @@ export const useUpsertCoursePrice = (courseId: string) =>
     invalidates: [["course-price", courseId], ["catalog-courses"]],
     toast: { success: "Price saved." },
   });
+
+// ── The creator's wallet ────────────────────────────────────────────────────
+
+export interface WalletStatementData {
+  balance: number;
+  entries: import("@datarango/ui").StatementLine[];
+  total: number;
+}
+
+/** The creator's balance and statement (their personal wallet, same as in the learner app). */
+export const useWalletStatement = () =>
+  useApi.query<WalletStatementData>(["wallet-statement"], "/economy/wallet/entries", {
+    params: { pageSize: 100 },
+  });
+
+export const useTokenPacks = () =>
+  useApi.query<{ packs: import("@datarango/ui").TokenPack[] }>(
+    ["token-packs"],
+    "/economy/billing/token-packs",
+    { staleTime: 5 * 60_000 },
+  );
+
+/** Opens Paystack for a pack; Paystack sends the creator back to the studio. */
+export const useBuyTokens = () =>
+  useApi.mutation<
+    { packCode: string; currency: string; returnTo: "studio" },
+    { purchase: { id: string; tokens: number }; checkoutUrl: string | null }
+  >("/economy/billing/token-purchases");
+
+export interface StudioTokenPurchase {
+  id: string;
+  tokens: number;
+  status: "pending" | "paid" | "declined";
+  failureMessage: string | null;
+}
+
+export const useConfirmTokenPurchase = () =>
+  useApi.mutation<{ reference: string }, { purchase: StudioTokenPurchase }>(
+    "/economy/billing/token-purchases/confirm",
+    { invalidates: [["wallet-statement"], ["wallet-balance"]], toast: { error: false } },
+  );
