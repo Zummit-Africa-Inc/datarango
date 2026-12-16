@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
+import type { CompetitionGrading, CompetitionPrize } from "@datarango/ui";
 
 /**
  * Learner-facing arena API — datasets and competitions.
@@ -96,6 +97,9 @@ export interface Competition {
   publicSharePercent: number;
   tokenRewardTotal: number;
   tokenRewardPlacements: number;
+  /** What each place receives. Optional: discover cards from older indexes may lack it. */
+  prize?: CompetitionPrize;
+  grading?: CompetitionGrading;
   createdAt: string;
   updatedAt: string;
   difficulty?: string;

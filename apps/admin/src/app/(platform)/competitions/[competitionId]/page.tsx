@@ -19,10 +19,15 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DEFAULT_GRADING,
   DifficultyBadge,
   DifficultySelect,
+  GradingFields,
+  GradingSummary,
   Input,
   PageLayout,
+  PrizeFields,
+  PrizeSummary,
   PropertyList,
   Select,
   SelectContent,
@@ -32,7 +37,12 @@ import {
   Skeleton,
   StatCard,
   Textarea,
+  gradingProblem,
+  prizeDraftFrom,
+  prizeDraftProblem,
+  prizeInputFrom,
   type Column,
+  type CompetitionGrading,
   type Difficulty,
 } from "@datarango/ui";
 
@@ -208,13 +218,8 @@ export default function CompetitionDetailPage() {
             },
             { label: "Submissions per day", value: String(competition.maxSubmissionsPerDay) },
             { label: "Difficulty", value: <DifficultyBadge value={competition.difficulty} /> },
-            {
-              label: "Reward",
-              value:
-                competition.tokenRewardTotal > 0
-                  ? `${competition.tokenRewardTotal.toLocaleString("en-US")} tokens, top ${competition.tokenRewardPlacements}`
-                  : "None",
-            },
+            { label: "Prize", value: <PrizeSummary prize={competition.prize} /> },
+            { label: "Grading", value: <GradingSummary grading={competition.grading} /> },
             { label: "Answer key", value: competition.hasSolution ? "Uploaded" : "Not uploaded" },
             ...(competition.publicSharePercent != null
               ? [
@@ -431,16 +436,23 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
   const [startsAt, setStartsAt] = useState(toLocalInput(competition.startsAt));
   const [endsAt, setEndsAt] = useState(toLocalInput(competition.endsAt));
   const [maxPerDay, setMaxPerDay] = useState(competition.maxSubmissionsPerDay);
-  const [rewardTotal, setRewardTotal] = useState(competition.tokenRewardTotal);
-  const [placements, setPlacements] = useState(Math.max(1, competition.tokenRewardPlacements));
+  const [prize, setPrize] = useState(() => prizeDraftFrom(competition.prize));
+  const [grading, setGrading] = useState<CompetitionGrading>(
+    competition.grading ?? DEFAULT_GRADING,
+  );
   const [difficulty, setDifficulty] = useState<Difficulty>(asDifficulty(competition.difficulty));
 
   const timelineBad = !!startsAt && !!endsAt && new Date(endsAt) <= new Date(startsAt);
-  const valid = title.trim().length > 0 && !timelineBad && maxPerDay >= 1;
+  const valid =
+    title.trim().length > 0 &&
+    !timelineBad &&
+    maxPerDay >= 1 &&
+    !prizeDraftProblem(prize) &&
+    !gradingProblem(grading);
 
   return (
     <Dialog open onOpenChange={(o) => !o && onDone()}>
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Edit competition</DialogTitle>
           <DialogDescription>You can change a competition until it opens.</DialogDescription>
@@ -505,26 +517,12 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
               onChange={(e) => setMaxPerDay(Number(e.target.value))}
             />
           </Field>
-          <Field label="Total tokens" htmlFor="c-reward">
-            <Input
-              id="c-reward"
-              type="number"
-              min={0}
-              value={rewardTotal}
-              onChange={(e) => setRewardTotal(Number(e.target.value))}
-            />
+          <Field label="Prize" span="full">
+            <PrizeFields value={prize} onChange={setPrize} idPrefix="e-prize" />
           </Field>
-          {rewardTotal > 0 && (
-            <Field label="Places that share it" htmlFor="c-places">
-              <Input
-                id="c-places"
-                type="number"
-                min={1}
-                value={placements}
-                onChange={(e) => setPlacements(Number(e.target.value))}
-              />
-            </Field>
-          )}
+          <Field label="Grading" span="full">
+            <GradingFields value={grading} onChange={setGrading} idPrefix="e-grading" />
+          </Field>
         </div>
         <DialogFooter>
           <DialogClose asChild>
@@ -541,8 +539,8 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
                   startsAt: startsAt ? new Date(startsAt).toISOString() : null,
                   endsAt: endsAt ? new Date(endsAt).toISOString() : null,
                   maxSubmissionsPerDay: maxPerDay,
-                  tokenRewardTotal: rewardTotal,
-                  tokenRewardPlacements: placements,
+                  prize: prizeInputFrom(prize),
+                  grading,
                   difficulty,
                 },
                 { onSuccess: onDone },

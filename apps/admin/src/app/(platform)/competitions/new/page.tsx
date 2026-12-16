@@ -8,7 +8,9 @@ import { useMemo, useState } from "react";
 import { useStaffPermission } from "@datarango/auth";
 import {
   Button,
+  DEFAULT_GRADING,
   DifficultySelect,
+  GradingFields,
   Input,
   PageLayout,
   Select,
@@ -16,8 +18,14 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  PrizeFields,
   Textarea,
+  emptyPrizeDraft,
+  gradingProblem,
+  prizeDraftProblem,
+  prizeInputFrom,
   toast,
+  type CompetitionGrading,
   type Difficulty,
 } from "@datarango/ui";
 
@@ -59,8 +67,8 @@ export default function NewCompetitionPage() {
   const [startsAt, setStartsAt] = useState("");
   const [endsAt, setEndsAt] = useState("");
   const [maxPerDay, setMaxPerDay] = useState(5);
-  const [rewardTotal, setRewardTotal] = useState(0);
-  const [placements, setPlacements] = useState(3);
+  const [prize, setPrize] = useState(emptyPrizeDraft);
+  const [grading, setGrading] = useState<CompetitionGrading>(DEFAULT_GRADING);
   const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
   const [keyFile, setKeyFile] = useState<File | null>(null);
   const [idColumn, setIdColumn] = useState("id");
@@ -95,8 +103,10 @@ export default function NewCompetitionPage() {
         startsAt: startsAt ? new Date(startsAt).toISOString() : null,
         endsAt: endsAt ? new Date(endsAt).toISOString() : null,
         maxSubmissionsPerDay: maxPerDay,
-        tokenRewardTotal: rewardTotal,
-        tokenRewardPlacements: rewardTotal > 0 ? placements : 0,
+        tokenRewardTotal: 0,
+        tokenRewardPlacements: 0,
+        prize: prizeInputFrom(prize),
+        grading,
         difficulty,
       });
       try {
@@ -144,7 +154,9 @@ export default function NewCompetitionPage() {
     targetColumn.trim().length > 0 &&
     maxPerDay >= 1 &&
     (!endsAt || endsInFuture) &&
-    startsBeforeEnd;
+    startsBeforeEnd &&
+    !prizeDraftProblem(prize) &&
+    !gradingProblem(grading);
 
   return (
     <PageLayout
@@ -313,25 +325,18 @@ export default function NewCompetitionPage() {
             onChange={(e) => setMaxPerDay(Math.max(1, Number(e.target.value) || 1))}
           />
         </Field>
-        <Field label="Reward tokens (total)" htmlFor="c-reward" hint="0 for none.">
-          <Input
-            id="c-reward"
-            type="number"
-            min={0}
-            value={rewardTotal}
-            onChange={(e) => setRewardTotal(Math.max(0, Number(e.target.value) || 0))}
-          />
-        </Field>
-        <Field label="Paying places" htmlFor="c-places">
-          <Input
-            id="c-places"
-            type="number"
-            min={1}
-            disabled={rewardTotal === 0}
-            value={placements}
-            onChange={(e) => setPlacements(Math.max(1, Number(e.target.value) || 1))}
-          />
-        </Field>
+      </FormSection>
+
+      <FormSection
+        title="Prize"
+        description="Tokens go to winners' wallets. Prize money is recorded when the competition is finalized and paid out by staff."
+        cols={1}
+      >
+        <PrizeFields value={prize} onChange={setPrize} idPrefix="c-prize" />
+      </FormSection>
+
+      <FormSection title="Grading" description="How the final standings are decided." cols={1}>
+        <GradingFields value={grading} onChange={setGrading} idPrefix="c-grading" />
       </FormSection>
 
       <FormActions>
