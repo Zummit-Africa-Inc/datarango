@@ -4167,5 +4167,11 @@
       "template": "{page} · Datarango Console",
       "description": "Organization dashboard — members, assignments, progress, billing."
     }
+  },
+  "difficulty": {
+    "label": "Difficulty",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
   }
 }

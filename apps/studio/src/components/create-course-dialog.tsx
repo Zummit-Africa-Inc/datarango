@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DifficultySelect,
   Input,
   Label,
   Select,
@@ -20,6 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
+  type Difficulty,
 } from "@datarango/ui";
 
 import { useCourseOwnerOrgs, useCreateCourse, useCreateOrgCourse } from "@/hooks/catalog";
@@ -58,6 +60,7 @@ export const CreateCourseDialog = ({
   const ownerOrg = orgs.find((o) => o.id === effectiveOwner);
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
+  const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
   // Tracked separately so a creator who edits the slug isn't fighting the
   // title-derived default on every keystroke.
   const [slug, setSlug] = useState("");
@@ -70,6 +73,7 @@ export const CreateCourseDialog = ({
   const reset = () => {
     setTitle("");
     setSummary("");
+    setDifficulty("beginner");
     setSlug("");
     setSlugTouched(false);
     setImageUrl("");
@@ -91,6 +95,7 @@ export const CreateCourseDialog = ({
       slug: effectiveSlug,
       title: title.trim(),
       summary: summary.trim(),
+      difficulty,
       ...(imageUrl.trim() ? { imageUrl: imageUrl.trim() } : {}),
     };
 
@@ -174,6 +179,18 @@ export const CreateCourseDialog = ({
                 placeholder="What a learner walks away with."
                 rows={3}
               />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="course-difficulty">Difficulty</Label>
+              <DifficultySelect
+                id="course-difficulty"
+                value={difficulty}
+                onChange={setDifficulty}
+              />
+              <p className="text-muted-foreground text-xs">
+                Shown to learners. Each finished lesson earns 2, 5 or 10 XP by difficulty.
+              </p>
             </div>
 
             <div className="space-y-1.5">

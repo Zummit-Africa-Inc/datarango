@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { Button, Input, Textarea } from "@datarango/ui";
+import { Button, DifficultySelect, Input, Textarea, type Difficulty } from "@datarango/ui";
 
 import { Field, FormActions, FormSection } from "@/components/form";
 import { lines, type CourseInput } from "@/hooks/courses";
@@ -30,6 +30,7 @@ export const CourseForm = ({
   const [summary, setSummary] = useState(initial?.summary ?? "");
   const [imageUrl, setImageUrl] = useState(initial?.imageUrl ?? "");
   const [targetAudience, setTargetAudience] = useState(initial?.targetAudience ?? "");
+  const [difficulty, setDifficulty] = useState<Difficulty>(initial?.difficulty ?? "beginner");
   const [overview, setOverview] = useState(initial?.overview ?? "");
   const [outcomes, setOutcomes] = useState((initial?.learningOutcomes ?? []).join("\n"));
   const [prerequisites, setPrerequisites] = useState((initial?.prerequisites ?? []).join("\n"));
@@ -47,6 +48,7 @@ export const CourseForm = ({
           imageUrl: imageUrl.trim() || null,
           overview: overview.trim() || null,
           targetAudience: targetAudience.trim() || null,
+          difficulty,
           learningOutcomes: lines(outcomes),
           prerequisites: lines(prerequisites),
         });
@@ -74,6 +76,13 @@ export const CourseForm = ({
             value={imageUrl}
             onChange={(e) => setImageUrl(e.target.value)}
           />
+        </Field>
+        <Field
+          label="Difficulty"
+          htmlFor="course-difficulty"
+          hint="Lessons earn 2, 5 or 10 XP by difficulty."
+        >
+          <DifficultySelect id="course-difficulty" value={difficulty} onChange={setDifficulty} />
         </Field>
       </FormSection>
 

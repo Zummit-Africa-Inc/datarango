@@ -12,9 +12,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DifficultySelect,
   Input,
   Label,
   Textarea,
+  type Difficulty,
 } from "@datarango/ui";
 
 import { useCreateQuiz } from "@/hooks/assessment";
@@ -29,6 +31,7 @@ export const CreateQuizDialog = () => {
   const [threshold, setThreshold] = useState("70");
   const [maxAttempts, setMaxAttempts] = useState("0");
   const [minutes, setMinutes] = useState("");
+  const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
 
   const thresholdValue = Number(threshold);
   const attemptsValue = Number(maxAttempts);
@@ -46,6 +49,7 @@ export const CreateQuizDialog = () => {
     setThreshold("70");
     setMaxAttempts("0");
     setMinutes("");
+    setDifficulty("beginner");
   };
 
   const submit = (e: React.FormEvent) => {
@@ -61,6 +65,7 @@ export const CreateQuizDialog = () => {
         maxAttempts: attemptsValue,
         // Blank means untimed, which is a real choice rather than a missing value.
         timeLimitSeconds: minutes.trim() && parsedMinutes > 0 ? parsedMinutes * 60 : null,
+        difficulty,
       },
       {
         onSuccess: (quiz) => {
@@ -114,6 +119,11 @@ export const CreateQuizDialog = () => {
                 placeholder="What this quiz checks."
                 rows={2}
               />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="quiz-difficulty">Difficulty</Label>
+              <DifficultySelect id="quiz-difficulty" value={difficulty} onChange={setDifficulty} />
             </div>
 
             <div className="grid grid-cols-3 gap-3">

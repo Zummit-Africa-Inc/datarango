@@ -18,8 +18,10 @@ import {
 
 import { usePermission, useUser } from "@datarango/auth";
 import {
+  asDifficulty,
   Badge,
   Button,
+  createColumns,
   DataTable,
   Dialog,
   DialogContent,
@@ -27,6 +29,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DifficultyBadge,
+  DifficultySelect,
   Input,
   PageLayout,
   PropertyList,
@@ -38,8 +42,8 @@ import {
   Skeleton,
   StatCard,
   Textarea,
-  createColumns,
   type Column,
+  type Difficulty,
 } from "@datarango/ui";
 
 import { BackButton, Field, FormSection, Notice, useFormatDate } from "@/components/console-ui";
@@ -79,6 +83,7 @@ export default function CompetitionDetailPage() {
   const t = useTranslations("console.competitionDetail");
   const tl = useTranslations("console.competitions");
   const tm = useTranslations("competitions.metric");
+  const td = useTranslations("difficulty");
   const format = useFormatter();
   const formatDate = useFormatDate();
   const router = useRouter();
@@ -206,6 +211,7 @@ export default function CompetitionDetailPage() {
               icon: Users,
               value: t("dailyCapValue", { count: competition.maxSubmissionsPerDay }),
             },
+            { label: td("label"), value: <DifficultyBadge value={competition.difficulty} /> },
             { label: t("reward"), icon: Coins, value: reward },
             {
               label: t("answerKey"),
@@ -416,6 +422,8 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
   const [maxPerDay, setMaxPerDay] = useState(competition.maxSubmissionsPerDay);
   const [rewardTotal, setRewardTotal] = useState(competition.tokenRewardTotal);
   const [placements, setPlacements] = useState(Math.max(1, competition.tokenRewardPlacements));
+  const [difficulty, setDifficulty] = useState<Difficulty>(asDifficulty(competition.difficulty));
+  const td = useTranslations("difficulty");
 
   const timelineBad = !!startsAt && !!endsAt && new Date(endsAt) <= new Date(startsAt);
   const valid = title.trim().length > 0 && !timelineBad && maxPerDay >= 1;
@@ -431,6 +439,7 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
         maxSubmissionsPerDay: maxPerDay,
         tokenRewardTotal: rewardTotal,
         tokenRewardPlacements: placements,
+        difficulty,
       },
       { onSuccess: onDone },
     );
@@ -467,6 +476,9 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
                 ))}
               </SelectContent>
             </Select>
+          </Field>
+          <Field label={td("label")} htmlFor="c-difficulty">
+            <DifficultySelect id="c-difficulty" value={difficulty} onChange={setDifficulty} />
           </Field>
           <Field label={t("starts")} htmlFor="c-starts" hint={t("startsHint")}>
             <Input

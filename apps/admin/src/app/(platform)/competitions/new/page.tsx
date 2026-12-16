@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { useStaffPermission } from "@datarango/auth";
 import {
   Button,
+  DifficultySelect,
   Input,
   PageLayout,
   Select,
@@ -16,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
+  type Difficulty,
 } from "@datarango/ui";
 
 import { Field, FormActions, FormSection } from "@/components/form";
@@ -55,6 +57,7 @@ export default function NewCompetitionPage() {
   const [maxPerDay, setMaxPerDay] = useState(5);
   const [rewardTotal, setRewardTotal] = useState(0);
   const [placements, setPlacements] = useState(3);
+  const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
 
   const { data: listing } = useDatasetVersions(datasetId);
   const datasets = useMemo(
@@ -124,6 +127,9 @@ export default function NewCompetitionPage() {
             onChange={(e) => setSummary(e.target.value)}
             placeholder="What competitors are predicting, and how it's judged."
           />
+        </Field>
+        <Field label="Difficulty" htmlFor="c-difficulty">
+          <DifficultySelect id="c-difficulty" value={difficulty} onChange={setDifficulty} />
         </Field>
       </FormSection>
 
@@ -266,6 +272,7 @@ export default function NewCompetitionPage() {
                 maxSubmissionsPerDay: maxPerDay,
                 tokenRewardTotal: rewardTotal,
                 tokenRewardPlacements: rewardTotal > 0 ? placements : 0,
+                difficulty,
               },
               { onSuccess: () => router.push("/competitions") },
             )

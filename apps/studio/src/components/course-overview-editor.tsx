@@ -3,7 +3,14 @@
 import { useEffect, useState } from "react";
 import { Plus, X } from "lucide-react";
 
-import { Button, Input, Label } from "@datarango/ui";
+import {
+  asDifficulty,
+  Button,
+  DifficultySelect,
+  Input,
+  Label,
+  type Difficulty,
+} from "@datarango/ui";
 
 import { MarkdownEditor } from "@/components/markdown-editor";
 
@@ -37,6 +44,7 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
   const [outcomes, setOutcomes] = useState<string[]>(course.learningOutcomes);
   const [prerequisites, setPrerequisites] = useState<string[]>(course.prerequisites);
   const [audience, setAudience] = useState(course.targetAudience ?? "");
+  const [difficulty, setDifficulty] = useState<Difficulty>(asDifficulty(course.difficulty));
 
   // The tree refetches after every mutation, so a change made elsewhere (or a
   // server-side normalisation, like blank entries being dropped) has to win.
@@ -45,7 +53,14 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
     setOutcomes(course.learningOutcomes);
     setPrerequisites(course.prerequisites);
     setAudience(course.targetAudience ?? "");
-  }, [course.overview, course.learningOutcomes, course.prerequisites, course.targetAudience]);
+    setDifficulty(asDifficulty(course.difficulty));
+  }, [
+    course.overview,
+    course.learningOutcomes,
+    course.prerequisites,
+    course.targetAudience,
+    course.difficulty,
+  ]);
 
   const cleaned = (entries: string[]) => entries.map((e) => e.trim()).filter(Boolean);
   const sameList = (a: string[], b: string[]) =>
@@ -54,6 +69,7 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
   const dirty =
     overview.trim() !== (course.overview ?? "") ||
     audience.trim() !== (course.targetAudience ?? "") ||
+    difficulty !== asDifficulty(course.difficulty) ||
     !sameList(cleaned(outcomes), course.learningOutcomes) ||
     !sameList(cleaned(prerequisites), course.prerequisites);
 
@@ -71,6 +87,7 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
       learningOutcomes: cleaned(outcomes),
       prerequisites: cleaned(prerequisites),
       targetAudience: audience.trim(),
+      difficulty,
     });
   };
 
@@ -130,6 +147,14 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
           placeholder="Analysts moving into machine learning"
           className="mt-3"
         />
+      </div>
+
+      <div>
+        <Label htmlFor="course-difficulty">Difficulty</Label>
+        <p className="text-muted-foreground mt-1 mb-3 text-xs">
+          Shown on the course page. Each finished lesson earns 2, 5 or 10 XP by difficulty.
+        </p>
+        <DifficultySelect id="course-difficulty" value={difficulty} onChange={setDifficulty} />
       </div>
 
       <div className="flex items-center justify-end gap-3 lg:col-span-2">

@@ -1,4 +1,5 @@
-"use client";
+import type { Difficulty } from "@datarango/ui";
+("use client");
 
 import { useApi } from "@datarango/api";
 
@@ -56,6 +57,7 @@ export interface StaffCourseDetail {
   learningOutcomes: string[];
   prerequisites: string[];
   targetAudience: string | null;
+  difficulty?: string;
   /** Every module and lesson in full, as the creator saved them. */
   modules: ReviewModule[];
 }
@@ -68,6 +70,7 @@ export interface CourseInput {
   learningOutcomes: string[];
   prerequisites: string[];
   targetAudience: string | null;
+  difficulty: Difficulty;
 }
 
 const COURSES = ["staff-courses"];
