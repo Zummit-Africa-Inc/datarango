@@ -4216,6 +4216,10 @@
       "needed": "Needs an answer key",
       "section": "Answer key",
       "sectionHint": "Entries are scored automatically against this file."
+    },
+    "orgWallet": {
+      "covered": "Your organization's wallet holds {balance} tokens. The prize pool is taken from it when the competition opens.",
+      "short": "Your organization's wallet holds {balance} tokens, short of the {pool}-token pool. It must cover the pool before the competition can open; ask Datarango to credit it."
     }
   },
   "difficulty": {

@@ -49,6 +49,7 @@ import {
   type Competition,
   type Metric,
 } from "@/hooks/arena";
+import { OrgWalletHint } from "@/components/org-wallet-hint";
 import {
   AnswerKeyFields,
   EMPTY_ANSWER_KEY,
@@ -331,6 +332,7 @@ export default function NewCompetitionPage() {
           </FormSection>
           <FormSection title={t("rewards")} description={t("rewardsHint")} cols={1}>
             <PrizeFields value={prize} onChange={setPrize} idPrefix="c-prize" />
+            <OrgWalletHint prize={prize} />
           </FormSection>
           <FormSection title={t("grading")} description={t("gradingHint")} cols={1}>
             <GradingFields value={grading} onChange={setGrading} idPrefix="c-grading" />

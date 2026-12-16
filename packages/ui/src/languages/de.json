@@ -4216,6 +4216,10 @@
       "needed": "Lösungsschlüssel erforderlich",
       "section": "Lösungsschlüssel",
       "sectionHint": "Einreichungen werden automatisch anhand dieser Datei bewertet."
+    },
+    "orgWallet": {
+      "covered": "Die Wallet deiner Organisation enthält {balance} Tokens. Der Preispool wird beim Öffnen des Wettbewerbs daraus entnommen.",
+      "short": "Die Wallet deiner Organisation enthält {balance} Tokens, weniger als der Pool von {pool} Tokens. Sie muss den Pool decken, bevor der Wettbewerb öffnen kann; bitte Datarango um eine Gutschrift."
     }
   },
   "difficulty": {
