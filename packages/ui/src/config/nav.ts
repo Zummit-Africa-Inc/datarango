@@ -147,7 +147,19 @@ export const CREATOR_NAV: NavGroup[] = [
           { label: "Review Status", href: "/review", icon: ListChecks, keywords: ["moderation"] },
         ],
       },
+      {
+        label: "Competitions",
+        href: "/competitions",
+        icon: Trophy,
+        keywords: ["arena", "challenges", "prizes"],
+      },
       { label: "Grading", href: "/grading", icon: ClipboardCheck, keywords: ["submissions"] },
+      {
+        label: "Wallet",
+        href: "/wallet",
+        icon: Coins,
+        keywords: ["tokens", "buy tokens", "prizes"],
+      },
       {
         label: "Discussions",
         href: "/discussions",

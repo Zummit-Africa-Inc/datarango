@@ -11,6 +11,45 @@
       "filterVideo": "Video",
       "filterImages": "Images",
       "filterFiles": "Files"
+    },
+    "competitions": {
+      "title": "Competitions",
+      "subtitle": "Your own competitions, open to everyone on Datarango.",
+      "new": "New competition",
+      "newSubtitle": "Open to every learner on Datarango. It starts as a draft, so nobody sees it until you open it.",
+      "newSubtitleShort": "Open to every learner on Datarango.",
+      "empty": "No competitions yet",
+      "emptyHint": "Run a competition on a published dataset. Token prizes come from your wallet; prize money needs Datarango's approval.",
+      "competition": "Competition",
+      "status": "Status",
+      "ends": "Ends",
+      "prize": "Prize",
+      "prizePending": "Prize money awaiting approval",
+      "prizeRejected": "Prize money not approved",
+      "needsKey": "Needs answer key",
+      "noEntriesHint": "Entries appear here as learners join and submit.",
+      "wallet": {
+        "covered": "Your wallet holds {balance} tokens. The prize pool is taken from it when the competition opens.",
+        "short": "Your wallet holds {balance} tokens, short of the {pool}-token pool. It must cover the pool before the competition can open.",
+        "toWallet": "Wallet"
+      }
+    },
+    "wallet": {
+      "title": "Wallet",
+      "subtitle": "Your tokens. They pay the token prizes of your competitions.",
+      "balance": "Balance",
+      "balanceHint": "Available for new competitions and courses",
+      "held": "Held for prizes",
+      "heldHint": "Taken when your competitions opened, paid to winners at the end",
+      "statement": "Statement",
+      "empty": "No tokens yet",
+      "emptyHint": "Buy a pack to fund token prizes for your competitions.",
+      "paystackReturn": {
+        "doneTitle": "{count, plural, one {# token} other {# tokens}} added",
+        "doneTitleBare": "Tokens added",
+        "doneBody": "They're in your wallet, ready for competition prizes.",
+        "toWallet": "Go to the wallet"
+      }
     }
   },
   "shell": {
