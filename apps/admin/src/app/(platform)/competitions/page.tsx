@@ -130,7 +130,8 @@ const Row = ({
   onAnswerKey: () => void;
 }) => {
   const open = useOpenCompetition();
-  const canOpen = c.status === "draft" && !!c.endsAt && new Date(c.endsAt) > new Date();
+  const canOpen =
+    c.status === "draft" && !!c.hasSolution && !!c.endsAt && new Date(c.endsAt) > new Date();
 
   return (
     <TableRow>
@@ -175,7 +176,11 @@ const Row = ({
                     disabled={!canOpen || open.isPending}
                     onSelect={() => open.mutate({ competitionId: c.id })}
                   >
-                    {canOpen ? "Open to entries" : "Open (needs a future end date)"}
+                    {canOpen
+                      ? "Open to entries"
+                      : !c.hasSolution
+                        ? "Open (needs an answer key)"
+                        : "Open (needs a future end date)"}
                   </DropdownMenuItem>
                 </>
               )}

@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
+  toast,
   type Difficulty,
 } from "@datarango/ui";
 
@@ -26,8 +27,11 @@ import {
   HIGHER_IS_BETTER,
   METRICS,
   METRIC_LABEL,
+  putToTicket,
   slugify,
+  useCompleteSolutionUpload,
   useCreateCompetition,
+  useCreateSolutionUpload,
   useDatasetVersions,
   useStaffDatasets,
   type Metric,
@@ -58,6 +62,12 @@ export default function NewCompetitionPage() {
   const [rewardTotal, setRewardTotal] = useState(0);
   const [placements, setPlacements] = useState(3);
   const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
+  const [keyFile, setKeyFile] = useState<File | null>(null);
+  const [idColumn, setIdColumn] = useState("id");
+  const [targetColumn, setTargetColumn] = useState("target");
+  const [saving, setSaving] = useState(false);
+  const createUpload = useCreateSolutionUpload();
+  const completeUpload = useCompleteSolutionUpload();
 
   const { data: listing } = useDatasetVersions(datasetId);
   const datasets = useMemo(
@@ -68,6 +78,47 @@ export default function NewCompetitionPage() {
     () => (listing?.versions ?? []).filter((v) => v.status === "published"),
     [listing],
   );
+
+  // Create the draft, then upload its answer key. If the key fails, the draft
+  // still exists and the key can be uploaded from its page.
+  const save = async () => {
+    if (!keyFile) return;
+    setSaving(true);
+    try {
+      const { competition } = await create.mutateAsync({
+        slug: effectiveSlug,
+        title: title.trim(),
+        summary: summary.trim(),
+        datasetId,
+        datasetVersionId: versionId,
+        metric,
+        startsAt: startsAt ? new Date(startsAt).toISOString() : null,
+        endsAt: endsAt ? new Date(endsAt).toISOString() : null,
+        maxSubmissionsPerDay: maxPerDay,
+        tokenRewardTotal: rewardTotal,
+        tokenRewardPlacements: rewardTotal > 0 ? placements : 0,
+        difficulty,
+      });
+      try {
+        const ticket = await createUpload.mutateAsync({ competitionId: competition.id });
+        await putToTicket(ticket, keyFile);
+        await completeUpload.mutateAsync({
+          competitionId: competition.id,
+          idColumn: idColumn.trim(),
+          targetColumn: targetColumn.trim(),
+        });
+      } catch (error) {
+        toast.error(
+          `Created, but the answer key didn't upload${error instanceof Error ? `: ${error.message}` : ""}. Upload it from the competition page.`,
+        );
+      }
+      router.push(`/competitions/${competition.id}`);
+    } catch {
+      // The create call toasts its own failure.
+    } finally {
+      setSaving(false);
+    }
+  };
 
   if (!canManage) {
     return (
@@ -88,6 +139,9 @@ export default function NewCompetitionPage() {
     effectiveSlug.length > 0 &&
     !!datasetId &&
     !!versionId &&
+    !!keyFile &&
+    idColumn.trim().length > 0 &&
+    targetColumn.trim().length > 0 &&
     maxPerDay >= 1 &&
     (!endsAt || endsInFuture) &&
     startsBeforeEnd;
@@ -198,6 +252,31 @@ export default function NewCompetitionPage() {
         </Field>
       </FormSection>
 
+      <FormSection
+        title="Answer key"
+        description="One row per test example: its id and the true value. Entries are scored against it; nobody can download it."
+        cols={3}
+      >
+        <Field label="Answer file (CSV)" htmlFor="c-key-file">
+          <Input
+            id="c-key-file"
+            type="file"
+            accept=".csv,text/csv"
+            onChange={(e) => setKeyFile(e.target.files?.[0] ?? null)}
+          />
+        </Field>
+        <Field label="Id column" htmlFor="c-key-id">
+          <Input id="c-key-id" value={idColumn} onChange={(e) => setIdColumn(e.target.value)} />
+        </Field>
+        <Field label="Answer column" htmlFor="c-key-target">
+          <Input
+            id="c-key-target"
+            value={targetColumn}
+            onChange={(e) => setTargetColumn(e.target.value)}
+          />
+        </Field>
+      </FormSection>
+
       <FormSection title="Schedule and rules" cols={3}>
         <Field label="Starts (optional)" htmlFor="c-starts">
           <Input
@@ -256,29 +335,8 @@ export default function NewCompetitionPage() {
       </FormSection>
 
       <FormActions>
-        <Button
-          disabled={!valid || create.isPending}
-          onClick={() =>
-            create.mutate(
-              {
-                slug: effectiveSlug,
-                title: title.trim(),
-                summary: summary.trim(),
-                datasetId,
-                datasetVersionId: versionId,
-                metric,
-                startsAt: startsAt ? new Date(startsAt).toISOString() : null,
-                endsAt: endsAt ? new Date(endsAt).toISOString() : null,
-                maxSubmissionsPerDay: maxPerDay,
-                tokenRewardTotal: rewardTotal,
-                tokenRewardPlacements: rewardTotal > 0 ? placements : 0,
-                difficulty,
-              },
-              { onSuccess: () => router.push("/competitions") },
-            )
-          }
-        >
-          {create.isPending ? "Saving…" : "Save draft"}
+        <Button disabled={!valid || saving} onClick={() => void save()}>
+          {saving ? "Saving…" : "Save draft"}
         </Button>
       </FormActions>
     </PageLayout>

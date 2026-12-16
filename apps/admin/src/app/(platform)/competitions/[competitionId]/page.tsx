@@ -143,8 +143,14 @@ export default function CompetitionDetailPage() {
       </Button>,
       <Button
         key="open"
-        disabled={!canOpen || open.isPending}
-        title={canOpen ? undefined : "Needs a future end date"}
+        disabled={!canOpen || !competition.hasSolution || open.isPending}
+        title={
+          !competition.hasSolution
+            ? "Needs an answer key"
+            : canOpen
+              ? undefined
+              : "Needs a future end date"
+        }
         onClick={() => open.mutate({ competitionId })}
       >
         Open to entries

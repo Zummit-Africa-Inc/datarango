@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
+  toast,
   type Difficulty,
 } from "@datarango/ui";
 
@@ -37,6 +38,13 @@ import {
   type Competition,
   type Metric,
 } from "@/hooks/arena";
+import {
+  AnswerKeyFields,
+  EMPTY_ANSWER_KEY,
+  answerKeyComplete,
+  useUploadAnswerKey,
+  type AnswerKeyValue,
+} from "@/components/answer-key";
 
 const METRICS: Metric[] = ["accuracy", "f1", "rocAuc", "mae", "rmse", "logLoss"];
 const STEP_KEYS = ["details", "data", "schedule", "review"] as const;
@@ -83,6 +91,10 @@ export default function NewCompetitionPage() {
   const [rewardTotal, setRewardTotal] = useState(0);
   const [placements, setPlacements] = useState(3);
   const [created, setCreated] = useState<Competition | null>(null);
+  const [answerKey, setAnswerKey] = useState<AnswerKeyValue>(EMPTY_ANSWER_KEY);
+  const [saving, setSaving] = useState(false);
+  const uploadAnswerKey = useUploadAnswerKey();
+  const tk = useTranslations("console.answerKey");
 
   const { data: versionListing } = useDatasetVersions(datasetId);
   const datasets = useMemo(
@@ -99,7 +111,7 @@ export default function NewCompetitionPage() {
 
   const stepValid = [
     title.trim().length > 0 && effectiveSlug.length > 0,
-    !!datasetId && !!versionId,
+    !!datasetId && !!versionId && answerKeyComplete(answerKey),
     maxPerDay >= 1 && (rewardTotal === 0 || placements >= 1) && (!endsAt || endsInFuture),
     true,
   ];
@@ -135,9 +147,10 @@ export default function NewCompetitionPage() {
   const dataset = datasets.find((d) => d.id === datasetId);
   const version = versions.find((v) => v.id === versionId);
 
-  const submit = () =>
-    create.mutate(
-      {
+  const submit = async () => {
+    setSaving(true);
+    try {
+      const { competition } = await create.mutateAsync({
         slug: effectiveSlug,
         title: title.trim(),
         summary: summary.trim(),
@@ -150,9 +163,25 @@ export default function NewCompetitionPage() {
         tokenRewardTotal: rewardTotal,
         tokenRewardPlacements: rewardTotal > 0 ? placements : 0,
         difficulty,
-      },
-      { onSuccess: (data) => setCreated(data.competition) },
-    );
+      });
+      try {
+        await uploadAnswerKey(competition.id, answerKey);
+        setCreated({ ...competition, hasSolution: true });
+      } catch (error) {
+        // The draft exists either way; the key can be uploaded from its page.
+        toast.error(
+          tk("failedAfterCreate", {
+            reason: error instanceof Error ? error.message : String(error),
+          }),
+        );
+        setCreated(competition);
+      }
+    } catch {
+      // The create call toasts its own failure.
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <PageLayout
@@ -253,6 +282,9 @@ export default function NewCompetitionPage() {
               </SelectContent>
             </Select>
           </Field>
+          <Field label={tk("section")} hint={tk("sectionHint")} span="full">
+            <AnswerKeyFields value={answerKey} onChange={setAnswerKey} />
+          </Field>
         </FormSection>
       )}
 
@@ -323,6 +355,10 @@ export default function NewCompetitionPage() {
                 direction: HIGHER_IS_BETTER[metric] ? "higher" : "lower",
               })}
             </dd>
+            <dt className="text-muted-foreground">{tk("section")}</dt>
+            <dd className="text-ink">
+              {answerKey.file?.name} · {answerKey.idColumn} / {answerKey.targetColumn}
+            </dd>
             <dt className="text-muted-foreground">{t("ends")}</dt>
             <dd className="text-ink">
               {endsAt ? formatDate(new Date(endsAt).toISOString()) : t("notSet")}
@@ -348,8 +384,8 @@ export default function NewCompetitionPage() {
             {tc("continue")}
           </Button>
         ) : (
-          <Button disabled={create.isPending || !stepValid.every(Boolean)} onClick={submit}>
-            {create.isPending ? t("creating") : t("create")}
+          <Button disabled={saving || !stepValid.every(Boolean)} onClick={() => void submit()}>
+            {saving ? t("creating") : t("create")}
           </Button>
         )}
       </div>

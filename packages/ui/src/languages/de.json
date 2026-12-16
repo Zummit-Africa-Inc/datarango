@@ -4166,6 +4166,25 @@
       "title": "Datarango-Konsole",
       "template": "{page} · Datarango-Konsole",
       "description": "Organisations-Dashboard – Mitglieder, Zuweisungen, Fortschritt, Abrechnung."
+    },
+    "answerKey": {
+      "file": "Antwortdatei (CSV)",
+      "fileHint": "Eine Zeile pro Testbeispiel: ihre ID und der richtige Wert. Einreichungen werden danach bewertet; niemand kann sie herunterladen.",
+      "idColumn": "ID-Spalte",
+      "targetColumn": "Antwortspalte",
+      "dialogTitle": "Lösungsschlüssel für {title}",
+      "dialogHint": "Lade die Antworten hoch, nach denen Einreichungen bewertet werden. Danach kann der Wettbewerb geöffnet werden.",
+      "replaceHint": "Beim Ersetzen des Lösungsschlüssels werden alle Einreichungen neu bewertet.",
+      "save": "Lösungsschlüssel speichern",
+      "uploading": "Wird hochgeladen…",
+      "cancel": "Abbrechen",
+      "saved": "Lösungsschlüssel gespeichert",
+      "upload": "Lösungsschlüssel hochladen",
+      "replace": "Lösungsschlüssel ersetzen",
+      "failedAfterCreate": "Der Wettbewerb wurde erstellt, aber der Lösungsschlüssel wurde nicht hochgeladen: {reason}. Lade ihn auf der Wettbewerbsseite hoch.",
+      "needed": "Lösungsschlüssel erforderlich",
+      "section": "Lösungsschlüssel",
+      "sectionHint": "Einreichungen werden automatisch anhand dieser Datei bewertet."
     }
   },
   "difficulty": {
