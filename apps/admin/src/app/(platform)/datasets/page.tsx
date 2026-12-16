@@ -16,6 +16,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DifficultySelect,
   Input,
   PageLayout,
   Skeleton,
@@ -26,6 +27,7 @@ import {
   TableHeader,
   TableRow,
   Textarea,
+  type Difficulty,
 } from "@datarango/ui";
 
 import { Field } from "@/components/form";
@@ -133,6 +135,7 @@ const NewDatasetDialog = ({ onClose }: { onClose: () => void }) => {
   const [summary, setSummary] = useState("");
   const [license, setLicense] = useState("CC0-1.0");
   const [tags, setTags] = useState("");
+  const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
   const effectiveSlug = slugTouched ? slug : slugify(title);
 
   return (
@@ -177,6 +180,9 @@ const NewDatasetDialog = ({ onClose }: { onClose: () => void }) => {
               placeholder="classification, finance"
             />
           </Field>
+          <Field label="Difficulty" htmlFor="ds-difficulty">
+            <DifficultySelect id="ds-difficulty" value={difficulty} onChange={setDifficulty} />
+          </Field>
         </div>
         <DialogFooter>
           <DialogClose asChild>
@@ -191,6 +197,7 @@ const NewDatasetDialog = ({ onClose }: { onClose: () => void }) => {
                   title: title.trim(),
                   summary: summary.trim(),
                   license: license.trim(),
+                  difficulty,
                   tags: tags
                     .split(",")
                     .map((t) => t.trim().toLowerCase())

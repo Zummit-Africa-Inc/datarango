@@ -36,6 +36,7 @@ export interface Dataset {
   downloadCount: number;
   createdAt: string;
   updatedAt: string;
+  difficulty?: string;
 }
 
 export interface DatasetList {
@@ -97,6 +98,7 @@ export interface Competition {
   tokenRewardPlacements: number;
   createdAt: string;
   updatedAt: string;
+  difficulty?: string;
 }
 
 /** Discover cards also carry how many people joined. */

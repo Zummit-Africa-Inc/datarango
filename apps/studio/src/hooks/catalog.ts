@@ -1,5 +1,7 @@
 "use client";
 
+import type { Difficulty } from "@datarango/ui";
+
 import { useApi } from "@datarango/api";
 
 /**
@@ -66,6 +68,7 @@ export interface Course {
   learningOutcomes: string[];
   prerequisites: string[];
   targetAudience: string | null;
+  difficulty?: Difficulty;
 }
 
 export interface CourseVersion {
@@ -87,6 +90,7 @@ export interface CourseVersion {
   learningOutcomes: string[];
   prerequisites: string[];
   targetAudience: string | null;
+  difficulty?: Difficulty;
 }
 
 export interface Lesson {
@@ -243,6 +247,7 @@ export interface CreateCourseInput {
   prices: Price[];
   creatorRevenueShareBps: number;
   imageUrl?: string;
+  difficulty?: Difficulty;
 }
 
 /** An org the author belongs to, with their permissions there (from accounts). */
@@ -326,6 +331,7 @@ export interface CourseOverviewInput {
   learningOutcomes?: string[];
   prerequisites?: string[];
   targetAudience?: string;
+  difficulty?: Difficulty;
 }
 
 export const useUpdateCourseOverview = (courseId: string) =>

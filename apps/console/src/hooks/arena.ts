@@ -1,5 +1,7 @@
 "use client";
 
+import type { Difficulty } from "@datarango/ui";
+
 import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
 
@@ -54,6 +56,7 @@ export interface Competition {
   hasSolution?: boolean;
   /** Share of the answer key's rows the live leaderboard scores (the rest decide the final board). */
   publicSharePercent?: number;
+  difficulty?: Difficulty;
   createdAt: string;
   updatedAt: string;
 }
@@ -162,6 +165,7 @@ export interface CreateCompetitionInput {
   maxSubmissionsPerDay: number;
   tokenRewardTotal: number;
   tokenRewardPlacements: number;
+  difficulty?: Difficulty;
 }
 
 /**
@@ -264,6 +268,7 @@ export type UpdateCompetitionInput = Partial<
     | "maxSubmissionsPerDay"
     | "tokenRewardTotal"
     | "tokenRewardPlacements"
+    | "difficulty"
   >
 >;
 

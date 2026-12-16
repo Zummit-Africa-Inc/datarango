@@ -5,7 +5,17 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Plus } from "lucide-react";
 
-import { Badge, Button, Input, Label, PageLayout, Skeleton } from "@datarango/ui";
+import {
+  asDifficulty,
+  Badge,
+  Button,
+  DifficultySelect,
+  Input,
+  Label,
+  PageLayout,
+  Skeleton,
+  type Difficulty,
+} from "@datarango/ui";
 
 import {
   QuestionForm,
@@ -134,6 +144,7 @@ export default function QuizBuilderPage() {
           passThresholdPercent={quiz.passThresholdPercent}
           maxAttempts={quiz.maxAttempts}
           timeLimitSeconds={quiz.timeLimitSeconds}
+          difficulty={asDifficulty(quiz.difficulty)}
           pending={updateQuiz.isPending}
           onSave={(next) => updateQuiz.mutate(next)}
         />
@@ -226,20 +237,24 @@ const QuizSettings = ({
   passThresholdPercent,
   maxAttempts,
   timeLimitSeconds,
+  difficulty,
   pending,
   onSave,
 }: {
   passThresholdPercent: number;
   maxAttempts: number;
   timeLimitSeconds: number | null;
+  difficulty: Difficulty;
   pending: boolean;
   onSave: (next: {
     passThresholdPercent?: number;
     maxAttempts?: number;
     timeLimitSeconds?: number;
     clearTimeLimit?: boolean;
+    difficulty?: Difficulty;
   }) => void;
 }) => {
+  const [level, setLevel] = useState<Difficulty>(difficulty);
   const [threshold, setThreshold] = useState(String(passThresholdPercent));
   const [attempts, setAttempts] = useState(String(maxAttempts));
   const [minutes, setMinutes] = useState(
@@ -259,7 +274,8 @@ const QuizSettings = ({
   const changed =
     thresholdValue !== passThresholdPercent ||
     attemptsValue !== maxAttempts ||
-    (minutes.trim() ? minutesValue * 60 : null) !== timeLimitSeconds;
+    (minutes.trim() ? minutesValue * 60 : null) !== timeLimitSeconds ||
+    level !== difficulty;
 
   const save = (e: React.FormEvent) => {
     e.preventDefault();
@@ -268,6 +284,7 @@ const QuizSettings = ({
     onSave({
       passThresholdPercent: thresholdValue,
       maxAttempts: attemptsValue,
+      difficulty: level,
       // Untimed is a value, not an absent one, so it has to be said explicitly —
       // an omitted field means "leave alone" on this endpoint.
       ...(wantsUntimed ? { clearTimeLimit: true } : { timeLimitSeconds: minutesValue * 60 }),
@@ -308,6 +325,10 @@ const QuizSettings = ({
             value={minutes}
             onChange={(e) => setMinutes(e.target.value)}
           />
+        </div>
+        <div className="w-40 space-y-1.5">
+          <Label htmlFor="settings-difficulty">Difficulty</Label>
+          <DifficultySelect id="settings-difficulty" value={level} onChange={setLevel} />
         </div>
         <Button type="submit" size="sm" variant="outline" disabled={!valid || !changed || pending}>
           {pending ? "Saving…" : "Save rules"}

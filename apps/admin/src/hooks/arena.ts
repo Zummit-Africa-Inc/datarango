@@ -1,5 +1,7 @@
 "use client";
 
+import type { Difficulty } from "@datarango/ui";
+
 import { useApi } from "@datarango/api";
 
 /**
@@ -46,6 +48,7 @@ export interface Dataset {
   status: PublishStatus;
   currentVersionId: string | null;
   downloadCount: number;
+  difficulty?: Difficulty;
   createdAt: string;
   updatedAt: string;
 }
@@ -89,6 +92,7 @@ export interface Competition {
   /** Whether the answer key is uploaded; entries can't be scored without it. */
   hasSolution?: boolean;
   publicSharePercent?: number;
+  difficulty?: Difficulty;
   createdAt: string;
   updatedAt: string;
 }
@@ -134,6 +138,7 @@ export interface NewDataset {
   summary: string;
   license: string;
   tags: string[];
+  difficulty: Difficulty;
 }
 
 export const useCreateDataset = () =>
@@ -196,6 +201,7 @@ export interface NewCompetition {
   maxSubmissionsPerDay: number;
   tokenRewardTotal: number;
   tokenRewardPlacements: number;
+  difficulty: Difficulty;
 }
 
 export const useCreateCompetition = () =>
@@ -281,6 +287,7 @@ export type CompetitionEdit = Partial<
     | "maxSubmissionsPerDay"
     | "tokenRewardTotal"
     | "tokenRewardPlacements"
+    | "difficulty"
   >
 >;
 

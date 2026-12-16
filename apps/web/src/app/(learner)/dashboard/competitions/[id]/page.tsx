@@ -22,6 +22,8 @@ import {
   Badge,
   Button,
   CatalogueCover,
+  cn,
+  DifficultyBadge,
   EmptyState,
   ProgressBar,
   PropertyList,
@@ -29,7 +31,6 @@ import {
   TabList,
   TabPanel,
   UserAvatar,
-  cn,
 } from "@datarango/ui";
 
 import {
@@ -211,6 +212,7 @@ export default function CompetitionDetailPage() {
         <div className="max-w-3xl">
           <div className="mt-2 mb-2 flex flex-wrap items-center gap-2">
             <PhaseBadge phase={phase} />
+            <DifficultyBadge value={competition.difficulty} />
             {competition.orgId && (
               <Badge appearance="outline" tone="neutral">
                 {t("orgOnly")}

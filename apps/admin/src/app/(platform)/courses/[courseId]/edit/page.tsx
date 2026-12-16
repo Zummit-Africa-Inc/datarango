@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 
 import { useStaffPermission } from "@datarango/auth";
-import { PageLayout, Skeleton } from "@datarango/ui";
+import { asDifficulty, PageLayout, Skeleton } from "@datarango/ui";
 
 import { CourseForm } from "@/components/course-form";
 import { Notice } from "@/components/people-ui";
@@ -53,6 +53,7 @@ export default function EditCoursePage() {
             imageUrl: data.course.imageUrl,
             overview: data.overview,
             targetAudience: data.targetAudience,
+            difficulty: asDifficulty(data.difficulty),
             learningOutcomes: data.learningOutcomes,
             prerequisites: data.prerequisites,
           }}

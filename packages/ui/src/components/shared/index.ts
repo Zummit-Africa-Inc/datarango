@@ -43,3 +43,4 @@ export * from "./sign-in-form";
 export * from "./invite-accept";
 export * from "./unpublish-course-dialog";
 export * from "./checkout-return";
+export * from "./difficulty";

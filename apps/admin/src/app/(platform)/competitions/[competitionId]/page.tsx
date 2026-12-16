@@ -7,8 +7,10 @@ import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
+  asDifficulty,
   Badge,
   Button,
+  createColumns,
   DataTable,
   Dialog,
   DialogClose,
@@ -17,6 +19,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DifficultyBadge,
+  DifficultySelect,
   Input,
   PageLayout,
   PropertyList,
@@ -28,8 +32,8 @@ import {
   Skeleton,
   StatCard,
   Textarea,
-  createColumns,
   type Column,
+  type Difficulty,
 } from "@datarango/ui";
 
 import { AnswerKeyDialog, CloseDialog } from "@/components/competition-dialogs";
@@ -197,6 +201,7 @@ export default function CompetitionDetailPage() {
               value: competition.endsAt ? formatDate(competition.endsAt) : undefined,
             },
             { label: "Submissions per day", value: String(competition.maxSubmissionsPerDay) },
+            { label: "Difficulty", value: <DifficultyBadge value={competition.difficulty} /> },
             {
               label: "Reward",
               value:
@@ -422,6 +427,7 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
   const [maxPerDay, setMaxPerDay] = useState(competition.maxSubmissionsPerDay);
   const [rewardTotal, setRewardTotal] = useState(competition.tokenRewardTotal);
   const [placements, setPlacements] = useState(Math.max(1, competition.tokenRewardPlacements));
+  const [difficulty, setDifficulty] = useState<Difficulty>(asDifficulty(competition.difficulty));
 
   const timelineBad = !!startsAt && !!endsAt && new Date(endsAt) <= new Date(startsAt);
   const valid = title.trim().length > 0 && !timelineBad && maxPerDay >= 1;
@@ -465,6 +471,9 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
               </Select>
             </Field>
           </div>
+          <Field label="Difficulty" htmlFor="c-difficulty">
+            <DifficultySelect id="c-difficulty" value={difficulty} onChange={setDifficulty} />
+          </Field>
           <Field label="Starts (empty = when opened)" htmlFor="c-starts">
             <Input
               id="c-starts"
@@ -528,6 +537,7 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
                   maxSubmissionsPerDay: maxPerDay,
                   tokenRewardTotal: rewardTotal,
                   tokenRewardPlacements: placements,
+                  difficulty,
                 },
                 { onSuccess: onDone },
               )

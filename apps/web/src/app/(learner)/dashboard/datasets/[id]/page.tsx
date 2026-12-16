@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, Download, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
-import { Badge, Button, PageLayout, Skeleton } from "@datarango/ui";
+import { Badge, Button, DifficultyBadge, PageLayout, Skeleton } from "@datarango/ui";
 
 import { useDataset, useDatasetVersions, useDownloadDatasetFile } from "@/hooks/arena";
 
@@ -88,6 +88,7 @@ export default function DatasetDetailPage() {
       </Link>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <DifficultyBadge value={dataset.difficulty} />
         <span className="text-muted-foreground">
           {t("downloads", { count: dataset.downloadCount })}
         </span>

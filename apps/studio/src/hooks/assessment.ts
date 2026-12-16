@@ -1,5 +1,7 @@
 "use client";
 
+import type { Difficulty } from "@datarango/ui";
+
 import { useApi } from "@datarango/api";
 
 /**
@@ -36,6 +38,7 @@ export interface Quiz {
   /** 0 means unlimited. */
   maxAttempts: number;
   timeLimitSeconds: number | null;
+  difficulty?: Difficulty;
   createdAt: string;
   updatedAt: string;
 }
@@ -77,6 +80,7 @@ export interface QuizAuthoringView {
   passThresholdPercent: number;
   maxAttempts: number;
   timeLimitSeconds: number | null;
+  difficulty?: Difficulty;
   pointsAvailable: number;
   /** Attempts already recorded against this quiz, by anyone. */
   attemptsRecorded: number;
@@ -126,6 +130,7 @@ export interface CreateQuizInput {
   passThresholdPercent: number;
   maxAttempts: number;
   timeLimitSeconds: number | null;
+  difficulty?: Difficulty;
 }
 
 export const useCreateQuiz = () =>
@@ -146,6 +151,7 @@ export interface UpdateQuizInput {
   maxAttempts?: number;
   timeLimitSeconds?: number;
   clearTimeLimit?: boolean;
+  difficulty?: Difficulty;
 }
 
 export const useUpdateQuiz = (quizId: string) =>

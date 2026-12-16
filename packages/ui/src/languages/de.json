@@ -4167,5 +4167,11 @@
       "template": "{page} · Datarango-Konsole",
       "description": "Organisations-Dashboard – Mitglieder, Zuweisungen, Fortschritt, Abrechnung."
     }
+  },
+  "difficulty": {
+    "label": "Schwierigkeit",
+    "beginner": "Einsteiger",
+    "intermediate": "Fortgeschritten",
+    "advanced": "Experte"
   }
 }

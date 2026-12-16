@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useMemo } from "react";
 
-import { Markdown } from "@datarango/ui";
+import { DifficultyBadge, Markdown } from "@datarango/ui";
 import type { CourseTree, LessonKind, ProgressSnapshot } from "@/hooks/learning";
 
 const KIND_ICON: Record<LessonKind, typeof FileText> = {
@@ -100,6 +100,7 @@ interface Props {
 
 export const Overview = ({ tree }: Props) => {
   const t = useTranslations("overview");
+  const td = useTranslations("difficulty");
   // Same flattening the lesson player uses, so "continue" lands on the lesson
   // its own next/previous navigation would agree with.
   const ordered = useMemo(() => tree.modules.flatMap((mod) => mod.lessons), [tree]);
@@ -116,6 +117,10 @@ export const Overview = ({ tree }: Props) => {
 
   return (
     <div className="space-y-4">
+      <div className="flex items-center gap-2 text-sm">
+        <span className="text-foreground-muted">{td("label")}</span>
+        <DifficultyBadge value={course.difficulty} />
+      </div>
       {/* The description the creator wrote, ahead of the structural counts:
           somebody deciding whether to take a course wants to know what it
           teaches before they know how many videos it has. Each section renders

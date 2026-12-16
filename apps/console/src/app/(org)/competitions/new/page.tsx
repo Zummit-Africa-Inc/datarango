@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { usePermission } from "@datarango/auth";
 import {
   Button,
+  DifficultySelect,
   Input,
   PageLayout,
   Select,
@@ -16,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
+  type Difficulty,
 } from "@datarango/ui";
 
 import {
@@ -60,6 +62,7 @@ export default function NewCompetitionPage() {
   const t = useTranslations("console.newCompetition");
   const tc = useTranslations("console.common");
   const tm = useTranslations("competitions.metric");
+  const td = useTranslations("difficulty");
   const format = useFormatter();
   const formatDate = useFormatDate();
   const canManage = usePermission("org.competitions.manage");
@@ -71,6 +74,7 @@ export default function NewCompetitionPage() {
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
   const [summary, setSummary] = useState("");
+  const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
   const [datasetId, setDatasetId] = useState("");
   const [versionId, setVersionId] = useState("");
   const [metric, setMetric] = useState<Metric>("accuracy");
@@ -145,6 +149,7 @@ export default function NewCompetitionPage() {
         maxSubmissionsPerDay: maxPerDay,
         tokenRewardTotal: rewardTotal,
         tokenRewardPlacements: rewardTotal > 0 ? placements : 0,
+        difficulty,
       },
       { onSuccess: (data) => setCreated(data.competition) },
     );
@@ -187,6 +192,9 @@ export default function NewCompetitionPage() {
               placeholder={t("summaryPlaceholder")}
               onChange={(e) => setSummary(e.target.value)}
             />
+          </Field>
+          <Field label={td("label")} htmlFor="c-difficulty">
+            <DifficultySelect id="c-difficulty" value={difficulty} onChange={setDifficulty} />
           </Field>
         </FormSection>
       )}

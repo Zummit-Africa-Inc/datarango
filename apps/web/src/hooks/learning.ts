@@ -40,6 +40,7 @@ export interface Course {
   learningOutcomes: string[];
   prerequisites: string[];
   targetAudience: string | null;
+  difficulty?: string;
   /** Serialised `Price[]` (minor units); parse with `parsePrices`. "[]" = free. */
   pricesJson: string;
 }
