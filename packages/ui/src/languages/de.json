@@ -751,7 +751,9 @@
     "cancel": "Abbrechen",
     "delete": "Löschen",
     "rename": "Umbenennen",
-    "cellOutput": "Zellenausgabe"
+    "cellOutput": "Zellenausgabe",
+    "saveFailed": "Deine letzten Änderungen konnten nicht gespeichert werden, daher wurde das Notebook nicht verändert. Versuche es erneut.",
+    "createFailed": "Notebook konnte nicht erstellt werden: {error}"
   },
   "auth": {
     "newHere": "Neu bei Datarango?",

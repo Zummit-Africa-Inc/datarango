@@ -1,7 +1,14 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -100,14 +107,32 @@ type SaveState = "saved" | "dirty" | "saving" | "error";
 
 const AUTOSAVE_MS = 2_000;
 
+/**
+ * Lets the workspace move or delete the open file safely: `settle` writes any
+ * pending edits to the current path and then stops all further writes to it, so
+ * no autosave or unmount flush can recreate the old name afterwards. `resume`
+ * undoes that if the move failed.
+ */
+export interface NotebookEditorHandle {
+  settle: () => Promise<void>;
+  resume: () => void;
+}
+
 export interface NotebookEditorProps {
   sessionId: string;
   path: string;
   kernel: KernelClient | null;
   kernelStatus: KernelStatus;
+  handleRef?: RefObject<NotebookEditorHandle | null>;
 }
 
-export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: NotebookEditorProps) => {
+export const NotebookEditor = ({
+  sessionId,
+  path,
+  kernel,
+  kernelStatus,
+  handleRef,
+}: NotebookEditorProps) => {
   const t = useTranslations("notebook");
   const [cells, setCells] = useState<EditorCell[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -146,16 +171,32 @@ export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: Notebo
   }, [sessionId, path]);
 
   // ── save ──
-  const save = useCallback(async () => {
-    if (!cellsRef.current.length) return;
-    setSaveState("saving");
-    try {
-      await saveNotebook(sessionId, path, toDocument(base.current, cellsRef.current));
-      setSaveState((s) => (s === "saving" ? "saved" : s));
-    } catch {
-      setSaveState("error");
-    }
-  }, [sessionId, path]);
+  // Set by `settle`: the file is being moved or deleted, so nothing may write to this path.
+  const closed = useRef(false);
+  // The save in flight, so `settle` can wait for it before the file moves.
+  const inFlight = useRef<Promise<boolean>>(Promise.resolve(true));
+
+  const save = useCallback(
+    async ({ unloading = false }: { unloading?: boolean } = {}): Promise<boolean> => {
+      if (closed.current || !cellsRef.current.length) return true;
+      setSaveState("saving");
+      const run = saveNotebook(sessionId, path, toDocument(base.current, cellsRef.current), {
+        unloading,
+      }).then(
+        () => {
+          setSaveState((s) => (s === "saving" ? "saved" : s));
+          return true;
+        },
+        () => {
+          setSaveState("error");
+          return false;
+        },
+      );
+      inFlight.current = run;
+      return run;
+    },
+    [sessionId, path],
+  );
 
   useEffect(() => {
     if (saveState !== "dirty") return;
@@ -174,20 +215,35 @@ export const NotebookEditor = ({ sessionId, path, kernel, kernelStatus }: Notebo
     const flushSession = sessionId;
     const flushPath = path;
     return () => {
-      if (!dirtyRef.current || !cellsRef.current.length) return;
+      if (closed.current || !dirtyRef.current || !cellsRef.current.length) return;
       void saveNotebook(flushSession, flushPath, toDocument(base.current, cellsRef.current)).catch(
         () => undefined,
       );
     };
   }, [sessionId, path]);
 
+  useImperativeHandle(
+    handleRef,
+    () => ({
+      settle: async () => {
+        const last = await inFlight.current;
+        if ((dirtyRef.current || !last) && !(await save())) throw new Error(t("saveFailed"));
+        closed.current = true;
+      },
+      resume: () => {
+        closed.current = false;
+      },
+    }),
+    [save, t],
+  );
+
   useEffect(() => {
     const onHide = () => {
-      if (document.visibilityState === "hidden" && dirtyRef.current) void save();
+      if (document.visibilityState === "hidden" && dirtyRef.current) void save({ unloading: true });
     };
     const onUnload = (event: BeforeUnloadEvent) => {
       if (!dirtyRef.current) return;
-      void save();
+      void save({ unloading: true });
       // Ask the browser to confirm leaving while a save is outstanding.
       event.preventDefault();
     };

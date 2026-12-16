@@ -751,7 +751,9 @@
     "cancel": "Cancel",
     "delete": "Delete",
     "rename": "Rename",
-    "cellOutput": "Cell output"
+    "cellOutput": "Cell output",
+    "saveFailed": "Couldn't save your last edits, so the notebook was left where it is. Try again.",
+    "createFailed": "Couldn't create a notebook: {error}"
   },
   "auth": {
     "newHere": "New to Datarango?",

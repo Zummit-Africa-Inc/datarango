@@ -73,6 +73,9 @@ const Notebooks = () => {
   const [historyOpen, setHistoryOpen] = useState(false);
   const running = session?.status === "running";
   const t = useTranslations("notebooks");
+  const tn = useTranslations("notebook");
+  // Lives here, not in the button, so a failure shows on the page.
+  const creator = useNewNotebook(session?.id ?? "", openFile);
 
   return (
     <PageLayout
@@ -81,7 +84,7 @@ const Notebooks = () => {
       actions={[
         ...(session && running
           ? [
-              <NewNotebookButton key="new" sessionId={session.id} onOpen={openFile} />,
+              <NewNotebookButton key="new" creator={creator} />,
               <Button key="history" variant="outline" onClick={() => setHistoryOpen(true)}>
                 <History className="size-3.5" />
                 {t("history")}
@@ -103,6 +106,11 @@ const Notebooks = () => {
       ) : session ? (
         <>
           <SessionCard session={session} />
+          {running && creator.error && (
+            <p role="alert" className="text-destructive mt-3 text-sm">
+              {tn("createFailed", { error: creator.error })}
+            </p>
+          )}
           {running && (
             <NotebookWorkspace
               sessionId={session.id}
@@ -124,14 +132,8 @@ const Notebooks = () => {
   );
 };
 
-const NewNotebookButton = ({
-  sessionId,
-  onOpen,
-}: {
-  sessionId: string;
-  onOpen: (path: string) => void;
-}) => {
-  const { create, creating } = useNewNotebook(sessionId, onOpen);
+const NewNotebookButton = ({ creator }: { creator: ReturnType<typeof useNewNotebook> }) => {
+  const { create, creating } = creator;
   const t = useTranslations("notebooks");
   return (
     <Button variant="outline" disabled={creating} onClick={() => void create()}>
