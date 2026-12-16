@@ -1,6 +1,6 @@
 "use client";
 
-import type { Difficulty } from "@datarango/ui";
+import type { CompetitionGrading, CompetitionPrize, Difficulty, PrizeInput } from "@datarango/ui";
 
 import { useApi } from "@datarango/api";
 
@@ -89,6 +89,9 @@ export interface Competition {
   maxSubmissionsPerDay: number;
   tokenRewardTotal: number;
   tokenRewardPlacements: number;
+  /** What each place receives (tokens or cash); the token fields above mirror token prizes. */
+  prize: CompetitionPrize;
+  grading: CompetitionGrading;
   /** Whether the answer key is uploaded; entries can't be scored without it. */
   hasSolution?: boolean;
   publicSharePercent?: number;
@@ -201,6 +204,8 @@ export interface NewCompetition {
   maxSubmissionsPerDay: number;
   tokenRewardTotal: number;
   tokenRewardPlacements: number;
+  prize?: PrizeInput;
+  grading?: CompetitionGrading;
   difficulty: Difficulty;
 }
 
@@ -289,7 +294,7 @@ export type CompetitionEdit = Partial<
     | "tokenRewardPlacements"
     | "difficulty"
   >
->;
+> & { prize?: PrizeInput; grading?: CompetitionGrading };
 
 /** Drafts only; arena refuses once it's open. */
 export const useUpdateCompetition = (competitionId: string) =>

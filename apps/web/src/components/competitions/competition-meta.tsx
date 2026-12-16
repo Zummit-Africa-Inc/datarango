@@ -1,11 +1,11 @@
 "use client";
 
-import { CalendarClock, Coins, Gauge, Trophy, Users } from "lucide-react";
+import { Banknote, CalendarClock, Coins, Gauge, Trophy, Users } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 
-import { Badge, CatalogueThumbnail, cn } from "@datarango/ui";
+import { Badge, CatalogueThumbnail, cn, usePrizeAmount } from "@datarango/ui";
 
 import {
   type Competition,
@@ -106,11 +106,23 @@ export const PhaseBadge = ({ phase }: { phase: CompetitionPhase }) => {
 
 export const PrizeLabel = ({ competition }: { competition: Competition }) => {
   const t = useTranslations("competitions");
-  return competition.tokenRewardTotal > 0 ? (
+  const amount = usePrizeAmount();
+  const prize = competition.prize;
+  if (prize?.kind === "cash" && prize.currency) {
+    return (
+      <span className="inline-flex items-center gap-1.5">
+        <Banknote aria-hidden className="size-4" />
+        <span className="font-mono">{amount(prize.total, prize)}</span>
+      </span>
+    );
+  }
+  // Index documents from before prize kinds only carry the token pool.
+  const tokens = prize?.kind === "token" ? prize.total : competition.tokenRewardTotal;
+  return tokens > 0 ? (
     <span className="inline-flex items-center gap-1.5">
       <Coins aria-hidden className="size-4" />
       {t.rich("tokens", {
-        count: competition.tokenRewardTotal,
+        count: tokens,
         n: (chunks) => <span className="font-mono">{chunks}</span>,
       })}
     </span>

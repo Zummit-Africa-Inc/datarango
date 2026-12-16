@@ -63,6 +63,14 @@ const fractionDigits = (currency: string) => {
   }
 };
 
+/** Whole units → minor units (naira → kobo, dollars → cents). */
+export const toMinorUnits = (amount: number, currency: string) =>
+  Math.round(amount * 10 ** fractionDigits(currency));
+
+/** Minor units → whole units, for editing an amount the API holds in minor units. */
+export const fromMinorUnits = (amountMinor: number, currency: string) =>
+  amountMinor / 10 ** fractionDigits(currency);
+
 /**
  * Formats minor units as currency with `Intl.NumberFormat` (§6.4). Whole
  * amounts drop the decimals ("₦12,500", not "₦12,500.00").

@@ -13,6 +13,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   PageLayout,
+  PrizeShort,
   Skeleton,
   Table,
   TableBody,
@@ -156,9 +157,7 @@ const Row = ({
         {c.endsAt ? formatDate(c.endsAt) : "Not set"}
       </TableCell>
       <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
-        {c.tokenRewardTotal > 0
-          ? `${c.tokenRewardTotal.toLocaleString("en-US")} tokens, top ${c.tokenRewardPlacements}`
-          : "None"}
+        <PrizeShort prize={c.prize} />
       </TableCell>
       <TableCell className="text-right">
         {canManage && c.status !== "closed" && (

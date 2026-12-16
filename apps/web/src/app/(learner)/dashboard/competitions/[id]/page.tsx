@@ -31,6 +31,9 @@ import {
   TabList,
   TabPanel,
   UserAvatar,
+  GradingSummary,
+  PrizeShort,
+  PrizeSummary,
 } from "@datarango/ui";
 
 import {
@@ -406,6 +409,7 @@ const SubmissionsPanel = ({
 
 const RulesPanel = ({ competition }: { competition: Competition }) => {
   const t = useTranslations("competitions.detail.rules");
+  const tp = useTranslations("competitionPrize.grading");
   const format = useFormatter();
   const metricLabel = useMetricLabel();
   const higher = METRIC_HIGHER_IS_BETTER[competition.metric];
@@ -442,12 +446,20 @@ const RulesPanel = ({ competition }: { competition: Competition }) => {
           {
             label: t("rewards"),
             value:
-              competition.tokenRewardTotal > 0
-                ? t("rewardsValue", {
-                    tokens: competition.tokenRewardTotal,
-                    places: competition.tokenRewardPlacements,
-                  })
-                : t("kudosOnly"),
+              competition.prize && competition.prize.kind !== "none" ? (
+                <PrizeSummary prize={competition.prize} />
+              ) : competition.tokenRewardTotal > 0 ? (
+                t("rewardsValue", {
+                  tokens: competition.tokenRewardTotal,
+                  places: competition.tokenRewardPlacements,
+                })
+              ) : (
+                t("kudosOnly")
+              ),
+          },
+          {
+            label: tp("mode"),
+            value: <GradingSummary grading={competition.grading} />,
           },
           {
             label: t("whoCanEnter"),
@@ -547,13 +559,17 @@ const ActionCard = ({
       <div className="border-border border-t pt-4">
         <p className="text-foreground-muted text-xs">{t("prize")}</p>
         <p className="text-foreground mt-1 text-sm font-medium">
-          {competition.tokenRewardTotal > 0
-            ? t.rich("prizeValue", {
-                tokens: competition.tokenRewardTotal,
-                places: competition.tokenRewardPlacements,
-                n: (chunks) => <span className="font-mono">{chunks}</span>,
-              })
-            : t("kudos")}
+          {competition.prize && competition.prize.kind !== "none" ? (
+            <PrizeShort prize={competition.prize} />
+          ) : competition.tokenRewardTotal > 0 ? (
+            t.rich("prizeValue", {
+              tokens: competition.tokenRewardTotal,
+              places: competition.tokenRewardPlacements,
+              n: (chunks) => <span className="font-mono">{chunks}</span>,
+            })
+          ) : (
+            t("kudos")
+          )}
         </p>
       </div>
 

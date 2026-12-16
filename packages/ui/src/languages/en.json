@@ -3743,7 +3743,9 @@
       "neededToOpen": "Needed before it can open.",
       "perPerson": "Entries per person per day",
       "rewards": "Rewards",
-      "rewardsHint": "Recorded now and paid out when token rewards launch. Leave at 0 for none.",
+      "rewardsHint": "Tokens go to winners' wallets; prize money is recorded and paid out by staff.",
+      "grading": "Grading",
+      "gradingHint": "How the final standings are decided.",
       "totalTokens": "Total tokens",
       "places": "Paying places",
       "reviewHint": "Saved as a draft. You open it from the list.",
@@ -4194,5 +4196,65 @@
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "advanced": "Advanced"
+  },
+  "competitionPrize": {
+    "tokens": "{formatted} {count, plural, one {token} other {tokens}}",
+    "tokensUnit": "tokens",
+    "short": "{total} · top {places}",
+    "noPrize": "No prize",
+    "cashTotal": "{total} in prizes",
+    "tokenTotal": "{total} in prizes",
+    "place": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+    "placeAmount": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}: {amount}",
+    "placePercent": "Share for place {place}",
+    "placeAmountLabel": "Amount for place {place} ({unit})",
+    "kind": "Prize",
+    "kindNone": "None",
+    "kindToken": "Tokens",
+    "kindCash": "Prize money",
+    "currency": "Currency",
+    "cashHint": "Winners are recorded when the competition is finalized; staff pay them out.",
+    "allocation": "How it's divided",
+    "allocationSplit": "Split a pool",
+    "allocationManual": "Amount per place",
+    "places": "Paid places",
+    "pool": "Prize pool ({unit})",
+    "defaultSplitNote": "Default split. Change any share to set your own.",
+    "customSplit": "Your split",
+    "resetSplit": "Use default split",
+    "manualNote": "Enter what each place receives.",
+    "splitSum": "Shares add up to {sum}%",
+    "total": "Total",
+    "problem": {
+      "places": "Pay between 1 and {max} places.",
+      "total": "Enter a prize pool above zero.",
+      "amounts": "Every paid place needs an amount above zero.",
+      "splitSum": "Each place needs a share above zero, and the shares must add up to 100%.",
+      "order": "A lower place can't receive more than a higher one.",
+      "tooSmall": "The pool is too small to give every paid place something."
+    },
+    "grading": {
+      "mode": "Grading",
+      "automatic": "Automatic",
+      "manual": "Manual",
+      "modeHint": {
+        "automatic": "Entries are graded on the metric, how soon after the start they were submitted, and how readable their code is.",
+        "manual": "You enter a grade for each entrant's final entry after the competition closes."
+      },
+      "weight": {
+        "metric": "Score",
+        "speed": "Speed",
+        "readability": "Readability"
+      },
+      "weightHint": {
+        "metric": "The evaluation metric on the hidden test set.",
+        "speed": "Earlier submissions after the start score higher.",
+        "readability": "An AI review of the code attached to the entry."
+      },
+      "sum": "Weights add up to {sum}% (must be 100%)",
+      "reset": "Use 70 / 15 / 15",
+      "manualSummary": "Manual grading by the organizer",
+      "automaticSummary": "Automatic: {metric}% score, {speed}% speed, {readability}% readability"
+    }
   }
 }

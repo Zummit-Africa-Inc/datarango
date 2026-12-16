@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import {
@@ -11,6 +11,7 @@ import {
   FileKey2,
   Gauge,
   Lock,
+  Scale,
   Trophy,
   Users,
   XCircle,
@@ -29,10 +30,15 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DEFAULT_GRADING,
   DifficultyBadge,
   DifficultySelect,
+  GradingFields,
+  GradingSummary,
   Input,
   PageLayout,
+  PrizeFields,
+  PrizeSummary,
   PropertyList,
   Select,
   SelectContent,
@@ -42,7 +48,12 @@ import {
   Skeleton,
   StatCard,
   Textarea,
+  gradingProblem,
+  prizeDraftFrom,
+  prizeDraftProblem,
+  prizeInputFrom,
   type Column,
+  type CompetitionGrading,
   type Difficulty,
 } from "@datarango/ui";
 
@@ -86,8 +97,8 @@ export default function CompetitionDetailPage() {
   const tm = useTranslations("competitions.metric");
   const td = useTranslations("difficulty");
   const tk = useTranslations("console.answerKey");
+  const tn = useTranslations("console.newCompetition");
   const [keyOpen, setKeyOpen] = useState(false);
-  const format = useFormatter();
   const formatDate = useFormatDate();
   const router = useRouter();
   const user = useUser();
@@ -166,14 +177,6 @@ export default function CompetitionDetailPage() {
     );
   }
 
-  const reward =
-    competition.tokenRewardTotal > 0
-      ? t("rewardValue", {
-          total: format.number(competition.tokenRewardTotal),
-          places: competition.tokenRewardPlacements,
-        })
-      : t("noReward");
-
   return (
     <PageLayout
       title={competition.title}
@@ -224,7 +227,12 @@ export default function CompetitionDetailPage() {
               value: t("dailyCapValue", { count: competition.maxSubmissionsPerDay }),
             },
             { label: td("label"), value: <DifficultyBadge value={competition.difficulty} /> },
-            { label: t("reward"), icon: Coins, value: reward },
+            { label: t("reward"), icon: Coins, value: <PrizeSummary prize={competition.prize} /> },
+            {
+              label: tn("grading"),
+              icon: Scale,
+              value: <GradingSummary grading={competition.grading} />,
+            },
             {
               label: t("answerKey"),
               icon: FileKey2,
@@ -433,13 +441,20 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
   const [startsAt, setStartsAt] = useState(toLocalInput(competition.startsAt));
   const [endsAt, setEndsAt] = useState(toLocalInput(competition.endsAt));
   const [maxPerDay, setMaxPerDay] = useState(competition.maxSubmissionsPerDay);
-  const [rewardTotal, setRewardTotal] = useState(competition.tokenRewardTotal);
-  const [placements, setPlacements] = useState(Math.max(1, competition.tokenRewardPlacements));
+  const [prize, setPrize] = useState(() => prizeDraftFrom(competition.prize));
+  const [grading, setGrading] = useState<CompetitionGrading>(
+    competition.grading ?? DEFAULT_GRADING,
+  );
   const [difficulty, setDifficulty] = useState<Difficulty>(asDifficulty(competition.difficulty));
   const td = useTranslations("difficulty");
 
   const timelineBad = !!startsAt && !!endsAt && new Date(endsAt) <= new Date(startsAt);
-  const valid = title.trim().length > 0 && !timelineBad && maxPerDay >= 1;
+  const valid =
+    title.trim().length > 0 &&
+    !timelineBad &&
+    maxPerDay >= 1 &&
+    !prizeDraftProblem(prize) &&
+    !gradingProblem(grading);
 
   const save = () =>
     update.mutate(
@@ -450,8 +465,8 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
         startsAt: startsAt ? new Date(startsAt).toISOString() : null,
         endsAt: endsAt ? new Date(endsAt).toISOString() : null,
         maxSubmissionsPerDay: maxPerDay,
-        tokenRewardTotal: rewardTotal,
-        tokenRewardPlacements: placements,
+        prize: prizeInputFrom(prize),
+        grading,
         difficulty,
       },
       { onSuccess: onDone },
@@ -459,7 +474,7 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
 
   return (
     <Dialog open onOpenChange={(o) => !o && onDone()}>
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{t("editTitle")}</DialogTitle>
           <DialogDescription>{t("editBody")}</DialogDescription>
@@ -522,26 +537,12 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
               onChange={(e) => setMaxPerDay(Number(e.target.value))}
             />
           </Field>
-          <Field label={t("rewardTotal")} htmlFor="c-reward">
-            <Input
-              id="c-reward"
-              type="number"
-              min={0}
-              value={rewardTotal}
-              onChange={(e) => setRewardTotal(Number(e.target.value))}
-            />
+          <Field label={tn("rewards")} span="full">
+            <PrizeFields value={prize} onChange={setPrize} idPrefix="e-prize" />
           </Field>
-          {rewardTotal > 0 && (
-            <Field label={t("rewardPlaces")} htmlFor="c-places">
-              <Input
-                id="c-places"
-                type="number"
-                min={1}
-                value={placements}
-                onChange={(e) => setPlacements(Number(e.target.value))}
-              />
-            </Field>
-          )}
+          <Field label={tn("grading")} span="full">
+            <GradingFields value={grading} onChange={setGrading} idPrefix="e-grading" />
+          </Field>
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={onDone}>

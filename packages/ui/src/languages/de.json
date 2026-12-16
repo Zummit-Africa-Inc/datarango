@@ -3743,7 +3743,9 @@
       "neededToOpen": "Erforderlich, bevor er geöffnet werden kann.",
       "perPerson": "Einreichungen pro Person und Tag",
       "rewards": "Prämien",
-      "rewardsHint": "Wird jetzt erfasst und ausgezahlt, sobald Token-Prämien starten. Für keine Prämie auf 0 belassen.",
+      "rewardsHint": "Tokens gehen an die Wallets der Gewinner; Preisgeld wird erfasst und vom Team ausgezahlt.",
+      "grading": "Bewertung",
+      "gradingHint": "Wie die endgültige Rangliste entschieden wird.",
       "totalTokens": "Tokens insgesamt",
       "places": "Prämierte Plätze",
       "reviewHint": "Als Entwurf gespeichert. Du öffnest ihn aus der Liste.",
@@ -4194,5 +4196,65 @@
     "beginner": "Einsteiger",
     "intermediate": "Fortgeschritten",
     "advanced": "Experte"
+  },
+  "competitionPrize": {
+    "tokens": "{formatted} {count, plural, one {Token} other {Tokens}}",
+    "tokensUnit": "Tokens",
+    "short": "{total} · Top {places}",
+    "noPrize": "Kein Preis",
+    "cashTotal": "{total} an Preisen",
+    "tokenTotal": "{total} an Preisen",
+    "place": "{place}.",
+    "placeAmount": "{place}.: {amount}",
+    "placePercent": "Anteil für Platz {place}",
+    "placeAmountLabel": "Betrag für Platz {place} ({unit})",
+    "kind": "Preis",
+    "kindNone": "Keiner",
+    "kindToken": "Tokens",
+    "kindCash": "Preisgeld",
+    "currency": "Währung",
+    "cashHint": "Die Gewinner werden beim Abschluss des Wettbewerbs erfasst; das Team zahlt sie aus.",
+    "allocation": "Aufteilung",
+    "allocationSplit": "Pool aufteilen",
+    "allocationManual": "Betrag pro Platz",
+    "places": "Bezahlte Plätze",
+    "pool": "Preispool ({unit})",
+    "defaultSplitNote": "Standardaufteilung. Ändere einen Anteil, um deine eigene festzulegen.",
+    "customSplit": "Deine Aufteilung",
+    "resetSplit": "Standardaufteilung verwenden",
+    "manualNote": "Gib ein, was jeder Platz erhält.",
+    "splitSum": "Anteile ergeben zusammen {sum} %",
+    "total": "Gesamt",
+    "problem": {
+      "places": "Zahle zwischen 1 und {max} Plätze aus.",
+      "total": "Gib einen Preispool über null ein.",
+      "amounts": "Jeder bezahlte Platz braucht einen Betrag über null.",
+      "splitSum": "Jeder Platz braucht einen Anteil über null, und die Anteile müssen zusammen 100 % ergeben.",
+      "order": "Ein niedrigerer Platz kann nicht mehr erhalten als ein höherer.",
+      "tooSmall": "Der Pool ist zu klein, um jedem bezahlten Platz etwas zu geben."
+    },
+    "grading": {
+      "mode": "Bewertung",
+      "automatic": "Automatisch",
+      "manual": "Manuell",
+      "modeHint": {
+        "automatic": "Einreichungen werden nach der Metrik, der Zeit seit dem Start und der Lesbarkeit ihres Codes bewertet.",
+        "manual": "Du vergibst nach dem Ende des Wettbewerbs eine Bewertung für die letzte Einreichung jeder Person."
+      },
+      "weight": {
+        "metric": "Ergebnis",
+        "speed": "Tempo",
+        "readability": "Lesbarkeit"
+      },
+      "weightHint": {
+        "metric": "Die Bewertungsmetrik auf dem verborgenen Testdatensatz.",
+        "speed": "Frühere Einreichungen nach dem Start erhalten mehr Punkte.",
+        "readability": "Eine KI-Prüfung des Codes, der der Einreichung beiliegt."
+      },
+      "sum": "Gewichte ergeben zusammen {sum} % (müssen 100 % sein)",
+      "reset": "70 / 15 / 15 verwenden",
+      "manualSummary": "Manuelle Bewertung durch die Veranstalter",
+      "automaticSummary": "Automatisch: {metric} % Ergebnis, {speed} % Tempo, {readability} % Lesbarkeit"
+    }
   }
 }
