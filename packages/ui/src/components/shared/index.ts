@@ -45,3 +45,4 @@ export * from "./unpublish-course-dialog";
 export * from "./checkout-return";
 export * from "./difficulty";
 export * from "./competition-prize";
+export * from "./competition-grades";

@@ -1,6 +1,12 @@
 "use client";
 
-import type { CompetitionGrading, CompetitionPrize, Difficulty, PrizeInput } from "@datarango/ui";
+import type {
+  CompetitionGrades,
+  CompetitionGrading,
+  CompetitionPrize,
+  Difficulty,
+  PrizeInput,
+} from "@datarango/ui";
 
 import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
@@ -329,4 +335,29 @@ export const useDeleteCompetition = (competitionId: string) => {
     invalidates: [COMPETITIONS],
     toast: { success: t("competitionDeleted") },
   });
+};
+
+/** Graded entries after the close, with links to their code. Owner only. */
+export const useCompetitionGrades = (competitionId: string, enabled: boolean) =>
+  useApi.query<CompetitionGrades>(
+    [...competitionKey(competitionId), "grades"],
+    `/arena/competitions/${competitionId}/grades`,
+    // Reviews and the final standings land in the background.
+    { enabled: !!competitionId && enabled, refetchInterval: 30_000 },
+  );
+
+/** Manual grading: one entrant's grade (0–100) and note. */
+export const useSetManualGrade = (competitionId: string) =>
+  useApi.mutation<{ userId: string; grade: number; note: string }, unknown>(
+    (v) => `/arena/competitions/${competitionId}/grades/${v.userId}`,
+    { method: "PUT", invalidates: [[...competitionKey(competitionId), "grades"]] },
+  );
+
+/** Manual grading: releases the grades; the final standings follow. */
+export const usePublishResults = (competitionId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<void, { competition: Competition }>(
+    `/arena/competitions/${competitionId}/results/publish`,
+    { invalidates: [COMPETITIONS], toast: { success: t("resultsPublished") } },
+  );
 };

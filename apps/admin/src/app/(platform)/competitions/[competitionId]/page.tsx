@@ -9,6 +9,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   asDifficulty,
   Badge,
+  CompetitionGradesPanel,
   Button,
   createColumns,
   DataTable,
@@ -54,8 +55,11 @@ import {
   METRIC_LABEL,
   useDeleteCompetition,
   useOpenCompetition,
+  usePublishResults,
+  useSetManualGrade,
   useStaffCompetition,
   useStaffCompetitionEntries,
+  useStaffCompetitionGrades,
   useStaffLeaderboard,
   useUpdateCompetition,
   type Competition,
@@ -261,6 +265,10 @@ export default function CompetitionDetailPage() {
             </ol>
           )}
         </section>
+      )}
+
+      {competition.status === "closed" && (
+        <GradingSection competitionId={competition.id} canManage={canManage} />
       )}
 
       {dialog === "edit" && <EditDialog competition={competition} onDone={() => setDialog(null)} />}
@@ -552,5 +560,34 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+};
+
+/** Grading after the close: the parts of every grade, or staff's own grades when manual. */
+const GradingSection = ({
+  competitionId,
+  canManage,
+}: {
+  competitionId: string;
+  canManage: boolean;
+}) => {
+  const { data } = useStaffCompetitionGrades(competitionId, true);
+  const setGrade = useSetManualGrade(competitionId);
+  const publish = usePublishResults(competitionId);
+  return (
+    <section className="space-y-3">
+      <h2 className="text-ink text-sm font-medium">Grading</h2>
+      {data ? (
+        <CompetitionGradesPanel
+          grades={data}
+          canManage={canManage}
+          onGrade={(userId, grade, note) => setGrade.mutateAsync({ userId, grade, note })}
+          onPublish={() => publish.mutate()}
+          publishing={publish.isPending}
+        />
+      ) : (
+        <Skeleton skeleton="table" />
+      )}
+    </section>
   );
 };

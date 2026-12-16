@@ -2241,7 +2241,20 @@
           "expired": "The upload link expired. Try again.",
           "refused": "Storage refused the upload (HTTP {status}).",
           "unreachable": "The upload could not reach storage."
-        }
+        },
+        "codeRequired": "Attach the notebook or script that produced these predictions.",
+        "codeTooBig": "Code files are .py, .ipynb, .r or .sql, up to 2 MB.",
+        "codeChooseRequired": "Attach your code (required)",
+        "codeChooseOptional": "Attach your code (optional)",
+        "codeHintRequired": "Its readability counts toward your grade. .py, .ipynb, .r or .sql.",
+        "codeHintOptional": "The organizer can read it when grading. .py, .ipynb, .r or .sql."
+      },
+      "grade": {
+        "title": "Your grade",
+        "place": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place",
+        "metric": "Score",
+        "speed": "Speed",
+        "readability": "Readability"
       }
     },
     "list": {
@@ -3173,7 +3186,8 @@
       "ssoSaved": "SSO connection saved",
       "ssoRemoved": "SSO connection removed",
       "competitionSaved": "Competition saved",
-      "competitionDeleted": "Competition deleted"
+      "competitionDeleted": "Competition deleted",
+      "resultsPublished": "Results published"
     },
     "members": {
       "title": "Members",
@@ -3698,7 +3712,8 @@
       "save": "Save changes",
       "saving": "Saving…",
       "deleteTitle": "Delete {title}?",
-      "deleteBody": "The draft is removed for good. Nobody has seen it yet, so nothing else changes."
+      "deleteBody": "The draft is removed for good. Nobody has seen it yet, so nothing else changes.",
+      "grading": "Grading"
     },
     "newCompetition": {
       "title": "New competition",
@@ -4255,6 +4270,42 @@
       "reset": "Use 70 / 15 / 15",
       "manualSummary": "Manual grading by the organizer",
       "automaticSummary": "Automatic: {metric}% score, {speed}% speed, {readability}% readability"
+    }
+  },
+  "competitionGrades": {
+    "rank": "Place",
+    "entrant": "Entrant",
+    "score": "Score",
+    "metricPoints": "Score pts",
+    "speedPoints": "Speed pts",
+    "readability": "Readability",
+    "manualGrade": "Your grade (0–100) and note",
+    "grade": "Grade",
+    "code": "Code",
+    "noCode": "No code",
+    "pendingReview": "Reviewing…",
+    "empty": "No scored entries yet.",
+    "publish": "Publish results",
+    "publishBlocked": "{count, plural, one {# entrant} other {# entrants}} still to grade",
+    "gradeFor": "Grade for {name}",
+    "noteFor": "Note for {name}",
+    "notePlaceholder": "Note for the entrant (optional)",
+    "save": "Save grade",
+    "stage": {
+      "running": "Running",
+      "scoring": "Scoring",
+      "reviewing": "Reviewing code",
+      "grading": "Awaiting your grades",
+      "publishing": "Publishing",
+      "final": "Final"
+    },
+    "stageHint": {
+      "running": "Grading starts when the competition closes.",
+      "scoring": "Waiting for entries sent before the close to be scored.",
+      "reviewing": "Each entry's code is being reviewed for readability. Results are final when every review is in.",
+      "grading": "Grade every entrant from 0 to 100, then publish. Nothing is shown to entrants until you do.",
+      "publishing": "Your grades are published; the final standings are being written.",
+      "final": "These are the final standings."
     }
   }
 }
