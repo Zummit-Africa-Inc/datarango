@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { Check, FileText, Loader2, Pencil, RefreshCw, Trash2, X } from "lucide-react";
 
 import {
@@ -18,24 +18,29 @@ import {
 import { createNotebook, deleteFile, listFiles, renameFile } from "../contents";
 import { type ContentsEntry } from "../types";
 import { useKernel } from "../use-kernel";
-import { KernelBadge, NotebookEditor } from "./notebook-editor";
+import { KernelBadge, NotebookEditor, type NotebookEditorHandle } from "./notebook-editor";
 
 /**
  * Creates `Untitled.ipynb` (or the next free name) and opens it. A hook so the
  * page can put "New notebook" in its own header, next to the session controls.
+ * `error` is the last failure, so the page can show it instead of nothing.
  */
 export const useNewNotebook = (sessionId: string, onOpen: (path: string) => void) => {
   const [creating, setCreating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const create = useCallback(async () => {
     setCreating(true);
+    setError(null);
     try {
-      const entry = await createNotebook(sessionId, await listFiles(sessionId));
+      const entry = await createNotebook(sessionId);
       onOpen(entry.path);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
     } finally {
       setCreating(false);
     }
   }, [sessionId, onOpen]);
-  return { create, creating };
+  return { create, creating, error, clearError: () => setError(null) };
 };
 
 export interface NotebookWorkspaceProps {
@@ -62,6 +67,7 @@ export const NotebookWorkspace = ({
 }: NotebookWorkspaceProps) => {
   const t = useTranslations("notebook");
   const { kernel, status, error } = useKernel(sessionId);
+  const editor = useRef<NotebookEditorHandle | null>(null);
 
   return (
     <section className="min-w-0">
@@ -75,6 +81,7 @@ export const NotebookWorkspace = ({
           path={path}
           kernel={kernel}
           kernelStatus={status}
+          handleRef={editor}
         />
       ) : (
         <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
@@ -92,6 +99,7 @@ export const NotebookWorkspace = ({
         open={historyOpen}
         onOpenChange={onHistoryOpenChange}
         activePath={path}
+        editor={editor}
         onOpen={(next) => {
           onOpen(next);
           if (next) onHistoryOpenChange(false);
@@ -106,6 +114,7 @@ interface NotebookHistoryProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   activePath: string | null;
+  editor: RefObject<NotebookEditorHandle | null>;
   onOpen: (path: string | null) => void;
 }
 
@@ -115,6 +124,7 @@ const NotebookHistory = ({
   open,
   onOpenChange,
   activePath,
+  editor,
   onOpen,
 }: NotebookHistoryProps) => {
   const t = useTranslations("notebook");
@@ -134,6 +144,19 @@ const NotebookHistory = ({
       setListError(err instanceof Error ? err.message : t("listFailed"));
     }
   }, [sessionId, t]);
+
+  // Renaming or deleting the open file: its pending edits are saved first and
+  // the editor stops writing, or its next save would recreate the old name.
+  const moveOpenFile = async (isOpen: boolean, action: () => Promise<unknown>) => {
+    const handle = isOpen ? editor.current : null;
+    await handle?.settle();
+    try {
+      await action();
+    } catch (err) {
+      handle?.resume();
+      throw err;
+    }
+  };
 
   // Listed on open rather than kept live: saves happen every few seconds and
   // nobody is looking at the list while they do.
@@ -178,14 +201,23 @@ const NotebookHistory = ({
                   active={file.path === activePath}
                   onOpen={() => onOpen(file.path)}
                   onRename={async (to) => {
-                    await renameFile(sessionId, file.path, to);
+                    // Keep the folder the file is in: `to` is a bare name.
+                    const dir = file.path.includes("/")
+                      ? file.path.slice(0, file.path.lastIndexOf("/") + 1)
+                      : "";
+                    const target = dir + to;
+                    await moveOpenFile(file.path === activePath, () =>
+                      renameFile(sessionId, file.path, target),
+                    );
+                    if (file.path === activePath) onOpen(target);
                     await refresh();
-                    if (file.path === activePath) onOpen(to);
                   }}
                   onDelete={async () => {
-                    await deleteFile(sessionId, file.path);
-                    await refresh();
+                    await moveOpenFile(file.path === activePath, () =>
+                      deleteFile(sessionId, file.path),
+                    );
                     if (file.path === activePath) onOpen(null);
+                    await refresh();
                   }}
                 />
               ))}

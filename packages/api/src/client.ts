@@ -30,6 +30,11 @@ export class ApiError extends Error {
 export interface RequestOptions {
   params?: QueryParams;
   signal?: AbortSignal;
+  /**
+   * Let the request outlive the page (`fetch` keepalive), for a save sent while
+   * the tab unloads. Browsers cap keepalive bodies at 64 KiB in total.
+   */
+  keepalive?: boolean;
 }
 
 export interface ClientConfig {
@@ -95,6 +100,12 @@ export const createClient = ({
         headers,
         body: body === undefined ? undefined : JSON.stringify(body),
         signal: options?.signal,
+        keepalive: options?.keepalive,
+        // Never answer from the HTTP cache. Callers cache in React Query; a
+        // response without Cache-Control (Jupyter's contents API, for one) is
+        // otherwise heuristically fresh, and a reload showed a notebook as it
+        // was minutes ago.
+        cache: "no-store",
       });
 
       if (res.status === 401) {

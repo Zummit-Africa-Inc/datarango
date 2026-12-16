@@ -33,12 +33,24 @@ export const readNotebook = async (sessionId: string, path: string): Promise<Not
   return res.content;
 };
 
-export const saveNotebook = (sessionId: string, path: string, content: NotebookDocument) =>
-  getApi().put<ContentsEntry>(contentsUrl(sessionId, path), {
-    type: "notebook",
-    format: "json",
-    content,
-  });
+// Keepalive bodies are capped at 64 KiB per page; leave room for anything else in flight.
+const KEEPALIVE_MAX = 48 * 1024;
+
+/**
+ * Writes the notebook. `unloading` lets the request finish after the tab is
+ * gone (a reload or close mid-edit), when the document is small enough for
+ * the browser's keepalive budget.
+ */
+export const saveNotebook = (
+  sessionId: string,
+  path: string,
+  content: NotebookDocument,
+  { unloading = false }: { unloading?: boolean } = {},
+) => {
+  const body = { type: "notebook", format: "json", content };
+  const keepalive = unloading && JSON.stringify(body).length <= KEEPALIVE_MAX;
+  return getApi().put<ContentsEntry>(contentsUrl(sessionId, path), body, { keepalive });
+};
 
 export const emptyNotebook = (): NotebookDocument => ({
   nbformat: 4,
@@ -60,16 +72,18 @@ export const emptyNotebook = (): NotebookDocument => ({
 });
 
 /**
- * Creates `Untitled.ipynb`, `Untitled1.ipynb`, … — the first free name — with
- * one empty cell. Name choice is done here rather than by Jupyter's
- * "create untitled" call so the file starts with a proper kernelspec.
+ * Creates `Untitled.ipynb`, `Untitled1.ipynb`, … with one empty cell.
+ *
+ * Jupyter picks the free name itself (POST), so a new notebook can never land
+ * on an existing file: picking it here from a listing once overwrote the open
+ * notebook when that listing was stale. The content is then written with a
+ * proper kernelspec, which Jupyter's untitled notebook lacks.
  */
-export const createNotebook = async (sessionId: string, existing: ContentsEntry[]) => {
-  const taken = new Set(existing.map((e) => e.name));
-  let n = 0;
-  while (taken.has(n === 0 ? "Untitled.ipynb" : `Untitled${n}.ipynb`)) n += 1;
-  const name = n === 0 ? "Untitled.ipynb" : `Untitled${n}.ipynb`;
-  return saveNotebook(sessionId, name, emptyNotebook());
+export const createNotebook = async (sessionId: string) => {
+  const entry = await getApi().post<ContentsEntry>(contentsUrl(sessionId, ""), {
+    type: "notebook",
+  });
+  return saveNotebook(sessionId, entry.path, emptyNotebook());
 };
 
 export const renameFile = (sessionId: string, from: string, to: string) =>
