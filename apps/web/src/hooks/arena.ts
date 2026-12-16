@@ -431,8 +431,15 @@ export interface MyGrade {
 }
 
 /** The caller's own grade, once results are final (null before, or with no scored entry). */
+export interface MyPayout {
+  amountMinor: number;
+  currency: string;
+  status: "owed" | "paid";
+  paidAt: string | null;
+}
+
 export const useMyGrade = (competitionId: string, enabled: boolean) =>
-  useApi.query<{ grade: MyGrade | null }>(
+  useApi.query<{ grade: MyGrade | null; payout?: MyPayout | null }>(
     ["arena-my-grade", competitionId],
     `/arena/competitions/${competitionId}/grade/mine`,
     { enabled: !!competitionId && enabled },

@@ -2254,7 +2254,10 @@
         "place": "{place}. Platz",
         "metric": "Ergebnis",
         "speed": "Tempo",
-        "readability": "Lesbarkeit"
+        "readability": "Lesbarkeit",
+        "cashOwed": "Du hast {amount} gewonnen. Datarango meldet sich zur Auszahlung.",
+        "cashPaid": "Du hast {amount} gewonnen. Der Betrag wurde ausgezahlt.",
+        "tokensWon": "Du hast {amount} gewonnen. Sie sind in deiner Wallet."
       }
     },
     "list": {

@@ -2254,7 +2254,10 @@
         "place": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place",
         "metric": "Score",
         "speed": "Speed",
-        "readability": "Readability"
+        "readability": "Readability",
+        "cashOwed": "You won {amount}. Datarango will be in touch to pay it.",
+        "cashPaid": "You won {amount}. It has been paid.",
+        "tokensWon": "You won {amount}. They're in your wallet."
       }
     },
     "list": {

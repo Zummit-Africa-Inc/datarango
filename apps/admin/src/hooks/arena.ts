@@ -440,3 +440,33 @@ export const useReviewPrize = () =>
 /** A cash prize that a platform admin hasn't approved keeps the competition from opening. */
 export const awaitingPrizeApproval = (c: Pick<Competition, "prize" | "prizeApproval">) =>
   c.prize?.kind === "cash" && c.prizeApproval?.status !== "approved";
+
+export type PayoutStatus = "owed" | "paid";
+
+export interface PrizePayout {
+  id: string;
+  competitionId: string;
+  competitionTitle: string;
+  rank: number;
+  userId: string;
+  winnerName: string;
+  amountMinor: number;
+  currency: string;
+  status: PayoutStatus;
+  reference: string | null;
+  paidAt: string | null;
+  createdAt: string;
+}
+
+/** Prize money owed to (or paid to) winners across every competition. */
+export const usePrizePayouts = (status: PayoutStatus) =>
+  useApi.query<{ payouts: PrizePayout[] }>(
+    ["staff-prize-payouts", status],
+    `/staff/arena/prize-payouts?status=${status}`,
+  );
+
+export const useMarkPayoutPaid = () =>
+  useApi.mutation<{ payoutId: string; reference: string }, { payout: PrizePayout }>(
+    (v) => `/staff/arena/prize-payouts/${v.payoutId}/paid`,
+    { invalidates: [["staff-prize-payouts"]], toast: { success: "Payment recorded" } },
+  );
