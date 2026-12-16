@@ -15,13 +15,8 @@ import { useApi } from "@datarango/api";
  * Enums cross the wire as camelCase names, not ordinals.
  */
 
-export type TransactionKind =
-  | "reward"
-  | "redemptionReserve"
-  | "redemptionCommit"
-  | "redemptionRelease"
-  | "adjustment"
-  | "purchase";
+import type { StatementLine, TokenPack } from "@datarango/ui";
+export type { TransactionKind, StatementLine, TokenPack } from "@datarango/ui";
 
 export type RedemptionStatus = "reserved" | "committed" | "compensated";
 
@@ -39,17 +34,6 @@ export interface Balance {
  * `amount` is signed from the reader's point of view and `balanceAfter` is
  * their running balance.
  */
-export interface StatementLine {
-  id: string;
-  transactionId: string;
-  kind: TransactionKind;
-  amount: number;
-  balanceAfter: number;
-  reference: string;
-  memo: string;
-  createdAt: string;
-}
-
 export interface Statement {
   balance: number;
   entries: StatementLine[];
@@ -89,16 +73,6 @@ export interface CoursePrice {
 }
 
 // ── Buying tokens ───────────────────────────────────────────────────────────
-
-/** A fixed pack (PRICING.md §5.5). Only packs in a currency that can be paid are listed. */
-export interface TokenPack {
-  code: string;
-  currency: string;
-  tokens: number;
-  amountMinor: number;
-  /** Saving against the base rate in basis points (500 = 5%). */
-  discountBps: number;
-}
 
 export interface TokenPurchase {
   id: string;

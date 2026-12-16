@@ -2584,7 +2584,10 @@
       "redemptionCommit": "Freischaltung verbucht",
       "redemptionRelease": "Erstattet",
       "adjustment": "Anpassung",
-      "purchase": "Gekauft"
+      "purchase": "Gekauft",
+      "prizeHold": "Preispool reserviert",
+      "prizePayout": "Preis",
+      "prizeRefund": "Preispool zurückgebucht"
     },
     "unlockFailed": "Freischaltung nicht abgeschlossen",
     "unlocked": "Kurs freigeschaltet",
@@ -4222,7 +4225,35 @@
     },
     "orgWallet": {
       "covered": "Die Wallet deiner Organisation enthält {balance} Tokens. Der Preispool wird beim Öffnen des Wettbewerbs daraus entnommen.",
-      "short": "Die Wallet deiner Organisation enthält {balance} Tokens, weniger als der Pool von {pool} Tokens. Sie muss den Pool decken, bevor der Wettbewerb öffnen kann; bitte Datarango um eine Gutschrift."
+      "short": "Die Wallet deiner Organisation enthält {balance} Tokens, weniger als der Pool von {pool} Tokens. Sie muss den Pool decken, bevor der Wettbewerb öffnen kann. Kaufe Tokens auf der Seite Token-Wallet."
+    },
+    "wallet": {
+      "title": "Token-Wallet",
+      "subtitle": "Tokens, die deine Organisation für Wettbewerbspreise verwendet.",
+      "cantView": "Du kannst die Token-Wallet nicht sehen",
+      "needs": "Dafür ist die Berechtigung <p></p> nötig.",
+      "balance": "Guthaben",
+      "balanceHint": "Verfügbar für neue Wettbewerbe",
+      "committed": "Für Preise reserviert",
+      "committedHint": "Beim Öffnen von Wettbewerben entnommen, am Ende an Gewinner ausgezahlt",
+      "statement": "Kontoauszug",
+      "purchases": "Token-Käufe",
+      "pack": "{tokens} Tokens",
+      "empty": "Noch keine Tokens",
+      "emptyHint": "Kaufe ein Paket, um Token-Preise für deine Wettbewerbe zu finanzieren.",
+      "emptyHintNoBuy": "Jemand mit Abrechnungszugriff kann Tokens für die Organisation kaufen.",
+      "buyDescription": "Bezahlt von deiner Organisation. Die Tokens gehen nach Zahlungsbestätigung in die Wallet der Organisation.",
+      "status": {
+        "pending": "Ausstehend",
+        "paid": "Bezahlt",
+        "declined": "Abgelehnt"
+      },
+      "paystackReturn": {
+        "doneTitle": "{count, plural, one {# Token} other {# Tokens}} hinzugefügt",
+        "doneTitleBare": "Tokens hinzugefügt",
+        "doneBody": "Sie sind in der Wallet deiner Organisation, bereit für Wettbewerbspreise.",
+        "toWallet": "Zur Wallet"
+      }
     }
   },
   "difficulty": {

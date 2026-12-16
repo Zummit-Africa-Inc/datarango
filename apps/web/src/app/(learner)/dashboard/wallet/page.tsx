@@ -2,9 +2,9 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
-import { ArrowDownLeft, ArrowUpRight, Coins, Trophy, Undo2 } from "lucide-react";
+import { Coins, Trophy } from "lucide-react";
 
-import { Badge, Button, PageLayout, Skeleton, Statistics } from "@datarango/ui";
+import { Badge, Button, PageLayout, Skeleton, Statistics, StatementRow } from "@datarango/ui";
 
 import { BuyTokensDialog } from "@/components/buy-tokens-dialog";
 import { useDiscoverCompetitions } from "@/hooks/arena";
@@ -12,7 +12,6 @@ import {
   useRedemptions,
   useWalletStatement,
   type Redemption,
-  type StatementLine,
 } from "@/hooks/economy";
 
 /**
@@ -122,48 +121,6 @@ export default function WalletPage() {
     </PageLayout>
   );
 }
-
-/**
- * One statement line. The sign comes from the ledger rather than from the kind
- * — a release is a positive amount on a redemption, and inferring the direction
- * from the label would render a refund as a charge.
- */
-const StatementRow = ({ entry }: { entry: StatementLine }) => {
-  const t = useTranslations("wallet");
-  const format = useFormatter();
-  const incoming = entry.amount > 0;
-  const Icon = entry.kind === "redemptionRelease" ? Undo2 : incoming ? ArrowDownLeft : ArrowUpRight;
-
-  return (
-    <li className="border-hairline flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0">
-      <Icon
-        className={`size-4 shrink-0 ${incoming ? "text-emerald-600" : "text-muted-foreground"}`}
-        strokeWidth={1.5}
-      />
-
-      <div className="min-w-0 flex-1">
-        <p className="text-ink truncate font-medium">{entry.memo || t(`kind.${entry.kind}`)}</p>
-        <p className="text-muted-foreground mt-0.5 text-xs">
-          {t(`kind.${entry.kind}`)} ·{" "}
-          {format.dateTime(new Date(entry.createdAt), {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          })}
-        </p>
-      </div>
-
-      <span
-        className={`mono-data shrink-0 font-medium ${incoming ? "text-emerald-600" : "text-ink"}`}
-      >
-        {format.number(entry.amount, { signDisplay: "exceptZero" })}
-      </span>
-      <span className="mono-data text-muted-foreground w-20 shrink-0 text-end text-xs">
-        {format.number(entry.balanceAfter)}
-      </span>
-    </li>
-  );
-};
 
 /**
  * An unlock. A compensated one is shown rather than hidden: somebody whose
