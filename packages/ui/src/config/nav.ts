@@ -1,5 +1,6 @@
 import {
   BadgeCheck,
+  Banknote,
   BarChart3,
   Bell,
   BookOpen,
@@ -327,6 +328,13 @@ export const ADMIN_NAV: NavGroup[] = [
         icon: BadgeCheck,
         keywords: ["arena", "cash", "prize money", "review"],
         permission: "arena:prizes:approve",
+      },
+      {
+        label: "Prize Payouts",
+        href: "/prize-payouts",
+        icon: Banknote,
+        keywords: ["arena", "cash", "prize money", "winners", "pay"],
+        permission: "arena:prizes:payout",
       },
       {
         label: "Reward Rules",

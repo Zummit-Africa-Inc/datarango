@@ -33,6 +33,7 @@ import {
   TabPanel,
   UserAvatar,
   GradingSummary,
+  usePrizeAmount,
   PrizeShort,
   PrizeSummary,
 } from "@datarango/ui";
@@ -692,7 +693,14 @@ const MyGradeCard = ({ competition }: { competition: Competition }) => {
   const format = useFormatter();
   const { data } = useMyGrade(competition.id, true);
   const grade = data?.grade;
+  const amount = usePrizeAmount();
   if (!grade) return null;
+  const payout = data?.payout;
+  // Token prizes go straight to the wallet; cash is recorded and paid by Datarango.
+  const tokenWin =
+    competition.prize?.kind === "token" && grade.finalRank != null
+      ? competition.prize.amounts[grade.finalRank - 1]
+      : undefined;
   const manual = competition.grading?.mode === "manual";
   const pts = (value: number | null) =>
     value == null ? "—" : format.number(value, { maximumFractionDigits: 1 });
@@ -722,6 +730,15 @@ const MyGradeCard = ({ competition }: { competition: Competition }) => {
             </>
           )}
         </dl>
+      )}
+      {(payout || tokenWin) && (
+        <p className="border-border text-foreground border-t pt-3 text-sm">
+          {payout
+            ? t(payout.status === "paid" ? "cashPaid" : "cashOwed", {
+                amount: amount(payout.amountMinor, { kind: "cash", currency: payout.currency }),
+              })
+            : t("tokensWon", { amount: amount(tokenWin!, { kind: "token", currency: null }) })}
+        </p>
       )}
       {grade.readabilityNotes && (
         <p className="text-foreground-muted border-border border-t pt-3 text-xs">
