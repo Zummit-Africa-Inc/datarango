@@ -3232,7 +3232,8 @@
       "ssoRemoved": "SSO-Verbindung entfernt",
       "competitionSaved": "Wettbewerb gespeichert",
       "competitionDeleted": "Wettbewerb gelöscht",
-      "resultsPublished": "Ergebnisse veröffentlicht"
+      "resultsPublished": "Ergebnisse veröffentlicht",
+      "visibilityChanged": "Sichtbarkeit aktualisiert"
     },
     "members": {
       "title": "Mitglieder",
@@ -3658,7 +3659,15 @@
       "publishing": "Wird veröffentlicht…",
       "publish": "Veröffentlichen",
       "unpublish": "Zurückziehen",
-      "edit": "In Studio bearbeiten"
+      "edit": "In Studio bearbeiten",
+      "visibility": {
+        "public": "Öffentlich",
+        "private": "Nur Organisation",
+        "makePublic": "Öffentlich machen",
+        "makePrivate": "In der Organisation behalten",
+        "makePublicHint": "Auf Datarango für alle auffindbar und einschreibbar machen",
+        "makePrivateHint": "Nur Mitglieder deiner Organisation (und Zugewiesene) sehen ihn"
+      }
     },
     "competitions": {
       "title": "Wettbewerbe",
@@ -3770,6 +3779,14 @@
         "pendingHint": "Datarango prüft jeden Wettbewerb mit Preisgeld, bevor er starten kann. Die Entscheidung erscheint hier.",
         "approvedHint": "Du kannst den Wettbewerb öffnen, sobald er einen Lösungsschlüssel und ein zukünftiges Enddatum hat.",
         "rejectedHint": "Ändere den Preis, um ihn erneut prüfen zu lassen."
+      },
+      "visibility": {
+        "title": "Sichtbarkeit",
+        "public": "Öffentlich auf Datarango",
+        "private": "Nur Organisation",
+        "makePublic": "Öffentlich machen",
+        "makePrivate": "In der Organisation behalten",
+        "hint": "Wettbewerbe der Organisation sind privat, bis du sie öffentlich machst. Ein öffentlicher Wettbewerb braucht einen öffentlichen Datensatz."
       }
     },
     "newCompetition": {

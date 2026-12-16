@@ -67,6 +67,7 @@ import {
   useCompetitionEntries,
   useCompetitionGrades,
   usePublishResults,
+  useSetCompetitionVisibility,
   useSetManualGrade,
   useDeleteCompetition,
   useLeaderboard,
@@ -208,8 +209,12 @@ export default function CompetitionDetailPage() {
           {tl(`statuses.${competition.status}`)}
         </Badge>
         <Badge appearance="outline" tone="neutral">
-          {competition.orgId ? <Lock className="size-3" /> : <Trophy className="size-3" />}
-          {competition.orgId ? tl("private") : tl("public")}
+          {competition.orgId && !competition.isPublic ? (
+            <Lock className="size-3" />
+          ) : (
+            <Trophy className="size-3" />
+          )}
+          {competition.orgId && !competition.isPublic ? tl("private") : tl("public")}
         </Badge>
         <span className="text-muted-foreground font-code text-xs">{competition.slug}</span>
       </div>
@@ -257,6 +262,15 @@ export default function CompetitionDetailPage() {
             },
             { label: td("label"), value: <DifficultyBadge value={competition.difficulty} /> },
             { label: t("reward"), icon: Coins, value: <PrizeSummary prize={competition.prize} /> },
+            ...(competition.orgId
+              ? [
+                  {
+                    label: t("visibility.title"),
+                    icon: competition.isPublic ? Trophy : Lock,
+                    value: <VisibilitySwitch competition={competition} canChange={manageable} />,
+                  },
+                ]
+              : []),
             {
               label: tn("grading"),
               icon: Scale,
@@ -674,5 +688,33 @@ const GradingSection = ({
         <Skeleton skeleton="table" />
       )}
     </FormSection>
+  );
+};
+
+/** An org competition is the org's until the owner makes it public. */
+const VisibilitySwitch = ({
+  competition,
+  canChange,
+}: {
+  competition: Competition;
+  canChange: boolean;
+}) => {
+  const t = useTranslations("console.competitionDetail.visibility");
+  const set = useSetCompetitionVisibility(competition.id);
+  return (
+    <span className="flex flex-wrap items-center gap-2">
+      <span>{competition.isPublic ? t("public") : t("private")}</span>
+      {canChange && (
+        <Button
+          size="xs"
+          variant="outline"
+          disabled={set.isPending}
+          title={t("hint")}
+          onClick={() => set.mutate({ isPublic: !competition.isPublic })}
+        >
+          {competition.isPublic ? t("makePrivate") : t("makePublic")}
+        </Button>
+      )}
+    </span>
   );
 };

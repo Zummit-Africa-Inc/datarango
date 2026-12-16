@@ -28,6 +28,7 @@ import {
   useOrgUnpublishCheck,
   useOrgUnpublishCourse,
   usePublishOrgCourse,
+  useSetOrgCourseVisibility,
   type Course,
   type CourseStatus,
 } from "@/hooks/learning";
@@ -167,6 +168,7 @@ const CourseRow = ({ orgId, course, mine }: { orgId: string; course: Course; min
   const t = useTranslations("console.courses");
   const formatRelative = useFormatRelative();
   const publish = usePublishOrgCourse(orgId);
+  const visibility = useSetOrgCourseVisibility(orgId);
   const [unpublishing, setUnpublishing] = useState(false);
   const check = useOrgUnpublishCheck(orgId, course.id, unpublishing);
   const unpublish = useOrgUnpublishCourse(orgId);
@@ -193,7 +195,10 @@ const CourseRow = ({ orgId, course, mine }: { orgId: string; course: Course; min
           <Badge appearance="outline" tone="neutral">
             {t(`statuses.${course.status}`)}
           </Badge>
-        )}
+        )}{" "}
+        <Badge appearance="outline" tone={course.isPublic ? "info" : "neutral"}>
+          {course.isPublic ? t("visibility.public") : t("visibility.private")}
+        </Badge>
       </TableCell>
       <TableCell className="text-muted-foreground whitespace-nowrap">
         {formatRelative(course.updatedAt)}
@@ -209,6 +214,17 @@ const CourseRow = ({ orgId, course, mine }: { orgId: string; course: Course; min
               {publish.isPending ? t("publishing") : t("publish")}
             </Button>
           )}
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={visibility.isPending}
+            title={
+              course.isPublic ? t("visibility.makePrivateHint") : t("visibility.makePublicHint")
+            }
+            onClick={() => visibility.mutate({ courseId: course.id, isPublic: !course.isPublic })}
+          >
+            {course.isPublic ? t("visibility.makePrivate") : t("visibility.makePublic")}
+          </Button>
           {course.status === "published" && (
             <Button size="sm" variant="ghost" onClick={() => setUnpublishing(true)}>
               {t("unpublish")}
