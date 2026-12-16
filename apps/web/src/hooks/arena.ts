@@ -100,6 +100,10 @@ export interface Competition {
   /** What each place receives. Optional: discover cards from older indexes may lack it. */
   prize?: CompetitionPrize;
   grading?: CompetitionGrading;
+  /** Entries must attach their code (automatic grading weighs readability). */
+  requiresCode?: boolean;
+  closedAt?: string | null;
+  finalizedAt?: string | null;
   createdAt: string;
   updatedAt: string;
   difficulty?: string;
@@ -171,6 +175,9 @@ export interface SubmissionTicket {
   method: string;
   contentType: string;
   expiresAt: string;
+  /** Present when code was named on the ticket: PUT the code file here with `codeContentType`. */
+  codeUploadUrl?: string | null;
+  codeContentType?: string | null;
 }
 
 /**
@@ -318,10 +325,16 @@ export const useLeaderboard = (competitionId: string, active: boolean) =>
 
 /** Mints the presigned PUT for a predictions CSV. */
 export const useCreateSubmissionUpload = (competitionId: string) =>
-  useApi.mutation<{ fileName: string; contentType: string; sizeBytes: number }, SubmissionTicket>(
-    `/arena/competitions/${competitionId}/submissions/uploads`,
-    {},
-  );
+  useApi.mutation<
+    {
+      fileName: string;
+      contentType: string;
+      sizeBytes: number;
+      codeFileName?: string;
+      codeSizeBytes?: number;
+    },
+    SubmissionTicket
+  >(`/arena/competitions/${competitionId}/submissions/uploads`, {});
 
 /** Marks an uploaded submission accepted — re-checks window and day cap server-side. */
 export const useCompleteSubmission = (competitionId: string) => {
@@ -365,11 +378,29 @@ export const putSubmissionToTicket = (
   ticket: SubmissionTicket,
   file: File,
   options: { signal?: AbortSignal } = {},
+): Promise<void> => putFile(ticket.method, ticket.uploadUrl, ticket.contentType, file, options);
+
+/** Sends the entry's code to the ticket's second URL (same rules as the CSV). */
+export const putCodeToTicket = (
+  ticket: SubmissionTicket,
+  file: File,
+  options: { signal?: AbortSignal } = {},
+): Promise<void> =>
+  ticket.codeUploadUrl && ticket.codeContentType
+    ? putFile(ticket.method, ticket.codeUploadUrl, ticket.codeContentType, file, options)
+    : Promise.resolve();
+
+const putFile = (
+  method: string,
+  url: string,
+  contentType: string,
+  file: File,
+  options: { signal?: AbortSignal },
 ): Promise<void> =>
   new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open(ticket.method, ticket.uploadUrl, true);
-    xhr.setRequestHeader("Content-Type", ticket.contentType);
+    xhr.open(method, url, true);
+    xhr.setRequestHeader("Content-Type", contentType);
 
     xhr.onload = () =>
       xhr.status >= 200 && xhr.status < 300
@@ -381,3 +412,28 @@ export const putSubmissionToTicket = (
     options.signal?.addEventListener("abort", () => xhr.abort(), { once: true });
     xhr.send(file);
   });
+
+/** Code an entry may carry: what the readability reviewer reads. */
+export const CODE_FILE_ACCEPT = ".py,.ipynb,.r,.R,.sql";
+export const CODE_MAX_BYTES = 2 * 1024 * 1024;
+
+export interface MyGrade {
+  submissionId: string;
+  metricScore: string;
+  metricPoints: number | null;
+  speedPoints: number | null;
+  readability: number | null;
+  readabilityNotes: string | null;
+  manualGrade: number | null;
+  manualNote: string | null;
+  grade: number | null;
+  finalRank: number | null;
+}
+
+/** The caller's own grade, once results are final (null before, or with no scored entry). */
+export const useMyGrade = (competitionId: string, enabled: boolean) =>
+  useApi.query<{ grade: MyGrade | null }>(
+    ["arena-my-grade", competitionId],
+    `/arena/competitions/${competitionId}/grade/mine`,
+    { enabled: !!competitionId && enabled },
+  );

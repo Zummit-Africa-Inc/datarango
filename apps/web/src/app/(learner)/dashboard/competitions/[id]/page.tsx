@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   CalendarClock,
   Clock,
+  Code2,
   Database,
   FileUp,
   Gauge,
@@ -46,6 +47,8 @@ import {
   useNow,
 } from "@/components/competitions/competition-meta";
 import {
+  CODE_FILE_ACCEPT,
+  CODE_MAX_BYTES,
   METRIC_HIGHER_IS_BETTER,
   SUBMISSION_MAX_BYTES,
   useCompetition,
@@ -53,7 +56,9 @@ import {
   useCreateSubmissionUpload,
   useJoinCompetition,
   useLeaderboard,
+  useMyGrade,
   useMySubmissions,
+  putCodeToTicket,
   putSubmissionToTicket,
   UploadError,
   type Competition,
@@ -278,6 +283,7 @@ export default function CompetitionDetailPage() {
 
         <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
           <ActionCard competition={competition} joined={joined} mine={mine} now={now} />
+          {joined && competition.finalizedAt && <MyGradeCard competition={competition} />}
           <Button asChild className="w-full" variant="secondary">
             <Link href={`/dashboard/datasets/${competition.datasetId}`}>
               <Database className="size-4" />
@@ -493,7 +499,10 @@ const ActionCard = ({
   const complete = useCompleteSubmission(competition.id);
 
   const fileInput = useRef<HTMLInputElement>(null);
+  const codeInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
+  const [code, setCode] = useState<File | null>(null);
+  const needsCode = !!competition.requiresCode;
   const [sending, setSending] = useState(false);
   // Inline rather than a toast: the message sits beside the control it
   // explains, and gateway failures keep their own hook-level toasts.
@@ -511,6 +520,14 @@ const ActionCard = ({
       setUploadError(t("tooBig"));
       return;
     }
+    if (needsCode && !code) {
+      setUploadError(t("codeRequired"));
+      return;
+    }
+    if (code && (code.size <= 0 || code.size > CODE_MAX_BYTES)) {
+      setUploadError(t("codeTooBig"));
+      return;
+    }
     setSending(true);
     setUploadError(null);
     try {
@@ -518,8 +535,10 @@ const ActionCard = ({
         fileName: file.name,
         contentType: "text/csv",
         sizeBytes: file.size,
+        ...(code ? { codeFileName: code.name, codeSizeBytes: code.size } : {}),
       });
       await putSubmissionToTicket(upload, file);
+      if (code) await putCodeToTicket(upload, code);
       await complete.mutateAsync({ submissionId: upload.submissionId });
     } catch (error) {
       // Gateway failures already toasted from their hooks (ApiError); the
@@ -534,7 +553,9 @@ const ActionCard = ({
     } finally {
       setSending(false);
       setFile(null);
+      setCode(null);
       if (fileInput.current) fileInput.current.value = "";
+      if (codeInput.current) codeInput.current.value = "";
     }
   };
 
@@ -607,9 +628,33 @@ const ActionCard = ({
                 type="file"
               />
             </label>
+            <label
+              className={cn(
+                "border-border hover:bg-muted/60 flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition-colors",
+                sending && "pointer-events-none opacity-60",
+              )}
+            >
+              <Code2 aria-hidden className="text-foreground-muted size-4 shrink-0" />
+              <span className="min-w-0 flex-1">
+                <span className="text-foreground block truncate font-medium">
+                  {code ? code.name : needsCode ? t("codeChooseRequired") : t("codeChooseOptional")}
+                </span>
+                <span className="text-foreground-muted block text-xs">
+                  {needsCode ? t("codeHintRequired") : t("codeHintOptional")}
+                </span>
+              </span>
+              <input
+                accept={CODE_FILE_ACCEPT}
+                className="sr-only"
+                disabled={sending}
+                onChange={(e) => setCode(e.target.files?.[0] ?? null)}
+                ref={codeInput}
+                type="file"
+              />
+            </label>
             <Button
               className="w-full"
-              disabled={sending || !file}
+              disabled={sending || !file || (needsCode && !code)}
               onClick={() => void submitFile()}
             >
               {sending ? t("uploading") : t("submit")}
@@ -637,6 +682,52 @@ const ActionCard = ({
           </p>
         )}
       </div>
+    </div>
+  );
+};
+
+/** The entrant's final grade and how it was made up, once results are final. */
+const MyGradeCard = ({ competition }: { competition: Competition }) => {
+  const t = useTranslations("competitions.detail.grade");
+  const format = useFormatter();
+  const { data } = useMyGrade(competition.id, true);
+  const grade = data?.grade;
+  if (!grade) return null;
+  const manual = competition.grading?.mode === "manual";
+  const pts = (value: number | null) =>
+    value == null ? "—" : format.number(value, { maximumFractionDigits: 1 });
+  return (
+    <div className="border-border bg-card space-y-3 rounded-lg border p-5">
+      <div className="flex items-baseline justify-between">
+        <p className="text-foreground-muted text-xs">{t("title")}</p>
+        {grade.finalRank != null && (
+          <Badge tone="primary" appearance="soft">
+            {t("place", { place: grade.finalRank })}
+          </Badge>
+        )}
+      </div>
+      <p className="text-foreground font-mono text-3xl font-bold">{pts(grade.grade)}</p>
+      {manual ? (
+        grade.manualNote && <p className="text-foreground-muted text-sm">{grade.manualNote}</p>
+      ) : (
+        <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 text-sm">
+          <dt className="text-foreground-muted">{t("metric")}</dt>
+          <dd className="font-mono">{pts(grade.metricPoints)}</dd>
+          <dt className="text-foreground-muted">{t("speed")}</dt>
+          <dd className="font-mono">{pts(grade.speedPoints)}</dd>
+          {grade.readability != null && (
+            <>
+              <dt className="text-foreground-muted">{t("readability")}</dt>
+              <dd className="font-mono">{pts(grade.readability)}</dd>
+            </>
+          )}
+        </dl>
+      )}
+      {grade.readabilityNotes && (
+        <p className="text-foreground-muted border-border border-t pt-3 text-xs">
+          {grade.readabilityNotes}
+        </p>
+      )}
     </div>
   );
 };

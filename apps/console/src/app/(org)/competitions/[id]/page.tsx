@@ -21,6 +21,7 @@ import { usePermission, useUser } from "@datarango/auth";
 import {
   asDifficulty,
   Badge,
+  CompetitionGradesPanel,
   Button,
   createColumns,
   DataTable,
@@ -63,6 +64,9 @@ import {
   useCloseCompetition,
   useCompetition,
   useCompetitionEntries,
+  useCompetitionGrades,
+  usePublishResults,
+  useSetManualGrade,
   useDeleteCompetition,
   useLeaderboard,
   useOpenCompetition,
@@ -278,6 +282,10 @@ export default function CompetitionDetailPage() {
             </ol>
           )}
         </FormSection>
+      )}
+
+      {yours && competition.status === "closed" && (
+        <GradingSection competitionId={competition.id} canManage={manageable} />
       )}
 
       {editing && <EditDialog competition={competition} onDone={() => setEditing(false)} />}
@@ -611,5 +619,34 @@ const CloseConfirm = ({
       onCancel={onDone}
       onConfirm={() => close.mutate(undefined, { onSuccess: onDone })}
     />
+  );
+};
+
+/** Grading after the close: the parts of every grade, or the organizer's own grades. */
+const GradingSection = ({
+  competitionId,
+  canManage,
+}: {
+  competitionId: string;
+  canManage: boolean;
+}) => {
+  const t = useTranslations("console.competitionDetail");
+  const { data } = useCompetitionGrades(competitionId, true);
+  const setGrade = useSetManualGrade(competitionId);
+  const publish = usePublishResults(competitionId);
+  return (
+    <FormSection title={t("grading")} cols={1}>
+      {data ? (
+        <CompetitionGradesPanel
+          grades={data}
+          canManage={canManage}
+          onGrade={(userId, grade, note) => setGrade.mutateAsync({ userId, grade, note })}
+          onPublish={() => publish.mutate()}
+          publishing={publish.isPending}
+        />
+      ) : (
+        <Skeleton skeleton="table" />
+      )}
+    </FormSection>
   );
 };

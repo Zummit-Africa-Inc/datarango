@@ -2241,7 +2241,20 @@
           "expired": "Der Upload-Link ist abgelaufen. Versuche es erneut.",
           "refused": "Der Speicher hat den Upload abgelehnt (HTTP {status}).",
           "unreachable": "Der Upload konnte den Speicher nicht erreichen."
-        }
+        },
+        "codeRequired": "Füge das Notebook oder Skript bei, das diese Vorhersagen erzeugt hat.",
+        "codeTooBig": "Code-Dateien sind .py, .ipynb, .r oder .sql, bis 2 MB.",
+        "codeChooseRequired": "Code beifügen (erforderlich)",
+        "codeChooseOptional": "Code beifügen (optional)",
+        "codeHintRequired": "Seine Lesbarkeit zählt zu deiner Bewertung. .py, .ipynb, .r oder .sql.",
+        "codeHintOptional": "Die Veranstalter können ihn bei der Bewertung lesen. .py, .ipynb, .r oder .sql."
+      },
+      "grade": {
+        "title": "Deine Bewertung",
+        "place": "{place}. Platz",
+        "metric": "Ergebnis",
+        "speed": "Tempo",
+        "readability": "Lesbarkeit"
       }
     },
     "list": {
@@ -3173,7 +3186,8 @@
       "ssoSaved": "SSO-Verbindung gespeichert",
       "ssoRemoved": "SSO-Verbindung entfernt",
       "competitionSaved": "Wettbewerb gespeichert",
-      "competitionDeleted": "Wettbewerb gelöscht"
+      "competitionDeleted": "Wettbewerb gelöscht",
+      "resultsPublished": "Ergebnisse veröffentlicht"
     },
     "members": {
       "title": "Mitglieder",
@@ -3698,7 +3712,8 @@
       "save": "Änderungen speichern",
       "saving": "Wird gespeichert…",
       "deleteTitle": "{title} löschen?",
-      "deleteBody": "Der Entwurf wird endgültig entfernt. Niemand hat ihn bisher gesehen, daher ändert sich sonst nichts."
+      "deleteBody": "Der Entwurf wird endgültig entfernt. Niemand hat ihn bisher gesehen, daher ändert sich sonst nichts.",
+      "grading": "Bewertung"
     },
     "newCompetition": {
       "title": "Neuer Wettbewerb",
@@ -4255,6 +4270,42 @@
       "reset": "70 / 15 / 15 verwenden",
       "manualSummary": "Manuelle Bewertung durch die Veranstalter",
       "automaticSummary": "Automatisch: {metric} % Ergebnis, {speed} % Tempo, {readability} % Lesbarkeit"
+    }
+  },
+  "competitionGrades": {
+    "rank": "Platz",
+    "entrant": "Teilnehmende",
+    "score": "Ergebnis",
+    "metricPoints": "Ergebnis-Pkt.",
+    "speedPoints": "Tempo-Pkt.",
+    "readability": "Lesbarkeit",
+    "manualGrade": "Deine Bewertung (0–100) und Notiz",
+    "grade": "Bewertung",
+    "code": "Code",
+    "noCode": "Kein Code",
+    "pendingReview": "Wird geprüft…",
+    "empty": "Noch keine bewerteten Einreichungen.",
+    "publish": "Ergebnisse veröffentlichen",
+    "publishBlocked": "Noch {count, plural, one {# Person} other {# Personen}} zu bewerten",
+    "gradeFor": "Bewertung für {name}",
+    "noteFor": "Notiz für {name}",
+    "notePlaceholder": "Notiz für die Person (optional)",
+    "save": "Bewertung speichern",
+    "stage": {
+      "running": "Läuft",
+      "scoring": "Auswertung",
+      "reviewing": "Code wird geprüft",
+      "grading": "Wartet auf deine Bewertungen",
+      "publishing": "Wird veröffentlicht",
+      "final": "Endgültig"
+    },
+    "stageHint": {
+      "running": "Die Bewertung beginnt, wenn der Wettbewerb endet.",
+      "scoring": "Einreichungen vor dem Ende werden noch ausgewertet.",
+      "reviewing": "Der Code jeder Einreichung wird auf Lesbarkeit geprüft. Die Ergebnisse sind endgültig, sobald alle Prüfungen vorliegen.",
+      "grading": "Bewerte alle Teilnehmenden von 0 bis 100 und veröffentliche dann. Bis dahin sehen sie nichts.",
+      "publishing": "Deine Bewertungen sind veröffentlicht; die Endrangliste wird erstellt.",
+      "final": "Das ist die Endrangliste."
     }
   }
 }

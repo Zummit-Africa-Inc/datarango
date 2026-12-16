@@ -1,6 +1,12 @@
 "use client";
 
-import type { CompetitionGrading, CompetitionPrize, Difficulty, PrizeInput } from "@datarango/ui";
+import type {
+  CompetitionGrades,
+  CompetitionGrading,
+  CompetitionPrize,
+  Difficulty,
+  PrizeInput,
+} from "@datarango/ui";
 
 import { useApi } from "@datarango/api";
 
@@ -384,3 +390,23 @@ export const slugify = (text: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
+
+/** Graded entries after the close, with links to their code. */
+export const useStaffCompetitionGrades = (competitionId: string, enabled: boolean) =>
+  useApi.query<CompetitionGrades>(
+    [...COMPETITIONS, "detail", competitionId, "grades"],
+    `/staff/arena/competitions/${competitionId}/grades`,
+    { enabled: !!competitionId && enabled, refetchInterval: 30_000 },
+  );
+
+export const useSetManualGrade = (competitionId: string) =>
+  useApi.mutation<{ userId: string; grade: number; note: string }, unknown>(
+    (v) => `/staff/arena/competitions/${competitionId}/grades/${v.userId}`,
+    { method: "PUT", invalidates: [[...COMPETITIONS, "detail", competitionId, "grades"]] },
+  );
+
+export const usePublishResults = (competitionId: string) =>
+  useApi.mutation<void, { competition: Competition }>(
+    `/staff/arena/competitions/${competitionId}/results/publish`,
+    { invalidates: [COMPETITIONS], toast: { success: "Results published" } },
+  );

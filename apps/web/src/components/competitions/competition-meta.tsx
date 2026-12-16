@@ -151,11 +151,11 @@ export const CompetitionCard = ({ competition, now }: CardProps) => {
       href={`/dashboard/competitions/${competition.id}`}
     >
       <CatalogueThumbnail icon={Trophy} id={competition.id} title={competition.title}>
-        <div className="absolute start-3 top-3">
+        <div className="absolute inset-s-3 top-3">
           <PhaseBadge phase={phase} />
         </div>
         {competition.orgId && (
-          <div className="absolute end-3 top-3">
+          <div className="absolute inset-e-3 top-3">
             <Badge appearance="solid" tone="neutral">
               {t("yourOrg")}
             </Badge>
