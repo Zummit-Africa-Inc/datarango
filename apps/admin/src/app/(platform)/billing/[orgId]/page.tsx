@@ -356,74 +356,74 @@ const Invoices = ({ orgId, canSend }: { orgId: string; canSend: boolean }) => {
   const columns = useMemo(() => {
     const href = (row: OrgInvoiceRow) => `/billing/${orgId}/invoices/${row.invoice.id}`;
     return createColumns<OrgInvoiceRow>({
-        columns: [
-          {
-            id: "number",
-            header: "Invoice",
-            cell: ({ row }) => (
-              <span className="mono-data text-ink">
-                {formatInvoiceNumber(row.original.invoice.number)}
-              </span>
-            ),
-          },
-          {
-            id: "period",
-            header: "Period",
-            cell: ({ row }) => (
-              <span className="text-muted-foreground text-xs whitespace-nowrap">
-                {formatDate(row.original.invoice.periodStart)} –{" "}
-                {formatDate(row.original.invoice.periodEnd)}
-              </span>
-            ),
-          },
-          {
-            id: "amount",
-            header: "Amount",
-            cell: ({ row }) => (
-              <span className="mono-data whitespace-nowrap">
-                {formatMoney(row.original.invoice.totalMinor, row.original.invoice.currency)}
-              </span>
-            ),
-          },
-          {
-            id: "status",
-            header: "Status",
-            cell: ({ row }) => <InvoiceStatusBadge status={row.original.invoice.status} />,
-          },
-          {
-            id: "due",
-            header: "Due",
-            cell: ({ row }) => (
-              <span className="text-muted-foreground text-xs whitespace-nowrap">
-                {formatDate(row.original.invoice.dueOn)}
-              </span>
-            ),
-          },
-          {
-            id: "sent",
-            header: "Sent",
-            cell: ({ row }) => (
-              <span className="text-muted-foreground text-xs whitespace-nowrap">
-                {row.original.timesSent === 0
-                  ? "Not sent"
-                  : `${formatDate(row.original.lastSentAt)}${
-                      row.original.timesSent > 1 ? ` (${row.original.timesSent}×)` : ""
-                    }`}
-              </span>
-            ),
-          },
-        ] satisfies Column<OrgInvoiceRow>[],
-        actions: (row) => [
-          { label: "View invoice", icon: ExternalLink, href: href(row) },
-          {
-            label: "Send invoice",
-            icon: Send,
-            hidden: !canSend || row.invoice.status === "void",
-            onClick: () => setSending(row.invoice),
-          },
-        ],
-        onRowClick: (row) => router.push(href(row.original)),
-      });
+      columns: [
+        {
+          id: "number",
+          header: "Invoice",
+          cell: ({ row }) => (
+            <span className="mono-data text-ink">
+              {formatInvoiceNumber(row.original.invoice.number)}
+            </span>
+          ),
+        },
+        {
+          id: "period",
+          header: "Period",
+          cell: ({ row }) => (
+            <span className="text-muted-foreground text-xs whitespace-nowrap">
+              {formatDate(row.original.invoice.periodStart)} –{" "}
+              {formatDate(row.original.invoice.periodEnd)}
+            </span>
+          ),
+        },
+        {
+          id: "amount",
+          header: "Amount",
+          cell: ({ row }) => (
+            <span className="mono-data whitespace-nowrap">
+              {formatMoney(row.original.invoice.totalMinor, row.original.invoice.currency)}
+            </span>
+          ),
+        },
+        {
+          id: "status",
+          header: "Status",
+          cell: ({ row }) => <InvoiceStatusBadge status={row.original.invoice.status} />,
+        },
+        {
+          id: "due",
+          header: "Due",
+          cell: ({ row }) => (
+            <span className="text-muted-foreground text-xs whitespace-nowrap">
+              {formatDate(row.original.invoice.dueOn)}
+            </span>
+          ),
+        },
+        {
+          id: "sent",
+          header: "Sent",
+          cell: ({ row }) => (
+            <span className="text-muted-foreground text-xs whitespace-nowrap">
+              {row.original.timesSent === 0
+                ? "Not sent"
+                : `${formatDate(row.original.lastSentAt)}${
+                    row.original.timesSent > 1 ? ` (${row.original.timesSent}×)` : ""
+                  }`}
+            </span>
+          ),
+        },
+      ] satisfies Column<OrgInvoiceRow>[],
+      actions: (row) => [
+        { label: "View invoice", icon: ExternalLink, href: href(row) },
+        {
+          label: "Send invoice",
+          icon: Send,
+          hidden: !canSend || row.invoice.status === "void",
+          onClick: () => setSending(row.invoice),
+        },
+      ],
+      onRowClick: (row) => router.push(href(row.original)),
+    });
   }, [canSend, orgId, router]);
 
   return (
@@ -442,7 +442,8 @@ const Invoices = ({ orgId, canSend }: { orgId: string; canSend: boolean }) => {
           showPageSizeChange={false}
           empty={{
             title: "No invoices yet",
-            description: "An invoice is issued when the organization subscribes and at each renewal.",
+            description:
+              "An invoice is issued when the organization subscribes and at each renewal.",
           }}
         />
       )}
