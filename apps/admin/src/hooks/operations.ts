@@ -267,6 +267,74 @@ export const useOrgBilling = (orgId: string, enabled = true) =>
     enabled,
   });
 
+export type OrgInvoiceStatus = "open" | "paid" | "uncollectible" | "void" | "noCharge";
+
+export interface OrgInvoice {
+  id: string;
+  number: number;
+  status: OrgInvoiceStatus;
+  currency: string;
+  totalMinor: number;
+  periodStart: string;
+  periodEnd: string;
+  dueOn: string;
+  issuedAt: string;
+  paidAt: string | null;
+}
+
+export interface OrgInvoiceRow {
+  invoice: OrgInvoice;
+  timesSent: number;
+  lastSentAt: string | null;
+}
+
+export interface OrgInvoiceLine {
+  kind: "base" | "seatProration" | "adjustment";
+  description: string;
+  quantity: number;
+  unitAmountMinor: number;
+  amountMinor: number;
+}
+
+export interface OrgInvoiceSend {
+  id: string;
+  actorId: string;
+  /** JSON: `{ recipients: string[], note: string | null }`. */
+  details: string | null;
+  note: string;
+  sentAt: string;
+}
+
+export interface OrgInvoiceDetail {
+  invoice: OrgInvoice;
+  lines: OrgInvoiceLine[];
+  sends: OrgInvoiceSend[];
+}
+
+export const useOrgInvoices = (orgId: string, enabled = true) =>
+  useApi.query<{ invoices: OrgInvoiceRow[] }>(
+    [...BILLING, orgId, "invoices"],
+    `/staff/billing/orgs/${orgId}/invoices`,
+    { orgScoped: false, enabled },
+  );
+
+export const useOrgInvoice = (orgId: string, invoiceId: string, enabled = true) =>
+  useApi.query<OrgInvoiceDetail>(
+    [...BILLING, orgId, "invoices", invoiceId],
+    `/staff/billing/orgs/${orgId}/invoices/${invoiceId}`,
+    { orgScoped: false, enabled },
+  );
+
+export const useSendInvoice = () =>
+  useApi.mutation<
+    { orgId: string; invoiceId: string; recipients: string[]; note?: string; orgName?: string },
+    { sent: boolean }
+  >((v) => `/staff/billing/orgs/${v.orgId}/invoices/${v.invoiceId}/send`, {
+    method: "POST",
+    invalidates: [BILLING],
+    toast: { success: "Invoice sent" },
+  });
+
 export const useSubscribeOrg = (options: { silent?: boolean } = {}) =>
   useApi.mutation<{ orgId: string; planCode: string; seats: number }, unknown>(
     (v) => `/staff/billing/orgs/${v.orgId}/subscription`,

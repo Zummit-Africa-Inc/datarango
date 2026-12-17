@@ -1,14 +1,17 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink, Send } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  createColumns,
+  DataTable,
+  formatInvoiceNumber,
   Input,
   Label,
   PageLayout,
@@ -25,17 +28,22 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  type Column,
 } from "@datarango/ui";
 
+import { InvoiceStatusBadge, SendInvoiceDialog } from "@/components/invoice-ui";
 import { Notice, formatDate } from "@/components/people-ui";
 import {
   formatMoney,
   useBillingPlans,
   useOrgBilling,
+  useOrgInvoices,
   usePlatformOrg,
   useRemovePriceOverride,
   useSetPriceOverride,
   useSubscribeOrg,
+  type OrgInvoice,
+  type OrgInvoiceRow,
   type OrgSubscription,
 } from "@/hooks/operations";
 
@@ -147,6 +155,8 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
           </Table>
         )}
       </section>
+
+      <Invoices orgId={orgId} canSend={canManage} />
 
       <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
         <h2 className="text-ink px-4 pt-4 text-sm font-medium">Billing history</h2>
@@ -326,6 +336,120 @@ const PriceOverrideForm = ({
           {hasOverride ? "Replace negotiated price" : "Set negotiated price"}
         </Button>
       </div>
+    </section>
+  );
+};
+
+const INVOICE_PAGE_SIZE = 10;
+
+/**
+ * Every invoice the organisation has been issued, newest first. Sending needs
+ * billing:organization:manage; a void invoice can't be sent.
+ */
+const Invoices = ({ orgId, canSend }: { orgId: string; canSend: boolean }) => {
+  const router = useRouter();
+  const { data, isLoading } = useOrgInvoices(orgId);
+  const [page, setPage] = useState(1);
+  const [sending, setSending] = useState<OrgInvoice | null>(null);
+  const rows = data?.invoices ?? [];
+
+  const columns = useMemo(() => {
+    const href = (row: OrgInvoiceRow) => `/billing/${orgId}/invoices/${row.invoice.id}`;
+    return createColumns<OrgInvoiceRow>({
+      columns: [
+        {
+          id: "number",
+          header: "Invoice",
+          cell: ({ row }) => (
+            <span className="mono-data text-ink">
+              {formatInvoiceNumber(row.original.invoice.number)}
+            </span>
+          ),
+        },
+        {
+          id: "period",
+          header: "Period",
+          cell: ({ row }) => (
+            <span className="text-muted-foreground text-xs whitespace-nowrap">
+              {formatDate(row.original.invoice.periodStart)} –{" "}
+              {formatDate(row.original.invoice.periodEnd)}
+            </span>
+          ),
+        },
+        {
+          id: "amount",
+          header: "Amount",
+          cell: ({ row }) => (
+            <span className="mono-data whitespace-nowrap">
+              {formatMoney(row.original.invoice.totalMinor, row.original.invoice.currency)}
+            </span>
+          ),
+        },
+        {
+          id: "status",
+          header: "Status",
+          cell: ({ row }) => <InvoiceStatusBadge status={row.original.invoice.status} />,
+        },
+        {
+          id: "due",
+          header: "Due",
+          cell: ({ row }) => (
+            <span className="text-muted-foreground text-xs whitespace-nowrap">
+              {formatDate(row.original.invoice.dueOn)}
+            </span>
+          ),
+        },
+        {
+          id: "sent",
+          header: "Sent",
+          cell: ({ row }) => (
+            <span className="text-muted-foreground text-xs whitespace-nowrap">
+              {row.original.timesSent === 0
+                ? "Not sent"
+                : `${formatDate(row.original.lastSentAt)}${
+                    row.original.timesSent > 1 ? ` (${row.original.timesSent}×)` : ""
+                  }`}
+            </span>
+          ),
+        },
+      ] satisfies Column<OrgInvoiceRow>[],
+      actions: (row) => [
+        { label: "View invoice", icon: ExternalLink, href: href(row) },
+        {
+          label: "Send invoice",
+          icon: Send,
+          hidden: !canSend || row.invoice.status === "void",
+          onClick: () => setSending(row.invoice),
+        },
+      ],
+      onRowClick: (row) => router.push(href(row.original)),
+    });
+  }, [canSend, orgId, router]);
+
+  return (
+    <section className="space-y-2">
+      <h2 className="text-ink text-sm font-medium">Invoices</h2>
+      {isLoading ? (
+        <Skeleton skeleton="table" rows={3} columns={6} />
+      ) : (
+        <DataTable
+          columns={columns}
+          data={rows.slice((page - 1) * INVOICE_PAGE_SIZE, page * INVOICE_PAGE_SIZE)}
+          total={rows.length}
+          page={page}
+          pageSize={INVOICE_PAGE_SIZE}
+          onPageChange={setPage}
+          showPageSizeChange={false}
+          empty={{
+            title: "No invoices yet",
+            description:
+              "An invoice is issued when the organization subscribes and at each renewal.",
+          }}
+        />
+      )}
+      {sending && (
+        <SendInvoiceDialog orgId={orgId} invoice={sending} onClose={() => setSending(null)} />
+      )}
     </section>
   );
 };
