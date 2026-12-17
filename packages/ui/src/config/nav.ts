@@ -54,6 +54,11 @@ export interface NavItem {
   disabled?: boolean;
   /** Extra words the command palette matches on. */
   keywords?: string[];
+  /**
+   * Things waiting on whoever sees this item (e.g. courses to review). Shown as
+   * a count; a parent shows its children's total while it's closed.
+   */
+  badge?: number;
   children?: NavItem[];
 }
 
@@ -311,7 +316,7 @@ export const ADMIN_NAV: NavGroup[] = [
         href: "/review",
         icon: ShieldCheck,
         keywords: ["review"],
-        permission: "creator:courses:view",
+        permission: "creator:courses:approve",
       },
       {
         label: "Courses",
@@ -473,4 +478,14 @@ export const findActiveHref = (nav: NavGroup[], pathname: string): string | null
     if (matches && (!best || href.length > best.length)) best = href;
   }
   return best;
+};
+
+/** Puts counts on nav items by href (children included). Items not in `counts` keep none. */
+export const withNavBadges = (nav: NavGroup[], counts: Record<string, number>): NavGroup[] => {
+  const mark = (item: NavItem): NavItem => {
+    const children = item.children?.map(mark);
+    const own = counts[item.href];
+    return { ...item, children, badge: own && own > 0 ? own : undefined };
+  };
+  return nav.map((group) => ({ ...group, items: group.items.map(mark) }));
 };

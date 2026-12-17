@@ -44,7 +44,7 @@ export interface AppSidebarProps {
 }
 
 const itemClass =
-  "focus-visible:ring-ring flex h-9 w-full items-center gap-3 rounded-sm px-3 text-sm font-medium outline-none transition-colors duration-150 ease-out focus-visible:ring-2 [&_svg]:size-[18px] [&_svg]:shrink-0";
+  "focus-visible:ring-ring relative flex h-9 w-full items-center gap-3 rounded-sm px-3 text-sm font-medium outline-none transition-colors duration-150 ease-out focus-visible:ring-2 [&_svg]:size-[18px] [&_svg]:shrink-0";
 
 const idleClass = "text-foreground-muted hover:bg-muted hover:text-foreground";
 const activeClass = "bg-primary-soft text-primary-soft-foreground [&_svg]:text-primary";
@@ -129,6 +129,7 @@ const LeafLink = ({
     >
       {Icon && !nested && <Icon aria-hidden="true" />}
       {!collapsed && <span className="truncate">{item.label}</span>}
+      <NavBadge count={item.badge} collapsed={collapsed} />
     </Link>
   );
   return collapsed ? <RailTooltip label={item.label}>{link}</RailTooltip> : link;
@@ -153,6 +154,7 @@ const ParentItem = ({
 }) => {
   const Icon = item.icon;
   const childActive = item.children!.some((c) => c.href === activeHref);
+  const childTotal = item.children!.reduce((sum, c) => sum + (c.badge ?? 0), 0);
   const [flyout, setFlyout] = useState(false);
 
   if (collapsed) {
@@ -171,6 +173,7 @@ const ParentItem = ({
             )}
           >
             {Icon && <Icon aria-hidden="true" />}
+            <NavBadge count={childTotal} collapsed />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -190,7 +193,10 @@ const ParentItem = ({
               disabled={child.disabled}
               className={cn(child.href === activeHref && activeClass)}
             >
-              <Link href={child.href}>{child.label}</Link>
+              <Link href={child.href}>
+                {child.label}
+                <NavBadge count={child.badge} />
+              </Link>
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
@@ -209,6 +215,7 @@ const ParentItem = ({
       >
         {Icon && <Icon aria-hidden="true" />}
         <span className="truncate">{item.label}</span>
+        {!open && <NavBadge count={childTotal} />}
         <ChevronDown
           aria-hidden="true"
           className={cn(
@@ -423,5 +430,25 @@ export const AppSidebar = ({
         </div>
       )}
     </aside>
+  );
+};
+
+/**
+ * A count of things waiting on the person, beside a nav item. On the
+ * collapsed rail there is no room for a number, so it is a dot; the item's
+ * tooltip and label still name the page.
+ */
+const NavBadge = ({ count, collapsed = false }: { count?: number; collapsed?: boolean }) => {
+  if (!count || count <= 0) return null;
+  const text = count > 99 ? "99+" : String(count);
+  return collapsed ? (
+    <span aria-label={text} className="bg-primary absolute top-1.5 right-1.5 size-2 rounded-full" />
+  ) : (
+    <span
+      aria-label={text}
+      className="bg-primary text-primary-foreground ml-auto min-w-5 rounded-full px-1.5 text-center text-[0.6875rem] leading-5 font-medium tabular-nums"
+    >
+      {text}
+    </span>
   );
 };
