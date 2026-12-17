@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import React, { useState } from "react";
 
-import { Button, Input, Label } from "@datarango/ui";
+import { Button, Input, Label, TUNNEL_HEADERS } from "@datarango/ui";
 
 import { AuthCard } from "@/components/auth/auth-card";
 
@@ -22,7 +22,7 @@ const Page = () => {
     // Always 202 — the response never reveals whether the address is registered.
     await fetch(`${API_URL}/auth/password/forgot`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: JSON.stringify({ email }),
     }).catch(() => undefined);
     setSent(true);

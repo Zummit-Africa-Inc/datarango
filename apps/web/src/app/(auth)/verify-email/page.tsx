@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { Button } from "@datarango/ui";
+import { Button, TUNNEL_HEADERS } from "@datarango/ui";
 
 import { AuthCard } from "@/components/auth/auth-card";
 
@@ -26,7 +26,7 @@ const Page = () => {
 
     fetch(`${API_URL}/auth/verify-email`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: JSON.stringify({ token }),
     })
       .then((res) => setState(res.ok ? "success" : "error"))

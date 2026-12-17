@@ -1,5 +1,7 @@
 "use client";
 
+import { TUNNEL_HEADERS } from "../../lib/tunnel";
+
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, Building2 } from "lucide-react";
@@ -148,7 +150,7 @@ export const SignInForm = ({
     // means no SSO offer: it must never block password sign-in.
     const res = await fetch(
       `${apiUrl}/auth/sso/discover?email=${encodeURIComponent(address.trim())}`,
-      { signal },
+      { signal, headers: TUNNEL_HEADERS },
     ).catch(() => null);
     const data = res?.ok ? await res.json().catch(() => null) : null;
     return data?.ssoAvailable ? (data.organization ?? t("yourOrganization")) : null;
@@ -198,7 +200,7 @@ export const SignInForm = ({
     const res = await fetch(`${apiUrl}/auth/login`, {
       method: "POST",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: JSON.stringify({ email: email.trim(), password: form.get("password") }),
     }).catch(() => null);
 
@@ -227,7 +229,7 @@ export const SignInForm = ({
     const res = await fetch(`${apiUrl}/auth/mfa/verify-login`, {
       method: "POST",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: JSON.stringify({ challengeToken: challenge, code: value }),
     }).catch(() => null);
 

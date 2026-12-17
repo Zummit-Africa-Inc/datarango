@@ -1,5 +1,7 @@
 "use client";
 
+import { TUNNEL_HEADERS } from "../../lib/tunnel";
+
 import { ArrowLeft, Building2, CheckCircle2, MailCheck, MailWarning } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import React, { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -170,7 +172,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
     fetch(`${props.apiUrl}${path}`, {
       method: "POST",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: body === undefined ? undefined : JSON.stringify(body),
     }).catch(() => null);
 

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 
-import { Button, OtpInput, resolveSignInReturn } from "@datarango/ui";
+import { Button, OtpInput, resolveSignInReturn, TUNNEL_HEADERS } from "@datarango/ui";
 
 import { AuthCard } from "@/components/auth/auth-card";
 
@@ -31,7 +31,7 @@ const Page = () => {
     const res = await fetch(`${API_URL}/auth/mfa/verify-login`, {
       method: "POST",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: JSON.stringify({ challengeToken: challenge, code }),
     }).catch(() => null);
     setSubmitting(false);

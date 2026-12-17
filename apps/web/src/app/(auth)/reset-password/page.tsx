@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import React, { useState } from "react";
 
-import { Button, Input, Label } from "@datarango/ui";
+import { Button, Input, Label, TUNNEL_HEADERS } from "@datarango/ui";
 
 import { AuthCard } from "@/components/auth/auth-card";
 
@@ -36,7 +36,7 @@ const Page = () => {
     setSubmitting(true);
     const res = await fetch(`${API_URL}/auth/password/reset`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: JSON.stringify({ token, newPassword: password }),
     }).catch(() => null);
     setSubmitting(false);

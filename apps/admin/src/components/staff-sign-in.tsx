@@ -12,6 +12,7 @@ import {
   Label,
   Loader,
   resolveSignInReturn,
+  TUNNEL_HEADERS,
 } from "@datarango/ui";
 
 /** What accounts offers on this stack (`GET /auth/staff/methods`). */
@@ -56,7 +57,7 @@ export const StaffSignIn = ({ apiUrl }: { apiUrl: string }) => {
 
   useEffect(() => {
     let live = true;
-    fetch(`${apiUrl}/auth/staff/methods`, { credentials: "include" })
+    fetch(`${apiUrl}/auth/staff/methods`, { credentials: "include", headers: TUNNEL_HEADERS })
       .then((res) => (res.ok ? (res.json() as Promise<Methods>) : null))
       .catch(() => null)
       .then((m) => {
@@ -82,7 +83,7 @@ export const StaffSignIn = ({ apiUrl }: { apiUrl: string }) => {
     const res = await fetch(`${apiUrl}/auth/staff/dev-login`, {
       method: "POST",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: JSON.stringify({ email: email.trim() }),
     }).catch(() => null);
     if (!res?.ok) {

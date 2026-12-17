@@ -1,3 +1,4 @@
+import { TUNNEL_HEADERS } from "@datarango/ui";
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
 /**
@@ -9,6 +10,7 @@ export const signOut = async () => {
   const res = await fetch(`${API_URL}/auth/staff/logout`, {
     method: "POST",
     credentials: "include",
+    headers: TUNNEL_HEADERS,
   }).catch(() => null);
   const body = res?.ok
     ? ((await res.json().catch(() => null)) as { endSessionUrl?: string | null } | null)
