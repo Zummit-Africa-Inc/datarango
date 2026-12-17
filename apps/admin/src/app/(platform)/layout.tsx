@@ -4,8 +4,10 @@ import { useEffect, useMemo } from "react";
 import { usePathname } from "next/navigation";
 
 import { useAuthStatus, useIsStaff, useUser } from "@datarango/auth";
-import { ADMIN_NAV, AppShell, Loader, filterNav } from "@datarango/ui";
+import { ADMIN_NAV, AppShell, Loader, filterNav, withNavBadges } from "@datarango/ui";
 
+import { AttentionBell } from "@/components/attention-bell";
+import { useStaffAttention } from "@/hooks/attention";
 import { signOut } from "@/lib/sign-out";
 
 /** Staff shell. A non-staff session (which accounts shouldn't issue here) gets an explanation, not the app. */
@@ -16,9 +18,16 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
   const isStaff = useIsStaff();
 
   const permissions = user?.staffPermissions;
+  // Work waiting on this person, only for queues they may act on: a badge on
+  // the queue's nav item and a list behind the top bar's bell.
+  const attention = useStaffAttention();
   const nav = useMemo(
-    () => filterNav(ADMIN_NAV, (p) => (permissions as string[] | undefined)?.includes(p) ?? false),
-    [permissions],
+    () =>
+      withNavBadges(
+        filterNav(ADMIN_NAV, (p) => (permissions as string[] | undefined)?.includes(p) ?? false),
+        Object.fromEntries(attention.items.map((i) => [i.href, i.count])),
+      ),
+    [permissions, attention.items],
   );
 
   useEffect(() => {
@@ -74,6 +83,7 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
       }}
       settingsHref="/settings/profile"
       onSignOut={signOut}
+      topBarActions={<AttentionBell items={attention.items} total={attention.total} />}
     >
       {children}
     </AppShell>
