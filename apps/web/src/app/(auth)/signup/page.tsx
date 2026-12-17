@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import React, { useState } from "react";
 
-import { Button, Input, Label } from "@datarango/ui";
+import { Button, Input, Label, TUNNEL_HEADERS } from "@datarango/ui";
 
 import { AuthCard, AuthDivider } from "@/components/auth/auth-card";
 import { SocialButtons } from "@/components/auth/social-buttons";
@@ -49,7 +49,7 @@ const Page = () => {
     const res = await fetch(`${API_URL}/auth/register`, {
       method: "POST",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: JSON.stringify({ email, displayName: form.get("name"), password }),
     }).catch(() => null);
 
@@ -63,7 +63,7 @@ const Page = () => {
     const login = await fetch(`${API_URL}/auth/login`, {
       method: "POST",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: JSON.stringify({ email, password }),
     }).catch(() => null);
 

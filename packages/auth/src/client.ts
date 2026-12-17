@@ -49,6 +49,8 @@ export const createAuthClient = ({
       await fetch(url, {
         method: "POST",
         ...(credentials ? { credentials: "include" as const } : {}),
+        // Skips ngrok's free-plan browser warning when the API is tunnelled.
+        headers: { "ngrok-skip-browser-warning": "1" },
         signal: controller.signal,
       });
     } catch {

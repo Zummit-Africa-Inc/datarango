@@ -88,7 +88,13 @@ export const createClient = ({
     const idempotencyKey = method === "GET" ? null : uuidv7();
 
     const execute = async (retried: boolean): Promise<T> => {
-      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      // ngrok-skip-browser-warning: when the API is reached through an ngrok
+      // tunnel (free plan), ngrok answers browser requests with a warning page
+      // unless this header is sent. Ignored everywhere else.
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+        "ngrok-skip-browser-warning": "1",
+      };
       const token = getAccessToken?.();
       if (token) headers.Authorization = `Bearer ${token}`;
       const orgId = getOrgId?.();
