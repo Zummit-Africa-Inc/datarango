@@ -908,7 +908,9 @@
       "locationPlaceholder": "Nairobi, Kenya",
       "bio": "Wasifu mfupi",
       "bioPlaceholder": "Mstari mmoja au miwili kukuhusu na unachojifunza.",
-      "remaining": "{count, plural, one {Imebaki herufi #} other {Zimebaki herufi #}}"
+      "remaining": "{count, plural, one {Imebaki herufi #} other {Zimebaki herufi #}}",
+      "photo": "Picha",
+      "photoFolder": "Picha za wasifu"
     },
     "email": {
       "verified": "Imethibitishwa",

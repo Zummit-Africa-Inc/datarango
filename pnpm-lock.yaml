@@ -476,6 +476,9 @@ importers:
       '@datarango/forum':
         specifier: workspace:*
         version: link:../../packages/forum
+      '@datarango/media':
+        specifier: workspace:*
+        version: link:../../packages/media
       '@datarango/notebook':
         specifier: workspace:*
         version: link:../../packages/notebook

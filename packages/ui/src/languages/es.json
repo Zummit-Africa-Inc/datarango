@@ -908,7 +908,9 @@
       "locationPlaceholder": "Malabo, Guinea Ecuatorial",
       "bio": "Biografía",
       "bioPlaceholder": "Una o dos líneas sobre ti y lo que estás aprendiendo.",
-      "remaining": "{count, plural, one {Queda # carácter} other {Quedan # caracteres}}"
+      "remaining": "{count, plural, one {Queda # carácter} other {Quedan # caracteres}}",
+      "photo": "Foto",
+      "photoFolder": "Fotos de perfil"
     },
     "email": {
       "verified": "Verificado",

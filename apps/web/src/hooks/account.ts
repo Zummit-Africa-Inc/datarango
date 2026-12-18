@@ -13,9 +13,14 @@ export interface AccountProfile {
   bio: string | null;
   /** False for accounts created from an emailed code or a social sign-in. */
   hasPassword: boolean;
+  /** Profile photo link, or null. */
+  avatarUrl: string | null;
 }
 
-export type ProfileEdit = Pick<AccountProfile, "displayName" | "phone" | "location" | "bio">;
+export type ProfileEdit = Pick<AccountProfile, "displayName" | "phone" | "location" | "bio"> & {
+  /** Left out keeps the photo; "" removes it. */
+  avatarUrl?: string;
+};
 
 const PROFILE = ["account-profile"];
 

@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { useSessionStore } from "@datarango/auth";
+import { ImageField } from "@datarango/media";
 import { Button, Input, Label, Skeleton, Textarea } from "@datarango/ui";
 
 import { useAccountProfile, useUpdateProfile, type ProfileEdit } from "@/hooks/account";
@@ -43,6 +44,18 @@ export const ProfileForm = () => {
     bio !== (profile.bio ?? "");
   const valid = draft.displayName.trim().length > 0 && bio.length <= BIO_MAX;
 
+  // The photo saves on its own, as soon as it's chosen, with the saved details.
+  const savePhoto = (url: string | null) =>
+    save.mutate(
+      { ...fromProfile(profile), avatarUrl: url ?? "" },
+      {
+        onSuccess: (saved) =>
+          useSessionStore.setState((s) => ({
+            user: s.user ? { ...s.user, avatarUrl: saved.avatarUrl ?? undefined } : s.user,
+          })),
+      },
+    );
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     save.mutate(draft, {
@@ -61,6 +74,18 @@ export const ProfileForm = () => {
         <p className="text-muted-foreground text-sm">
           Your name shows on your certificates, leaderboards and to organizations you join.
         </p>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label>Photo</Label>
+        <ImageField
+          label="Profile photo"
+          shape="round"
+          folder="Profile photos"
+          value={profile.avatarUrl}
+          disabled={save.isPending}
+          onChange={savePhoto}
+        />
       </div>
 
       <div className="space-y-1.5">

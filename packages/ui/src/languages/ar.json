@@ -908,7 +908,9 @@
       "locationPlaceholder": "القاهرة، مصر",
       "bio": "نبذة",
       "bioPlaceholder": "سطر أو سطران عنك وعمّا تتعلّمه.",
-      "remaining": "{count, plural, zero {لم يتبقَّ أي حرف} one {تبقّى حرف واحد} two {تبقّى حرفان} few {تبقّت # أحرف} many {تبقّى # حرفًا} other {تبقّى # حرف}}"
+      "remaining": "{count, plural, zero {لم يتبقَّ أي حرف} one {تبقّى حرف واحد} two {تبقّى حرفان} few {تبقّت # أحرف} many {تبقّى # حرفًا} other {تبقّى # حرف}}",
+      "photo": "الصورة",
+      "photoFolder": "صور الملف الشخصي"
     },
     "email": {
       "verified": "تم التحقق",

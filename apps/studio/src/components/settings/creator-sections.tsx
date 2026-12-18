@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Ban, Heart, UserMinus, UserPlus, Users, X } from "lucide-react";
 
+import { ImageField } from "@datarango/media";
+
 import {
   Badge,
   Button,
@@ -206,12 +208,17 @@ export const PublicProfileForm = () => {
               maxLength={120}
             />
           </Field>
-          <Field id="cp-avatar" label="Photo link" hint="A square image works best.">
-            <Input
-              id="cp-avatar"
-              placeholder="https://…"
-              value={draft.avatarUrl ?? ""}
-              onChange={set("avatarUrl")}
+          <Field
+            id="cp-avatar"
+            label="Photo"
+            hint="Shown on your public page. A square image works best."
+          >
+            <ImageField
+              label="Creator photo"
+              shape="round"
+              folder="Profile photos"
+              value={draft.avatarUrl || null}
+              onChange={(url) => setDraft((d) => ({ ...d, avatarUrl: url ?? "" }))}
             />
           </Field>
           {LINKS.map((l) => (
