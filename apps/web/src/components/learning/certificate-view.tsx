@@ -36,7 +36,7 @@ export const CertificateView = ({
       aria-label={t("label", { course: courseTitle })}
       className={cn("border-foreground bg-card rounded-2xl border-[6px] p-2 shadow-sm", className)}
     >
-      <div className="border-hairline bg-background flex min-h-[28rem] flex-col items-center rounded-xl border px-6 py-8 text-center sm:px-12">
+      <div className="border-hairline bg-background flex min-h-112 flex-col items-center rounded-xl border px-6 py-8 text-center sm:px-12">
         <Seal text={t("seal")} />
 
         <p className="text-foreground-muted mt-5 text-xs font-semibold tracking-[0.2em] uppercase">
