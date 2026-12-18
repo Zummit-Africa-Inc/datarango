@@ -4734,7 +4734,9 @@
       "economySaved": "Token-Einstellungen gespeichert",
       "rewardSaved": "Belohnung gespeichert.",
       "rewardRemoved": "Belohnung entfernt. Bereits verdiente Tokens bleiben erhalten.",
-      "priceSaved": "Preis gespeichert."
+      "priceSaved": "Preis gespeichert.",
+      "quizInUse": "Ein Kurs verwendet dieses Quiz. Entferne es zuerst aus dem Kurs.",
+      "quizHasAttempts": "Dieses Quiz wurde bereits eingereicht und kann nicht gelöscht werden."
     },
     "lesson": {
       "title": "Titel",
@@ -5119,7 +5121,8 @@
         "edit": "Frage bearbeiten",
         "delete": "Frage löschen",
         "noKey": "Kein Lösungsschlüssel – jede Einreichung wartet in deiner Bewertungsliste.",
-        "matches": "Passt auf <code>{pattern}</code>"
+        "matches": "Passt auf <code>{pattern}</code>",
+        "keepOne": "Ein veröffentlichtes Quiz braucht mindestens eine Frage."
       }
     },
     "quiz": {
@@ -5134,9 +5137,8 @@
       "publishing": "Wird veröffentlicht…",
       "publish": "Veröffentlichen",
       "all": "Alle Quizze",
-      "frozenTitle": "Dieses Quiz ist veröffentlicht und fixiert",
+      "frozenTitle": "Dieses Quiz wurde bereits eingereicht und ist daher fixiert",
       "frozenGraded": "{count, plural, one {# Versuch wurde} other {# Versuche wurden}} anhand dieser Fragen und ihrer Punktwerte bewertet – sie direkt zu ändern, würde die Bedeutung dieser Ergebnisse verändern. Erstelle stattdessen ein neues Quiz.",
-      "frozenBody": "Fragen direkt zu ändern, würde die Bedeutung erfasster Ergebnisse verändern. Erstelle stattdessen ein neues Quiz.",
       "reward": "Belohnung fürs Bestehen",
       "notReady": "Noch nicht bereit zur Veröffentlichung",
       "notReadyBody": "Ein Quiz braucht mindestens eine Frage – ein leeres würde alle Lernenden mit 0 von 0 Punkten bestehen lassen.",
@@ -5152,7 +5154,9 @@
         "saving": "Wird gespeichert…",
         "save": "Regeln speichern",
         "hint": "0 Versuche = unbegrenzt · leer = ohne Zeitlimit"
-      }
+      },
+      "liveTitle": "Veröffentlicht und noch bearbeitbar",
+      "liveBody": "Lernende können es jetzt bearbeiten. Bis zur ersten Einreichung kannst du es weiter ändern; danach sind Fragen und Einstellungen fixiert, damit erfasste Ergebnisse ihre Bedeutung behalten."
     },
     "createCourse": {
       "new": "Neuer Kurs",
@@ -5287,7 +5291,7 @@
       "emptyHint": "Jedes Modul braucht eine Übung am Modulende, bevor sein Kurs veröffentlicht werden kann, und diese Übung ist ein Quiz – das ist also meist der erste Schritt.",
       "deleteDialog": {
         "title": "{title} löschen?",
-        "description": "Der Entwurf und seine Fragen werden endgültig entfernt. Eine Lektion, die es verwendet, zeigt es als nicht verfügbar an, bis du ein anderes Quiz wählst.",
+        "description": "Das Quiz und seine Fragen werden endgültig entfernt. Ein Quiz kann nicht gelöscht werden, sobald ein Kurs es verwendet oder jemand es eingereicht hat.",
         "cancel": "Abbrechen",
         "deleting": "Wird gelöscht…",
         "confirm": "Quiz löschen"

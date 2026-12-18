@@ -21,13 +21,16 @@ export const QuestionCard = ({
   index,
   handle,
   frozen,
+  removable = true,
 }: {
   quizId: string;
   question: AuthoredQuestion;
   index: number;
   handle: DragHandleProps;
-  /** Published quizzes are immutable — the backend refuses edits either way. */
+  /** Submitted quizzes are immutable — the backend refuses edits either way. */
   frozen: boolean;
+  /** False for a published quiz's last question: it must keep one. */
+  removable?: boolean;
 }) => {
   const t = useTranslations("courseBuilder.question.card");
   const tk = useTranslations("courseBuilder.questionKinds");
@@ -112,6 +115,8 @@ export const QuestionCard = ({
               size="sm"
               variant="ghost"
               onClick={() => remove.mutate({ questionId: question.id })}
+              disabled={!removable || remove.isPending}
+              title={removable ? undefined : t("keepOne")}
               aria-label={t("delete")}
             >
               <Trash2 className="size-3.5" />

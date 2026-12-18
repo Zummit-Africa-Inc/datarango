@@ -85,14 +85,14 @@ export function QuizzesPage() {
             ),
           },
         ] satisfies Column<Quiz>[],
-        // Only what this row allows: a published quiz is frozen and can't be deleted.
+        // Any quiz can be deleted; the server refuses one a course uses or
+        // somebody has submitted, and says which.
         actions: (quiz) => [
           { label: t("open"), icon: ExternalLink, href: `/quizzes/${quiz.id}` },
           {
             label: t("delete"),
             icon: Trash2,
             variant: "destructive",
-            hidden: quiz.status !== "draft",
             onClick: () => setDeleting(quiz),
           },
         ],
