@@ -10,7 +10,8 @@
       "filterAll": "Zote",
       "filterVideo": "Video",
       "filterImages": "Picha",
-      "filterFiles": "Faili"
+      "filterFiles": "Faili",
+      "floatingLoaderTitle": "Inapakia faili {files}"
     }
   },
   "shell": {

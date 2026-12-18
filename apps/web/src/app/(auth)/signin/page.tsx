@@ -3,9 +3,8 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
-import { SignInForm } from "@datarango/ui";
-
 import { SocialButtons } from "@/components/auth/social-buttons";
+import { SignInForm } from "@datarango/ui";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 

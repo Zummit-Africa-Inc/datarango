@@ -7,6 +7,7 @@ export * from "./data-table";
 export * from "./data-table-helpers";
 export * from "./date-picker";
 export * from "./draggable";
+export * from "./floating-loader";
 export * from "./kanban";
 export * from "./loader";
 export * from "./logo";

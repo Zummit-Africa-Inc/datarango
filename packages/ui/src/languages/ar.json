@@ -10,7 +10,8 @@
       "filterAll": "الكل",
       "filterVideo": "فيديو",
       "filterImages": "صور",
-      "filterFiles": "ملفات"
+      "filterFiles": "ملفات",
+      "floatingLoaderTitle": "جارٍ رفع {files} ملفات"
     }
   },
   "shell": {
