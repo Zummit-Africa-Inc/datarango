@@ -262,8 +262,12 @@ const EditAssetDialog = ({ asset, onClose }: { asset: MediaAsset; onClose: () =>
   const save = async () => {
     // "" resets the name to the file's own, and takes it out of its folder.
     const nextName = name.trim() === asset.fileName ? "" : name.trim();
-    await update.mutateAsync({ assetId: asset.id, displayName: nextName, folder: folder.trim() });
-    onClose();
+    try {
+      await update.mutateAsync({ assetId: asset.id, displayName: nextName, folder: folder.trim() });
+      onClose();
+    } catch {
+      // Shown by the request's error toast (e.g. the name is taken); keep the dialog open.
+    }
   };
 
   return (

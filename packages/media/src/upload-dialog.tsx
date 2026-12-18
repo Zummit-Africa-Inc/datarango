@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Upload, X } from "lucide-react";
 
@@ -26,6 +26,8 @@ import {
   type MediaAsset,
   type MediaKind,
 } from "./api";
+import { getApi } from "@datarango/api";
+
 import { FolderInput } from "./folder-input";
 import { useUploadQueue } from "./upload-queue";
 
@@ -37,6 +39,10 @@ interface Pending {
 
 /** File name without its extension, as a starting display name. */
 const baseName = (fileName: string) => fileName.replace(/\.[^.]+$/, "");
+
+/** The name the library will show, and what clashes are judged on (with the type). */
+const shownName = (p: Pending) => p.name.trim().replace(/\s+/g, " ") || p.file.name;
+const clashKey = (name: string, type: string) => `${name.toLowerCase()}\u0000${type.toLowerCase()}`;
 
 /**
  * Adds files to the library in the background. Each file gets a name (the
@@ -66,7 +72,34 @@ export const MediaUploadDialog = ({
   const allowed = kinds ?? (Object.keys(MEDIA_ACCEPT) as MediaKind[]);
   const accept = allowed.flatMap((k) => MEDIA_ACCEPT[k]).join(",");
 
-  const problems = files.map((p) => {
+  // Names the library already has for that file type, asked as people type.
+  const [taken, setTaken] = useState<Set<string>>(new Set());
+  const checkKey = files.map((p) => clashKey(shownName(p), p.file.type)).join("|");
+  useEffect(() => {
+    if (files.length === 0) return;
+    let live = true;
+    const timer = window.setTimeout(() => {
+      getApi()
+        .post<{ name: string; contentType: string }[]>("/platform/media/names/check", {
+          items: files.map((p) => ({ name: shownName(p), contentType: p.file.type })),
+        })
+        .then((hits) => {
+          if (live) setTaken(new Set(hits.map((h) => clashKey(h.name.trim(), h.contentType))));
+        })
+        // The server refuses duplicates anyway; this is only an early warning.
+        .catch(() => undefined);
+    }, 300);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [checkKey]);
+
+  const problems = files.map((p, index) => {
+    const key = clashKey(shownName(p), p.file.type);
+    if (taken.has(key)) return t("nameTaken");
+    if (files.some((o, i) => i < index && clashKey(shownName(o), o.file.type) === key))
+      return t("nameRepeated");
     const kind = kindForContentType(p.file.type);
     if (kind && !allowed.includes(kind))
       return rejectionText({ key: "notAccepted", type: p.file.type });

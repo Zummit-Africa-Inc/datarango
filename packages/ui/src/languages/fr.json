@@ -4181,7 +4181,11 @@
       "download": "Télécharger"
     },
     "folders": {
-      "placeholder": "Aucun dossier"
+      "placeholder": "Aucun dossier",
+      "option": "{name} ({count})",
+      "new": "Nouveau dossier…",
+      "newPlaceholder": "Nom du nouveau dossier",
+      "pickExisting": "Choisir un dossier existant"
     },
     "upload": {
       "button": "Envoyer",
@@ -4193,7 +4197,9 @@
       "remove": "Retirer {file}",
       "folder": "Dossier",
       "cancel": "Annuler",
-      "send": "{count, plural, =0 {Envoyer} one {Envoyer # fichier} other {Envoyer # fichiers}}"
+      "send": "{count, plural, =0 {Envoyer} one {Envoyer # fichier} other {Envoyer # fichiers}}",
+      "nameTaken": "Vous avez déjà un fichier de ce type portant ce nom. Renommez-le pour l'importer.",
+      "nameRepeated": "Un autre fichier ici a le même nom et le même type. Renommez l'un d'eux."
     },
     "library": {
       "title": "Médiathèque",
