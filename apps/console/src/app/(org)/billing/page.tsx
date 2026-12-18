@@ -25,6 +25,7 @@ import {
   formatInvoiceNumber,
   useFormatMoney,
 } from "@datarango/ui";
+import { ExportButton } from "@/components/export-button";
 import { InvoiceBadge } from "@/components/invoice-badge";
 import { useFormatDate } from "@/components/console-ui";
 import { useTabParam } from "@/hooks/use-tab-param";
@@ -594,6 +595,7 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
   return (
     <>
       <ListToolbar
+        actions={<ExportButton path="/economy/billing/invoices" name="invoices" />}
         filters={[
           {
             key: "status",

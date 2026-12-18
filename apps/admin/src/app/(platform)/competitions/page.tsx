@@ -23,6 +23,7 @@ import {
   TableRow,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { AnswerKeyDialog, CloseDialog } from "@/components/competition-dialogs";
 import { Notice, formatDate } from "@/components/people-ui";
 import {
@@ -60,15 +61,21 @@ export default function CompetitionsPage() {
       title="Competitions"
       subtitle="Datarango's public competitions, on platform datasets. Each starts as a draft: add its answer key, then open it."
       count={data?.total}
-      actions={
-        canManage
+      actions={[
+        <ExportButton
+          key="export"
+          path="/staff/arena/competitions"
+          name="competitions"
+          disabled={!data?.total}
+        />,
+        ...(canManage
           ? [
               <Button key="new" asChild>
                 <Link href="/competitions/new">New competition</Link>
               </Button>,
             ]
-          : []
-      }
+          : []),
+      ]}
     >
       {isLoading ? (
         <Skeleton skeleton="table" rows={5} columns={5} />

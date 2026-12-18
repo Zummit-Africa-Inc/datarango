@@ -2,35 +2,17 @@
 
 import { Briefcase, Building2, GraduationCap, User } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useListExport } from "@datarango/api";
+import { useStaffPermission } from "@datarango/auth";
+import { Badge, createColumns, DataTable, Skeleton, useServerList } from "@datarango/ui";
 
-import {
-  Badge,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@datarango/ui";
-
-import {
-  Notice,
-  Pager,
-  SearchBox,
-  formatDate,
-  formatRelative,
-  useDebounced,
-} from "@/components/people-ui";
+import { formatDate, formatRelative } from "@/components/people-ui";
+import { UserImport } from "@/components/user-import";
 import { useLearnerCounts, type LearnerCount } from "@/hooks/metrics";
 import {
+  platformUserParams,
   signInMethods,
+  USERS_PATH,
   usePlatformUsers,
   type PlatformUser,
   type UserStatusFilter,
@@ -39,8 +21,7 @@ import {
 
 const PAGE_SIZE = 25;
 
-const STATUS_OPTIONS: { value: UserStatusFilter | "all"; label: string }[] = [
-  { value: "all", label: "Everyone" },
+const STATUS_OPTIONS: { value: UserStatusFilter; label: string }[] = [
   { value: "active", label: "Active" },
   { value: "suspended", label: "Suspended" },
   { value: "unverified", label: "Email not verified" },
@@ -69,12 +50,26 @@ const COPY: Record<UserType, { noun: string; empty: string; emptyBody: string }>
 export const UserDirectory = ({ type }: { type: UserType }) => <Directory type={type} />;
 
 const Directory = ({ type }: { type: UserType }) => {
-  const [input, setInput] = useState("");
-  const query = useDebounced(input.trim());
-  const [status, setStatus] = useState<UserStatusFilter>("");
-  const [page, setPage] = useState(1);
-
-  const { data, isLoading } = usePlatformUsers({ query, status, type, page, pageSize: PAGE_SIZE });
+  const list = useServerList({
+    pageSize: PAGE_SIZE,
+    searchPlaceholder: "Search by name or email",
+    dateLabel: "Joined",
+    filters: [{ key: "status", label: "Status", type: "select", options: STATUS_OPTIONS }],
+  });
+  const status = (list.values.status as UserStatusFilter | undefined) ?? "";
+  const filters = {
+    query: list.params.q,
+    status,
+    type,
+    sort: list.params.sort,
+    from: list.params.from,
+    to: list.params.to,
+  };
+  const { data, isLoading } = usePlatformUsers({
+    ...filters,
+    page: list.params.page,
+    pageSize: PAGE_SIZE,
+  });
   const items = data?.items ?? [];
   // Enrolment counts for this page, from learning. Needs learning to answer;
   // the column shows a dash until it does.
@@ -83,177 +78,166 @@ const Directory = ({ type }: { type: UserType }) => {
     items.length > 0 && type === "learner",
   );
   const learners = new Map(learnerData?.learners.map((l) => [l.userId, l]));
-  const total = data?.total ?? 0;
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const { exportList, exporting } = useListExport();
+  // Only learners are invited from here; org admins come from their orgs.
+  const canInvite = useStaffPermission("users:accounts:manage") && type === "learner";
+  const filtered = !!(list.params.q || status || list.params.from || list.params.to);
+
+  const columns = createColumns<PlatformUser>({
+    columns: [
+      {
+        id: "name",
+        header: "Name",
+        cell: ({ row }) => (
+          <Link href={`/users/${row.original.userId}`} className="block min-w-56 hover:underline">
+            <span className="text-ink block truncate font-medium">{row.original.displayName}</span>
+            <span className="text-muted-foreground block truncate text-xs">
+              {row.original.email}
+            </span>
+          </Link>
+        ),
+      },
+      {
+        id: "orgs",
+        header: type === "learner" ? "Organization" : "Runs",
+        enableSorting: false,
+        cell: ({ row }) => <OrgsCell type={type} user={row.original} />,
+      },
+      {
+        id: "status",
+        header: "Status",
+        enableSorting: false,
+        cell: ({ row }) => (
+          <div className="flex flex-wrap gap-1">
+            {row.original.deactivatedAt ? (
+              <Badge tone="danger">Suspended</Badge>
+            ) : (
+              <Badge tone="success">Active</Badge>
+            )}
+            {!row.original.emailVerified && <Badge tone="warning">Unverified</Badge>}
+          </div>
+        ),
+      },
+      ...(type === "learner"
+        ? [
+            {
+              id: "courses",
+              header: "Courses",
+              enableSorting: false,
+              cell: ({ row }: { row: { original: PlatformUser } }) => (
+                <CoursesCell
+                  learner={learnerData ? (learners.get(row.original.userId) ?? null) : undefined}
+                />
+              ),
+            },
+          ]
+        : []),
+      {
+        id: "signIn",
+        header: "Sign-in",
+        enableSorting: false,
+        cell: ({ row }) => (
+          <span className="text-muted-foreground text-xs whitespace-nowrap">
+            {signInMethods(row.original)}
+            {row.original.mfaEnabled && <span className="text-ink"> · 2FA</span>}
+          </span>
+        ),
+      },
+      {
+        id: "createdAt",
+        header: "Joined",
+        cell: ({ row }) => (
+          <span className="text-muted-foreground text-xs whitespace-nowrap">
+            {formatDate(row.original.createdAt)}
+          </span>
+        ),
+      },
+      {
+        id: "lastSignInAt",
+        header: "Last sign-in",
+        cell: ({ row }) => (
+          <span className="text-muted-foreground text-xs whitespace-nowrap">
+            {formatRelative(row.original.lastSignInAt)}
+          </span>
+        ),
+      },
+    ],
+  });
+
+  if (isLoading) return <Skeleton skeleton="table" rows={6} columns={6} />;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <SearchBox
-          label={`Search ${COPY[type].noun}`}
-          placeholder="Search by name or email"
-          value={input}
-          onChange={(v) => {
-            setInput(v);
-            setPage(1);
-          }}
-        />
-        <Select
-          value={status || "all"}
-          onValueChange={(v) => {
-            setStatus(v === "all" ? "" : (v as UserStatusFilter));
-            setPage(1);
-          }}
-        >
-          <SelectTrigger aria-label="Filter by status" className="w-48">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {STATUS_OPTIONS.map((o) => (
-              <SelectItem key={o.value} value={o.value}>
-                {o.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      {isLoading ? (
-        <Skeleton skeleton="table" rows={6} columns={6} />
-      ) : items.length === 0 ? (
-        <Notice
-          icon={
-            type === "learner" ? (
-              <GraduationCap className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-            ) : (
-              <Briefcase className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-            )
-          }
-          title={query || status ? "No one matches" : COPY[type].empty}
-          body={
-            query || status
-              ? "Try part of their email address or name, or another filter."
-              : COPY[type].emptyBody
-          }
-        />
-      ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-56">Name</TableHead>
-                <TableHead className="min-w-48">
-                  {type === "learner" ? "Organization" : "Runs"}
-                </TableHead>
-                <TableHead>Status</TableHead>
-                {type === "learner" && <TableHead>Courses</TableHead>}
-                <TableHead>Sign-in</TableHead>
-                <TableHead>Joined</TableHead>
-                <TableHead>Last sign-in</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((user) => (
-                <UserRow
-                  key={user.userId}
-                  type={type}
-                  user={user}
-                  learner={learnerData ? (learners.get(user.userId) ?? null) : undefined}
-                />
-              ))}
-            </TableBody>
-          </Table>
-        </div>
-      )}
-
-      {total > PAGE_SIZE && (
-        <Pager page={page} pages={pages} total={total} onPage={setPage} noun={COPY[type].noun} />
-      )}
-    </div>
+    <DataTable
+      {...list.table}
+      columns={columns}
+      data={items}
+      total={data?.total ?? 0}
+      toolbar={{
+        ...list.table.toolbar,
+        export: true,
+        import: canInvite ? { component: <UserImport /> } : false,
+      }}
+      onExport={() =>
+        exportList(
+          USERS_PATH,
+          platformUserParams(filters),
+          type === "learner" ? "learners" : "org-admins",
+        )
+      }
+      exporting={exporting}
+      empty={{
+        icon: type === "learner" ? GraduationCap : Briefcase,
+        title: filtered ? "No one matches" : COPY[type].empty,
+        description: filtered
+          ? "Try part of their email address or name, or another filter."
+          : COPY[type].emptyBody,
+      }}
+    />
   );
 };
 
-const UserRow = ({
-  type,
-  user,
-  learner,
-}: {
-  type: UserType;
-  user: PlatformUser;
-  /** Undefined while loading; null when they've never enrolled. */
-  learner: LearnerCount | null | undefined;
-}) => {
+const OrgsCell = ({ type, user }: { type: UserType; user: PlatformUser }) => {
   // Org admins: just the orgs they run. Learners: every org they belong to.
   const activeOrgs = user.orgs.filter(
     (o) => o.active && (type === "learner" || ADMIN_ROLES.has(o.role)),
   );
-  return (
-    <TableRow>
-      <TableCell>
-        <Link href={`/users/${user.userId}`} className="block min-w-0 hover:underline">
-          <span className="text-ink block truncate font-medium">{user.displayName}</span>
-          <span className="text-muted-foreground block truncate text-xs">{user.email}</span>
-        </Link>
-      </TableCell>
-      <TableCell>
-        {activeOrgs.length ? (
-          <div className="flex items-start gap-1.5 text-xs">
-            <Building2 className="text-muted-foreground mt-0.5 size-3.5 shrink-0" />
-            <span>
-              {activeOrgs.slice(0, 2).map((o) => (
-                <span key={o.orgId} className="block">
-                  {o.name}{" "}
-                  <span className="text-muted-foreground">
-                    · {o.role}
-                    {o.orgSuspended && " · suspended"}
-                  </span>
-                </span>
-              ))}
-              {activeOrgs.length > 2 && (
-                <span className="text-muted-foreground block">+{activeOrgs.length - 2} more</span>
-              )}
+  return activeOrgs.length ? (
+    <div className="flex min-w-48 items-start gap-1.5 text-xs">
+      <Building2 className="text-muted-foreground mt-0.5 size-3.5 shrink-0" />
+      <span>
+        {activeOrgs.slice(0, 2).map((o) => (
+          <span key={o.orgId} className="block">
+            {o.name}{" "}
+            <span className="text-muted-foreground">
+              · {o.role}
+              {o.orgSuspended && " · suspended"}
             </span>
-          </div>
-        ) : (
-          <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
-            <User className="size-3.5" /> Individual
           </span>
+        ))}
+        {activeOrgs.length > 2 && (
+          <span className="text-muted-foreground block">+{activeOrgs.length - 2} more</span>
         )}
-      </TableCell>
-      <TableCell>
-        <div className="flex flex-wrap gap-1">
-          {user.deactivatedAt ? (
-            <Badge tone="danger">Suspended</Badge>
-          ) : (
-            <Badge tone="success">Active</Badge>
-          )}
-          {!user.emailVerified && <Badge tone="warning">Unverified</Badge>}
-        </div>
-      </TableCell>
-      {type === "learner" && (
-        <TableCell className="text-xs whitespace-nowrap">
-          {learner === undefined ? (
-            <span className="text-muted-foreground">—</span>
-          ) : learner === null ? (
-            <span className="text-muted-foreground">Not enrolled</span>
-          ) : (
-            <span>
-              {learner.enrolments} course{learner.enrolments === 1 ? "" : "s"}
-              <span className="text-muted-foreground block">{learner.completed} finished</span>
-            </span>
-          )}
-        </TableCell>
-      )}
-      <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-        {signInMethods(user)}
-        {user.mfaEnabled && <span className="text-ink"> · 2FA</span>}
-      </TableCell>
-      <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-        {formatDate(user.createdAt)}
-      </TableCell>
-      <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-        {formatRelative(user.lastSignInAt)}
-      </TableCell>
-    </TableRow>
+      </span>
+    </div>
+  ) : (
+    <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
+      <User className="size-3.5" /> Individual
+    </span>
   );
 };
+
+/** Undefined while loading; null when they've never enrolled. */
+const CoursesCell = ({ learner }: { learner: LearnerCount | null | undefined }) => (
+  <span className="text-xs whitespace-nowrap">
+    {learner === undefined ? (
+      <span className="text-muted-foreground">—</span>
+    ) : learner === null ? (
+      <span className="text-muted-foreground">Not enrolled</span>
+    ) : (
+      <span>
+        {learner.enrolments} course{learner.enrolments === 1 ? "" : "s"}
+        <span className="text-muted-foreground block">{learner.completed} finished</span>
+      </span>
+    )}
+  </span>
+);

@@ -28,6 +28,7 @@ import {
   formatMoney,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { formatDate } from "@/components/people-ui";
 import {
   useMarkPayoutPaid,
@@ -68,6 +69,15 @@ export default function PrizePayoutsPage() {
     <PageLayout
       title="Prize Payouts"
       subtitle="Prize money owed to winners once results are final. Pay it, then record the payment here."
+      actions={[
+        <ExportButton
+          key="export"
+          path="/staff/arena/prize-payouts"
+          params={{ status }}
+          name={`prize-payouts-${status}`}
+          disabled={!data?.payouts?.length}
+        />,
+      ]}
     >
       <TabList
         activeTab={status}

@@ -241,43 +241,46 @@ const ACCOUNTS = ["staff-accounts"];
 const ROLES = ["staff-roles"];
 const ME = ["staff-me"];
 
-export const usePlatformUsers = (
-  options: {
-    query?: string;
-    status?: UserStatusFilter;
-    /** Learners (no owner or admin role in any org) or org admins; omitted for everyone. */
-    type?: UserType;
-    page?: number;
-    pageSize?: number;
-    /** Only these users (up to 100), e.g. to name the rows of another list. */
-    ids?: string[];
-    enabled?: boolean;
-  } = {},
-) =>
-  useApi.query<PlatformUserPage>(
-    [
-      ...USERS,
-      options.query ?? "",
-      options.status ?? "",
-      options.type ?? "",
-      String(options.page ?? 1),
-      String(options.pageSize ?? 25),
-      options.ids?.join(",") ?? "",
-    ],
-    "/staff/users",
-    {
-      orgScoped: false,
-      enabled: options.enabled,
-      params: {
-        q: options.query || undefined,
-        status: options.status || undefined,
-        type: options.type,
-        ids: options.ids?.length ? options.ids.join(",") : undefined,
-        page: options.page,
-        pageSize: options.pageSize,
-      },
-    },
-  );
+export const USERS_PATH = "/staff/users";
+
+export interface PlatformUserFilters {
+  query?: string;
+  status?: UserStatusFilter;
+  /** Learners (no owner or admin role in any org) or org admins; omitted for everyone. */
+  type?: UserType;
+  page?: number;
+  pageSize?: number;
+  /** Only these users (up to 100), e.g. to name the rows of another list. */
+  ids?: string[];
+  /** Server sort key, "-" first for descending: name, email, createdAt, lastSignInAt. */
+  sort?: string;
+  /** Joined on or after / on or before (yyyy-mm-dd). */
+  from?: string;
+  to?: string;
+}
+
+/** Query params of the user directory, shared by the list and its CSV export. */
+export const platformUserParams = (options: PlatformUserFilters) => ({
+  q: options.query || undefined,
+  status: options.status || undefined,
+  type: options.type,
+  ids: options.ids?.length ? options.ids.join(",") : undefined,
+  page: options.page,
+  pageSize: options.pageSize,
+  sort: options.sort,
+  from: options.from,
+  to: options.to,
+});
+
+export const usePlatformUsers = (options: PlatformUserFilters & { enabled?: boolean } = {}) => {
+  const params = platformUserParams(options);
+  return useApi.query<PlatformUserPage>([...USERS, JSON.stringify(params)], USERS_PATH, {
+    orgScoped: false,
+    enabled: options.enabled,
+    params,
+    keepPrevious: true,
+  });
+};
 
 export const usePlatformUser = (userId: string) =>
   useApi.query<PlatformUser>([...USERS, "one", userId], `/staff/users/${userId}`, {

@@ -21,6 +21,7 @@ import {
   UnpublishCourseDialog,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { Notice, Permission, useFormatRelative } from "@/components/console-ui";
 import { studioUrl } from "@/lib/studio-url";
 import {
@@ -81,6 +82,13 @@ export default function OrgCoursesPage() {
       title={t("title")}
       subtitle={t("subtitle")}
       actions={[
+        <ExportButton
+          key="export"
+          path={`/learning/catalog/orgs/${activeOrgId}/courses`}
+          params={{ search: search || undefined }}
+          name="courses"
+          disabled={!data?.courses.length}
+        />,
         <Button key="new" asChild>
           <a href={create} target="_blank" rel="noreferrer">
             {t("create")}

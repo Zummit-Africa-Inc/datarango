@@ -15,6 +15,7 @@ import {
   useListParams,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { CourseStatusBadge } from "@/components/course-status-badge";
 import { CreateCourseDialog } from "@/components/create-course-dialog";
 import { useMyCourses, useMyOrgs, type CourseStatus } from "@/hooks/catalog";
@@ -66,6 +67,13 @@ const CourseList = () => {
       title="Courses"
       subtitle="Everything you're authoring."
       actions={[
+        <ExportButton
+          key="export"
+          path="/learning/catalog/courses"
+          params={{ status }}
+          name="courses"
+          disabled={!total}
+        />,
         <CreateCourseDialog
           key="create"
           defaultOpen={search.get("new") === "1"}

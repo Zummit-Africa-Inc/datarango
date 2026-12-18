@@ -5,7 +5,9 @@ import { Ban, Eye, MailX, MoreHorizontal, Pencil, RotateCcw, Trash2, Users } fro
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { ExportButton } from "@/components/export-button";
 import { InviteMemberDialog } from "@/components/invite-member-dialog";
+import { MemberImport } from "@/components/member-import";
 import { useActiveOrg, usePermission } from "@datarango/auth";
 import { useTabParam } from "@/hooks/use-tab-param";
 import {
@@ -99,11 +101,28 @@ export default function MembersPage() {
     <PageLayout
       title={t("title")}
       subtitle={t("subtitle")}
-      actions={
-        canInvite
-          ? [<InviteMemberDialog key="invite" orgId={activeOrgId} roles={assignable} />]
-          : []
-      }
+      actions={[
+        ...(canView
+          ? [
+              <ExportButton
+                key="export"
+                path={
+                  tab === "invites"
+                    ? `/orgs/${activeOrgId}/invites`
+                    : `/orgs/${activeOrgId}/members`
+                }
+                name={tab === "invites" ? "invites" : "members"}
+                disabled={tab === "invites" ? !pending.length : !members?.length}
+              />,
+            ]
+          : []),
+        ...(canInvite
+          ? [
+              <MemberImport key="import" orgId={activeOrgId} roles={assignable} />,
+              <InviteMemberDialog key="invite" orgId={activeOrgId} roles={assignable} />,
+            ]
+          : []),
+      ]}
     >
       <div>
         <TabList

@@ -30,6 +30,7 @@ import {
   type Difficulty,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { Field } from "@/components/form";
 import { Notice, formatDate } from "@/components/people-ui";
 import { slugify, useCreateDataset, useStaffDatasets } from "@/hooks/arena";
@@ -59,15 +60,21 @@ export default function DatasetsPage() {
       title="Datasets"
       subtitle="Datarango's own datasets. Publish a version to make it public and usable in competitions."
       count={data?.total}
-      actions={
-        canManage
+      actions={[
+        <ExportButton
+          key="export"
+          path="/staff/arena/datasets"
+          name="datasets"
+          disabled={!data?.total}
+        />,
+        ...(canManage
           ? [
               <Button key="new" onClick={() => setCreating(true)}>
                 New dataset
               </Button>,
             ]
-          : []
-      }
+          : []),
+      ]}
     >
       {isLoading ? (
         <Skeleton skeleton="table" rows={5} columns={4} />

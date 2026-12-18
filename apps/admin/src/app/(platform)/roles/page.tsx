@@ -24,6 +24,7 @@ import {
   TableRow,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { Notice } from "@/components/people-ui";
 import { byModule } from "@/components/role-form";
 import {
@@ -45,6 +46,11 @@ export default function RolesPage() {
     <PageLayout
       title="Roles & Permissions"
       subtitle="What each role lets a staff account do. A person's access is every permission across their roles."
+      actions={
+        canView || canManage
+          ? [<ExportButton key="export" path="/staff/roles" name="staff-roles" />]
+          : []
+      }
     >
       {canView || canManage ? (
         <Roles canManage={canManage} />

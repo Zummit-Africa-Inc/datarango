@@ -18,6 +18,7 @@ import {
   TableRow,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { Notice, Pager, formatRelative } from "@/components/people-ui";
 import {
   AUDIENCE_LABEL,
@@ -40,13 +41,21 @@ export default function BroadcastsPage() {
   const [page, setPage] = useState(1);
   const { data, isLoading } = useBroadcasts(page, canView);
 
-  const action = canSend
-    ? [
-        <Button key="new" asChild>
-          <Link href="/broadcasts/new">New broadcast</Link>
-        </Button>,
-      ]
-    : [];
+  const action = [
+    <ExportButton
+      key="export"
+      path="/staff/broadcasts"
+      name="broadcasts"
+      disabled={!data?.total}
+    />,
+    ...(canSend
+      ? [
+          <Button key="new" asChild>
+            <Link href="/broadcasts/new">New broadcast</Link>
+          </Button>,
+        ]
+      : []),
+  ];
 
   if (!canView) {
     return (

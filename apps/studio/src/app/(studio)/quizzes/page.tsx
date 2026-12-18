@@ -21,6 +21,7 @@ import {
   type Column,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { CreateQuizDialog } from "@/components/create-quiz-dialog";
 import { useDeleteQuiz, useMyQuizzes, type Quiz } from "@/hooks/assessment";
 
@@ -108,7 +109,15 @@ export default function QuizzesPage() {
     <PageLayout
       title="Quizzes"
       subtitle="Standalone quizzes you can attach to a lesson or set as a module exercise."
-      actions={[<CreateQuizDialog key="create" />]}
+      actions={[
+        <ExportButton
+          key="export"
+          path="/learning/assessment/quizzes"
+          name="quizzes"
+          disabled={!data?.total}
+        />,
+        <CreateQuizDialog key="create" />,
+      ]}
     >
       {isLoading ? (
         <Skeleton skeleton="table" rows={5} columns={3} />

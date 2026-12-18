@@ -20,6 +20,8 @@ import {
   TableRow,
 } from "@datarango/ui";
 
+import { AssignmentImport } from "@/components/assignment-import";
+import { ExportButton } from "@/components/export-button";
 import {
   Notice,
   Permission,
@@ -107,15 +109,22 @@ export default function AssignmentsPage() {
     <PageLayout
       title={t("title")}
       subtitle={t("subtitle")}
-      actions={
-        canAssign
+      actions={[
+        <ExportButton
+          key="export"
+          path={`/learning/enrollment/orgs/${activeOrgId}/assignments`}
+          name="assignments"
+          disabled={!data?.assignments.length}
+        />,
+        ...(canAssign
           ? [
+              <AssignmentImport key="import" orgId={activeOrgId} />,
               <Button key="new" asChild>
                 <Link href="/assignments/new">{t("new")}</Link>
               </Button>,
             ]
-          : []
-      }
+          : []),
+      ]}
     >
       <ListToolbar
         search={{ value: search, onChange: setSearch, placeholder: t("search") }}

@@ -23,6 +23,7 @@ import {
   TableRow,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { Notice, Pager, SearchBox, formatDate, useDebounced } from "@/components/people-ui";
 import {
   COURSE_OWNER_LABEL,
@@ -156,11 +157,23 @@ const CourseList = ({ canManage }: { canManage: boolean }) => {
             </SelectContent>
           </Select>
         </div>
-        {canManage && (
-          <Button asChild size="sm">
-            <Link href="/courses/new">New course</Link>
-          </Button>
-        )}
+        <div className="flex items-center gap-2">
+          <ExportButton
+            path="/staff/courses"
+            params={{
+              q: query || undefined,
+              status: status || undefined,
+              owner: owner || undefined,
+            }}
+            name="courses"
+            disabled={!items.length}
+          />
+          {canManage && (
+            <Button asChild size="sm">
+              <Link href="/courses/new">New course</Link>
+            </Button>
+          )}
+        </div>
       </div>
 
       {isLoading ? (

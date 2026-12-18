@@ -31,6 +31,7 @@ import {
   type Column,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { InvoiceStatusBadge, SendInvoiceDialog } from "@/components/invoice-ui";
 import { Notice, formatDate } from "@/components/people-ui";
 import {
@@ -428,7 +429,14 @@ const Invoices = ({ orgId, canSend }: { orgId: string; canSend: boolean }) => {
 
   return (
     <section className="space-y-2">
-      <h2 className="text-ink text-sm font-medium">Invoices</h2>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-ink text-sm font-medium">Invoices</h2>
+        <ExportButton
+          path={`/staff/billing/orgs/${orgId}/invoices`}
+          name="invoices"
+          disabled={!data?.invoices?.length}
+        />
+      </div>
       {isLoading ? (
         <Skeleton skeleton="table" rows={3} columns={6} />
       ) : (
