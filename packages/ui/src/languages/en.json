@@ -1,18 +1,5 @@
 {
   "studio": {
-    "media": {
-      "title": "Media library",
-      "subtitle": "Everything you've uploaded. Add it to any course from the course builder: video and audio become items, files become attachments.",
-      "emptyTitle": "Nothing uploaded yet",
-      "emptyFiltered": "No {kind} uploads",
-      "emptyAll": "Upload a video here, or straight onto a lesson from the course builder — either way it lands in this library.",
-      "emptyFilteredHint": "Try a different filter.",
-      "filterAll": "All",
-      "filterVideo": "Video",
-      "filterImages": "Images",
-      "filterFiles": "Files",
-      "floatingLoaderTitle": "Uploading {files} files"
-    },
     "competitions": {
       "title": "Competitions",
       "subtitle": "Your own competitions, open to everyone on Datarango.",
@@ -4557,5 +4544,156 @@
     "issued": "Issued {date}",
     "id": "ID {serial}",
     "qr": "QR code: scan to verify this certificate"
+  },
+  "floatingLoader": {
+    "title": "{files, plural, one {Uploading # file} other {Uploading # files}}",
+    "finished": "{files, plural, one {# upload complete} other {# uploads complete}}",
+    "finishedWithFailures": "{done} done, {failed} failed",
+    "region": "Uploads",
+    "collapse": "Hide details",
+    "expand": "Show details",
+    "cancelAll": "Cancel all uploads",
+    "close": "Close",
+    "overall": "Overall upload progress",
+    "failed": "Upload failed",
+    "processing": "Processing…",
+    "uploaded": "Uploaded",
+    "remaining": "{time} left",
+    "starting": "Starting…",
+    "retry": "Retry {name}",
+    "cancel": "Cancel {name}"
+  },
+  "media": {
+    "rejection": {
+      "unknownType": "Your browser couldn't tell what type this file is, so it can't be uploaded.",
+      "notAccepted": "{type} files can't be uploaded here.",
+      "empty": "This file is empty.",
+      "tooLarge": "{format} files can be up to {max}; this one is {size}."
+    },
+    "uploadError": {
+      "noUrl": "This upload has nowhere to send the file.",
+      "expired": "The upload link expired. Try again.",
+      "refused": "Storage refused the file (status {status}).",
+      "network": "The upload was interrupted. Check your connection and try again.",
+      "start": "Couldn't start the upload.",
+      "send": "Couldn't send the file.",
+      "confirm": "Couldn't confirm the upload."
+    },
+    "toasts": {
+      "deleted": "Deleted from your library",
+      "saved": "Saved"
+    },
+    "status": {
+      "pending": "Not uploaded",
+      "uploaded": "Uploaded",
+      "processing": "Processing",
+      "ready": "Ready",
+      "failed": "Failed"
+    },
+    "preview": {
+      "failed": "This file couldn't be processed",
+      "processing": "Processing the video…",
+      "waiting": "Waiting for the upload…",
+      "moment": "This may take a few minutes.",
+      "noPlayback": "This video can't be played.",
+      "linkFailed": "Couldn't open this file.",
+      "preparing": "Preparing a secure link…",
+      "open": "Open file",
+      "download": "Download"
+    },
+    "folders": {
+      "placeholder": "No folder"
+    },
+    "upload": {
+      "button": "Upload",
+      "title": "Upload to your library",
+      "description": "Uploads keep going in the background, so you can carry on working. Video and audio are playable a few minutes after they finish.",
+      "choose": "Choose files or drop them here",
+      "chooseHint": "Video, audio, images, PDFs and documents",
+      "nameFor": "Name for {file}",
+      "remove": "Remove {file}",
+      "folder": "Folder",
+      "cancel": "Cancel",
+      "send": "{count, plural, =0 {Upload} one {Upload # file} other {Upload # files}}"
+    },
+    "library": {
+      "title": "Media library",
+      "subtitle": "Your videos, images and files, ready to use in courses.",
+      "downloadFailed": "Couldn't download this file.",
+      "columns": {
+        "name": "Name",
+        "folder": "Folder",
+        "size": "Size",
+        "duration": "Length",
+        "uploaded": "Uploaded",
+        "status": "Status"
+      },
+      "actions": {
+        "view": "View",
+        "edit": "Rename or move",
+        "download": "Download",
+        "delete": "Delete"
+      },
+      "kinds": {
+        "all": "All",
+        "video": "Video and audio",
+        "image": "Images",
+        "file": "Files"
+      },
+      "folderFilter": "Folder",
+      "allFolders": "All folders",
+      "noFolder": "Not in a folder",
+      "folderOption": "{name} ({count})",
+      "search": "Search by name",
+      "emptyFiltered": "Nothing matches",
+      "emptyFilteredHint": "Try another name, type or folder.",
+      "emptyTitle": "Your library is empty",
+      "emptyHint": "Upload videos, images and files to use them in your courses."
+    },
+    "edit": {
+      "title": "Rename or move",
+      "description": "Original file: {file}",
+      "name": "Name",
+      "folder": "Folder",
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "The file is removed for good.",
+      "publicWarning": "This image is in use as a cover, photo or logo. Deleting it removes it from there too.",
+      "attachedWarning": "This file is attached to a lesson. Deleting it removes it from the lesson too.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "limits": {
+      "title": "What you can upload, and size limits",
+      "video": "Video",
+      "audio": "Audio",
+      "images": "Images",
+      "files": "Files"
+    },
+    "picker": {
+      "use": "Use",
+      "description": "Choose from your media library. Only files that have finished processing are shown.",
+      "search": "Search by name",
+      "folder": "Folder",
+      "allFolders": "All folders",
+      "items": "Library items",
+      "loading": "Loading your library…",
+      "noMatch": "Nothing matches that name.",
+      "empty": "Nothing ready here yet.",
+      "cancel": "Cancel",
+      "adding": "Adding…",
+      "useMany": "{label} {count} items"
+    },
+    "image": {
+      "upload": "Upload",
+      "working": "Uploading {percent}%",
+      "library": "Choose from library",
+      "remove": "Remove",
+      "hint": "JPEG, PNG, WebP, AVIF or GIF, up to 10 MB. Anyone who can see this page can see the image.",
+      "pickTitle": "Choose an image"
+    }
   }
 }

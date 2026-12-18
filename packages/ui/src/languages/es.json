@@ -1,19 +1,5 @@
 {
-  "studio": {
-    "media": {
-      "title": "Biblioteca de contenido",
-      "subtitle": "Todo lo que has subido. Puedes añadirlo a cualquier curso desde el creador de cursos: los vídeos y audios se convierten en elementos, y los archivos, en adjuntos.",
-      "emptyTitle": "Aún no has subido nada",
-      "emptyFiltered": "No hay elementos de tipo «{kind}»",
-      "emptyAll": "Sube un vídeo aquí, o directamente a una lección desde el creador de cursos; en ambos casos, el archivo aparecerá en esta biblioteca.",
-      "emptyFilteredHint": "Prueba con otro filtro.",
-      "filterAll": "Todo",
-      "filterVideo": "Vídeo",
-      "filterImages": "Imágenes",
-      "filterFiles": "Archivos",
-      "floatingLoaderTitle": "Subiendo {files} archivos"
-    }
-  },
+  "studio": {},
   "shell": {
     "search": "Buscar",
     "searchPlaceholder": "Buscar…",
@@ -4043,6 +4029,157 @@
       "title": "Consola de Datarango",
       "template": "{page} · Consola de Datarango",
       "description": "Panel de la organización: miembros, asignaciones, progreso y facturación."
+    }
+  },
+  "floatingLoader": {
+    "title": "{files, plural, one {Subiendo # archivo} other {Subiendo # archivos}}",
+    "finished": "{files, plural, one {# subida completada} other {# subidas completadas}}",
+    "finishedWithFailures": "{done} completadas, {failed} con error",
+    "region": "Subidas",
+    "collapse": "Ocultar detalles",
+    "expand": "Mostrar detalles",
+    "cancelAll": "Cancelar todas las subidas",
+    "close": "Cerrar",
+    "overall": "Progreso total",
+    "failed": "Error en la subida",
+    "processing": "Procesando…",
+    "uploaded": "Subido",
+    "remaining": "quedan {time}",
+    "starting": "Iniciando…",
+    "retry": "Reintentar {name}",
+    "cancel": "Cancelar {name}"
+  },
+  "media": {
+    "rejection": {
+      "unknownType": "Tu navegador no reconoció el tipo de este archivo, así que no se puede subir.",
+      "notAccepted": "Aquí no se pueden subir archivos {type}.",
+      "empty": "Este archivo está vacío.",
+      "tooLarge": "Los archivos {format} pueden ocupar hasta {max}; este ocupa {size}."
+    },
+    "uploadError": {
+      "noUrl": "Esta subida no tiene destino.",
+      "expired": "El enlace de subida caducó. Vuelve a intentarlo.",
+      "refused": "El almacenamiento rechazó el archivo (estado {status}).",
+      "network": "La subida se interrumpió. Revisa tu conexión y vuelve a intentarlo.",
+      "start": "No se pudo iniciar la subida.",
+      "send": "No se pudo enviar el archivo.",
+      "confirm": "No se pudo confirmar la subida."
+    },
+    "toasts": {
+      "deleted": "Eliminado de tu biblioteca",
+      "saved": "Guardado"
+    },
+    "status": {
+      "pending": "Sin subir",
+      "uploaded": "Subido",
+      "processing": "Procesando",
+      "ready": "Listo",
+      "failed": "Error"
+    },
+    "preview": {
+      "failed": "No se pudo procesar este archivo",
+      "processing": "Procesando el video…",
+      "waiting": "Esperando la subida…",
+      "moment": "Puede tardar unos minutos.",
+      "noPlayback": "Este video no se puede reproducir.",
+      "linkFailed": "No se pudo abrir este archivo.",
+      "preparing": "Preparando un enlace seguro…",
+      "open": "Abrir archivo",
+      "download": "Descargar"
+    },
+    "folders": {
+      "placeholder": "Sin carpeta"
+    },
+    "upload": {
+      "button": "Subir",
+      "title": "Subir a tu biblioteca",
+      "description": "Las subidas siguen en segundo plano, así que puedes seguir trabajando. El video y el audio se pueden reproducir unos minutos después de terminar.",
+      "choose": "Elige archivos o suéltalos aquí",
+      "chooseHint": "Video, audio, imágenes, PDF y documentos",
+      "nameFor": "Nombre para {file}",
+      "remove": "Quitar {file}",
+      "folder": "Carpeta",
+      "cancel": "Cancelar",
+      "send": "{count, plural, =0 {Subir} one {Subir # archivo} other {Subir # archivos}}"
+    },
+    "library": {
+      "title": "Biblioteca de medios",
+      "subtitle": "Tus videos, imágenes y archivos, listos para usar en cursos.",
+      "downloadFailed": "No se pudo descargar este archivo.",
+      "columns": {
+        "name": "Nombre",
+        "folder": "Carpeta",
+        "size": "Tamaño",
+        "duration": "Duración",
+        "uploaded": "Subido",
+        "status": "Estado"
+      },
+      "actions": {
+        "view": "Ver",
+        "edit": "Renombrar o mover",
+        "download": "Descargar",
+        "delete": "Eliminar"
+      },
+      "kinds": {
+        "all": "Todo",
+        "video": "Video y audio",
+        "image": "Imágenes",
+        "file": "Archivos"
+      },
+      "folderFilter": "Carpeta",
+      "allFolders": "Todas las carpetas",
+      "noFolder": "Sin carpeta",
+      "folderOption": "{name} ({count})",
+      "search": "Buscar por nombre",
+      "emptyFiltered": "No hay coincidencias",
+      "emptyFilteredHint": "Prueba con otro nombre, tipo o carpeta.",
+      "emptyTitle": "Tu biblioteca está vacía",
+      "emptyHint": "Sube videos, imágenes y archivos para usarlos en tus cursos."
+    },
+    "edit": {
+      "title": "Renombrar o mover",
+      "description": "Archivo original: {file}",
+      "name": "Nombre",
+      "folder": "Carpeta",
+      "cancel": "Cancelar",
+      "save": "Guardar"
+    },
+    "delete": {
+      "title": "¿Eliminar {name}?",
+      "description": "El archivo se elimina para siempre.",
+      "publicWarning": "Esta imagen se usa como portada, foto o logo. Si la eliminas, también desaparece de ahí.",
+      "attachedWarning": "Este archivo está adjunto a una lección. Si lo eliminas, también desaparece de la lección.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar"
+    },
+    "limits": {
+      "title": "Qué puedes subir y los límites de tamaño",
+      "video": "Video",
+      "audio": "Audio",
+      "images": "Imágenes",
+      "files": "Archivos"
+    },
+    "picker": {
+      "use": "Usar",
+      "description": "Elige de tu biblioteca. Solo se muestran los archivos ya procesados.",
+      "search": "Buscar por nombre",
+      "folder": "Carpeta",
+      "allFolders": "Todas las carpetas",
+      "items": "Elementos de la biblioteca",
+      "loading": "Cargando tu biblioteca…",
+      "noMatch": "Nada coincide con ese nombre.",
+      "empty": "Aún no hay nada listo.",
+      "cancel": "Cancelar",
+      "adding": "Añadiendo…",
+      "useMany": "{label} {count} elementos"
+    },
+    "image": {
+      "upload": "Subir",
+      "working": "Subiendo {percent} %",
+      "library": "Elegir de la biblioteca",
+      "remove": "Quitar",
+      "hint": "JPEG, PNG, WebP, AVIF o GIF, hasta 10 MB. Cualquiera que vea esta página puede ver la imagen.",
+      "pickTitle": "Elige una imagen"
     }
   }
 }

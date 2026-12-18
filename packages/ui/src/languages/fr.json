@@ -1,19 +1,5 @@
 {
-  "studio": {
-    "media": {
-      "title": "Médiathèque",
-      "subtitle": "Tous vos contenus importés. Vous pouvez les ajouter à n'importe quel cours depuis l'outil de création de cours : les fichiers vidéo et audio deviennent des éléments, les autres fichiers deviennent des pièces jointes.",
-      "emptyTitle": "Aucun contenu importé pour le moment",
-      "emptyFiltered": "Aucun contenu de type « {kind} » importé",
-      "emptyAll": "Importez une vidéo ici, ou directement dans une leçon via l'outil de création de cours ; dans les deux cas, elle sera ajoutée à cette médiathèque.",
-      "emptyFilteredHint": "Essayez un autre filtre.",
-      "filterAll": "Tout",
-      "filterVideo": "Vidéo",
-      "filterImages": "Images",
-      "filterFiles": "Fichiers",
-      "floatingLoaderTitle": "Envoi de {files} fichiers"
-    }
-  },
+  "studio": {},
   "shell": {
     "search": "Rechercher",
     "searchPlaceholder": "Rechercher…",
@@ -4043,6 +4029,157 @@
       "title": "Console Datarango",
       "template": "{page} · Console Datarango",
       "description": "Tableau de bord de l'organisation — membres, attributions, progression, facturation."
+    }
+  },
+  "floatingLoader": {
+    "title": "{files, plural, one {Envoi de # fichier} other {Envoi de # fichiers}}",
+    "finished": "{files, plural, one {# envoi terminé} other {# envois terminés}}",
+    "finishedWithFailures": "{done} terminé(s), {failed} en échec",
+    "region": "Envois",
+    "collapse": "Masquer les détails",
+    "expand": "Afficher les détails",
+    "cancelAll": "Annuler tous les envois",
+    "close": "Fermer",
+    "overall": "Progression globale",
+    "failed": "Échec de l’envoi",
+    "processing": "Traitement…",
+    "uploaded": "Envoyé",
+    "remaining": "encore {time}",
+    "starting": "Démarrage…",
+    "retry": "Réessayer {name}",
+    "cancel": "Annuler {name}"
+  },
+  "media": {
+    "rejection": {
+      "unknownType": "Votre navigateur n’a pas reconnu le type de ce fichier, il ne peut donc pas être envoyé.",
+      "notAccepted": "Les fichiers {type} ne peuvent pas être envoyés ici.",
+      "empty": "Ce fichier est vide.",
+      "tooLarge": "Les fichiers {format} peuvent faire jusqu’à {max} ; celui-ci fait {size}."
+    },
+    "uploadError": {
+      "noUrl": "Cet envoi n’a pas de destination.",
+      "expired": "Le lien d’envoi a expiré. Réessayez.",
+      "refused": "Le stockage a refusé le fichier (statut {status}).",
+      "network": "L’envoi a été interrompu. Vérifiez votre connexion et réessayez.",
+      "start": "Impossible de démarrer l’envoi.",
+      "send": "Impossible d’envoyer le fichier.",
+      "confirm": "Impossible de confirmer l’envoi."
+    },
+    "toasts": {
+      "deleted": "Supprimé de votre médiathèque",
+      "saved": "Enregistré"
+    },
+    "status": {
+      "pending": "Non envoyé",
+      "uploaded": "Envoyé",
+      "processing": "En traitement",
+      "ready": "Prêt",
+      "failed": "Échec"
+    },
+    "preview": {
+      "failed": "Ce fichier n’a pas pu être traité",
+      "processing": "Traitement de la vidéo…",
+      "waiting": "En attente de l’envoi…",
+      "moment": "Cela peut prendre quelques minutes.",
+      "noPlayback": "Cette vidéo ne peut pas être lue.",
+      "linkFailed": "Impossible d’ouvrir ce fichier.",
+      "preparing": "Préparation d’un lien sécurisé…",
+      "open": "Ouvrir le fichier",
+      "download": "Télécharger"
+    },
+    "folders": {
+      "placeholder": "Aucun dossier"
+    },
+    "upload": {
+      "button": "Envoyer",
+      "title": "Envoyer dans votre médiathèque",
+      "description": "Les envois continuent en arrière-plan, vous pouvez donc continuer à travailler. Les vidéos et l’audio sont lisibles quelques minutes après la fin de l’envoi.",
+      "choose": "Choisissez des fichiers ou déposez-les ici",
+      "chooseHint": "Vidéo, audio, images, PDF et documents",
+      "nameFor": "Nom pour {file}",
+      "remove": "Retirer {file}",
+      "folder": "Dossier",
+      "cancel": "Annuler",
+      "send": "{count, plural, =0 {Envoyer} one {Envoyer # fichier} other {Envoyer # fichiers}}"
+    },
+    "library": {
+      "title": "Médiathèque",
+      "subtitle": "Vos vidéos, images et fichiers, prêts pour vos cours.",
+      "downloadFailed": "Impossible de télécharger ce fichier.",
+      "columns": {
+        "name": "Nom",
+        "folder": "Dossier",
+        "size": "Taille",
+        "duration": "Durée",
+        "uploaded": "Envoyé le",
+        "status": "Statut"
+      },
+      "actions": {
+        "view": "Voir",
+        "edit": "Renommer ou déplacer",
+        "download": "Télécharger",
+        "delete": "Supprimer"
+      },
+      "kinds": {
+        "all": "Tout",
+        "video": "Vidéo et audio",
+        "image": "Images",
+        "file": "Fichiers"
+      },
+      "folderFilter": "Dossier",
+      "allFolders": "Tous les dossiers",
+      "noFolder": "Hors dossier",
+      "folderOption": "{name} ({count})",
+      "search": "Rechercher par nom",
+      "emptyFiltered": "Aucun résultat",
+      "emptyFilteredHint": "Essayez un autre nom, type ou dossier.",
+      "emptyTitle": "Votre médiathèque est vide",
+      "emptyHint": "Envoyez des vidéos, images et fichiers pour les utiliser dans vos cours."
+    },
+    "edit": {
+      "title": "Renommer ou déplacer",
+      "description": "Fichier d’origine : {file}",
+      "name": "Nom",
+      "folder": "Dossier",
+      "cancel": "Annuler",
+      "save": "Enregistrer"
+    },
+    "delete": {
+      "title": "Supprimer {name} ?",
+      "description": "Le fichier sera supprimé définitivement.",
+      "publicWarning": "Cette image sert de couverture, de photo ou de logo. La supprimer la retire aussi de là.",
+      "attachedWarning": "Ce fichier est joint à une leçon. Le supprimer le retire aussi de la leçon.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "limits": {
+      "title": "Ce que vous pouvez envoyer, et les tailles maximales",
+      "video": "Vidéo",
+      "audio": "Audio",
+      "images": "Images",
+      "files": "Fichiers"
+    },
+    "picker": {
+      "use": "Utiliser",
+      "description": "Choisissez dans votre médiathèque. Seuls les fichiers entièrement traités sont affichés.",
+      "search": "Rechercher par nom",
+      "folder": "Dossier",
+      "allFolders": "Tous les dossiers",
+      "items": "Éléments de la médiathèque",
+      "loading": "Chargement de votre médiathèque…",
+      "noMatch": "Aucun résultat pour ce nom.",
+      "empty": "Rien n’est encore prêt ici.",
+      "cancel": "Annuler",
+      "adding": "Ajout…",
+      "useMany": "{label} {count} éléments"
+    },
+    "image": {
+      "upload": "Envoyer",
+      "working": "Envoi {percent} %",
+      "library": "Choisir dans la médiathèque",
+      "remove": "Retirer",
+      "hint": "JPEG, PNG, WebP, AVIF ou GIF, jusqu’à 10 Mo. Toute personne qui voit cette page peut voir l’image.",
+      "pickTitle": "Choisir une image"
     }
   }
 }

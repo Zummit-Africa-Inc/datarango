@@ -1,19 +1,5 @@
 {
-  "studio": {
-    "media": {
-      "title": "Maktaba ya midia",
-      "subtitle": "Kila kitu ulichopakia. Kiweke kwenye kozi yoyote kupitia zana ya kuunda kozi: video na sauti huwa vipengele, na faili huwa viambatisho.",
-      "emptyTitle": "Hakuna kilichopakiwa bado",
-      "emptyFiltered": "Hakuna {kind} zilizopakiwa",
-      "emptyAll": "Pakia video hapa, au moja kwa moja kwenye somo kupitia zana ya kuunda kozi — kwa vyovyote vile, itahifadhiwa katika maktaba hii.",
-      "emptyFilteredHint": "Jaribu kichujio kingine.",
-      "filterAll": "Zote",
-      "filterVideo": "Video",
-      "filterImages": "Picha",
-      "filterFiles": "Faili",
-      "floatingLoaderTitle": "Inapakia faili {files}"
-    }
-  },
+  "studio": {},
   "shell": {
     "search": "Tafuta",
     "searchPlaceholder": "Tafuta…",
@@ -4043,6 +4029,157 @@
       "title": "Konsoli ya Datarango",
       "template": "{page} · Konsoli ya Datarango",
       "description": "Dashibodi ya shirika — wanachama, ugawaji, maendeleo, malipo."
+    }
+  },
+  "floatingLoader": {
+    "title": "{files, plural, one {Inapakia faili #} other {Inapakia faili #}}",
+    "finished": "{files, plural, one {Upakiaji # umekamilika} other {Upakiaji # umekamilika}}",
+    "finishedWithFailures": "{done} zimekamilika, {failed} zimeshindwa",
+    "region": "Upakiaji",
+    "collapse": "Ficha maelezo",
+    "expand": "Onyesha maelezo",
+    "cancelAll": "Ghairi upakiaji wote",
+    "close": "Funga",
+    "overall": "Maendeleo ya jumla",
+    "failed": "Upakiaji umeshindwa",
+    "processing": "Inachakatwa…",
+    "uploaded": "Imepakiwa",
+    "remaining": "zimebaki {time}",
+    "starting": "Inaanza…",
+    "retry": "Jaribu tena {name}",
+    "cancel": "Ghairi {name}"
+  },
+  "media": {
+    "rejection": {
+      "unknownType": "Kivinjari chako hakikutambua aina ya faili hii, kwa hiyo haiwezi kupakiwa.",
+      "notAccepted": "Faili za {type} haziwezi kupakiwa hapa.",
+      "empty": "Faili hii haina kitu.",
+      "tooLarge": "Faili za {format} zinaweza kuwa hadi {max}; hii ni {size}."
+    },
+    "uploadError": {
+      "noUrl": "Upakiaji huu hauna mahali pa kutuma faili.",
+      "expired": "Kiungo cha upakiaji kimeisha muda. Jaribu tena.",
+      "refused": "Hifadhi imekataa faili (hali {status}).",
+      "network": "Upakiaji ulikatizwa. Angalia muunganisho wako kisha ujaribu tena.",
+      "start": "Imeshindwa kuanza upakiaji.",
+      "send": "Imeshindwa kutuma faili.",
+      "confirm": "Imeshindwa kuthibitisha upakiaji."
+    },
+    "toasts": {
+      "deleted": "Imefutwa kwenye maktaba yako",
+      "saved": "Imehifadhiwa"
+    },
+    "status": {
+      "pending": "Haijapakiwa",
+      "uploaded": "Imepakiwa",
+      "processing": "Inachakatwa",
+      "ready": "Tayari",
+      "failed": "Imeshindwa"
+    },
+    "preview": {
+      "failed": "Faili hii haikuweza kuchakatwa",
+      "processing": "Video inachakatwa…",
+      "waiting": "Inasubiri upakiaji…",
+      "moment": "Huenda ikachukua dakika chache.",
+      "noPlayback": "Video hii haiwezi kuchezwa.",
+      "linkFailed": "Imeshindwa kufungua faili hii.",
+      "preparing": "Inaandaa kiungo salama…",
+      "open": "Fungua faili",
+      "download": "Pakua"
+    },
+    "folders": {
+      "placeholder": "Hakuna folda"
+    },
+    "upload": {
+      "button": "Pakia",
+      "title": "Pakia kwenye maktaba yako",
+      "description": "Upakiaji unaendelea chinichini, kwa hiyo unaweza kuendelea kufanya kazi. Video na sauti huchezeka dakika chache baada ya kukamilika.",
+      "choose": "Chagua faili au ziweke hapa",
+      "chooseHint": "Video, sauti, picha, PDF na nyaraka",
+      "nameFor": "Jina la {file}",
+      "remove": "Ondoa {file}",
+      "folder": "Folda",
+      "cancel": "Ghairi",
+      "send": "{count, plural, =0 {Pakia} one {Pakia faili #} other {Pakia faili #}}"
+    },
+    "library": {
+      "title": "Maktaba ya media",
+      "subtitle": "Video, picha na faili zako, tayari kutumika kwenye kozi.",
+      "downloadFailed": "Imeshindwa kupakua faili hii.",
+      "columns": {
+        "name": "Jina",
+        "folder": "Folda",
+        "size": "Ukubwa",
+        "duration": "Urefu",
+        "uploaded": "Imepakiwa",
+        "status": "Hali"
+      },
+      "actions": {
+        "view": "Tazama",
+        "edit": "Badilisha jina au hamisha",
+        "download": "Pakua",
+        "delete": "Futa"
+      },
+      "kinds": {
+        "all": "Zote",
+        "video": "Video na sauti",
+        "image": "Picha",
+        "file": "Faili"
+      },
+      "folderFilter": "Folda",
+      "allFolders": "Folda zote",
+      "noFolder": "Haiko kwenye folda",
+      "folderOption": "{name} ({count})",
+      "search": "Tafuta kwa jina",
+      "emptyFiltered": "Hakuna kinacholingana",
+      "emptyFilteredHint": "Jaribu jina, aina au folda nyingine.",
+      "emptyTitle": "Maktaba yako haina kitu",
+      "emptyHint": "Pakia video, picha na faili ili uzitumie kwenye kozi zako."
+    },
+    "edit": {
+      "title": "Badilisha jina au hamisha",
+      "description": "Faili asili: {file}",
+      "name": "Jina",
+      "folder": "Folda",
+      "cancel": "Ghairi",
+      "save": "Hifadhi"
+    },
+    "delete": {
+      "title": "Futa {name}?",
+      "description": "Faili itaondolewa kabisa.",
+      "publicWarning": "Picha hii inatumika kama jalada, picha ya wasifu au nembo. Ukiifuta itaondoka huko pia.",
+      "attachedWarning": "Faili hii imeambatishwa kwenye somo. Ukiifuta itaondoka kwenye somo pia.",
+      "cancel": "Ghairi",
+      "confirm": "Futa"
+    },
+    "limits": {
+      "title": "Unachoweza kupakia, na vikomo vya ukubwa",
+      "video": "Video",
+      "audio": "Sauti",
+      "images": "Picha",
+      "files": "Faili"
+    },
+    "picker": {
+      "use": "Tumia",
+      "description": "Chagua kutoka maktaba yako. Faili zilizokamilika kuchakatwa pekee ndizo zinaonyeshwa.",
+      "search": "Tafuta kwa jina",
+      "folder": "Folda",
+      "allFolders": "Folda zote",
+      "items": "Vitu vya maktaba",
+      "loading": "Inapakia maktaba yako…",
+      "noMatch": "Hakuna kinacholingana na jina hilo.",
+      "empty": "Bado hakuna kilicho tayari hapa.",
+      "cancel": "Ghairi",
+      "adding": "Inaongeza…",
+      "useMany": "{label} vitu {count}"
+    },
+    "image": {
+      "upload": "Pakia",
+      "working": "Inapakia {percent}%",
+      "library": "Chagua kutoka maktaba",
+      "remove": "Ondoa",
+      "hint": "JPEG, PNG, WebP, AVIF au GIF, hadi MB 10. Yeyote anayeona ukurasa huu anaweza kuona picha.",
+      "pickTitle": "Chagua picha"
     }
   }
 }

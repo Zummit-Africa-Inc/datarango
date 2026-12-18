@@ -1,19 +1,5 @@
 {
-  "studio": {
-    "media": {
-      "title": "Biblioteca de multimédia",
-      "subtitle": "Tudo o que carregou. Adicione a qualquer curso a partir do construtor de cursos: o vídeo e o áudio tornam-se itens, os ficheiros tornam-se anexos.",
-      "emptyTitle": "Ainda não carregou nada",
-      "emptyFiltered": "Sem carregamentos de {kind}",
-      "emptyAll": "Carregue um vídeo aqui, ou diretamente numa lição a partir do construtor de cursos — em qualquer dos casos, o ficheiro ficará disponível nesta biblioteca.",
-      "emptyFilteredHint": "Experimente um filtro diferente.",
-      "filterAll": "Todos",
-      "filterVideo": "Vídeo",
-      "filterImages": "Imagens",
-      "filterFiles": "Ficheiros",
-      "floatingLoaderTitle": "Enviando {files} arquivos"
-    }
-  },
+  "studio": {},
   "shell": {
     "search": "Pesquisar",
     "searchPlaceholder": "Pesquisar…",
@@ -4043,6 +4029,157 @@
       "title": "Consola Datarango",
       "template": "{page} · Consola Datarango",
       "description": "Painel da organização — membros, atribuições, progresso, faturação."
+    }
+  },
+  "floatingLoader": {
+    "title": "{files, plural, one {Enviando # arquivo} other {Enviando # arquivos}}",
+    "finished": "{files, plural, one {# envio concluído} other {# envios concluídos}}",
+    "finishedWithFailures": "{done} concluídos, {failed} com falha",
+    "region": "Envios",
+    "collapse": "Ocultar detalhes",
+    "expand": "Mostrar detalhes",
+    "cancelAll": "Cancelar todos os envios",
+    "close": "Fechar",
+    "overall": "Progresso geral",
+    "failed": "Falha no envio",
+    "processing": "Processando…",
+    "uploaded": "Enviado",
+    "remaining": "faltam {time}",
+    "starting": "Iniciando…",
+    "retry": "Tentar {name} de novo",
+    "cancel": "Cancelar {name}"
+  },
+  "media": {
+    "rejection": {
+      "unknownType": "Seu navegador não reconheceu o tipo deste arquivo, então ele não pode ser enviado.",
+      "notAccepted": "Arquivos {type} não podem ser enviados aqui.",
+      "empty": "Este arquivo está vazio.",
+      "tooLarge": "Arquivos {format} podem ter até {max}; este tem {size}."
+    },
+    "uploadError": {
+      "noUrl": "Este envio não tem destino.",
+      "expired": "O link de envio expirou. Tente de novo.",
+      "refused": "O armazenamento recusou o arquivo (status {status}).",
+      "network": "O envio foi interrompido. Verifique sua conexão e tente de novo.",
+      "start": "Não foi possível iniciar o envio.",
+      "send": "Não foi possível enviar o arquivo.",
+      "confirm": "Não foi possível confirmar o envio."
+    },
+    "toasts": {
+      "deleted": "Excluído da sua biblioteca",
+      "saved": "Salvo"
+    },
+    "status": {
+      "pending": "Não enviado",
+      "uploaded": "Enviado",
+      "processing": "Processando",
+      "ready": "Pronto",
+      "failed": "Falhou"
+    },
+    "preview": {
+      "failed": "Não foi possível processar este arquivo",
+      "processing": "Processando o vídeo…",
+      "waiting": "Aguardando o envio…",
+      "moment": "Isso pode levar alguns minutos.",
+      "noPlayback": "Este vídeo não pode ser reproduzido.",
+      "linkFailed": "Não foi possível abrir este arquivo.",
+      "preparing": "Preparando um link seguro…",
+      "open": "Abrir arquivo",
+      "download": "Baixar"
+    },
+    "folders": {
+      "placeholder": "Sem pasta"
+    },
+    "upload": {
+      "button": "Enviar",
+      "title": "Enviar para sua biblioteca",
+      "description": "Os envios continuam em segundo plano, então você pode continuar trabalhando. Vídeo e áudio ficam disponíveis alguns minutos depois de terminar.",
+      "choose": "Escolha arquivos ou solte-os aqui",
+      "chooseHint": "Vídeo, áudio, imagens, PDFs e documentos",
+      "nameFor": "Nome para {file}",
+      "remove": "Remover {file}",
+      "folder": "Pasta",
+      "cancel": "Cancelar",
+      "send": "{count, plural, =0 {Enviar} one {Enviar # arquivo} other {Enviar # arquivos}}"
+    },
+    "library": {
+      "title": "Biblioteca de mídia",
+      "subtitle": "Seus vídeos, imagens e arquivos, prontos para usar nos cursos.",
+      "downloadFailed": "Não foi possível baixar este arquivo.",
+      "columns": {
+        "name": "Nome",
+        "folder": "Pasta",
+        "size": "Tamanho",
+        "duration": "Duração",
+        "uploaded": "Enviado",
+        "status": "Status"
+      },
+      "actions": {
+        "view": "Ver",
+        "edit": "Renomear ou mover",
+        "download": "Baixar",
+        "delete": "Excluir"
+      },
+      "kinds": {
+        "all": "Tudo",
+        "video": "Vídeo e áudio",
+        "image": "Imagens",
+        "file": "Arquivos"
+      },
+      "folderFilter": "Pasta",
+      "allFolders": "Todas as pastas",
+      "noFolder": "Fora de pastas",
+      "folderOption": "{name} ({count})",
+      "search": "Buscar por nome",
+      "emptyFiltered": "Nada encontrado",
+      "emptyFilteredHint": "Tente outro nome, tipo ou pasta.",
+      "emptyTitle": "Sua biblioteca está vazia",
+      "emptyHint": "Envie vídeos, imagens e arquivos para usá-los nos seus cursos."
+    },
+    "edit": {
+      "title": "Renomear ou mover",
+      "description": "Arquivo original: {file}",
+      "name": "Nome",
+      "folder": "Pasta",
+      "cancel": "Cancelar",
+      "save": "Salvar"
+    },
+    "delete": {
+      "title": "Excluir {name}?",
+      "description": "O arquivo será removido para sempre.",
+      "publicWarning": "Esta imagem é usada como capa, foto ou logo. Excluí-la também a remove de lá.",
+      "attachedWarning": "Este arquivo está anexado a uma aula. Excluí-lo também o remove da aula.",
+      "cancel": "Cancelar",
+      "confirm": "Excluir"
+    },
+    "limits": {
+      "title": "O que você pode enviar e os limites de tamanho",
+      "video": "Vídeo",
+      "audio": "Áudio",
+      "images": "Imagens",
+      "files": "Arquivos"
+    },
+    "picker": {
+      "use": "Usar",
+      "description": "Escolha na sua biblioteca. Só aparecem arquivos já processados.",
+      "search": "Buscar por nome",
+      "folder": "Pasta",
+      "allFolders": "Todas as pastas",
+      "items": "Itens da biblioteca",
+      "loading": "Carregando sua biblioteca…",
+      "noMatch": "Nada corresponde a esse nome.",
+      "empty": "Nada pronto aqui ainda.",
+      "cancel": "Cancelar",
+      "adding": "Adicionando…",
+      "useMany": "{label} {count} itens"
+    },
+    "image": {
+      "upload": "Enviar",
+      "working": "Enviando {percent}%",
+      "library": "Escolher da biblioteca",
+      "remove": "Remover",
+      "hint": "JPEG, PNG, WebP, AVIF ou GIF, até 10 MB. Quem vê esta página pode ver a imagem.",
+      "pickTitle": "Escolha uma imagem"
     }
   }
 }

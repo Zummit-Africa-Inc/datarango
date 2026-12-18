@@ -1,18 +1,5 @@
 {
   "studio": {
-    "media": {
-      "title": "Medienbibliothek",
-      "subtitle": "Alles, was du hochgeladen hast. Füge es über den Kurs-Builder jedem beliebigen Kurs hinzu: Video und Audio werden zu Lernelementen, Dateien werden zu Anhängen.",
-      "emptyTitle": "Noch nichts hochgeladen",
-      "emptyFiltered": "Keine {kind}-Uploads",
-      "emptyAll": "Lade hier ein Video hoch oder direkt in eine Lektion über den Kurs-Builder – so oder so landet es in dieser Bibliothek.",
-      "emptyFilteredHint": "Versuche einen anderen Filter.",
-      "filterAll": "Alle",
-      "filterVideo": "Video",
-      "filterImages": "Bilder",
-      "filterFiles": "Dateien",
-      "floatingLoaderTitle": "{files} Dateien werden hochgeladen"
-    },
     "competitions": {
       "title": "Wettbewerbe",
       "subtitle": "Deine eigenen Wettbewerbe, offen für alle auf Datarango.",
@@ -4557,5 +4544,156 @@
     "issued": "Ausgestellt am {date}",
     "id": "ID {serial}",
     "qr": "QR-Code: scannen, um dieses Zertifikat zu prüfen"
+  },
+  "floatingLoader": {
+    "title": "{files, plural, one {# Datei wird hochgeladen} other {# Dateien werden hochgeladen}}",
+    "finished": "{files, plural, one {# Upload abgeschlossen} other {# Uploads abgeschlossen}}",
+    "finishedWithFailures": "{done} fertig, {failed} fehlgeschlagen",
+    "region": "Uploads",
+    "collapse": "Details ausblenden",
+    "expand": "Details anzeigen",
+    "cancelAll": "Alle Uploads abbrechen",
+    "close": "Schließen",
+    "overall": "Gesamtfortschritt",
+    "failed": "Upload fehlgeschlagen",
+    "processing": "Wird verarbeitet…",
+    "uploaded": "Hochgeladen",
+    "remaining": "noch {time}",
+    "starting": "Wird gestartet…",
+    "retry": "{name} erneut versuchen",
+    "cancel": "{name} abbrechen"
+  },
+  "media": {
+    "rejection": {
+      "unknownType": "Dein Browser konnte den Dateityp nicht erkennen, daher kann die Datei nicht hochgeladen werden.",
+      "notAccepted": "{type}-Dateien können hier nicht hochgeladen werden.",
+      "empty": "Diese Datei ist leer.",
+      "tooLarge": "{format}-Dateien dürfen bis zu {max} groß sein; diese hat {size}."
+    },
+    "uploadError": {
+      "noUrl": "Für diesen Upload gibt es kein Ziel.",
+      "expired": "Der Upload-Link ist abgelaufen. Versuch es noch einmal.",
+      "refused": "Der Speicher hat die Datei abgelehnt (Status {status}).",
+      "network": "Der Upload wurde unterbrochen. Prüfe deine Verbindung und versuch es noch einmal.",
+      "start": "Der Upload konnte nicht gestartet werden.",
+      "send": "Die Datei konnte nicht gesendet werden.",
+      "confirm": "Der Upload konnte nicht bestätigt werden."
+    },
+    "toasts": {
+      "deleted": "Aus deiner Mediathek gelöscht",
+      "saved": "Gespeichert"
+    },
+    "status": {
+      "pending": "Nicht hochgeladen",
+      "uploaded": "Hochgeladen",
+      "processing": "In Verarbeitung",
+      "ready": "Bereit",
+      "failed": "Fehlgeschlagen"
+    },
+    "preview": {
+      "failed": "Diese Datei konnte nicht verarbeitet werden",
+      "processing": "Das Video wird verarbeitet…",
+      "waiting": "Warten auf den Upload…",
+      "moment": "Das kann ein paar Minuten dauern.",
+      "noPlayback": "Dieses Video kann nicht abgespielt werden.",
+      "linkFailed": "Diese Datei konnte nicht geöffnet werden.",
+      "preparing": "Sicherer Link wird vorbereitet…",
+      "open": "Datei öffnen",
+      "download": "Herunterladen"
+    },
+    "folders": {
+      "placeholder": "Kein Ordner"
+    },
+    "upload": {
+      "button": "Hochladen",
+      "title": "In deine Mediathek hochladen",
+      "description": "Uploads laufen im Hintergrund weiter, du kannst also weiterarbeiten. Video und Audio sind wenige Minuten nach dem Upload abspielbar.",
+      "choose": "Dateien auswählen oder hier ablegen",
+      "chooseHint": "Video, Audio, Bilder, PDFs und Dokumente",
+      "nameFor": "Name für {file}",
+      "remove": "{file} entfernen",
+      "folder": "Ordner",
+      "cancel": "Abbrechen",
+      "send": "{count, plural, =0 {Hochladen} one {# Datei hochladen} other {# Dateien hochladen}}"
+    },
+    "library": {
+      "title": "Mediathek",
+      "subtitle": "Deine Videos, Bilder und Dateien, bereit für deine Kurse.",
+      "downloadFailed": "Diese Datei konnte nicht heruntergeladen werden.",
+      "columns": {
+        "name": "Name",
+        "folder": "Ordner",
+        "size": "Größe",
+        "duration": "Länge",
+        "uploaded": "Hochgeladen",
+        "status": "Status"
+      },
+      "actions": {
+        "view": "Ansehen",
+        "edit": "Umbenennen oder verschieben",
+        "download": "Herunterladen",
+        "delete": "Löschen"
+      },
+      "kinds": {
+        "all": "Alle",
+        "video": "Video und Audio",
+        "image": "Bilder",
+        "file": "Dateien"
+      },
+      "folderFilter": "Ordner",
+      "allFolders": "Alle Ordner",
+      "noFolder": "In keinem Ordner",
+      "folderOption": "{name} ({count})",
+      "search": "Nach Name suchen",
+      "emptyFiltered": "Keine Treffer",
+      "emptyFilteredHint": "Versuch einen anderen Namen, Typ oder Ordner.",
+      "emptyTitle": "Deine Mediathek ist leer",
+      "emptyHint": "Lade Videos, Bilder und Dateien hoch, um sie in deinen Kursen zu verwenden."
+    },
+    "edit": {
+      "title": "Umbenennen oder verschieben",
+      "description": "Originaldatei: {file}",
+      "name": "Name",
+      "folder": "Ordner",
+      "cancel": "Abbrechen",
+      "save": "Speichern"
+    },
+    "delete": {
+      "title": "{name} löschen?",
+      "description": "Die Datei wird endgültig entfernt.",
+      "publicWarning": "Dieses Bild wird als Titelbild, Foto oder Logo verwendet. Beim Löschen verschwindet es auch dort.",
+      "attachedWarning": "Diese Datei ist an eine Lektion angehängt. Beim Löschen verschwindet sie auch aus der Lektion.",
+      "cancel": "Abbrechen",
+      "confirm": "Löschen"
+    },
+    "limits": {
+      "title": "Was du hochladen kannst, und Größenlimits",
+      "video": "Video",
+      "audio": "Audio",
+      "images": "Bilder",
+      "files": "Dateien"
+    },
+    "picker": {
+      "use": "Verwenden",
+      "description": "Wähle aus deiner Mediathek. Es werden nur fertig verarbeitete Dateien angezeigt.",
+      "search": "Nach Name suchen",
+      "folder": "Ordner",
+      "allFolders": "Alle Ordner",
+      "items": "Mediathek-Einträge",
+      "loading": "Deine Mediathek wird geladen…",
+      "noMatch": "Kein Treffer für diesen Namen.",
+      "empty": "Hier ist noch nichts bereit.",
+      "cancel": "Abbrechen",
+      "adding": "Wird hinzugefügt…",
+      "useMany": "{count} Einträge: {label}"
+    },
+    "image": {
+      "upload": "Hochladen",
+      "working": "Wird hochgeladen {percent} %",
+      "library": "Aus Mediathek wählen",
+      "remove": "Entfernen",
+      "hint": "JPEG, PNG, WebP, AVIF oder GIF, bis 10 MB. Alle, die diese Seite sehen, sehen auch das Bild.",
+      "pickTitle": "Bild auswählen"
+    }
   }
 }

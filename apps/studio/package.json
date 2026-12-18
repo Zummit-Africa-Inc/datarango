@@ -13,6 +13,7 @@
     "@datarango/api": "workspace:*",
     "@datarango/auth": "workspace:*",
     "@datarango/forum": "workspace:*",
+    "@datarango/media": "workspace:*",
     "@datarango/notebook": "workspace:*",
     "@datarango/realtime": "workspace:*",
     "@datarango/ui": "workspace:*",

@@ -6,10 +6,15 @@ import { FileText, Library, Link2, Paperclip, Trash2, Upload } from "lucide-reac
 import { uuidv7 } from "@datarango/api";
 import { Button, Input } from "@datarango/ui";
 
-import { MediaLibraryPicker } from "@/components/media-library-picker";
 import { UploadProgress } from "@/components/upload-progress";
 import type { LessonAttachment } from "@/hooks/catalog";
-import { MEDIA_ACCEPT, MEDIA_TYPES, formatBytes, useMediaUpload } from "@/hooks/media";
+import {
+  MEDIA_ACCEPT,
+  MEDIA_TYPES,
+  MediaLibraryPicker,
+  formatBytes,
+  useMediaUpload,
+} from "@datarango/media";
 
 /** "PDF up to 50 MB, CSV up to 200 MB, …" from the same table the server enforces. */
 const FILE_CAPS = MEDIA_TYPES.filter((t) => t.kind === "file")
