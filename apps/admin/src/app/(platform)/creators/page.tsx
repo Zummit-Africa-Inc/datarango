@@ -1,26 +1,15 @@
 "use client";
 
 import { PenTool } from "lucide-react";
-import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
-import {
-  Badge,
-  PageLayout,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@datarango/ui";
+import { Badge, DataTable, PageLayout, Skeleton, createColumns, type Column } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
 import {
   Notice,
-  Pager,
   SearchBox,
   formatDate,
   formatRelative,
@@ -71,9 +60,12 @@ const Directory = () => {
     pageSize: PAGE_SIZE,
     enabled: canSeeAccounts && items.length > 0,
   });
-  const accounts = new Map(accountData?.items.map((u) => [u.userId, u]));
+  const accounts = useMemo(
+    () => new Map(accountData?.items.map((u) => [u.userId, u])),
+    [accountData],
+  );
   const total = data?.total ?? 0;
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const columns = useCreatorColumns(canSeeAccounts, accounts);
 
   return (
     <div className="space-y-4">
@@ -108,109 +100,120 @@ const Directory = () => {
           }
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-56">Creator</TableHead>
-                <TableHead>Courses</TableHead>
-                <TableHead className="text-right">Enrollments</TableHead>
-                {canSeeAccounts && <TableHead>Account</TableHead>}
-                <TableHead>Creating since</TableHead>
-                <TableHead>Last active</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((creator) => (
-                <CreatorRow
-                  key={creator.creatorId}
-                  creator={creator}
-                  account={canSeeAccounts ? (accounts.get(creator.creatorId) ?? null) : undefined}
-                />
-              ))}
-            </TableBody>
-          </Table>
-        </div>
-      )}
-
-      {total > PAGE_SIZE && (
-        <Pager page={page} pages={pages} total={total} onPage={setPage} noun="creator" />
+        <DataTable
+          columns={columns}
+          data={items}
+          total={total}
+          page={page}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+          showPageSizeChange={false}
+        />
       )}
     </div>
   );
 };
 
-const CreatorRow = ({
-  creator,
-  account,
-}: {
-  creator: PlatformCreator;
-  /** Undefined when the viewer can't see accounts; null while loading or if it's gone. */
-  account: PlatformUser | null | undefined;
-}) => {
-  const name = creator.displayName || account?.displayName || "Unnamed creator";
-  return (
-    <TableRow>
-      <TableCell>
-        {account !== undefined ? (
-          <Link href={`/users/${creator.creatorId}`} className="block min-w-0 hover:underline">
-            <span className="text-ink block truncate font-medium">{name}</span>
-            <span className="text-muted-foreground block truncate text-xs">
-              {account?.email ?? creator.headline ?? ""}
-            </span>
-          </Link>
-        ) : (
-          <div className="min-w-0">
-            <span className="text-ink block truncate font-medium">{name}</span>
-            {creator.headline && (
-              <span className="text-muted-foreground block truncate text-xs">
-                {creator.headline}
+const useCreatorColumns = (canSeeAccounts: boolean, accounts: Map<string, PlatformUser>) => {
+  const router = useRouter();
+  return useMemo(
+    () =>
+      createColumns<PlatformCreator>({
+        columns: [
+          {
+            id: "creator",
+            header: "Creator",
+            cell: ({ row: { original: creator } }) => {
+              const account = accounts.get(creator.creatorId);
+              const name = creator.displayName || account?.displayName || "Unnamed creator";
+              const detail = canSeeAccounts
+                ? (account?.email ?? creator.headline)
+                : creator.headline;
+              return (
+                <div className="min-w-56">
+                  <span className="text-ink block truncate font-medium">{name}</span>
+                  {detail && (
+                    <span className="text-muted-foreground block truncate text-xs">{detail}</span>
+                  )}
+                </div>
+              );
+            },
+          },
+          {
+            id: "courses",
+            header: "Courses",
+            cell: ({ row: { original: creator } }) =>
+              creator.courses === 0 ? (
+                <span className="text-muted-foreground text-xs">Profile only</span>
+              ) : (
+                <div className="flex flex-wrap gap-1 text-xs">
+                  <Badge tone="success" appearance="soft">
+                    {creator.published} published
+                  </Badge>
+                  {creator.inReview > 0 && (
+                    <Badge tone="warning" appearance="soft">
+                      {creator.inReview} in review
+                    </Badge>
+                  )}
+                  {creator.drafts > 0 && (
+                    <Badge tone="neutral" appearance="soft">
+                      {creator.drafts} draft{creator.drafts === 1 ? "" : "s"}
+                    </Badge>
+                  )}
+                </div>
+              ),
+          },
+          {
+            id: "enrollments",
+            header: () => <span className="block text-right">Enrollments</span>,
+            cell: ({ row: { original: creator } }) => (
+              <span className="block text-right text-sm tabular-nums">
+                {creator.enrolments.toLocaleString()}
               </span>
-            )}
-          </div>
-        )}
-      </TableCell>
-      <TableCell className="text-xs whitespace-nowrap">
-        {creator.courses === 0 ? (
-          <span className="text-muted-foreground">Profile only</span>
-        ) : (
-          <div className="flex flex-wrap gap-1">
-            <Badge tone="success" appearance="soft">
-              {creator.published} published
-            </Badge>
-            {creator.inReview > 0 && (
-              <Badge tone="warning" appearance="soft">
-                {creator.inReview} in review
-              </Badge>
-            )}
-            {creator.drafts > 0 && (
-              <Badge tone="neutral" appearance="soft">
-                {creator.drafts} draft{creator.drafts === 1 ? "" : "s"}
-              </Badge>
-            )}
-          </div>
-        )}
-      </TableCell>
-      <TableCell className="text-right text-sm tabular-nums">
-        {creator.enrolments.toLocaleString()}
-      </TableCell>
-      {account !== undefined && (
-        <TableCell>
-          {account === null ? (
-            <span className="text-muted-foreground text-xs">—</span>
-          ) : account.deactivatedAt ? (
-            <Badge tone="danger">Suspended</Badge>
-          ) : (
-            <Badge tone="success">Active</Badge>
-          )}
-        </TableCell>
-      )}
-      <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-        {creator.since ? formatDate(creator.since) : "—"}
-      </TableCell>
-      <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-        {formatRelative(creator.lastActiveAt)}
-      </TableCell>
-    </TableRow>
+            ),
+          },
+          ...(canSeeAccounts
+            ? [
+                {
+                  id: "account",
+                  header: "Account",
+                  cell: ({ row: { original: creator } }) => {
+                    const account = accounts.get(creator.creatorId);
+                    return !account ? (
+                      <span className="text-muted-foreground text-xs">—</span>
+                    ) : account.deactivatedAt ? (
+                      <Badge tone="danger">Suspended</Badge>
+                    ) : (
+                      <Badge tone="success">Active</Badge>
+                    );
+                  },
+                } satisfies Column<PlatformCreator>,
+              ]
+            : []),
+          {
+            id: "since",
+            header: "Creating since",
+            cell: ({ row: { original: creator } }) => (
+              <span className="text-muted-foreground text-xs">
+                {creator.since ? formatDate(creator.since) : "—"}
+              </span>
+            ),
+          },
+          {
+            id: "lastActive",
+            header: "Last active",
+            cell: ({ row: { original: creator } }) => (
+              <span className="text-muted-foreground text-xs">
+                {formatRelative(creator.lastActiveAt)}
+              </span>
+            ),
+          },
+        ] satisfies Column<PlatformCreator>[],
+        // Their account page needs users:accounts:view.
+        onRowClick: canSeeAccounts
+          ? (row) => router.push(`/users/${row.original.creatorId}`)
+          : undefined,
+      }),
+    [canSeeAccounts, accounts, router],
   );
 };

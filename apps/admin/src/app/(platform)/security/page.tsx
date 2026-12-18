@@ -17,14 +17,9 @@ import {
   PageLayout,
   Skeleton,
   Switch,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
 } from "@datarango/ui";
 
+import { ChangeHistory } from "@/components/change-history";
 import { Field } from "@/components/form";
 import { Notice, formatDate } from "@/components/people-ui";
 import {
@@ -286,28 +281,9 @@ const Settings = ({ view, canManage }: { view: SecurityView; canManage: boolean 
       {view.history.length > 0 && (
         <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
           <h2 className="text-ink px-4 pt-4 text-sm font-medium">History</h2>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>When</TableHead>
-                <TableHead>Change</TableHead>
-                <TableHead className="min-w-64">Reason</TableHead>
-                <TableHead>By</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {view.history.map((h) => (
-                <TableRow key={h.id}>
-                  <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                    {new Date(h.at).toLocaleString()}
-                  </TableCell>
-                  <TableCell className="text-sm">{h.summary}</TableCell>
-                  <TableCell className="text-sm">{h.reason}</TableCell>
-                  <TableCell className="text-muted-foreground text-xs">{h.actor ?? "—"}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <div className="p-4 pt-3">
+            <ChangeHistory entries={view.history.map((h) => ({ ...h, by: h.actor }))} />
+          </div>
         </section>
       )}
 

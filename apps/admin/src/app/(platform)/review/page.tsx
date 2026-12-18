@@ -2,20 +2,18 @@
 
 import { ClipboardList } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   PageLayout,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  type Column,
 } from "@datarango/ui";
 
 import { formatDate } from "@/components/people-ui";
@@ -25,6 +23,7 @@ const PAGE_SIZE = 25;
 
 export default function ReviewQueuePage() {
   const [page, setPage] = useState(1);
+  const router = useRouter();
 
   // Checked before rendering rather than letting the call 403. Learning
   // re-checks courses.review on every decision.
@@ -65,27 +64,11 @@ export default function ReviewQueuePage() {
           </p>
         </div>
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-64">Course</TableHead>
-                <TableHead>Creator</TableHead>
-                <TableHead className="text-right">Modules</TableHead>
-                <TableHead>Submitted</TableHead>
-                <TableHead>Waiting</TableHead>
-                <TableHead className="text-right">
-                  <span className="sr-only">Action</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((item) => (
-                <QueueRow key={item.courseId} item={item} linkCreator={canSeeUsers} />
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <QueueTable
+          items={items}
+          linkCreator={canSeeUsers}
+          onOpen={(id) => router.push(`/review/${id}`)}
+        />
       )}
 
       {/* No total is returned — the queue is a working list, not a corpus — so
@@ -117,45 +100,101 @@ export default function ReviewQueuePage() {
   );
 }
 
-const QueueRow = ({ item, linkCreator }: { item: ReviewQueueItem; linkCreator: boolean }) => {
-  const days = (Date.now() - new Date(item.submittedAt).getTime()) / 86_400_000;
+/** One page of the queue; paging is the page's own Previous / Next (there is no total). */
+const QueueTable = ({
+  items,
+  linkCreator,
+  onOpen,
+}: {
+  items: ReviewQueueItem[];
+  linkCreator: boolean;
+  onOpen: (courseId: string) => void;
+}) => {
+  const columns = useMemo(
+    () =>
+      createColumns<ReviewQueueItem>({
+        columns: [
+          {
+            id: "course",
+            header: "Course",
+            cell: ({ row: { original: item } }) => (
+              <div className="max-w-md min-w-64">
+                <span className="text-ink block truncate font-medium">{item.title}</span>
+                <span className="text-muted-foreground block truncate text-xs">
+                  {item.summary || "No summary."}
+                </span>
+              </div>
+            ),
+          },
+          {
+            id: "creator",
+            header: "Creator",
+            cell: ({ row: { original: item } }) =>
+              linkCreator ? (
+                <Link
+                  href={`/users/${item.creatorId}`}
+                  className="text-ink text-sm hover:underline"
+                >
+                  View creator
+                </Link>
+              ) : (
+                <span className="text-muted-foreground font-mono text-xs">
+                  {item.creatorId.slice(0, 8)}
+                </span>
+              ),
+          },
+          {
+            id: "modules",
+            header: () => <span className="block text-right">Modules</span>,
+            cell: ({ row: { original: item } }) => (
+              <span className="block text-right text-sm tabular-nums">{item.moduleCount}</span>
+            ),
+          },
+          {
+            id: "submitted",
+            header: "Submitted",
+            cell: ({ row: { original: item } }) => (
+              <span className="text-muted-foreground text-xs">{formatDate(item.submittedAt)}</span>
+            ),
+          },
+          {
+            id: "waiting",
+            header: "Waiting",
+            cell: ({ row: { original: item } }) => {
+              const days = (Date.now() - new Date(item.submittedAt).getTime()) / 86_400_000;
+              // A week in the queue is the thing a reviewer should notice first.
+              return (
+                <Badge tone={days >= 7 ? "warning" : "neutral"} appearance="soft">
+                  {waitingFor(item.submittedAt)}
+                </Badge>
+              );
+            },
+          },
+          {
+            id: "action",
+            header: () => <span className="sr-only">Action</span>,
+            enableSorting: false,
+            cell: ({ row: { original: item } }) => (
+              <div className="flex justify-end">
+                <Button size="sm" asChild>
+                  <Link href={`/review/${item.courseId}`}>Review</Link>
+                </Button>
+              </div>
+            ),
+          },
+        ] satisfies Column<ReviewQueueItem>[],
+        onRowClick: (row) => onOpen(row.original.courseId),
+      }),
+    [linkCreator, onOpen],
+  );
   return (
-    <TableRow>
-      <TableCell className="max-w-md">
-        <Link href={`/review/${item.courseId}`} className="block">
-          <span className="text-ink block truncate font-medium hover:underline">{item.title}</span>
-          <span className="text-muted-foreground block truncate text-xs">
-            {item.summary || "No summary."}
-          </span>
-        </Link>
-      </TableCell>
-      <TableCell className="text-sm whitespace-nowrap">
-        {linkCreator ? (
-          <Link href={`/users/${item.creatorId}`} className="text-ink hover:underline">
-            View creator
-          </Link>
-        ) : (
-          <span className="text-muted-foreground font-mono text-xs">
-            {item.creatorId.slice(0, 8)}
-          </span>
-        )}
-      </TableCell>
-      <TableCell className="text-right text-sm tabular-nums">{item.moduleCount}</TableCell>
-      <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-        {formatDate(item.submittedAt)}
-      </TableCell>
-      <TableCell className="whitespace-nowrap">
-        {/* A week in the queue is the thing a reviewer should notice first. */}
-        <Badge tone={days >= 7 ? "warning" : "neutral"} appearance="soft">
-          {waitingFor(item.submittedAt)}
-        </Badge>
-      </TableCell>
-      <TableCell className="text-right">
-        <Button size="sm" asChild>
-          <Link href={`/review/${item.courseId}`}>Review</Link>
-        </Button>
-      </TableCell>
-    </TableRow>
+    <DataTable
+      columns={columns}
+      data={items}
+      total={items.length}
+      pageSize={Math.max(items.length, 1)}
+      onPageChange={() => undefined}
+    />
   );
 };
 

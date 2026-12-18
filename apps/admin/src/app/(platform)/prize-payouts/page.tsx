@@ -2,12 +2,13 @@
 
 import { Banknote } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -18,14 +19,11 @@ import {
   PageLayout,
   Skeleton,
   TabList,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
   findCountry,
   formatMoney,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
@@ -49,7 +47,106 @@ export default function PrizePayoutsPage() {
   const [status, setStatus] = useState<PayoutStatus>("owed");
   const { data, isLoading } = usePrizePayouts(status);
   const [paying, setPaying] = useState<PrizePayoutRow | null>(null);
-  const items = data?.payouts ?? [];
+  const items = useMemo(() => data?.payouts ?? [], [data]);
+  const paged = useClientPage(items);
+  const columns = useMemo(
+    () =>
+      createColumns<PrizePayoutRow>({
+        columns: [
+          {
+            id: "competition",
+            header: "Competition",
+            cell: ({ row: { original: r } }) => (
+              <span className="text-ink">{r.payout.competitionTitle}</span>
+            ),
+          },
+          {
+            id: "place",
+            header: "Place",
+            cell: ({ row: { original: r } }) => <span className="font-mono">{r.payout.rank}</span>,
+          },
+          {
+            id: "winner",
+            header: "Winner",
+            cell: ({
+              row: {
+                original: { payout: p },
+              },
+            }) => {
+              const name = p.winnerName || p.userId.slice(0, 8);
+              return canSeeUsers ? (
+                <Link href={`/users/${p.userId}`} className="text-ink hover:underline">
+                  {name}
+                </Link>
+              ) : (
+                name
+              );
+            },
+          },
+          {
+            id: "amount",
+            header: () => <span className="block text-right">Amount</span>,
+            cell: ({
+              row: {
+                original: { payout: p },
+              },
+            }) => (
+              <span className="block text-right font-medium tabular-nums">
+                {formatMoney(p.amountMinor, p.currency)}
+              </span>
+            ),
+          },
+          {
+            id: "bank",
+            header: "Bank details",
+            cell: ({
+              row: {
+                original: { account },
+              },
+            }) =>
+              account ? (
+                <span className="text-ink text-sm">
+                  {account.bankName} · {account.bankCountry}
+                </span>
+              ) : (
+                <Badge variant="outline">Not added yet</Badge>
+              ),
+          },
+          {
+            id: "when",
+            header: status === "owed" ? "Final since" : "Paid",
+            cell: ({
+              row: {
+                original: { payout: p },
+              },
+            }) => (
+              <span className="text-muted-foreground text-sm">
+                {formatDate(status === "owed" ? p.createdAt : (p.paidAt ?? p.createdAt))}
+              </span>
+            ),
+          },
+          {
+            id: "reference",
+            header: () => (
+              <span className="block text-right">{status === "owed" ? "" : "Reference"}</span>
+            ),
+            enableSorting: false,
+            cell: ({ row: { original: r } }) => (
+              <div className="flex justify-end">
+                {status === "owed" ? (
+                  <Button size="sm" onClick={() => setPaying(r)}>
+                    Record payment
+                  </Button>
+                ) : (
+                  <span className="font-code text-sm">{r.payout.reference}</span>
+                )}
+              </div>
+            ),
+          },
+        ] satisfies Column<PrizePayoutRow>[],
+      }),
+    [status, canSeeUsers],
+  );
 
   if (!canPay) {
     return (
@@ -98,62 +195,7 @@ export default function PrizePayoutsPage() {
           </p>
         </div>
       ) : (
-        <div className="border-hairline overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Competition</TableHead>
-                <TableHead>Place</TableHead>
-                <TableHead>Winner</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
-                <TableHead>Bank details</TableHead>
-                <TableHead>{status === "owed" ? "Final since" : "Paid"}</TableHead>
-                <TableHead className="text-right">{status === "owed" ? "" : "Reference"}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map(({ payout: p, account }) => (
-                <TableRow key={p.id}>
-                  <TableCell className="text-ink">{p.competitionTitle}</TableCell>
-                  <TableCell className="font-mono">{p.rank}</TableCell>
-                  <TableCell>
-                    {canSeeUsers ? (
-                      <Link href={`/users/${p.userId}`} className="text-ink hover:underline">
-                        {p.winnerName || p.userId.slice(0, 8)}
-                      </Link>
-                    ) : (
-                      p.winnerName || p.userId.slice(0, 8)
-                    )}
-                  </TableCell>
-                  <TableCell className="text-right font-medium tabular-nums">
-                    {formatMoney(p.amountMinor, p.currency)}
-                  </TableCell>
-                  <TableCell className="text-sm">
-                    {account ? (
-                      <span className="text-ink">
-                        {account.bankName} · {account.bankCountry}
-                      </span>
-                    ) : (
-                      <Badge variant="outline">Not added yet</Badge>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
-                    {formatDate(status === "owed" ? p.createdAt : (p.paidAt ?? p.createdAt))}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {status === "owed" ? (
-                      <Button size="sm" onClick={() => setPaying({ payout: p, account })}>
-                        Record payment
-                      </Button>
-                    ) : (
-                      <span className="font-code text-sm">{p.reference}</span>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       {paying && (

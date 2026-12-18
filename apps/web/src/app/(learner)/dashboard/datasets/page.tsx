@@ -1,28 +1,24 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import {
   Badge,
   Button,
+  createColumns,
+  DataTable,
   listParam,
   ListToolbar,
-  Pagination,
   PageLayout,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
   useListParams,
+  type Column,
 } from "@datarango/ui";
 
-import { useDiscoverDatasets } from "@/hooks/arena";
+import { useDiscoverDatasets, type Dataset } from "@/hooks/arena";
 
 const PAGE_SIZE = 20;
 
@@ -50,6 +46,92 @@ const DatasetsList = () => {
   const datasets = data?.datasets ?? [];
   const total = data?.total ?? 0;
 
+  const columns = useMemo(
+    () =>
+      createColumns<Dataset>({
+        columns: [
+          {
+            id: "dataset",
+            header: t("columns.dataset"),
+            meta: { className: "max-w-md min-w-64 whitespace-normal" },
+            cell: ({ row: { original: dataset } }) => (
+              <div className="py-1">
+                {/* The whole row opens it; the link keeps it reachable by keyboard and middle-click. */}
+                <Link
+                  href={`/dashboard/datasets/${dataset.id}`}
+                  className="text-ink font-medium hover:underline"
+                >
+                  {dataset.title}
+                </Link>
+                <p className="text-muted-foreground mt-0.5 line-clamp-1 text-xs">
+                  {dataset.summary || t("noSummary")}
+                </p>
+              </div>
+            ),
+          },
+          {
+            id: "tags",
+            header: t("columns.tags"),
+            meta: { className: "hidden lg:table-cell" },
+            cell: ({ row: { original: dataset } }) => (
+              <div className="flex flex-wrap gap-1">
+                {dataset.tags.slice(0, 3).map((tag) => (
+                  <Badge key={tag} variant="secondary">
+                    {tag}
+                  </Badge>
+                ))}
+                {dataset.tags.length > 3 && (
+                  <span className="text-muted-foreground text-xs">
+                    {t("moreTags", { count: dataset.tags.length - 3 })}
+                  </span>
+                )}
+              </div>
+            ),
+          },
+          {
+            id: "license",
+            header: t("columns.license"),
+            meta: { className: "hidden sm:table-cell" },
+            cell: ({ row: { original: dataset } }) => (
+              <Badge variant="outline">{dataset.license}</Badge>
+            ),
+          },
+          {
+            id: "downloads",
+            header: t("columns.downloads"),
+            meta: { className: "text-end" },
+            cell: ({ row: { original: dataset } }) => (
+              <span className="tabular-nums">{format.number(dataset.downloadCount)}</span>
+            ),
+          },
+          {
+            id: "updated",
+            header: t("columns.updated"),
+            meta: { className: "text-muted-foreground hidden md:table-cell" },
+            cell: ({ row: { original: dataset } }) =>
+              format.dateTime(new Date(dataset.updatedAt), {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              }),
+          },
+          {
+            id: "open",
+            header: () => <span className="sr-only">{t("columns.open")}</span>,
+            enableSorting: false,
+            meta: { className: "w-0" },
+            cell: ({ row: { original: dataset } }) => (
+              <Button asChild size="sm" variant="ghost">
+                <Link href={`/dashboard/datasets/${dataset.id}`}>{t("view")}</Link>
+              </Button>
+            ),
+          },
+        ] satisfies Column<Dataset>[],
+        onRowClick: (row) => router.push(`/dashboard/datasets/${row.original.id}`),
+      }),
+    [t, format, router],
+  );
+
   return (
     <PageLayout title={t("title")} subtitle={t("subtitle")}>
       <ListToolbar
@@ -66,91 +148,16 @@ const DatasetsList = () => {
           </p>
         </div>
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-64">{t("columns.dataset")}</TableHead>
-                <TableHead className="hidden lg:table-cell">{t("columns.tags")}</TableHead>
-                <TableHead className="hidden sm:table-cell">{t("columns.license")}</TableHead>
-                <TableHead className="text-end">{t("columns.downloads")}</TableHead>
-                <TableHead className="hidden md:table-cell">{t("columns.updated")}</TableHead>
-                <TableHead className="w-0">
-                  <span className="sr-only">{t("columns.open")}</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {datasets.map((dataset) => {
-                const href = `/dashboard/datasets/${dataset.id}`;
-                return (
-                  // The whole row opens the dataset; the title link keeps it
-                  // reachable by keyboard and middle-click.
-                  <TableRow
-                    key={dataset.id}
-                    className="cursor-pointer"
-                    onClick={() => router.push(href)}
-                  >
-                    <TableCell className="max-w-md py-3 whitespace-normal">
-                      <Link
-                        href={href}
-                        onClick={(e) => e.stopPropagation()}
-                        className="text-ink font-medium hover:underline"
-                      >
-                        {dataset.title}
-                      </Link>
-                      <p className="text-muted-foreground mt-0.5 line-clamp-1 text-xs">
-                        {dataset.summary || t("noSummary")}
-                      </p>
-                    </TableCell>
-                    <TableCell className="hidden lg:table-cell">
-                      <div className="flex flex-wrap gap-1">
-                        {dataset.tags.slice(0, 3).map((tag) => (
-                          <Badge key={tag} variant="secondary">
-                            {tag}
-                          </Badge>
-                        ))}
-                        {dataset.tags.length > 3 && (
-                          <span className="text-muted-foreground text-xs">
-                            {t("moreTags", { count: dataset.tags.length - 3 })}
-                          </span>
-                        )}
-                      </div>
-                    </TableCell>
-                    <TableCell className="hidden sm:table-cell">
-                      <Badge variant="outline">{dataset.license}</Badge>
-                    </TableCell>
-                    <TableCell className="text-end tabular-nums">
-                      {format.number(dataset.downloadCount)}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground hidden md:table-cell">
-                      {format.dateTime(new Date(dataset.updatedAt), {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </TableCell>
-                    <TableCell>
-                      <Button asChild size="sm" variant="ghost">
-                        <Link href={href} onClick={(e) => e.stopPropagation()}>
-                          {t("view")}
-                        </Link>
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable
+          columns={columns}
+          data={datasets}
+          total={total}
+          page={page}
+          pageSize={PAGE_SIZE}
+          onPageChange={(next) => set({ page: next })}
+          showPageSizeChange={false}
+        />
       )}
-      <Pagination
-        page={page}
-        pageSize={PAGE_SIZE}
-        total={total}
-        noun="dataset"
-        onPageChange={(next) => set({ page: next })}
-      />
     </PageLayout>
   );
 };

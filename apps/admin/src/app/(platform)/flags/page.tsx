@@ -1,12 +1,13 @@
 "use client";
 
-import { Flag, X } from "lucide-react";
-import { useState } from "react";
+import { Flag, Pencil, X } from "lucide-react";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -17,16 +18,14 @@ import {
   PageLayout,
   Skeleton,
   Switch,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
   Textarea,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
+import { ChangeHistory } from "@/components/change-history";
 import { Field } from "@/components/form";
 import { Notice, SearchBox, formatDate, useDebounced } from "@/components/people-ui";
 import {
@@ -42,7 +41,7 @@ const KEY = /^[a-z0-9][a-z0-9._-]{1,79}$/;
 
 /**
  * Feature flags: switch features on without a deploy, for a percentage of
- * people or for chosen organisations. Apps read the flags on for their user
+ * people or for chosen organizations. Apps read the flags on for their user
  * from GET /flags.
  */
 export default function FeatureFlagsPage() {
@@ -70,7 +69,82 @@ const Flags = () => {
   const { data, isLoading } = useFeatureFlags();
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<FeatureFlag | null>(null);
-  const flags = data?.flags ?? [];
+  const flags = useMemo(() => data?.flags ?? [], [data]);
+  const paged = useClientPage(flags);
+  const columns = useMemo(
+    () =>
+      createColumns<FeatureFlag>({
+        columns: [
+          {
+            id: "flag",
+            header: "Flag",
+            cell: ({ row: { original: f } }) => (
+              <div className="min-w-56">
+                <span className="text-ink block font-medium">{f.name}</span>
+                <span className="text-muted-foreground block font-mono text-xs">{f.key}</span>
+                {f.description && (
+                  <span className="text-muted-foreground line-clamp-2 block max-w-sm text-xs whitespace-normal">
+                    {f.description}
+                  </span>
+                )}
+              </div>
+            ),
+          },
+          {
+            id: "state",
+            header: "State",
+            cell: ({ row: { original: f } }) => (
+              <div>
+                <Badge tone={f.enabled ? "success" : "neutral"}>{f.enabled ? "On" : "Off"}</Badge>
+                <span className="text-muted-foreground mt-1 block text-xs">{flagReach(f)}</span>
+              </div>
+            ),
+          },
+          {
+            id: "rollout",
+            header: "Rollout",
+            cell: ({ row: { original: f } }) => (
+              <div className="min-w-32">
+                <div className="bg-muted h-1.5 w-24 overflow-hidden rounded-full">
+                  <div
+                    className="bg-primary h-full"
+                    style={{ width: `${f.enabled ? f.rolloutPercent : 0}%` }}
+                  />
+                </div>
+                <span className="mono-data text-xs">{f.rolloutPercent}%</span>
+              </div>
+            ),
+          },
+          {
+            id: "orgs",
+            header: "Organizations",
+            cell: ({ row: { original: f } }) =>
+              f.orgs.length === 0 ? (
+                <span className="text-muted-foreground text-sm">None</span>
+              ) : (
+                <span className="line-clamp-2 block min-w-40 text-sm whitespace-normal">
+                  {f.orgs.map((o) => o.name ?? o.id.slice(0, 8)).join(", ")}
+                </span>
+              ),
+          },
+          {
+            id: "changed",
+            header: "Changed",
+            cell: ({ row: { original: f } }) => (
+              <span className="text-muted-foreground text-xs">
+                {formatDate(f.updatedAt)}
+                {f.updatedBy && <span className="block">by {f.updatedBy}</span>}
+              </span>
+            ),
+          },
+        ] satisfies Column<FeatureFlag>[],
+        actions: canManage
+          ? (f) => [{ label: "Change", icon: Pencil, onClick: () => setEditing(f) }]
+          : undefined,
+        onRowClick: canManage ? (row) => setEditing(row.original) : undefined,
+      }),
+    [canManage],
+  );
 
   return (
     <div className="space-y-6">
@@ -91,99 +165,18 @@ const Flags = () => {
           body="A flag lets a feature ship switched off, then reach people a step at a time."
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-56">Flag</TableHead>
-                <TableHead>State</TableHead>
-                <TableHead>Rollout</TableHead>
-                <TableHead className="min-w-40">Organisations</TableHead>
-                <TableHead>Changed</TableHead>
-                {canManage && <TableHead className="w-20" />}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {flags.map((f) => (
-                <TableRow key={f.id}>
-                  <TableCell>
-                    <span className="text-ink block font-medium">{f.name}</span>
-                    <span className="text-muted-foreground block font-mono text-xs">{f.key}</span>
-                    {f.description && (
-                      <span className="text-muted-foreground line-clamp-2 block text-xs">
-                        {f.description}
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    <Badge tone={f.enabled ? "success" : "neutral"}>
-                      {f.enabled ? "On" : "Off"}
-                    </Badge>
-                    <span className="text-muted-foreground mt-1 block text-xs">{flagReach(f)}</span>
-                  </TableCell>
-                  <TableCell className="min-w-32">
-                    <div className="bg-muted h-1.5 w-24 overflow-hidden rounded-full">
-                      <div
-                        className="bg-primary h-full"
-                        style={{ width: `${f.enabled ? f.rolloutPercent : 0}%` }}
-                      />
-                    </div>
-                    <span className="mono-data text-xs">{f.rolloutPercent}%</span>
-                  </TableCell>
-                  <TableCell className="text-sm">
-                    {f.orgs.length === 0 ? (
-                      <span className="text-muted-foreground">None</span>
-                    ) : (
-                      <span className="line-clamp-2">
-                        {f.orgs.map((o) => o.name ?? o.id.slice(0, 8)).join(", ")}
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                    {formatDate(f.updatedAt)}
-                    {f.updatedBy && <span className="block">by {f.updatedBy}</span>}
-                  </TableCell>
-                  {canManage && (
-                    <TableCell>
-                      <Button size="sm" variant="outline" onClick={() => setEditing(f)}>
-                        Change
-                      </Button>
-                    </TableCell>
-                  )}
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       {data && data.history.length > 0 && (
         <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
           <h2 className="text-ink px-4 pt-4 text-sm font-medium">Changes</h2>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>When</TableHead>
-                <TableHead>Flag</TableHead>
-                <TableHead>Change</TableHead>
-                <TableHead className="min-w-64">Reason</TableHead>
-                <TableHead>By</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.history.map((h) => (
-                <TableRow key={h.id}>
-                  <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                    {new Date(h.at).toLocaleString()}
-                  </TableCell>
-                  <TableCell className="font-mono text-xs">{h.flagKey}</TableCell>
-                  <TableCell className="text-sm">{h.summary}</TableCell>
-                  <TableCell className="text-sm">{h.reason}</TableCell>
-                  <TableCell className="text-muted-foreground text-xs">{h.actor ?? "—"}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <div className="p-4 pt-3">
+            <ChangeHistory
+              subjectLabel="Flag"
+              entries={data.history.map((h) => ({ ...h, subject: h.flagKey, by: h.actor }))}
+            />
+          </div>
         </section>
       )}
 
@@ -291,7 +284,7 @@ const EditFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void })
             <span>
               On
               <span className="text-muted-foreground block text-xs">
-                Off means off for everyone, targeted organisations included.
+                Off means off for everyone, targeted organizations included.
               </span>
             </span>
             <Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Flag on" />
@@ -322,7 +315,7 @@ const EditFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void })
             />
           </Field>
           <Field
-            label="Always on for these organisations"
+            label="Always on for these organizations"
             htmlFor="edit-flag-orgs"
             span="full"
             hint="Every active member gets the flag while it's on, whatever the rollout."
@@ -335,7 +328,7 @@ const EditFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void })
                       {o.name ?? o.id.slice(0, 8)}
                       <button
                         type="button"
-                        aria-label={`Remove ${o.name ?? "organisation"}`}
+                        aria-label={`Remove ${o.name ?? "organization"}`}
                         onClick={() => setOrgs((list) => list.filter((x) => x.id !== o.id))}
                       >
                         <X className="size-3" />
@@ -345,8 +338,8 @@ const EditFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void })
                 </div>
               )}
               <SearchBox
-                label="Find an organisation"
-                placeholder="Search organisations"
+                label="Find an organization"
+                placeholder="Search organizations"
                 value={search}
                 onChange={setSearch}
               />

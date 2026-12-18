@@ -2,8 +2,8 @@
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
@@ -18,18 +18,16 @@ import {
   PageLayout,
   PropertyList,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  DataTable,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { countryName } from "@/components/org-form";
 import { OrgWalletCard } from "@/components/org-wallet-card";
 import { Notice, formatDate } from "@/components/people-ui";
-import { usePlatformOrg, useSetOrgSuspended } from "@/hooks/operations";
+import { usePlatformOrg, useSetOrgSuspended, type PlatformOrgMember } from "@/hooks/operations";
 
 /** One organisation: its members, its state, and a way to its billing. */
 export default function OrganizationPage() {
@@ -154,43 +152,9 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
 
       <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
         <h2 className="text-ink px-4 pt-4 text-sm font-medium">Members</h2>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="min-w-56">Person</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Joined</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {members.map((m) => (
-              <TableRow key={m.userId}>
-                <TableCell>
-                  {canSeeUsers ? (
-                    <Link href={`/users/${m.userId}`} className="block hover:underline">
-                      <span className="text-ink block">{m.displayName ?? "Unknown user"}</span>
-                      <span className="text-muted-foreground block text-xs">{m.email}</span>
-                    </Link>
-                  ) : (
-                    <span className="text-ink">{m.displayName ?? "Unknown user"}</span>
-                  )}
-                </TableCell>
-                <TableCell className="text-sm capitalize">{m.role}</TableCell>
-                <TableCell className="text-muted-foreground text-xs">
-                  {formatDate(m.joinedAt)}
-                </TableCell>
-                <TableCell>
-                  {m.deactivatedAt ? (
-                    <Badge tone="neutral">Removed</Badge>
-                  ) : (
-                    <Badge tone="success">Active</Badge>
-                  )}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+        <div className="p-4 pt-3">
+          <MemberTable members={members} canSeeUsers={canSeeUsers} />
+        </div>
       </section>
 
       {confirming && (
@@ -226,4 +190,62 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
       )}
     </div>
   );
+};
+
+const MemberTable = ({
+  members,
+  canSeeUsers,
+}: {
+  members: PlatformOrgMember[];
+  canSeeUsers: boolean;
+}) => {
+  const router = useRouter();
+  const paged = useClientPage(members);
+  const columns = useMemo(
+    () =>
+      createColumns<PlatformOrgMember>({
+        columns: [
+          {
+            id: "person",
+            header: "Person",
+            cell: ({ row: { original: m } }) => (
+              <div className="min-w-56">
+                <span className="text-ink block">{m.displayName ?? "Unknown user"}</span>
+                {canSeeUsers && (
+                  <span className="text-muted-foreground block text-xs">{m.email}</span>
+                )}
+              </div>
+            ),
+          },
+          {
+            id: "role",
+            header: "Role",
+            cell: ({ row: { original: m } }) => (
+              <span className="text-sm capitalize">{m.role}</span>
+            ),
+          },
+          {
+            id: "joined",
+            header: "Joined",
+            cell: ({ row: { original: m } }) => (
+              <span className="text-muted-foreground text-xs">{formatDate(m.joinedAt)}</span>
+            ),
+          },
+          {
+            id: "status",
+            header: "Status",
+            cell: ({ row: { original: m } }) =>
+              m.deactivatedAt ? (
+                <Badge tone="neutral">Removed</Badge>
+              ) : (
+                <Badge tone="success">Active</Badge>
+              ),
+          },
+        ] satisfies Column<PlatformOrgMember>[],
+        // Their account page needs users:accounts:view.
+        onRowClick: canSeeUsers ? (row) => router.push(`/users/${row.original.userId}`) : undefined,
+      }),
+    [canSeeUsers, router],
+  );
+  return <DataTable columns={columns} data={paged.rows} {...paged.table} />;
 };

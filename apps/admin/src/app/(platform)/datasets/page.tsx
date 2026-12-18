@@ -1,14 +1,14 @@
 "use client";
 
 import { Database } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   Dialog,
   DialogClose,
   DialogContent,
@@ -20,20 +20,17 @@ import {
   Input,
   PageLayout,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
   Textarea,
+  createColumns,
+  useClientPage,
+  type Column,
   type Difficulty,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
 import { Field } from "@/components/form";
 import { Notice, formatDate } from "@/components/people-ui";
-import { slugify, useCreateDataset, useStaffDatasets } from "@/hooks/arena";
+import { slugify, useCreateDataset, useStaffDatasets, type Dataset } from "@/hooks/arena";
 
 /** Datarango's own datasets: the free platform datasets competitions are built on. */
 export default function DatasetsPage() {
@@ -41,6 +38,58 @@ export default function DatasetsPage() {
   const canManage = useStaffPermission("arena:datasets:manage");
   const { data, isLoading } = useStaffDatasets(canView);
   const [creating, setCreating] = useState(false);
+  const router = useRouter();
+  const datasets = useMemo(() => data?.datasets ?? [], [data]);
+  const paged = useClientPage(datasets);
+  const columns = useMemo(
+    () =>
+      createColumns<Dataset>({
+        columns: [
+          {
+            id: "dataset",
+            header: "Dataset",
+            cell: ({ row: { original: d } }) => (
+              <div className="min-w-64">
+                <p className="text-ink font-medium">{d.title}</p>
+                <p className="text-muted-foreground mono-data text-xs">{d.slug}</p>
+              </div>
+            ),
+          },
+          {
+            id: "status",
+            header: "Status",
+            cell: ({ row: { original: d } }) => (
+              <Badge appearance="soft" tone={d.status === "published" ? "success" : "neutral"}>
+                {d.status === "published" ? "Published" : "Draft"}
+              </Badge>
+            ),
+          },
+          {
+            id: "license",
+            header: "License",
+            cell: ({ row: { original: d } }) => (
+              <span className="text-muted-foreground text-sm">{d.license}</span>
+            ),
+          },
+          {
+            id: "downloads",
+            header: () => <span className="block text-right">Downloads</span>,
+            cell: ({ row: { original: d } }) => (
+              <span className="block text-right tabular-nums">{d.downloadCount}</span>
+            ),
+          },
+          {
+            id: "updated",
+            header: "Updated",
+            cell: ({ row: { original: d } }) => (
+              <span className="text-muted-foreground">{formatDate(d.updatedAt)}</span>
+            ),
+          },
+        ] satisfies Column<Dataset>[],
+        onRowClick: (row) => router.push(`/datasets/${row.original.id}`),
+      }),
+    [router],
+  );
 
   if (!canView) {
     return (
@@ -52,8 +101,6 @@ export default function DatasetsPage() {
       </PageLayout>
     );
   }
-
-  const datasets = data?.datasets ?? [];
 
   return (
     <PageLayout
@@ -85,47 +132,7 @@ export default function DatasetsPage() {
           body="Create one, upload its files as a version, then publish it."
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-64">Dataset</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>License</TableHead>
-                <TableHead className="text-right">Downloads</TableHead>
-                <TableHead>Updated</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {datasets.map((d) => (
-                <TableRow key={d.id}>
-                  <TableCell>
-                    <Link
-                      href={`/datasets/${d.id}`}
-                      className="text-ink font-medium hover:underline"
-                    >
-                      {d.title}
-                    </Link>
-                    <p className="text-muted-foreground mono-data text-xs">{d.slug}</p>
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      appearance="soft"
-                      tone={d.status === "published" ? "success" : "neutral"}
-                    >
-                      {d.status === "published" ? "Published" : "Draft"}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-sm">{d.license}</TableCell>
-                  <TableCell className="text-right tabular-nums">{d.downloadCount}</TableCell>
-                  <TableCell className="text-muted-foreground whitespace-nowrap">
-                    {formatDate(d.updatedAt)}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       {creating && <NewDatasetDialog onClose={() => setCreating(false)} />}
