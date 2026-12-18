@@ -850,7 +850,13 @@
     },
     "billing": {
       "title": "La facturation n'est pas encore active",
-      "body": "Tout est gratuit sur la plateforme pendant que la facturation est en construction. Il n'y a ni abonnement, ni carte enregistrée, ni rien à résilier."
+      "body": "Tout est gratuit sur la plateforme pendant que la facturation est en construction. Il n'y a ni abonnement, ni carte enregistrée, ni rien à résilier.",
+      "payout": {
+        "pickBank": "Choisissez votre banque",
+        "otherBank": "Autre banque (à saisir)",
+        "swiftInvalid": "Un code SWIFT/BIC comporte 8 ou 11 lettres et chiffres, par exemple GTBINGLA.",
+        "swiftFilled": "Rempli pour le siège de votre banque. Vérifiez-le auprès de votre banque et modifiez-le si votre agence en utilise un autre."
+      }
     },
     "toast": {
       "profileSaved": "Profil enregistré",

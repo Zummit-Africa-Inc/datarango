@@ -924,7 +924,11 @@
         "wireHint": "For a bank outside Nigeria, add the SWIFT/BIC code and the IBAN or routing number your bank uses for international wires.",
         "save": "Save bank details",
         "saving": "Saving…",
-        "saved": "Bank details saved"
+        "saved": "Bank details saved",
+        "pickBank": "Choose your bank",
+        "otherBank": "Other bank (type it in)",
+        "swiftInvalid": "A SWIFT/BIC code has 8 or 11 letters and digits, like GTBINGLA.",
+        "swiftFilled": "Filled in for your bank's head office. Check it with your bank and change it if your branch uses another."
       }
     },
     "toast": {
