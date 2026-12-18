@@ -1,24 +1,22 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { BookOpen, ExternalLink } from "lucide-react";
+import { BookOpen, ExternalLink, Eye, EyeOff, Pencil, Send, Undo2 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useActiveOrg, usePermissionSomewhere, useUser } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   ListToolbar,
   PageLayout,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
   UnpublishCourseDialog,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
@@ -52,6 +50,12 @@ export default function OrgCoursesPage() {
     search,
     status: status.length === 1 ? (status[0] as CourseStatus) : undefined,
   });
+  const courses = useMemo(
+    () => (data?.courses ?? []).filter((c) => status.length === 0 || status.includes(c.status)),
+    [data, status],
+  );
+  const paged = useClientPage(courses);
+  const columns = useCourseColumns(activeOrgId, user?.id);
 
   if (!activeOrgId) {
     return (
@@ -73,9 +77,6 @@ export default function OrgCoursesPage() {
   }
 
   const create = studioUrl(`/courses?new=1&org=${activeOrgId}`);
-  const courses = (data?.courses ?? []).filter(
-    (c) => status.length === 0 || status.includes(c.status),
-  );
 
   return (
     <PageLayout
@@ -133,31 +134,9 @@ export default function OrgCoursesPage() {
           }
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-72">{t("course")}</TableHead>
-                <TableHead>{t("status")}</TableHead>
-                <TableHead>{t("updated")}</TableHead>
-                <TableHead>
-                  <span className="sr-only">{t("actions")}</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {courses.map((course) => (
-                <CourseRow
-                  key={course.id}
-                  orgId={activeOrgId}
-                  course={course}
-                  mine={course.creatorId === user?.id}
-                />
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns.columns} data={paged.rows} {...paged.table} />
       )}
+      {columns.dialog}
 
       <p className="text-muted-foreground text-xs">
         {t.rich("footer", {
@@ -172,96 +151,121 @@ export default function OrgCoursesPage() {
   );
 }
 
-const CourseRow = ({ orgId, course, mine }: { orgId: string; course: Course; mine: boolean }) => {
+/**
+ * The course columns and their row actions. Each action only appears when the
+ * row allows it: publishing and editing are the author's, the rest any manager's.
+ */
+const useCourseColumns = (orgId: string | null, userId: string | undefined) => {
   const t = useTranslations("console.courses");
   const formatRelative = useFormatRelative();
-  const publish = usePublishOrgCourse(orgId);
-  const visibility = useSetOrgCourseVisibility(orgId);
-  const [unpublishing, setUnpublishing] = useState(false);
-  const check = useOrgUnpublishCheck(orgId, course.id, unpublishing);
-  const unpublish = useOrgUnpublishCourse(orgId);
-  return (
-    <TableRow>
-      <TableCell>
-        <p className="text-ink font-medium">{course.title}</p>
-        {course.summary && (
-          <p className="text-muted-foreground mt-0.5 line-clamp-1 max-w-lg text-xs">
-            {course.summary}
-          </p>
-        )}
-      </TableCell>
-      <TableCell>
-        {course.status === "published" ? (
-          <Badge appearance="soft" tone="success">
-            {t("statuses.published")}
-          </Badge>
-        ) : course.status === "draft" ? (
-          <Badge appearance="soft" tone="neutral">
-            {t("statuses.draft")}
-          </Badge>
-        ) : (
-          <Badge appearance="outline" tone="neutral">
-            {t(`statuses.${course.status}`)}
-          </Badge>
-        )}{" "}
-        <Badge appearance="outline" tone={course.isPublic ? "info" : "neutral"}>
-          {course.isPublic ? t("visibility.public") : t("visibility.private")}
-        </Badge>
-      </TableCell>
-      <TableCell className="text-muted-foreground whitespace-nowrap">
-        {formatRelative(course.updatedAt)}
-      </TableCell>
-      <TableCell className="text-end whitespace-nowrap">
-        <div className="flex justify-end gap-1">
-          {mine && course.status === "draft" && (
-            <Button
-              size="sm"
-              disabled={publish.isPending}
-              onClick={() => publish.mutate({ courseId: course.id })}
-            >
-              {publish.isPending ? t("publishing") : t("publish")}
-            </Button>
-          )}
-          <Button
-            size="sm"
-            variant="ghost"
-            disabled={visibility.isPending}
-            title={
-              course.isPublic ? t("visibility.makePrivateHint") : t("visibility.makePublicHint")
-            }
-            onClick={() => visibility.mutate({ courseId: course.id, isPublic: !course.isPublic })}
-          >
-            {course.isPublic ? t("visibility.makePrivate") : t("visibility.makePublic")}
-          </Button>
-          {course.status === "published" && (
-            <Button size="sm" variant="ghost" onClick={() => setUnpublishing(true)}>
-              {t("unpublish")}
-            </Button>
-          )}
-          {mine && (
-            <Button size="sm" variant="ghost" asChild>
-              <a href={studioUrl(`/courses/${course.id}`)} target="_blank" rel="noreferrer">
-                {t("edit")}
-              </a>
-            </Button>
-          )}
-        </div>
-        <UnpublishCourseDialog
-          open={unpublishing}
-          onOpenChange={setUnpublishing}
-          title={course.title}
-          mode="organization"
-          check={check.data}
-          checking={check.isFetching}
-          pending={unpublish.isPending}
-          onConfirm={({ reason, force }) =>
-            unpublish.mutate(
-              { courseId: course.id, reason: reason ?? "", force },
-              { onSuccess: () => setUnpublishing(false) },
-            )
-          }
-        />
-      </TableCell>
-    </TableRow>
+  const publish = usePublishOrgCourse(orgId ?? "");
+  const visibility = useSetOrgCourseVisibility(orgId ?? "");
+  const unpublish = useOrgUnpublishCourse(orgId ?? "");
+  const [unpublishing, setUnpublishing] = useState<Course | null>(null);
+  const check = useOrgUnpublishCheck(orgId ?? "", unpublishing?.id ?? "", !!unpublishing);
+
+  const columns = useMemo(
+    () =>
+      createColumns<Course>({
+        columns: [
+          {
+            id: "course",
+            header: t("course"),
+            cell: ({ row }) => (
+              <div className="min-w-72">
+                <p className="text-ink font-medium">{row.original.title}</p>
+                {row.original.summary && (
+                  <p className="text-muted-foreground mt-0.5 line-clamp-1 max-w-lg text-xs">
+                    {row.original.summary}
+                  </p>
+                )}
+              </div>
+            ),
+          },
+          {
+            id: "status",
+            header: t("status"),
+            cell: ({ row }) => {
+              const course = row.original;
+              return (
+                <div className="flex flex-wrap gap-1">
+                  <Badge
+                    appearance={course.status === "archived" ? "outline" : "soft"}
+                    tone={course.status === "published" ? "success" : "neutral"}
+                  >
+                    {t(`statuses.${course.status}`)}
+                  </Badge>
+                  <Badge appearance="outline" tone={course.isPublic ? "info" : "neutral"}>
+                    {course.isPublic ? t("visibility.public") : t("visibility.private")}
+                  </Badge>
+                </div>
+              );
+            },
+          },
+          {
+            id: "updated",
+            header: t("updated"),
+            cell: ({ row }) => (
+              <span className="text-muted-foreground whitespace-nowrap">
+                {formatRelative(row.original.updatedAt)}
+              </span>
+            ),
+          },
+        ] satisfies Column<Course>[],
+        actionColumnHeader: "",
+        actions: (course) => {
+          const mine = course.creatorId === userId;
+          return [
+            {
+              label: t("publish"),
+              icon: Send,
+              hidden: !mine || course.status !== "draft" || publish.isPending,
+              onClick: () => publish.mutate({ courseId: course.id }),
+            },
+            {
+              label: course.isPublic ? t("visibility.makePrivate") : t("visibility.makePublic"),
+              icon: course.isPublic ? EyeOff : Eye,
+              hidden: visibility.isPending,
+              onClick: () => visibility.mutate({ courseId: course.id, isPublic: !course.isPublic }),
+            },
+            {
+              label: t("unpublish"),
+              icon: Undo2,
+              variant: "destructive",
+              hidden: course.status !== "published",
+              onClick: () => setUnpublishing(course),
+            },
+            {
+              label: t("edit"),
+              icon: Pencil,
+              hidden: !mine,
+              onClick: () =>
+                window.open(studioUrl(`/courses/${course.id}`), "_blank", "noreferrer"),
+            },
+          ];
+        },
+      }),
+    [t, formatRelative, userId, publish, visibility],
   );
+
+  const dialog = (
+    <UnpublishCourseDialog
+      open={!!unpublishing}
+      onOpenChange={(open) => !open && setUnpublishing(null)}
+      title={unpublishing?.title ?? ""}
+      mode="organization"
+      check={check.data}
+      checking={check.isFetching}
+      pending={unpublish.isPending}
+      onConfirm={({ reason, force }) =>
+        unpublishing &&
+        unpublish.mutate(
+          { courseId: unpublishing.id, reason: reason ?? "", force },
+          { onSuccess: () => setUnpublishing(null) },
+        )
+      }
+    />
+  );
+
+  return { columns, dialog };
 };

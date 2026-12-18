@@ -4,12 +4,13 @@ import { useTranslations } from "next-intl";
 import { Check, ShieldCheck, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   ListToolbar,
   PageLayout,
   Select,
@@ -18,12 +19,9 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import {
@@ -61,6 +59,64 @@ export default function PoliciesPage() {
   const [search, setSearch] = useState("");
   const [effect, setEffect] = useState<string[]>([]);
 
+  const courseTitle = useCallback((id: string) => titles.get(id) ?? t("aCourse"), [titles, t]);
+  const rows = useMemo(
+    () =>
+      (policies ?? []).filter(
+        (p) =>
+          matches(search, p.name, p.description) &&
+          (effect.length === 0 || p.statements.some((s) => effect.includes(s.effect))),
+      ),
+    [policies, search, effect],
+  );
+  const paged = useClientPage(rows);
+  const columns = useMemo(
+    () =>
+      createColumns<OrgPolicy>({
+        columns: [
+          {
+            id: "policy",
+            header: t("policy"),
+            cell: ({ row: { original: p } }) => (
+              <div className="min-w-56">
+                <p className="text-ink font-medium">{p.name}</p>
+                {p.description && <p className="text-muted-foreground text-xs">{p.description}</p>}
+              </div>
+            ),
+          },
+          {
+            id: "statements",
+            header: t("statements"),
+            cell: ({ row: { original: p } }) => (
+              <div className="min-w-64 text-sm">
+                <StatementSummary policy={p} courseTitle={courseTitle} />
+              </div>
+            ),
+          },
+          {
+            id: "attached",
+            header: t("attachedTo"),
+            cell: ({ row: { original: p } }) => (
+              <span className="text-muted-foreground text-sm">
+                <AttachedSummary policy={p} />
+              </span>
+            ),
+          },
+          {
+            id: "updated",
+            header: t("updated"),
+            cell: ({ row: { original: p } }) => (
+              <span className="text-muted-foreground text-sm">
+                {formatRelative(p.updatedAt ?? p.createdAt)}
+              </span>
+            ),
+          },
+        ] satisfies Column<OrgPolicy>[],
+        onRowClick: (row) => router.push(`/policies/${row.original.id}`),
+      }),
+    [t, courseTitle, formatRelative, router],
+  );
+
   if (!activeOrgId || !canView) {
     return (
       <PageLayout title={t("title")}>
@@ -71,13 +127,6 @@ export default function PoliciesPage() {
       </PageLayout>
     );
   }
-
-  const courseTitle = (id: string) => titles.get(id) ?? t("aCourse");
-  const rows = (policies ?? []).filter(
-    (p) =>
-      matches(search, p.name, p.description) &&
-      (effect.length === 0 || p.statements.some((s) => effect.includes(s.effect))),
-  );
 
   return (
     <PageLayout
@@ -137,45 +186,7 @@ export default function PoliciesPage() {
       ) : rows.length === 0 ? (
         <Notice title={t("noMatch")} body={t("noMatchHint")} />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-56">{t("policy")}</TableHead>
-                <TableHead className="min-w-64">{t("statements")}</TableHead>
-                <TableHead>{t("attachedTo")}</TableHead>
-                <TableHead>{t("updated")}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((p) => (
-                <TableRow
-                  key={p.id}
-                  className="cursor-pointer"
-                  onClick={() => router.push(`/policies/${p.id}`)}
-                >
-                  <TableCell>
-                    <Link href={`/policies/${p.id}`} className="text-ink font-medium">
-                      {p.name}
-                    </Link>
-                    {p.description && (
-                      <p className="text-muted-foreground text-xs">{p.description}</p>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-sm">
-                    <StatementSummary policy={p} courseTitle={courseTitle} />
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
-                    <AttachedSummary policy={p} />
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
-                    {formatRelative(p.updatedAt ?? p.createdAt)}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       <AccessChecker orgId={activeOrgId} courseTitle={courseTitle} />
