@@ -30,8 +30,9 @@ describe("csvRecords", () => {
       "role",
     ]);
     expect(missing).toEqual(["role"]);
-    expect(csvField(records[0], "email")).toBe("a@b.co");
-    expect(csvField(records[0], "display_name")).toBe("Ada");
+    const [first = {}] = records;
+    expect(csvField(first, "email")).toBe("a@b.co");
+    expect(csvField(first, "display_name")).toBe("Ada");
   });
 });
 
