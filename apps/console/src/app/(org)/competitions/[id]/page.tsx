@@ -146,10 +146,13 @@ export default function CompetitionDetailPage() {
   }
 
   const isDraft = competition.status === "draft";
+  // Open competitions stay editable and deletable until the first submission.
+  const changeable =
+    isDraft || (competition.status === "open" && !!entries && entries.submissionCount === 0);
   const endsInFuture = !!competition.endsAt && new Date(competition.endsAt) > new Date();
 
   const actions = [back];
-  if (manageable && isDraft) {
+  if (manageable && changeable) {
     actions.push(
       <Button key="edit" variant="outline" onClick={() => setEditing(true)}>
         {t("edit")}
@@ -157,6 +160,10 @@ export default function CompetitionDetailPage() {
       <Button key="delete" variant="outline" onClick={() => setConfirm("delete")}>
         {t("delete")}
       </Button>,
+    );
+  }
+  if (manageable && isDraft) {
+    actions.push(
       <Button
         key="open"
         disabled={
@@ -333,7 +340,7 @@ export default function CompetitionDetailPage() {
       {confirm === "delete" && (
         <ConfirmDialog
           title={t("deleteTitle", { title: competition.title })}
-          body={t("deleteBody")}
+          body={isDraft ? t("deleteBody") : t("deleteOpenBody")}
           confirmLabel={t("delete")}
           pending={remove.isPending}
           onCancel={() => setConfirm(null)}
@@ -489,6 +496,7 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
   const [endsAt, setEndsAt] = useState(toLocalInput(competition.endsAt));
   const [maxPerDay, setMaxPerDay] = useState(competition.maxSubmissionsPerDay);
   const [prize, setPrize] = useState(() => prizeDraftFrom(competition.prize));
+  const prizeLocked = competition.status !== "draft";
   const [grading, setGrading] = useState<CompetitionGrading>(
     competition.grading ?? DEFAULT_GRADING,
   );
@@ -500,7 +508,7 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
     title.trim().length > 0 &&
     !timelineBad &&
     maxPerDay >= 1 &&
-    !prizeDraftProblem(prize) &&
+    (prizeLocked || !prizeDraftProblem(prize)) &&
     !gradingProblem(grading);
 
   const save = () =>
@@ -512,7 +520,8 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
         startsAt: startsAt ? new Date(startsAt).toISOString() : null,
         endsAt: endsAt ? new Date(endsAt).toISOString() : null,
         maxSubmissionsPerDay: maxPerDay,
-        prize: prizeInputFrom(prize),
+        // Once open the prize is held or approved as it stands; arena refuses changes.
+        ...(prizeLocked ? {} : { prize: prizeInputFrom(prize) }),
         grading,
         difficulty,
       },
@@ -585,8 +594,14 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
             />
           </Field>
           <Field label={tn("rewards")} span="full">
-            <PrizeFields value={prize} onChange={setPrize} idPrefix="e-prize" />
-            <OrgWalletHint prize={prize} />
+            {prizeLocked ? (
+              <p className="text-muted-foreground text-sm">{t("prizeLocked")}</p>
+            ) : (
+              <>
+                <PrizeFields value={prize} onChange={setPrize} idPrefix="e-prize" />
+                <OrgWalletHint prize={prize} />
+              </>
+            )}
           </Field>
           <Field label={tn("grading")} span="full">
             <GradingFields value={grading} onChange={setGrading} idPrefix="e-grading" />
