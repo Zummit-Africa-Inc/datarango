@@ -4385,7 +4385,7 @@
         "who": "Jede Person mit <p></p> kann sie erstellen und veröffentlichen. Dozent:innen, Manager:innen und Admins haben sie standardmäßig.",
         "catalog": "Datarango-Katalog",
         "allowCatalog": "Kurse aus dem Datarango-Katalog zuweisen",
-        "allowCatalogHint": "Wenn deaktiviert, bieten Zuweisungen nur die eigenen Kurse deiner Organisation an."
+        "allowCatalogHint": "Wenn aus, bieten Zuweisungen nur die eigenen Kurse deiner Organisation an, und die Plätze der Mitglieder öffnen keine anderen Kurse. Mitglieder können weiterhin selbstständig lernen."
       }
     },
     "shell": {

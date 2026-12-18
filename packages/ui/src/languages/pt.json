@@ -4083,7 +4083,7 @@
         "who": "Quem tiver <p></p> pode criá-los e publicá-los. Formadores, gestores e administradores têm-na por predefinição.",
         "catalog": "Catálogo Datarango",
         "allowCatalog": "Atribuir cursos do catálogo Datarango",
-        "allowCatalogHint": "Se estiver desativado, as atribuições só oferecem os cursos da sua organização."
+        "allowCatalogHint": "Quando desativado, as atribuições oferecem apenas os cursos da sua organização, e as vagas dos membros não abrem outros cursos. Os membros ainda podem aprender por conta própria."
       }
     },
     "shell": {
