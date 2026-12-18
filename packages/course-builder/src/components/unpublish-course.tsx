@@ -21,7 +21,7 @@ import {
   useUnpublishCheck,
   useUnpublishCourse,
   type Course,
-} from "@/hooks/catalog";
+} from "../hooks/catalog";
 
 /**
  * Unpublish a published course. The check runs when the dialog opens, so the

@@ -16,7 +16,7 @@ import {
   DialogTrigger,
 } from "@datarango/ui";
 
-import { useMyQuizzes } from "@/hooks/assessment";
+import { useMyQuizzes } from "../hooks/assessment";
 
 /**
  * Sets a module's end-of-module exercise.

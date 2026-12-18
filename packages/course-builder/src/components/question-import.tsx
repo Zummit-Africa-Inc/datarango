@@ -2,7 +2,7 @@
 
 import { csvField, ImportMenu, importEach } from "@datarango/ui";
 
-import { useImportQuestion, type AddQuestionInput, type QuestionKind } from "@/hooks/assessment";
+import { useImportQuestion, type AddQuestionInput, type QuestionKind } from "../hooks/assessment";
 
 const COLUMNS = ["kind", "prompt", "points", "options", "correct", "manual_review"];
 

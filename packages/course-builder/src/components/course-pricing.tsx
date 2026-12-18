@@ -16,9 +16,9 @@ import {
   parsePrices,
 } from "@datarango/ui";
 
-import { useEconomySettings } from "@/hooks/creator";
-import { useUpdateCourse, type Course } from "@/hooks/catalog";
-import { tokensFor, useCoursePrice, useTokenRates, useUpsertCoursePrice } from "@/hooks/economy";
+import { useEconomySettings } from "../hooks/creator";
+import { useUpdateCourse, type Course } from "../hooks/catalog";
+import { tokensFor, useCoursePrice, useTokenRates, useUpsertCoursePrice } from "../hooks/economy";
 
 const CURRENCIES = [
   { code: "NGN", label: "Naira (₦)", symbol: "₦" },

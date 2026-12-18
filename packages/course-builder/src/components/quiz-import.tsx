@@ -7,8 +7,8 @@ import { Download, FileSpreadsheet, Upload } from "lucide-react";
 import { getApi } from "@datarango/api";
 import { Button } from "@datarango/ui";
 
-import type { AuthoredQuestion, Quiz } from "@/hooks/assessment";
-import { downloadQuizTemplate, questionsFromCsv } from "@/lib/quiz-csv";
+import type { AuthoredQuestion, Quiz } from "../hooks/assessment";
+import { downloadQuizTemplate, questionsFromCsv } from "../lib/quiz-csv";
 
 export interface ImportedQuiz {
   quizId: string;

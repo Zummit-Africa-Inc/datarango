@@ -8,12 +8,12 @@ import { getApi } from "@datarango/api";
 
 import { Badge, Button, Checkbox, Input, Label, cn, toast } from "@datarango/ui";
 
-import { BulletField } from "@/components/course-overview-editor";
-import { ExercisePicker } from "@/components/exercise-picker";
-import { LESSON_KINDS, LessonEditor, Toggle, kindInfo } from "@/components/lesson-editor";
-import { MarkdownEditor } from "@/components/markdown-editor";
+import { BulletField } from "./course-overview-editor";
+import { ExercisePicker } from "./exercise-picker";
+import { LESSON_KINDS, LessonEditor, Toggle, kindInfo } from "./lesson-editor";
+import { MarkdownEditor } from "./markdown-editor";
 import { MediaLibraryPicker, type MediaAsset } from "@datarango/media";
-import { SortableItem, SortableList } from "@/components/sortable";
+import { SortableItem, SortableList } from "./sortable";
 import {
   useAddLesson,
   useRemoveLesson,
@@ -23,8 +23,8 @@ import {
   type CourseTreeModule,
   type LessonKind,
   type ModuleInput,
-} from "@/hooks/catalog";
-import { formatDuration } from "@/lib/media-platforms";
+} from "../hooks/catalog";
+import { formatDuration } from "../lib/media-platforms";
 
 interface Draft {
   title: string;

@@ -24,7 +24,7 @@ import {
   type Difficulty,
 } from "@datarango/ui";
 
-import { useCourseOwnerOrgs, useCreateCourse, useCreateOrgCourse } from "@/hooks/catalog";
+import { useCourseOwnerOrgs, useCreateCourse, useCreateOrgCourse } from "../hooks/catalog";
 
 const PERSONAL = "personal";
 
@@ -46,7 +46,14 @@ export const CreateCourseDialog = ({
   trigger,
   defaultOpen = false,
   defaultOrgId,
-}: { trigger?: ReactNode; defaultOpen?: boolean; defaultOrgId?: string } = {}) => {
+  orgOnly = false,
+}: {
+  trigger?: ReactNode;
+  defaultOpen?: boolean;
+  defaultOrgId?: string;
+  /** Console: the course always belongs to `defaultOrgId`; no personal option. */
+  orgOnly?: boolean;
+} = {}) => {
   const router = useRouter();
   const create = useCreateCourse();
   const createForOrg = useCreateOrgCourse();
@@ -56,7 +63,7 @@ export const CreateCourseDialog = ({
   const [owner, setOwner] = useState(defaultOrgId ?? PERSONAL);
   // The requested org may not be one the author can make courses for.
   const ownerValid = owner === PERSONAL || orgs.some((o) => o.id === owner);
-  const effectiveOwner = ownerValid ? owner : PERSONAL;
+  const effectiveOwner = orgOnly && defaultOrgId ? defaultOrgId : ownerValid ? owner : PERSONAL;
   const ownerOrg = orgs.find((o) => o.id === effectiveOwner);
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
@@ -99,7 +106,8 @@ export const CreateCourseDialog = ({
       ...(imageUrl.trim() ? { imageUrl: imageUrl.trim() } : {}),
     };
 
-    if (ownerOrg) createForOrg.mutate({ ...base, orgId: ownerOrg.id }, done);
+    if (orgOnly && defaultOrgId) createForOrg.mutate({ ...base, orgId: defaultOrgId }, done);
+    else if (ownerOrg) createForOrg.mutate({ ...base, orgId: ownerOrg.id }, done);
     else create.mutate({ ...base, prices: [], creatorRevenueShareBps: 0 }, done);
   };
 
@@ -122,7 +130,7 @@ export const CreateCourseDialog = ({
           </DialogHeader>
 
           <div className="space-y-4 py-4">
-            {orgs.length > 0 && (
+            {!orgOnly && orgs.length > 0 && (
               <div className="space-y-1.5">
                 <Label htmlFor="course-owner">Who it&apos;s for</Label>
                 <Select value={effectiveOwner} onValueChange={setOwner}>

@@ -203,6 +203,12 @@ export const ORG_NAV: NavGroup[] = [
         children: [
           { label: "Courses", href: "/courses", permission: "org.courses.manage" },
           {
+            label: "Quizzes",
+            href: "/quizzes",
+            permission: "org.courses.manage",
+            keywords: ["exercises", "assessment"],
+          },
+          {
             label: "Media Library",
             href: "/media",
             permission: "org.courses.manage",

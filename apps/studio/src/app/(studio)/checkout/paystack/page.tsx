@@ -6,7 +6,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 import { CheckoutReturn, type CheckoutReturnState } from "@datarango/ui";
 
-import { useConfirmTokenPurchase } from "@/hooks/economy";
+import { useConfirmTokenPurchase } from "@datarango/course-builder/hooks/economy";
 
 const AUTO_CHECKS = 4;
 

@@ -5,7 +5,11 @@ import { Coins, Trophy } from "lucide-react";
 
 import { BuyTokensDialog, PageLayout, Skeleton, Statistics, WalletStatement } from "@datarango/ui";
 
-import { useBuyTokens, useTokenPacks, useWalletStatement } from "@/hooks/economy";
+import {
+  useBuyTokens,
+  useTokenPacks,
+  useWalletStatement,
+} from "@datarango/course-builder/hooks/economy";
 
 /**
  * The creator's token wallet: the same personal wallet as in the learner app,
