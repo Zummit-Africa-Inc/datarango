@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { BookOpen, CheckCircle2, Clock, GraduationCap, TrendingUp } from "lucide-react";
 import { useState } from "react";
 
-import { Button, Skeleton, Statistics, WidgetRenderer } from "@datarango/ui";
+import { Skeleton, Statistics, TabList, WidgetRenderer } from "@datarango/ui";
 
 import { delta, usePercent, useReportWidgets } from "@/components/report-widgets";
 import { useCourseTitles } from "@/hooks/course-titles";
@@ -65,19 +65,14 @@ export const OrgReportsPanel = ({
         <p className="caption-upper text-muted-foreground">
           {t("scope", { members: summary.membersAssigned, courses: summary.courses })}
         </p>
-        <div className="flex gap-1" role="group" aria-label={t("range")}>
-          {RANGES.map((range) => (
-            <Button
-              key={range}
-              size="sm"
-              variant={range === weeks ? "default" : "outline"}
-              aria-pressed={range === weeks}
-              onClick={() => setWeeks(range)}
-            >
-              {t("weeks", { count: range })}
-            </Button>
-          ))}
-        </div>
+        <TabList
+          activeTab={String(weeks)}
+          onTabChange={(next) => setWeeks(Number(next) as typeof weeks)}
+          tabs={RANGES.map((range) => ({
+            value: String(range),
+            label: t("weeks", { count: range }),
+          }))}
+        />
       </div>
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

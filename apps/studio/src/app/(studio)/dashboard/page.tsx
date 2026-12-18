@@ -13,11 +13,11 @@ import {
   Skeleton,
   Statistics,
   WidgetRenderer,
-  cn,
   listParam,
   useListParams,
   type ChartWidget,
   type TableWidget,
+  TabList,
 } from "@datarango/ui";
 
 const WINDOWS: { value: StatsWindow; label: string }[] = [
@@ -85,24 +85,12 @@ const Dashboard = () => {
   const { data: earnings } = useCreatorEarnings(days);
 
   const windowPicker = (
-    <div role="group" aria-label="Period" className="bg-muted inline-flex rounded-md p-0.5">
-      {WINDOWS.map((w) => (
-        <button
-          key={w.value}
-          type="button"
-          onClick={() => set({ days: w.value })}
-          aria-pressed={days === w.value}
-          className={cn(
-            "rounded-sm px-3 py-1 text-sm transition-colors",
-            days === w.value
-              ? "bg-card text-foreground font-medium shadow-xs"
-              : "text-foreground-muted hover:text-foreground",
-          )}
-        >
-          {w.label}
-        </button>
-      ))}
-    </div>
+    <TabList
+      key="period"
+      activeTab={String(days)}
+      onTabChange={(next) => set({ days: Number(next) })}
+      tabs={WINDOWS.map((w) => ({ value: String(w.value), label: w.label }))}
+    />
   );
 
   if (isLoading || !stats) {

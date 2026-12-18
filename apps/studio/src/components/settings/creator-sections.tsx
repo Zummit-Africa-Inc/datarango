@@ -19,6 +19,7 @@ import {
   Switch,
   Textarea,
   cn,
+  TabList,
 } from "@datarango/ui";
 
 import {
@@ -263,27 +264,23 @@ export const AudiencePanel = () => {
         hint="Learners who follow you hear about your new courses. You can follow them back, remove them or block them."
         className="xl:col-span-2"
       >
-        <div className="flex gap-1">
-          {(["followers", "following"] as const).map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => {
-                setTab(t);
-                setPage(1);
-              }}
-              className={cn(
-                "rounded-md px-3 py-1.5 text-sm capitalize transition-colors",
-                tab === t
-                  ? "bg-primary-soft text-primary font-medium"
-                  : "text-foreground-muted hover:bg-muted",
-              )}
-            >
-              {t} {t === "followers" && followers.data ? `(${followers.data.total})` : ""}
-              {t === "following" && following.data ? `(${following.data.total})` : ""}
-            </button>
-          ))}
-        </div>
+        <TabList
+          activeTab={tab}
+          onTabChange={(next) => {
+            setTab(next as "followers" | "following");
+            setPage(1);
+          }}
+          tabs={[
+            {
+              value: "followers",
+              label: followers.data ? `Followers (${followers.data.total})` : "Followers",
+            },
+            {
+              value: "following",
+              label: following.data ? `Following (${following.data.total})` : "Following",
+            },
+          ]}
+        />
 
         {current.isLoading ? (
           <Skeleton skeleton="list" />
