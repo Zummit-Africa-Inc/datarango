@@ -5,6 +5,7 @@ import { Building2 } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 
+import { ExportButton } from "@/components/export-button";
 import { createOrganizationColumns } from "@/config/columns/orgainzation";
 import { useStaffPermission } from "@datarango/auth";
 import {
@@ -69,11 +70,19 @@ export default function OrganizationsPage() {
                 setPage(1);
               }}
             />
-            {canManage && (
-              <Button asChild size="sm">
-                <Link href="/organizations/new">New organisation</Link>
-              </Button>
-            )}
+            <div className="flex items-center gap-2">
+              <ExportButton
+                path="/staff/orgs"
+                params={{ q: query || undefined }}
+                name="organizations"
+                disabled={!orgs.length}
+              />
+              {canManage && (
+                <Button asChild size="sm">
+                  <Link href="/organizations/new">New organization</Link>
+                </Button>
+              )}
+            </div>
           </div>
 
           {isLoading ? (

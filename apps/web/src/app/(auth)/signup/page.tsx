@@ -34,6 +34,8 @@ const Page = () => {
   // Signing up from an invitation goes back to it (it hands staff roles on to the console).
   const invite = searchParams.get("invite");
   const returnTo = invite ? `/invite/${encodeURIComponent(invite)}` : null;
+  // A staff invitation's link carries the address it was sent to.
+  const invitedEmail = searchParams.get("email") ?? undefined;
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -129,6 +131,7 @@ const Page = () => {
           <Label htmlFor="email">{t("email")}</Label>
           <Input
             autoComplete="email"
+            defaultValue={invitedEmail}
             id="email"
             name="email"
             placeholder={t("emailPlaceholder")}

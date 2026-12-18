@@ -30,6 +30,7 @@ import {
   TableRow,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { Notice, Permission, matches, useFormatDate } from "@/components/console-ui";
 import {
   awaitingPrizeApproval,
@@ -95,6 +96,12 @@ export default function CompetitionsPage() {
       actions={
         canManage
           ? [
+              <ExportButton
+                key="export"
+                path="/arena/competitions"
+                params={{ q: search || undefined }}
+                name="competitions"
+              />,
               <Button key="new" asChild>
                 <Link href="/competitions/new">{t("new")}</Link>
               </Button>,

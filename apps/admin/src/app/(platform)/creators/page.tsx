@@ -17,6 +17,7 @@ import {
   TableRow,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import {
   Notice,
   Pager,
@@ -76,15 +77,23 @@ const Directory = () => {
 
   return (
     <div className="space-y-4">
-      <SearchBox
-        label="Search creators"
-        placeholder="Search by creator name or course title"
-        value={input}
-        onChange={(v) => {
-          setInput(v);
-          setPage(1);
-        }}
-      />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <SearchBox
+          label="Search creators"
+          placeholder="Search by creator name or course title"
+          value={input}
+          onChange={(v) => {
+            setInput(v);
+            setPage(1);
+          }}
+        />
+        <ExportButton
+          path="/staff/creators"
+          params={{ q: query || undefined }}
+          name="creators"
+          disabled={!items.length}
+        />
+      </div>
 
       {isLoading ? (
         <Skeleton skeleton="table" rows={6} columns={6} />

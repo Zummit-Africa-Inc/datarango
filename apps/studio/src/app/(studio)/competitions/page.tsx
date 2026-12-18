@@ -18,6 +18,7 @@ import {
   TableRow,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { useFormatDate } from "@/components/console-ui";
 import { awaitingPrizeApproval, useMyCompetitions, type Competition } from "@/hooks/arena";
 
@@ -39,6 +40,12 @@ export default function StudioCompetitionsPage() {
       title={t("title")}
       subtitle={t("subtitle")}
       actions={[
+        <ExportButton
+          key="export"
+          path="/arena/competitions"
+          name="competitions"
+          disabled={!data?.total}
+        />,
         <Button key="new" asChild>
           <Link href="/competitions/new">
             <Plus className="size-4" />

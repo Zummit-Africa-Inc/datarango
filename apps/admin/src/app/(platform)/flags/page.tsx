@@ -26,6 +26,7 @@ import {
   Textarea,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { Field } from "@/components/form";
 import { Notice, SearchBox, formatDate, useDebounced } from "@/components/people-ui";
 import {
@@ -50,7 +51,10 @@ export default function FeatureFlagsPage() {
   return (
     <PageLayout
       title="Feature Flags"
-      subtitle="Turn features on gradually, or for chosen organisations, without a release."
+      subtitle="Turn features on gradually, or for chosen organizations, without a release."
+      actions={
+        canView ? [<ExportButton key="export" path="/staff/flags" name="feature-flags" />] : []
+      }
     >
       {canView ? (
         <Flags />

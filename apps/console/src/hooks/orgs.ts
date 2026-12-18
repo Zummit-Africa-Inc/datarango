@@ -235,6 +235,26 @@ export const useInviteMember = (orgId: string) =>
     invalidates: [["org-members", orgId], invitesKey(orgId)],
   });
 
+export interface BulkInviteResult {
+  invited: number;
+  skipped: number;
+  failed: number;
+  /** One per uploaded line, in order: invited, skipped (with why) or error (with why). */
+  rows: {
+    email: string;
+    role: string;
+    status: "invited" | "skipped" | "error";
+    detail: string | null;
+  }[];
+}
+
+/** Invites up to 500 people in one request; each line is checked and reported on its own. */
+export const useBulkInvite = (orgId: string) =>
+  useApi.mutation<{ invites: { email: string; role: string }[] }, BulkInviteResult>(
+    `/orgs/${orgId}/invites/bulk`,
+    { invalidates: [["org-members", orgId], invitesKey(orgId)], toast: { error: false } },
+  );
+
 export const useOrgInvites = (orgId: string | null) =>
   useApi.query<PendingInvite[]>(invitesKey(orgId ?? ""), `/orgs/${orgId}/invites`, {
     enabled: !!orgId,

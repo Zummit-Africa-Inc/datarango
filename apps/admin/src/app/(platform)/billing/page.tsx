@@ -23,6 +23,7 @@ import {
   TableRow,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { Notice, Pager, formatDate } from "@/components/people-ui";
 import {
   SUBSCRIPTION_STATUS_LABEL,
@@ -51,7 +52,7 @@ export default function BillingPage() {
   return (
     <PageLayout
       title="Billing Operations"
-      subtitle="Every subscription, newest first. Open an organisation's to change its plan or price."
+      subtitle="Every subscription, newest first. Open an organization's to change its plan or price."
     >
       {canView ? (
         <Subscriptions />
@@ -136,9 +137,17 @@ const Subscriptions = () => {
             </SelectContent>
           </Select>
         </div>
-        <Button asChild size="sm" variant="secondary">
-          <Link href="/billing/plans">Plans and pricing</Link>
-        </Button>
+        <div className="flex items-center gap-2">
+          <ExportButton
+            path="/staff/billing/subscriptions"
+            params={{ audience: audience || undefined, status: status || undefined }}
+            name="subscriptions"
+            disabled={!items.length}
+          />
+          <Button asChild size="sm" variant="secondary">
+            <Link href="/billing/plans">Plans and pricing</Link>
+          </Button>
+        </div>
       </div>
 
       {isLoading ? (

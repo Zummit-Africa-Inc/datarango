@@ -4,6 +4,7 @@ import { Link2, MoreHorizontal, Phone, UserCog } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { useListExport } from "@datarango/api";
 import { useStaffPermission, useUser } from "@datarango/auth";
 import {
   Badge,
@@ -37,6 +38,7 @@ import {
 import { Notice, SearchBox, formatDate, formatRelative } from "@/components/people-ui";
 import { RolePicker } from "@/components/role-picker";
 import { StaffDetailsDialog } from "@/components/staff-details";
+import { StaffImport } from "@/components/staff-import";
 import {
   localTime,
   useResendInvite,
@@ -79,7 +81,8 @@ export default function StaffPage() {
 const StaffList = ({ canManage }: { canManage: boolean }) => {
   const user = useUser();
   const { data: me } = useStaffMe();
-  const { data, isLoading } = useStaffAccounts();
+  const { data, isLoading, refetch } = useStaffAccounts();
+  const { exportList, exporting } = useListExport();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StaffStatus | "all">("all");
   const [editingRoles, setEditingRoles] = useState<StaffAccount | null>(null);
@@ -129,11 +132,22 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
             <SelectItem value="deactivated">Deactivated ({counts.deactivated})</SelectItem>
           </SelectContent>
         </Select>
-        {canManage && (
-          <Button asChild size="sm" className="ml-auto">
-            <Link href="/staff/new">Invite staff</Link>
+        <div className="ml-auto flex items-center gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={exporting || !data?.length}
+            onClick={() => exportList("/staff/accounts", undefined, "staff")}
+          >
+            Export
           </Button>
-        )}
+          {canManage && <StaffImport onDone={() => void refetch()} />}
+          {canManage && (
+            <Button asChild size="sm">
+              <Link href="/staff/new">Invite staff</Link>
+            </Button>
+          )}
+        </div>
       </div>
 
       {isLoading ? (

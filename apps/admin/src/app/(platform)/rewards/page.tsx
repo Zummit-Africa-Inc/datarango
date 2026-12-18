@@ -32,6 +32,7 @@ import {
   TableRow,
 } from "@datarango/ui";
 
+import { ExportButton } from "@/components/export-button";
 import { Field } from "@/components/form";
 import { Notice, Pager, formatDate } from "@/components/people-ui";
 import { usePlatformUsers } from "@/hooks/people";
@@ -178,6 +179,14 @@ const Rules = () => {
             ))}
           </SelectContent>
         </Select>
+        <div className="ml-auto">
+          <ExportButton
+            path="/staff/rewards/rules"
+            params={{ scope: scope || undefined, state: state || undefined }}
+            name="reward-rules"
+            disabled={!items.length}
+          />
+        </div>
       </div>
 
       {isLoading ? (
