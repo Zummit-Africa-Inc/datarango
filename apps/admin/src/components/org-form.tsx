@@ -198,12 +198,12 @@ export const OrgProfileFields = ({
         title="Datarango courses"
         description={
           allowPlatformCourses
-            ? "Members see Datarango's catalogue as well as the organisation's own courses."
-            : "Members only see the organisation's own courses."
+            ? "The organization can assign courses from Datarango's catalog as well as its own."
+            : "The organization can only assign its own courses, and members' seats don't open other courses. Members can still learn on their own."
         }
         action={
           <Switch
-            aria-label="Show Datarango courses to members"
+            aria-label="Let the organization assign Datarango courses"
             checked={allowPlatformCourses}
             onCheckedChange={onAllowPlatformCourses}
           />

@@ -4385,7 +4385,7 @@
         "who": "Anyone with <p></p> can create and publish them. Instructors, managers and admins have it by default.",
         "catalog": "Datarango catalog",
         "allowCatalog": "Assign courses from the Datarango catalog",
-        "allowCatalogHint": "When off, assignments offer only your organization's own courses."
+        "allowCatalogHint": "When off, assignments offer only your organization's own courses, and members' seats don't open other courses. Members can still learn on their own."
       }
     },
     "shell": {
