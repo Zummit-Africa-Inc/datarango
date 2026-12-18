@@ -669,7 +669,13 @@
       "newer": "Más recientes",
       "older": "Más antiguos",
       "noModeration": "Aún no hay moderación",
-      "noModerationHint": "Cada acción y su motivo quedan registrados aquí."
+      "noModerationHint": "Cada acción y su motivo quedan registrados aquí.",
+      "columns": {
+        "action": "Qué pasó",
+        "when": "Cuándo",
+        "thread": "Hilo",
+        "author": "Autor"
+      }
     },
     "log": {
       "line": "<b>{actor}</b> · {action}: {target}",
@@ -2538,7 +2544,13 @@
       "compensated": "Compensado"
     },
     "open": "Abrir",
-    "refunded": "Reembolsado por completo"
+    "refunded": "Reembolsado por completo",
+    "columns": {
+      "entry": "Movimiento",
+      "date": "Fecha",
+      "amount": "Importe",
+      "balance": "Saldo"
+    }
   },
   "achievements": {
     "title": "Logros",
@@ -3223,7 +3235,11 @@
       "accessHint": "Los permisos de su rol después de aplicar las políticas de acceso.",
       "learningOnly": "Solo aprendizaje: sin permisos en la organización.",
       "policiesApplied": "Políticas aplicadas:",
-      "via": "(mediante {via, select, role {el rol} member {el miembro} other {{via}}})"
+      "via": "(mediante {via, select, role {el rol} member {el miembro} other {{via}}})",
+      "columns": {
+        "course": "Curso",
+        "assigned": "Asignado"
+      }
     },
     "memberEdit": {
       "back": "Volver al miembro",
@@ -3323,7 +3339,11 @@
         "noMoreMembers": "No hay más miembros para vincular",
         "chooseRole": "Elige un rol",
         "chooseMember": "Elige un miembro",
-        "attach": "Vincular"
+        "attach": "Vincular",
+        "columns": {
+          "target": "Vinculada a",
+          "attached": "Vinculada"
+        }
       }
     },
     "progressStatus": {
@@ -3695,7 +3715,15 @@
         "answers": "{count, plural, one {# respuesta} other {# respuestas}}",
         "points": "{count, plural, one {# pt por decidir} other {# pts por decidir}}",
         "waiting": "{days, plural, =0 {hoy} one {# día} other {# días}}"
-      }
+      },
+      "columns": {
+        "member": "Miembro",
+        "quiz": "Cuestionario",
+        "answers": "Por calificar",
+        "points": "Puntos por decidir",
+        "waiting": "En espera"
+      },
+      "mark": "Calificar"
     },
     "gradeAttempt": {
       "needs": "Para calificar entregas se necesita el permiso <code></code>.",
@@ -4084,6 +4112,14 @@
       "title": "Consola de Datarango",
       "template": "{page} · Consola de Datarango",
       "description": "Panel de la organización: miembros, asignaciones, progreso y facturación."
+    },
+    "wallet": {
+      "columns": {
+        "pack": "Paquete",
+        "date": "Fecha",
+        "amount": "Importe",
+        "status": "Estado"
+      }
     }
   },
   "floatingLoader": {
@@ -4939,7 +4975,19 @@
         "camera_off": "Cámara apagada",
         "microphone_off": "Micrófono apagado"
       },
-      "disclaimer": "Informado por el navegador del estudiante (comprobaciones {preset, select, strict {estrictas} other {estándar}}), así que tómalo como una señal, no como una prueba."
+      "disclaimer": "Informado por el navegador del estudiante (comprobaciones {preset, select, strict {estrictas} other {estándar}}), así que tómalo como una señal, no como una prueba.",
+      "columns": {
+        "learner": "Estudiante",
+        "submitted": "Enviado",
+        "score": "Puntuación",
+        "result": "Resultado",
+        "proctoring": "Supervisión"
+      },
+      "viewReport": "Informe de supervisión",
+      "openReview": "Abrir revisión",
+      "reportTitle": "Informe de supervisión",
+      "held": "Pendiente de revisión",
+      "invalidated": "Invalidado"
     },
     "quizImport": {
       "csv": {
@@ -5036,7 +5084,14 @@
         "quiz": "Cuestionario",
         "noted": "Registrado",
         "state": "Estado",
-        "submitted": "Enviado"
+        "submitted": "Enviado",
+        "at": "Momento",
+        "event": "Evento",
+        "severity": "Gravedad",
+        "source": "Origen",
+        "outcome": "Decisión",
+        "reason": "Motivo",
+        "decided": "Decidido"
       },
       "learner": "Estudiante {id}",
       "noted": "{count, plural, one {# evento} other {# eventos}}",
@@ -5096,5 +5151,10 @@
         "concurrent_session": "Otro cuestionario supervisado abierto"
       }
     }
+  },
+  "leaderboardTable": {
+    "rank": "Puesto",
+    "participant": "Participante",
+    "score": "Puntuación"
   }
 }

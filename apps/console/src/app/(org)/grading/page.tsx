@@ -3,10 +3,19 @@
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Clock } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ExternalLink } from "lucide-react";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
-import { Badge, Button, PageLayout, Skeleton } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  DataTable,
+  PageLayout,
+  Skeleton,
+  createColumns,
+  type Column,
+} from "@datarango/ui";
 
 import { memberLabel, useOrgMembers, type OrgMember } from "@/hooks/orgs";
 import { useOrgGradingQueue, type GradingQueueItem } from "@/hooks/grading";
@@ -23,7 +32,6 @@ const PAGE_SIZE = 20;
 export default function GradingPage() {
   const { activeOrgId } = useActiveOrg();
   const t = useTranslations("console.grading");
-  const tc = useTranslations("console.common");
   const canGrade = usePermission("org.grading.grade");
   const canViewMembers = usePermission("org.members.view");
 
@@ -56,110 +64,133 @@ export default function GradingPage() {
     );
   }
 
-  const items = data?.items ?? [];
-  const total = data?.total ?? 0;
-  const lastPage = Math.max(1, Math.ceil(total / PAGE_SIZE));
-
   return (
     <PageLayout title={t("title")} subtitle={t("subtitle")}>
       {isLoading ? (
-        <Skeleton skeleton="list" count={4} />
-      ) : items.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">{t("empty")}</p>
-          <p className="text-muted-foreground mx-auto mt-1 max-w-lg text-sm">{t("emptyBody")}</p>
-          <Button asChild variant="outline" className="mt-4">
-            <Link href="/assignments">{t("seeAssignments")}</Link>
-          </Button>
-        </div>
+        <Skeleton skeleton="table" rows={5} columns={5} />
       ) : (
-        <ul className="space-y-2">
-          {items.map((item) => (
-            <QueueRow
-              key={item.attemptId}
-              item={item}
-              member={byUserId.get(item.userId)}
-              canViewMembers={canViewMembers}
-            />
-          ))}
-        </ul>
-      )}
-
-      {lastPage > 1 && (
-        <div className="flex items-center justify-between">
-          <p className="text-muted-foreground text-sm">
-            {t("page", { page, last: lastPage, total })}
-          </p>
-          <div className="flex gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={page <= 1}
-              onClick={() => setPage((p) => p - 1)}
-            >
-              {tc("previous")}
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={page >= lastPage}
-              onClick={() => setPage((p) => p + 1)}
-            >
-              {tc("next")}
-            </Button>
-          </div>
-        </div>
+        <QueueTable
+          items={data?.items ?? []}
+          total={data?.total ?? 0}
+          page={page}
+          onPageChange={setPage}
+          byUserId={byUserId}
+          canViewMembers={canViewMembers}
+        />
       )}
     </PageLayout>
   );
 }
 
-const QueueRow = ({
-  item,
-  member,
+const QueueTable = ({
+  items,
+  total,
+  page,
+  onPageChange,
+  byUserId,
   canViewMembers,
 }: {
-  item: GradingQueueItem;
-  member: OrgMember | undefined;
+  items: GradingQueueItem[];
+  total: number;
+  page: number;
+  onPageChange: (page: number) => void;
+  byUserId: Map<string, OrgMember>;
   canViewMembers: boolean;
 }) => {
-  const t = useTranslations("console.grading.row");
-  const waiting = Date.now() - new Date(item.submittedAt).getTime();
-  const days = Math.floor(waiting / 86_400_000);
+  const t = useTranslations("console.grading");
+  const tr = useTranslations("console.grading.row");
+  const router = useRouter();
+
+  const columns = useMemo(
+    () =>
+      createColumns<GradingQueueItem>({
+        columns: [
+          {
+            id: "member",
+            header: t("columns.member"),
+            cell: ({ row }) => {
+              const member = byUserId.get(row.original.userId);
+              // Names come from the org's own member directory. The fallback
+              // says *why* it is a short id, so "left the org" and "needs a
+              // permission" don't look like the same thing.
+              return (
+                <div className="min-w-0">
+                  <p className="text-ink truncate font-medium">
+                    {member ? memberLabel(member) : `${row.original.userId.slice(0, 8)}…`}
+                  </p>
+                  {!member && (
+                    <p className="text-muted-foreground truncate text-xs">
+                      {canViewMembers ? tr("former") : tr("nameNeeds")}
+                    </p>
+                  )}
+                </div>
+              );
+            },
+          },
+          {
+            id: "quiz",
+            header: t("columns.quiz"),
+            cell: ({ row }) => <span className="text-sm">{row.original.quizTitle}</span>,
+          },
+          {
+            id: "answers",
+            header: t("columns.answers"),
+            cell: ({ row }) => (
+              <Badge variant="outline">
+                {tr("answers", { count: row.original.answersAwaitingReview })}
+              </Badge>
+            ),
+          },
+          {
+            id: "points",
+            header: t("columns.points"),
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs tabular-nums">
+                {tr("points", { count: row.original.pointsAwaitingReview })}
+              </span>
+            ),
+          },
+          {
+            id: "waiting",
+            header: t("columns.waiting"),
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs">
+                {tr("waiting", {
+                  days: Math.floor(
+                    (Date.now() - new Date(row.original.submittedAt).getTime()) / 86_400_000,
+                  ),
+                })}
+              </span>
+            ),
+          },
+        ] satisfies Column<GradingQueueItem>[],
+        actions: (item) => [
+          { label: t("mark"), icon: ExternalLink, href: `/grading/${item.attemptId}` },
+        ],
+        onRowClick: (row) => router.push(`/grading/${row.original.attemptId}`),
+      }),
+    [t, tr, router, byUserId, canViewMembers],
+  );
 
   return (
-    <li>
-      <Link
-        href={`/grading/${item.attemptId}`}
-        className="border-hairline bg-card hover:border-primary-500/40 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xs border px-4 py-3 transition-colors"
-      >
-        <div className="min-w-0 flex-1">
-          {/*
-            Names come from the org's own member directory. The fallback says
-            *why* it is a short id, so "left the org" and "needs a permission"
-            don't look like the same thing.
-          */}
-          <p className="text-ink truncate text-sm font-medium">
-            {member ? memberLabel(member) : `${item.userId.slice(0, 8)}…`}
-          </p>
-          <p className="text-muted-foreground mt-0.5 truncate text-xs">
-            {item.quizTitle}
-            {!member && (
-              <span className="ms-1">· {canViewMembers ? t("former") : t("nameNeeds")}</span>
-            )}
-          </p>
-        </div>
-
-        <Badge variant="outline">{t("answers", { count: item.answersAwaitingReview })}</Badge>
-        <span className="text-muted-foreground text-xs tabular-nums">
-          {t("points", { count: item.pointsAwaitingReview })}
-        </span>
-        <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
-          <Clock className="size-3.5" />
-          {t("waiting", { days })}
-        </span>
-      </Link>
-    </li>
+    <DataTable
+      columns={columns}
+      data={items}
+      total={total}
+      page={page}
+      pageSize={PAGE_SIZE}
+      onPageChange={onPageChange}
+      showPageSizeChange={false}
+      empty={{
+        title: t("empty"),
+        description: t("emptyBody"),
+        action: (
+          <Button asChild variant="outline">
+            <Link href="/assignments">{t("seeAssignments")}</Link>
+          </Button>
+        ),
+      }}
+    />
   );
 };
 

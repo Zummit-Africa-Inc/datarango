@@ -5,7 +5,16 @@ import { useEffect, useMemo, useState } from "react";
 import { BookOpen, CheckCircle2, CircleDashed, EyeOff, Users } from "lucide-react";
 
 import { useActiveOrg, usePermission, usePermissionSomewhere } from "@datarango/auth";
-import { Badge, Button, PageLayout, Skeleton, Statistics } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  DataTable,
+  PageLayout,
+  Skeleton,
+  Statistics,
+  createColumns,
+  type Column,
+} from "@datarango/ui";
 
 import { memberLabel, useOrgMembers, type OrgMember } from "@/hooks/orgs";
 import {
@@ -200,25 +209,7 @@ export default function ProgressPage() {
                 <BucketFilter summary={report.summary} active={bucket} onChange={setBucket} />
               )}
 
-              <section className="border-hairline bg-card overflow-hidden rounded-xs border">
-                <div className="border-hairline text-muted-foreground grid grid-cols-[1.5fr_2fr_auto] gap-4 border-b px-4 py-2 text-xs font-medium uppercase">
-                  <span>{t("member")}</span>
-                  <span>{t("progress")}</span>
-                  <span className="text-end">{t("lastActivity")}</span>
-                </div>
-                {rows.length === 0 ? (
-                  <p className="text-muted-foreground px-4 py-6 text-sm">{t("emptyGroup")}</p>
-                ) : (
-                  rows.map((member) => (
-                    <MemberProgressRow
-                      key={member.userId}
-                      progress={member}
-                      member={byUserId.get(member.userId)}
-                      canViewMembers={canViewMembers}
-                    />
-                  ))
-                )}
-              </section>
+              <ProgressTable rows={rows} byUserId={byUserId} canViewMembers={canViewMembers} />
 
               {/*
                 Stated where the number is, not in a footnote: a manager reading
@@ -284,11 +275,60 @@ const BucketFilter = ({
   );
 };
 
-const MemberProgressRow = ({
+const ProgressTable = ({
+  rows,
+  byUserId,
+  canViewMembers,
+}: {
+  rows: OrgMemberProgress[];
+  byUserId: Map<string, OrgMember>;
+  canViewMembers: boolean;
+}) => {
+  const t = useTranslations("console.progress");
+  const columns = useMemo(
+    () =>
+      createColumns<OrgMemberProgress>({
+        columns: (["member", "progress", "activity"] as const).map(
+          (part) =>
+            ({
+              id: part,
+              header: t(
+                part === "member" ? "member" : part === "progress" ? "progress" : "lastActivity",
+              ),
+              cell: ({ row }) => (
+                <MemberProgressCell
+                  part={part}
+                  progress={row.original}
+                  member={byUserId.get(row.original.userId)}
+                  canViewMembers={canViewMembers}
+                />
+              ),
+            }) satisfies Column<OrgMemberProgress>,
+        ),
+      }),
+    [t, byUserId, canViewMembers],
+  );
+  return (
+    <DataTable
+      columns={columns}
+      data={rows}
+      total={rows.length}
+      pageSize={Math.max(rows.length, 1)}
+      onPageChange={() => undefined}
+      showPageSizeChange={false}
+      empty={{ title: t("emptyGroup") }}
+    />
+  );
+};
+
+/** One cell of a member's progress row. */
+const MemberProgressCell = ({
+  part,
   progress,
   member,
   canViewMembers,
 }: {
+  part: "member" | "progress" | "activity";
   progress: OrgMemberProgress;
   member: OrgMember | undefined;
   canViewMembers: boolean;
@@ -296,9 +336,9 @@ const MemberProgressRow = ({
   const t = useTranslations("console.progress.row");
   const format = useFormatter();
   const day = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
-  return (
-    <div className="border-hairline grid grid-cols-[1.5fr_2fr_auto] items-center gap-4 border-b px-4 py-3 text-sm last:border-0">
-      <span className="min-w-0">
+  if (part === "member")
+    return (
+      <span className="block min-w-0">
         {member ? (
           <>
             <span className="text-ink block truncate">{memberLabel(member)}</span>
@@ -315,8 +355,11 @@ const MemberProgressRow = ({
           </span>
         )}
       </span>
+    );
 
-      <span className="min-w-0">
+  if (part === "progress")
+    return (
+      <span className="block min-w-48">
         {!progress.progressVisible ? (
           <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
             <EyeOff className="size-3.5 shrink-0" />
@@ -352,23 +395,24 @@ const MemberProgressRow = ({
           </>
         )}
       </span>
+    );
 
-      <span className="text-muted-foreground text-end text-xs">
-        {progress.completed ? (
-          <Badge variant="success">
-            {progress.completedAt
-              ? t("completedOn", { date: day(progress.completedAt) })
-              : t("completed")}
-          </Badge>
-        ) : !progress.progressVisible ? (
-          <span>{t("assignedOn", { date: day(progress.assignedAt) })}</span>
-        ) : progress.lastActivityAt ? (
-          day(progress.lastActivityAt)
-        ) : (
-          <Badge variant="outline">{t("notStarted")}</Badge>
-        )}
-      </span>
-    </div>
+  return (
+    <span className="text-muted-foreground text-xs">
+      {progress.completed ? (
+        <Badge variant="success">
+          {progress.completedAt
+            ? t("completedOn", { date: day(progress.completedAt) })
+            : t("completed")}
+        </Badge>
+      ) : !progress.progressVisible ? (
+        <span>{t("assignedOn", { date: day(progress.assignedAt) })}</span>
+      ) : progress.lastActivityAt ? (
+        day(progress.lastActivityAt)
+      ) : (
+        <Badge variant="outline">{t("notStarted")}</Badge>
+      )}
+    </span>
   );
 };
 

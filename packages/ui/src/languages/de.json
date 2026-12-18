@@ -709,7 +709,13 @@
       "newer": "Neuere",
       "older": "Ältere",
       "noModeration": "Noch keine Moderation",
-      "noModerationHint": "Jede Aktion und ihr Grund werden hier protokolliert."
+      "noModerationHint": "Jede Aktion und ihr Grund werden hier protokolliert.",
+      "columns": {
+        "action": "Was passiert ist",
+        "when": "Wann",
+        "thread": "Thema",
+        "author": "Verfasst von"
+      }
     },
     "log": {
       "line": "<b>{actor}</b> {action} {target}",
@@ -2745,7 +2751,13 @@
     },
     "open": "Öffnen",
     "refunded": "Vollständig erstattet",
-    "tokensWord": "{count, plural, one {Token} other {Tokens}}"
+    "tokensWord": "{count, plural, one {Token} other {Tokens}}",
+    "columns": {
+      "entry": "Eintrag",
+      "date": "Datum",
+      "amount": "Betrag",
+      "balance": "Saldo"
+    }
   },
   "achievements": {
     "title": "Erfolge",
@@ -3430,7 +3442,11 @@
       "accessHint": "Berechtigungen ihrer Rolle nach Anwendung etwaiger Zugriffsrichtlinien.",
       "learningOnly": "Nur Lernen – keine Organisationsberechtigungen.",
       "policiesApplied": "Angewendete Richtlinien:",
-      "via": "(über {via, select, role {Rolle} member {Mitglied} other {{via}}})"
+      "via": "(über {via, select, role {Rolle} member {Mitglied} other {{via}}})",
+      "columns": {
+        "course": "Kurs",
+        "assigned": "Zugewiesen"
+      }
     },
     "memberEdit": {
       "back": "Zurück zum Mitglied",
@@ -3537,7 +3553,11 @@
         "noMoreMembers": "Keine weiteren Mitglieder zum Zuweisen",
         "chooseRole": "Rolle wählen",
         "chooseMember": "Mitglied wählen",
-        "attach": "Zuweisen"
+        "attach": "Zuweisen",
+        "columns": {
+          "target": "Angehängt an",
+          "attached": "Angehängt"
+        }
       }
     },
     "progressStatus": {
@@ -3997,7 +4017,15 @@
         "answers": "{count, plural, one {# Antwort} other {# Antworten}}",
         "points": "{count, plural, one {# Pkt. offen} other {# Pkt. offen}}",
         "waiting": "{days, plural, =0 {heute} one {# Tag} other {# Tage}}"
-      }
+      },
+      "columns": {
+        "member": "Mitglied",
+        "quiz": "Quiz",
+        "answers": "Zu bewerten",
+        "points": "Offene Punkte",
+        "waiting": "Wartet seit"
+      },
+      "mark": "Bewerten"
     },
     "gradeAttempt": {
       "needs": "Zum Bewerten von Einreichungen wird die Berechtigung <code></code> benötigt.",
@@ -4436,6 +4464,12 @@
         "doneTitleBare": "Tokens hinzugefügt",
         "doneBody": "Sie sind in der Wallet deiner Organisation, bereit für Wettbewerbspreise.",
         "toWallet": "Zur Wallet"
+      },
+      "columns": {
+        "pack": "Paket",
+        "date": "Datum",
+        "amount": "Betrag",
+        "status": "Status"
       }
     }
   },
@@ -5449,7 +5483,19 @@
         "camera_off": "Kamera ausgeschaltet",
         "microphone_off": "Mikrofon ausgeschaltet"
       },
-      "disclaimer": "Vom Browser der lernenden Person gemeldet ({preset, select, strict {strenge} other {Standard-}}Prüfungen), also ein Hinweis, kein Beweis."
+      "disclaimer": "Vom Browser der lernenden Person gemeldet ({preset, select, strict {strenge} other {Standard-}}Prüfungen), also ein Hinweis, kein Beweis.",
+      "columns": {
+        "learner": "Lernende Person",
+        "submitted": "Eingereicht",
+        "score": "Punktzahl",
+        "result": "Ergebnis",
+        "proctoring": "Aufsicht"
+      },
+      "viewReport": "Aufsichtsbericht",
+      "openReview": "Prüfung öffnen",
+      "reportTitle": "Aufsichtsbericht",
+      "held": "Wartet auf Prüfung",
+      "invalidated": "Ungültig"
     },
     "quizImport": {
       "csv": {
@@ -5546,7 +5592,14 @@
         "quiz": "Quiz",
         "noted": "Festgestellt",
         "state": "Status",
-        "submitted": "Eingereicht"
+        "submitted": "Eingereicht",
+        "at": "Zeit",
+        "event": "Ereignis",
+        "severity": "Schweregrad",
+        "source": "Quelle",
+        "outcome": "Entscheidung",
+        "reason": "Begründung",
+        "decided": "Entschieden"
       },
       "learner": "Lernende Person {id}",
       "noted": "{count, plural, one {# Ereignis} other {# Ereignisse}}",
@@ -5606,5 +5659,10 @@
         "concurrent_session": "Weiteres beaufsichtigtes Quiz geöffnet"
       }
     }
+  },
+  "leaderboardTable": {
+    "rank": "Platz",
+    "participant": "Teilnehmende Person",
+    "score": "Punktzahl"
   }
 }

@@ -1,10 +1,17 @@
 "use client";
 
-import { MailWarning } from "lucide-react";
-import { useState } from "react";
+import { MailWarning, RotateCcw } from "lucide-react";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
-import { Button, PageLayout, Skeleton } from "@datarango/ui";
+import {
+  DataTable,
+  PageLayout,
+  Skeleton,
+  TabList,
+  createColumns,
+  type Column,
+} from "@datarango/ui";
 
 import {
   useDeadLetters,
@@ -33,14 +40,14 @@ export default function DeadLettersPage() {
 
   const [channel, setChannel] = useState<NotificationChannel | undefined>();
   const [page, setPage] = useState(1);
-  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [selection, setSelection] = useState<Record<string, true>>({});
 
   const { data, isLoading } = useDeadLetters({ channel, page, pageSize: PAGE_SIZE });
   const requeue = useRequeueDeadLetters();
 
   const items = data?.items ?? [];
   const total = data?.total ?? 0;
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const columns = useMemo(() => deadLetterColumns(canRequeue), [canRequeue]);
 
   if (!canRead) {
     return (
@@ -56,175 +63,118 @@ export default function DeadLettersPage() {
     );
   }
 
-  const toggle = (id: string) =>
-    setSelected((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-
-  const allOnPage = items.length > 0 && items.every((i) => selected.has(i.id));
-  const toggleAll = () => setSelected(allOnPage ? new Set() : new Set(items.map((i) => i.id)));
-
-  const requeueSelected = () =>
-    requeue.mutate(
-      { ids: [...selected] },
-      {
-        onSuccess: () => {
-          setSelected(new Set());
-          setPage(1);
-        },
-      },
-    );
-
   return (
     <PageLayout
       title="Failed Notifications"
       subtitle="Retries exhausted or failed permanently. Nothing here is deleted; requeueing gives a fresh retry budget."
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1">
-          {CHANNELS.map((c) => (
-            <Button
-              key={c.label}
-              size="sm"
-              variant={channel === c.value ? "default" : "ghost"}
-              onClick={() => {
-                setChannel(c.value);
-                setPage(1);
-                setSelected(new Set());
-              }}
-            >
-              {c.label}
-            </Button>
-          ))}
-        </div>
-
-        {canRequeue ? (
-          <Button
-            size="sm"
-            disabled={selected.size === 0 || requeue.isPending}
-            onClick={requeueSelected}
-          >
-            Requeue {selected.size > 0 ? selected.size : ""} selected
-          </Button>
-        ) : (
-          <p className="text-muted-foreground text-xs">
-            Requeueing needs the notifications.manage permission.
-          </p>
-        )}
-      </div>
+      <TabList
+        activeTab={channel ?? "all"}
+        onTabChange={(value) => {
+          setChannel(value === "all" ? undefined : (value as NotificationChannel));
+          setPage(1);
+          setSelection({});
+        }}
+        tabs={CHANNELS.map((c) => ({ value: c.value ?? "all", label: c.label }))}
+      />
+      {!canRequeue && (
+        <p className="text-muted-foreground text-xs">
+          Requeueing needs the notifications.manage permission.
+        </p>
+      )}
 
       {isLoading ? (
         <Skeleton skeleton="table" rows={5} columns={4} />
-      ) : items.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <MailWarning className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">No failed notifications</p>
-          <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
-            Every queued notification was delivered or is still being retried.
-          </p>
-        </div>
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <div className="border-hairline text-muted-foreground grid min-w-180 grid-cols-[auto_1.2fr_1fr_2fr_auto] gap-4 border-b px-4 py-2 text-xs font-medium uppercase">
-            {canRequeue ? (
-              <input
-                aria-label="Select all on this page"
-                checked={allOnPage}
-                onChange={toggleAll}
-                type="checkbox"
-              />
-            ) : (
-              <span />
-            )}
-            <span>Recipient</span>
-            <span>Template</span>
-            <span>Last error</span>
-            <span>Failed</span>
-          </div>
-          {items.map((item) => (
-            <Row
-              key={item.id}
-              item={item}
-              selectable={canRequeue}
-              selected={selected.has(item.id)}
-              onToggle={() => toggle(item.id)}
-            />
-          ))}
-        </div>
-      )}
-
-      {total > PAGE_SIZE && (
-        <div className="flex items-center justify-between">
-          <p className="text-muted-foreground text-sm">
-            Page {page} of {pages} · {total} failed
-          </p>
-          <div className="flex gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={page <= 1}
-              onClick={() => setPage((p) => p - 1)}
-            >
-              Previous
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={page >= pages}
-              onClick={() => setPage((p) => p + 1)}
-            >
-              Next
-            </Button>
-          </div>
-        </div>
+        <DataTable
+          columns={columns}
+          data={items}
+          total={total}
+          page={page}
+          pageSize={PAGE_SIZE}
+          onPageChange={(next) => {
+            setPage(next);
+            setSelection({});
+          }}
+          showPageSizeChange={false}
+          rowSelection={selection}
+          onRowSelectionChange={setSelection}
+          bulkActions={
+            canRequeue
+              ? [
+                  {
+                    label: requeue.isPending ? "Requeueing…" : "Requeue selected",
+                    icon: RotateCcw,
+                    onClick: (rows) =>
+                      requeue.mutate(
+                        { ids: rows.map((r) => r.id) },
+                        {
+                          onSuccess: () => {
+                            setSelection({});
+                            setPage(1);
+                          },
+                        },
+                      ),
+                  },
+                ]
+              : undefined
+          }
+          empty={{
+            icon: MailWarning,
+            title: "No failed notifications",
+            description: "Every queued notification was delivered or is still being retried.",
+          }}
+        />
       )}
     </PageLayout>
   );
 }
 
-const Row = ({
-  item,
-  selectable,
-  selected,
-  onToggle,
-}: {
-  item: DeadLetter;
-  selectable: boolean;
-  selected: boolean;
-  onToggle: () => void;
-}) => (
-  <div className="border-hairline grid min-w-180 grid-cols-[auto_1.2fr_1fr_2fr_auto] items-start gap-4 border-b px-4 py-3 text-sm last:border-0">
-    {selectable ? (
-      <input
-        aria-label={`Select notification to ${item.recipient}`}
-        checked={selected}
-        className="mt-1"
-        onChange={onToggle}
-        type="checkbox"
-      />
-    ) : (
-      <span />
-    )}
-    <div className="min-w-0">
-      <p className="text-ink truncate">{item.recipient}</p>
-      <p className="text-muted-foreground text-xs">
-        {item.channel} · {item.category}
-      </p>
-    </div>
-    <div className="min-w-0">
-      <p className="mono-data text-ink truncate text-xs">{item.template}</p>
-      <p className="text-muted-foreground text-xs">
-        {item.attempts} attempt{item.attempts === 1 ? "" : "s"}
-      </p>
-    </div>
-    <p className="text-muted-foreground line-clamp-3 text-xs wrap-break-word">
-      {item.lastError ?? "No error recorded."}
-    </p>
-    <span className="text-muted-foreground text-xs whitespace-nowrap">
-      {new Date(item.deadAt).toLocaleString()}
-    </span>
-  </div>
-);
+const deadLetterColumns = (selectable: boolean) =>
+  createColumns<DeadLetter>({
+    selectable,
+    columns: [
+      {
+        id: "recipient",
+        header: "Recipient",
+        cell: ({ row }) => (
+          <div className="min-w-0">
+            <p className="text-ink truncate">{row.original.recipient}</p>
+            <p className="text-muted-foreground text-xs">
+              {row.original.channel} · {row.original.category}
+            </p>
+          </div>
+        ),
+      },
+      {
+        id: "template",
+        header: "Template",
+        cell: ({ row }) => (
+          <div className="min-w-0">
+            <p className="mono-data text-ink truncate text-xs">{row.original.template}</p>
+            <p className="text-muted-foreground text-xs">
+              {row.original.attempts} attempt{row.original.attempts === 1 ? "" : "s"}
+            </p>
+          </div>
+        ),
+      },
+      {
+        id: "error",
+        header: "Last error",
+        cell: ({ row }) => (
+          <p className="text-muted-foreground line-clamp-3 max-w-md text-xs wrap-break-word">
+            {row.original.lastError ?? "No error recorded."}
+          </p>
+        ),
+      },
+      {
+        id: "failed",
+        header: "Failed",
+        cell: ({ row }) => (
+          <span className="text-muted-foreground text-xs whitespace-nowrap">
+            {new Date(row.original.deadAt).toLocaleString()}
+          </span>
+        ),
+      },
+    ] satisfies Column<DeadLetter>[],
+  });

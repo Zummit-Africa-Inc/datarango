@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { ArrowDownLeft, ArrowUpRight, Coins, Undo2 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useFormatMoney } from "../../hooks/use-format-money";
 import { cn } from "../../lib/utils";
@@ -17,6 +17,8 @@ import {
   DialogTitle,
 } from "../ui/dialog";
 import { Skeleton } from "./skeleton";
+import { DataTable } from "./data-table";
+import { createColumns, type Column } from "../../config/table-helpers";
 
 /** A fixed token pack (PRICING.md §5.5). */
 export interface TokenPack {
@@ -222,20 +224,103 @@ export const StatementRow = ({ entry }: { entry: StatementLine }) => {
   );
 };
 
-/** A titled list of statement lines. */
+/**
+ * A titled statement. `table` (studio, console) renders it as a DataTable;
+ * the default list is the learner app's.
+ */
 export const WalletStatement = ({
   title,
   entries,
+  table = false,
 }: {
   title: string;
   entries: StatementLine[];
-}) => (
-  <div className="border-hairline bg-card rounded-xs border">
-    <h2 className="border-hairline text-ink border-b px-4 py-3 text-sm font-medium">{title}</h2>
-    <ul>
-      {entries.map((entry) => (
-        <StatementRow entry={entry} key={entry.id} />
-      ))}
-    </ul>
-  </div>
-);
+  table?: boolean;
+}) =>
+  table ? (
+    <StatementTable title={title} entries={entries} />
+  ) : (
+    <div className="border-hairline bg-card rounded-xs border">
+      <h2 className="border-hairline text-ink border-b px-4 py-3 text-sm font-medium">{title}</h2>
+      <ul>
+        {entries.map((entry) => (
+          <StatementRow entry={entry} key={entry.id} />
+        ))}
+      </ul>
+    </div>
+  );
+
+const StatementTable = ({ title, entries }: { title: string; entries: StatementLine[] }) => {
+  const t = useTranslations("wallet");
+  const format = useFormatter();
+  const columns = useMemo(
+    () =>
+      createColumns<StatementLine>({
+        columns: [
+          {
+            id: "entry",
+            header: t("columns.entry"),
+            cell: ({ row }) => (
+              <div className="min-w-0">
+                <p className="text-ink truncate font-medium">
+                  {row.original.memo || t(`kind.${row.original.kind}`)}
+                </p>
+                <p className="text-muted-foreground text-xs">{t(`kind.${row.original.kind}`)}</p>
+              </div>
+            ),
+          },
+          {
+            id: "date",
+            header: t("columns.date"),
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs">
+                {format.dateTime(new Date(row.original.createdAt), {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })}
+              </span>
+            ),
+          },
+          {
+            id: "amount",
+            header: t("columns.amount"),
+            cell: ({ row }) => (
+              <span
+                className={cn(
+                  "mono-data font-medium",
+                  row.original.amount > 0 ? "text-emerald-600" : "text-ink",
+                )}
+              >
+                {format.number(row.original.amount, { signDisplay: "exceptZero" })}
+              </span>
+            ),
+          },
+          {
+            id: "balance",
+            header: t("columns.balance"),
+            cell: ({ row }) => (
+              <span className="mono-data text-muted-foreground text-xs">
+                {format.number(row.original.balanceAfter)}
+              </span>
+            ),
+          },
+        ] satisfies Column<StatementLine>[],
+      }),
+    [t, format],
+  );
+
+  return (
+    <section className="space-y-2">
+      <h2 className="text-ink text-sm font-medium">{title}</h2>
+      <DataTable
+        columns={columns}
+        data={entries}
+        total={entries.length}
+        pageSize={Math.max(entries.length, 1)}
+        onPageChange={() => undefined}
+        showPageSizeChange={false}
+      />
+    </section>
+  );
+};

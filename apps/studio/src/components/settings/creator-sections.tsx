@@ -11,7 +11,7 @@ import {
   EmptyState,
   Input,
   Label,
-  Pagination,
+  DataTable,
   Select,
   SelectContent,
   SelectItem,
@@ -21,6 +21,8 @@ import {
   Switch,
   Textarea,
   cn,
+  createColumns,
+  type Column,
   TabList,
 } from "@datarango/ui";
 
@@ -290,7 +292,7 @@ export const AudiencePanel = () => {
         />
 
         {current.isLoading ? (
-          <Skeleton skeleton="list" />
+          <Skeleton skeleton="table" rows={4} columns={2} />
         ) : people.length === 0 ? (
           <EmptyState
             icon={Users}
@@ -302,111 +304,108 @@ export const AudiencePanel = () => {
             }
           />
         ) : (
-          <ul className="border-border divide-border divide-y rounded-md border">
-            {people.map((p) => (
-              <PersonItem
-                key={p.userId}
-                person={p}
-                mode={tab}
-                busy={follow.isPending || unfollow.isPending || remove.isPending || block.isPending}
-                onFollow={() => follow.mutate({ creatorId: p.userId })}
-                onUnfollow={() => unfollow.mutate({ creatorId: p.userId })}
-                onRemove={() => remove.mutate({ userId: p.userId })}
-                onBlock={() => block.mutate({ userId: p.userId })}
-              />
-            ))}
-          </ul>
-        )}
-        {total > 20 && (
-          <Pagination page={page} pageSize={20} total={total} onPageChange={setPage} />
+          <DataTable
+            columns={personColumns(tab, {
+              follow: (p) => follow.mutate({ creatorId: p.userId }),
+              unfollow: (p) => unfollow.mutate({ creatorId: p.userId }),
+              remove: (p) => remove.mutate({ userId: p.userId }),
+              block: (p) => block.mutate({ userId: p.userId }),
+            })}
+            data={people}
+            total={total}
+            page={page}
+            pageSize={20}
+            onPageChange={setPage}
+            showPageSizeChange={false}
+          />
         )}
       </Panel>
 
       <Panel title="Favorited courses" hint="How many learners saved each of your courses.">
-        {(favorites?.courses ?? []).length === 0 ? (
-          <p className="text-foreground-muted text-sm">No favorites yet.</p>
-        ) : (
-          <ul className="space-y-3">
-            {favorites!.courses.map((c) => (
-              <li key={c.courseId} className="flex items-center gap-3 text-sm">
-                <Heart className="text-foreground-muted size-4 shrink-0" />
-                <span className="text-foreground min-w-0 flex-1 truncate">{c.title}</span>
-                <span className="text-foreground font-medium tabular-nums">{c.count}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+        <DataTable
+          columns={favoriteColumns}
+          data={favorites?.courses ?? []}
+          total={favorites?.courses.length ?? 0}
+          pageSize={Math.max(favorites?.courses.length ?? 0, 1)}
+          onPageChange={() => undefined}
+          showPageSizeChange={false}
+          empty={{ icon: Heart, title: "No favorites yet." }}
+        />
       </Panel>
     </div>
   );
 };
 
-const PersonItem = ({
-  person,
-  mode,
-  busy,
-  onFollow,
-  onUnfollow,
-  onRemove,
-  onBlock,
-}: {
-  person: PersonRow;
-  mode: "followers" | "following";
-  busy: boolean;
-  onFollow: () => void;
-  onUnfollow: () => void;
-  onRemove: () => void;
-  onBlock: () => void;
-}) => (
-  <li className="flex flex-wrap items-center gap-3 px-4 py-3">
-    <span className="bg-muted text-foreground grid size-9 shrink-0 place-items-center rounded-full text-sm font-medium">
-      {person.displayName.slice(0, 1).toUpperCase()}
-    </span>
-    <span className="min-w-0 flex-1">
-      <span className="text-foreground flex items-center gap-2 text-sm font-medium">
-        <span className="truncate">{person.displayName}</span>
-        {person.isCreator && (
-          <Badge tone="info" appearance="soft" size="sm">
-            Creator
-          </Badge>
-        )}
-        {mode === "followers" && person.followsBack && (
-          <Badge tone="neutral" appearance="soft" size="sm">
-            You follow
-          </Badge>
-        )}
-      </span>
-      <span className="text-foreground-muted block text-xs">Since {since(person.since)}</span>
-    </span>
-    {mode === "followers" ? (
-      <>
-        {person.isCreator &&
-          (person.followsBack ? (
-            <Button size="sm" variant="outline" disabled={busy} onClick={onUnfollow}>
-              Unfollow
-            </Button>
-          ) : (
-            <Button size="sm" variant="outline" disabled={busy} onClick={onFollow}>
-              <UserPlus className="size-4" />
-              Follow back
-            </Button>
-          ))}
-        <Button size="sm" variant="ghost" disabled={busy} onClick={onRemove}>
-          <UserMinus className="size-4" />
-          Remove
-        </Button>
-        <Button size="sm" variant="ghost" disabled={busy} onClick={onBlock}>
-          <Ban className="size-4" />
-          Block
-        </Button>
-      </>
-    ) : (
-      <Button size="sm" variant="outline" disabled={busy} onClick={onUnfollow}>
-        Unfollow
-      </Button>
-    )}
-  </li>
-);
+type PersonActions = Record<"follow" | "unfollow" | "remove" | "block", (p: PersonRow) => void>;
+
+const personColumns = (mode: "followers" | "following", act: PersonActions) =>
+  createColumns<PersonRow>({
+    columns: [
+      {
+        id: "person",
+        header: "Person",
+        cell: ({ row }) => {
+          const person = row.original;
+          return (
+            <div className="flex items-center gap-3">
+              <span className="bg-muted text-foreground grid size-9 shrink-0 place-items-center rounded-full text-sm font-medium">
+                {person.displayName.slice(0, 1).toUpperCase()}
+              </span>
+              <span className="text-foreground flex min-w-0 items-center gap-2 text-sm font-medium">
+                <span className="truncate">{person.displayName}</span>
+                {person.isCreator && (
+                  <Badge tone="info" appearance="soft" size="sm">
+                    Creator
+                  </Badge>
+                )}
+                {mode === "followers" && person.followsBack && (
+                  <Badge tone="neutral" appearance="soft" size="sm">
+                    You follow
+                  </Badge>
+                )}
+              </span>
+            </div>
+          );
+        },
+      },
+      {
+        id: "since",
+        header: "Since",
+        cell: ({ row }) => (
+          <span className="text-foreground-muted text-xs">{since(row.original.since)}</span>
+        ),
+      },
+    ] satisfies Column<PersonRow>[],
+    actions: (p) =>
+      mode === "followers"
+        ? [
+            ...(p.isCreator
+              ? p.followsBack
+                ? [{ label: "Unfollow", icon: UserMinus, onClick: () => act.unfollow(p) }]
+                : [{ label: "Follow back", icon: UserPlus, onClick: () => act.follow(p) }]
+              : []),
+            { label: "Remove", icon: UserMinus, onClick: () => act.remove(p) },
+            { label: "Block", icon: Ban, variant: "destructive", onClick: () => act.block(p) },
+          ]
+        : [{ label: "Unfollow", icon: UserMinus, onClick: () => act.unfollow(p) }],
+  });
+
+type FavoriteCourse = { courseId: string; title: string; count: number };
+
+const favoriteColumns = createColumns<FavoriteCourse>({
+  columns: [
+    {
+      id: "course",
+      header: "Course",
+      cell: ({ row }) => <span className="text-foreground">{row.original.title}</span>,
+    },
+    {
+      id: "count",
+      header: "Favorites",
+      cell: ({ row }) => <span className="font-medium tabular-nums">{row.original.count}</span>,
+    },
+  ] satisfies Column<FavoriteCourse>[],
+});
 
 /* --------------------------------- economy ---------------------------------- */
 

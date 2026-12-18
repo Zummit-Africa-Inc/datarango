@@ -669,7 +669,13 @@
       "newer": "Mpya zaidi",
       "older": "Za zamani",
       "noModeration": "Bado hakuna usimamizi",
-      "noModerationHint": "Kila kitendo na sababu yake vinarekodiwa hapa."
+      "noModerationHint": "Kila kitendo na sababu yake vinarekodiwa hapa.",
+      "columns": {
+        "action": "Kilichotokea",
+        "when": "Lini",
+        "thread": "Mada",
+        "author": "Mwandishi"
+      }
     },
     "log": {
       "line": "<b>{actor}</b> · {action}: {target}",
@@ -2538,7 +2544,13 @@
       "compensated": "Imefidiwa"
     },
     "open": "Fungua",
-    "refunded": "Zimerudishwa zote"
+    "refunded": "Zimerudishwa zote",
+    "columns": {
+      "entry": "Kipengee",
+      "date": "Tarehe",
+      "amount": "Kiasi",
+      "balance": "Salio"
+    }
   },
   "achievements": {
     "title": "Mafanikio",
@@ -3223,7 +3235,11 @@
       "accessHint": "Ruhusa za jukumu lake baada ya sera za ufikiaji kutumika.",
       "learningOnly": "Kujifunza pekee — hana ruhusa za shirika.",
       "policiesApplied": "Sera zilizotumika:",
-      "via": "(kupitia {via, select, role {jukumu} member {mwanachama} other {{via}}})"
+      "via": "(kupitia {via, select, role {jukumu} member {mwanachama} other {{via}}})",
+      "columns": {
+        "course": "Kozi",
+        "assigned": "Imekabidhiwa"
+      }
     },
     "memberEdit": {
       "back": "Rudi kwa mwanachama",
@@ -3323,7 +3339,11 @@
         "noMoreMembers": "Hakuna wanachama zaidi ya kuambatisha",
         "chooseRole": "Chagua jukumu",
         "chooseMember": "Chagua mwanachama",
-        "attach": "Ambatisha"
+        "attach": "Ambatisha",
+        "columns": {
+          "target": "Imeambatishwa kwa",
+          "attached": "Imeambatishwa"
+        }
       }
     },
     "progressStatus": {
@@ -3695,7 +3715,15 @@
         "answers": "{count, plural, one {jibu #} other {majibu #}}",
         "points": "{count, plural, one {alama # haijaamuliwa} other {alama # hazijaamuliwa}}",
         "waiting": "{days, plural, =0 {leo} one {siku #} other {siku #}}"
-      }
+      },
+      "columns": {
+        "member": "Mwanachama",
+        "quiz": "Jaribio",
+        "answers": "Za kusahihisha",
+        "points": "Alama za kuamua",
+        "waiting": "Inasubiri"
+      },
+      "mark": "Sahihisha"
     },
     "gradeAttempt": {
       "needs": "Kusahihisha majibu kunahitaji ruhusa ya <code></code>.",
@@ -4084,6 +4112,14 @@
       "title": "Konsoli ya Datarango",
       "template": "{page} · Konsoli ya Datarango",
       "description": "Dashibodi ya shirika — wanachama, ugawaji, maendeleo, malipo."
+    },
+    "wallet": {
+      "columns": {
+        "pack": "Kifurushi",
+        "date": "Tarehe",
+        "amount": "Kiasi",
+        "status": "Hali"
+      }
     }
   },
   "floatingLoader": {
@@ -4939,7 +4975,19 @@
         "camera_off": "Kamera imezimwa",
         "microphone_off": "Maikrofoni imezimwa"
       },
-      "disclaimer": "Imeripotiwa na kivinjari cha mwanafunzi (ukaguzi wa {preset, select, strict {kiwango kikali} other {kiwango cha kawaida}}), kwa hiyo ichukue kama ishara, si ushahidi."
+      "disclaimer": "Imeripotiwa na kivinjari cha mwanafunzi (ukaguzi wa {preset, select, strict {kiwango kikali} other {kiwango cha kawaida}}), kwa hiyo ichukue kama ishara, si ushahidi.",
+      "columns": {
+        "learner": "Mwanafunzi",
+        "submitted": "Imewasilishwa",
+        "score": "Alama",
+        "result": "Matokeo",
+        "proctoring": "Usimamizi"
+      },
+      "viewReport": "Ripoti ya usimamizi",
+      "openReview": "Fungua ukaguzi",
+      "reportTitle": "Ripoti ya usimamizi",
+      "held": "Inasubiri ukaguzi",
+      "invalidated": "Imebatilishwa"
     },
     "quizImport": {
       "csv": {
@@ -5036,7 +5084,14 @@
         "quiz": "Jaribio",
         "noted": "Yaliyoonekana",
         "state": "Hali",
-        "submitted": "Imewasilishwa"
+        "submitted": "Imewasilishwa",
+        "at": "Muda",
+        "event": "Tukio",
+        "severity": "Uzito",
+        "source": "Chanzo",
+        "outcome": "Uamuzi",
+        "reason": "Sababu",
+        "decided": "Imeamuliwa"
       },
       "learner": "Mwanafunzi {id}",
       "noted": "{count, plural, one {Tukio #} other {Matukio #}}",
@@ -5096,5 +5151,10 @@
         "concurrent_session": "Jaribio jingine linalosimamiwa limefunguliwa"
       }
     }
+  },
+  "leaderboardTable": {
+    "rank": "Nafasi",
+    "participant": "Mshiriki",
+    "score": "Alama"
   }
 }

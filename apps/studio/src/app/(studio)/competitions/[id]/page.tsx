@@ -56,6 +56,7 @@ import {
   type Column,
   type CompetitionGrading,
   type Difficulty,
+  LeaderboardTable,
 } from "@datarango/ui";
 
 import { BackButton, Field, FormSection, Notice, useFormatDate } from "@/components/console-ui";
@@ -299,21 +300,7 @@ export default function CompetitionDetailPage() {
 
       {!isDraft && (
         <FormSection title={t("leaderboard")} cols={1}>
-          {(board?.entries ?? []).length === 0 ? (
-            <p className="text-muted-foreground text-sm">{t("leaderboardEmpty")}</p>
-          ) : (
-            <ol className="divide-hairline divide-y text-sm">
-              {board!.entries.map((e, i) => (
-                <li key={e.userId} className="flex items-center justify-between py-2">
-                  <span className="text-ink">
-                    <span className="text-muted-foreground me-3 tabular-nums">{i + 1}</span>
-                    {e.displayName || e.userId.slice(0, 8)}
-                  </span>
-                  <span className="font-code tabular-nums">{e.score}</span>
-                </li>
-              ))}
-            </ol>
-          )}
+          <LeaderboardTable entries={board?.entries ?? []} empty={t("leaderboardEmpty")} />
         </FormSection>
       )}
 

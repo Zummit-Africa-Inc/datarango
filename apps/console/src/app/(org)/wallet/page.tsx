@@ -2,16 +2,20 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { Coins, Trophy } from "lucide-react";
+import { useMemo } from "react";
 
 import { usePermission } from "@datarango/auth";
 import {
   Badge,
   BuyTokensDialog,
+  DataTable,
   PageLayout,
   Skeleton,
   Statistics,
   WalletStatement,
+  createColumns,
   useFormatMoney,
+  type Column,
 } from "@datarango/ui";
 
 import { Notice, Permission } from "@/components/console-ui";
@@ -20,6 +24,7 @@ import {
   useOrgStatement,
   useOrgTokenPurchases,
   useTokenPacks,
+  type OrgTokenPurchase,
 } from "@/hooks/wallet";
 
 /**
@@ -30,7 +35,6 @@ import {
 export default function OrgWalletPage() {
   const t = useTranslations("console.wallet");
   const format = useFormatter();
-  const formatCash = useFormatMoney();
   const canSeeBilling = usePermission("org.billing.view");
   const runsCompetitions = usePermission("org.competitions.manage");
   const canView = canSeeBilling || runsCompetitions;
@@ -112,46 +116,87 @@ export default function OrgWalletPage() {
               </p>
             </div>
           ) : (
-            <WalletStatement title={t("statement")} entries={entries} />
+            <WalletStatement title={t("statement")} entries={entries} table />
           )}
 
-          {purchases.length > 0 && (
-            <div className="border-hairline bg-card rounded-xs border">
-              <h2 className="border-hairline text-ink border-b px-4 py-3 text-sm font-medium">
-                {t("purchases")}
-              </h2>
-              <ul>
-                {purchases.map((p) => (
-                  <li
-                    key={p.id}
-                    className="border-hairline flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0"
-                  >
-                    <span className="text-ink flex-1 font-medium">
-                      {t("pack", { tokens: format.number(p.tokens) })}
-                    </span>
-                    <span className="text-muted-foreground text-xs">
-                      {format.dateTime(new Date(p.createdAt), { dateStyle: "medium" })}
-                    </span>
-                    <span className="mono-data">{formatCash(p.amountMinor, p.currency)}</span>
-                    <Badge
-                      appearance="soft"
-                      tone={
-                        p.status === "paid"
-                          ? "success"
-                          : p.status === "declined"
-                            ? "danger"
-                            : "neutral"
-                      }
-                    >
-                      {t(`status.${p.status}`)}
-                    </Badge>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          {purchases.length > 0 && <Purchases purchases={purchases} />}
         </>
       )}
     </PageLayout>
   );
 }
+
+type Purchase = OrgTokenPurchase;
+
+const Purchases = ({ purchases }: { purchases: Purchase[] }) => {
+  const t = useTranslations("console.wallet");
+  const format = useFormatter();
+  const formatCash = useFormatMoney();
+  const columns = useMemo(
+    () =>
+      createColumns<Purchase>({
+        columns: [
+          {
+            id: "pack",
+            header: t("columns.pack"),
+            cell: ({ row }) => (
+              <span className="text-ink font-medium">
+                {t("pack", { tokens: format.number(row.original.tokens) })}
+              </span>
+            ),
+          },
+          {
+            id: "date",
+            header: t("columns.date"),
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs">
+                {format.dateTime(new Date(row.original.createdAt), { dateStyle: "medium" })}
+              </span>
+            ),
+          },
+          {
+            id: "amount",
+            header: t("columns.amount"),
+            cell: ({ row }) => (
+              <span className="mono-data">
+                {formatCash(row.original.amountMinor, row.original.currency)}
+              </span>
+            ),
+          },
+          {
+            id: "status",
+            header: t("columns.status"),
+            cell: ({ row }) => (
+              <Badge
+                appearance="soft"
+                tone={
+                  row.original.status === "paid"
+                    ? "success"
+                    : row.original.status === "declined"
+                      ? "danger"
+                      : "neutral"
+                }
+              >
+                {t(`status.${row.original.status}`)}
+              </Badge>
+            ),
+          },
+        ] satisfies Column<Purchase>[],
+      }),
+    [t, format, formatCash],
+  );
+
+  return (
+    <section className="space-y-2">
+      <h2 className="text-ink text-sm font-medium">{t("purchases")}</h2>
+      <DataTable
+        columns={columns}
+        data={purchases}
+        total={purchases.length}
+        pageSize={Math.max(purchases.length, 1)}
+        onPageChange={() => undefined}
+        showPageSizeChange={false}
+      />
+    </section>
+  );
+};

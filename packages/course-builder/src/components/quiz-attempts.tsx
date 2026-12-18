@@ -1,10 +1,21 @@
 "use client";
 
-import { ChevronDown, ShieldAlert } from "lucide-react";
-import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { ExternalLink, ShieldAlert } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 
-import { Badge, Skeleton } from "@datarango/ui";
+import {
+  Badge,
+  DataTable,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  Skeleton,
+  createColumns,
+  type Column,
+} from "@datarango/ui";
 
 import { useQuizAttempts, type OwnerAttempt, type ViolationCode } from "../hooks/assessment";
 
@@ -25,9 +36,94 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 /** Attempts on this quiz, with what proctoring reported for each. */
 export const QuizAttempts = ({ quizId }: { quizId: string }) => {
   const t = useTranslations("courseBuilder.attempts");
+  const format = useFormatter();
   const { data, isLoading } = useQuizAttempts(quizId);
-  const attempts = data?.attempts ?? [];
-  if (isLoading) return <Skeleton skeleton="list" />;
+  const [report, setReport] = useState<OwnerAttempt | null>(null);
+  const attempts = useMemo(() => data?.attempts ?? [], [data]);
+
+  const columns = useMemo(
+    () =>
+      createColumns<OwnerAttempt>({
+        columns: [
+          {
+            id: "learner",
+            header: t("columns.learner"),
+            cell: ({ row }) => (
+              <span className="text-ink font-mono text-xs">
+                {t("learner", { id: row.original.userId.slice(0, 8) })}
+              </span>
+            ),
+          },
+          {
+            id: "submitted",
+            header: t("columns.submitted"),
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs">
+                {row.original.submittedAt
+                  ? format.dateTime(new Date(row.original.submittedAt), {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    })
+                  : "—"}
+              </span>
+            ),
+          },
+          {
+            id: "score",
+            header: t("columns.score"),
+            cell: ({ row }) => <span className="tabular-nums">{row.original.scorePercent}%</span>,
+          },
+          {
+            id: "result",
+            header: t("columns.result"),
+            cell: ({ row }) =>
+              row.original.invalidated ? (
+                <Badge variant="destructive">{t("invalidated")}</Badge>
+              ) : row.original.proctoringHeld ? (
+                <Badge variant="secondary">{t("held")}</Badge>
+              ) : (
+                <Badge variant={row.original.passed ? "success" : "outline"}>
+                  {row.original.passed ? t("passed") : t("notPassed")}
+                </Badge>
+              ),
+          },
+          {
+            id: "proctoring",
+            header: t("columns.proctoring"),
+            cell: ({ row }) => {
+              const p = row.original.proctoring;
+              if (!p) return <span className="text-muted-foreground text-xs">—</span>;
+              return p.violations.length > 0 ? (
+                <Badge variant="warning" className="gap-1">
+                  <ShieldAlert className="size-3" />
+                  {t("reports", { count: p.violations.length })}
+                  {p.truncated && "+"}
+                </Badge>
+              ) : (
+                <Badge variant="outline">{t("clean")}</Badge>
+              );
+            },
+          },
+        ] satisfies Column<OwnerAttempt>[],
+        actions: (a) => [
+          ...((a.proctoring?.violations.length ?? 0) > 0
+            ? [{ label: t("viewReport"), icon: ShieldAlert, onClick: () => setReport(a) }]
+            : []),
+          ...(a.proctoringSessionId
+            ? [
+                {
+                  label: t("openReview"),
+                  icon: ExternalLink,
+                  href: `/proctoring/${a.proctoringSessionId}`,
+                },
+              ]
+            : []),
+        ],
+      }),
+    [t, format],
+  );
+
+  if (isLoading) return <Skeleton skeleton="table" rows={3} columns={5} />;
   if (attempts.length === 0) return null;
 
   const flagged = attempts.filter((a) => (a.proctoring?.violations.length ?? 0) > 0).length;
@@ -40,68 +136,34 @@ export const QuizAttempts = ({ quizId }: { quizId: string }) => {
           {flagged > 0 && ` · ${t("flagged", { count: flagged })}`}
         </span>
       </h2>
-      <ul className="border-hairline divide-hairline bg-card divide-y rounded-xs border">
-        {attempts.map((a) => (
-          <AttemptRow key={a.attemptId} attempt={a} />
-        ))}
-      </ul>
-    </section>
-  );
-};
+      <DataTable
+        columns={columns}
+        data={attempts}
+        total={attempts.length}
+        pageSize={Math.max(attempts.length, 1)}
+        onPageChange={() => undefined}
+        showPageSizeChange={false}
+      />
 
-const AttemptRow = ({ attempt: a }: { attempt: OwnerAttempt }) => {
-  const t = useTranslations("courseBuilder.attempts");
-  const [open, setOpen] = useState(false);
-  const violations = a.proctoring?.violations ?? [];
-  return (
-    <li className="px-3 py-2 text-sm">
-      <button
-        type="button"
-        className="flex w-full flex-wrap items-center gap-3 text-left"
-        onClick={() => setOpen(!open)}
-        disabled={violations.length === 0}
-        aria-expanded={open}
-      >
-        <span className="text-ink font-mono text-xs">
-          {t("learner", { id: a.userId.slice(0, 8) })}
-        </span>
-        <span className="text-muted-foreground text-xs">
-          {a.submittedAt ? new Date(a.submittedAt).toLocaleString() : "—"}
-        </span>
-        <span className="tabular-nums">{a.scorePercent}%</span>
-        <Badge variant={a.passed ? "success" : "outline"}>
-          {a.passed ? t("passed") : t("notPassed")}
-        </Badge>
-        {a.proctoring &&
-          (violations.length > 0 ? (
-            <Badge variant="warning" className="gap-1">
-              <ShieldAlert className="size-3" />
-              {t("reports", { count: violations.length })}
-              {a.proctoring.truncated && "+"}
-            </Badge>
-          ) : (
-            <Badge variant="outline">{t("clean")}</Badge>
-          ))}
-        {violations.length > 0 && (
-          <ChevronDown
-            className={`text-muted-foreground ms-auto size-4 transition-transform ${open ? "rotate-180" : ""}`}
-          />
-        )}
-      </button>
-      {open && (
-        <ol className="text-muted-foreground mt-2 space-y-1 border-s ps-3 text-xs">
-          {violations.map((v, i) => (
-            <li key={i}>
-              <span className="text-ink font-mono">{clock(v.atSecond)}</span>{" "}
-              {VIOLATION_CODES.includes(v.code) ? t(`violations.${v.code}`) : v.code}
-              {v.detail && <span> · {v.detail}</span>}
-            </li>
-          ))}
-          <li className="pt-1">
-            {t("disclaimer", { preset: a.proctoring?.policy.preset ?? "standard" })}
-          </li>
-        </ol>
-      )}
-    </li>
+      <Dialog open={!!report} onOpenChange={(open) => !open && setReport(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("reportTitle")}</DialogTitle>
+            <DialogDescription>
+              {t("disclaimer", { preset: report?.proctoring?.policy.preset ?? "standard" })}
+            </DialogDescription>
+          </DialogHeader>
+          <ol className="text-muted-foreground max-h-80 space-y-1 overflow-y-auto text-sm">
+            {(report?.proctoring?.violations ?? []).map((v, i) => (
+              <li key={i} className="break-words">
+                <span className="text-ink font-mono">{clock(v.atSecond)}</span>{" "}
+                {VIOLATION_CODES.includes(v.code) ? t(`violations.${v.code}`) : v.code}
+                {v.detail && <span> · {v.detail}</span>}
+              </li>
+            ))}
+          </ol>
+        </DialogContent>
+      </Dialog>
+    </section>
   );
 };

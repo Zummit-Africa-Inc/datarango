@@ -669,7 +669,13 @@
       "newer": "الأحدث",
       "older": "الأقدم",
       "noModeration": "لا يوجد إشراف بعد",
-      "noModerationHint": "يُسجَّل هنا كل إجراء وسببه."
+      "noModerationHint": "يُسجَّل هنا كل إجراء وسببه.",
+      "columns": {
+        "action": "ما حدث",
+        "when": "متى",
+        "thread": "الموضوع",
+        "author": "الكاتب"
+      }
     },
     "log": {
       "line": "<b>{actor}</b> · {action}: {target}",
@@ -2538,7 +2544,13 @@
       "compensated": "مُعوَّض"
     },
     "open": "فتح",
-    "refunded": "استُرد بالكامل"
+    "refunded": "استُرد بالكامل",
+    "columns": {
+      "entry": "القيد",
+      "date": "التاريخ",
+      "amount": "المبلغ",
+      "balance": "الرصيد"
+    }
   },
   "achievements": {
     "title": "الإنجازات",
@@ -3223,7 +3235,11 @@
       "accessHint": "صلاحيات دوره بعد تطبيق سياسات الوصول.",
       "learningOnly": "للتعلّم فقط — بلا صلاحيات في المؤسسة.",
       "policiesApplied": "السياسات المطبّقة:",
-      "via": "(عبر {via, select, role {الدور} member {العضو} other {{via}}})"
+      "via": "(عبر {via, select, role {الدور} member {العضو} other {{via}}})",
+      "columns": {
+        "course": "الدورة",
+        "assigned": "تاريخ الإسناد"
+      }
     },
     "memberEdit": {
       "back": "العودة إلى العضو",
@@ -3323,7 +3339,11 @@
         "noMoreMembers": "لا يوجد أعضاء آخرون للإرفاق",
         "chooseRole": "اختر دورًا",
         "chooseMember": "اختر عضوًا",
-        "attach": "إرفاق"
+        "attach": "إرفاق",
+        "columns": {
+          "target": "مرفقة بـ",
+          "attached": "تاريخ الإرفاق"
+        }
       }
     },
     "progressStatus": {
@@ -3695,7 +3715,15 @@
         "answers": "{count, plural, zero {# إجابة} one {إجابة واحدة} two {إجابتان} few {# إجابات} many {# إجابةً} other {# إجابة}}",
         "points": "{count, plural, zero {# نقطة لم تُحسم} one {نقطة واحدة لم تُحسم} two {نقطتان لم تُحسما} few {# نقاط لم تُحسم} many {# نقطةً لم تُحسم} other {# نقطة لم تُحسم}}",
         "waiting": "{days, plural, =0 {اليوم} zero {اليوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}"
-      }
+      },
+      "columns": {
+        "member": "العضو",
+        "quiz": "الاختبار",
+        "answers": "للتصحيح",
+        "points": "النقاط المعلّقة",
+        "waiting": "الانتظار"
+      },
+      "mark": "تصحيح"
     },
     "gradeAttempt": {
       "needs": "تصحيح الإجابات يتطلب صلاحية <code></code>.",
@@ -4084,6 +4112,14 @@
       "title": "وحدة تحكم Datarango",
       "template": "{page} · وحدة تحكم Datarango",
       "description": "لوحة المؤسسة — الأعضاء والإسنادات والتقدّم والفوترة."
+    },
+    "wallet": {
+      "columns": {
+        "pack": "الحزمة",
+        "date": "التاريخ",
+        "amount": "المبلغ",
+        "status": "الحالة"
+      }
     }
   },
   "floatingLoader": {
@@ -4939,7 +4975,19 @@
         "camera_off": "أُطفئت الكاميرا",
         "microphone_off": "أُطفئ الميكروفون"
       },
-      "disclaimer": "أبلغ عنه متصفح المتعلّم (فحوص {preset, select, strict {صارمة} other {قياسية}})، لذا اعتبره إشارة لا دليلًا."
+      "disclaimer": "أبلغ عنه متصفح المتعلّم (فحوص {preset, select, strict {صارمة} other {قياسية}})، لذا اعتبره إشارة لا دليلًا.",
+      "columns": {
+        "learner": "المتعلم",
+        "submitted": "تاريخ الإرسال",
+        "score": "الدرجة",
+        "result": "النتيجة",
+        "proctoring": "المراقبة"
+      },
+      "viewReport": "تقرير المراقبة",
+      "openReview": "فتح المراجعة",
+      "reportTitle": "تقرير المراقبة",
+      "held": "بانتظار المراجعة",
+      "invalidated": "ملغاة"
     },
     "quizImport": {
       "csv": {
@@ -5036,7 +5084,14 @@
         "quiz": "الاختبار",
         "noted": "الملاحظات",
         "state": "الحالة",
-        "submitted": "تاريخ الإرسال"
+        "submitted": "تاريخ الإرسال",
+        "at": "الوقت",
+        "event": "الحدث",
+        "severity": "الخطورة",
+        "source": "المصدر",
+        "outcome": "القرار",
+        "reason": "السبب",
+        "decided": "تاريخ القرار"
       },
       "learner": "المتعلم {id}",
       "noted": "{count, plural, zero {لا أحداث} one {حدث واحد} two {حدثان} few {# أحداث} many {# حدثًا} other {# حدث}}",
@@ -5096,5 +5151,10 @@
         "concurrent_session": "فتح اختبار مراقَب آخر"
       }
     }
+  },
+  "leaderboardTable": {
+    "rank": "المرتبة",
+    "participant": "المشارك",
+    "score": "الدرجة"
   }
 }
