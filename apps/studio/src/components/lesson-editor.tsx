@@ -46,8 +46,13 @@ import {
   type LessonFields,
   type LessonKind,
 } from "@/hooks/catalog";
-import { MEDIA_TYPES, formatBytes, useAttachToLesson, useMediaUpload } from "@/hooks/media";
-import { MediaLibraryPicker } from "@/components/media-library-picker";
+import {
+  MEDIA_TYPES,
+  MediaLibraryPicker,
+  formatBytes,
+  useAttachToLesson,
+  useMediaUpload,
+} from "@datarango/media";
 import {
   PLATFORMS,
   detectPlatform,

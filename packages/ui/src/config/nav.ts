@@ -202,6 +202,12 @@ export const ORG_NAV: NavGroup[] = [
         icon: BookOpen,
         children: [
           { label: "Courses", href: "/courses", permission: "org.courses.manage" },
+          {
+            label: "Media Library",
+            href: "/media",
+            permission: "org.courses.manage",
+            keywords: ["video", "upload", "images"],
+          },
           { label: "Assignments", href: "/assignments", permission: "org.courses.assign" },
           {
             label: "Competitions",
@@ -324,6 +330,13 @@ export const ADMIN_NAV: NavGroup[] = [
         icon: Library,
         keywords: ["catalogue", "content"],
         permission: "learning:courses:view",
+      },
+      {
+        // Each staff member's own uploads, for course covers and the like.
+        label: "Media Library",
+        href: "/media",
+        icon: Images,
+        keywords: ["video", "upload", "images"],
       },
       {
         label: "Discussions",

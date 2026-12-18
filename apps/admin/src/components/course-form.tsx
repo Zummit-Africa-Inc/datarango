@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { ImageField } from "@datarango/media";
 import { Button, DifficultySelect, Input, Textarea, type Difficulty } from "@datarango/ui";
 
 import { Field, FormActions, FormSection } from "@/components/form";
@@ -68,13 +69,16 @@ export const CourseForm = ({
         <Field label="Summary" htmlFor="course-summary" hint="One line, shown on catalogue cards.">
           <Input id="course-summary" value={summary} onChange={(e) => setSummary(e.target.value)} />
         </Field>
-        <Field label="Cover image URL" htmlFor="course-image" hint="Optional. https:// address.">
-          <Input
-            id="course-image"
-            type="url"
-            placeholder="https://"
+        <Field
+          label="Cover image"
+          htmlFor="course-image"
+          hint="Optional. Upload or pick from your media library."
+        >
+          <ImageField
+            label="Course cover"
             value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
+            folder="Course covers"
+            onChange={(url) => setImageUrl(url ?? "")}
           />
         </Field>
         <Field

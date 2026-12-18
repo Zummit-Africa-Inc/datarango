@@ -2,6 +2,7 @@
 
 import { type ReactNode } from "react";
 
+import { UploadQueueProvider } from "@datarango/media";
 import { ApiProvider, configureApi, getApi } from "@datarango/api";
 import {
   SessionProvider,
@@ -36,7 +37,7 @@ export const Providers = ({ children }: { children: ReactNode }) => (
   <ThemeProvider>
     <ApiProvider orgId={null}>
       <SessionProvider loadSession={loadSession}>
-        {children}
+        <UploadQueueProvider>{children}</UploadQueueProvider>
         <Toaster />
       </SessionProvider>
     </ApiProvider>

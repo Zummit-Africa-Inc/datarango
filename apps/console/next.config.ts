@@ -31,6 +31,7 @@ const nextConfig: NextConfig = {
   transpilePackages: [
     "@datarango/forum",
     "@datarango/ui",
+    "@datarango/media",
     "@datarango/api",
     "@datarango/auth",
     "@datarango/realtime",

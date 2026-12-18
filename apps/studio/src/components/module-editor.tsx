@@ -12,7 +12,7 @@ import { BulletField } from "@/components/course-overview-editor";
 import { ExercisePicker } from "@/components/exercise-picker";
 import { LESSON_KINDS, LessonEditor, Toggle, kindInfo } from "@/components/lesson-editor";
 import { MarkdownEditor } from "@/components/markdown-editor";
-import { MediaLibraryPicker } from "@/components/media-library-picker";
+import { MediaLibraryPicker, type MediaAsset } from "@datarango/media";
 import { SortableItem, SortableList } from "@/components/sortable";
 import {
   useAddLesson,
@@ -25,7 +25,6 @@ import {
   type ModuleInput,
 } from "@/hooks/catalog";
 import { formatDuration } from "@/lib/media-platforms";
-import type { MediaAsset } from "@/hooks/media";
 
 interface Draft {
   title: string;
