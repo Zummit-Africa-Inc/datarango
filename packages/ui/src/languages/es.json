@@ -4083,7 +4083,7 @@
         "who": "Cualquiera con <p></p> puede crearlos y publicarlos. Los instructores, gerentes y administradores lo tienen de forma predeterminada.",
         "catalog": "Catálogo de Datarango",
         "allowCatalog": "Asignar cursos del catálogo de Datarango",
-        "allowCatalogHint": "Si está desactivado, las asignaciones solo ofrecen los cursos de tu organización."
+        "allowCatalogHint": "Si está desactivado, las asignaciones solo ofrecen los cursos propios de tu organización y los puestos de los miembros no abren otros cursos. Los miembros pueden seguir aprendiendo por su cuenta."
       }
     },
     "shell": {

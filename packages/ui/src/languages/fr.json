@@ -4083,7 +4083,7 @@
         "who": "Toute personne disposant de <p></p> peut les créer et les publier. Les formateurs, responsables et administrateurs l'ont par défaut.",
         "catalog": "Catalogue Datarango",
         "allowCatalog": "Attribuer des cours du catalogue Datarango",
-        "allowCatalogHint": "Si c'est désactivé, les attributions ne proposent que les cours de votre organisation."
+        "allowCatalogHint": "Désactivé, les attributions ne proposent que les cours de votre organisation, et les places des membres n'ouvrent pas d'autres cours. Les membres peuvent toujours apprendre par eux-mêmes."
       }
     },
     "shell": {

@@ -120,7 +120,7 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
               { label: "Suspended", value: suspended ? formatDate(org.suspendedAt) : "No" },
               {
                 label: "Datarango courses",
-                value: org.allowPlatformCourses ? "Shown to members" : "Hidden from members",
+                value: org.allowPlatformCourses ? "Can be assigned" : "Own courses only",
               },
               { label: "Org id", value: <span className="font-mono text-xs">{org.id}</span> },
             ]}
