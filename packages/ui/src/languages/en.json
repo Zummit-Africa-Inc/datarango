@@ -4689,7 +4689,11 @@
       "download": "Download"
     },
     "folders": {
-      "placeholder": "No folder"
+      "placeholder": "No folder",
+      "option": "{name} ({count})",
+      "new": "New folder…",
+      "newPlaceholder": "Name the new folder",
+      "pickExisting": "Choose existing"
     },
     "upload": {
       "button": "Upload",
@@ -4701,7 +4705,9 @@
       "remove": "Remove {file}",
       "folder": "Folder",
       "cancel": "Cancel",
-      "send": "{count, plural, =0 {Upload} one {Upload # file} other {Upload # files}}"
+      "send": "{count, plural, =0 {Upload} one {Upload # file} other {Upload # files}}",
+      "nameTaken": "You already have a file of this type with this name. Rename it to upload.",
+      "nameRepeated": "Another file here has the same name and type. Rename one of them."
     },
     "library": {
       "title": "Media library",

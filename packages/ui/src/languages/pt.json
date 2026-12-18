@@ -4181,7 +4181,11 @@
       "download": "Baixar"
     },
     "folders": {
-      "placeholder": "Sem pasta"
+      "placeholder": "Sem pasta",
+      "option": "{name} ({count})",
+      "new": "Nova pasta…",
+      "newPlaceholder": "Nome da nova pasta",
+      "pickExisting": "Escolher uma existente"
     },
     "upload": {
       "button": "Enviar",
@@ -4193,7 +4197,9 @@
       "remove": "Remover {file}",
       "folder": "Pasta",
       "cancel": "Cancelar",
-      "send": "{count, plural, =0 {Enviar} one {Enviar # arquivo} other {Enviar # arquivos}}"
+      "send": "{count, plural, =0 {Enviar} one {Enviar # arquivo} other {Enviar # arquivos}}",
+      "nameTaken": "Você já tem um arquivo deste tipo com este nome. Renomeie-o para enviar.",
+      "nameRepeated": "Outro arquivo aqui tem o mesmo nome e tipo. Renomeie um deles."
     },
     "library": {
       "title": "Biblioteca de mídia",

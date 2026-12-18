@@ -4689,7 +4689,11 @@
       "download": "Herunterladen"
     },
     "folders": {
-      "placeholder": "Kein Ordner"
+      "placeholder": "Kein Ordner",
+      "option": "{name} ({count})",
+      "new": "Neuer Ordner…",
+      "newPlaceholder": "Name des neuen Ordners",
+      "pickExisting": "Vorhandenen wählen"
     },
     "upload": {
       "button": "Hochladen",
@@ -4701,7 +4705,9 @@
       "remove": "{file} entfernen",
       "folder": "Ordner",
       "cancel": "Abbrechen",
-      "send": "{count, plural, =0 {Hochladen} one {# Datei hochladen} other {# Dateien hochladen}}"
+      "send": "{count, plural, =0 {Hochladen} one {# Datei hochladen} other {# Dateien hochladen}}",
+      "nameTaken": "Du hast bereits eine Datei dieses Typs mit diesem Namen. Benenne sie um, um sie hochzuladen.",
+      "nameRepeated": "Eine andere Datei hier hat denselben Namen und Typ. Benenne eine davon um."
     },
     "library": {
       "title": "Mediathek",

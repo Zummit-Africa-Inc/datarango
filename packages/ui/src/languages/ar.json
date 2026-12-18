@@ -4181,7 +4181,11 @@
       "download": "تنزيل"
     },
     "folders": {
-      "placeholder": "بلا مجلد"
+      "placeholder": "بلا مجلد",
+      "option": "{name} ({count})",
+      "new": "مجلد جديد…",
+      "newPlaceholder": "اسم المجلد الجديد",
+      "pickExisting": "اختر مجلدًا موجودًا"
     },
     "upload": {
       "button": "رفع",
@@ -4193,7 +4197,9 @@
       "remove": "إزالة {file}",
       "folder": "المجلد",
       "cancel": "إلغاء",
-      "send": "{count, plural, =0 {رفع} one {رفع ملف واحد} other {رفع # ملفات}}"
+      "send": "{count, plural, =0 {رفع} one {رفع ملف واحد} other {رفع # ملفات}}",
+      "nameTaken": "لديك بالفعل ملف من هذا النوع بهذا الاسم. غيّر اسمه لرفعه.",
+      "nameRepeated": "يوجد ملف آخر هنا بالاسم والنوع نفسيهما. غيّر اسم أحدهما."
     },
     "library": {
       "title": "مكتبة الوسائط",
