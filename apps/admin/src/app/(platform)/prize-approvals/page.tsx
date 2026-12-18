@@ -16,6 +16,7 @@ import {
   PageLayout,
   PrizeSummary,
   Skeleton,
+  TabList,
   Table,
   TableBody,
   TableCell,
@@ -23,8 +24,6 @@ import {
   TableHeader,
   TableRow,
   Textarea,
-  ToggleGroup,
-  ToggleGroupItem,
 } from "@datarango/ui";
 
 import { formatDate } from "@/components/people-ui";
@@ -66,16 +65,15 @@ export default function PrizeApprovalsPage() {
       title="Prize Approvals"
       subtitle="Competitions offering prize money can't open until a platform admin approves the prize."
     >
-      <ToggleGroup
-        type="single"
-        variant="outline"
-        value={status}
-        onValueChange={(v) => v && setStatus(v as PrizeReviewStatus)}
-      >
-        <ToggleGroupItem value="pending">Waiting</ToggleGroupItem>
-        <ToggleGroupItem value="approved">Approved</ToggleGroupItem>
-        <ToggleGroupItem value="rejected">Not approved</ToggleGroupItem>
-      </ToggleGroup>
+      <TabList
+        activeTab={status}
+        onTabChange={(v) => setStatus(v as PrizeReviewStatus)}
+        tabs={[
+          { value: "pending", label: "Waiting" },
+          { value: "approved", label: "Approved" },
+          { value: "rejected", label: "Not approved" },
+        ]}
+      />
 
       {isLoading ? (
         <Skeleton skeleton="table" rows={4} columns={5} />
