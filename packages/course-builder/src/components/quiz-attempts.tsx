@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { Badge, Skeleton } from "@datarango/ui";
 
-import { useQuizAttempts, type OwnerAttempt, type ViolationCode } from "@/hooks/assessment";
+import { useQuizAttempts, type OwnerAttempt, type ViolationCode } from "../hooks/assessment";
 
 const VIOLATION_LABELS: Record<ViolationCode, string> = {
   fullscreen_exit: "Left fullscreen",

@@ -3500,7 +3500,7 @@
       "cantManage": "No puedes administrar cursos aquí",
       "needs": "Para crear y publicar los cursos de la organización se necesita <p></p>.",
       "subtitle": "Capacitación hecha solo para tus miembros. Se publica directamente para ellos, sin revisión de Datarango.",
-      "create": "Crear en Studio",
+      "create": "Nuevo curso",
       "search": "Buscar cursos…",
       "status": "Estado",
       "statuses": {
@@ -3512,7 +3512,7 @@
       "noMatch": "Ningún curso coincide",
       "none": "Todavía no hay cursos",
       "noMatchHint": "Prueba con otra búsqueda o borra el filtro.",
-      "noneHint": "Escribe tu primer curso en Studio. Elige esta organización como propietaria y luego publícalo aquí o desde Studio.",
+      "noneHint": "Escribe el primer curso de esta organización. Déjalo solo para tus miembros y publícalo enseguida, o hazlo público tras una revisión de Datarango.",
       "course": "Curso",
       "updated": "Actualizado",
       "actions": "Acciones",
@@ -3520,7 +3520,7 @@
       "publishing": "Publicando…",
       "publish": "Publicar",
       "unpublish": "Despublicar",
-      "edit": "Editar en Studio",
+      "edit": "Editar",
       "visibility": {
         "pending": "Público tras la revisión"
       },

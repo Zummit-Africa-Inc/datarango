@@ -6,8 +6,8 @@ import { FileText, Library, Link2, Paperclip, Trash2, Upload } from "lucide-reac
 import { uuidv7 } from "@datarango/api";
 import { Button, Input } from "@datarango/ui";
 
-import { UploadProgress } from "@/components/upload-progress";
-import type { LessonAttachment } from "@/hooks/catalog";
+import { UploadProgress } from "./upload-progress";
+import type { LessonAttachment } from "../hooks/catalog";
 import {
   MEDIA_ACCEPT,
   MEDIA_TYPES,

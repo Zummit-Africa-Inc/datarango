@@ -19,7 +19,7 @@ import {
   type Difficulty,
 } from "@datarango/ui";
 
-import { useCreateQuiz } from "@/hooks/assessment";
+import { useCreateQuiz } from "../hooks/assessment";
 
 export const CreateQuizDialog = () => {
   const router = useRouter();

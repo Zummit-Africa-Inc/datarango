@@ -18,7 +18,7 @@ import {
   useSetQuizProctoring,
   type ProctoringPolicy,
   type ProctoringPreset,
-} from "@/hooks/assessment";
+} from "../hooks/assessment";
 
 const CHECKS: { key: keyof ProctoringPolicy; label: string; hint: string }[] = [
   {

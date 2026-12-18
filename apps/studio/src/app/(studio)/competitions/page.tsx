@@ -18,7 +18,7 @@ import {
   type Column,
 } from "@datarango/ui";
 
-import { ExportButton } from "@/components/export-button";
+import { ExportButton } from "@datarango/course-builder/components/export-button";
 import { useFormatDate } from "@/components/console-ui";
 import { awaitingPrizeApproval, useMyCompetitions, type Competition } from "@/hooks/arena";
 

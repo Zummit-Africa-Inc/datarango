@@ -4,7 +4,11 @@ import { BookOpen, Coins, GraduationCap, Heart, TrendingUp, Users } from "lucide
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { useCreatorEarnings, useCreatorStats, type StatsWindow } from "@/hooks/creator";
+import {
+  useCreatorEarnings,
+  useCreatorStats,
+  type StatsWindow,
+} from "@datarango/course-builder/hooks/creator";
 import {
   Button,
   EmptyState,

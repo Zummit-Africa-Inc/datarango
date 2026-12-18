@@ -3716,7 +3716,7 @@
       "cantManage": "You can't manage courses here",
       "needs": "Creating and publishing the organization's courses needs <p></p>.",
       "subtitle": "Training made for your members only. It publishes straight to them, with no Datarango review.",
-      "create": "Create in Studio",
+      "create": "New course",
       "search": "Search courses…",
       "status": "Status",
       "statuses": {
@@ -3728,7 +3728,7 @@
       "noMatch": "No courses match",
       "none": "No courses yet",
       "noMatchHint": "Try a different search or clear the filter.",
-      "noneHint": "Write your first course in Studio. Choose this organization as its owner, then publish it here or from Studio.",
+      "noneHint": "Write your first course for this organization. Keep it to your members and publish it straight away, or make it public after a Datarango review.",
       "course": "Course",
       "updated": "Updated",
       "actions": "Actions",
@@ -3736,7 +3736,7 @@
       "publishing": "Publishing…",
       "publish": "Publish",
       "unpublish": "Unpublish",
-      "edit": "Edit in Studio",
+      "edit": "Edit",
       "visibility": {
         "public": "Public",
         "private": "Organization only",

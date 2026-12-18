@@ -3716,7 +3716,7 @@
       "cantManage": "Du kannst hier keine Kurse verwalten",
       "needs": "Zum Erstellen und Veröffentlichen von Kursen der Organisation wird <p></p> benötigt.",
       "subtitle": "Schulungen nur für deine Mitglieder. Veröffentlichungen gehen direkt an sie, ohne Datarango-Prüfung.",
-      "create": "In Studio erstellen",
+      "create": "Neuer Kurs",
       "search": "Kurse durchsuchen…",
       "status": "Status",
       "statuses": {
@@ -3728,7 +3728,7 @@
       "noMatch": "Keine passenden Kurse",
       "none": "Noch keine Kurse",
       "noMatchHint": "Versuche eine andere Suche oder setze den Filter zurück.",
-      "noneHint": "Schreibe deinen ersten Kurs in Studio. Wähle diese Organisation als Eigentümerin bzw. Eigentümer und veröffentliche ihn hier oder aus Studio heraus.",
+      "noneHint": "Schreib den ersten Kurs für diese Organisation. Behalte ihn für deine Mitglieder und veröffentliche ihn sofort, oder mach ihn nach einer Prüfung durch Datarango öffentlich.",
       "course": "Kurs",
       "updated": "Aktualisiert",
       "actions": "Aktionen",
@@ -3736,7 +3736,7 @@
       "publishing": "Wird veröffentlicht…",
       "publish": "Veröffentlichen",
       "unpublish": "Zurückziehen",
-      "edit": "In Studio bearbeiten",
+      "edit": "Bearbeiten",
       "visibility": {
         "public": "Öffentlich",
         "private": "Nur Organisation",

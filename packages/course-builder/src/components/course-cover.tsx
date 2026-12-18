@@ -3,7 +3,7 @@
 import { ImageField } from "@datarango/media";
 import { Label } from "@datarango/ui";
 
-import { useUpdateCourse } from "@/hooks/catalog";
+import { useUpdateCourse } from "../hooks/catalog";
 
 /**
  * Cover image editor for the course builder: upload an image or pick one from

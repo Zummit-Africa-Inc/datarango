@@ -4,9 +4,13 @@ import { CheckCircle2, Clock, RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-import { useMyCourses, useWithdrawFromReview, type Course } from "@/hooks/catalog";
+import {
+  useMyCourses,
+  useWithdrawFromReview,
+  type Course,
+} from "@datarango/course-builder/hooks/catalog";
 import { Button, PageLayout, Skeleton, TabList } from "@datarango/ui";
-import { CourseStatusBadge } from "@/components/course-status-badge";
+import { CourseStatusBadge } from "@datarango/course-builder/components/course-status-badge";
 import { useInbox } from "@datarango/realtime";
 
 const PAGE_SIZE = 100;

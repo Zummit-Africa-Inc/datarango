@@ -5,20 +5,15 @@ import { Check, GripVertical, Pencil, Trash2 } from "lucide-react";
 
 import { Badge, Button } from "@datarango/ui";
 
-import {
-  QuestionForm,
-  cleanDraft,
-  draftFromQuestion,
-  type QuestionDraft,
-} from "@/components/question-form";
-import type { DragHandleProps } from "@/components/sortable";
+import { QuestionForm, cleanDraft, draftFromQuestion, type QuestionDraft } from "./question-form";
+import type { DragHandleProps } from "./sortable";
 import {
   QUESTION_KIND_LABELS,
   isChoiceKind,
   useRemoveQuestion,
   useUpdateQuestion,
   type AuthoredQuestion,
-} from "@/hooks/assessment";
+} from "../hooks/assessment";
 
 export const QuestionCard = ({
   quizId,

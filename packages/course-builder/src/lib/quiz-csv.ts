@@ -1,4 +1,4 @@
-import type { AddQuestionInput, QuestionKind } from "@/hooks/assessment";
+import type { AddQuestionInput, QuestionKind } from "../hooks/assessment";
 
 /**
  * The quiz upload format: one question per row. Choice questions list up to

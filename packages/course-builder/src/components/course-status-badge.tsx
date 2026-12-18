@@ -2,7 +2,7 @@
 
 import { Badge } from "@datarango/ui";
 
-import type { CourseStatus } from "@/hooks/catalog";
+import type { CourseStatus } from "../hooks/catalog";
 
 const VARIANT: Record<CourseStatus, "outline" | "warning" | "success" | "ghost"> = {
   draft: "outline",

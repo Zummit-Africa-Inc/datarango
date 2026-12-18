@@ -7,7 +7,7 @@ import { Plus } from "lucide-react";
 import { createAuthClient, useAuthStatus, useUser } from "@datarango/auth";
 import { AppShell, CREATOR_NAV, Loader } from "@datarango/ui";
 
-import { CreateCourseDialog } from "@/components/create-course-dialog";
+import { CreateCourseDialog } from "@datarango/course-builder/components/create-course-dialog";
 
 const auth = createAuthClient();
 

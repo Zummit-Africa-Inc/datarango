@@ -12,9 +12,9 @@ import {
   type Difficulty,
 } from "@datarango/ui";
 
-import { MarkdownEditor } from "@/components/markdown-editor";
+import { MarkdownEditor } from "./markdown-editor";
 
-import { useUpdateCourseOverview, type Course } from "@/hooks/catalog";
+import { useUpdateCourseOverview, type Course } from "../hooks/catalog";
 
 const MAX_OVERVIEW = 20_000;
 const MAX_ENTRY = 240;

@@ -285,6 +285,9 @@ importers:
       '@datarango/auth':
         specifier: workspace:*
         version: link:../../packages/auth
+      '@datarango/course-builder':
+        specifier: workspace:*
+        version: link:../../packages/course-builder
       '@datarango/forum':
         specifier: workspace:*
         version: link:../../packages/forum
@@ -364,6 +367,9 @@ importers:
       '@datarango/auth':
         specifier: workspace:*
         version: link:../../packages/auth
+      '@datarango/course-builder':
+        specifier: workspace:*
+        version: link:../../packages/course-builder
       '@datarango/forum':
         specifier: workspace:*
         version: link:../../packages/forum
@@ -626,6 +632,73 @@ importers:
       typescript-eslint:
         specifier: ^8.0.0
         version: 8.66.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
+
+  packages/course-builder:
+    dependencies:
+      '@datarango/api':
+        specifier: workspace:*
+        version: link:../api
+      '@datarango/media':
+        specifier: workspace:*
+        version: link:../media
+      '@datarango/notebook':
+        specifier: workspace:*
+        version: link:../notebook
+      '@datarango/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@dnd-kit/core':
+        specifier: ^6.3.0
+        version: 6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@dnd-kit/sortable':
+        specifier: ^10.0.0
+        version: 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)
+      '@dnd-kit/utilities':
+        specifier: ^3.2.2
+        version: 3.2.2(react@19.2.7)
+      '@tanstack/react-query':
+        specifier: ^5.101.2
+        version: 5.101.2(react@19.2.7)
+      '@tiptap/extension-placeholder':
+        specifier: 3.28.0
+        version: 3.28.0(@tiptap/extensions@3.28.0(@tiptap/core@3.28.0(@tiptap/pm@3.28.0))(@tiptap/pm@3.28.0))
+      '@tiptap/markdown':
+        specifier: 3.28.0
+        version: 3.28.0(@tiptap/core@3.28.0(@tiptap/pm@3.28.0))(@tiptap/pm@3.28.0)
+      '@tiptap/pm':
+        specifier: 3.28.0
+        version: 3.28.0
+      '@tiptap/react':
+        specifier: 3.28.0
+        version: 3.28.0(@floating-ui/dom@1.8.0)(@tiptap/core@3.28.0(@tiptap/pm@3.28.0))(@tiptap/pm@3.28.0)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@tiptap/starter-kit':
+        specifier: 3.28.0
+        version: 3.28.0
+      lucide-react:
+        specifier: ^0.545.0
+        version: 0.545.0(react@19.2.7)
+      next-intl:
+        specifier: ^4.17.1
+        version: 4.17.1(@types/react@19.2.17)(next@16.2.11(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.62.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)
+    devDependencies:
+      '@datarango/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.2.17
+      eslint:
+        specifier: ^9.0.0
+        version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
+      next:
+        specifier: ^16.2.11
+        version: 16.2.11(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.62.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react:
+        specifier: ^19.2.0
+        version: 19.2.7
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
 
   packages/forum:
     dependencies:

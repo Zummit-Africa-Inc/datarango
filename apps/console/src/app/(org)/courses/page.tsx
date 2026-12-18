@@ -1,8 +1,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { BookOpen, ExternalLink, Eye, EyeOff, Pencil, Send, Undo2 } from "lucide-react";
+import { BookOpen, Eye, EyeOff, Pencil, Send, Undo2 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+import { CreateCourseDialog } from "@datarango/course-builder/components/create-course-dialog";
 import { useMemo, useState } from "react";
 
 import { useActiveOrg, usePermissionSomewhere, useUser } from "@datarango/auth";
@@ -21,7 +24,6 @@ import {
 
 import { ExportButton } from "@/components/export-button";
 import { Notice, Permission, useFormatRelative } from "@/components/console-ui";
-import { studioUrl } from "@/lib/studio-url";
 import {
   useOrgCourses,
   useOrgUnpublishCheck,
@@ -77,8 +79,6 @@ export default function OrgCoursesPage() {
     );
   }
 
-  const create = studioUrl(`/courses?new=1&org=${activeOrgId}`);
-
   return (
     <PageLayout
       title={t("title")}
@@ -91,12 +91,12 @@ export default function OrgCoursesPage() {
           name="courses"
           disabled={!data?.courses.length}
         />,
-        <Button key="new" asChild>
-          <a href={create} target="_blank" rel="noreferrer">
-            {t("create")}
-            <ExternalLink className="size-3.5" />
-          </a>
-        </Button>,
+        <CreateCourseDialog
+          key="new"
+          orgOnly
+          defaultOrgId={activeOrgId}
+          trigger={<Button>{t("create")}</Button>}
+        />,
       ]}
     >
       <ListToolbar
@@ -126,11 +126,11 @@ export default function OrgCoursesPage() {
           body={search || status.length ? t("noMatchHint") : t("noneHint")}
           action={
             !search && !status.length ? (
-              <Button asChild>
-                <a href={create} target="_blank" rel="noreferrer">
-                  {t("create")}
-                </a>
-              </Button>
+              <CreateCourseDialog
+                orgOnly
+                defaultOrgId={activeOrgId}
+                trigger={<Button>{t("create")}</Button>}
+              />
             ) : undefined
           }
         />
@@ -158,6 +158,7 @@ export default function OrgCoursesPage() {
  */
 const useCourseColumns = (orgId: string | null, userId: string | undefined) => {
   const t = useTranslations("console.courses");
+  const router = useRouter();
   const formatRelative = useFormatRelative();
   const publish = usePublishOrgCourse(orgId ?? "");
   const visibility = useSetOrgCourseVisibility(orgId ?? "");
@@ -260,13 +261,12 @@ const useCourseColumns = (orgId: string | null, userId: string | undefined) => {
               label: t("edit"),
               icon: Pencil,
               hidden: !mine,
-              onClick: () =>
-                window.open(studioUrl(`/courses/${course.id}`), "_blank", "noreferrer"),
+              onClick: () => router.push(`/courses/${course.id}`),
             },
           ];
         },
       }),
-    [t, formatRelative, userId, publish, submit, visibility],
+    [t, formatRelative, userId, publish, submit, visibility, router],
   );
 
   const dialog = (

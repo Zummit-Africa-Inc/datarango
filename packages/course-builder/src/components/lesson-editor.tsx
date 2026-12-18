@@ -33,11 +33,11 @@ import {
   cn,
 } from "@datarango/ui";
 
-import { AttachmentsField } from "@/components/attachments-field";
-import { MarkdownEditor } from "@/components/markdown-editor";
-import { QuizImport } from "@/components/quiz-import";
-import { UploadProgress } from "@/components/upload-progress";
-import { useMyQuizzes, useQuizForAuthoring } from "@/hooks/assessment";
+import { AttachmentsField } from "./attachments-field";
+import { MarkdownEditor } from "./markdown-editor";
+import { QuizImport } from "./quiz-import";
+import { UploadProgress } from "./upload-progress";
+import { useMyQuizzes, useQuizForAuthoring } from "../hooks/assessment";
 import {
   courseTreeKey,
   useUpdateLesson,
@@ -45,7 +45,7 @@ import {
   type LessonAttachment,
   type LessonFields,
   type LessonKind,
-} from "@/hooks/catalog";
+} from "../hooks/catalog";
 import {
   MEDIA_TYPES,
   MediaLibraryPicker,
@@ -62,7 +62,7 @@ import {
   measureDuration,
   platformInfo,
   type MediaKind,
-} from "@/lib/media-platforms";
+} from "../lib/media-platforms";
 
 export const LESSON_KINDS: { kind: LessonKind; label: string; icon: LucideIcon; hint: string }[] = [
   { kind: "text", label: "Article", icon: FileText, hint: "Formatted reading" },

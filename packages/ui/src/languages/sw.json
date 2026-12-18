@@ -3500,7 +3500,7 @@
       "cantManage": "Huwezi kusimamia kozi hapa",
       "needs": "Kuunda na kuchapisha kozi za shirika kunahitaji <p></p>.",
       "subtitle": "Mafunzo yaliyotengenezwa kwa ajili ya wanachama wako pekee. Yanachapishwa moja kwa moja kwao, bila ukaguzi wa Datarango.",
-      "create": "Unda katika Studio",
+      "create": "Kozi mpya",
       "search": "Tafuta kozi…",
       "status": "Hali",
       "statuses": {
@@ -3512,7 +3512,7 @@
       "noMatch": "Hakuna kozi inayolingana",
       "none": "Bado hakuna kozi",
       "noMatchHint": "Jaribu utafutaji mwingine au futa kichujio.",
-      "noneHint": "Andika kozi yako ya kwanza katika Studio. Chagua shirika hili kuwa mmiliki, kisha ichapishe hapa au kutoka Studio.",
+      "noneHint": "Andika kozi ya kwanza ya shirika hili. Iache kwa wanachama wako na uichapishe mara moja, au uifanye hadharani baada ya ukaguzi wa Datarango.",
       "course": "Kozi",
       "updated": "Ilisasishwa",
       "actions": "Vitendo",
@@ -3520,7 +3520,7 @@
       "publishing": "Inachapisha…",
       "publish": "Chapisha",
       "unpublish": "Ondoa uchapishaji",
-      "edit": "Hariri katika Studio",
+      "edit": "Hariri",
       "visibility": {
         "pending": "Hadharani baada ya ukaguzi"
       },

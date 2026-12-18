@@ -10,7 +10,7 @@ import {
   useRewardRule,
   useUpsertRewardRule,
   type RewardScope,
-} from "@/hooks/economy";
+} from "../hooks/economy";
 
 /**
  * What passing this quiz pays in tokens.

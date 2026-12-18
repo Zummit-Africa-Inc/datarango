@@ -43,8 +43,8 @@ import {
   type CommentAudience,
   type CreatorProfileInput,
   type PersonRow,
-} from "@/hooks/creator";
-import { useTokenRates } from "@/hooks/economy";
+} from "@datarango/course-builder/hooks/creator";
+import { useTokenRates } from "@datarango/course-builder/hooks/economy";
 
 const Panel = ({
   title,

@@ -3500,7 +3500,7 @@
       "cantManage": "Vous ne pouvez pas gérer les cours ici",
       "needs": "Créer et publier les cours de l'organisation nécessite <p></p>.",
       "subtitle": "Des formations réservées à vos membres. Elles leur sont publiées directement, sans relecture par Datarango.",
-      "create": "Créer dans Studio",
+      "create": "Nouveau cours",
       "search": "Rechercher des cours…",
       "status": "Statut",
       "statuses": {
@@ -3512,7 +3512,7 @@
       "noMatch": "Aucun cours ne correspond",
       "none": "Aucun cours pour l'instant",
       "noMatchHint": "Essayez une autre recherche ou effacez le filtre.",
-      "noneHint": "Rédigez votre premier cours dans Studio. Choisissez cette organisation comme propriétaire, puis publiez-le ici ou depuis Studio.",
+      "noneHint": "Rédigez le premier cours de cette organisation. Gardez-le pour vos membres et publiez-le tout de suite, ou rendez-le public après une vérification par Datarango.",
       "course": "Cours",
       "updated": "Mis à jour",
       "actions": "Actions",
@@ -3520,7 +3520,7 @@
       "publishing": "Publication…",
       "publish": "Publier",
       "unpublish": "Dépublier",
-      "edit": "Modifier dans Studio",
+      "edit": "Modifier",
       "visibility": {
         "pending": "Public après vérification"
       },

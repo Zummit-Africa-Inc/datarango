@@ -12,7 +12,7 @@ import {
   type AuthoredQuestion,
   type QuestionKind,
   type QuizOption,
-} from "@/hooks/assessment";
+} from "../hooks/assessment";
 
 const KINDS: QuestionKind[] = ["mcq", "multiSelect", "shortAnswer", "codeSnippet", "notebook"];
 

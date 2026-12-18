@@ -1,0 +1,43 @@
+{
+  "name": "@datarango/course-builder",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./*": "./src/*.tsx",
+    "./hooks/*": "./src/hooks/*.ts",
+    "./lib/*": "./src/lib/*.ts"
+  },
+  "dependencies": {
+    "@datarango/api": "workspace:*",
+    "@datarango/media": "workspace:*",
+    "@datarango/notebook": "workspace:*",
+    "@datarango/ui": "workspace:*",
+    "@dnd-kit/core": "^6.3.0",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@tanstack/react-query": "^5.101.2",
+    "@tiptap/extension-placeholder": "3.28.0",
+    "@tiptap/markdown": "3.28.0",
+    "@tiptap/pm": "3.28.0",
+    "@tiptap/react": "3.28.0",
+    "@tiptap/starter-kit": "3.28.0",
+    "lucide-react": "^0.545.0",
+    "next-intl": "^4.17.1"
+  },
+  "peerDependencies": {
+    "next": "^16.2.11",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@datarango/config": "workspace:*",
+    "@types/react": "^19.2.0",
+    "eslint": "^9.0.0",
+    "next": "^16.2.11",
+    "react": "^19.2.0",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  }
+}
