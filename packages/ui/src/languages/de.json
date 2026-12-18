@@ -2711,7 +2711,8 @@
     "retry": "Erneut versuchen",
     "pdf": "PDF",
     "copied": "Kopiert",
-    "copy": "Link kopieren"
+    "copy": "Link kopieren",
+    "notFound": "Wir konnten dieses Zertifikat unter deinen nicht finden."
   },
   "leaderboard": {
     "title": "Bestenliste",
@@ -4493,5 +4494,17 @@
     "taxId": "Steuernummer: {taxId}",
     "course": "Kurs",
     "total": "Bezahlt"
+  },
+  "certificateView": {
+    "label": "Zertifikat für {course}",
+    "seal": "DATARANGO · VERIFIZIERTES LERNEN ·",
+    "eyebrow": "Kurszertifikat",
+    "issuedTo": "Ausgestellt für",
+    "statement": "Die Inhaberin oder der Inhaber dieses Zertifikats hat jede Lektion und jede Modulübung in {course} auf Datarango abgeschlossen.",
+    "issuer": "Datarango",
+    "issuerRole": "Ausstellende Plattform",
+    "issued": "Ausgestellt am {date}",
+    "id": "ID {serial}",
+    "qr": "QR-Code: scannen, um dieses Zertifikat zu prüfen"
   }
 }

@@ -5,6 +5,8 @@ import { BadgeCheck, ShieldAlert } from "lucide-react";
 
 import { Button } from "@datarango/ui";
 
+import { CertificateView } from "@/components/learning/certificate-view";
+
 /**
  * Public certificate verification (decision #10: public page at
  * `/verify/[serial]`, SEO-friendly, no login).
@@ -25,6 +27,10 @@ interface VerifiedCertificate {
   courseTitle: string;
   issuedAt: string;
 }
+
+/** This site's public origin, for the QR code. */
+const siteUrl = () =>
+  (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:4000").replace(/\/$/, "");
 
 const gatewayUrl = () =>
   process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
@@ -85,32 +91,25 @@ export default async function VerifyCertificatePage({
   const { serial } = await params;
   const certificate = await verify(serial);
   const t = await getTranslations("verify");
-  const format = await getFormatter();
 
   return (
     <main className="container mx-auto px-4 py-24 lg:px-8">
-      <div className="mx-auto max-w-xl">
+      <div className={certificate ? "mx-auto max-w-4xl" : "mx-auto max-w-xl"}>
         {certificate ? (
-          <div className="border-border bg-card rounded-2xl border p-8 text-center">
-            <BadgeCheck className="mx-auto size-12 text-emerald-600" strokeWidth={1.5} />
-            <p className="mt-4 text-sm font-semibold tracking-widest text-emerald-700 uppercase">
+          <div className="space-y-6">
+            <p className="flex items-center justify-center gap-2 text-sm font-semibold tracking-widest text-emerald-700 uppercase">
+              <BadgeCheck className="size-5" strokeWidth={1.5} />
               {t("verified")}
             </p>
-
-            <h1 className="font-display text-foreground mt-3 text-3xl font-semibold tracking-tight">
-              {certificate.courseTitle}
-            </h1>
-            <p className="text-foreground-muted mt-3 text-sm">
-              {t("issued", {
-                date: format.dateTime(new Date(certificate.issuedAt), { dateStyle: "long" }),
-              })}
+            <CertificateView
+              courseTitle={certificate.courseTitle}
+              serial={certificate.serial}
+              issuedAt={certificate.issuedAt}
+              verifyUrl={`${siteUrl()}/verify/${certificate.serial}`}
+            />
+            <p className="text-foreground-muted mx-auto max-w-xl text-center text-sm leading-relaxed">
+              {t("explainer")}
             </p>
-
-            <p className="border-border text-foreground-muted mt-6 border-t pt-6 font-mono text-sm">
-              {certificate.serial}
-            </p>
-
-            <p className="text-foreground-muted mt-6 text-sm leading-relaxed">{t("explainer")}</p>
           </div>
         ) : (
           <div className="border-border bg-card rounded-2xl border p-8 text-center">
