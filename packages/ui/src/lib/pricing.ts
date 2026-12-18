@@ -28,7 +28,12 @@ export const parsePrices = (pricesJson: string | null | undefined): MoneyPrice[]
     if (!Array.isArray(parsed)) return null;
     return parsed.flatMap((p) => {
       if (!p || typeof p !== "object") return [];
-      const { currency, amountMinor } = p as Record<string, unknown>;
+      // The catalog stores prices with .NET's default (PascalCase) keys; older
+      // or hand-written rows may be camelCase. Read either.
+      const r = p as Record<string, unknown>;
+      if (r.isFree === true || r.IsFree === true) return [];
+      const currency = r.currency ?? r.Currency;
+      const amountMinor = r.amountMinor ?? r.AmountMinor;
       if (typeof currency !== "string" || !currency.trim()) return [];
       const amount = typeof amountMinor === "number" ? amountMinor : Number(amountMinor);
       return Number.isFinite(amount) && amount > 0
