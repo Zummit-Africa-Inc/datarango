@@ -130,7 +130,8 @@
     "featureFlags": "Feature Flags",
     "rolesPermissions": "Roles & Permissions",
     "profile": "Profile",
-    "signInSessions": "Sign-in & Sessions"
+    "signInSessions": "Sign-in & Sessions",
+    "proctoring": "Proctoring"
   },
   "invite": {
     "back": "Back",
@@ -2542,6 +2543,47 @@
       "active": "Proctored",
       "reports": "{count, plural, =0 {Nothing noted} one {# note} other {# notes}}",
       "returnFullscreen": "Return to fullscreen ({seconds}s grace)"
+    },
+    "proctoringResult": {
+      "title": "Proctoring",
+      "heldTitle": "Submitted · waiting for proctoring review",
+      "heldBody": "Something was noted while you took {title}, so a reviewer will check it before your result counts. You'll be notified when it's decided.",
+      "invalidatedTitle": "This attempt doesn't count",
+      "invalidatedBody": "A reviewer invalidated this attempt at {title}. It won't count toward your result, and you've been given the attempt back.",
+      "nothingNoted": "Nothing was noted during this attempt.",
+      "noted": "{count, plural, one {# thing was noted} other {# things were noted}} during this attempt:",
+      "reason": "Reviewer's reason: {reason}",
+      "appealed": "Appeal sent {date}",
+      "appeal": "Appeal",
+      "appealTitle": "Appeal this decision",
+      "appealHint": "Explain what happened, in at least 10 characters. You can appeal once.",
+      "send": "Send appeal",
+      "sending": "Sending…",
+      "cancel": "Cancel",
+      "state": {
+        "none": "Not reviewed",
+        "pending": "Waiting for review",
+        "decided": "Reviewed",
+        "appealed": "Appeal under review"
+      },
+      "outcome": {
+        "clean": "No issues",
+        "flagged": "Noted, result stands",
+        "invalidated": "Invalidated",
+        "excused": "Excused"
+      },
+      "codes": {
+        "fullscreen_exit": "Left full screen",
+        "tab_hidden": "Switched tabs",
+        "window_blur": "Left the quiz window",
+        "copy": "Copied or cut text",
+        "paste": "Pasted text",
+        "extra_display": "Extra display connected",
+        "camera_off": "Camera turned off",
+        "microphone_off": "Microphone turned off",
+        "heartbeat_missed": "Connection lost",
+        "concurrent_session": "Another proctored quiz open"
+      }
     }
   },
   "catalog": {
@@ -5490,6 +5532,79 @@
     },
     "inlineEdit": {
       "rename": "{label} (click to rename)"
+    },
+    "proctoringReview": {
+      "title": "Proctoring",
+      "subtitle": "Proctored attempts on your quizzes where something was noted. Results wait for your decision.",
+      "subtitleOrg": "Proctored attempts taken in this organization where something was noted. Results wait for a decision.",
+      "tabs": {
+        "open": "To review",
+        "decided": "Decided",
+        "all": "All"
+      },
+      "columns": {
+        "quiz": "Quiz",
+        "noted": "Noted",
+        "state": "Status",
+        "submitted": "Submitted"
+      },
+      "learner": "Learner {id}",
+      "noted": "{count, plural, one {# event} other {# events}}",
+      "high": "{count} high",
+      "open": "Open",
+      "empty": "Nothing to review",
+      "emptyHint": "Proctored attempts appear here when something is noted while a learner takes the quiz.",
+      "back": "Back to proctoring",
+      "started": "Started {date}",
+      "appealReason": "The learner's appeal",
+      "timeline": "What was noted",
+      "nothingNoted": "Nothing was noted.",
+      "decisions": "Decisions",
+      "decide": "Record a decision",
+      "decideAppeal": "Decide the appeal",
+      "rationale": "Reason",
+      "rationaleHint": "The learner will see this. At least 10 characters.",
+      "record": "Record decision",
+      "saving": "Saving…",
+      "state": {
+        "none": "Not reviewed",
+        "pending": "To review",
+        "decided": "Decided",
+        "appealed": "Appealed"
+      },
+      "outcome": {
+        "clean": "No issues",
+        "flagged": "Noted, result stands",
+        "invalidated": "Invalidated",
+        "excused": "Excused"
+      },
+      "outcomeHint": {
+        "clean": "Nothing wrong. The result counts.",
+        "flagged": "Worth noting, but the result counts.",
+        "excused": "There was a good reason. The result counts.",
+        "invalidated": "The result doesn't count. The learner gets the attempt back and can appeal."
+      },
+      "severity": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "source": {
+        "client": "Browser",
+        "server": "Server"
+      },
+      "codes": {
+        "fullscreen_exit": "Left full screen",
+        "tab_hidden": "Switched tabs",
+        "window_blur": "Left the quiz window",
+        "copy": "Copied or cut text",
+        "paste": "Pasted text",
+        "extra_display": "Extra display connected",
+        "camera_off": "Camera turned off",
+        "microphone_off": "Microphone turned off",
+        "heartbeat_missed": "Connection lost",
+        "concurrent_session": "Another proctored quiz open"
+      }
     }
   }
 }

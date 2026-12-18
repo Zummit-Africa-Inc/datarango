@@ -90,7 +90,8 @@
     "featureFlags": "Indicateurs de fonctionnalité",
     "rolesPermissions": "Rôles et autorisations",
     "profile": "Profil",
-    "signInSessions": "Connexion et sessions"
+    "signInSessions": "Connexion et sessions",
+    "proctoring": "Surveillance"
   },
   "invite": {
     "back": "Retour",
@@ -2338,6 +2339,47 @@
       "markerNote": "Note du correcteur :",
       "didNotFinish": "Votre code ne s'est pas exécuté jusqu'au bout",
       "testsPassed": "{passed} {count, plural, one {test réussi sur #} other {tests réussis sur #}}"
+    },
+    "proctoringResult": {
+      "title": "Surveillance",
+      "heldTitle": "Envoyé · en attente de vérification",
+      "heldBody": "Un élément a été relevé pendant {title} : une personne le vérifiera avant que votre résultat ne compte. Vous serez averti de la décision.",
+      "invalidatedTitle": "Cette tentative ne compte pas",
+      "invalidatedBody": "Un vérificateur a invalidé cette tentative de {title}. Elle ne compte pas pour votre résultat, et la tentative vous a été rendue.",
+      "nothingNoted": "Rien n'a été relevé pendant cette tentative.",
+      "noted": "{count, plural, one {# élément a été relevé} other {# éléments ont été relevés}} pendant cette tentative :",
+      "reason": "Motif du vérificateur : {reason}",
+      "appealed": "Recours envoyé le {date}",
+      "appeal": "Faire un recours",
+      "appealTitle": "Contester cette décision",
+      "appealHint": "Expliquez ce qui s'est passé (10 caractères minimum). Vous ne pouvez faire qu'un recours.",
+      "send": "Envoyer le recours",
+      "sending": "Envoi…",
+      "cancel": "Annuler",
+      "state": {
+        "none": "Non vérifié",
+        "pending": "En attente de vérification",
+        "decided": "Vérifié",
+        "appealed": "Recours en cours d'examen"
+      },
+      "outcome": {
+        "clean": "Aucun problème",
+        "flagged": "Relevé, résultat maintenu",
+        "invalidated": "Invalidé",
+        "excused": "Excusé"
+      },
+      "codes": {
+        "fullscreen_exit": "Sortie du plein écran",
+        "tab_hidden": "Changement d'onglet",
+        "window_blur": "Sortie de la fenêtre du quiz",
+        "copy": "Texte copié ou coupé",
+        "paste": "Texte collé",
+        "extra_display": "Écran supplémentaire branché",
+        "camera_off": "Caméra coupée",
+        "microphone_off": "Micro coupé",
+        "heartbeat_missed": "Connexion perdue",
+        "concurrent_session": "Autre quiz surveillé ouvert"
+      }
     }
   },
   "catalog": {
@@ -4980,6 +5022,79 @@
     },
     "inlineEdit": {
       "rename": "{label} (cliquer pour renommer)"
+    },
+    "proctoringReview": {
+      "title": "Surveillance",
+      "subtitle": "Tentatives surveillées sur vos quiz où un élément a été relevé. Les résultats attendent votre décision.",
+      "subtitleOrg": "Tentatives surveillées dans cette organisation où un élément a été relevé. Les résultats attendent une décision.",
+      "tabs": {
+        "open": "À vérifier",
+        "decided": "Décidées",
+        "all": "Toutes"
+      },
+      "columns": {
+        "quiz": "Quiz",
+        "noted": "Relevés",
+        "state": "Statut",
+        "submitted": "Envoyé"
+      },
+      "learner": "Apprenant {id}",
+      "noted": "{count, plural, one {# événement} other {# événements}}",
+      "high": "{count} élevé(s)",
+      "open": "Ouvrir",
+      "empty": "Rien à vérifier",
+      "emptyHint": "Les tentatives surveillées apparaissent ici lorsqu'un élément est relevé pendant le quiz.",
+      "back": "Retour à la surveillance",
+      "started": "Commencé le {date}",
+      "appealReason": "Recours de l'apprenant",
+      "timeline": "Ce qui a été relevé",
+      "nothingNoted": "Rien n'a été relevé.",
+      "decisions": "Décisions",
+      "decide": "Enregistrer une décision",
+      "decideAppeal": "Statuer sur le recours",
+      "rationale": "Motif",
+      "rationaleHint": "L'apprenant le verra. 10 caractères minimum.",
+      "record": "Enregistrer la décision",
+      "saving": "Enregistrement…",
+      "state": {
+        "none": "Non vérifiée",
+        "pending": "À vérifier",
+        "decided": "Décidée",
+        "appealed": "Recours"
+      },
+      "outcome": {
+        "clean": "Aucun problème",
+        "flagged": "Relevé, résultat maintenu",
+        "invalidated": "Invalidé",
+        "excused": "Excusé"
+      },
+      "outcomeHint": {
+        "clean": "Rien d'anormal. Le résultat compte.",
+        "flagged": "À noter, mais le résultat compte.",
+        "excused": "Il y avait une bonne raison. Le résultat compte.",
+        "invalidated": "Le résultat ne compte pas. La tentative est rendue et l'apprenant peut faire un recours."
+      },
+      "severity": {
+        "low": "Faible",
+        "medium": "Moyen",
+        "high": "Élevé"
+      },
+      "source": {
+        "client": "Navigateur",
+        "server": "Serveur"
+      },
+      "codes": {
+        "fullscreen_exit": "Sortie du plein écran",
+        "tab_hidden": "Changement d'onglet",
+        "window_blur": "Sortie de la fenêtre du quiz",
+        "copy": "Texte copié ou coupé",
+        "paste": "Texte collé",
+        "extra_display": "Écran supplémentaire branché",
+        "camera_off": "Caméra coupée",
+        "microphone_off": "Micro coupé",
+        "heartbeat_missed": "Connexion perdue",
+        "concurrent_session": "Autre quiz surveillé ouvert"
+      }
     }
   }
 }

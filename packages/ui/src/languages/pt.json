@@ -90,7 +90,8 @@
     "featureFlags": "Sinalizadores de recursos",
     "rolesPermissions": "Funções e permissões",
     "profile": "Perfil",
-    "signInSessions": "Login e sessões"
+    "signInSessions": "Login e sessões",
+    "proctoring": "Supervisão"
   },
   "invite": {
     "back": "Voltar",
@@ -2338,6 +2339,47 @@
       "markerNote": "Nota do corretor:",
       "didNotFinish": "O seu código não chegou ao fim",
       "testsPassed": "{passed} de {count, plural, one {# teste aprovado} other {# testes aprovados}}"
+    },
+    "proctoringResult": {
+      "title": "Supervisão",
+      "heldTitle": "Enviado · aguardando revisão da supervisão",
+      "heldBody": "Algo foi registrado enquanto você fazia {title}, então uma pessoa vai verificar antes de o seu resultado contar. Você será avisado quando houver uma decisão.",
+      "invalidatedTitle": "Esta tentativa não conta",
+      "invalidatedBody": "Um revisor invalidou esta tentativa de {title}. Ela não conta para o seu resultado, e a tentativa foi devolvida a você.",
+      "nothingNoted": "Nada foi registrado durante esta tentativa.",
+      "noted": "{count, plural, one {# item foi registrado} other {# itens foram registrados}} durante esta tentativa:",
+      "reason": "Motivo do revisor: {reason}",
+      "appealed": "Recurso enviado em {date}",
+      "appeal": "Recorrer",
+      "appealTitle": "Recorrer desta decisão",
+      "appealHint": "Explique o que aconteceu (pelo menos 10 caracteres). Você pode recorrer uma vez.",
+      "send": "Enviar recurso",
+      "sending": "Enviando…",
+      "cancel": "Cancelar",
+      "state": {
+        "none": "Não revisado",
+        "pending": "Aguardando revisão",
+        "decided": "Revisado",
+        "appealed": "Recurso em análise"
+      },
+      "outcome": {
+        "clean": "Sem problemas",
+        "flagged": "Registrado, resultado mantido",
+        "invalidated": "Invalidado",
+        "excused": "Justificado"
+      },
+      "codes": {
+        "fullscreen_exit": "Saiu da tela cheia",
+        "tab_hidden": "Trocou de aba",
+        "window_blur": "Saiu da janela do quiz",
+        "copy": "Copiou ou recortou texto",
+        "paste": "Colou texto",
+        "extra_display": "Tela extra conectada",
+        "camera_off": "Câmera desligada",
+        "microphone_off": "Microfone desligado",
+        "heartbeat_missed": "Conexão perdida",
+        "concurrent_session": "Outro quiz supervisionado aberto"
+      }
     }
   },
   "catalog": {
@@ -4980,6 +5022,79 @@
     },
     "inlineEdit": {
       "rename": "{label} (clique para renomear)"
+    },
+    "proctoringReview": {
+      "title": "Supervisão",
+      "subtitle": "Tentativas supervisionadas nos seus quizzes em que algo foi registrado. Os resultados aguardam a sua decisão.",
+      "subtitleOrg": "Tentativas supervisionadas nesta organização em que algo foi registrado. Os resultados aguardam uma decisão.",
+      "tabs": {
+        "open": "Para revisar",
+        "decided": "Decididas",
+        "all": "Todas"
+      },
+      "columns": {
+        "quiz": "Quiz",
+        "noted": "Registrado",
+        "state": "Status",
+        "submitted": "Enviado"
+      },
+      "learner": "Aluno {id}",
+      "noted": "{count, plural, one {# evento} other {# eventos}}",
+      "high": "{count} alto(s)",
+      "open": "Abrir",
+      "empty": "Nada para revisar",
+      "emptyHint": "As tentativas supervisionadas aparecem aqui quando algo é registrado durante o quiz.",
+      "back": "Voltar para supervisão",
+      "started": "Iniciado em {date}",
+      "appealReason": "Recurso do aluno",
+      "timeline": "O que foi registrado",
+      "nothingNoted": "Nada foi registrado.",
+      "decisions": "Decisões",
+      "decide": "Registrar uma decisão",
+      "decideAppeal": "Decidir o recurso",
+      "rationale": "Motivo",
+      "rationaleHint": "O aluno verá isto. Pelo menos 10 caracteres.",
+      "record": "Registrar decisão",
+      "saving": "Salvando…",
+      "state": {
+        "none": "Não revisado",
+        "pending": "Para revisar",
+        "decided": "Decidido",
+        "appealed": "Com recurso"
+      },
+      "outcome": {
+        "clean": "Sem problemas",
+        "flagged": "Registrado, resultado mantido",
+        "invalidated": "Invalidado",
+        "excused": "Justificado"
+      },
+      "outcomeHint": {
+        "clean": "Nada de errado. O resultado conta.",
+        "flagged": "Vale registrar, mas o resultado conta.",
+        "excused": "Houve um bom motivo. O resultado conta.",
+        "invalidated": "O resultado não conta. A tentativa é devolvida e o aluno pode recorrer."
+      },
+      "severity": {
+        "low": "Baixo",
+        "medium": "Médio",
+        "high": "Alto"
+      },
+      "source": {
+        "client": "Navegador",
+        "server": "Servidor"
+      },
+      "codes": {
+        "fullscreen_exit": "Saiu da tela cheia",
+        "tab_hidden": "Trocou de aba",
+        "window_blur": "Saiu da janela do quiz",
+        "copy": "Copiou ou recortou texto",
+        "paste": "Colou texto",
+        "extra_display": "Tela extra conectada",
+        "camera_off": "Câmera desligada",
+        "microphone_off": "Microfone desligado",
+        "heartbeat_missed": "Conexão perdida",
+        "concurrent_session": "Outro quiz supervisionado aberto"
+      }
     }
   }
 }

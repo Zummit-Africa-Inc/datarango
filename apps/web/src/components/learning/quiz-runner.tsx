@@ -9,6 +9,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Badge, Button, Input, Markdown, Textarea, cn } from "@datarango/ui";
 import { CodeEditor } from "@datarango/notebook";
 
+import { ProctoringSummaryPanel } from "@/components/learning/proctoring-summary";
 import { ProctorBar, ProctorGate, useQuizProctor } from "@/components/learning/quiz-proctor";
 import {
   useAttempt,
@@ -65,7 +66,7 @@ export const QuizRunner = ({
   const { data: quiz, isLoading } = useQuiz(quizId);
   const submit = useSubmitQuiz(quizId);
   const proctoring = quiz?.proctoring?.enabled ? quiz.proctoring : undefined;
-  const proctor = useQuizProctor(proctoring);
+  const proctor = useQuizProctor(proctoring, { quizId, courseId });
 
   const [answers, setAnswers] = useState<Answers>({});
   const [result, setResult] = useState<AttemptResult | null>(null);
@@ -121,7 +122,12 @@ export const QuizRunner = ({
         lessonId,
         moduleId,
         responses,
-        ...(proctoring ? { violations: proctor.violations } : {}),
+        ...(proctoring
+          ? {
+              violations: proctor.violations,
+              ...(proctor.sessionId ? { proctoringSessionId: proctor.sessionId } : {}),
+            }
+          : {}),
       },
       {
         onSuccess: (attempt) => {
@@ -380,7 +386,11 @@ export const QuizResult = ({
   // notebook service. Their attempt is re-read (and polled while tests run) so
   // the screen follows it to a verdict and can show each test.
   const hasNotebook = quiz.questions.some((q) => q.kind === "notebook");
-  const { data: detail } = useAttempt(submitted.attemptId, hasNotebook || alwaysDetail);
+  const proctored = !!quiz.proctoring?.enabled;
+  const { data: detail } = useAttempt(
+    submitted.attemptId,
+    hasNotebook || alwaysDetail || proctored,
+  );
 
   const status: AttemptStatus = detail?.status ?? submitted.status;
   const passed = detail?.passed ?? submitted.passed;
@@ -388,6 +398,10 @@ export const QuizResult = ({
   const pointsAwarded = detail?.pointsAwarded ?? submitted.pointsAwarded;
   const pointsAvailable = detail?.pointsAvailable ?? submitted.pointsAvailable;
   const answers = detail?.answers ?? null;
+  // Held for a proctoring reviewer (no verdict yet), or voided by one.
+  const held = (detail?.proctoringHeld ?? submitted.proctoringHeld) === true;
+  const invalidated = detail?.invalidated === true;
+  const tp = useTranslations("quiz.proctoringResult");
 
   // The pass (and its course progress) is applied server-side when the tests
   // land, after the submit already invalidated these — so refresh them again.
@@ -441,16 +455,28 @@ export const QuizResult = ({
           <p className="font-heading text-ink text-lg">
             {testing
               ? t("testing")
-              : reviewing
-                ? t("reviewing")
-                : passed
-                  ? t("passed")
-                  : t("notPassed")}
+              : reviewing && held
+                ? tp("heldTitle")
+                : reviewing
+                  ? t("reviewing")
+                  : invalidated
+                    ? tp("invalidatedTitle")
+                    : passed
+                      ? t("passed")
+                      : t("notPassed")}
           </p>
 
           {testing ? (
             <p className="text-muted-foreground mt-1 text-sm">
               {t("testingBody", { title: quiz.title })}
+            </p>
+          ) : reviewing && held ? (
+            <p className="text-muted-foreground mt-1 text-sm">
+              {tp("heldBody", { title: quiz.title })}
+            </p>
+          ) : invalidated ? (
+            <p className="text-muted-foreground mt-1 text-sm">
+              {tp("invalidatedBody", { title: quiz.title })}
             </p>
           ) : reviewing ? (
             <>
@@ -494,6 +520,8 @@ export const QuizResult = ({
           )}
         </div>
       </div>
+
+      {proctored && <ProctoringSummaryPanel attemptId={submitted.attemptId} />}
 
       <div className="border-hairline bg-card rounded-xs border">
         <p className="border-hairline text-muted-foreground border-b px-4 py-2 text-xs font-medium uppercase">

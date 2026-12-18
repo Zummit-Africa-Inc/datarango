@@ -90,7 +90,8 @@
     "featureFlags": "Indicadores de funciones",
     "rolesPermissions": "Roles y permisos",
     "profile": "Perfil",
-    "signInSessions": "Inicio de sesión y sesiones"
+    "signInSessions": "Inicio de sesión y sesiones",
+    "proctoring": "Supervisión"
   },
   "invite": {
     "back": "Atrás",
@@ -2338,6 +2339,47 @@
       "markerNote": "Nota del evaluador:",
       "didNotFinish": "Tu código no se ejecutó hasta el final",
       "testsPassed": "{passed} de {count, plural, one {# prueba superada} other {# pruebas superadas}}"
+    },
+    "proctoringResult": {
+      "title": "Supervisión",
+      "heldTitle": "Enviado · pendiente de revisión de supervisión",
+      "heldBody": "Se registró algo mientras hacías {title}, así que una persona lo revisará antes de que tu resultado cuente. Te avisaremos cuando se decida.",
+      "invalidatedTitle": "Este intento no cuenta",
+      "invalidatedBody": "Un revisor invalidó este intento de {title}. No cuenta para tu resultado y se te ha devuelto el intento.",
+      "nothingNoted": "No se registró nada durante este intento.",
+      "noted": "Se {count, plural, one {registró # cosa} other {registraron # cosas}} durante este intento:",
+      "reason": "Motivo del revisor: {reason}",
+      "appealed": "Apelación enviada el {date}",
+      "appeal": "Apelar",
+      "appealTitle": "Apelar esta decisión",
+      "appealHint": "Explica lo que pasó (al menos 10 caracteres). Solo puedes apelar una vez.",
+      "send": "Enviar apelación",
+      "sending": "Enviando…",
+      "cancel": "Cancelar",
+      "state": {
+        "none": "Sin revisar",
+        "pending": "Pendiente de revisión",
+        "decided": "Revisado",
+        "appealed": "Apelación en revisión"
+      },
+      "outcome": {
+        "clean": "Sin incidencias",
+        "flagged": "Registrado, el resultado se mantiene",
+        "invalidated": "Invalidado",
+        "excused": "Justificado"
+      },
+      "codes": {
+        "fullscreen_exit": "Salió de pantalla completa",
+        "tab_hidden": "Cambió de pestaña",
+        "window_blur": "Salió de la ventana del cuestionario",
+        "copy": "Copió o cortó texto",
+        "paste": "Pegó texto",
+        "extra_display": "Pantalla adicional conectada",
+        "camera_off": "Cámara apagada",
+        "microphone_off": "Micrófono apagado",
+        "heartbeat_missed": "Se perdió la conexión",
+        "concurrent_session": "Otro cuestionario supervisado abierto"
+      }
     }
   },
   "catalog": {
@@ -4980,6 +5022,79 @@
     },
     "inlineEdit": {
       "rename": "{label} (haz clic para cambiar el nombre)"
+    },
+    "proctoringReview": {
+      "title": "Supervisión",
+      "subtitle": "Intentos supervisados en tus cuestionarios donde se registró algo. Los resultados esperan tu decisión.",
+      "subtitleOrg": "Intentos supervisados en esta organización donde se registró algo. Los resultados esperan una decisión.",
+      "tabs": {
+        "open": "Por revisar",
+        "decided": "Decididos",
+        "all": "Todos"
+      },
+      "columns": {
+        "quiz": "Cuestionario",
+        "noted": "Registrado",
+        "state": "Estado",
+        "submitted": "Enviado"
+      },
+      "learner": "Estudiante {id}",
+      "noted": "{count, plural, one {# evento} other {# eventos}}",
+      "high": "{count} alto(s)",
+      "open": "Abrir",
+      "empty": "Nada que revisar",
+      "emptyHint": "Los intentos supervisados aparecen aquí cuando se registra algo durante el cuestionario.",
+      "back": "Volver a supervisión",
+      "started": "Iniciado el {date}",
+      "appealReason": "Apelación del estudiante",
+      "timeline": "Lo que se registró",
+      "nothingNoted": "No se registró nada.",
+      "decisions": "Decisiones",
+      "decide": "Registrar una decisión",
+      "decideAppeal": "Decidir la apelación",
+      "rationale": "Motivo",
+      "rationaleHint": "El estudiante lo verá. Al menos 10 caracteres.",
+      "record": "Registrar decisión",
+      "saving": "Guardando…",
+      "state": {
+        "none": "Sin revisar",
+        "pending": "Por revisar",
+        "decided": "Decidido",
+        "appealed": "Apelado"
+      },
+      "outcome": {
+        "clean": "Sin incidencias",
+        "flagged": "Registrado, el resultado se mantiene",
+        "invalidated": "Invalidado",
+        "excused": "Justificado"
+      },
+      "outcomeHint": {
+        "clean": "Nada fuera de lo normal. El resultado cuenta.",
+        "flagged": "Vale la pena anotarlo, pero el resultado cuenta.",
+        "excused": "Hubo un buen motivo. El resultado cuenta.",
+        "invalidated": "El resultado no cuenta. Se devuelve el intento y el estudiante puede apelar."
+      },
+      "severity": {
+        "low": "Bajo",
+        "medium": "Medio",
+        "high": "Alto"
+      },
+      "source": {
+        "client": "Navegador",
+        "server": "Servidor"
+      },
+      "codes": {
+        "fullscreen_exit": "Salió de pantalla completa",
+        "tab_hidden": "Cambió de pestaña",
+        "window_blur": "Salió de la ventana del cuestionario",
+        "copy": "Copió o cortó texto",
+        "paste": "Pegó texto",
+        "extra_display": "Pantalla adicional conectada",
+        "camera_off": "Cámara apagada",
+        "microphone_off": "Micrófono apagado",
+        "heartbeat_missed": "Se perdió la conexión",
+        "concurrent_session": "Otro cuestionario supervisado abierto"
+      }
     }
   }
 }

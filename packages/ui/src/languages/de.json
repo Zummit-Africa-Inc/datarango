@@ -130,7 +130,8 @@
     "featureFlags": "Feature-Flags",
     "rolesPermissions": "Rollen & Berechtigungen",
     "profile": "Profil",
-    "signInSessions": "Anmeldung & Sitzungen"
+    "signInSessions": "Anmeldung & Sitzungen",
+    "proctoring": "Prüfungsaufsicht"
   },
   "invite": {
     "back": "Zurück",
@@ -2542,6 +2543,47 @@
       "active": "Beaufsichtigt",
       "reports": "{count, plural, =0 {Nichts notiert} one {# Notiz} other {# Notizen}}",
       "returnFullscreen": "Zurück zum Vollbild ({seconds} s Frist)"
+    },
+    "proctoringResult": {
+      "title": "Prüfungsaufsicht",
+      "heldTitle": "Eingereicht · wartet auf Prüfung der Aufsicht",
+      "heldBody": "Bei {title} wurde etwas festgestellt, daher prüft eine Person das, bevor dein Ergebnis zählt. Du wirst benachrichtigt, sobald entschieden ist.",
+      "invalidatedTitle": "Dieser Versuch zählt nicht",
+      "invalidatedBody": "Eine prüfende Person hat diesen Versuch bei {title} für ungültig erklärt. Er zählt nicht für dein Ergebnis, und du hast den Versuch zurückerhalten.",
+      "nothingNoted": "Bei diesem Versuch wurde nichts festgestellt.",
+      "noted": "Bei diesem Versuch {count, plural, one {wurde # Punkt} other {wurden # Punkte}} festgestellt:",
+      "reason": "Begründung: {reason}",
+      "appealed": "Einspruch gesendet am {date}",
+      "appeal": "Einspruch",
+      "appealTitle": "Einspruch gegen diese Entscheidung",
+      "appealHint": "Erkläre, was passiert ist (mindestens 10 Zeichen). Du kannst einmal Einspruch einlegen.",
+      "send": "Einspruch senden",
+      "sending": "Wird gesendet…",
+      "cancel": "Abbrechen",
+      "state": {
+        "none": "Nicht geprüft",
+        "pending": "Wartet auf Prüfung",
+        "decided": "Geprüft",
+        "appealed": "Einspruch wird geprüft"
+      },
+      "outcome": {
+        "clean": "Keine Auffälligkeiten",
+        "flagged": "Vermerkt, Ergebnis bleibt",
+        "invalidated": "Ungültig",
+        "excused": "Entschuldigt"
+      },
+      "codes": {
+        "fullscreen_exit": "Vollbild verlassen",
+        "tab_hidden": "Tab gewechselt",
+        "window_blur": "Quizfenster verlassen",
+        "copy": "Text kopiert oder ausgeschnitten",
+        "paste": "Text eingefügt",
+        "extra_display": "Zusätzlicher Bildschirm",
+        "camera_off": "Kamera ausgeschaltet",
+        "microphone_off": "Mikrofon ausgeschaltet",
+        "heartbeat_missed": "Verbindung unterbrochen",
+        "concurrent_session": "Weiteres beaufsichtigtes Quiz geöffnet"
+      }
     }
   },
   "catalog": {
@@ -5490,6 +5532,79 @@
     },
     "inlineEdit": {
       "rename": "{label} (zum Umbenennen klicken)"
+    },
+    "proctoringReview": {
+      "title": "Prüfungsaufsicht",
+      "subtitle": "Beaufsichtigte Versuche bei deinen Quizzen, bei denen etwas festgestellt wurde. Die Ergebnisse warten auf deine Entscheidung.",
+      "subtitleOrg": "Beaufsichtigte Versuche in dieser Organisation, bei denen etwas festgestellt wurde. Die Ergebnisse warten auf eine Entscheidung.",
+      "tabs": {
+        "open": "Zu prüfen",
+        "decided": "Entschieden",
+        "all": "Alle"
+      },
+      "columns": {
+        "quiz": "Quiz",
+        "noted": "Festgestellt",
+        "state": "Status",
+        "submitted": "Eingereicht"
+      },
+      "learner": "Lernende Person {id}",
+      "noted": "{count, plural, one {# Ereignis} other {# Ereignisse}}",
+      "high": "{count} hoch",
+      "open": "Öffnen",
+      "empty": "Nichts zu prüfen",
+      "emptyHint": "Beaufsichtigte Versuche erscheinen hier, wenn während des Quiz etwas festgestellt wird.",
+      "back": "Zurück zur Prüfungsaufsicht",
+      "started": "Begonnen {date}",
+      "appealReason": "Einspruch der lernenden Person",
+      "timeline": "Was festgestellt wurde",
+      "nothingNoted": "Es wurde nichts festgestellt.",
+      "decisions": "Entscheidungen",
+      "decide": "Entscheidung festhalten",
+      "decideAppeal": "Über den Einspruch entscheiden",
+      "rationale": "Begründung",
+      "rationaleHint": "Die lernende Person sieht das. Mindestens 10 Zeichen.",
+      "record": "Entscheidung speichern",
+      "saving": "Wird gespeichert…",
+      "state": {
+        "none": "Nicht geprüft",
+        "pending": "Zu prüfen",
+        "decided": "Entschieden",
+        "appealed": "Einspruch"
+      },
+      "outcome": {
+        "clean": "Keine Auffälligkeiten",
+        "flagged": "Vermerkt, Ergebnis bleibt",
+        "invalidated": "Ungültig",
+        "excused": "Entschuldigt"
+      },
+      "outcomeHint": {
+        "clean": "Alles in Ordnung. Das Ergebnis zählt.",
+        "flagged": "Erwähnenswert, aber das Ergebnis zählt.",
+        "excused": "Es gab einen guten Grund. Das Ergebnis zählt.",
+        "invalidated": "Das Ergebnis zählt nicht. Der Versuch wird zurückgegeben, Einspruch ist möglich."
+      },
+      "severity": {
+        "low": "Niedrig",
+        "medium": "Mittel",
+        "high": "Hoch"
+      },
+      "source": {
+        "client": "Browser",
+        "server": "Server"
+      },
+      "codes": {
+        "fullscreen_exit": "Vollbild verlassen",
+        "tab_hidden": "Tab gewechselt",
+        "window_blur": "Quizfenster verlassen",
+        "copy": "Text kopiert oder ausgeschnitten",
+        "paste": "Text eingefügt",
+        "extra_display": "Zusätzlicher Bildschirm",
+        "camera_off": "Kamera ausgeschaltet",
+        "microphone_off": "Mikrofon ausgeschaltet",
+        "heartbeat_missed": "Verbindung unterbrochen",
+        "concurrent_session": "Weiteres beaufsichtigtes Quiz geöffnet"
+      }
     }
   }
 }
