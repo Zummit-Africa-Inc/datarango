@@ -5156,5 +5156,75 @@
     "rank": "Nafasi",
     "participant": "Mshiriki",
     "score": "Alama"
+  },
+  "creatorInvite": {
+    "title": "Kuwa mtayarishaji kwenye Datarango",
+    "subtitle": "Tengeneza kozi, majaribio na mashindano kwenye Datarango Studio.",
+    "intro": {
+      "by": "{name} kutoka timu ya Datarango amekualika kufundisha kwenye Datarango.",
+      "anonymous": "Timu ya Datarango imekualika kufundisha kwenye Datarango.",
+      "tokens": "Kubali na tutaongeza tokeni {tokens} kwenye pochi yako.",
+      "expires": "Mwaliko huu unaisha tarehe {date}."
+    },
+    "codeHint": "Tutatuma msimbo wa tarakimu 6 kwa {email} kuthibitisha kuwa ni wewe.",
+    "sendCode": "Nitumie msimbo",
+    "sending": "Inatuma…",
+    "accept": "Kubali na ufungue Studio",
+    "accepting": "Inakubali…",
+    "checking": "Inakagua…",
+    "continue": "Endelea",
+    "mismatch": "Mwaliko huu ulitumwa kwa {invited}, lakini umeingia kama {current}. Toka, kisha ufungue kiungo tena.",
+    "switchAccount": "Toka na ubadilishe akaunti",
+    "openStudio": "Fungua Studio",
+    "code": {
+      "title": "Angalia barua pepe yako",
+      "body": "Weka msimbo wa tarakimu 6 tuliotuma kwa {email}.",
+      "label": "Msimbo",
+      "resend": "Tuma msimbo mpya"
+    },
+    "mfa": {
+      "title": "Uthibitishaji wa hatua mbili",
+      "body": "Weka msimbo kutoka programu yako ya uthibitishaji, au msimbo wa kurejesha."
+    },
+    "name": {
+      "title": "Tukuite nani?",
+      "body": "Hili ndilo jina wanafunzi wataona kwenye kozi zako. Unaweza kulibadilisha baadaye.",
+      "label": "Jina lako",
+      "submit": "Fungua akaunti yangu"
+    },
+    "invalid": {
+      "title": "Kiungo hiki hakifanyi kazi",
+      "body": "Kiungo cha mwaliko hakijakamilika au si halali tena. Omba timu ya Datarango ikutumie tena."
+    },
+    "closed": {
+      "accepted": {
+        "title": "Mwaliko tayari umekubaliwa",
+        "body": "Tayari wewe ni mtayarishaji. Ingia kwenye Studio kuendelea."
+      },
+      "expired": {
+        "title": "Mwaliko huu umeisha muda",
+        "body": "Omba timu ya Datarango ikutumie mpya."
+      },
+      "revoked": {
+        "title": "Mwaliko huu umeondolewa",
+        "body": "Wasiliana na timu ya Datarango ikiwa unadhani ni kosa."
+      }
+    },
+    "errors": {
+      "unreachable": "Imeshindwa kufikia Datarango. Angalia muunganisho wako kisha ujaribu tena.",
+      "send": "Imeshindwa kutuma msimbo. Jaribu tena.",
+      "generic": "Hitilafu imetokea. Jaribu tena.",
+      "badCode": "Msimbo huo haukufanya kazi. Jaribu tena."
+    },
+    "welcome": {
+      "title": "Sasa wewe ni mtayarishaji",
+      "body": "Tumeongeza tokeni {tokens} kwenye pochi yako. Studio ndipo utatengeneza kozi yako ya kwanza.",
+      "passwordLabel": "Weka nenosiri (si lazima)",
+      "passwordHint": "Unaweza kuingia kila wakati kwa msimbo unaotumwa kwenye barua pepe yako.",
+      "passwordSave": "Hifadhi nenosiri",
+      "passwordSaved": "Nenosiri limehifadhiwa.",
+      "passwordFailed": "Imeshindwa kuhifadhi nenosiri. Jaribu tena.",
+      "openStudio": "Fungua Studio"
+    }
   }
 }

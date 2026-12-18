@@ -5664,5 +5664,75 @@
     "rank": "Rank",
     "participant": "Participant",
     "score": "Score"
+  },
+  "creatorInvite": {
+    "title": "Become a creator on Datarango",
+    "subtitle": "Build courses, quizzes and competitions in Datarango Studio.",
+    "intro": {
+      "by": "{name} from the Datarango team has invited you to teach on Datarango.",
+      "anonymous": "The Datarango team has invited you to teach on Datarango.",
+      "tokens": "Accept and we'll add {tokens} tokens to your wallet.",
+      "expires": "This invitation expires on {date}."
+    },
+    "codeHint": "We'll email a 6-digit code to {email} to confirm it's you.",
+    "sendCode": "Email me a code",
+    "sending": "Sending…",
+    "accept": "Accept and open Studio",
+    "accepting": "Accepting…",
+    "checking": "Checking…",
+    "continue": "Continue",
+    "mismatch": "This invitation was sent to {invited}, but you're signed in as {current}. Sign out, then open the link again.",
+    "switchAccount": "Sign out and switch account",
+    "openStudio": "Open Studio",
+    "code": {
+      "title": "Check your email",
+      "body": "Enter the 6-digit code we sent to {email}.",
+      "label": "Code",
+      "resend": "Send a new code"
+    },
+    "mfa": {
+      "title": "Two-factor authentication",
+      "body": "Enter the code from your authenticator app, or a recovery code."
+    },
+    "name": {
+      "title": "What should we call you?",
+      "body": "This is the name learners see on your courses. You can change it later.",
+      "label": "Your name",
+      "submit": "Create my account"
+    },
+    "invalid": {
+      "title": "This link doesn't work",
+      "body": "The invitation link is incomplete or no longer valid. Ask the Datarango team to send it again."
+    },
+    "closed": {
+      "accepted": {
+        "title": "Invitation already accepted",
+        "body": "You're already a creator. Sign in to Studio to carry on."
+      },
+      "expired": {
+        "title": "This invitation has expired",
+        "body": "Ask the Datarango team to send you a new one."
+      },
+      "revoked": {
+        "title": "This invitation was withdrawn",
+        "body": "Ask the Datarango team if you think this is a mistake."
+      }
+    },
+    "errors": {
+      "unreachable": "Couldn't reach Datarango. Check your connection and try again.",
+      "send": "Couldn't send the code. Try again.",
+      "generic": "Something went wrong. Try again.",
+      "badCode": "That code didn't work. Try again."
+    },
+    "welcome": {
+      "title": "You're a creator now",
+      "body": "We've added {tokens} tokens to your wallet. Studio is where you build your first course.",
+      "passwordLabel": "Set a password (optional)",
+      "passwordHint": "You can always sign in with a code sent to your email instead.",
+      "passwordSave": "Save password",
+      "passwordSaved": "Password saved.",
+      "passwordFailed": "Couldn't save the password. Try again.",
+      "openStudio": "Open Studio"
+    }
   }
 }

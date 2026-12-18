@@ -5156,5 +5156,75 @@
     "rank": "Puesto",
     "participant": "Participante",
     "score": "Puntuación"
+  },
+  "creatorInvite": {
+    "title": "Hazte creador en Datarango",
+    "subtitle": "Crea cursos, cuestionarios y competiciones en Datarango Studio.",
+    "intro": {
+      "by": "{name}, del equipo de Datarango, te ha invitado a enseñar en Datarango.",
+      "anonymous": "El equipo de Datarango te ha invitado a enseñar en Datarango.",
+      "tokens": "Acepta y añadiremos {tokens} tokens a tu billetera.",
+      "expires": "Esta invitación caduca el {date}."
+    },
+    "codeHint": "Enviaremos un código de 6 dígitos a {email} para confirmar que eres tú.",
+    "sendCode": "Envíame un código",
+    "sending": "Enviando…",
+    "accept": "Aceptar y abrir Studio",
+    "accepting": "Aceptando…",
+    "checking": "Comprobando…",
+    "continue": "Continuar",
+    "mismatch": "Esta invitación se envió a {invited}, pero has iniciado sesión como {current}. Cierra sesión y vuelve a abrir el enlace.",
+    "switchAccount": "Cerrar sesión y cambiar de cuenta",
+    "openStudio": "Abrir Studio",
+    "code": {
+      "title": "Revisa tu correo",
+      "body": "Introduce el código de 6 dígitos que enviamos a {email}.",
+      "label": "Código",
+      "resend": "Enviar un código nuevo"
+    },
+    "mfa": {
+      "title": "Autenticación en dos pasos",
+      "body": "Introduce el código de tu app de autenticación o un código de recuperación."
+    },
+    "name": {
+      "title": "¿Cómo te llamamos?",
+      "body": "Es el nombre que verán los estudiantes en tus cursos. Puedes cambiarlo después.",
+      "label": "Tu nombre",
+      "submit": "Crear mi cuenta"
+    },
+    "invalid": {
+      "title": "Este enlace no funciona",
+      "body": "El enlace de invitación está incompleto o ya no es válido. Pide al equipo de Datarango que lo envíe de nuevo."
+    },
+    "closed": {
+      "accepted": {
+        "title": "Invitación ya aceptada",
+        "body": "Ya eres creador. Inicia sesión en Studio para continuar."
+      },
+      "expired": {
+        "title": "Esta invitación ha caducado",
+        "body": "Pide una nueva al equipo de Datarango."
+      },
+      "revoked": {
+        "title": "Esta invitación se retiró",
+        "body": "Contacta con el equipo de Datarango si crees que es un error."
+      }
+    },
+    "errors": {
+      "unreachable": "No se pudo conectar con Datarango. Revisa tu conexión e inténtalo de nuevo.",
+      "send": "No se pudo enviar el código. Inténtalo de nuevo.",
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "badCode": "Ese código no funcionó. Inténtalo de nuevo."
+    },
+    "welcome": {
+      "title": "Ya eres creador",
+      "body": "Hemos añadido {tokens} tokens a tu billetera. En Studio crearás tu primer curso.",
+      "passwordLabel": "Establecer una contraseña (opcional)",
+      "passwordHint": "Siempre puedes iniciar sesión con un código enviado a tu correo.",
+      "passwordSave": "Guardar contraseña",
+      "passwordSaved": "Contraseña guardada.",
+      "passwordFailed": "No se pudo guardar la contraseña. Inténtalo de nuevo.",
+      "openStudio": "Abrir Studio"
+    }
   }
 }

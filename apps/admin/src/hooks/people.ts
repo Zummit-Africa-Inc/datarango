@@ -405,3 +405,62 @@ export const useDeleteRole = () =>
     invalidates: [ROLES],
     toast: { success: "Role deleted" },
   });
+
+// ── Creator invitations ─────────────────────────────────────────────────────
+
+const CREATOR_INVITES = ["staff-creator-invites"];
+
+export type CreatorInviteStatus = "pending" | "accepted" | "expired" | "revoked";
+
+export interface CreatorInvite {
+  id: string;
+  email: string;
+  name: string | null;
+  status: CreatorInviteStatus;
+  createdAt: string;
+  expiresAt: string;
+  lastSentAt: string;
+  sendCount: number;
+  acceptedAt: string | null;
+  acceptedUserId: string | null;
+  invitedByName: string | null;
+}
+
+export const useCreatorInvites = (options: {
+  status?: CreatorInviteStatus;
+  query?: string;
+  page?: number;
+  pageSize?: number;
+}) =>
+  useApi.query<{ items: CreatorInvite[]; total: number; page: number; pageSize: number }>(
+    [...CREATOR_INVITES, options.status ?? "all", options.query ?? "", options.page ?? 1],
+    "/staff/creators/invites",
+    {
+      orgScoped: false,
+      params: {
+        status: options.status,
+        q: options.query || undefined,
+        page: options.page ?? 1,
+        pageSize: options.pageSize ?? 25,
+      },
+    },
+  );
+
+/** Invite someone to become a creator. Accepting the email activates them, with welcome tokens. */
+export const useInviteCreator = () =>
+  useApi.mutation<{ email: string; name?: string }, CreatorInvite>("/staff/creators/invites", {
+    invalidates: [CREATOR_INVITES],
+    toast: { success: "Invitation sent" },
+  });
+
+export const useResendCreatorInvite = () =>
+  useApi.mutation<{ inviteId: string }, CreatorInvite>(
+    (v) => `/staff/creators/invites/${v.inviteId}/resend`,
+    { invalidates: [CREATOR_INVITES], toast: { success: "Invitation sent again" } },
+  );
+
+export const useRevokeCreatorInvite = () =>
+  useApi.mutation<{ inviteId: string }, CreatorInvite>(
+    (v) => `/staff/creators/invites/${v.inviteId}/revoke`,
+    { invalidates: [CREATOR_INVITES], toast: { success: "Invitation withdrawn" } },
+  );

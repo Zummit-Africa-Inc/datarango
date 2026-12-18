@@ -1,11 +1,28 @@
 "use client";
 
-import { PenTool } from "lucide-react";
+import { Ban, Mail, PenTool, RotateCcw, UserPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
-import { Badge, DataTable, PageLayout, Skeleton, createColumns, type Column } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  DataTable,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  Label,
+  PageLayout,
+  Skeleton,
+  TabList,
+  createColumns,
+  type Column,
+} from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
 import {
@@ -16,8 +33,14 @@ import {
   useDebounced,
 } from "@/components/people-ui";
 import {
+  useCreatorInvites,
+  useInviteCreator,
   usePlatformCreators,
   usePlatformUsers,
+  useResendCreatorInvite,
+  useRevokeCreatorInvite,
+  type CreatorInvite,
+  type CreatorInviteStatus,
   type PlatformCreator,
   type PlatformUser,
 } from "@/hooks/people";
@@ -32,10 +55,39 @@ const PAGE_SIZE = 25;
  */
 export default function CreatorsPage() {
   const canRead = useStaffPermission("creator:courses:view");
+  const canSeeInvites = useStaffPermission("users:accounts:view");
+  const canInvite = useStaffPermission("users:accounts:manage");
+  const [tab, setTab] = useState<"creators" | "invitations">("creators");
+  const [inviting, setInviting] = useState(false);
 
   return (
-    <PageLayout title="Creators" subtitle="People who publish their own courses on Datarango.">
-      {canRead ? (
+    <PageLayout
+      title="Creators"
+      subtitle="People who publish their own courses on Datarango."
+      actions={
+        canInvite
+          ? [
+              <Button key="invite" onClick={() => setInviting(true)}>
+                <UserPlus className="size-4" />
+                Invite creator
+              </Button>,
+            ]
+          : undefined
+      }
+    >
+      {canSeeInvites && (
+        <TabList
+          activeTab={tab}
+          onTabChange={(v) => setTab(v as "creators" | "invitations")}
+          tabs={[
+            { value: "creators", label: "Creators" },
+            { value: "invitations", label: "Invitations" },
+          ]}
+        />
+      )}
+      {tab === "invitations" && canSeeInvites ? (
+        <Invitations canManage={canInvite} />
+      ) : canRead ? (
         <Directory />
       ) : (
         <Notice
@@ -43,9 +95,235 @@ export default function CreatorsPage() {
           body="The creator list needs the creator:courses:view permission."
         />
       )}
+      {inviting && (
+        <InviteCreatorDialog
+          onClose={() => setInviting(false)}
+          onSent={() => {
+            setInviting(false);
+            if (canSeeInvites) setTab("invitations");
+          }}
+        />
+      )}
     </PageLayout>
   );
 }
+
+const STATUS_TONE: Record<CreatorInviteStatus, "neutral" | "success" | "warning" | "danger"> = {
+  pending: "warning",
+  accepted: "success",
+  expired: "neutral",
+  revoked: "danger",
+};
+
+const STATUS_LABEL: Record<CreatorInviteStatus, string> = {
+  pending: "Pending",
+  accepted: "Accepted",
+  expired: "Expired",
+  revoked: "Withdrawn",
+};
+
+/** Invitations sent, newest first, with resend and withdraw for open ones. */
+const Invitations = ({ canManage }: { canManage: boolean }) => {
+  const [status, setStatus] = useState<CreatorInviteStatus | "all">("all");
+  const [input, setInput] = useState("");
+  const query = useDebounced(input.trim());
+  const [page, setPage] = useState(1);
+  const { data, isLoading } = useCreatorInvites({
+    status: status === "all" ? undefined : status,
+    query,
+    page,
+    pageSize: PAGE_SIZE,
+  });
+  const resend = useResendCreatorInvite();
+  const revoke = useRevokeCreatorInvite();
+  const items = data?.items ?? [];
+
+  const columns = useMemo(
+    () =>
+      createColumns<CreatorInvite>({
+        columns: [
+          {
+            id: "person",
+            header: "Invited",
+            cell: ({ row: { original: i } }) => (
+              <div className="min-w-56">
+                <span className="text-ink block truncate font-medium">{i.name || i.email}</span>
+                {i.name && (
+                  <span className="text-muted-foreground block truncate text-xs">{i.email}</span>
+                )}
+              </div>
+            ),
+          },
+          {
+            id: "status",
+            header: "Status",
+            cell: ({ row: { original: i } }) => (
+              <Badge appearance="soft" tone={STATUS_TONE[i.status]}>
+                {STATUS_LABEL[i.status]}
+              </Badge>
+            ),
+          },
+          {
+            id: "sent",
+            header: "Last sent",
+            cell: ({ row: { original: i } }) => (
+              <span className="text-muted-foreground text-xs">
+                {formatRelative(i.lastSentAt)}
+                {i.sendCount > 1 ? ` · sent ${i.sendCount} times` : ""}
+                {i.invitedByName ? ` · by ${i.invitedByName}` : ""}
+              </span>
+            ),
+          },
+          {
+            id: "when",
+            header: "Accepted / expires",
+            cell: ({ row: { original: i } }) => (
+              <span className="text-muted-foreground text-xs">
+                {i.acceptedAt
+                  ? `Accepted ${formatDate(i.acceptedAt)}`
+                  : i.status === "pending"
+                    ? `Expires ${formatDate(i.expiresAt)}`
+                    : "—"}
+              </span>
+            ),
+          },
+        ] satisfies Column<CreatorInvite>[],
+        actions: canManage
+          ? (i) =>
+              i.status === "accepted"
+                ? []
+                : [
+                    {
+                      label: i.status === "pending" ? "Send again" : "Send a new invitation",
+                      icon: RotateCcw,
+                      onClick: () => resend.mutate({ inviteId: i.id }),
+                    },
+                    ...(i.status === "pending"
+                      ? [
+                          {
+                            label: "Withdraw",
+                            icon: Ban,
+                            variant: "destructive" as const,
+                            onClick: () => revoke.mutate({ inviteId: i.id }),
+                          },
+                        ]
+                      : []),
+                  ]
+          : undefined,
+      }),
+    [canManage, resend, revoke],
+  );
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <SearchBox
+          label="Search invitations"
+          placeholder="Search by name or email"
+          value={input}
+          onChange={(v) => {
+            setInput(v);
+            setPage(1);
+          }}
+        />
+        <TabList
+          activeTab={status}
+          onTabChange={(v) => {
+            setStatus(v as CreatorInviteStatus | "all");
+            setPage(1);
+          }}
+          tabs={[
+            { value: "all", label: "All" },
+            { value: "pending", label: "Pending" },
+            { value: "accepted", label: "Accepted" },
+            { value: "expired", label: "Expired" },
+            { value: "revoked", label: "Withdrawn" },
+          ]}
+        />
+      </div>
+      {isLoading ? (
+        <Skeleton skeleton="table" rows={5} columns={4} />
+      ) : (
+        <DataTable
+          columns={columns}
+          data={items}
+          total={data?.total ?? 0}
+          page={page}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+          showPageSizeChange={false}
+          empty={{
+            icon: Mail,
+            title: query || status !== "all" ? "No invitations match" : "No invitations yet",
+            description: "Invite a creator and their invitation shows up here.",
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
+/** Email (and optionally a name) of someone to invite as a creator. */
+const InviteCreatorDialog = ({ onClose, onSent }: { onClose: () => void; onSent: () => void }) => {
+  const invite = useInviteCreator();
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Invite a creator</DialogTitle>
+          <DialogDescription>
+            They get an email with a link to accept. Accepting creates their account if they don't
+            have one, opens Studio, and adds 100,000 tokens to their wallet.
+          </DialogDescription>
+        </DialogHeader>
+        <form
+          className="space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            invite.mutate(
+              { email: email.trim(), name: name.trim() || undefined },
+              { onSuccess: onSent },
+            );
+          }}
+        >
+          <div className="space-y-1.5">
+            <Label htmlFor="creator-email">Email</Label>
+            <Input
+              id="creator-email"
+              type="email"
+              required
+              autoFocus
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="name@example.com"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="creator-name">Name (optional)</Label>
+            <Input
+              id="creator-name"
+              maxLength={120}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Used to greet them in the email"
+            />
+          </div>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={onClose}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={invite.isPending || !email.trim()}>
+              {invite.isPending ? "Sending…" : "Send invitation"}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+};
 
 const Directory = () => {
   const [input, setInput] = useState("");

@@ -5156,5 +5156,75 @@
     "rank": "Posição",
     "participant": "Participante",
     "score": "Pontuação"
+  },
+  "creatorInvite": {
+    "title": "Torne-se criador no Datarango",
+    "subtitle": "Crie cursos, quizzes e competições no Datarango Studio.",
+    "intro": {
+      "by": "{name}, da equipe Datarango, convidou você para ensinar no Datarango.",
+      "anonymous": "A equipe Datarango convidou você para ensinar no Datarango.",
+      "tokens": "Aceite e adicionaremos {tokens} tokens à sua carteira.",
+      "expires": "Este convite expira em {date}."
+    },
+    "codeHint": "Enviaremos um código de 6 dígitos para {email} para confirmar que é você.",
+    "sendCode": "Enviar um código por e-mail",
+    "sending": "Enviando…",
+    "accept": "Aceitar e abrir o Studio",
+    "accepting": "Aceitando…",
+    "checking": "Verificando…",
+    "continue": "Continuar",
+    "mismatch": "Este convite foi enviado para {invited}, mas você entrou como {current}. Saia e abra o link novamente.",
+    "switchAccount": "Sair e trocar de conta",
+    "openStudio": "Abrir o Studio",
+    "code": {
+      "title": "Verifique seu e-mail",
+      "body": "Digite o código de 6 dígitos que enviamos para {email}.",
+      "label": "Código",
+      "resend": "Enviar um novo código"
+    },
+    "mfa": {
+      "title": "Autenticação em dois fatores",
+      "body": "Digite o código do seu app autenticador ou um código de recuperação."
+    },
+    "name": {
+      "title": "Como devemos chamar você?",
+      "body": "É o nome que os alunos verão nos seus cursos. Você pode mudá-lo depois.",
+      "label": "Seu nome",
+      "submit": "Criar minha conta"
+    },
+    "invalid": {
+      "title": "Este link não funciona",
+      "body": "O link do convite está incompleto ou não é mais válido. Peça à equipe Datarango para enviá-lo novamente."
+    },
+    "closed": {
+      "accepted": {
+        "title": "Convite já aceito",
+        "body": "Você já é criador. Entre no Studio para continuar."
+      },
+      "expired": {
+        "title": "Este convite expirou",
+        "body": "Peça um novo à equipe Datarango."
+      },
+      "revoked": {
+        "title": "Este convite foi retirado",
+        "body": "Fale com a equipe Datarango se achar que é um engano."
+      }
+    },
+    "errors": {
+      "unreachable": "Não foi possível acessar o Datarango. Verifique sua conexão e tente novamente.",
+      "send": "Não foi possível enviar o código. Tente novamente.",
+      "generic": "Algo deu errado. Tente novamente.",
+      "badCode": "Esse código não funcionou. Tente novamente."
+    },
+    "welcome": {
+      "title": "Agora você é criador",
+      "body": "Adicionamos {tokens} tokens à sua carteira. É no Studio que você cria seu primeiro curso.",
+      "passwordLabel": "Definir uma senha (opcional)",
+      "passwordHint": "Você sempre pode entrar com um código enviado ao seu e-mail.",
+      "passwordSave": "Salvar senha",
+      "passwordSaved": "Senha salva.",
+      "passwordFailed": "Não foi possível salvar a senha. Tente novamente.",
+      "openStudio": "Abrir o Studio"
+    }
   }
 }
