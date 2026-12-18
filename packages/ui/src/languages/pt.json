@@ -2640,6 +2640,19 @@
     "draft": "rascunho"
   },
   "notebooks": {
+    "datasets": {
+      "add": "Adicionar dataset",
+      "title": "Adicionar um dataset",
+      "description": "Copia um dataset publicado para este notebook, somente leitura, em datasets/. Adicioná-lo de novo traz a versão mais recente.",
+      "search": "Pesquisar datasets",
+      "none": "Nenhum dataset publicado corresponde.",
+      "addOne": "Adicionar",
+      "adding": "Adicionando…",
+      "added": "{title} adicionado (versão {version})",
+      "where": "Em {path}: {files, plural, one {# arquivo} other {# arquivos}}",
+      "linksSkipped": "{count, plural, one {# link não foi copiado} other {# links não foram copiados}}. Abra os links na página do dataset.",
+      "slow": "Datasets grandes podem levar alguns minutos para copiar."
+    },
     "title": "Notebooks",
     "subtitle": "Um kernel Jupyter só seu, para trabalhar o material dos cursos e os conjuntos de dados.",
     "history": "Histórico",

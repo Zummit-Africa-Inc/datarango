@@ -2640,6 +2640,19 @@
     "draft": "brouillon"
   },
   "notebooks": {
+    "datasets": {
+      "add": "Ajouter un jeu de données",
+      "title": "Ajouter un jeu de données",
+      "description": "Copie un jeu de données publié dans ce notebook, en lecture seule, sous datasets/. L'ajouter à nouveau récupère sa dernière version.",
+      "search": "Rechercher des jeux de données",
+      "none": "Aucun jeu de données publié ne correspond.",
+      "addOne": "Ajouter",
+      "adding": "Ajout…",
+      "added": "{title} ajouté (version {version})",
+      "where": "Dans {path} : {files, plural, one {# fichier} other {# fichiers}}",
+      "linksSkipped": "{count, plural, one {# lien n'a pas été copié} other {# liens n'ont pas été copiés}}. Ouvrez les liens depuis la page du jeu de données.",
+      "slow": "La copie de gros jeux de données peut prendre quelques minutes."
+    },
     "title": "Notebooks",
     "subtitle": "Votre propre noyau Jupyter, pour travailler sur les cours et les jeux de données.",
     "history": "Historique",

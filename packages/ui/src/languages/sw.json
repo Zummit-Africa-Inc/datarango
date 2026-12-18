@@ -2640,6 +2640,19 @@
     "draft": "rasimu"
   },
   "notebooks": {
+    "datasets": {
+      "add": "Ongeza seti ya data",
+      "title": "Ongeza seti ya data",
+      "description": "Inanakili seti ya data iliyochapishwa kwenye daftari hili, ya kusoma tu, ndani ya datasets/. Kuiongeza tena huleta toleo lake jipya.",
+      "search": "Tafuta seti za data",
+      "none": "Hakuna seti ya data iliyochapishwa inayolingana.",
+      "addOne": "Ongeza",
+      "adding": "Inaongeza…",
+      "added": "{title} imeongezwa (toleo {version})",
+      "where": "Ndani ya {path}: {files, plural, one {faili #} other {faili #}}",
+      "linksSkipped": "{count, plural, one {Kiungo # hakikunakiliwa} other {Viungo # havikunakiliwa}}. Fungua viungo kwenye ukurasa wa seti ya data.",
+      "slow": "Seti kubwa za data zinaweza kuchukua dakika chache kunakiliwa."
+    },
     "title": "Notebook",
     "subtitle": "Kernel yako mwenyewe ya Jupyter, kwa kufanyia kazi maudhui ya kozi na seti za data.",
     "history": "Historia",

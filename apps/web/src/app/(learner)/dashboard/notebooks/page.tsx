@@ -8,6 +8,7 @@ import { AlertTriangle, History, Loader2, NotebookPen, Plus, Square } from "luci
 import { NotebookWorkspace, useNewNotebook } from "@datarango/notebook";
 import { Badge, Button, PageLayout, Skeleton } from "@datarango/ui";
 
+import { AddDatasetButton } from "@/components/notebook/add-dataset-dialog";
 import {
   isLive,
   useCurrentSession,
@@ -85,6 +86,7 @@ const Notebooks = () => {
         ...(session && running
           ? [
               <NewNotebookButton key="new" creator={creator} />,
+              <AddDatasetButton key="datasets" sessionId={session.id} />,
               <Button key="history" variant="outline" onClick={() => setHistoryOpen(true)}>
                 <History className="size-3.5" />
                 {t("history")}
