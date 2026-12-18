@@ -779,7 +779,9 @@
       "namePlaceholder": "Acme Academy",
       "workEmail": "Barua pepe ya kazini",
       "workEmailPlaceholder": "wewe@kampuni.com",
-      "submit": "Unda shirika"
+      "submit": "Unda shirika",
+      "creating": "Inaunda shirika…",
+      "failed": "Imeshindwa kuunda shirika. Jaribu tena."
     },
     "signup": {
       "title": "Fungua akaunti yako",

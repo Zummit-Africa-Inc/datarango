@@ -779,7 +779,9 @@
       "namePlaceholder": "Acme Academy",
       "workEmail": "البريد الإلكتروني للعمل",
       "workEmailPlaceholder": "you@company.com",
-      "submit": "إنشاء المؤسسة"
+      "submit": "إنشاء المؤسسة",
+      "creating": "جارٍ إنشاء المؤسسة…",
+      "failed": "تعذّر إنشاء المؤسسة. حاول مرة أخرى."
     },
     "signup": {
       "title": "أنشئ حسابك",

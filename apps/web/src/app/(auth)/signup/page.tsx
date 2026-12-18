@@ -76,36 +76,80 @@ const Page = () => {
       return;
     }
 
-    window.location.assign(
-      `/api/auth/signin?returnTo=${encodeURIComponent(returnTo ?? "/dashboard")}`,
-    );
+    // An organization signup finishes by creating the organization.
+    const orgName = String(form.get("orgName") ?? "").trim();
+    const next = orgName
+      ? `/dashboard/create-org?auto=1&name=${encodeURIComponent(orgName)}`
+      : (returnTo ?? "/dashboard");
+    window.location.assign(`/api/auth/signin?returnTo=${encodeURIComponent(next)}`);
   };
 
   if (intent === "org") {
     return (
       <AuthCard cell="org" title={t("org.title")} subtitle={t("org.subtitle")}>
-        <form className="space-y-4">
+        <form className="space-y-4" onSubmit={handleSubmit}>
           <div className="space-y-1.5">
             <Label htmlFor="org-name">{t("org.name")}</Label>
-            <Input id="org-name" placeholder={t("org.namePlaceholder")} type="text" />
+            <Input
+              id="org-name"
+              name="orgName"
+              placeholder={t("org.namePlaceholder")}
+              required
+              maxLength={120}
+              type="text"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="name">{t("fullName")}</Label>
+            <Input
+              autoComplete="name"
+              id="name"
+              name="name"
+              placeholder={t("fullNamePlaceholder")}
+              required
+              type="text"
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="email">{t("org.workEmail")}</Label>
             <Input
               autoComplete="email"
               id="email"
+              name="email"
               placeholder={t("org.workEmailPlaceholder")}
+              required
               type="email"
             />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="password">{t("password")}</Label>
-            <Input autoComplete="new-password" id="password" type="password" />
+            <Input
+              autoComplete="new-password"
+              id="password"
+              name="password"
+              required
+              minLength={8}
+              type="password"
+            />
           </div>
-          <Button className="w-full" type="submit">
-            {t("org.submit")}
+          {error && (
+            <p role="alert" className="text-error text-sm">
+              {error}
+            </p>
+          )}
+          <Button className="w-full" disabled={submitting} type="submit">
+            {submitting ? t("signup.submitting") : t("org.submit")}
           </Button>
         </form>
+        <p className="text-muted-foreground mt-6 text-center text-sm">
+          {t("haveAccount")}{" "}
+          <Link
+            className="link before:bg-band text-foreground"
+            href={`/signin?returnTo=${encodeURIComponent("/dashboard/create-org")}`}
+          >
+            {t("signIn")}
+          </Link>
+        </p>
         <SignInPrompt returnTo={returnTo} />
       </AuthCard>
     );
