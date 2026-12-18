@@ -3093,7 +3093,8 @@
       "domainClaimed": "تمت المطالبة بالنطاق — انشر الآن سجل TXT",
       "domainRemoved": "تمت إزالة النطاق",
       "ssoSaved": "تم حفظ اتصال SSO",
-      "ssoRemoved": "تمت إزالة اتصال SSO"
+      "ssoRemoved": "تمت إزالة اتصال SSO",
+      "submittedForReview": "أُرسل للمراجعة"
     },
     "roleNames": {
       "owner": "المالك",
@@ -3519,7 +3520,11 @@
       "publishing": "جارٍ النشر…",
       "publish": "نشر",
       "unpublish": "إلغاء النشر",
-      "edit": "تعديل في الاستوديو"
+      "edit": "تعديل في الاستوديو",
+      "visibility": {
+        "pending": "عام بعد المراجعة"
+      },
+      "submitForReview": "إرسال للمراجعة"
     },
     "competitions": {
       "title": "المسابقات",

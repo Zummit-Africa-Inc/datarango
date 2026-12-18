@@ -31,6 +31,8 @@ export interface Course {
   status: CourseStatus;
   /** An org course listed for everyone (true) or kept to the org (false). */
   isPublic?: boolean;
+  /** Live for the org and waiting for review before it is listed publicly. */
+  publicRequested?: boolean;
   currentVersionId: string | null;
   createdAt: string;
   updatedAt: string;
@@ -175,6 +177,15 @@ export const usePublishOrgCourse = (orgId: string) => {
 };
 
 /** Public (listed, open to anyone) or kept to the organization. */
+/** Public org courses are reviewed before they go live. */
+export const useSubmitOrgCourse = (orgId: string) => {
+  const t = useTranslations("console.toasts");
+  return useApi.mutation<{ courseId: string }, Course>(
+    (v) => `/learning/catalog/courses/${v.courseId}/submit`,
+    { invalidates: [orgCoursesKey(orgId)], toast: { success: t("submittedForReview") } },
+  );
+};
+
 export const useSetOrgCourseVisibility = (orgId: string) => {
   const t = useTranslations("console.toasts");
   return useApi.mutation<{ courseId: string; isPublic: boolean }, Course>(

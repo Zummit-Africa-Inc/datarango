@@ -28,6 +28,7 @@ import {
   useOrgUnpublishCourse,
   usePublishOrgCourse,
   useSetOrgCourseVisibility,
+  useSubmitOrgCourse,
   type Course,
   type CourseStatus,
 } from "@/hooks/learning";
@@ -160,6 +161,7 @@ const useCourseColumns = (orgId: string | null, userId: string | undefined) => {
   const formatRelative = useFormatRelative();
   const publish = usePublishOrgCourse(orgId ?? "");
   const visibility = useSetOrgCourseVisibility(orgId ?? "");
+  const submit = useSubmitOrgCourse(orgId ?? "");
   const unpublish = useOrgUnpublishCourse(orgId ?? "");
   const [unpublishing, setUnpublishing] = useState<Course | null>(null);
   const check = useOrgUnpublishCheck(orgId ?? "", unpublishing?.id ?? "", !!unpublishing);
@@ -198,6 +200,11 @@ const useCourseColumns = (orgId: string | null, userId: string | undefined) => {
                   <Badge appearance="outline" tone={course.isPublic ? "info" : "neutral"}>
                     {course.isPublic ? t("visibility.public") : t("visibility.private")}
                   </Badge>
+                  {course.publicRequested && (
+                    <Badge appearance="soft" tone="warning">
+                      {t("visibility.pending")}
+                    </Badge>
+                  )}
                 </div>
               );
             },
@@ -219,14 +226,28 @@ const useCourseColumns = (orgId: string | null, userId: string | undefined) => {
             {
               label: t("publish"),
               icon: Send,
-              hidden: !mine || course.status !== "draft" || publish.isPending,
+              // Public courses are reviewed first; private ones publish straight away.
+              hidden: !mine || course.status !== "draft" || !!course.isPublic || publish.isPending,
               onClick: () => publish.mutate({ courseId: course.id }),
             },
             {
-              label: course.isPublic ? t("visibility.makePrivate") : t("visibility.makePublic"),
-              icon: course.isPublic ? EyeOff : Eye,
+              label: t("submitForReview"),
+              icon: Send,
+              hidden: !mine || course.status !== "draft" || !course.isPublic || submit.isPending,
+              onClick: () => submit.mutate({ courseId: course.id }),
+            },
+            {
+              label:
+                course.isPublic || course.publicRequested
+                  ? t("visibility.makePrivate")
+                  : t("visibility.makePublic"),
+              icon: course.isPublic || course.publicRequested ? EyeOff : Eye,
               hidden: visibility.isPending,
-              onClick: () => visibility.mutate({ courseId: course.id, isPublic: !course.isPublic }),
+              onClick: () =>
+                visibility.mutate({
+                  courseId: course.id,
+                  isPublic: !(course.isPublic || course.publicRequested),
+                }),
             },
             {
               label: t("unpublish"),
@@ -245,7 +266,7 @@ const useCourseColumns = (orgId: string | null, userId: string | undefined) => {
           ];
         },
       }),
-    [t, formatRelative, userId, publish, visibility],
+    [t, formatRelative, userId, publish, submit, visibility],
   );
 
   const dialog = (

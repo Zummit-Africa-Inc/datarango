@@ -3309,7 +3309,8 @@
       "competitionSaved": "Competition saved",
       "competitionDeleted": "Competition deleted",
       "resultsPublished": "Results published",
-      "visibilityChanged": "Visibility updated"
+      "visibilityChanged": "Visibility updated",
+      "submittedForReview": "Submitted for review"
     },
     "members": {
       "title": "Members",
@@ -3741,9 +3742,11 @@
         "private": "Organization only",
         "makePublic": "Make public",
         "makePrivate": "Keep in organization",
-        "makePublicHint": "List it on Datarango for anyone to find and enrol in",
-        "makePrivateHint": "Only your organization's members (and people assigned it) can see it"
-      }
+        "makePublicHint": "List it for anyone after a Datarango review",
+        "makePrivateHint": "Only your organization's members (and people assigned it) can see it",
+        "pending": "Public after review"
+      },
+      "submitForReview": "Submit for review"
     },
     "competitions": {
       "title": "Competitions",

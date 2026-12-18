@@ -50,6 +50,7 @@ import {
   useReorderModules,
   useMyOrgs,
   usePublishOrgCourse,
+  useSetOrgCourseVisibility,
   useSubmitForReview,
   useUpdateCourse,
   useWithdrawFromReview,
@@ -572,6 +573,8 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
   const withdraw = useWithdrawFromReview(courseId);
   const orgId = tree.course.orgId;
   const publishToOrg = usePublishOrgCourse(courseId, orgId ?? "");
+  const setVisibility = useSetOrgCourseVisibility(courseId, orgId ?? "");
+  const isPublic = !!tree.course.isPublic;
   const { data: orgs } = useMyOrgs();
   const orgName = orgs?.find((o) => o.id === orgId)?.name ?? "your organization";
   const status = tree.course.status;
@@ -614,13 +617,53 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
   return (
     <div className="space-y-6">
       <StepHeading
-        title={orgId ? "Check & publish" : "Review & submit"}
+        title={orgId && !isPublic ? "Check & publish" : "Review & submit"}
         hint={
-          orgId
+          orgId && !isPublic
             ? `This course is for ${orgName}'s members only. Publishing makes it available to them straight away, with no Datarango review, and it can then be assigned from the console.`
-            : "A reviewer approving the course is what publishes it. You'll be notified either way, and a rejection comes with a reason."
+            : orgId
+              ? `Anyone can find a public course, so a Datarango reviewer approves it first. ${orgName}'s members get it once it's approved.`
+              : "A reviewer approving the course is what publishes it. You'll be notified either way, and a rejection comes with a reason."
         }
       />
+
+      {orgId && (
+        <fieldset className="border-border bg-card space-y-2 rounded-lg border p-4">
+          <legend className="text-foreground px-1 text-sm font-medium">Who can take it</legend>
+          {[
+            {
+              value: false,
+              label: `${orgName} members only`,
+              hint: "Published straight away, no review.",
+            },
+            {
+              value: true,
+              label: "Everyone",
+              hint: "Listed publicly after a Datarango review.",
+            },
+          ].map((option) => (
+            <label key={String(option.value)} className="flex cursor-pointer items-start gap-3">
+              <input
+                type="radio"
+                name="org-visibility"
+                className="mt-1"
+                checked={isPublic === option.value}
+                disabled={setVisibility.isPending}
+                onChange={() => setVisibility.mutate({ isPublic: option.value })}
+              />
+              <span>
+                <span className="text-foreground block text-sm">{option.label}</span>
+                <span className="text-foreground-muted block text-xs">{option.hint}</span>
+              </span>
+            </label>
+          ))}
+          {tree.course.publicRequested && (
+            <p className="text-warning text-sm">
+              Live for {orgName}, and waiting for review before it&apos;s listed publicly.
+            </p>
+          )}
+        </fieldset>
+      )}
 
       <ul className="border-border bg-card divide-border divide-y rounded-lg border">
         {checks.map((check) => (
@@ -662,7 +705,7 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
             {withdraw.isPending ? "Withdrawing…" : "Withdraw to draft"}
           </Button>
         </div>
-      ) : status === "draft" && orgId ? (
+      ) : status === "draft" && orgId && !isPublic ? (
         <Button
           size="lg"
           disabled={!canSubmit || publishToOrg.isPending}
