@@ -93,3 +93,27 @@ export const useStopSession = (sessionId: string) => {
     toast: { success: t("notebookStopped") },
   });
 };
+
+/** What a dataset copy put where. */
+export interface DatasetMount {
+  datasetId: string;
+  title: string;
+  version: number;
+  /** Relative to the notebook's working folder, e.g. `datasets/titanic`. */
+  path: string;
+  files: number;
+  bytes: number;
+  /** Link-only entries, which aren't copied. */
+  linksSkipped: number;
+}
+
+/**
+ * Copies a published dataset's files into the running kernel, read-only,
+ * under `datasets/<slug>`. Doing it again replaces the folder, which is how a
+ * learner picks up a new version. Large datasets take a while: the service
+ * downloads them first.
+ */
+export const useMountDataset = (sessionId: string) =>
+  useApi.mutation<{ datasetId: string }, DatasetMount>(`/notebook/sessions/${sessionId}/datasets`, {
+    toast: { success: undefined },
+  });
