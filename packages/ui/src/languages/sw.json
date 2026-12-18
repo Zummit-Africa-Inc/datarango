@@ -90,7 +90,8 @@
     "featureFlags": "Bendera za vipengele",
     "rolesPermissions": "Majukumu na ruhusa",
     "profile": "Wasifu",
-    "signInSessions": "Kuingia na vipindi"
+    "signInSessions": "Kuingia na vipindi",
+    "proctoring": "Usimamizi"
   },
   "invite": {
     "back": "Rudi",
@@ -2338,6 +2339,47 @@
       "markerNote": "Maoni ya msahihishaji:",
       "didNotFinish": "Msimbo wako haukufika mwisho",
       "testsPassed": "{passed} kati ya {count, plural, one {jaribio #} other {majaribio #}} yamefaulu"
+    },
+    "proctoringResult": {
+      "title": "Usimamizi",
+      "heldTitle": "Imewasilishwa · inasubiri ukaguzi wa usimamizi",
+      "heldBody": "Kuna jambo lililoonekana ulipofanya {title}, kwa hiyo mkaguzi ataliangalia kabla matokeo yako hayajahesabiwa. Utaarifiwa uamuzi ukifanywa.",
+      "invalidatedTitle": "Jaribio hili halihesabiwi",
+      "invalidatedBody": "Mkaguzi amebatilisha jaribio hili la {title}. Halitahesabiwa katika matokeo yako, na umerudishiwa jaribio hilo.",
+      "nothingNoted": "Hakuna kilichoonekana katika jaribio hili.",
+      "noted": "{count, plural, one {Jambo # lilionekana} other {Mambo # yalionekana}} katika jaribio hili:",
+      "reason": "Sababu ya mkaguzi: {reason}",
+      "appealed": "Rufaa imetumwa {date}",
+      "appeal": "Kata rufaa",
+      "appealTitle": "Kata rufaa dhidi ya uamuzi huu",
+      "appealHint": "Eleza kilichotokea (angalau herufi 10). Unaweza kukata rufaa mara moja tu.",
+      "send": "Tuma rufaa",
+      "sending": "Inatuma…",
+      "cancel": "Ghairi",
+      "state": {
+        "none": "Haijakaguliwa",
+        "pending": "Inasubiri ukaguzi",
+        "decided": "Imekaguliwa",
+        "appealed": "Rufaa inakaguliwa"
+      },
+      "outcome": {
+        "clean": "Hakuna tatizo",
+        "flagged": "Imebainishwa, matokeo yanabaki",
+        "invalidated": "Imebatilishwa",
+        "excused": "Imesamehewa"
+      },
+      "codes": {
+        "fullscreen_exit": "Alitoka skrini nzima",
+        "tab_hidden": "Alibadilisha kichupo",
+        "window_blur": "Alitoka dirisha la jaribio",
+        "copy": "Alinakili au kukata maandishi",
+        "paste": "Alibandika maandishi",
+        "extra_display": "Skrini ya ziada imeunganishwa",
+        "camera_off": "Kamera imezimwa",
+        "microphone_off": "Kipaza sauti kimezimwa",
+        "heartbeat_missed": "Muunganisho ulikatika",
+        "concurrent_session": "Jaribio jingine linalosimamiwa limefunguliwa"
+      }
     }
   },
   "catalog": {
@@ -4980,6 +5022,79 @@
     },
     "inlineEdit": {
       "rename": "{label} (bofya ili kubadilisha jina)"
+    },
+    "proctoringReview": {
+      "title": "Usimamizi",
+      "subtitle": "Majaribio yanayosimamiwa kwenye majaribio yako ambapo jambo lilionekana. Matokeo yanasubiri uamuzi wako.",
+      "subtitleOrg": "Majaribio yanayosimamiwa katika shirika hili ambapo jambo lilionekana. Matokeo yanasubiri uamuzi.",
+      "tabs": {
+        "open": "Ya kukagua",
+        "decided": "Yaliyoamuliwa",
+        "all": "Yote"
+      },
+      "columns": {
+        "quiz": "Jaribio",
+        "noted": "Yaliyoonekana",
+        "state": "Hali",
+        "submitted": "Imewasilishwa"
+      },
+      "learner": "Mwanafunzi {id}",
+      "noted": "{count, plural, one {Tukio #} other {Matukio #}}",
+      "high": "{count} ya juu",
+      "open": "Fungua",
+      "empty": "Hakuna cha kukagua",
+      "emptyHint": "Majaribio yanayosimamiwa huonekana hapa jambo likionekana wakati wa jaribio.",
+      "back": "Rudi kwenye usimamizi",
+      "started": "Lilianza {date}",
+      "appealReason": "Rufaa ya mwanafunzi",
+      "timeline": "Yaliyoonekana",
+      "nothingNoted": "Hakuna kilichoonekana.",
+      "decisions": "Maamuzi",
+      "decide": "Rekodi uamuzi",
+      "decideAppeal": "Amua rufaa",
+      "rationale": "Sababu",
+      "rationaleHint": "Mwanafunzi ataiona. Angalau herufi 10.",
+      "record": "Rekodi uamuzi",
+      "saving": "Inahifadhi…",
+      "state": {
+        "none": "Haijakaguliwa",
+        "pending": "Ya kukagua",
+        "decided": "Imeamuliwa",
+        "appealed": "Imekatiwa rufaa"
+      },
+      "outcome": {
+        "clean": "Hakuna tatizo",
+        "flagged": "Imebainishwa, matokeo yanabaki",
+        "invalidated": "Imebatilishwa",
+        "excused": "Imesamehewa"
+      },
+      "outcomeHint": {
+        "clean": "Hakuna kosa. Matokeo yanahesabiwa.",
+        "flagged": "Inafaa kubainishwa, lakini matokeo yanahesabiwa.",
+        "excused": "Kulikuwa na sababu nzuri. Matokeo yanahesabiwa.",
+        "invalidated": "Matokeo hayahesabiwi. Mwanafunzi anarudishiwa jaribio na anaweza kukata rufaa."
+      },
+      "severity": {
+        "low": "Chini",
+        "medium": "Wastani",
+        "high": "Juu"
+      },
+      "source": {
+        "client": "Kivinjari",
+        "server": "Seva"
+      },
+      "codes": {
+        "fullscreen_exit": "Alitoka skrini nzima",
+        "tab_hidden": "Alibadilisha kichupo",
+        "window_blur": "Alitoka dirisha la jaribio",
+        "copy": "Alinakili au kukata maandishi",
+        "paste": "Alibandika maandishi",
+        "extra_display": "Skrini ya ziada imeunganishwa",
+        "camera_off": "Kamera imezimwa",
+        "microphone_off": "Kipaza sauti kimezimwa",
+        "heartbeat_missed": "Muunganisho ulikatika",
+        "concurrent_session": "Jaribio jingine linalosimamiwa limefunguliwa"
+      }
     }
   }
 }

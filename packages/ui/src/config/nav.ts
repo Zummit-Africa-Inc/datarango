@@ -160,6 +160,12 @@ export const CREATOR_NAV: NavGroup[] = [
       },
       { label: "Grading", href: "/grading", icon: ClipboardCheck, keywords: ["submissions"] },
       {
+        label: "Proctoring",
+        href: "/proctoring",
+        icon: ShieldCheck,
+        keywords: ["appeals", "violations", "review"],
+      },
+      {
         label: "Wallet",
         href: "/wallet",
         icon: Coins,
@@ -221,6 +227,12 @@ export const ORG_NAV: NavGroup[] = [
             permission: "org.competitions.manage",
           },
           { label: "Grading", href: "/grading", permission: "org.grading.grade" },
+          {
+            label: "Proctoring",
+            href: "/proctoring",
+            permission: "org.grading.grade",
+            keywords: ["appeals", "violations"],
+          },
           {
             label: "Discussions",
             href: "/discussions",

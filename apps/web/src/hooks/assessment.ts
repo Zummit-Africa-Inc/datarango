@@ -76,7 +76,10 @@ export type ViolationCode =
   | "paste"
   | "extra_display"
   | "camera_off"
-  | "microphone_off";
+  | "microphone_off"
+  // Raised by the proctoring service, never by the browser.
+  | "heartbeat_missed"
+  | "concurrent_session";
 
 export interface ProctoringViolation {
   code: ViolationCode;
@@ -122,6 +125,8 @@ export interface AttemptResult {
   courseProgressAdvanced: boolean;
   answers: GradedAnswer[];
   status: AttemptStatus;
+  /** Proctoring raised something: no verdict until a reviewer decides. */
+  proctoringHeld?: boolean;
 }
 
 export interface SubmitQuizInput {
@@ -134,6 +139,11 @@ export interface SubmitQuizInput {
   responses: Record<string, string[]>;
   /** What the browser saw during a proctored attempt. Ignored otherwise. */
   violations?: ProctoringViolation[];
+  /**
+   * The proctoring session this attempt ran in. With one, the service's record
+   * (which includes what the server saw) is what counts, not `violations`.
+   */
+  proctoringSessionId?: string;
 }
 
 /**
@@ -245,6 +255,23 @@ export interface AttemptDetail {
   passThresholdPercent: number;
   submittedAt: string | null;
   answers: AttemptAnswerDetail[];
+  proctoringHeld?: boolean;
+  /** A reviewer voided it: it doesn't count, and the attempt was given back. */
+  invalidated?: boolean;
+}
+
+export type ProctoringOutcome = "clean" | "flagged" | "invalidated" | "excused";
+
+/** What the learner may see about proctoring on one of their attempts (never the evidence). */
+export interface ProctoringSummary {
+  sessionId: string;
+  reviewState: "none" | "pending" | "decided" | "appealed";
+  outcome: ProctoringOutcome | null;
+  rationale: string | null;
+  decidedAt: string | null;
+  rules: { code: ViolationCode; severity: string; count: number }[];
+  canAppeal: boolean;
+  appealedAt: string | null;
 }
 
 const quizKey = (quizId: string) => ["assessment-quiz", quizId];
@@ -323,5 +350,25 @@ export const useAttempt = (attemptId: string | null, enabled = true) =>
       enabled: enabled && !!attemptId,
       staleTime: 0,
       refetchInterval: (data) => (!data || data.status === "pendingAutoGrade" ? 2000 : false),
+    },
+  );
+
+/**
+ * Proctoring's neutral summary for one of the learner's attempts. Only asked
+ * for on proctored quizzes; one submitted without a session answers 404,
+ * which simply means there is nothing to show.
+ */
+export const useProctoringSummary = (attemptId: string | null, enabled = true) =>
+  useApi.query<ProctoringSummary | null>(
+    ["proctoring-summary", attemptId ?? "none"],
+    `/proctoring/attempts/${attemptId}`,
+    { orgScoped: false, enabled: enabled && !!attemptId, staleTime: 0 },
+  );
+
+export const useAppealProctoring = (sessionId: string, attemptId: string) =>
+  useApi.mutation<{ reason: string }, ProctoringSummary>(
+    `/proctoring/sessions/${sessionId}/appeal`,
+    {
+      invalidates: [["proctoring-summary", attemptId]],
     },
   );

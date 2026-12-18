@@ -4,6 +4,7 @@ import { Camera, Maximize, Mic, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { getApi } from "@datarango/api";
 import { Button } from "@datarango/ui";
 
 import type { ProctoringPolicy, ProctoringViolation, ViolationCode } from "@/hooks/assessment";
@@ -15,12 +16,22 @@ const hasExtraDisplay = () =>
 
 const inFullscreen = () => typeof document !== "undefined" && !!document.fullscreenElement;
 
+const HEARTBEAT_MS = 5000;
+
 /**
- * The browser checks for one proctored attempt. Collects what it sees; the
- * runner sends the list with the submission. Client-side, so a signal for
- * the quiz's owner, never a verdict: nothing here blocks or marks down.
+ * The browser checks for one proctored attempt. Opens a session with the
+ * proctoring service, keeps it alive with a heartbeat, and reports each
+ * violation as it happens; the runner sends the session id with the
+ * submission. If the service can't be reached the attempt still runs, and
+ * the collected list goes with the submission instead. A signal for a
+ * reviewer, never a verdict: nothing here blocks or marks down.
  */
-export const useQuizProctor = (policy: ProctoringPolicy | undefined) => {
+export const useQuizProctor = (
+  policy: ProctoringPolicy | undefined,
+  target?: { quizId: string; courseId?: string },
+) => {
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const session = useRef<string | null>(null);
   const [started, setStarted] = useState(false);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [violations, setViolations] = useState<ProctoringViolation[]>([]);
@@ -31,6 +42,15 @@ export const useQuizProctor = (policy: ProctoringPolicy | undefined) => {
   const report = useCallback((code: ViolationCode, detail?: string) => {
     const atSecond = Math.round((Date.now() - startedAt.current) / 1000);
     setViolations((prev) => (prev.length >= 500 ? prev : [...prev, { code, atSecond, detail }]));
+    const id = session.current;
+    if (id)
+      void getApi()
+        .post(`/proctoring/sessions/${id}/violations`, {
+          code,
+          detail,
+          clientTimestamp: new Date().toISOString(),
+        })
+        .catch(() => undefined);
   }, []);
 
   const stop = useCallback(() => {
@@ -70,9 +90,34 @@ export const useQuizProctor = (policy: ProctoringPolicy | undefined) => {
   const start = useCallback(async () => {
     startedAt.current = Date.now();
     setViolations([]);
+    session.current = null;
+    setSessionId(null);
+    if (target?.quizId) {
+      try {
+        const opened = await getApi().post<{ sessionId: string }>("/proctoring/sessions", {
+          quizId: target.quizId,
+          courseId: target.courseId,
+        });
+        session.current = opened.sessionId;
+        setSessionId(opened.sessionId);
+      } catch {
+        /* unreachable: the browser's own list goes with the submission */
+      }
+    }
     if (policy?.fullscreen) await enterFullscreen();
     setStarted(true);
-  }, [policy?.fullscreen, enterFullscreen]);
+  }, [policy?.fullscreen, enterFullscreen, target?.quizId, target?.courseId]);
+
+  // A quiet session is itself a signal (the server raises it), so keep it alive.
+  useEffect(() => {
+    if (!started || !sessionId) return;
+    const beat = () =>
+      void getApi()
+        .post(`/proctoring/sessions/${sessionId}/heartbeat`)
+        .catch(() => undefined);
+    const id = setInterval(beat, HEARTBEAT_MS);
+    return () => clearInterval(id);
+  }, [started, sessionId]);
 
   // Listeners live only while the attempt runs.
   useEffect(() => {
@@ -159,7 +204,17 @@ export const useQuizProctor = (policy: ProctoringPolicy | undefined) => {
     return () => cleanups.forEach((c) => c());
   }, [started, policy, stream, report]);
 
-  return { started, start, stop, stream, violations, fullscreen, requestMedia, enterFullscreen };
+  return {
+    started,
+    start,
+    stop,
+    stream,
+    violations,
+    fullscreen,
+    requestMedia,
+    enterFullscreen,
+    sessionId,
+  };
 };
 
 type Proctor = ReturnType<typeof useQuizProctor>;
