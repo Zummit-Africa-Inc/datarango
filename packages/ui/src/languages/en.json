@@ -1032,6 +1032,7 @@
       "unreadDot": "Unread",
       "markRead": "Mark read",
       "mostRecent": "{count, plural, one {Showing your most recent notification.} other {Showing your most recent #.}} Older notifications aren't listed here.",
+      "competitionDeleted": "The competition {title} was deleted by its organizer.",
       "coursePublished": "Your course {title} is published.",
       "courseRejected": "Your course {title} needs changes.",
       "courseRejectedReason": "Your course {title} needs changes: {reason}",
@@ -1106,6 +1107,11 @@
     "certificate": {
       "title": "Certificate issued",
       "body": "Your certificate for {course} is ready."
+    },
+    "competitionDeleted": {
+      "title": "A competition you joined was deleted",
+      "body": "{title} was deleted by its organizer before anyone submitted.",
+      "bodyUntitled": "Its organizer deleted it before anyone submitted."
     },
     "courseRejected": {
       "title": "Your course needs changes"
@@ -3826,6 +3832,8 @@
       "saving": "Saving…",
       "deleteTitle": "Delete {title}?",
       "deleteBody": "The draft is removed for good. Nobody has seen it yet, so nothing else changes.",
+      "deleteOpenBody": "It's removed for good. Nobody has submitted yet, and everyone who joined gets a notification.",
+      "prizeLocked": "The prize can't change once the competition is open.",
       "grading": "Grading",
       "prizeApproval": {
         "blocksOpen": "The prize money needs a platform admin's approval first.",

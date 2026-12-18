@@ -141,6 +141,8 @@ const useDescribe = () => {
       // `title` — see ReviewNotificationConsumer.
       case "course-published":
         return tidy(t("coursePublished", { title }));
+      case "competition-deleted":
+        return tidy(t("competitionDeleted", { title }));
       case "course-rejected":
         return tidy(
           reason ? t("courseRejectedReason", { title, reason }) : t("courseRejected", { title }),

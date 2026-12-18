@@ -399,6 +399,22 @@ export const useUnpublishCourse = (courseId: string) =>
     },
   );
 
+/** Whether the author can delete it: nobody may ever have enrolled in or bought it. */
+export const useCourseUsage = (courseId: string) =>
+  useApi.query<{ learners: number; deletable: boolean }>(
+    ["course-usage", courseId],
+    `/learning/catalog/courses/${courseId}/usage`,
+    { enabled: !!courseId, orgScoped: false, staleTime: 0 },
+  );
+
+/** Gone for good, with its modules and items; refused once anyone enrolled or bought it. */
+export const useDeleteCourse = (courseId: string) =>
+  useApi.mutation<void, { deleted: boolean }>(`/learning/catalog/courses/${courseId}`, {
+    method: "DELETE",
+    invalidates: [COURSES],
+    toast: { success: "Course deleted" },
+  });
+
 // ── Modules ────────────────────────────────────────────────────────────────
 
 export const useAddModule = (courseId: string) =>

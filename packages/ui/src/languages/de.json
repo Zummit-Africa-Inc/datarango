@@ -1032,6 +1032,7 @@
       "unreadDot": "Ungelesen",
       "markRead": "Als gelesen markieren",
       "mostRecent": "{count, plural, one {Zeigt deine neueste Benachrichtigung.} other {Zeigt deine # neuesten Benachrichtigungen.}} Ältere Benachrichtigungen werden hier nicht aufgeführt.",
+      "competitionDeleted": "Der Wettbewerb {title} wurde vom Veranstalter gelöscht.",
       "coursePublished": "Dein Kurs {title} ist veröffentlicht.",
       "courseRejected": "Dein Kurs {title} erfordert Änderungen.",
       "courseRejectedReason": "Dein Kurs {title} erfordert Änderungen: {reason}",
@@ -1106,6 +1107,11 @@
     "certificate": {
       "title": "Zertifikat ausgestellt",
       "body": "Dein Zertifikat für {course} ist fertig."
+    },
+    "competitionDeleted": {
+      "title": "Ein Wettbewerb, an dem du teilnimmst, wurde gelöscht",
+      "body": "{title} wurde vom Veranstalter gelöscht, bevor jemand etwas eingereicht hat.",
+      "bodyUntitled": "Der Veranstalter hat ihn gelöscht, bevor jemand etwas eingereicht hat."
     },
     "courseRejected": {
       "title": "Dein Kurs erfordert Änderungen"
@@ -3826,6 +3832,8 @@
       "saving": "Wird gespeichert…",
       "deleteTitle": "{title} löschen?",
       "deleteBody": "Der Entwurf wird endgültig entfernt. Niemand hat ihn bisher gesehen, daher ändert sich sonst nichts.",
+      "deleteOpenBody": "Der Wettbewerb wird endgültig entfernt. Es gibt noch keine Einreichungen; alle Teilnehmenden werden benachrichtigt.",
+      "prizeLocked": "Der Preis kann nach dem Öffnen des Wettbewerbs nicht mehr geändert werden.",
       "grading": "Bewertung",
       "prizeApproval": {
         "blocksOpen": "Das Preisgeld muss zuerst von Datarango genehmigt werden.",

@@ -197,6 +197,30 @@ export const usePublishVersion = (datasetId: string) =>
     },
   );
 
+/** How many competitions use it. Edit and delete are refused while any do, drafts included. */
+export const useDatasetUsage = (datasetId: string) =>
+  useApi.query<{ competitions: number; inUse: boolean }>(
+    [...DATASETS, datasetId, "usage"],
+    `/staff/arena/datasets/${datasetId}/usage`,
+    { enabled: !!datasetId, orgScoped: false },
+  );
+
+export type DatasetEdit = Partial<Omit<NewDataset, "slug">>;
+
+export const useUpdateDataset = (datasetId: string) =>
+  useApi.mutation<DatasetEdit, { dataset: Dataset }>(`/staff/arena/datasets/${datasetId}`, {
+    method: "PATCH",
+    invalidates: [DATASETS],
+    toast: { success: "Dataset saved" },
+  });
+
+export const useDeleteDataset = (datasetId: string) =>
+  useApi.mutation<void, { deleted: boolean }>(`/staff/arena/datasets/${datasetId}`, {
+    method: "DELETE",
+    invalidates: [DATASETS],
+    toast: { success: "Dataset deleted" },
+  });
+
 /* ------------------------------ competitions ------------------------------ */
 
 export const useStaffCompetitions = (enabled = true) =>
@@ -310,14 +334,14 @@ export type CompetitionEdit = Partial<
   >
 > & { prize?: PrizeInput; grading?: CompetitionGrading };
 
-/** Drafts only; arena refuses once it's open. */
+/** Drafts, and open ones before the first submission (not the prize). */
 export const useUpdateCompetition = (competitionId: string) =>
   useApi.mutation<CompetitionEdit, { competition: Competition }>(
     `/staff/arena/competitions/${competitionId}`,
     { method: "PATCH", invalidates: [COMPETITIONS], toast: { success: "Competition saved" } },
   );
 
-/** Drafts only; an opened competition can only be closed. */
+/** Drafts, and open ones before the first submission; after that it can only be closed. */
 export const useDeleteCompetition = (competitionId: string) =>
   useApi.mutation<void, { deleted: boolean }>(`/staff/arena/competitions/${competitionId}`, {
     method: "DELETE",

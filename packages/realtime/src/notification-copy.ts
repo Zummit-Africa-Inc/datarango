@@ -114,6 +114,19 @@ const notificationCopy = (entry: InboxEntry, t: Translate): NotificationCopy => 
       };
     }
 
+    // CompetitionNotificationConsumer: the owner deleted an open competition
+    // before anyone submitted. Nothing to open, so it links to the list.
+    case "competition-deleted": {
+      const title = text(payload, "title");
+      return {
+        title: t("competitionDeleted.title"),
+        body: title
+          ? t("competitionDeleted.body", { title })
+          : t("competitionDeleted.bodyUntitled"),
+        href: "/dashboard/competitions",
+      };
+    }
+
     case "course-published": {
       const courseId = text(payload, "courseId");
       const title = text(payload, "title");

@@ -38,7 +38,11 @@ import { CourseStatusBadge } from "@/components/course-status-badge";
 import { InlineEdit } from "@/components/inline-edit";
 import { ModuleEditor } from "@/components/module-editor";
 import { SortableItem, SortableList } from "@/components/sortable";
-import { TakenDownNotice, UnpublishCourseButton } from "@/components/unpublish-course";
+import {
+  DeleteCourseButton,
+  TakenDownNotice,
+  UnpublishCourseButton,
+} from "@/components/unpublish-course";
 import {
   useAddModule,
   useCourseTree,
@@ -678,6 +682,9 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
           {status === "published" && <UnpublishCourseButton course={tree.course} />}
         </div>
       )}
+      <div className="flex justify-end">
+        <DeleteCourseButton course={tree.course} />
+      </div>
     </div>
   );
 };
