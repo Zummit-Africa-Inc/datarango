@@ -395,7 +395,16 @@
     "import": "يستورد",
     "export": "يصدّر",
     "sort": "الترتيب",
-    "filters": "عوامل التصفية"
+    "filters": "عوامل التصفية",
+    "importTemplate": "تنزيل القالب",
+    "importUpload": "رفع ملف CSV",
+    "importMissing": "الملف ينقصه هذه الأعمدة: {columns}",
+    "importEmpty": "الملف لا يحتوي على صفوف.",
+    "importTooMany": "استورد {max} صفًا على الأكثر في المرة الواحدة.",
+    "importDone": "تم استيراد {done} من {total} صفوف.",
+    "importPartial": "تم استيراد {done} من {total} صفوف. فشلت هذه الصفوف:",
+    "importRow": "الصف {row}: {reason}",
+    "importFailed": "فشل الاستيراد."
   },
   "input": {
     "hidePassword": "إخفاء كلمة المرور",

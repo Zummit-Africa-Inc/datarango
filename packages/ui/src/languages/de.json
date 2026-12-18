@@ -434,7 +434,16 @@
     "import": "Importieren",
     "export": "Exportieren",
     "sort": "Sortieren",
-    "filters": "Filter"
+    "filters": "Filter",
+    "importTemplate": "Vorlage herunterladen",
+    "importUpload": "CSV hochladen",
+    "importMissing": "In der Datei fehlen diese Spalten: {columns}",
+    "importEmpty": "Die Datei enthält keine Zeilen.",
+    "importTooMany": "Importiere höchstens {max} Zeilen auf einmal.",
+    "importDone": "{done} von {total} Zeilen importiert.",
+    "importPartial": "{done} von {total} Zeilen importiert. Diese sind fehlgeschlagen:",
+    "importRow": "Zeile {row}: {reason}",
+    "importFailed": "Der Import ist fehlgeschlagen."
   },
   "input": {
     "hidePassword": "Passwort ausblenden",

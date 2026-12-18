@@ -395,7 +395,16 @@
     "import": "Exporter",
     "export": "Importer",
     "sort": "Tri",
-    "filters": "Filtres"
+    "filters": "Filtres",
+    "importTemplate": "Télécharger le modèle",
+    "importUpload": "Importer un CSV",
+    "importMissing": "Il manque ces colonnes dans le fichier : {columns}",
+    "importEmpty": "Le fichier ne contient aucune ligne.",
+    "importTooMany": "Importez au plus {max} lignes à la fois.",
+    "importDone": "{done} lignes sur {total} importées.",
+    "importPartial": "{done} lignes sur {total} importées. Celles-ci ont échoué :",
+    "importRow": "Ligne {row} : {reason}",
+    "importFailed": "L'import a échoué."
   },
   "input": {
     "hidePassword": "Masquer le mot de passe",

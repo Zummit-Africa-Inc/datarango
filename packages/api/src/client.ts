@@ -79,15 +79,15 @@ export const createClient = ({
   onUnauthorized,
   onSessionExpired,
 }: ClientConfig) => {
-  const request = async <T>(
+  const send = async (
     method: string,
     path: string,
     body?: unknown,
     options?: RequestOptions,
-  ): Promise<T> => {
+  ): Promise<Response> => {
     const idempotencyKey = method === "GET" ? null : uuidv7();
 
-    const execute = async (retried: boolean): Promise<T> => {
+    const execute = async (retried: boolean): Promise<Response> => {
       // ngrok-skip-browser-warning: when the API is reached through an ngrok
       // tunnel (free plan), ngrok answers browser requests with a warning page
       // unless this header is sent. Ignored everywhere else.
@@ -128,10 +128,34 @@ export const createClient = ({
           problem ?? { type: "about:blank", title: res.statusText, status: res.status },
         );
       }
-      return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
+      return res;
     };
 
     return execute(false);
+  };
+
+  const request = async <T>(
+    method: string,
+    path: string,
+    body?: unknown,
+    options?: RequestOptions,
+  ): Promise<T> => {
+    const res = await send(method, path, body, options);
+    return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
+  };
+
+  /** A file the gateway sends back (a CSV export), with the name it suggests. */
+  const download = async (
+    path: string,
+    options?: RequestOptions,
+  ): Promise<{ blob: Blob; filename: string | null }> => {
+    const res = await send("GET", path, undefined, options);
+    const disposition = res.headers.get("Content-Disposition") ?? "";
+    const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(disposition);
+    return {
+      blob: await res.blob(),
+      filename: match?.[1] ? decodeURIComponent(match[1]) : null,
+    };
   };
 
   return {
@@ -145,6 +169,7 @@ export const createClient = ({
      */
     baseUrl,
     get: <T>(path: string, options?: RequestOptions) => request<T>("GET", path, undefined, options),
+    download,
     post: <T>(path: string, body?: unknown, options?: RequestOptions) =>
       request<T>("POST", path, body, options),
     put: <T>(path: string, body?: unknown, options?: RequestOptions) =>

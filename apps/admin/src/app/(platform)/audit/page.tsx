@@ -4,31 +4,27 @@ import { ScrollText } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
+import { useListExport } from "@datarango/api";
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  createColumns,
+  DataTable,
   PageLayout,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  useServerList,
 } from "@datarango/ui";
 
 import { Notice } from "@/components/people-ui";
 import {
   AUDIT_CATEGORIES,
+  AUDIT_PATH,
   auditCategoryLabel,
+  auditParams,
   useAuditLog,
   type AuditCategory,
+  type AuditEntry,
 } from "@/hooks/operations";
 
 const PAGE = 50;
@@ -59,87 +55,120 @@ export default function AuditPage() {
 
 const AuditLog = () => {
   const canSeeOrgs = useStaffPermission("orgs:organizations:view");
-  const [category, setCategory] = useState<AuditCategory | "">("");
-  // Cursors of the pages already passed, so "Newer" can step back.
+  const list = useServerList({
+    searchPlaceholder: "Search what happened",
+    dateLabel: "When",
+    filters: [
+      {
+        key: "category",
+        label: "Category",
+        type: "select",
+        options: AUDIT_CATEGORIES.map((c) => ({ value: c, label: auditCategoryLabel[c] })),
+      },
+    ],
+  });
+  const category: AuditCategory | "" = (list.values.category as AuditCategory | undefined) ?? "";
+  // Cursors of the pages already passed, so "Newer" can step back. The log
+  // pages by time, newest first; it has no other order.
   const [cursors, setCursors] = useState<string[]>([]);
   const before = cursors.at(-1);
-  const { data, isLoading } = useAuditLog({ category, before, take: PAGE });
+  const filters = { category, q: list.params.q, from: list.params.from, to: list.params.to };
+  const { data, isLoading } = useAuditLog({ ...filters, before, take: PAGE });
   const entries = data?.entries ?? [];
+  const { exportList, exporting } = useListExport();
+
+  const columns = createColumns<AuditEntry>({
+    columns: [
+      {
+        accessorKey: "occurredAt",
+        header: "When",
+        cell: ({ row }) => (
+          <span className="text-muted-foreground text-xs whitespace-nowrap">
+            {new Date(row.original.occurredAt).toLocaleString()}
+          </span>
+        ),
+      },
+      {
+        accessorKey: "category",
+        header: "Category",
+        cell: ({ row }) => (
+          <Badge appearance="outline" tone="neutral">
+            {auditCategoryLabel[row.original.category] ?? row.original.category}
+          </Badge>
+        ),
+      },
+      {
+        accessorKey: "summary",
+        header: "What happened",
+        cell: ({ row }) => (
+          <div className="min-w-72">
+            <p className="text-ink text-sm">{row.original.summary}</p>
+            <p className="text-muted-foreground font-mono text-xs">{row.original.action}</p>
+          </div>
+        ),
+      },
+      {
+        id: "where",
+        header: "Where",
+        cell: ({ row }) =>
+          !row.original.orgId ? (
+            <span className="text-muted-foreground text-xs">Platform</span>
+          ) : canSeeOrgs ? (
+            <Link href={`/organizations/${row.original.orgId}`} className="text-xs hover:underline">
+              Organization
+            </Link>
+          ) : (
+            <span className="text-muted-foreground text-xs">Organization</span>
+          ),
+      },
+    ],
+  });
+
+  const {
+    toolbar,
+    filters: filterDefs,
+    filterValues,
+    onFilter,
+    onClearFilters,
+    onSearch,
+  } = list.table;
 
   return (
     <div className="space-y-4">
-      <Select
-        value={category || "all"}
-        onValueChange={(v) => {
-          setCategory(v === "all" ? "" : (v as AuditCategory));
-          setCursors([]);
-        }}
-      >
-        <SelectTrigger aria-label="Filter by category" className="w-52">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="all">All categories</SelectItem>
-          {AUDIT_CATEGORIES.map((c) => (
-            <SelectItem key={c} value={c}>
-              {auditCategoryLabel[c]}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-
       {isLoading ? (
         <Skeleton skeleton="table" rows={8} columns={4} />
-      ) : entries.length === 0 ? (
-        <Notice
-          icon={<ScrollText className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
-          title="Nothing recorded"
-          body={
-            before ? "There's nothing older." : "Privileged actions appear here as they happen."
-          }
-        />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>When</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead className="min-w-72">What happened</TableHead>
-                <TableHead>Where</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {entries.map((e) => (
-                <TableRow key={e.id}>
-                  <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                    {new Date(e.occurredAt).toLocaleString()}
-                  </TableCell>
-                  <TableCell>
-                    <Badge appearance="outline" tone="neutral">
-                      {auditCategoryLabel[e.category] ?? e.category}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <p className="text-ink text-sm">{e.summary}</p>
-                    <p className="text-muted-foreground font-mono text-xs">{e.action}</p>
-                  </TableCell>
-                  <TableCell className="text-xs">
-                    {!e.orgId ? (
-                      <span className="text-muted-foreground">Platform</span>
-                    ) : canSeeOrgs ? (
-                      <Link href={`/organizations/${e.orgId}`} className="hover:underline">
-                        Organization
-                      </Link>
-                    ) : (
-                      <span className="text-muted-foreground">Organization</span>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable
+          columns={columns}
+          data={entries}
+          total={entries.length}
+          pageSize={PAGE}
+          onPageChange={() => undefined}
+          toolbar={{ ...toolbar, export: true }}
+          filters={filterDefs}
+          filterValues={filterValues}
+          onFilter={(next) => {
+            onFilter(next);
+            setCursors([]);
+          }}
+          onClearFilters={() => {
+            onClearFilters();
+            setCursors([]);
+          }}
+          onSearch={(q) => {
+            onSearch(q);
+            setCursors([]);
+          }}
+          onExport={() => exportList(AUDIT_PATH, auditParams(filters), "audit-log")}
+          exporting={exporting}
+          empty={{
+            icon: ScrollText,
+            title: "Nothing recorded",
+            description: before
+              ? "There's nothing older."
+              : "Privileged actions appear here as they happen.",
+          }}
+        />
       )}
 
       <div className="flex justify-end gap-2">
