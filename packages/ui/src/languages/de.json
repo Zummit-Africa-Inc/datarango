@@ -821,7 +821,9 @@
       "namePlaceholder": "Acme Akademie",
       "workEmail": "Geschäftliche E-Mail",
       "workEmailPlaceholder": "du@unternehmen.de",
-      "submit": "Organisation erstellen"
+      "submit": "Organisation erstellen",
+      "creating": "Organisation wird erstellt…",
+      "failed": "Die Organisation konnte nicht erstellt werden. Bitte versuche es erneut."
     },
     "signup": {
       "title": "Konto erstellen",

@@ -779,7 +779,9 @@
       "namePlaceholder": "Acme Academy",
       "workEmail": "E-mail professionnel",
       "workEmailPlaceholder": "vous@entreprise.com",
-      "submit": "Créer l'organisation"
+      "submit": "Créer l'organisation",
+      "creating": "Création de l'organisation…",
+      "failed": "Impossible de créer l'organisation. Réessayez."
     },
     "signup": {
       "title": "Créez votre compte",
