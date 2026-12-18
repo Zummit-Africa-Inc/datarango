@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { ApiError, getApi, useApi } from "@datarango/api";
+import { ApiError, getApi, useApi, type ApiClient } from "@datarango/api";
 
 /**
  * The media library's wire shapes and calls (gateway `/platform/media`,
@@ -442,14 +442,14 @@ export const useMediaAsset = (assetId: string | null) =>
   });
 
 /** A short-lived download URL, asked for at the moment of the click (never cached). */
-export const requestDownloadUrl = (assetId: string) =>
-  getApi().get<{ assetId: string; url: string; expiresAt: string }>(
+export const requestDownloadUrl = (assetId: string, api: ApiClient = getApi()) =>
+  api.get<{ assetId: string; url: string; expiresAt: string }>(
     `/platform/media/${assetId}/download`,
   );
 
 /** Opens a file or image's signed URL so the browser downloads or shows it. */
-export const downloadAsset = async (asset: MediaAsset) => {
-  const { url } = await requestDownloadUrl(asset.id);
+export const downloadAsset = async (asset: MediaAsset, api: ApiClient = getApi()) => {
+  const { url } = await requestDownloadUrl(asset.id, api);
   const link = document.createElement("a");
   link.href = url;
   link.download = asset.name;

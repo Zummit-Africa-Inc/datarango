@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ChevronDown, GripVertical, Library, Lock, Plus, Timer, Trash2 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { getApi } from "@datarango/api";
+import { useScopedApi } from "@datarango/api";
 
 import { Badge, Button, Checkbox, Input, Label, cn, toast } from "@datarango/ui";
 
@@ -389,6 +389,7 @@ const ModuleItems = ({
   frozen: boolean;
 }) => {
   const t = useTranslations("courseBuilder.module.items");
+  const scopedApi = useScopedApi();
   const kindText = useKindText();
   const addLesson = useAddLesson(courseId);
   const removeLesson = useRemoveLesson(courseId);
@@ -408,7 +409,7 @@ const ModuleItems = ({
    */
   const addFromLibrary = async (assets: MediaAsset[]) => {
     setImporting(true);
-    const api = getApi();
+    const api = scopedApi;
     let added = 0;
     try {
       for (const [i, asset] of assets.entries()) {

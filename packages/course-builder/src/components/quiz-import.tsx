@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import { Download, FileSpreadsheet, Upload } from "lucide-react";
 
-import { getApi } from "@datarango/api";
+import { useScopedApi } from "@datarango/api";
 import { Button } from "@datarango/ui";
 
 import type { AuthoredQuestion, Quiz } from "../hooks/assessment";
@@ -33,6 +33,7 @@ export const QuizImport = ({
   disabled?: boolean;
 }) => {
   const t = useTranslations("courseBuilder.quizImport");
+  const scopedApi = useScopedApi();
   const input = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   const [errors, setErrors] = useState<string[]>([]);
@@ -51,7 +52,7 @@ export const QuizImport = ({
 
     setBusy(true);
     try {
-      const api = getApi();
+      const api = scopedApi;
       setStatus(t("creating"));
       const quiz = await api.post<Quiz>("/learning/assessment/quizzes", {
         title: title || file.name.replace(/\.csv$/i, ""),

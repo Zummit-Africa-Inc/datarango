@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { toast } from "sonner";
 
 import { getApi } from "./configure";
+import { scopedClient, useApiPathScope } from "./path-scope";
 import type { QueryParams } from "./types";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -15,6 +16,7 @@ const today = () => new Date().toISOString().slice(0, 10);
  */
 export const useListExport = () => {
   const [exporting, setExporting] = useState(false);
+  const via = useApiPathScope();
 
   const exportList = useCallback(
     async (listPath: string, params: QueryParams | undefined, name: string) => {
@@ -31,7 +33,9 @@ export const useListExport = () => {
               key !== "pageSize",
           ),
         ) as QueryParams;
-        const { blob, filename } = await getApi().download(path, { params: clean });
+        const { blob, filename } = await scopedClient(via, getApi()).download(path, {
+          params: clean,
+        });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
@@ -46,7 +50,7 @@ export const useListExport = () => {
         setExporting(false);
       }
     },
-    [],
+    [via],
   );
 
   return { exportList, exporting };

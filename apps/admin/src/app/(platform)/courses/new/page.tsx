@@ -34,7 +34,7 @@ export default function NewCoursePage() {
           busy={create.isPending}
           cancelHref="/courses"
           onSubmit={(input) =>
-            create.mutate(input, { onSuccess: (r) => router.push(`/courses/${r.course.id}`) })
+            create.mutate(input, { onSuccess: (r) => router.push(`/courses/${r.course.id}/edit`) })
           }
         />
       ) : (

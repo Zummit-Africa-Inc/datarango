@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
     "@datarango/forum",
     "@datarango/ui",
     "@datarango/media",
+    "@datarango/course-builder",
+    "@datarango/notebook",
     "@datarango/api",
     "@datarango/auth",
   ],

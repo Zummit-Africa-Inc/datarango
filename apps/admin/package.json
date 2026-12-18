@@ -12,6 +12,7 @@
     "@datarango/api": "workspace:*",
     "@datarango/auth": "workspace:*",
     "@datarango/forum": "workspace:*",
+    "@datarango/course-builder": "workspace:*",
     "@datarango/media": "workspace:*",
     "@datarango/ui": "workspace:*",
     "@hookform/resolvers": "^5.4.0",

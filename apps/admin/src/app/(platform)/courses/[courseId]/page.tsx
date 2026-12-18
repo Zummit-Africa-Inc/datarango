@@ -91,7 +91,7 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
         {ours && canManage && (
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="secondary">
-              <Link href={`/courses/${course.id}/edit`}>Edit details</Link>
+              <Link href={`/courses/${course.id}/edit`}>Open in builder</Link>
             </Button>
             {course.status === "draft" && (
               <Button

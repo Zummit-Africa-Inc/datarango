@@ -206,6 +206,9 @@ importers:
       '@datarango/auth':
         specifier: workspace:*
         version: link:../../packages/auth
+      '@datarango/course-builder':
+        specifier: workspace:*
+        version: link:../../packages/course-builder
       '@datarango/forum':
         specifier: workspace:*
         version: link:../../packages/forum

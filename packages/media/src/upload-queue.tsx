@@ -11,7 +11,7 @@ import {
 } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { getApi } from "@datarango/api";
+import { getApi, scopedClient, useApiPathScope } from "@datarango/api";
 import { FloatingLoaderGroup, type FloatingLoaderProps } from "@datarango/ui";
 
 import {
@@ -35,6 +35,8 @@ export interface QueuedUpload {
   attach?: UploadAttachment;
   /** Called once the server has the file (it may still be transcoding). */
   onSettled?: (asset: MediaAsset) => void;
+  /** The API path scope it was queued under (set by useUploadQueue). */
+  scope?: string;
 }
 
 type ItemStatus = "queued" | "uploading" | "processing" | "uploaded" | "failed" | "cancelled";
@@ -97,7 +99,7 @@ export const UploadQueueProvider = ({ children }: { children: React.ReactNode })
       controllers.current.set(item.id, controller);
       patch(item.id, { status: "uploading", progress: 0, startedAt: Date.now(), error: undefined });
 
-      const api = getApi();
+      const api = scopedClient(item.scope ?? "", getApi());
       let ticket: UploadTicket;
       try {
         ticket = await api.post<UploadTicket>("/platform/media/uploads", {
@@ -257,5 +259,14 @@ const remaining = (item: Item): number | null => {
 export const useUploadQueue = (): UploadQueue => {
   const queue = useContext(QueueContext);
   if (!queue) throw new Error("useUploadQueue needs an UploadQueueProvider above it.");
-  return queue;
+  // The provider sits at the app root; stamp each upload with the scope of
+  // the page that queued it (admin's platform library, say).
+  const scope = useApiPathScope();
+  return useMemo(
+    () => ({
+      busy: queue.busy,
+      enqueue: (uploads: QueuedUpload[]) => queue.enqueue(uploads.map((u) => ({ scope, ...u }))),
+    }),
+    [queue, scope],
+  );
 };

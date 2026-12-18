@@ -350,7 +350,14 @@ export const ADMIN_NAV: NavGroup[] = [
         permission: "learning:courses:view",
       },
       {
-        // Each staff member's own uploads, for course covers and the like.
+        label: "Quizzes",
+        href: "/quizzes",
+        icon: FileQuestion,
+        keywords: ["assessment", "exercise"],
+        permission: "learning:courses:view",
+      },
+      {
+        // One library all staff share, owned by the platform: covers, lesson videos.
         label: "Media Library",
         href: "/media",
         icon: Images,
