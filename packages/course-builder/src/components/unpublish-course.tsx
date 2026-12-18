@@ -3,6 +3,7 @@
 import { EyeOff, ShieldAlert, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 import {
   Button,
@@ -29,6 +30,7 @@ import {
  * are any, whatever this page thinks.
  */
 export const UnpublishCourseButton = ({ course }: { course: Course }) => {
+  const t = useTranslations("courseBuilder.courseActions");
   const [open, setOpen] = useState(false);
   const check = useUnpublishCheck(course.id, open);
   const unpublish = useUnpublishCourse(course.id);
@@ -37,7 +39,7 @@ export const UnpublishCourseButton = ({ course }: { course: Course }) => {
     <>
       <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
         <EyeOff className="size-4" />
-        Unpublish
+        {t("unpublish")}
       </Button>
       <UnpublishCourseDialog
         open={open}
@@ -55,11 +57,12 @@ export const UnpublishCourseButton = ({ course }: { course: Course }) => {
 
 /** Why a draft is a draft again, when someone other than its author took it down. */
 export const TakenDownNotice = ({ course }: { course: Course }) => {
+  const t = useTranslations("courseBuilder.courseActions.takenDown");
   if (course.status !== "draft" || !course.unpublishedAt) return null;
   if (course.unpublishedByRole !== "organization" && course.unpublishedByRole !== "staff") {
     return null;
   }
-  const who = course.unpublishedByRole === "staff" ? "Datarango" : "Your organization";
+  const who = course.unpublishedByRole === "staff" ? "staff" : "organization";
   const when = new Date(course.unpublishedAt).toLocaleDateString(undefined, {
     day: "numeric",
     month: "short",
@@ -73,16 +76,11 @@ export const TakenDownNotice = ({ course }: { course: Course }) => {
     >
       <ShieldAlert className="text-warning mt-0.5 size-5 shrink-0" />
       <div>
-        <p className="text-foreground font-medium">
-          {who} unpublished this course on {when}
-        </p>
+        <p className="text-foreground font-medium">{t("title", { who, when })}</p>
         {course.unpublishReason && (
           <p className="text-foreground-muted mt-1 whitespace-pre-line">{course.unpublishReason}</p>
         )}
-        <p className="text-foreground-muted mt-1">
-          Fix what&apos;s needed, then{" "}
-          {course.orgId ? "publish it to your organization" : "submit it for review"} again.
-        </p>
+        <p className="text-foreground-muted mt-1">{course.orgId ? t("fixOrg") : t("fixReview")}</p>
       </div>
     </div>
   );
@@ -94,6 +92,7 @@ export const TakenDownNotice = ({ course }: { course: Course }) => {
  * be unpublished. The server checks again on delete.
  */
 export const DeleteCourseButton = ({ course }: { course: Course }) => {
+  const t = useTranslations("courseBuilder.courseActions.delete");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const usage = useCourseUsage(course.id);
@@ -104,20 +103,17 @@ export const DeleteCourseButton = ({ course }: { course: Course }) => {
     <>
       <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
         <Trash2 className="size-4" />
-        Delete course
+        {t("button")}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete {course.title}?</DialogTitle>
-            <DialogDescription>
-              The course, its modules and items are removed for good. Nobody has enrolled in or
-              bought it, so no learner loses anything.
-            </DialogDescription>
+            <DialogTitle>{t("title", { title: course.title })}</DialogTitle>
+            <DialogDescription>{t("description")}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setOpen(false)}>
-              Cancel
+              {t("cancel")}
             </Button>
             <Button
               variant="destructive"
@@ -126,7 +122,7 @@ export const DeleteCourseButton = ({ course }: { course: Course }) => {
                 remove.mutate(undefined, { onSuccess: () => router.replace("/courses") })
               }
             >
-              {remove.isPending ? "Deleting…" : "Delete course"}
+              {remove.isPending ? t("deleting") : t("button")}
             </Button>
           </DialogFooter>
         </DialogContent>

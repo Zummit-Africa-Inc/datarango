@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { ImageField } from "@datarango/media";
 import { Label } from "@datarango/ui";
 
@@ -21,18 +23,17 @@ export const CourseCover = ({
   /** Published courses are frozen: the preview stays, the controls go. */
   frozen: boolean;
 }) => {
+  const t = useTranslations("courseBuilder.cover");
   const update = useUpdateCourse(courseId);
 
   return (
     <div className="border-hairline bg-card rounded-xs border p-4">
-      <Label>Cover image</Label>
-      <p className="text-muted-foreground mt-1 mb-3 text-xs">
-        Shown on catalogue cards and the course page.
-      </p>
+      <Label>{t("title")}</Label>
+      <p className="text-muted-foreground mt-1 mb-3 text-xs">{t("hint")}</p>
       <ImageField
-        label="Course cover"
+        label={t("label")}
         value={imageUrl}
-        folder="Course covers"
+        folder={t("folder")}
         disabled={frozen || update.isPending}
         // Absent leaves the cover alone, so clearing has to travel as "".
         onChange={(url) => update.mutate({ imageUrl: url ?? "" })}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { BadgeCheck, Coins, CreditCard, Gift, Wallet } from "lucide-react";
 
 import {
@@ -20,29 +21,21 @@ import { useEconomySettings } from "../hooks/creator";
 import { useUpdateCourse, type Course } from "../hooks/catalog";
 import { tokensFor, useCoursePrice, useTokenRates, useUpsertCoursePrice } from "../hooks/economy";
 
+/** Names come from courseBuilder.pricing.currencies. */
 const CURRENCIES = [
-  { code: "NGN", label: "Naira (₦)", symbol: "₦" },
-  { code: "USD", label: "US dollars ($)", symbol: "$" },
-];
+  { code: "NGN", symbol: "₦" },
+  { code: "USD", symbol: "$" },
+] as const;
 
 const toMinor = (value: string) => Math.round(Number(value) * 100);
 
 type PaymentMode = "both" | "cash" | "tokens";
 
-const MODES: { mode: PaymentMode; title: string; hint: string; icon: typeof Gift }[] = [
-  { mode: "both", title: "Cash or tokens", hint: "Learners choose how to pay.", icon: Wallet },
-  {
-    mode: "cash",
-    title: "Cash only",
-    hint: "Card or bank checkout; tokens can't unlock it.",
-    icon: CreditCard,
-  },
-  {
-    mode: "tokens",
-    title: "Tokens only",
-    hint: "Unlocked with tokens; no cash checkout.",
-    icon: Coins,
-  },
+/** Titles and hints come from courseBuilder.pricing.modes. */
+const MODES: { mode: PaymentMode; icon: typeof Gift }[] = [
+  { mode: "both", icon: Wallet },
+  { mode: "cash", icon: CreditCard },
+  { mode: "tokens", icon: Coins },
 ];
 
 /**
@@ -56,6 +49,7 @@ const MODES: { mode: PaymentMode; title: string; hint: string; icon: typeof Gift
  * its listed prices; its checkout price can still change for the next buyer.
  */
 export const CoursePricing = ({ course }: { course: Course }) => {
+  const t = useTranslations("courseBuilder.pricing");
   const { data: priceData, isLoading } = useCoursePrice(course.id);
   const { data: rates } = useTokenRates();
   const { data: settings } = useEconomySettings();
@@ -119,16 +113,16 @@ export const CoursePricing = ({ course }: { course: Course }) => {
       <div className="grid gap-3 sm:grid-cols-2">
         <Choice
           icon={Gift}
-          title="Free"
-          hint="Anyone can enroll. Good for a first course or a lead-in to a paid one."
+          title={t("free")}
+          hint={t("freeHint")}
           active={!paid}
           disabled={published && serverPaid}
           onClick={() => setPaid(false)}
         />
         <Choice
           icon={CreditCard}
-          title="Paid"
-          hint="Learners and organizations buy it with cash, tokens or either."
+          title={t("paid")}
+          hint={t("paidHint")}
           active={paid}
           disabled={published && !serverPaid}
           onClick={() => setPaid(true)}
@@ -137,14 +131,14 @@ export const CoursePricing = ({ course }: { course: Course }) => {
 
       {paid && (
         <div className="space-y-2">
-          <Label>Learners can pay with</Label>
+          <Label>{t("payWith")}</Label>
           <div className="grid gap-3 sm:grid-cols-3">
             {MODES.map((m) => (
               <Choice
                 key={m.mode}
                 icon={m.icon}
-                title={m.title}
-                hint={m.hint}
+                title={t(`modes.${m.mode}.title`)}
+                hint={t(`modes.${m.mode}.hint`)}
                 active={mode === m.mode}
                 onClick={() => setMode(m.mode)}
               />
@@ -157,7 +151,7 @@ export const CoursePricing = ({ course }: { course: Course }) => {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="grid gap-4 sm:grid-cols-[12rem_minmax(0,1fr)]">
             <div className="space-y-1.5">
-              <Label>Currency</Label>
+              <Label>{t("currency")}</Label>
               <Select value={currency} onValueChange={setCurrency} disabled={published}>
                 <SelectTrigger className="w-full">
                   <SelectValue />
@@ -165,14 +159,14 @@ export const CoursePricing = ({ course }: { course: Course }) => {
                 <SelectContent>
                   {CURRENCIES.map((c) => (
                     <SelectItem key={c.code} value={c.code}>
-                      {c.label}
+                      {t(`currencies.${c.code}`)}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="course-cash-price">Price</Label>
+              <Label htmlFor="course-cash-price">{t("price")}</Label>
               <div className="relative">
                 <span className="text-foreground-muted pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm">
                   {symbol}
@@ -193,7 +187,7 @@ export const CoursePricing = ({ course }: { course: Course }) => {
 
           <div className="border-border bg-muted/30 space-y-2 rounded-lg border p-4">
             <p className="text-foreground-muted text-xs font-medium tracking-[0.06em] uppercase">
-              Learners pay
+              {t("learnersPay")}
             </p>
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
               {mode !== "tokens" && (
@@ -204,40 +198,35 @@ export const CoursePricing = ({ course }: { course: Course }) => {
                     : "—"}
                 </span>
               )}
-              {mode === "both" && <span className="text-foreground-muted text-sm">or</span>}
+              {mode === "both" && <span className="text-foreground-muted text-sm">{t("or")}</span>}
               {mode !== "cash" && (
                 <span className="text-foreground inline-flex items-center gap-2 text-2xl font-semibold tabular-nums">
                   <Coins className="text-foreground-muted size-5" />
-                  {tokens ? `${tokens.toLocaleString()} tokens` : "—"}
+                  {tokens ? t("tokens", { count: tokens }) : "—"}
                 </span>
               )}
             </div>
             {ratePerToken && (
               <p className="text-foreground-muted text-xs">
-                One token is worth {symbol}
-                {(ratePerToken / 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}. The
-                token price is rounded up and follows the cash price.
+                {t("rate", {
+                  value: `${symbol}${(ratePerToken / 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}`,
+                })}
               </p>
             )}
           </div>
         </div>
       )}
 
-      {published && (
-        <p className="text-foreground-muted text-xs">
-          This course is published, so free or paid is fixed. You can still change the price for
-          future buyers; people who already bought it keep it.
-        </p>
-      )}
+      {published && <p className="text-foreground-muted text-xs">{t("publishedNote")}</p>}
 
       <div className="flex items-center gap-3">
         <Button type="submit" disabled={!dirty || !valid || busy}>
-          {busy ? "Saving…" : "Save pricing"}
+          {busy ? t("saving") : t("save")}
         </Button>
         {!dirty && serverPaid && price?.enabled && (
           <span className="text-success inline-flex items-center gap-1 text-sm">
             <BadgeCheck className="size-4" />
-            On sale
+            {t("onSale")}
           </span>
         )}
       </div>

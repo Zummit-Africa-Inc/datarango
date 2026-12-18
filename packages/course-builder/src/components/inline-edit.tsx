@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 import { Input, cn } from "@datarango/ui";
 
@@ -20,6 +21,7 @@ export const InlineEdit = ({
   className?: string;
   ariaLabel: string;
 }) => {
+  const t = useTranslations("courseBuilder.inlineEdit");
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
 
@@ -47,7 +49,7 @@ export const InlineEdit = ({
           "hover:bg-muted/60 -mx-1 truncate rounded-xs px-1 text-left transition-colors",
           className,
         )}
-        aria-label={`${ariaLabel} (click to rename)`}
+        aria-label={t("rename", { label: ariaLabel })}
       >
         {value}
       </button>

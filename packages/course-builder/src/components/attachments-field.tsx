@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { FileText, Library, Link2, Paperclip, Trash2, Upload } from "lucide-react";
 
 import { uuidv7 } from "@datarango/api";
@@ -16,10 +17,8 @@ import {
   useMediaUpload,
 } from "@datarango/media";
 
-/** "PDF up to 50 MB, CSV up to 200 MB, …" from the same table the server enforces. */
-const FILE_CAPS = MEDIA_TYPES.filter((t) => t.kind === "file")
-  .map((t) => `${t.label} up to ${formatBytes(t.maxBytes)}`)
-  .join(", ");
+/** File kinds and their caps, from the same table the server enforces. */
+const FILE_TYPES = MEDIA_TYPES.filter((type) => type.kind === "file");
 
 /**
  * Files that go with a lesson: uploads to the media library (PDF, CSV, ZIP,
@@ -35,6 +34,11 @@ export const AttachmentsField = ({
   onChange: (next: LessonAttachment[]) => void;
   disabled?: boolean;
 }) => {
+  const t = useTranslations("courseBuilder.attachments");
+  // "PDF up to 50 MB, CSV up to 200 MB, …"
+  const fileCaps = FILE_TYPES.map((type) =>
+    t("cap", { type: type.label, size: formatBytes(type.maxBytes) }),
+  ).join(", ");
   const input = useRef<HTMLInputElement>(null);
   const upload = useMediaUpload();
   const [linkName, setLinkName] = useState("");
@@ -94,7 +98,7 @@ export const AttachmentsField = ({
                   type="button"
                   size="sm"
                   variant="ghost"
-                  aria-label={`Remove ${a.name}`}
+                  aria-label={t("remove", { name: a.name })}
                   onClick={() => onChange(value.filter((x) => x.id !== a.id))}
                 >
                   <Trash2 className="size-3.5" />
@@ -116,11 +120,11 @@ export const AttachmentsField = ({
               onClick={() => input.current?.click()}
             >
               <Upload className="size-4" />
-              Upload file
+              {t("upload")}
             </Button>
             <Button type="button" variant="ghost" size="sm" onClick={() => setLibraryOpen(true)}>
               <Library className="size-4" />
-              From library
+              {t("fromLibrary")}
             </Button>
             <input
               ref={input}
@@ -137,17 +141,17 @@ export const AttachmentsField = ({
           <div className="flex gap-2">
             <Input
               className="h-8 w-40"
-              placeholder="Name (optional)"
+              placeholder={t("linkName")}
               value={linkName}
               onChange={(e) => setLinkName(e.target.value)}
-              aria-label="Link name"
+              aria-label={t("linkNameAria")}
             />
             <Input
               className="h-8 min-w-0 flex-1"
               placeholder="https://…"
               value={linkUrl}
               onChange={(e) => setLinkUrl(e.target.value)}
-              aria-label="Link address"
+              aria-label={t("linkAddress")}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
@@ -163,7 +167,7 @@ export const AttachmentsField = ({
               onClick={addLink}
             >
               <Paperclip className="size-4" />
-              Add link
+              {t("addLink")}
             </Button>
           </div>
         </div>
@@ -175,14 +179,14 @@ export const AttachmentsField = ({
         <UploadProgress fraction={upload.progress} onCancel={upload.cancel} />
       )}
       {upload.error && <p className="text-destructive text-xs">{upload.error}</p>}
-      <p className="text-foreground-muted text-xs">{FILE_CAPS}.</p>
+      <p className="text-foreground-muted text-xs">{fileCaps}.</p>
       <MediaLibraryPicker
         open={libraryOpen}
         onOpenChange={setLibraryOpen}
         filter="file"
         multiple
-        title="Attach files from your library"
-        confirmLabel="Attach"
+        title={t("libraryTitle")}
+        confirmLabel={t("libraryConfirm")}
         onPick={(assets) => {
           const have = new Set(value.map((a) => a.id));
           onChange([

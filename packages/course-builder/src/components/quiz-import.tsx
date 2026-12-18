@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import { Download, FileSpreadsheet, Upload } from "lucide-react";
 
@@ -31,6 +32,7 @@ export const QuizImport = ({
   onImported: (quiz: ImportedQuiz) => void;
   disabled?: boolean;
 }) => {
+  const t = useTranslations("courseBuilder.quizImport");
   const input = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   const [errors, setErrors] = useState<string[]>([]);
@@ -41,14 +43,16 @@ export const QuizImport = ({
     setErrors([]);
     const parsed = questionsFromCsv(await file.text());
     if (parsed.errors.length > 0) {
-      setErrors(parsed.errors);
+      setErrors(
+        parsed.errors.map((p) => t(`csv.${p.code}`, { line: p.line ?? 0, answer: p.answer ?? "" })),
+      );
       return;
     }
 
     setBusy(true);
     try {
       const api = getApi();
-      setStatus("Creating the quiz…");
+      setStatus(t("creating"));
       const quiz = await api.post<Quiz>("/learning/assessment/quizzes", {
         title: title || file.name.replace(/\.csv$/i, ""),
         description: "",
@@ -57,22 +61,20 @@ export const QuizImport = ({
         timeLimitSeconds: null,
       });
       for (const [i, question] of parsed.questions.entries()) {
-        setStatus(`Adding question ${i + 1} of ${parsed.questions.length}…`);
+        setStatus(t("adding", { number: i + 1, total: parsed.questions.length }));
         await api.post<AuthoredQuestion>(
           `/learning/assessment/quizzes/${quiz.id}/questions`,
           question,
         );
       }
-      setStatus("Publishing…");
+      setStatus(t("publishing"));
       await api.post(`/learning/assessment/quizzes/${quiz.id}/publish`);
       await queryClient.invalidateQueries({ queryKey: ["assessment-quizzes"] });
       onImported({ quizId: quiz.id, questionCount: parsed.questions.length });
-      setStatus(
-        `Imported ${parsed.questions.length} question${parsed.questions.length === 1 ? "" : "s"}.`,
-      );
+      setStatus(t("imported", { count: parsed.questions.length }));
     } catch (cause) {
       setStatus(null);
-      setErrors([cause instanceof Error ? cause.message : "The import failed."]);
+      setErrors([cause instanceof Error ? cause.message : t("failed")]);
     } finally {
       setBusy(false);
       if (input.current) input.current.value = "";
@@ -84,17 +86,14 @@ export const QuizImport = ({
       <div className="flex items-start gap-3">
         <FileSpreadsheet className="text-foreground-muted mt-0.5 size-5 shrink-0" />
         <div className="min-w-0 flex-1 text-sm">
-          <p className="text-foreground font-medium">Upload questions from a spreadsheet</p>
-          <p className="text-foreground-muted mt-0.5">
-            One question per row: single or multiple choice (answers by letter) and short answers
-            (accepted answers separated by |). Save as CSV and upload.
-          </p>
+          <p className="text-foreground font-medium">{t("title")}</p>
+          <p className="text-foreground-muted mt-0.5">{t("hint")}</p>
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="outline" size="sm" onClick={downloadQuizTemplate}>
           <Download className="size-4" />
-          Sample template
+          {t("template")}
         </Button>
         <Button
           type="button"
@@ -103,7 +102,7 @@ export const QuizImport = ({
           onClick={() => input.current?.click()}
         >
           <Upload className="size-4" />
-          {busy ? "Importing…" : "Upload CSV"}
+          {busy ? t("importing") : t("upload")}
         </Button>
         <input
           ref={input}
@@ -122,7 +121,7 @@ export const QuizImport = ({
           {errors.slice(0, 8).map((e) => (
             <li key={e}>{e}</li>
           ))}
-          {errors.length > 8 && <li>…and {errors.length - 8} more.</li>}
+          {errors.length > 8 && <li>{t("more", { count: errors.length - 8 })}</li>}
         </ul>
       )}
     </div>

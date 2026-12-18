@@ -2,6 +2,8 @@
 
 import type { Difficulty } from "@datarango/ui";
 
+import { useTranslations } from "next-intl";
+
 import { useApi } from "@datarango/api";
 
 /**
@@ -214,11 +216,13 @@ export interface CreateQuizInput {
   difficulty?: Difficulty;
 }
 
-export const useCreateQuiz = () =>
-  useApi.mutation<CreateQuizInput, Quiz>("/learning/assessment/quizzes", {
+export const useCreateQuiz = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<CreateQuizInput, Quiz>("/learning/assessment/quizzes", {
     invalidates: [QUIZZES],
-    toast: { success: "Quiz created" },
+    toast: { success: t("quizCreated") },
   });
+};
 
 /**
  * Set-only edit: an omitted field is left alone. Removing a time limit therefore
@@ -247,19 +251,26 @@ export const useUpdateQuiz = (quizId: string) =>
  * and their point values. The backend refuses a quiz with no questions
  * (`assessment.no_questions`); it would pass everyone at 0 of 0 points.
  */
-export const usePublishQuiz = (quizId: string) =>
-  useApi.mutation<void, Quiz>(`/learning/assessment/quizzes/${quizId}/publish`, {
+export const usePublishQuiz = (quizId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<void, Quiz>(`/learning/assessment/quizzes/${quizId}/publish`, {
     invalidates: [QUIZZES, quizKey(quizId)],
-    toast: { success: "Quiz published" },
+    toast: { success: t("quizPublished") },
   });
+};
 
 /** Drafts only: a published quiz has attempts pointing at it, so learning refuses. */
-export const useDeleteQuiz = () =>
-  useApi.mutation<{ quizId: string }, unknown>((v) => `/learning/assessment/quizzes/${v.quizId}`, {
-    method: "DELETE",
-    invalidates: [QUIZZES],
-    toast: { success: "Quiz deleted" },
-  });
+export const useDeleteQuiz = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ quizId: string }, unknown>(
+    (v) => `/learning/assessment/quizzes/${v.quizId}`,
+    {
+      method: "DELETE",
+      invalidates: [QUIZZES],
+      toast: { success: t("quizDeleted") },
+    },
+  );
+};
 
 // ── Questions ──────────────────────────────────────────────────────────────
 
@@ -277,11 +288,13 @@ export interface AddQuestionInput {
   starterCode?: string;
 }
 
-export const useAddQuestion = (quizId: string) =>
-  useApi.mutation<AddQuestionInput, AuthoredQuestion>(
+export const useAddQuestion = (quizId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<AddQuestionInput, AuthoredQuestion>(
     `/learning/assessment/quizzes/${quizId}/questions`,
-    { invalidates: [quizKey(quizId)], toast: { success: "Question added" } },
+    { invalidates: [quizKey(quizId)], toast: { success: t("questionAdded") } },
   );
+};
 
 /** For bulk import: same endpoint, no toast per row (the import sums them up). */
 export const useImportQuestion = (quizId: string) =>
@@ -319,15 +332,17 @@ export const useUpdateQuestion = (quizId: string) =>
     { method: "PATCH", invalidates: [quizKey(quizId)] },
   );
 
-export const useRemoveQuestion = (quizId: string) =>
-  useApi.mutation<{ questionId: string }, { removed: boolean }>(
+export const useRemoveQuestion = (quizId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ questionId: string }, { removed: boolean }>(
     (v) => `/learning/assessment/questions/${v.questionId}`,
     {
       method: "DELETE",
       invalidates: [quizKey(quizId)],
-      toast: { success: "Question removed" },
+      toast: { success: t("questionRemoved") },
     },
   );
+};
 
 /** The id list must be a full permutation — the backend rejects partial lists. */
 export const useReorderQuestions = (quizId: string) =>
@@ -338,26 +353,20 @@ export const useReorderQuestions = (quizId: string) =>
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
-export const QUESTION_KIND_LABELS: Record<QuestionKind, string> = {
-  mcq: "Multiple choice",
-  multiSelect: "Multi-select",
-  shortAnswer: "Short answer",
-  codeSnippet: "Code snippet",
-  notebook: "Notebook exercise",
-};
-
 /** True for the kinds whose answer key is option ids rather than a pattern. */
 export const isChoiceKind = (kind: QuestionKind) => kind === "mcq" || kind === "multiSelect";
 
-export const useSetQuizProctoring = (quizId: string) =>
-  useApi.mutation<{ policy: ProctoringPolicy }, { proctoring: ProctoringPolicy }>(
+export const useSetQuizProctoring = (quizId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ policy: ProctoringPolicy }, { proctoring: ProctoringPolicy }>(
     `/learning/assessment/quizzes/${quizId}/proctoring`,
     {
       method: "PUT",
       invalidates: [quizKey(quizId)],
-      toast: { success: "Proctoring saved" },
+      toast: { success: t("proctoringSaved") },
     },
   );
+};
 
 /** Every attempt on a quiz the caller owns, with what proctoring reported. */
 export const useQuizAttempts = (quizId: string) =>

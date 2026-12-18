@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 
 import {
   Badge,
@@ -58,12 +59,13 @@ import {
 } from "../hooks/catalog";
 import { formatDuration } from "../lib/media-platforms";
 
+/** Builder steps in order; names come from courseBuilder.builder.steps. */
 const STEPS = [
-  { id: "overview", label: "Overview" },
-  { id: "curriculum", label: "Curriculum" },
-  { id: "pricing", label: "Pricing & access" },
-  { id: "media", label: "Media" },
-  { id: "review", label: "Review & submit" },
+  { id: "overview" },
+  { id: "curriculum" },
+  { id: "pricing" },
+  { id: "media" },
+  { id: "review" },
 ] as const;
 type StepId = (typeof STEPS)[number]["id"];
 
@@ -77,6 +79,7 @@ export function CourseBuilderPage() {
 }
 
 const CourseBuilder = () => {
+  const t = useTranslations("courseBuilder.builder");
   const { courseId } = useParams<{ courseId: string }>();
   const { data: tree, isLoading } = useCourseTree(courseId);
   const { params, set } = useListParams({
@@ -92,11 +95,11 @@ const CourseBuilder = () => {
       <EmptyState
         className="m-auto"
         icon={CircleAlert}
-        title="Course not found"
-        hint="It may have been deleted."
+        title={t("notFound")}
+        hint={t("notFoundHint")}
         action={
           <Button asChild variant="outline">
-            <Link href="/courses">Back to courses</Link>
+            <Link href="/courses">{t("backToCourses")}</Link>
           </Button>
         }
       />
@@ -114,7 +117,7 @@ const CourseBuilder = () => {
     <div className="space-y-6">
       <header className="space-y-4">
         <div className="flex flex-wrap items-center gap-3">
-          <Button asChild variant="ghost" size="icon" aria-label="Back to courses">
+          <Button asChild variant="ghost" size="icon" aria-label={t("backToCourses")}>
             <Link href="/courses">
               <ArrowLeft className="size-5" />
             </Link>
@@ -124,7 +127,7 @@ const CourseBuilder = () => {
               {tree.course.title}
             </h1>
             <p className="text-foreground-muted text-xs">
-              Step {stepIndex + 1} of {STEPS.length} · {step.label}
+              {t("stepOf", { step: stepIndex + 1, total: STEPS.length })} · {t(`steps.${step.id}`)}
             </p>
           </div>
           <div className="hidden sm:block">
@@ -134,18 +137,18 @@ const CourseBuilder = () => {
           {prevStep && (
             <Button variant="outline" onClick={() => go(prevStep.id)}>
               <ArrowLeft className="size-4" />
-              Back
+              {t("back")}
             </Button>
           )}
           {nextStep && (
             <Button onClick={() => go(nextStep.id)}>
-              {nextStep.label}
+              {t(`steps.${nextStep.id}`)}
               <ArrowRight className="size-4" />
             </Button>
           )}
         </div>
         <nav
-          aria-label="Builder steps"
+          aria-label={t("stepsAria")}
           className="border-border flex gap-1 overflow-x-auto border-b"
         >
           {STEPS.map((s, i) => (
@@ -173,7 +176,7 @@ const CourseBuilder = () => {
               >
                 {i < stepIndex ? <Check className="size-3" /> : i + 1}
               </span>
-              {s.label}
+              {t(`steps.${s.id}`)}
             </button>
           ))}
         </nav>
@@ -181,13 +184,8 @@ const CourseBuilder = () => {
 
       <TakenDownNotice course={tree.course} />
       {frozen && (
-        <Notice
-          title="Published, so the structure is fixed"
-          action={<UnpublishCourseButton course={tree.course} />}
-        >
-          Modules, items and the title can&apos;t change on a published course. To change them,
-          unpublish it first: that&apos;s possible once nobody is part-way through. The description
-          and the price stay editable.
+        <Notice title={t("frozenTitle")} action={<UnpublishCourseButton course={tree.course} />}>
+          {t("frozenBody")}
         </Notice>
       )}
       {step.id === "overview" && (
@@ -237,6 +235,7 @@ const OverviewStep = ({
   frozen: boolean;
   onMedia: () => void;
 }) => {
+  const t = useTranslations("courseBuilder.builder.overview");
   const update = useUpdateCourse(tree.course.id);
   const { course } = tree;
 
@@ -246,14 +245,14 @@ const OverviewStep = ({
         <section className="border-border bg-card space-y-5 rounded-lg border p-5">
           <div className="grid gap-5 lg:grid-cols-2">
             <div className="space-y-1.5">
-              <p className="text-foreground text-sm font-medium">Title</p>
+              <p className="text-foreground text-sm font-medium">{t("title")}</p>
               {frozen ? (
                 <p className="font-display text-foreground text-2xl font-semibold tracking-tight">
                   {course.title}
                 </p>
               ) : (
                 <InlineEdit
-                  ariaLabel="Course title"
+                  ariaLabel={t("titleAria")}
                   value={course.title}
                   onCommit={(title) => update.mutate({ title })}
                   className="font-display text-2xl font-semibold tracking-tight"
@@ -261,13 +260,13 @@ const OverviewStep = ({
               )}
             </div>
             <div className="space-y-1.5">
-              <p className="text-foreground text-sm font-medium">One-line summary</p>
+              <p className="text-foreground text-sm font-medium">{t("summary")}</p>
               {frozen ? (
                 <p className="text-foreground-muted">{course.summary}</p>
               ) : (
                 <InlineEdit
-                  ariaLabel="One-line summary"
-                  value={course.summary || "Add a one-line summary"}
+                  ariaLabel={t("summary")}
+                  value={course.summary || t("summaryEmpty")}
                   onCommit={(summary) => update.mutate({ summary })}
                   className="text-foreground-muted"
                 />
@@ -282,7 +281,7 @@ const OverviewStep = ({
 
       <aside className="space-y-4">
         <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
-          Cover
+          {t("cover")}
         </p>
         <CatalogueCover id={course.id} title={course.title} imageUrl={course.imageUrl} iconTile>
           <Button
@@ -292,16 +291,14 @@ const OverviewStep = ({
             onClick={onMedia}
           >
             <ImageUp className="size-4" />
-            {course.imageUrl ? "Update cover" : "Upload a cover"}
+            {course.imageUrl ? t("updateCover") : t("uploadCover")}
           </Button>
         </CatalogueCover>
         {!course.imageUrl && (
-          <p className="text-foreground-muted pt-8 text-xs">
-            Using a generated cover. Upload your own on the Media step.
-          </p>
+          <p className="text-foreground-muted pt-8 text-xs">{t("generatedCover")}</p>
         )}
         <p className="text-foreground-subtle pt-2 text-xs font-medium tracking-[0.06em] uppercase">
-          Card preview
+          {t("cardPreview")}
         </p>
         <PreviewCard tree={tree} />
       </aside>
@@ -312,6 +309,7 @@ const OverviewStep = ({
 /* -------------------------------- curriculum -------------------------------- */
 
 const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean }) => {
+  const t = useTranslations("courseBuilder.builder.curriculum");
   const courseId = tree.course.id;
   const addModule = useAddModule(courseId);
   const removeModule = useRemoveModule(courseId);
@@ -369,8 +367,10 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
         >
           <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           <p>
-            Every module needs an end-of-module exercise before you can submit. Missing on{" "}
-            <strong>{missingExercise.map((m) => m.title).join(", ")}</strong>.
+            {t.rich("missingExercise", {
+              modules: missingExercise.map((m) => m.title).join(", "),
+              strong: (chunks) => <strong>{chunks}</strong>,
+            })}
           </p>
         </div>
       )}
@@ -391,18 +391,14 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
               }}
             />
           ) : (
-            <EmptyState
-              icon={Plus}
-              title="No modules yet"
-              hint="Add your first module on the right to start laying out the course."
-            />
+            <EmptyState icon={Plus} title={t("empty")} hint={t("emptyHint")} />
           )}
         </div>
 
         <aside className="lg:sticky lg:top-0 lg:self-start">
           <div className="border-border bg-card rounded-lg border">
             <div className="border-border flex items-baseline justify-between border-b px-4 py-3">
-              <p className="text-foreground text-sm font-semibold">Modules</p>
+              <p className="text-foreground text-sm font-semibold">{t("modules")}</p>
               <p className="text-foreground-muted text-xs">
                 {modules.length} · {formatDuration(totalSeconds)}
               </p>
@@ -422,7 +418,7 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
                           <button
                             type="button"
                             className="text-foreground-muted hover:text-foreground cursor-grab rounded-sm p-1 active:cursor-grabbing"
-                            aria-label={`Reorder ${module.title}`}
+                            aria-label={t("reorder", { title: module.title })}
                             {...handle}
                           >
                             <GripVertical className="size-4" />
@@ -441,7 +437,7 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
                             <span className="truncate">{module.title}</span>
                           </span>
                           <span className="text-foreground-muted flex items-center gap-1.5 text-xs">
-                            {module.lessons.length} item{module.lessons.length === 1 ? "" : "s"} ·{" "}
+                            {t("itemCount", { count: module.lessons.length })} ·{" "}
                             {formatDuration(module.durationSeconds)}
                             {module.prerequisiteModuleIds.length > 0 && <Lock className="size-3" />}
                             {!module.exerciseId && <CircleAlert className="text-warning size-3" />}
@@ -456,10 +452,10 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
             {!frozen && (
               <form onSubmit={submitModule} className="border-border space-y-2 border-t p-3">
                 <Input
-                  placeholder="New module title"
+                  placeholder={t("newModule")}
                   value={newModuleTitle}
                   onChange={(e) => setNewModuleTitle(e.target.value)}
-                  aria-label="New module title"
+                  aria-label={t("newModule")}
                 />
                 <Button
                   type="submit"
@@ -468,14 +464,12 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
                   disabled={!newModuleTitle.trim() || addModule.isPending}
                 >
                   <Plus className="size-4" />
-                  Add module
+                  {t("addModule")}
                 </Button>
               </form>
             )}
           </div>
-          <p className="text-foreground-muted mt-2 px-1 text-xs">
-            Drag to reorder. A module can only require modules above it.
-          </p>
+          <p className="text-foreground-muted mt-2 px-1 text-xs">{t("reorderHint")}</p>
         </aside>
       </div>
     </div>
@@ -485,18 +479,16 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
 /* ---------------------------------- pricing --------------------------------- */
 
 const PricingStep = ({ tree }: { tree: CourseTree }) => {
+  const t = useTranslations("courseBuilder.builder");
   return (
     <div className="grid gap-8 xl:grid-cols-3">
       <section className="border-border bg-card space-y-6 rounded-lg border p-5 xl:col-span-2">
-        <StepHeading
-          title="Pricing and access"
-          hint="Free, or one price that learners and organizations pay in cash or tokens. A new price applies to the next buyer only."
-        />
+        <StepHeading title={t("pricing.title")} hint={t("pricing.hint")} />
         <CoursePricing course={tree.course} />
       </section>
       <aside className="space-y-2">
         <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
-          Card preview
+          {t("overview.cardPreview")}
         </p>
         <PreviewCard tree={tree} />
       </aside>
@@ -505,6 +497,7 @@ const PricingStep = ({ tree }: { tree: CourseTree }) => {
 };
 
 const PreviewCard = ({ tree }: { tree: CourseTree }) => {
+  const t = useTranslations("courseBuilder.builder.card");
   const prices = parsePrices(tree.course.pricesJson);
   return (
     <div className="border-border bg-card overflow-hidden rounded-lg border">
@@ -518,10 +511,10 @@ const PreviewCard = ({ tree }: { tree: CourseTree }) => {
           {tree.course.title}
         </p>
         <p className="text-foreground-muted line-clamp-2 text-sm">
-          {tree.course.summary || "No summary yet."}
+          {tree.course.summary || t("noSummary")}
         </p>
         <div className="flex items-center justify-between pt-1">
-          <span className="text-primary text-sm font-medium">View course</span>
+          <span className="text-primary text-sm font-medium">{t("view")}</span>
           {/* Same source as the learner's catalogue card: the course's own prices.
             A token price only shows on the course page. */}
           {prices && <Price pricing={pricingFromPrices(prices)} />}
@@ -534,23 +527,21 @@ const PreviewCard = ({ tree }: { tree: CourseTree }) => {
 /* ----------------------------------- media ---------------------------------- */
 
 const MediaStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean }) => {
+  const t = useTranslations("courseBuilder.builder.media");
   return (
     <div className="space-y-6">
-      <StepHeading
-        title="Media"
-        hint="One image serves as both the 3:1 cover and the 4:3 card thumbnail, cropped to fit. Without one, a generated cover is used."
-      />
+      <StepHeading title={t("title")} hint={t("hint")} />
       <CourseCover courseId={tree.course.id} imageUrl={tree.course.imageUrl} frozen={frozen} />
       <div className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
         <div className="space-y-2">
           <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
-            Card
+            {t("card")}
           </p>
           <PreviewCard tree={tree} />
         </div>
         <div className="space-y-2">
           <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
-            Course page header
+            {t("header")}
           </p>
           <CatalogueCover
             id={tree.course.id}
@@ -568,6 +559,7 @@ const MediaStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean }) => {
 /* ---------------------------------- review ---------------------------------- */
 
 const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => void }) => {
+  const t = useTranslations("courseBuilder.builder.review");
   const courseId = tree.course.id;
   const submit = useSubmitForReview(courseId);
   const withdraw = useWithdrawFromReview(courseId);
@@ -576,70 +568,70 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
   const setVisibility = useSetOrgCourseVisibility(courseId, orgId ?? "");
   const isPublic = !!tree.course.isPublic;
   const { data: orgs } = useMyOrgs();
-  const orgName = orgs?.find((o) => o.id === orgId)?.name ?? "your organization";
+  const orgName = orgs?.find((o) => o.id === orgId)?.name ?? t("yourOrg");
   const status = tree.course.status;
 
   const checks: { label: string; ok: boolean; required: boolean; step: StepId }[] = [
     {
-      label: "Title and one-line summary",
+      label: t("checks.summary"),
       ok: !!tree.course.title && !!tree.course.summary,
       required: false,
       step: "overview",
     },
     {
-      label: "What learners will achieve",
+      label: t("checks.outcomes"),
       ok: tree.course.learningOutcomes.length > 0,
       required: false,
       step: "overview",
     },
     {
-      label: "At least one module",
+      label: t("checks.module"),
       ok: tree.modules.length > 0,
       required: true,
       step: "curriculum",
     },
     {
-      label: "Every module has lessons",
+      label: t("checks.lessons"),
       ok: tree.modules.length > 0 && tree.modules.every((m) => m.lessons.length > 0),
       required: false,
       step: "curriculum",
     },
     {
-      label: "Every module ends in an exercise",
+      label: t("checks.exercises"),
       ok: tree.modules.length > 0 && tree.modules.every((m) => m.exerciseId),
       required: true,
       step: "curriculum",
     },
-    { label: "Your own cover image", ok: !!tree.course.imageUrl, required: false, step: "media" },
+    { label: t("checks.cover"), ok: !!tree.course.imageUrl, required: false, step: "media" },
   ];
   const canSubmit = status === "draft" && checks.every((c) => c.ok || !c.required);
 
   return (
     <div className="space-y-6">
       <StepHeading
-        title={orgId && !isPublic ? "Check & publish" : "Review & submit"}
+        title={orgId && !isPublic ? t("checkAndPublish") : t("reviewAndSubmit")}
         hint={
           orgId && !isPublic
-            ? `This course is for ${orgName}'s members only. Publishing makes it available to them straight away, with no Datarango review, and it can then be assigned from the console.`
+            ? t("hintOrgOnly", { org: orgName })
             : orgId
-              ? `Anyone can find a public course, so a Datarango reviewer approves it first. ${orgName}'s members get it once it's approved.`
-              : "A reviewer approving the course is what publishes it. You'll be notified either way, and a rejection comes with a reason."
+              ? t("hintOrgPublic", { org: orgName })
+              : t("hintPublic")
         }
       />
 
       {orgId && (
         <fieldset className="border-border bg-card space-y-2 rounded-lg border p-4">
-          <legend className="text-foreground px-1 text-sm font-medium">Who can take it</legend>
+          <legend className="text-foreground px-1 text-sm font-medium">{t("who")}</legend>
           {[
             {
               value: false,
-              label: `${orgName} members only`,
-              hint: "Published straight away, no review.",
+              label: t("membersOnly", { org: orgName }),
+              hint: t("membersOnlyHint"),
             },
             {
               value: true,
-              label: "Everyone",
-              hint: "Listed publicly after a Datarango review.",
+              label: t("everyone"),
+              hint: t("everyoneHint"),
             },
           ].map((option) => (
             <label key={String(option.value)} className="flex cursor-pointer items-start gap-3">
@@ -658,9 +650,7 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
             </label>
           ))}
           {tree.course.publicRequested && (
-            <p className="text-warning text-sm">
-              Live for {orgName}, and waiting for review before it&apos;s listed publicly.
-            </p>
+            <p className="text-warning text-sm">{t("pending", { org: orgName })}</p>
           )}
         </fieldset>
       )}
@@ -684,10 +674,10 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
             {!check.ok && (
               <>
                 <Badge tone={check.required ? "warning" : "neutral"} appearance="soft" size="sm">
-                  {check.required ? "Required" : "Recommended"}
+                  {check.required ? t("required") : t("recommended")}
                 </Badge>
                 <Button size="sm" variant="ghost" onClick={() => onGo(check.step)}>
-                  Fix
+                  {t("fix")}
                 </Button>
               </>
             )}
@@ -697,12 +687,9 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
 
       {status === "review" ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-foreground-muted text-sm">
-            With the review team. You can keep editing; the checks run again when a reviewer
-            decides.
-          </p>
+          <p className="text-foreground-muted text-sm">{t("inReview")}</p>
           <Button variant="outline" disabled={withdraw.isPending} onClick={() => withdraw.mutate()}>
-            {withdraw.isPending ? "Withdrawing…" : "Withdraw to draft"}
+            {withdraw.isPending ? t("withdrawing") : t("withdraw")}
           </Button>
         </div>
       ) : status === "draft" && orgId && !isPublic ? (
@@ -711,17 +698,15 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
           disabled={!canSubmit || publishToOrg.isPending}
           onClick={() => publishToOrg.mutate()}
         >
-          {publishToOrg.isPending ? "Publishing…" : `Publish to ${orgName}`}
+          {publishToOrg.isPending ? t("publishing") : t("publishTo", { org: orgName })}
         </Button>
       ) : status === "draft" ? (
         <Button size="lg" disabled={!canSubmit || submit.isPending} onClick={() => submit.mutate()}>
-          {submit.isPending ? "Submitting…" : "Submit for review"}
+          {submit.isPending ? t("submitting") : t("submit")}
         </Button>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-foreground-muted text-sm">
-            This course is {status}. To change its structure, unpublish it first.
-          </p>
+          <p className="text-foreground-muted text-sm">{t("fixed", { status })}</p>
           {status === "published" && <UnpublishCourseButton course={tree.course} />}
         </div>
       )}

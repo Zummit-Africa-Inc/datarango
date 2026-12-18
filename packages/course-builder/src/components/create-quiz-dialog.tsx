@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 
 import {
@@ -22,6 +23,7 @@ import {
 import { useCreateQuiz } from "../hooks/assessment";
 
 export const CreateQuizDialog = () => {
+  const t = useTranslations("courseBuilder.createQuiz");
   const router = useRouter();
   const create = useCreateQuiz();
 
@@ -86,49 +88,46 @@ export const CreateQuizDialog = () => {
       }}
     >
       <DialogTrigger asChild>
-        <Button>New quiz</Button>
+        <Button>{t("new")}</Button>
       </DialogTrigger>
       <DialogContent>
         <form onSubmit={submit}>
           <DialogHeader>
-            <DialogTitle>Create a quiz</DialogTitle>
-            <DialogDescription>
-              Settings stay editable until you publish. Publishing makes the quiz visible to
-              learners and freezes it.
-            </DialogDescription>
+            <DialogTitle>{t("title")}</DialogTitle>
+            <DialogDescription>{t("description")}</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
             <div className="space-y-1.5">
-              <Label htmlFor="quiz-title">Title</Label>
+              <Label htmlFor="quiz-title">{t("quizTitle")}</Label>
               <Input
                 id="quiz-title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Pandas fundamentals check"
+                placeholder={t("titlePlaceholder")}
                 autoFocus
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="quiz-description">Description</Label>
+              <Label htmlFor="quiz-description">{t("quizDescription")}</Label>
               <Textarea
                 id="quiz-description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="What this quiz checks."
+                placeholder={t("descriptionPlaceholder")}
                 rows={2}
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="quiz-difficulty">Difficulty</Label>
+              <Label htmlFor="quiz-difficulty">{t("difficulty")}</Label>
               <DifficultySelect id="quiz-difficulty" value={difficulty} onChange={setDifficulty} />
             </div>
 
             <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="quiz-threshold">Pass mark %</Label>
+                <Label htmlFor="quiz-threshold">{t("passMark")}</Label>
                 <Input
                   id="quiz-threshold"
                   type="number"
@@ -139,7 +138,7 @@ export const CreateQuizDialog = () => {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="quiz-attempts">Attempts</Label>
+                <Label htmlFor="quiz-attempts">{t("attempts")}</Label>
                 <Input
                   id="quiz-attempts"
                   type="number"
@@ -147,10 +146,10 @@ export const CreateQuizDialog = () => {
                   value={maxAttempts}
                   onChange={(e) => setMaxAttempts(e.target.value)}
                 />
-                <p className="text-muted-foreground text-xs">0 = unlimited</p>
+                <p className="text-muted-foreground text-xs">{t("attemptsHint")}</p>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="quiz-minutes">Time limit</Label>
+                <Label htmlFor="quiz-minutes">{t("timeLimit")}</Label>
                 <Input
                   id="quiz-minutes"
                   type="number"
@@ -159,17 +158,17 @@ export const CreateQuizDialog = () => {
                   onChange={(e) => setMinutes(e.target.value)}
                   placeholder="—"
                 />
-                <p className="text-muted-foreground text-xs">minutes, blank = untimed</p>
+                <p className="text-muted-foreground text-xs">{t("timeLimitHint")}</p>
               </div>
             </div>
           </div>
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
-              Cancel
+              {t("cancel")}
             </Button>
             <Button type="submit" disabled={!canSubmit || create.isPending}>
-              {create.isPending ? "Creating…" : "Create quiz"}
+              {create.isPending ? t("creating") : t("create")}
             </Button>
           </DialogFooter>
         </form>

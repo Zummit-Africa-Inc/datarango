@@ -8,12 +8,10 @@
 export type MediaKind = "video" | "audio";
 
 export interface PlatformInfo {
+  /** Its name and playback note are under courseBuilder.lesson.platforms. */
   id: string;
-  label: string;
   /** Hosts a link must be on; empty means any (a direct file link). */
   hosts: string[];
-  /** How learners see it, said in the editor so the creator can plan. */
-  playback: string;
   example?: string;
 }
 
@@ -21,83 +19,57 @@ export const PLATFORMS: Record<MediaKind, PlatformInfo[]> = {
   video: [
     {
       id: "upload",
-      label: "Upload to Datarango",
       hosts: [],
-      playback: "Streamed by our player, with adaptive quality and watch analytics.",
     },
     {
       id: "youtube",
-      label: "YouTube",
       hosts: ["youtube.com", "youtu.be", "youtube-nocookie.com"],
-      playback:
-        "Embedded YouTube player (privacy-enhanced). Unlisted videos work; private ones don't.",
       example: "https://www.youtube.com/watch?v=…",
     },
     {
       id: "vimeo",
-      label: "Vimeo",
       hosts: ["vimeo.com"],
-      playback:
-        "Embedded Vimeo player. Allow embedding on datarango in the video's privacy settings.",
       example: "https://vimeo.com/123456789",
     },
     {
       id: "loom",
-      label: "Loom",
       hosts: ["loom.com"],
-      playback: "Embedded Loom player.",
       example: "https://www.loom.com/share/…",
     },
     {
       id: "wistia",
-      label: "Wistia",
       hosts: ["wistia.com", "wistia.net", "wi.st"],
-      playback: "Embedded Wistia player.",
       example: "https://yourname.wistia.com/medias/…",
     },
     {
       id: "direct",
-      label: "Direct file link",
       hosts: [],
-      playback: "Played in the browser's own player. Use a link to an .mp4 or .webm file.",
       example: "https://cdn.example.com/lesson.mp4",
     },
   ],
   audio: [
     {
       id: "upload",
-      label: "Upload to Datarango",
       hosts: [],
-      playback: "Streamed by our player in audio-only mode.",
     },
     {
       id: "soundcloud",
-      label: "SoundCloud",
       hosts: ["soundcloud.com", "snd.sc"],
-      playback: "Embedded SoundCloud player.",
       example: "https://soundcloud.com/artist/track",
     },
     {
       id: "spotify",
-      label: "Spotify",
       hosts: ["spotify.com"],
-      playback:
-        "Embedded Spotify player. Learners without Spotify hear a preview only for music; podcasts play in full.",
       example: "https://open.spotify.com/episode/…",
     },
     {
       id: "apple_podcasts",
-      label: "Apple Podcasts",
       hosts: ["podcasts.apple.com"],
-      playback: "Embedded Apple Podcasts player.",
       example: "https://podcasts.apple.com/…?i=…",
     },
     {
       id: "direct",
-      label: "Direct file link",
       hosts: [],
-      playback:
-        "Played in the browser's own audio player. Use a link to an .mp3, .m4a or .ogg file.",
       example: "https://cdn.example.com/episode.mp3",
     },
   ],
@@ -127,13 +99,16 @@ export const detectPlatform = (kind: MediaKind, url: string): string | null => {
 };
 
 /** Why a link doesn't fit the chosen platform, or null when it does. */
-export const linkProblem = (kind: MediaKind, platform: string, url: string): string | null => {
+/** What's wrong with a media link: a key under courseBuilder.lesson.problems. */
+export type LinkProblem = "notUrl" | "wrongHost";
+
+export const linkProblem = (kind: MediaKind, platform: string, url: string): LinkProblem | null => {
   if (!url.trim()) return null;
   const u = parse(url);
-  if (!u) return "Use a full web address, starting with https://";
+  if (!u) return "notUrl";
   const info = platformInfo(kind, platform);
   if (info.hosts.length > 0 && !onHost(u, info.hosts)) {
-    return `That isn't a ${info.label} link.`;
+    return "wrongHost";
   }
   return null;
 };

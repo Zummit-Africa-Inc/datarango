@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { csvField, ImportMenu, importEach } from "@datarango/ui";
 
 import { useImportQuestion, type AddQuestionInput, type QuestionKind } from "../hooks/assessment";
@@ -52,24 +54,43 @@ const YES = new Set(["yes", "y", "true", "1"]);
  * plain-language reason for the row's line in the import summary; the server
  * still checks every question it receives.
  */
+/** A bad row: a key under courseBuilder.questionImport.rows, with its values. */
+type RowCode =
+  | "unknownKind"
+  | "noKind"
+  | "noPrompt"
+  | "points"
+  | "twoOptions"
+  | "tooManyOptions"
+  | "noLetter"
+  | "unknownLetter"
+  | "oneCorrect"
+  | "noPattern"
+  | "badPattern";
+
+export class RowProblem extends Error {
+  constructor(
+    readonly code: RowCode,
+    readonly values: Record<string, string> = {},
+  ) {
+    super(code);
+  }
+}
+
 export const questionFromRow = (row: Record<string, string>): AddQuestionInput => {
   const rawKind = csvField(row, "kind");
   const kind = KINDS[rawKind.toLowerCase().replace(/[\s_-]/g, "")];
   if (!kind) {
-    throw new Error(
-      rawKind
-        ? `Unknown kind "${rawKind}". Use mcq, multi_select, short_answer or code_snippet.`
-        : "Kind is missing.",
-    );
+    throw rawKind ? new RowProblem("unknownKind", { kind: rawKind }) : new RowProblem("noKind");
   }
 
   const prompt = csvField(row, "prompt").trim();
-  if (!prompt) throw new Error("Prompt is missing.");
+  if (!prompt) throw new RowProblem("noPrompt");
 
   const rawPoints = csvField(row, "points").trim();
   const points = rawPoints === "" ? 1 : Number(rawPoints);
   if (!Number.isInteger(points) || points < 1) {
-    throw new Error(`Points must be a whole number of at least 1, not "${rawPoints}".`);
+    throw new RowProblem("points", { points: rawPoints });
   }
 
   const manual = YES.has(csvField(row, "manual_review").trim().toLowerCase());
@@ -80,22 +101,19 @@ export const questionFromRow = (row: Record<string, string>): AddQuestionInput =
       .split("|")
       .map((text) => text.trim())
       .filter(Boolean);
-    if (texts.length < 2) throw new Error("Give at least two options, separated by |.");
-    if (texts.length > LETTERS.length) throw new Error("Too many options.");
+    if (texts.length < 2) throw new RowProblem("twoOptions");
+    if (texts.length > LETTERS.length) throw new RowProblem("tooManyOptions");
     const options = texts.map((text, i) => ({ id: LETTERS[i]!, text }));
 
     const picked = correct
       .split(/[|,;\s]+/)
       .map((letter) => letter.trim().toLowerCase())
       .filter(Boolean);
-    if (picked.length === 0) throw new Error("Correct is missing: give the option letter, e.g. A.");
+    if (picked.length === 0) throw new RowProblem("noLetter");
     const unknown = picked.find((letter) => !options.some((o) => o.id === letter));
-    if (unknown)
-      throw new Error(`Correct names option "${unknown.toUpperCase()}", which isn't there.`);
+    if (unknown) throw new RowProblem("unknownLetter", { letter: unknown.toUpperCase() });
     if (kind === "mcq" && picked.length !== 1) {
-      throw new Error(
-        "Multiple choice takes exactly one correct option; use multi_select for more.",
-      );
+      throw new RowProblem("oneCorrect");
     }
 
     return { kind, prompt, points, options, correct: [...new Set(picked)] };
@@ -104,12 +122,11 @@ export const questionFromRow = (row: Record<string, string>): AddQuestionInput =
   if (manual) {
     return { kind, prompt, points, options: [], correct: [], requiresManualGrading: true };
   }
-  if (!correct)
-    throw new Error("Correct is missing: give the answer pattern, or set manual_review to yes.");
+  if (!correct) throw new RowProblem("noPattern");
   try {
     new RegExp(correct);
   } catch {
-    throw new Error(`"${correct}" isn't a valid pattern.`);
+    throw new RowProblem("badPattern", { pattern: correct });
   }
   return { kind, prompt, points, options: [], correct: [correct] };
 };
@@ -119,7 +136,14 @@ export const questionFromRow = (row: Record<string, string>): AddQuestionInput =
  * added one at a time, in file order, through the same endpoint as the form.
  */
 export const QuestionImport = ({ quizId }: { quizId: string }) => {
+  const t = useTranslations("courseBuilder.questionImport.rows");
   const add = useImportQuestion(quizId);
+  const reasonOf = (error: unknown) =>
+    error instanceof RowProblem
+      ? t(error.code, error.values)
+      : error instanceof Error
+        ? error.message
+        : String(error);
 
   return (
     <ImportMenu
@@ -129,7 +153,7 @@ export const QuestionImport = ({ quizId }: { quizId: string }) => {
       sample={SAMPLE}
       maxRows={200}
       onImport={(records) =>
-        importEach(records, (record) => add.mutateAsync(questionFromRow(record)), undefined, 1)
+        importEach(records, (record) => add.mutateAsync(questionFromRow(record)), reasonOf, 1)
       }
     />
   );

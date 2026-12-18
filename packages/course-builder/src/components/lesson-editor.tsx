@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   AppWindow,
@@ -59,23 +60,45 @@ import {
   embedUrl,
   formatDuration,
   linkProblem,
+  type LinkProblem,
   measureDuration,
   platformInfo,
   type MediaKind,
 } from "../lib/media-platforms";
 
-export const LESSON_KINDS: { kind: LessonKind; label: string; icon: LucideIcon; hint: string }[] = [
-  { kind: "text", label: "Article", icon: FileText, hint: "Formatted reading" },
-  { kind: "video", label: "Video", icon: Clapperboard, hint: "Upload or link" },
-  { kind: "audio", label: "Audio", icon: Volume2, hint: "Upload or link" },
-  { kind: "quiz", label: "Quiz", icon: FileQuestion, hint: "Pick or upload" },
-  { kind: "notebook", label: "Notebook", icon: NotebookPen, hint: "Hands-on code" },
-  { kind: "slides", label: "Slides", icon: Presentation, hint: "A deck to page through" },
-  { kind: "external", label: "External", icon: AppWindow, hint: "A page elsewhere" },
+/** Lesson kinds in menu order; names and hints come from useKindText. */
+export const LESSON_KINDS: { kind: LessonKind; icon: LucideIcon }[] = [
+  { kind: "text", icon: FileText },
+  { kind: "video", icon: Clapperboard },
+  { kind: "audio", icon: Volume2 },
+  { kind: "quiz", icon: FileQuestion },
+  { kind: "notebook", icon: NotebookPen },
+  { kind: "slides", icon: Presentation },
+  { kind: "external", icon: AppWindow },
 ];
 
 export const kindInfo = (kind: LessonKind) =>
   LESSON_KINDS.find((k) => k.kind === kind) ?? LESSON_KINDS[0]!;
+
+/** A lesson kind's name and hint, in the reader's language. */
+export const useKindText = () => {
+  const t = useTranslations("courseBuilder.lesson.kinds");
+  return (kind: LessonKind) => ({ label: t(`${kind}.label`), hint: t(`${kind}.hint`) });
+};
+
+/** A media platform's name and playback note, in the reader's language. */
+export const usePlatformText = () => {
+  const t = useTranslations("courseBuilder.lesson.platforms");
+  return (kind: MediaKind, id: string | null | undefined) => {
+    const p = platformInfo(kind, id);
+    // Platform ids come from PLATFORMS, which has a label and note for each.
+    type Key = Parameters<typeof t>[0];
+    return {
+      label: t(`${p.id}.label` as Key),
+      playback: t(`${kind}.${p.id}` as Key),
+    };
+  };
+};
 
 /** The editable fields, as strings where they're typed. */
 interface Draft {
@@ -183,6 +206,9 @@ export const LessonEditor = ({
   lesson: Lesson;
   frozen: boolean;
 }) => {
+  const t = useTranslations("courseBuilder.lesson");
+  const kindText = useKindText();
+  const platformText = usePlatformText();
   const update = useUpdateLesson(courseId);
   const [draft, setDraft] = useState<Draft>(() => draftOf(lesson));
 
@@ -198,6 +224,14 @@ export const LessonEditor = ({
   const dirty = JSON.stringify(fieldsOf(draft)) !== original;
 
   const problem = validate(draft);
+  const problemText =
+    problem &&
+    t(`problems.${problem}`, {
+      platform:
+        draft.kind === "video" || draft.kind === "audio"
+          ? platformText(draft.kind, draft.mediaPlatform).label
+          : "",
+    });
 
   const save = (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -211,7 +245,7 @@ export const LessonEditor = ({
     <form onSubmit={save} className="space-y-6">
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_14rem]">
         <div className="space-y-1.5">
-          <Label htmlFor={`lesson-title-${lesson.id}`}>Title</Label>
+          <Label htmlFor={`lesson-title-${lesson.id}`}>{t("title")}</Label>
           <Input
             id={`lesson-title-${lesson.id}`}
             value={draft.title}
@@ -220,7 +254,7 @@ export const LessonEditor = ({
           />
         </div>
         <div className="space-y-1.5">
-          <Label>Kind</Label>
+          <Label>{t("kind")}</Label>
           <Select
             value={draft.kind}
             disabled={disabled}
@@ -230,10 +264,10 @@ export const LessonEditor = ({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {LESSON_KINDS.map(({ kind, label, icon: Icon }) => (
+              {LESSON_KINDS.map(({ kind, icon: Icon }) => (
                 <SelectItem key={kind} value={kind}>
                   <Icon className="size-4" />
-                  {label}
+                  {kindText(kind).label}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -243,17 +277,17 @@ export const LessonEditor = ({
 
       {draft.kind !== lesson.kind && (
         <p className="bg-warning-soft text-warning rounded-md px-3 py-2 text-xs">
-          Changing the kind clears what only the old kind used when you save.
+          {t("kindChangeWarning")}
         </p>
       )}
 
       {draft.kind === "text" && (
-        <Section title="Article">
+        <Section title={t("article")}>
           <MarkdownEditor
             value={draft.body}
             onChange={(v) => set("body", v)}
             editable={!disabled}
-            ariaLabel="Article"
+            ariaLabel={t("article")}
             minHeight="20rem"
           />
         </Section>
@@ -273,12 +307,9 @@ export const LessonEditor = ({
       {draft.kind === "quiz" && <QuizFields draft={draft} set={set} disabled={disabled} />}
 
       {draft.kind === "notebook" && (
-        <Section
-          title="Notebook"
-          hint="Learners open a copy of the template in the notebook workspace and work through it there."
-        >
+        <Section title={t("notebook.title")} hint={t("notebook.hint")}>
           <div className="space-y-1.5">
-            <Label htmlFor={`nb-${lesson.id}`}>Template ID</Label>
+            <Label htmlFor={`nb-${lesson.id}`}>{t("notebook.templateId")}</Label>
             <Input
               id={`nb-${lesson.id}`}
               placeholder="00000000-0000-0000-0000-000000000000"
@@ -291,13 +322,10 @@ export const LessonEditor = ({
       )}
 
       {draft.kind === "slides" && (
-        <Section
-          title="Slides"
-          hint="Learners page through the deck in the lesson. Google Slides, Canva and PDF links work."
-        >
+        <Section title={t("slides.title")} hint={t("slides.hint")}>
           <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_10rem]">
             <div className="space-y-1.5">
-              <Label htmlFor={`slides-${lesson.id}`}>Deck link</Label>
+              <Label htmlFor={`slides-${lesson.id}`}>{t("slides.deckLink")}</Label>
               <Input
                 id={`slides-${lesson.id}`}
                 placeholder="https://docs.google.com/presentation/…"
@@ -307,7 +335,7 @@ export const LessonEditor = ({
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor={`slide-count-${lesson.id}`}>Number of slides</Label>
+              <Label htmlFor={`slide-count-${lesson.id}`}>{t("slides.count")}</Label>
               <Input
                 id={`slide-count-${lesson.id}`}
                 type="number"
@@ -322,12 +350,9 @@ export const LessonEditor = ({
       )}
 
       {draft.kind === "external" && (
-        <Section
-          title="External page"
-          hint="Opens in a new tab. Learners mark it done themselves when they come back."
-        >
+        <Section title={t("external.title")} hint={t("external.hint")}>
           <div className="space-y-1.5">
-            <Label htmlFor={`ext-${lesson.id}`}>Link</Label>
+            <Label htmlFor={`ext-${lesson.id}`}>{t("external.link")}</Label>
             <Input
               id={`ext-${lesson.id}`}
               placeholder="https://…"
@@ -343,7 +368,7 @@ export const LessonEditor = ({
               rel="noreferrer"
               className="text-primary inline-flex items-center gap-1 text-xs underline-offset-2 hover:underline"
             >
-              Open link <ExternalLink className="size-3" />
+              {t("external.open")} <ExternalLink className="size-3" />
             </a>
           )}
         </Section>
@@ -351,21 +376,21 @@ export const LessonEditor = ({
 
       {draft.kind !== "text" && (
         <Section
-          title={draft.kind === "quiz" ? "Instructions" : "Notes for learners"}
-          hint="Optional. Shown with the item."
+          title={draft.kind === "quiz" ? t("notes.instructions") : t("notes.title")}
+          hint={t("notes.hint")}
         >
           <MarkdownEditor
             value={draft.body}
             onChange={(v) => set("body", v)}
             editable={!disabled}
             minHeight="8rem"
-            placeholder="Add notes…"
-            ariaLabel="Notes"
+            placeholder={t("notes.placeholder")}
+            ariaLabel={t("notes.aria")}
           />
         </Section>
       )}
 
-      <Section title="Attachments" hint="Handouts, datasets or links that go with this item.">
+      <Section title={t("attachments.title")} hint={t("attachments.hint")}>
         <AttachmentsField
           value={draft.attachments}
           onChange={(v) => set("attachments", v)}
@@ -375,15 +400,15 @@ export const LessonEditor = ({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Toggle
-          label="Required"
-          hint="Counts toward finishing the module."
+          label={t("required.label")}
+          hint={t("required.hint")}
           checked={draft.isRequired}
           disabled={disabled}
           onChange={(v) => set("isRequired", v)}
         />
         <Toggle
-          label="Free preview"
-          hint="Anyone can open it from the course page."
+          label={t("preview.label")}
+          hint={t("preview.hint")}
           checked={draft.isPreview}
           disabled={disabled}
           onChange={(v) => set("isPreview", v)}
@@ -393,11 +418,11 @@ export const LessonEditor = ({
       <div className="border-border flex flex-wrap items-center gap-3 border-t pt-4">
         <span className="text-foreground-muted inline-flex items-center gap-1.5 text-sm">
           <Timer className="size-4" />
-          About {formatDuration(lesson.durationSeconds)}
-          <span className="text-foreground-subtle text-xs">(computed when saved)</span>
+          {t("duration", { duration: formatDuration(lesson.durationSeconds) })}
+          <span className="text-foreground-subtle text-xs">{t("durationHint")}</span>
         </span>
         <span className="flex-1" />
-        {problem && <span className="text-destructive text-xs">{problem}</span>}
+        {problemText && <span className="text-destructive text-xs">{problemText}</span>}
         {!frozen && (
           <>
             <Button
@@ -406,10 +431,10 @@ export const LessonEditor = ({
               disabled={!dirty || update.isPending}
               onClick={() => setDraft(draftOf(lesson))}
             >
-              Discard
+              {t("discard")}
             </Button>
             <Button type="submit" disabled={!dirty || !!problem || update.isPending}>
-              {update.isPending ? "Saving…" : "Save item"}
+              {update.isPending ? t("saving") : t("save")}
             </Button>
           </>
         )}
@@ -418,27 +443,30 @@ export const LessonEditor = ({
   );
 };
 
-const validate = (d: Draft): string | null => {
-  if (!d.title.trim()) return "Give the item a title.";
+/** What's wrong with the draft, as a key under courseBuilder.lesson.problems. */
+type Problem = "title" | "deckUrl" | "externalUrl" | "templateId" | "passMark" | LinkProblem;
+
+const validate = (d: Draft): Problem | null => {
+  if (!d.title.trim()) return "title";
   if ((d.kind === "video" || d.kind === "audio") && d.mediaPlatform !== "upload") {
     return linkProblem(d.kind, d.mediaPlatform, d.mediaUrl);
   }
   if (d.kind === "slides" && d.slidesUrl.trim() && !URL_RE.test(d.slidesUrl.trim())) {
-    return "The deck link needs to start with https://";
+    return "deckUrl";
   }
   if (d.kind === "external" && d.externalUrl.trim() && !URL_RE.test(d.externalUrl.trim())) {
-    return "The link needs to start with https://";
+    return "externalUrl";
   }
   if (
     d.kind === "notebook" &&
     d.notebookTemplateId.trim() &&
     !UUID_RE.test(d.notebookTemplateId.trim())
   ) {
-    return "That isn't a template ID.";
+    return "templateId";
   }
   if (d.kind === "quiz") {
     const pass = Number(d.passScore);
-    if (!Number.isInteger(pass) || pass < 1 || pass > 100) return "Pass mark is 1 to 100%.";
+    if (!Number.isInteger(pass) || pass < 1 || pass > 100) return "passMark";
   }
   return null;
 };
@@ -504,7 +532,11 @@ const MediaFields = ({
   set: Setter;
   disabled: boolean;
 }) => {
+  const t = useTranslations("courseBuilder.lesson.media");
+  const tp = useTranslations("courseBuilder.lesson.problems");
   const info = platformInfo(kind, draft.mediaPlatform);
+  const platformText = usePlatformText();
+  const text = platformText(kind, draft.mediaPlatform);
   const upload = draft.mediaPlatform === "upload";
   const problem = linkProblem(kind, draft.mediaPlatform, draft.mediaUrl);
   const embed = !upload && !problem ? embedUrl(draft.mediaPlatform, draft.mediaUrl) : null;
@@ -536,8 +568,8 @@ const MediaFields = ({
       lastMeasured.current = key;
       return;
     }
-    const t = setTimeout(() => void measure(draft.mediaPlatform, draft.mediaUrl), 600);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => void measure(draft.mediaPlatform, draft.mediaUrl), 600);
+    return () => clearTimeout(timer);
   }, [draft.mediaPlatform, draft.mediaUrl, upload, problem]);
 
   const onUrl = (value: string) => {
@@ -550,10 +582,7 @@ const MediaFields = ({
   };
 
   return (
-    <Section
-      title={kind === "video" ? "Video" : "Audio"}
-      hint="Where it lives decides how learners see it."
-    >
+    <Section title={kind === "video" ? t("video") : t("audio")} hint={t("hint")}>
       <div className="grid gap-2 sm:grid-cols-3">
         {PLATFORMS[kind].map((p) => (
           <button
@@ -570,11 +599,11 @@ const MediaFields = ({
               draft.mediaPlatform === p.id && "border-primary bg-primary-soft",
             )}
           >
-            <span className="text-foreground font-medium">{p.label}</span>
+            <span className="text-foreground font-medium">{platformText(kind, p.id).label}</span>
           </button>
         ))}
       </div>
-      <p className="text-foreground-muted text-xs">{info.playback}</p>
+      <p className="text-foreground-muted text-xs">{text.playback}</p>
 
       {upload ? (
         <MediaUpload
@@ -587,7 +616,7 @@ const MediaFields = ({
       ) : (
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <Label htmlFor={`media-url-${lesson.id}`}>{info.label} link</Label>
+            <Label htmlFor={`media-url-${lesson.id}`}>{t("link", { platform: text.label })}</Label>
             <Input
               id={`media-url-${lesson.id}`}
               placeholder={info.example ?? "https://…"}
@@ -596,7 +625,9 @@ const MediaFields = ({
               onChange={(e) => onUrl(e.target.value)}
               aria-invalid={!!problem}
             />
-            {problem && <p className="text-destructive text-xs">{problem}</p>}
+            {problem && (
+              <p className="text-destructive text-xs">{tp(problem, { platform: text.label })}</p>
+            )}
           </div>
 
           {embed && (
@@ -608,7 +639,7 @@ const MediaFields = ({
             >
               <iframe
                 src={embed}
-                title="Preview"
+                title={t("preview")}
                 className="size-full"
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 allowFullScreen
@@ -633,9 +664,9 @@ const MediaFields = ({
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <span className="text-foreground-muted inline-flex items-center gap-1.5">
               <Timer className="size-4" />
-              Length:{" "}
+              {t("length")}{" "}
               <span className="text-foreground font-medium">
-                {measuring ? "measuring…" : formatDuration(draft.mediaDurationSeconds)}
+                {measuring ? t("measuring") : formatDuration(draft.mediaDurationSeconds)}
               </span>
             </span>
             {!disabled && draft.mediaUrl.trim() && !problem && (
@@ -647,15 +678,14 @@ const MediaFields = ({
                 onClick={() => void measure(draft.mediaPlatform, draft.mediaUrl)}
               >
                 <RefreshCw className="size-3.5" />
-                Measure again
+                {t("measureAgain")}
               </Button>
             )}
           </div>
           {unmeasurable && (
             <div className="flex flex-wrap items-end gap-2">
               <p className="text-foreground-muted w-full text-xs">
-                {info.label} doesn&apos;t tell us the length. Enter it so the course duration is
-                right.
+                {t("unmeasurable", { platform: text.label })}
               </p>
               <MinutesInput
                 seconds={draft.mediaDurationSeconds}
@@ -668,11 +698,11 @@ const MediaFields = ({
       )}
 
       <div className="space-y-1.5">
-        <Label htmlFor={`transcript-${lesson.id}`}>Transcript</Label>
+        <Label htmlFor={`transcript-${lesson.id}`}>{t("transcript")}</Label>
         <Textarea
           id={`transcript-${lesson.id}`}
           rows={5}
-          placeholder="Paste the transcript. Learners can read along, and it makes the lesson searchable."
+          placeholder={t("transcriptPlaceholder")}
           value={draft.transcript}
           disabled={disabled}
           onChange={(e) => set("transcript", e.target.value)}
@@ -690,22 +720,25 @@ const MinutesInput = ({
   seconds: number | null;
   disabled: boolean;
   onChange: (seconds: number | null) => void;
-}) => (
-  <div className="w-36 space-y-1.5">
-    <Label>Minutes</Label>
-    <Input
-      type="number"
-      min={1}
-      step={1}
-      disabled={disabled}
-      value={seconds ? String(Math.round(seconds / 60)) : ""}
-      onChange={(e) => {
-        const m = Number(e.target.value);
-        onChange(m > 0 ? Math.round(m * 60) : null);
-      }}
-    />
-  </div>
-);
+}) => {
+  const t = useTranslations("courseBuilder.lesson.media");
+  return (
+    <div className="w-36 space-y-1.5">
+      <Label>{t("minutes")}</Label>
+      <Input
+        type="number"
+        min={1}
+        step={1}
+        disabled={disabled}
+        value={seconds ? String(Math.round(seconds / 60)) : ""}
+        onChange={(e) => {
+          const m = Number(e.target.value);
+          onChange(m > 0 ? Math.round(m * 60) : null);
+        }}
+      />
+    </div>
+  );
+};
 
 /** Uploads straight onto the lesson; the length is read from the file first. */
 const MediaUpload = ({
@@ -721,6 +754,7 @@ const MediaUpload = ({
   disabled: boolean;
   onMeasured: (seconds: number) => void;
 }) => {
+  const t = useTranslations("courseBuilder.lesson.upload");
   const input = useRef<HTMLInputElement>(null);
   const upload = useMediaUpload();
   const attach = useAttachToLesson();
@@ -728,11 +762,11 @@ const MediaUpload = ({
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [linking, setLinking] = useState(false);
   const attached = !!lesson.muxPlaybackId;
-  const types = MEDIA_TYPES.filter((t) =>
-    t.contentType.startsWith(kind === "audio" ? "audio/" : "video/"),
+  const types = MEDIA_TYPES.filter((type) =>
+    type.contentType.startsWith(kind === "audio" ? "audio/" : "video/"),
   );
-  const accept = types.map((t) => t.contentType);
-  const largest = Math.max(...types.map((t) => t.maxBytes));
+  const accept = types.map((type) => type.contentType);
+  const largest = Math.max(...types.map((type) => type.maxBytes));
 
   // The library item binds to the lesson through the same event a fresh
   // upload does, a moment after the attach returns; refresh until it shows.
@@ -764,19 +798,19 @@ const MediaUpload = ({
       <div className="flex flex-wrap items-center gap-3">
         {linking && !attached ? (
           <Badge tone="warning" appearance="soft">
-            Linking from your library…
+            {t("linking")}
           </Badge>
         ) : attached ? (
           <Badge tone="success" appearance="soft">
-            {kind === "audio" ? "Audio" : "Video"} ready
+            {kind === "audio" ? t("audioReady") : t("videoReady")}
           </Badge>
         ) : upload.phase === "settled" ? (
           <Badge tone="warning" appearance="soft">
-            Processing, ready in a few minutes
+            {t("processing")}
           </Badge>
         ) : (
           <Badge tone="neutral" appearance="soft">
-            Nothing uploaded yet
+            {t("nothing")}
           </Badge>
         )}
         <span className="flex-1" />
@@ -788,7 +822,7 @@ const MediaUpload = ({
           onClick={() => setLibraryOpen(true)}
         >
           <Library className="size-4" />
-          From library
+          {t("fromLibrary")}
         </Button>
         <Button
           type="button"
@@ -798,7 +832,7 @@ const MediaUpload = ({
           onClick={() => input.current?.click()}
         >
           <Upload className="size-4" />
-          {attached ? "Replace file" : "Choose file"}
+          {attached ? t("replace") : t("choose")}
         </Button>
         <input
           ref={input}
@@ -815,16 +849,14 @@ const MediaUpload = ({
       {busy && <UploadProgress fraction={upload.progress} onCancel={upload.cancel} />}
       {upload.error && <p className="text-destructive text-xs">{upload.error}</p>}
       <p className="text-foreground-muted text-xs">
-        {kind === "audio"
-          ? "MP3, M4A, AAC or OGG up to 500 MB; WAV up to 1 GB."
-          : `MP4, MOV, WebM or MKV, up to ${formatBytes(largest)}.`}{" "}
-        Save the item after choosing so its length is recorded.
+        {kind === "audio" ? t("audioLimits") : t("videoLimits", { size: formatBytes(largest) })}{" "}
+        {t("saveAfter")}
       </p>
       <MediaLibraryPicker
         open={libraryOpen}
         onOpenChange={setLibraryOpen}
         filter={kind === "audio" ? "audio" : "video"}
-        title={kind === "audio" ? "Choose audio" : "Choose a video"}
+        title={kind === "audio" ? t("pickAudio") : t("pickVideo")}
         pending={attach.isPending}
         onPick={([asset]) => {
           if (!asset) return;
@@ -847,6 +879,7 @@ const MediaUpload = ({
 /* ----------------------------------- quiz ----------------------------------- */
 
 const QuizFields = ({ draft, set, disabled }: { draft: Draft; set: Setter; disabled: boolean }) => {
+  const t = useTranslations("courseBuilder.lesson.quiz");
   const { data } = useMyQuizzes({ pageSize: 100 });
   const published = (data?.quizzes ?? []).filter((q) => q.status === "published");
   const { data: chosen } = useQuizForAuthoring(draft.quizId);
@@ -859,13 +892,10 @@ const QuizFields = ({ draft, set, disabled }: { draft: Draft; set: Setter; disab
   }, [chosen?.quizId, chosen?.questions.length]);
 
   return (
-    <Section
-      title="Quiz"
-      hint="Pick one of your published quizzes, or build one from a spreadsheet."
-    >
+    <Section title={t("title")} hint={t("hint")}>
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_10rem]">
         <div className="space-y-1.5">
-          <Label>Quiz</Label>
+          <Label>{t("title")}</Label>
           <Select
             value={draft.quizId || undefined}
             disabled={disabled}
@@ -875,9 +905,7 @@ const QuizFields = ({ draft, set, disabled }: { draft: Draft; set: Setter; disab
             }}
           >
             <SelectTrigger className="w-full">
-              <SelectValue
-                placeholder={published.length ? "Choose a quiz" : "No published quizzes yet"}
-              />
+              <SelectValue placeholder={published.length ? t("choose") : t("none")} />
             </SelectTrigger>
             <SelectContent>
               {published.map((q) => (
@@ -886,18 +914,22 @@ const QuizFields = ({ draft, set, disabled }: { draft: Draft; set: Setter; disab
                 </SelectItem>
               ))}
               {draft.quizId && !published.some((q) => q.id === draft.quizId) && (
-                <SelectItem value={draft.quizId}>{chosen?.title ?? "Imported quiz"}</SelectItem>
+                <SelectItem value={draft.quizId}>{chosen?.title ?? t("imported")}</SelectItem>
               )}
             </SelectContent>
           </Select>
           {draft.quizId && (
             <p className="text-foreground-muted text-xs">
-              {draft.quizQuestionCount ?? chosen?.questions.length ?? "…"} questions
+              {(draft.quizQuestionCount ?? chosen?.questions.length) == null
+                ? "…"
+                : t("questions", {
+                    count: draft.quizQuestionCount ?? chosen?.questions.length ?? 0,
+                  })}
             </p>
           )}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="quiz-pass">Pass mark (%)</Label>
+          <Label htmlFor="quiz-pass">{t("passMark")}</Label>
           <Input
             id="quiz-pass"
             type="number"
