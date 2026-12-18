@@ -24,6 +24,8 @@ import {
   type QuestionDraft,
 } from "@/components/question-form";
 import { QuestionCard } from "@/components/question-card";
+import { ProctoringConfig } from "@/components/proctoring-config";
+import { QuizAttempts } from "@/components/quiz-attempts";
 import { RewardConfig } from "@/components/reward-config";
 import { SortableItem, SortableList } from "@/components/sortable";
 import {
@@ -158,6 +160,8 @@ export default function QuizBuilderPage() {
           creator most wants to attach one. */}
       <RewardConfig label="Reward for passing" scope="quiz" targetId={quizId} />
 
+      <ProctoringConfig quizId={quizId} policy={quiz.proctoring} />
+
       {!frozen && questions.length === 0 && (
         <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
           <p className="text-ink font-medium">Not ready to publish</p>
@@ -224,6 +228,8 @@ export default function QuizBuilderPage() {
             Add question
           </Button>
         ))}
+
+      {frozen && <QuizAttempts quizId={quizId} />}
     </PageLayout>
   );
 }

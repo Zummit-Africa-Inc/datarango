@@ -2513,6 +2513,26 @@
       "testsPassed": "{passed} von {count, plural, one {# Test} other {# Tests}} bestanden",
       "lastAttempt": "Ihr letzter Versuch",
       "tryAgain": "Erneut versuchen"
+    },
+    "proctor": {
+      "title": "{title} wird beaufsichtigt",
+      "intro": "Während du dieses Quiz machst, prüft dein Browser Folgendes und notiert für den Ersteller, was ihm auffällt:",
+      "checks": {
+        "fullscreen": "Das Quiz bleibt im Vollbild. Wenn du es verlässt, wird das nach einer kurzen Frist notiert.",
+        "tabSwitch": "Ein Wechsel zu einem anderen Tab oder Fenster wird notiert.",
+        "copyPaste": "Kopieren und Einfügen sind ausgeschaltet, und jeder Versuch wird notiert.",
+        "extraDisplay": "Ein angeschlossener zweiter Bildschirm wird notiert.",
+        "camera": "Deine Kamera bleibt an. Du siehst dich die ganze Zeit selbst.",
+        "microphone": "Dein Mikrofon bleibt an."
+      },
+      "privacy": "Nichts wird aufgezeichnet oder übertragen: Bild und Ton bleiben auf deinem Gerät. Der Ersteller sieht nur die Liste der Notizen, und nichts wird automatisch abgewertet.",
+      "unsupported": "Dieses Quiz braucht einen Desktop-Browser mit Vollbildmodus. Öffne es auf einem Computer.",
+      "allowMedia": "Kamera und Mikrofon erlauben",
+      "mediaDenied": "Dein Browser hat den Zugriff blockiert. Erlaube ihn in der Adressleiste und versuche es erneut.",
+      "start": "Quiz starten",
+      "active": "Beaufsichtigt",
+      "reports": "{count, plural, =0 {Nichts notiert} one {# Notiz} other {# Notizen}}",
+      "returnFullscreen": "Zurück zum Vollbild ({seconds} s Frist)"
     }
   },
   "catalog": {

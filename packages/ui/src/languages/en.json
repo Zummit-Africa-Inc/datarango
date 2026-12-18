@@ -2513,6 +2513,26 @@
       "testsPassed": "{passed} of {count, plural, one {# test} other {# tests}} passed",
       "lastAttempt": "Your last attempt",
       "tryAgain": "Try again"
+    },
+    "proctor": {
+      "title": "{title} is proctored",
+      "intro": "While you take this quiz, your browser checks the following and notes anything it sees for the quiz's creator:",
+      "checks": {
+        "fullscreen": "The quiz stays fullscreen. Leaving it is noted after a short grace.",
+        "tabSwitch": "Switching to another tab or window is noted.",
+        "copyPaste": "Copy and paste are turned off, and each try is noted.",
+        "extraDisplay": "A second screen being connected is noted.",
+        "camera": "Your camera stays on. You'll see yourself the whole time.",
+        "microphone": "Your microphone stays on."
+      },
+      "privacy": "Nothing is recorded or streamed: video and sound stay on your device. The creator sees only the list of notes, and nothing is marked down automatically.",
+      "unsupported": "This quiz needs a desktop browser that can go fullscreen. Open it on a computer to take it.",
+      "allowMedia": "Allow camera and microphone",
+      "mediaDenied": "Your browser blocked access. Allow it in the address bar, then try again.",
+      "start": "Start quiz",
+      "active": "Proctored",
+      "reports": "{count, plural, =0 {Nothing noted} one {# note} other {# notes}}",
+      "returnFullscreen": "Return to fullscreen ({seconds}s grace)"
     }
   },
   "catalog": {
