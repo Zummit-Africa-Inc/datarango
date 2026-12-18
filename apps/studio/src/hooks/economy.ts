@@ -37,6 +37,10 @@ export interface CoursePrice {
   /** Set when the creator priced in cash; the token price is derived from it. */
   currency: string | null;
   amountMinor: number | null;
+  /** Which way learners may pay: cash, tokens or both. Older prices omit it (both). */
+  paymentMode?: "both" | "cash" | "tokens";
+  acceptsCash?: boolean;
+  acceptsTokens?: boolean;
   enabled: boolean;
   updatedAt: string;
 }
@@ -106,7 +110,13 @@ export const useCoursePrice = (courseId: string) =>
 
 export const useUpsertCoursePrice = (courseId: string) =>
   useApi.mutation<
-    { tokenPrice?: number; currency?: string; amountMinor?: number; enabled: boolean },
+    {
+      tokenPrice?: number;
+      currency?: string;
+      amountMinor?: number;
+      paymentMode?: "both" | "cash" | "tokens";
+      enabled: boolean;
+    },
     { price: CoursePrice }
   >(`/economy/prices/${courseId}`, {
     method: "PUT",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BadgeCheck, Coins, CreditCard, Gift } from "lucide-react";
+import { BadgeCheck, Coins, CreditCard, Gift, Wallet } from "lucide-react";
 
 import {
   Button,
@@ -27,10 +27,28 @@ const CURRENCIES = [
 
 const toMinor = (value: string) => Math.round(Number(value) * 100);
 
+type PaymentMode = "both" | "cash" | "tokens";
+
+const MODES: { mode: PaymentMode; title: string; hint: string; icon: typeof Gift }[] = [
+  { mode: "both", title: "Cash or tokens", hint: "Learners choose how to pay.", icon: Wallet },
+  {
+    mode: "cash",
+    title: "Cash only",
+    hint: "Card or bank checkout; tokens can't unlock it.",
+    icon: CreditCard,
+  },
+  {
+    mode: "tokens",
+    title: "Tokens only",
+    hint: "Unlocked with tokens; no cash checkout.",
+    icon: Coins,
+  },
+];
+
 /**
  * Free or paid. A paid course has one cash price; the token price is worked
- * out from it at the platform rate, so learners and organizations can pay
- * either way and the creator only names one number.
+ * out from it at the platform rate, so the creator only names one number. The
+ * creator also picks whether learners pay with cash, tokens or either.
  *
  * The cash price goes on the course (what catalogue cards show, and what
  * makes enrolment need a purchase) and on the wallet's price row (what a
@@ -52,6 +70,8 @@ export const CoursePricing = ({ course }: { course: Course }) => {
   const [paid, setPaid] = useState(serverPaid);
   const [currency, setCurrency] = useState("NGN");
   const [amount, setAmount] = useState("");
+  const serverMode: PaymentMode = price?.paymentMode ?? "both";
+  const [mode, setMode] = useState<PaymentMode>(serverMode);
 
   useEffect(() => {
     if (isLoading) return;
@@ -60,6 +80,7 @@ export const CoursePricing = ({ course }: { course: Course }) => {
     const minor = price?.amountMinor ?? listed?.amountMinor ?? null;
     setCurrency(cur);
     setAmount(minor ? String(minor / 100) : "");
+    setMode(price?.paymentMode ?? "both");
   }, [isLoading, price?.updatedAt, course.pricesJson, settings?.defaultCurrency]);
 
   const minor = toMinor(amount);
@@ -72,13 +93,14 @@ export const CoursePricing = ({ course }: { course: Course }) => {
     paid !== serverPaid ||
     (paid &&
       (minor !== (price?.amountMinor ?? listed?.amountMinor ?? 0) ||
-        currency !== (price?.currency ?? listed?.currency ?? currency)));
+        currency !== (price?.currency ?? listed?.currency ?? currency) ||
+        mode !== serverMode));
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!valid) return;
     if (paid) {
-      await upsert.mutateAsync({ currency, amountMinor: minor, enabled: true });
+      await upsert.mutateAsync({ currency, amountMinor: minor, paymentMode: mode, enabled: true });
       if (!published)
         await updateCourse.mutateAsync({ prices: [{ currency, amountMinor: minor }] });
     } else {
@@ -106,12 +128,30 @@ export const CoursePricing = ({ course }: { course: Course }) => {
         <Choice
           icon={CreditCard}
           title="Paid"
-          hint="Learners and organizations buy it with cash or tokens."
+          hint="Learners and organizations buy it with cash, tokens or either."
           active={paid}
           disabled={published && !serverPaid}
           onClick={() => setPaid(true)}
         />
       </div>
+
+      {paid && (
+        <div className="space-y-2">
+          <Label>Learners can pay with</Label>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {MODES.map((m) => (
+              <Choice
+                key={m.mode}
+                icon={m.icon}
+                title={m.title}
+                hint={m.hint}
+                active={mode === m.mode}
+                onClick={() => setMode(m.mode)}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {paid && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -156,17 +196,21 @@ export const CoursePricing = ({ course }: { course: Course }) => {
               Learners pay
             </p>
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <span className="text-foreground inline-flex items-center gap-2 text-2xl font-semibold tabular-nums">
-                <CreditCard className="text-foreground-muted size-5" />
-                {Number(amount) > 0
-                  ? `${symbol}${Number(amount).toLocaleString(undefined, { maximumFractionDigits: 2 })}`
-                  : "—"}
-              </span>
-              <span className="text-foreground-muted text-sm">or</span>
-              <span className="text-foreground inline-flex items-center gap-2 text-2xl font-semibold tabular-nums">
-                <Coins className="text-foreground-muted size-5" />
-                {tokens ? `${tokens.toLocaleString()} tokens` : "—"}
-              </span>
+              {mode !== "tokens" && (
+                <span className="text-foreground inline-flex items-center gap-2 text-2xl font-semibold tabular-nums">
+                  <CreditCard className="text-foreground-muted size-5" />
+                  {Number(amount) > 0
+                    ? `${symbol}${Number(amount).toLocaleString(undefined, { maximumFractionDigits: 2 })}`
+                    : "—"}
+                </span>
+              )}
+              {mode === "both" && <span className="text-foreground-muted text-sm">or</span>}
+              {mode !== "cash" && (
+                <span className="text-foreground inline-flex items-center gap-2 text-2xl font-semibold tabular-nums">
+                  <Coins className="text-foreground-muted size-5" />
+                  {tokens ? `${tokens.toLocaleString()} tokens` : "—"}
+                </span>
+              )}
             </div>
             {ratePerToken && (
               <p className="text-foreground-muted text-xs">

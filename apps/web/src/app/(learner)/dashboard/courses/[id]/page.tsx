@@ -258,11 +258,14 @@ const PurchaseCard = ({ courseId, tree }: { courseId: string; tree: CourseTree }
   const prices = parsePrices(tree.course.pricesJson);
   const pricing = prices ? pricingFromPrices(prices) : null;
   const { data: tokenPrice } = useCoursePrice(courseId);
-  const tokens = tokenPrice?.price?.enabled ? tokenPrice.price.tokenPrice : undefined;
+  // The creator decides whether a course takes cash, tokens or both.
+  const sale = tokenPrice?.price?.enabled ? tokenPrice.price : null;
+  const tokens = sale && sale.acceptsTokens !== false ? sale.tokenPrice : undefined;
   const cash =
-    tokenPrice?.price?.enabled && tokenPrice.price.amountMinor && tokenPrice.price.currency
-      ? { amountMinor: tokenPrice.price.amountMinor, currency: tokenPrice.price.currency }
+    sale && sale.acceptsCash !== false && sale.amountMinor && sale.currency
+      ? { amountMinor: sale.amountMinor, currency: sale.currency }
       : null;
+  const tokensOnly = sale?.paymentMode === "tokens";
   const enroll = useEnroll(courseId);
 
   // Free wins over a token price: the server enrols a free course without an entitlement.
@@ -271,10 +274,10 @@ const PurchaseCard = ({ courseId, tree }: { courseId: string; tree: CourseTree }
 
   return (
     <section className="border-border bg-card space-y-4 rounded-lg border p-5 shadow-sm">
-      {pricing ? (
+      {pricing && !tokensOnly ? (
         <Price
           size="detail"
-          pricing={pricing.kind === "paid" ? { ...pricing, tokenPrice: tokens } : pricing}
+          pricing={pricing.kind === "paid" && cash ? { ...pricing, tokenPrice: tokens } : pricing}
         />
       ) : tokens !== undefined ? (
         <p className="font-display text-foreground flex items-center gap-2 text-3xl font-semibold">
