@@ -3093,7 +3093,8 @@
       "domainClaimed": "Domínio reivindicado — agora publique o registo TXT",
       "domainRemoved": "Domínio removido",
       "ssoSaved": "Ligação SSO guardada",
-      "ssoRemoved": "Ligação SSO removida"
+      "ssoRemoved": "Ligação SSO removida",
+      "submittedForReview": "Enviado para revisão"
     },
     "roleNames": {
       "owner": "Proprietário",
@@ -3519,7 +3520,11 @@
       "publishing": "A publicar…",
       "publish": "Publicar",
       "unpublish": "Despublicar",
-      "edit": "Editar no Studio"
+      "edit": "Editar no Studio",
+      "visibility": {
+        "pending": "Público após a revisão"
+      },
+      "submitForReview": "Enviar para revisão"
     },
     "competitions": {
       "title": "Competições",

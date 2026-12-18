@@ -24,6 +24,8 @@ export interface ReviewQueueItem {
   summary: string;
   moduleCount: number;
   submittedAt: string;
+  /** Already live for its organization; only the public listing is being decided. */
+  publicListing?: boolean;
 }
 
 /** Every kind the catalog stores. Keep in step with learning's `LessonKind`. */

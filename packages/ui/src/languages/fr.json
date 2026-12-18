@@ -3093,7 +3093,8 @@
       "domainClaimed": "Domaine revendiqué — publiez maintenant l'enregistrement TXT",
       "domainRemoved": "Domaine retiré",
       "ssoSaved": "Connexion SSO enregistrée",
-      "ssoRemoved": "Connexion SSO supprimée"
+      "ssoRemoved": "Connexion SSO supprimée",
+      "submittedForReview": "Soumis pour vérification"
     },
     "roleNames": {
       "owner": "Propriétaire",
@@ -3519,7 +3520,11 @@
       "publishing": "Publication…",
       "publish": "Publier",
       "unpublish": "Dépublier",
-      "edit": "Modifier dans Studio"
+      "edit": "Modifier dans Studio",
+      "visibility": {
+        "pending": "Public après vérification"
+      },
+      "submitForReview": "Soumettre pour vérification"
     },
     "competitions": {
       "title": "Compétitions",

@@ -3093,7 +3093,8 @@
       "domainClaimed": "Kikoa kimedaiwa — sasa chapisha rekodi ya TXT",
       "domainRemoved": "Kikoa kimeondolewa",
       "ssoSaved": "Muunganisho wa SSO umehifadhiwa",
-      "ssoRemoved": "Muunganisho wa SSO umeondolewa"
+      "ssoRemoved": "Muunganisho wa SSO umeondolewa",
+      "submittedForReview": "Imewasilishwa kwa ukaguzi"
     },
     "roleNames": {
       "owner": "Mmiliki",
@@ -3519,7 +3520,11 @@
       "publishing": "Inachapisha…",
       "publish": "Chapisha",
       "unpublish": "Ondoa uchapishaji",
-      "edit": "Hariri katika Studio"
+      "edit": "Hariri katika Studio",
+      "visibility": {
+        "pending": "Hadharani baada ya ukaguzi"
+      },
+      "submitForReview": "Wasilisha kwa ukaguzi"
     },
     "competitions": {
       "title": "Mashindano",

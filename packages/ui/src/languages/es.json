@@ -3093,7 +3093,8 @@
       "domainClaimed": "Dominio reclamado: ahora publica el registro TXT",
       "domainRemoved": "Dominio quitado",
       "ssoSaved": "Conexión SSO guardada",
-      "ssoRemoved": "Conexión SSO quitada"
+      "ssoRemoved": "Conexión SSO quitada",
+      "submittedForReview": "Enviado a revisión"
     },
     "roleNames": {
       "owner": "Propietario",
@@ -3519,7 +3520,11 @@
       "publishing": "Publicando…",
       "publish": "Publicar",
       "unpublish": "Despublicar",
-      "edit": "Editar en Studio"
+      "edit": "Editar en Studio",
+      "visibility": {
+        "pending": "Público tras la revisión"
+      },
+      "submitForReview": "Enviar a revisión"
     },
     "competitions": {
       "title": "Competencias",

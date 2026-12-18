@@ -120,6 +120,11 @@ const QueueTable = ({
             cell: ({ row: { original: item } }) => (
               <div className="max-w-md min-w-64">
                 <span className="text-ink block truncate font-medium">{item.title}</span>
+                {item.publicListing && (
+                  <span className="text-warning block text-xs">
+                    Public listing only (already live for its organization)
+                  </span>
+                )}
                 <span className="text-muted-foreground block truncate text-xs">
                   {item.summary || "No summary."}
                 </span>

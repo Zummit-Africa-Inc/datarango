@@ -3309,7 +3309,8 @@
       "competitionSaved": "Wettbewerb gespeichert",
       "competitionDeleted": "Wettbewerb gelöscht",
       "resultsPublished": "Ergebnisse veröffentlicht",
-      "visibilityChanged": "Sichtbarkeit aktualisiert"
+      "visibilityChanged": "Sichtbarkeit aktualisiert",
+      "submittedForReview": "Zur Prüfung eingereicht"
     },
     "members": {
       "title": "Mitglieder",
@@ -3741,9 +3742,11 @@
         "private": "Nur Organisation",
         "makePublic": "Öffentlich machen",
         "makePrivate": "In der Organisation behalten",
-        "makePublicHint": "Auf Datarango für alle auffindbar und einschreibbar machen",
-        "makePrivateHint": "Nur Mitglieder deiner Organisation (und Zugewiesene) sehen ihn"
-      }
+        "makePublicHint": "Nach einer Prüfung durch Datarango für alle listen",
+        "makePrivateHint": "Nur Mitglieder deiner Organisation (und Zugewiesene) sehen ihn",
+        "pending": "Öffentlich nach Prüfung"
+      },
+      "submitForReview": "Zur Prüfung einreichen"
     },
     "competitions": {
       "title": "Wettbewerbe",

@@ -38,6 +38,10 @@ export interface Course {
   id: string;
   creatorId: string;
   orgId: string | null;
+  /** Org courses: listed for everyone (reviewed first) rather than for the org only. */
+  isPublic?: boolean;
+  /** Org courses live for their org and waiting for review before being listed publicly. */
+  publicRequested?: boolean;
   slug: string;
   title: string;
   summary: string;
@@ -283,6 +287,17 @@ export const useCreateOrgCourse = () =>
   });
 
 /** Publishes an org course straight to that org's members. No platform review. */
+/** Org courses: everyone (reviewed first) or the org's members only (no review). */
+export const useSetOrgCourseVisibility = (courseId: string, orgId: string) =>
+  useApi.mutation<{ isPublic: boolean }, Course>(
+    `/learning/catalog/orgs/${orgId}/courses/${courseId}/visibility`,
+    {
+      method: "PUT",
+      invalidates: [COURSES, courseTreeKey(courseId)],
+      toast: { success: undefined },
+    },
+  );
+
 export const usePublishOrgCourse = (courseId: string, orgId: string) =>
   useApi.mutation<void, Course>(`/learning/catalog/orgs/${orgId}/courses/${courseId}/publish`, {
     invalidates: [COURSES, courseTreeKey(courseId)],
