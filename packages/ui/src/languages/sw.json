@@ -850,7 +850,13 @@
     },
     "billing": {
       "title": "Malipo bado hayajaanza",
-      "body": "Kila kitu kwenye jukwaa ni bure wakati mfumo wa malipo unajengwa. Hakuna mpango, hakuna kadi iliyohifadhiwa na hakuna cha kughairi."
+      "body": "Kila kitu kwenye jukwaa ni bure wakati mfumo wa malipo unajengwa. Hakuna mpango, hakuna kadi iliyohifadhiwa na hakuna cha kughairi.",
+      "payout": {
+        "pickBank": "Chagua benki yako",
+        "otherBank": "Benki nyingine (iandike)",
+        "swiftInvalid": "Msimbo wa SWIFT/BIC una herufi na tarakimu 8 au 11, kama GTBINGLA.",
+        "swiftFilled": "Umejazwa kwa makao makuu ya benki yako. Uthibitishe na benki yako na uubadilishe ikiwa tawi lako linatumia mwingine."
+      }
     },
     "toast": {
       "profileSaved": "Wasifu umehifadhiwa",

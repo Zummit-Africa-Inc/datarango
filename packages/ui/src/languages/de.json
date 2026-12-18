@@ -924,7 +924,11 @@
         "wireHint": "Für eine Bank außerhalb Nigerias gib den SWIFT/BIC-Code und die IBAN oder Bankleitzahl an, die deine Bank für Auslandsüberweisungen nutzt.",
         "save": "Bankdaten speichern",
         "saving": "Wird gespeichert…",
-        "saved": "Bankdaten gespeichert"
+        "saved": "Bankdaten gespeichert",
+        "pickBank": "Wähle deine Bank",
+        "otherBank": "Andere Bank (selbst eingeben)",
+        "swiftInvalid": "Ein SWIFT/BIC-Code hat 8 oder 11 Buchstaben und Ziffern, z. B. GTBINGLA.",
+        "swiftFilled": "Für die Zentrale deiner Bank ausgefüllt. Prüf ihn bei deiner Bank und ändere ihn, falls deine Filiale einen anderen nutzt."
       }
     },
     "toast": {
