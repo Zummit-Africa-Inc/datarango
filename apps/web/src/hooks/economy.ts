@@ -68,6 +68,10 @@ export interface CoursePrice {
   /** The cash price the token price was worked out from, when the creator set one. */
   currency: string | null;
   amountMinor: number | null;
+  /** Which way learners may pay: cash, tokens or both. Older prices omit it (both). */
+  paymentMode?: "both" | "cash" | "tokens";
+  acceptsCash?: boolean;
+  acceptsTokens?: boolean;
   enabled: boolean;
   updatedAt: string;
 }

@@ -43,7 +43,8 @@ export const OrgCoursePurchase = ({ courseId, title }: { courseId: string; title
   const [redirecting, setRedirecting] = useState(false);
 
   const price = priceData?.price;
-  if (!price?.enabled || !price.amountMinor || !price.currency) return null;
+  if (!price?.enabled || !price.amountMinor || !price.currency || price.acceptsCash === false)
+    return null;
 
   const owned = (purchases?.purchases ?? []).some(
     (p) => p.courseId === courseId && (p.status === "granted" || p.status === "paid"),

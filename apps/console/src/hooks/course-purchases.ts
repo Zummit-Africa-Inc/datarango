@@ -13,6 +13,10 @@ export interface CatalogueCoursePrice {
   tokenPrice: number;
   currency: string | null;
   amountMinor: number | null;
+  /** Which way learners may pay: cash, tokens or both. Older prices omit it (both). */
+  paymentMode?: "both" | "cash" | "tokens";
+  acceptsCash?: boolean;
+  acceptsTokens?: boolean;
   enabled: boolean;
 }
 
