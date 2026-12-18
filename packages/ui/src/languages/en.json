@@ -2731,7 +2731,8 @@
     "retry": "Try again",
     "pdf": "PDF",
     "copied": "Copied",
-    "copy": "Copy link"
+    "copy": "Copy link",
+    "notFound": "We couldn't find that certificate among yours."
   },
   "leaderboard": {
     "title": "Leaderboard",
@@ -4513,5 +4514,17 @@
     "taxId": "Tax ID: {taxId}",
     "course": "Course",
     "total": "Total paid"
+  },
+  "certificateView": {
+    "label": "Certificate for {course}",
+    "seal": "DATARANGO · VERIFIED LEARNING ·",
+    "eyebrow": "Course certificate",
+    "issuedTo": "Issued to",
+    "statement": "The bearer of this certificate completed every lesson and end-of-module exercise in {course} on Datarango.",
+    "issuer": "Datarango",
+    "issuerRole": "Issuing platform",
+    "issued": "Issued {date}",
+    "id": "ID {serial}",
+    "qr": "QR code: scan to verify this certificate"
   }
 }
