@@ -2851,6 +2851,19 @@
     "link": "Link · {host}"
   },
   "notebooks": {
+    "datasets": {
+      "add": "Datensatz hinzufügen",
+      "title": "Datensatz hinzufügen",
+      "description": "Kopiert einen veröffentlichten Datensatz schreibgeschützt nach datasets/ in dieses Notebook. Erneutes Hinzufügen holt die neueste Version.",
+      "search": "Datensätze suchen",
+      "none": "Keine veröffentlichten Datensätze gefunden.",
+      "addOne": "Hinzufügen",
+      "adding": "Wird hinzugefügt…",
+      "added": "{title} hinzugefügt (Version {version})",
+      "where": "In {path}: {files, plural, one {# Datei} other {# Dateien}}",
+      "linksSkipped": "{count, plural, one {# Link wurde nicht kopiert} other {# Links wurden nicht kopiert}}. Öffne Links auf der Datensatzseite.",
+      "slow": "Große Datensätze können einige Minuten zum Kopieren brauchen."
+    },
     "title": "Notebooks",
     "subtitle": "Ein eigener Jupyter-Kernel für die Arbeit mit Kursmaterial und Datensätzen.",
     "history": "Verlauf",

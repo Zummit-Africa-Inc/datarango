@@ -2851,6 +2851,19 @@
     "link": "Link · {host}"
   },
   "notebooks": {
+    "datasets": {
+      "add": "Add dataset",
+      "title": "Add a dataset",
+      "description": "Copies a published dataset into this notebook, read-only, under datasets/. Adding it again picks up its latest version.",
+      "search": "Search datasets",
+      "none": "No published datasets match.",
+      "addOne": "Add",
+      "adding": "Adding…",
+      "added": "Added {title} (version {version})",
+      "where": "In {path}: {files, plural, one {# file} other {# files}}",
+      "linksSkipped": "{count, plural, one {# link wasn't copied} other {# links weren't copied}}. Open links from the dataset page.",
+      "slow": "Large datasets can take a few minutes to copy."
+    },
     "title": "Notebooks",
     "subtitle": "A Jupyter kernel of your own, for working through course material and datasets.",
     "history": "History",
