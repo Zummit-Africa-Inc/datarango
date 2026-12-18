@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Plus } from "lucide-react";
@@ -38,6 +39,7 @@ import {
 } from "../hooks/assessment";
 
 export function QuizPage() {
+  const t = useTranslations("courseBuilder.quiz");
   const params = useParams<{ quizId: string }>();
   const quizId = params.quizId;
 
@@ -92,7 +94,7 @@ export function QuizPage() {
 
   if (isLoading) {
     return (
-      <PageLayout title="Quiz" subtitle="Loading…">
+      <PageLayout title={t("title")} subtitle={t("loading")}>
         <Skeleton skeleton="table" rows={4} columns={3} />
       </PageLayout>
     );
@@ -100,9 +102,9 @@ export function QuizPage() {
 
   if (!quiz) {
     return (
-      <PageLayout title="Quiz not found" subtitle="It may have been deleted.">
+      <PageLayout title={t("notFound")} subtitle={t("notFoundHint")}>
         <Button asChild variant="outline">
-          <Link href="/quizzes">Back to quizzes</Link>
+          <Link href="/quizzes">{t("back")}</Link>
         </Button>
       </PageLayout>
     );
@@ -111,10 +113,10 @@ export function QuizPage() {
   return (
     <PageLayout
       title={quiz.title}
-      subtitle={quiz.description || "No description yet."}
+      subtitle={quiz.description || t("noDescription")}
       actions={[
         <Badge key="status" variant={frozen ? "success" : "outline"}>
-          {frozen ? "Published" : "Draft"}
+          {frozen ? t("published") : t("draft")}
         </Badge>,
         ...(frozen ? [] : [<QuestionImport key="import" quizId={quizId} />]),
         <Button
@@ -122,7 +124,7 @@ export function QuizPage() {
           disabled={frozen || questions.length === 0 || publish.isPending}
           onClick={() => publish.mutate()}
         >
-          {publish.isPending ? "Publishing…" : "Publish"}
+          {publish.isPending ? t("publishing") : t("publish")}
         </Button>,
       ]}
     >
@@ -131,16 +133,16 @@ export function QuizPage() {
         className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-3.5" />
-        All quizzes
+        {t("all")}
       </Link>
 
       {frozen ? (
         <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-          <p className="text-ink font-medium">This quiz is published and frozen</p>
+          <p className="text-ink font-medium">{t("frozenTitle")}</p>
           <p className="text-muted-foreground mt-1">
             {quiz.attemptsRecorded > 0
-              ? `${quiz.attemptsRecorded} attempt${quiz.attemptsRecorded === 1 ? "" : "s"} have been graded against these questions and their point values — editing them in place would rewrite what those scores meant. Create a new quiz instead.`
-              : "Editing questions in place would change what any recorded score meant. Create a new quiz instead."}
+              ? t("frozenGraded", { count: quiz.attemptsRecorded })
+              : t("frozenBody")}
           </p>
         </div>
       ) : (
@@ -160,35 +162,34 @@ export function QuizPage() {
           contract: it is what the platform pays from now on, and every token
           already granted stays granted. A published quiz is exactly when a
           creator most wants to attach one. */}
-      <RewardConfig label="Reward for passing" scope="quiz" targetId={quizId} />
+      <RewardConfig label={t("reward")} scope="quiz" targetId={quizId} />
 
       <ProctoringConfig quizId={quizId} policy={quiz.proctoring} />
 
       {!frozen && questions.length === 0 && (
         <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-          <p className="text-ink font-medium">Not ready to publish</p>
-          <p className="text-muted-foreground mt-1">
-            A quiz needs at least one question — an empty one would pass every learner at 0 of 0
-            points.
-          </p>
+          <p className="text-ink font-medium">{t("notReady")}</p>
+          <p className="text-muted-foreground mt-1">{t("notReadyBody")}</p>
         </div>
       )}
 
       <div>
         <div className="mb-2 flex items-baseline justify-between">
           <h2 className="font-heading text-ink text-sm font-medium">
-            Questions{" "}
+            {t("questions")}{" "}
             <span className="text-muted-foreground font-normal">
-              {questions.length} · {quiz.pointsAvailable} point
-              {quiz.pointsAvailable === 1 ? "" : "s"} available · pass at{" "}
-              {quiz.passThresholdPercent}%
+              {t("questionsSummary", {
+                count: questions.length,
+                points: quiz.pointsAvailable,
+                pass: quiz.passThresholdPercent,
+              })}
             </span>
           </h2>
         </div>
 
         {questions.length === 0 ? (
           <div className="border-hairline bg-card rounded-xs border px-6 py-10 text-center">
-            <p className="text-muted-foreground text-sm">No questions yet.</p>
+            <p className="text-muted-foreground text-sm">{t("noQuestions")}</p>
           </div>
         ) : (
           <SortableList ids={questions.map((q) => q.id)} onReorder={applyOrder}>
@@ -220,14 +221,14 @@ export function QuizPage() {
                 setAdding(false);
                 setDraft(emptyDraft());
               }}
-              submitLabel="Add question"
+              submitLabel={t("addQuestion")}
               pending={addQuestion.isPending}
             />
           </div>
         ) : (
           <Button variant="outline" onClick={() => setAdding(true)}>
             <Plus className="size-4" />
-            Add question
+            {t("addQuestion")}
           </Button>
         ))}
 
@@ -262,6 +263,7 @@ const QuizSettings = ({
     difficulty?: Difficulty;
   }) => void;
 }) => {
+  const t = useTranslations("courseBuilder.quiz.rules");
   const [level, setLevel] = useState<Difficulty>(difficulty);
   const [threshold, setThreshold] = useState(String(passThresholdPercent));
   const [attempts, setAttempts] = useState(String(maxAttempts));
@@ -303,7 +305,7 @@ const QuizSettings = ({
     <form onSubmit={save} className="border-hairline bg-card rounded-xs border p-3">
       <div className="flex flex-wrap items-end gap-3">
         <div className="w-28 space-y-1.5">
-          <Label htmlFor="settings-threshold">Pass mark %</Label>
+          <Label htmlFor="settings-threshold">{t("passMark")}</Label>
           <Input
             id="settings-threshold"
             type="number"
@@ -314,7 +316,7 @@ const QuizSettings = ({
           />
         </div>
         <div className="w-28 space-y-1.5">
-          <Label htmlFor="settings-attempts">Attempts</Label>
+          <Label htmlFor="settings-attempts">{t("attempts")}</Label>
           <Input
             id="settings-attempts"
             type="number"
@@ -324,7 +326,7 @@ const QuizSettings = ({
           />
         </div>
         <div className="w-32 space-y-1.5">
-          <Label htmlFor="settings-minutes">Time limit</Label>
+          <Label htmlFor="settings-minutes">{t("timeLimit")}</Label>
           <Input
             id="settings-minutes"
             type="number"
@@ -335,13 +337,13 @@ const QuizSettings = ({
           />
         </div>
         <div className="w-40 space-y-1.5">
-          <Label htmlFor="settings-difficulty">Difficulty</Label>
+          <Label htmlFor="settings-difficulty">{t("difficulty")}</Label>
           <DifficultySelect id="settings-difficulty" value={level} onChange={setLevel} />
         </div>
         <Button type="submit" size="sm" variant="outline" disabled={!valid || !changed || pending}>
-          {pending ? "Saving…" : "Save rules"}
+          {pending ? t("saving") : t("save")}
         </Button>
-        <p className="text-muted-foreground text-xs">0 attempts = unlimited · blank = untimed</p>
+        <p className="text-muted-foreground text-xs">{t("hint")}</p>
       </div>
     </form>
   );

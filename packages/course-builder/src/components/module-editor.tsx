@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ChevronDown, GripVertical, Library, Lock, Plus, Timer, Trash2 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -10,7 +11,7 @@ import { Badge, Button, Checkbox, Input, Label, cn, toast } from "@datarango/ui"
 
 import { BulletField } from "./course-overview-editor";
 import { ExercisePicker } from "./exercise-picker";
-import { LESSON_KINDS, LessonEditor, Toggle, kindInfo } from "./lesson-editor";
+import { LESSON_KINDS, LessonEditor, Toggle, kindInfo, useKindText } from "./lesson-editor";
 import { MarkdownEditor } from "./markdown-editor";
 import { MediaLibraryPicker, type MediaAsset } from "@datarango/media";
 import { SortableItem, SortableList } from "./sortable";
@@ -94,6 +95,7 @@ export const ModuleEditor = ({
   frozen: boolean;
   onRemove: () => void;
 }) => {
+  const t = useTranslations("courseBuilder.module");
   const update = useUpdateModule(courseId);
   const [draft, setDraft] = useState<Draft>(() => draftOf(module));
 
@@ -109,15 +111,15 @@ export const ModuleEditor = ({
     JSON.stringify(inputOf(module.id, draftOf(module)));
 
   const problem = !draft.title.trim()
-    ? "Give the module a title."
+    ? t("problems.title")
     : !wholeIn(draft.unlockAfterDays, 0, 365)
-      ? "Unlock after 0 to 365 days."
+      ? t("problems.unlock")
       : !wholeIn(draft.exercisePassScore, 0, 100)
-        ? "Exercise pass mark is 0 to 100%."
+        ? t("problems.passMark")
         : !wholeIn(draft.exerciseMaxAttempts, 0, 100)
-          ? "Attempts are 0 (unlimited) to 100."
+          ? t("problems.attempts")
           : !wholeIn(draft.rewardTokens, 0, 10000)
-            ? "Reward is 0 to 10,000 tokens."
+            ? t("problems.reward")
             : null;
 
   const save = (e: React.FormEvent) => {
@@ -140,26 +142,26 @@ export const ModuleEditor = ({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-foreground-muted text-sm tabular-nums">
-          Module {String(index + 1).padStart(2, "0")}
+          {t("number", { number: String(index + 1).padStart(2, "0") })}
         </span>
         <Badge tone="neutral" appearance="soft" className="gap-1">
           <Timer className="size-3" />
           {formatDuration(module.durationSeconds)}
         </Badge>
         <Badge tone="neutral" appearance="soft">
-          {module.lessons.length} item{module.lessons.length === 1 ? "" : "s"}
+          {t("itemCount", { count: module.lessons.length })}
         </Badge>
         {module.prerequisiteModuleIds.length > 0 && (
           <Badge tone="info" appearance="soft" className="gap-1">
             <Lock className="size-3" />
-            Requires {module.prerequisiteModuleIds.length}
+            {t("requiresCount", { count: module.prerequisiteModuleIds.length })}
           </Badge>
         )}
         <span className="flex-1" />
         {!frozen && (
           <Button type="button" variant="ghost" size="sm" onClick={onRemove}>
             <Trash2 className="size-4" />
-            Delete module
+            {t("delete")}
           </Button>
         )}
       </div>
@@ -168,7 +170,7 @@ export const ModuleEditor = ({
         <Card>
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="module-title">Title</Label>
+              <Label htmlFor="module-title">{t("title")}</Label>
               <Input
                 id="module-title"
                 value={draft.title}
@@ -177,32 +179,32 @@ export const ModuleEditor = ({
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="module-summary">Summary</Label>
+              <Label htmlFor="module-summary">{t("summary")}</Label>
               <Input
                 id="module-summary"
-                placeholder="One line on what this module covers"
+                placeholder={t("summaryPlaceholder")}
                 value={draft.summary}
                 disabled={frozen}
                 onChange={(e) => set("summary", e.target.value)}
               />
             </div>
             <div className="space-y-1.5 lg:col-span-2">
-              <Label>Description</Label>
+              <Label>{t("description")}</Label>
               <MarkdownEditor
                 value={draft.description}
                 onChange={(v) => set("description", v)}
                 editable={!frozen}
                 minHeight="8rem"
-                placeholder="Introduce the module…"
-                ariaLabel="Module description"
+                placeholder={t("descriptionPlaceholder")}
+                ariaLabel={t("descriptionAria")}
               />
             </div>
             <div className="lg:col-span-2">
               <BulletField
                 id="module-objectives"
-                label="Objectives"
-                hint="What a learner can do after this module. Lead with the verb."
-                addLabel="Add objective"
+                label={t("objectives")}
+                hint={t("objectivesHint")}
+                addLabel={t("addObjective")}
                 max={10}
                 entries={draft.objectives}
                 onChange={(v) => set("objectives", v)}
@@ -211,14 +213,12 @@ export const ModuleEditor = ({
           </div>
         </Card>
 
-        <Card title="Access and completion">
+        <Card title={t("access")}>
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="space-y-2">
-              <Label>Requires</Label>
+              <Label>{t("requires")}</Label>
               {earlier.length === 0 ? (
-                <p className="text-foreground-muted text-xs">
-                  The first module can&apos;t require another. Later modules can require this one.
-                </p>
+                <p className="text-foreground-muted text-xs">{t("firstModule")}</p>
               ) : (
                 <ul className="border-border divide-border max-h-52 divide-y overflow-y-auto rounded-md border">
                   {earlier.map((m) => (
@@ -238,34 +238,32 @@ export const ModuleEditor = ({
                   ))}
                 </ul>
               )}
-              <p className="text-foreground-muted text-xs">
-                Learners must finish the ticked modules before this one opens.
-              </p>
+              <p className="text-foreground-muted text-xs">{t("requiresHint")}</p>
             </div>
             <div className="space-y-3">
               <div className="space-y-1.5">
-                <Label htmlFor="unlock-days">Open after (days from enrolling)</Label>
+                <Label htmlFor="unlock-days">{t("unlockAfter")}</Label>
                 <Input
                   id="unlock-days"
                   type="number"
                   min={0}
                   max={365}
-                  placeholder="Open straight away"
+                  placeholder={t("unlockNow")}
                   value={draft.unlockAfterDays}
                   disabled={frozen}
                   onChange={(e) => set("unlockAfterDays", e.target.value)}
                 />
               </div>
               <Toggle
-                label="Free preview"
-                hint="Anyone can open this module from the course page."
+                label={t("preview")}
+                hint={t("previewHint")}
                 checked={draft.isPreview}
                 disabled={frozen}
                 onChange={(v) => set("isPreview", v)}
               />
               <Toggle
-                label="Finish every required item"
-                hint="Off: passing the exercise alone completes the module."
+                label={t("requireAll")}
+                hint={t("requireAllHint")}
                 checked={draft.requireAllRequiredItems}
                 disabled={frozen}
                 onChange={(v) => set("requireAllRequiredItems", v)}
@@ -274,14 +272,14 @@ export const ModuleEditor = ({
           </div>
         </Card>
 
-        <Card title="Exercise and reward">
+        <Card title={t("exerciseAndReward")}>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <div className="space-y-1.5">
-              <Label>End-of-module exercise</Label>
+              <Label>{t("exercise")}</Label>
               <div className="pt-1">
                 {frozen ? (
                   <Badge tone={module.exerciseId ? "success" : "warning"} appearance="soft">
-                    {module.exerciseId ? "Exercise set" : "No exercise"}
+                    {module.exerciseId ? t("exerciseSet") : t("noExercise")}
                   </Badge>
                 ) : (
                   <ExercisePicker
@@ -295,24 +293,24 @@ export const ModuleEditor = ({
             </div>
             <NumberField
               id="exercise-pass"
-              label="Pass mark (%)"
-              placeholder="Quiz default"
+              label={t("passMark")}
+              placeholder={t("quizDefault")}
               value={draft.exercisePassScore}
               disabled={frozen}
               onChange={(v) => set("exercisePassScore", v)}
             />
             <NumberField
               id="exercise-attempts"
-              label="Attempts"
-              placeholder="Unlimited"
+              label={t("attempts")}
+              placeholder={t("unlimited")}
               value={draft.exerciseMaxAttempts}
               disabled={frozen}
               onChange={(v) => set("exerciseMaxAttempts", v)}
             />
             <NumberField
               id="reward-tokens"
-              label="Reward (tokens)"
-              placeholder="None"
+              label={t("reward")}
+              placeholder={t("none")}
               value={draft.rewardTokens}
               disabled={frozen}
               onChange={(v) => set("rewardTokens", v)}
@@ -329,10 +327,10 @@ export const ModuleEditor = ({
               disabled={!dirty || update.isPending}
               onClick={() => setDraft(draftOf(module))}
             >
-              Discard
+              {t("discard")}
             </Button>
             <Button type="submit" disabled={!dirty || !!problem || update.isPending}>
-              {update.isPending ? "Saving…" : "Save module"}
+              {update.isPending ? t("saving") : t("save")}
             </Button>
           </div>
         )}
@@ -390,6 +388,8 @@ const ModuleItems = ({
   module: CourseTreeModule;
   frozen: boolean;
 }) => {
+  const t = useTranslations("courseBuilder.module.items");
+  const kindText = useKindText();
   const addLesson = useAddLesson(courseId);
   const removeLesson = useRemoveLesson(courseId);
   const reorderLessons = useReorderLessons(courseId);
@@ -417,7 +417,7 @@ const ModuleItems = ({
           `/learning/catalog/modules/${module.id}/lessons`,
           {
             kind,
-            title: asset.fileName.replace(/\.[a-z0-9]+$/i, "").slice(0, 200) || "Untitled",
+            title: asset.fileName.replace(/\.[a-z0-9]+$/i, "").slice(0, 200) || t("untitled"),
             body: "",
             position: lessons.length + i,
             mediaPlatform: "upload",
@@ -432,16 +432,11 @@ const ModuleItems = ({
         });
         added += 1;
       }
-      toast.success(
-        added === 1 ? "Item added from your library" : `${added} items added from your library`,
-      );
+      toast.success(t("addedFromLibrary", { count: added }));
       setLibraryOpen(false);
     } catch (error) {
-      toast.error(
-        `${added > 0 ? `Added ${added}, then stopped: ` : ""}${
-          error instanceof Error ? error.message : "Couldn't add from the library."
-        }`,
-      );
+      const reason = error instanceof Error ? error.message : t("libraryFailed");
+      toast.error(added > 0 ? t("addedThenStopped", { count: added, reason }) : reason);
     } finally {
       setImporting(false);
       const refresh = () =>
@@ -486,19 +481,18 @@ const ModuleItems = ({
     <section className="border-border bg-card rounded-lg border">
       <div className="border-border flex items-center justify-between gap-3 border-b px-5 py-4">
         <div>
-          <h3 className="text-foreground text-sm font-semibold">Items</h3>
-          <p className="text-foreground-muted text-xs">
-            Drag to reorder. Each item&apos;s form changes with its kind.
-          </p>
+          <h3 className="text-foreground text-sm font-semibold">{t("title")}</h3>
+          <p className="text-foreground-muted text-xs">{t("hint")}</p>
         </div>
       </div>
 
       {lessons.length === 0 ? (
-        <p className="text-foreground-muted px-5 py-6 text-center text-sm">No items yet.</p>
+        <p className="text-foreground-muted px-5 py-6 text-center text-sm">{t("empty")}</p>
       ) : (
         <SortableList ids={lessons.map((l) => l.id)} onReorder={reorder}>
           {lessons.map((lesson, i) => {
-            const { icon: Icon, label } = kindInfo(lesson.kind);
+            const { icon: Icon } = kindInfo(lesson.kind);
+            const { label } = kindText(lesson.kind);
             const expanded = open === lesson.id;
             return (
               <SortableItem key={lesson.id} id={lesson.id}>
@@ -509,7 +503,7 @@ const ModuleItems = ({
                         <button
                           type="button"
                           className="text-foreground-muted hover:text-foreground cursor-grab rounded-sm p-1 active:cursor-grabbing"
-                          aria-label={`Reorder ${lesson.title}`}
+                          aria-label={t("reorder", { title: lesson.title })}
                           {...handle}
                         >
                           <GripVertical className="size-4" />
@@ -532,8 +526,8 @@ const ModuleItems = ({
                         </span>
                         <span className="text-foreground-muted block text-xs">
                           {label} · {formatDuration(lesson.durationSeconds)}
-                          {!lesson.isRequired && " · optional"}
-                          {lesson.isPreview && " · preview"}
+                          {!lesson.isRequired && ` · ${t("optional")}`}
+                          {lesson.isPreview && ` · ${t("preview")}`}
                         </span>
                       </button>
                       {!frozen && (
@@ -542,7 +536,7 @@ const ModuleItems = ({
                           size="sm"
                           variant="ghost"
                           className="opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
-                          aria-label={`Delete ${lesson.title}`}
+                          aria-label={t("delete", { title: lesson.title })}
                           onClick={() => removeLesson.mutate({ lessonId: lesson.id })}
                         >
                           <Trash2 className="size-3.5" />
@@ -550,7 +544,7 @@ const ModuleItems = ({
                       )}
                       <button
                         type="button"
-                        aria-label={expanded ? "Collapse" : "Edit"}
+                        aria-label={expanded ? t("collapse") : t("edit")}
                         onClick={() => setOpen(expanded ? null : lesson.id)}
                         className="text-foreground-muted hover:text-foreground rounded-sm p-1"
                       >
@@ -574,40 +568,45 @@ const ModuleItems = ({
 
       {!frozen && (
         <form onSubmit={add} className="border-border space-y-3 border-t px-5 py-4">
-          <p className="text-foreground text-sm font-medium">Add an item</p>
+          <p className="text-foreground text-sm font-medium">{t("add")}</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
-            {LESSON_KINDS.map(({ kind, label, icon: Icon, hint }) => (
-              <button
-                key={kind}
-                type="button"
-                onClick={() => setNewKind(kind)}
-                aria-pressed={newKind === kind}
-                className={cn(
-                  "border-border hover:bg-muted/50 flex flex-col items-start gap-1 rounded-md border px-3 py-2 text-left transition-colors",
-                  newKind === kind && "border-primary bg-primary-soft",
-                )}
-              >
-                <Icon className="text-foreground-muted size-4" />
-                <span className="text-foreground text-sm font-medium">{label}</span>
-                <span className="text-foreground-muted text-[0.6875rem] leading-tight">{hint}</span>
-              </button>
-            ))}
+            {LESSON_KINDS.map(({ kind, icon: Icon }) => {
+              const { label, hint } = kindText(kind);
+              return (
+                <button
+                  key={kind}
+                  type="button"
+                  onClick={() => setNewKind(kind)}
+                  aria-pressed={newKind === kind}
+                  className={cn(
+                    "border-border hover:bg-muted/50 flex flex-col items-start gap-1 rounded-md border px-3 py-2 text-left transition-colors",
+                    newKind === kind && "border-primary bg-primary-soft",
+                  )}
+                >
+                  <Icon className="text-foreground-muted size-4" />
+                  <span className="text-foreground text-sm font-medium">{label}</span>
+                  <span className="text-foreground-muted text-[0.6875rem] leading-tight">
+                    {hint}
+                  </span>
+                </button>
+              );
+            })}
           </div>
           <div className="flex gap-2">
             <Input
               className="flex-1"
-              placeholder={`${kindInfo(newKind).label} title`}
+              placeholder={t("newTitle", { kind: kindText(newKind).label })}
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
-              aria-label="New item title"
+              aria-label={t("newTitleAria")}
             />
             <Button type="submit" disabled={!newTitle.trim() || addLesson.isPending}>
               <Plus className="size-4" />
-              Add {kindInfo(newKind).label.toLowerCase()}
+              {t("addButton")}
             </Button>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-foreground-muted text-xs">Already recorded it?</span>
+            <span className="text-foreground-muted text-xs">{t("recorded")}</span>
             <Button
               type="button"
               size="sm"
@@ -616,7 +615,7 @@ const ModuleItems = ({
               onClick={() => setLibraryOpen(true)}
             >
               <Library className="size-4" />
-              Add videos or audio from your library
+              {t("fromLibrary")}
             </Button>
           </div>
           <MediaLibraryPicker
@@ -624,8 +623,8 @@ const ModuleItems = ({
             onOpenChange={setLibraryOpen}
             filter="video-or-audio"
             multiple
-            title="Add from your library"
-            confirmLabel="Add"
+            title={t("libraryTitle")}
+            confirmLabel={t("libraryConfirm")}
             pending={importing}
             onPick={(assets) => void addFromLibrary(assets)}
           />

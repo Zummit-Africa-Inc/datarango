@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Plus, X } from "lucide-react";
 
 import {
@@ -38,6 +39,7 @@ const MAX_PREREQUISITES = 10;
  * blob are not something a facet or a future recommendation can read.
  */
 export const CourseOverviewEditor = ({ course }: { course: Course }) => {
+  const t = useTranslations("courseBuilder.overview");
   const save = useUpdateCourseOverview(course.id);
 
   const [overview, setOverview] = useState(course.overview ?? "");
@@ -94,31 +96,28 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
   return (
     <form onSubmit={submit} className="grid gap-x-8 gap-y-6 lg:grid-cols-2">
       <div className="lg:col-span-2">
-        <Label htmlFor="course-overview">Overview</Label>
-        <p className="text-muted-foreground mt-1 mb-3 text-xs">
-          What the course covers and who it&apos;s for. This is the long read on the course page;
-          the summary is the one line on a card.
-        </p>
+        <Label htmlFor="course-overview">{t("overview")}</Label>
+        <p className="text-muted-foreground mt-1 mb-3 text-xs">{t("overviewHint")}</p>
         <MarkdownEditor
           value={overview}
           onChange={setOverview}
-          ariaLabel="Overview"
+          ariaLabel={t("overview")}
           minHeight="14rem"
-          placeholder="Start with the problem the course solves, how it's structured, and what learners will build."
+          placeholder={t("overviewPlaceholder")}
         />
         <p
           className={`mt-1 text-xs ${tooLong ? "text-destructive" : "text-muted-foreground"}`}
           aria-live="polite"
         >
-          {overview.length.toLocaleString()} / {MAX_OVERVIEW.toLocaleString()} characters
+          {t("characters", { used: overview.length, max: MAX_OVERVIEW })}
         </p>
       </div>
 
       <BulletField
         id="learning-outcomes"
-        label="What you'll learn"
-        hint="One outcome per line. These render as a grid at the top of the course page, so lead with the verb — “Build a retrieval pipeline”, not “Retrieval”."
-        addLabel="Add outcome"
+        label={t("outcomes")}
+        hint={t("outcomesHint")}
+        addLabel={t("addOutcome")}
         max={MAX_OUTCOMES}
         entries={outcomes}
         onChange={setOutcomes}
@@ -126,45 +125,39 @@ export const CourseOverviewEditor = ({ course }: { course: Course }) => {
 
       <BulletField
         id="prerequisites"
-        label="Prerequisites"
-        hint="What someone should already know. Leave empty if the course assumes nothing."
-        addLabel="Add prerequisite"
+        label={t("prerequisites")}
+        hint={t("prerequisitesHint")}
+        addLabel={t("addPrerequisite")}
         max={MAX_PREREQUISITES}
         entries={prerequisites}
         onChange={setPrerequisites}
       />
 
       <div className="lg:col-span-2">
-        <Label htmlFor="target-audience">Who it&apos;s for</Label>
-        <p className="text-muted-foreground mt-1 text-xs">
-          One line naming the reader. Helps someone rule the course in or out quickly.
-        </p>
+        <Label htmlFor="target-audience">{t("audience")}</Label>
+        <p className="text-muted-foreground mt-1 text-xs">{t("audienceHint")}</p>
         <Input
           id="target-audience"
           value={audience}
           onChange={(e) => setAudience(e.target.value)}
           maxLength={280}
-          placeholder="Analysts moving into machine learning"
+          placeholder={t("audiencePlaceholder")}
           className="mt-3"
         />
       </div>
 
       <div>
-        <Label htmlFor="course-difficulty">Difficulty</Label>
-        <p className="text-muted-foreground mt-1 mb-3 text-xs">
-          Shown on the course page. Each finished lesson earns 2, 5 or 10 XP by difficulty.
-        </p>
+        <Label htmlFor="course-difficulty">{t("difficulty")}</Label>
+        <p className="text-muted-foreground mt-1 mb-3 text-xs">{t("difficultyHint")}</p>
         <DifficultySelect id="course-difficulty" value={difficulty} onChange={setDifficulty} />
       </div>
 
       <div className="flex items-center justify-end gap-3 lg:col-span-2">
         {overlong && (
-          <p className="text-destructive text-xs">
-            Each entry must be {MAX_ENTRY} characters or fewer.
-          </p>
+          <p className="text-destructive text-xs">{t("entryTooLong", { max: MAX_ENTRY })}</p>
         )}
         <Button type="submit" disabled={!dirty || tooLong || overlong || save.isPending}>
-          {save.isPending ? "Saving…" : "Save overview"}
+          {save.isPending ? t("saving") : t("save")}
         </Button>
       </div>
     </form>
@@ -196,53 +189,56 @@ export const BulletField = ({
   entries: string[];
   onChange: (next: string[]) => void;
   maxEntry?: number;
-}) => (
-  <div>
-    <div className="flex items-center justify-between gap-4">
-      <Label htmlFor={`${id}-0`}>{label}</Label>
-      <span className="text-muted-foreground text-xs">
-        {entries.filter((e) => e.trim()).length} / {max}
-      </span>
+}) => {
+  const t = useTranslations("courseBuilder.overview");
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-4">
+        <Label htmlFor={`${id}-0`}>{label}</Label>
+        <span className="text-muted-foreground text-xs">
+          {entries.filter((e) => e.trim()).length} / {max}
+        </span>
+      </div>
+      <p className="text-muted-foreground mt-1 text-xs">{hint}</p>
+
+      <ul className="mt-3 space-y-2">
+        {entries.map((entry, index) => (
+          // Index as key is correct here and only here: the rows have no identity
+          // of their own, and a value-based key would remount the input on every
+          // keystroke and lose the caret.
+          <li key={index} className="flex items-center gap-2">
+            <Input
+              id={`${id}-${index}`}
+              value={entry}
+              maxLength={maxEntry}
+              onChange={(e) => onChange(entries.map((v, i) => (i === index ? e.target.value : v)))}
+              aria-label={t("entry", { label, number: index + 1 })}
+            />
+            <Button
+              type="button"
+              size="icon-sm"
+              variant="ghost"
+              aria-label={t("removeEntry", { label, number: index + 1 })}
+              onClick={() => onChange(entries.filter((_, i) => i !== index))}
+            >
+              <X className="size-3.5" />
+            </Button>
+          </li>
+        ))}
+      </ul>
+
+      {entries.length < max && (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          className="mt-2"
+          onClick={() => onChange([...entries, ""])}
+        >
+          <Plus className="size-3.5" />
+          {addLabel}
+        </Button>
+      )}
     </div>
-    <p className="text-muted-foreground mt-1 text-xs">{hint}</p>
-
-    <ul className="mt-3 space-y-2">
-      {entries.map((entry, index) => (
-        // Index as key is correct here and only here: the rows have no identity
-        // of their own, and a value-based key would remount the input on every
-        // keystroke and lose the caret.
-        <li key={index} className="flex items-center gap-2">
-          <Input
-            id={`${id}-${index}`}
-            value={entry}
-            maxLength={maxEntry}
-            onChange={(e) => onChange(entries.map((v, i) => (i === index ? e.target.value : v)))}
-            aria-label={`${label} ${index + 1}`}
-          />
-          <Button
-            type="button"
-            size="icon-sm"
-            variant="ghost"
-            aria-label={`Remove ${label} ${index + 1}`}
-            onClick={() => onChange(entries.filter((_, i) => i !== index))}
-          >
-            <X className="size-3.5" />
-          </Button>
-        </li>
-      ))}
-    </ul>
-
-    {entries.length < max && (
-      <Button
-        type="button"
-        size="sm"
-        variant="outline"
-        className="mt-2"
-        onClick={() => onChange([...entries, ""])}
-      >
-        <Plus className="size-3.5" />
-        {addLabel}
-      </Button>
-    )}
-  </div>
-);
+  );
+};

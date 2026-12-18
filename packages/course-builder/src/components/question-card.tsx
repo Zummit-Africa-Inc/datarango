@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Check, GripVertical, Pencil, Trash2 } from "lucide-react";
 
 import { Badge, Button } from "@datarango/ui";
@@ -8,7 +9,6 @@ import { Badge, Button } from "@datarango/ui";
 import { QuestionForm, cleanDraft, draftFromQuestion, type QuestionDraft } from "./question-form";
 import type { DragHandleProps } from "./sortable";
 import {
-  QUESTION_KIND_LABELS,
   isChoiceKind,
   useRemoveQuestion,
   useUpdateQuestion,
@@ -29,6 +29,8 @@ export const QuestionCard = ({
   /** Published quizzes are immutable — the backend refuses edits either way. */
   frozen: boolean;
 }) => {
+  const t = useTranslations("courseBuilder.question.card");
+  const tk = useTranslations("courseBuilder.questionKinds");
   const update = useUpdateQuestion(quizId);
   const remove = useRemoveQuestion(quizId);
 
@@ -68,7 +70,7 @@ export const QuestionCard = ({
           onChange={setDraft}
           onSubmit={save}
           onCancel={() => setEditing(false)}
-          submitLabel="Save question"
+          submitLabel={t("save")}
           pending={update.isPending}
         />
       </div>
@@ -81,7 +83,7 @@ export const QuestionCard = ({
         <button
           type="button"
           className="text-muted-foreground hover:text-ink cursor-grab rounded-xs p-1 active:cursor-grabbing"
-          aria-label={`Reorder question ${index + 1}`}
+          aria-label={t("reorder", { number: index + 1 })}
           {...handle}
         >
           <GripVertical className="size-4" />
@@ -92,25 +94,25 @@ export const QuestionCard = ({
         </span>
 
         <p className="text-ink min-w-0 flex-1 truncate text-sm font-medium">
-          {question.prompt || <span className="text-muted-foreground italic">No prompt</span>}
+          {question.prompt || <span className="text-muted-foreground italic">{t("noPrompt")}</span>}
         </p>
 
-        <Badge variant="ghost">{QUESTION_KIND_LABELS[question.kind]}</Badge>
-        {question.requiresManualGrading && <Badge variant="outline">You mark this</Badge>}
+        <Badge variant="ghost">{tk(question.kind)}</Badge>
+        {question.requiresManualGrading && <Badge variant="outline">{t("youMark")}</Badge>}
         <span className="text-muted-foreground text-xs tabular-nums">
           {question.points} pt{question.points === 1 ? "" : "s"}
         </span>
 
         {!frozen && (
           <>
-            <Button size="sm" variant="ghost" onClick={startEditing} aria-label="Edit question">
+            <Button size="sm" variant="ghost" onClick={startEditing} aria-label={t("edit")}>
               <Pencil className="size-3.5" />
             </Button>
             <Button
               size="sm"
               variant="ghost"
               onClick={() => remove.mutate({ questionId: question.id })}
-              aria-label="Delete question"
+              aria-label={t("delete")}
             >
               <Trash2 className="size-3.5" />
             </Button>
@@ -120,9 +122,7 @@ export const QuestionCard = ({
 
       <div className="border-hairline border-t px-3 py-2 pl-12">
         {question.requiresManualGrading ? (
-          <p className="text-muted-foreground text-xs">
-            No answer key — every submission waits in your grading queue.
-          </p>
+          <p className="text-muted-foreground text-xs">{t("noKey")}</p>
         ) : isChoiceKind(question.kind) ? (
           <ul className="space-y-1">
             {question.options.map((option) => {
@@ -144,7 +144,10 @@ export const QuestionCard = ({
           </ul>
         ) : (
           <p className="text-muted-foreground text-xs">
-            Matches <code className="text-ink font-mono">{question.correct[0]}</code>
+            {t.rich("matches", {
+              pattern: question.correct[0] ?? "",
+              code: (chunks) => <code className="text-ink font-mono">{chunks}</code>,
+            })}
           </p>
         )}
       </div>

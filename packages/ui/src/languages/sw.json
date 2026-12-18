@@ -4194,5 +4194,787 @@
       "hint": "JPEG, PNG, WebP, AVIF au GIF, hadi MB 10. Yeyote anayeona ukurasa huu anaweza kuona picha.",
       "pickTitle": "Chagua picha"
     }
+  },
+  "courseBuilder": {
+    "toasts": {
+      "quizCreated": "Jaribio limeundwa",
+      "quizPublished": "Jaribio limechapishwa",
+      "quizDeleted": "Jaribio limefutwa",
+      "questionAdded": "Swali limeongezwa",
+      "questionRemoved": "Swali limeondolewa",
+      "proctoringSaved": "Usimamizi umehifadhiwa",
+      "courseCreated": "Kozi imeundwa",
+      "publishedToOrg": "Imechapishwa kwa shirika lako",
+      "courseUpdated": "Kozi imesasishwa",
+      "overviewSaved": "Muhtasari umehifadhiwa",
+      "submittedForReview": "Imewasilishwa kwa ukaguzi",
+      "withdrawn": "Imeondolewa — imerudi kuwa rasimu",
+      "unpublished": "Uchapishaji umeondolewa. Kozi ni rasimu tena.",
+      "courseDeleted": "Kozi imefutwa",
+      "moduleAdded": "Moduli imeongezwa",
+      "moduleRemoved": "Moduli imeondolewa",
+      "lessonAdded": "Somo limeongezwa",
+      "lessonRemoved": "Somo limeondolewa",
+      "profileSaved": "Wasifu wa umma umehifadhiwa",
+      "following": "Unafuatilia",
+      "followerRemoved": "Mfuatiliaji ameondolewa",
+      "moderationSaved": "Mipangilio ya udhibiti imehifadhiwa",
+      "learnerBlocked": "Mwanafunzi amezuiwa",
+      "learnerUnblocked": "Mwanafunzi ameruhusiwa tena",
+      "economySaved": "Mipangilio ya tokeni imehifadhiwa",
+      "rewardSaved": "Zawadi imehifadhiwa.",
+      "rewardRemoved": "Zawadi imeondolewa. Tokeni zilizokwisha kupatikana hazijaguswa.",
+      "priceSaved": "Bei imehifadhiwa."
+    },
+    "lesson": {
+      "title": "Kichwa",
+      "kind": "Aina",
+      "kindChangeWarning": "Ukibadilisha aina, ukihifadhi kinafutwa kile ambacho aina ya zamani pekee ilitumia.",
+      "article": "Makala",
+      "notebook": {
+        "title": "Notebook",
+        "hint": "Wanafunzi hufungua nakala ya kiolezo kwenye eneo la notebook na kuifanyia kazi hapo.",
+        "templateId": "Kitambulisho cha kiolezo"
+      },
+      "slides": {
+        "title": "Slaidi",
+        "hint": "Wanafunzi hupitia slaidi ndani ya somo. Viungo vya Google Slides, Canva na PDF vinafanya kazi.",
+        "deckLink": "Kiungo cha slaidi",
+        "count": "Idadi ya slaidi"
+      },
+      "external": {
+        "title": "Ukurasa wa nje",
+        "hint": "Hufunguka kwenye kichupo kipya. Wanafunzi huuweka alama kuwa umekamilika wenyewe wanaporudi.",
+        "link": "Kiungo",
+        "open": "Fungua kiungo"
+      },
+      "notes": {
+        "instructions": "Maelekezo",
+        "title": "Maelezo kwa wanafunzi",
+        "hint": "Si lazima. Huonyeshwa pamoja na kipengele.",
+        "placeholder": "Ongeza maelezo…",
+        "aria": "Maelezo"
+      },
+      "attachments": {
+        "title": "Viambatisho",
+        "hint": "Nyaraka, seti za data au viungo vinavyoambatana na kipengele hiki."
+      },
+      "required": {
+        "label": "Lazima",
+        "hint": "Kinahesabiwa katika kukamilisha moduli."
+      },
+      "preview": {
+        "label": "Onyesho la bure",
+        "hint": "Mtu yeyote anaweza kukifungua kutoka ukurasa wa kozi."
+      },
+      "duration": "Takriban {duration}",
+      "durationHint": "(hukokotolewa ukihifadhi)",
+      "discard": "Tupa mabadiliko",
+      "saving": "Inahifadhi…",
+      "save": "Hifadhi kipengele",
+      "problems": {
+        "title": "Kipe kipengele kichwa.",
+        "deckUrl": "Kiungo cha slaidi lazima kianze na https://",
+        "externalUrl": "Kiungo lazima kianze na https://",
+        "templateId": "Hicho si kitambulisho cha kiolezo.",
+        "passMark": "Alama ya kufaulu ni kati ya 1 na 100%.",
+        "notUrl": "Tumia anwani kamili ya wavuti, inayoanza na https://",
+        "wrongHost": "Hicho si kiungo cha {platform}."
+      },
+      "kinds": {
+        "text": {
+          "label": "Makala",
+          "hint": "Maandishi yaliyopangiliwa"
+        },
+        "video": {
+          "label": "Video",
+          "hint": "Pakia au unganisha"
+        },
+        "audio": {
+          "label": "Sauti",
+          "hint": "Pakia au unganisha"
+        },
+        "quiz": {
+          "label": "Jaribio",
+          "hint": "Chagua au pakia"
+        },
+        "notebook": {
+          "label": "Notebook",
+          "hint": "Msimbo wa vitendo"
+        },
+        "slides": {
+          "label": "Slaidi",
+          "hint": "Slaidi za kupitia"
+        },
+        "external": {
+          "label": "Nje",
+          "hint": "Ukurasa mahali pengine"
+        }
+      },
+      "platforms": {
+        "upload": {
+          "label": "Pakia kwenye Datarango"
+        },
+        "youtube": {
+          "label": "YouTube"
+        },
+        "vimeo": {
+          "label": "Vimeo"
+        },
+        "loom": {
+          "label": "Loom"
+        },
+        "wistia": {
+          "label": "Wistia"
+        },
+        "direct": {
+          "label": "Kiungo cha moja kwa moja cha faili"
+        },
+        "soundcloud": {
+          "label": "SoundCloud"
+        },
+        "spotify": {
+          "label": "Spotify"
+        },
+        "apple_podcasts": {
+          "label": "Apple Podcasts"
+        },
+        "video": {
+          "upload": "Huchezwa na kicheza chetu, kwa ubora unaojirekebisha na takwimu za utazamaji.",
+          "youtube": "Kicheza cha YouTube kilichopachikwa (faragha iliyoimarishwa). Video zisizoorodheshwa zinafanya kazi; za faragha hazifanyi.",
+          "vimeo": "Kicheza cha Vimeo kilichopachikwa. Ruhusu upachikaji kwenye datarango katika mipangilio ya faragha ya video.",
+          "loom": "Kicheza cha Loom kilichopachikwa.",
+          "wistia": "Kicheza cha Wistia kilichopachikwa.",
+          "direct": "Huchezwa kwenye kicheza cha kivinjari. Tumia kiungo cha faili ya .mp4 au .webm."
+        },
+        "audio": {
+          "upload": "Huchezwa na kicheza chetu katika hali ya sauti pekee.",
+          "soundcloud": "Kicheza cha SoundCloud kilichopachikwa.",
+          "spotify": "Kicheza cha Spotify kilichopachikwa. Wanafunzi wasio na Spotify husikia kipande tu cha muziki; podikasti huchezwa zote.",
+          "apple_podcasts": "Kicheza cha Apple Podcasts kilichopachikwa.",
+          "direct": "Huchezwa kwenye kicheza sauti cha kivinjari. Tumia kiungo cha faili ya .mp3, .m4a au .ogg."
+        }
+      },
+      "media": {
+        "video": "Video",
+        "audio": "Sauti",
+        "hint": "Mahali ilipohifadhiwa huamua jinsi wanafunzi wanavyoiona.",
+        "link": "Kiungo cha {platform}",
+        "preview": "Onyesho",
+        "length": "Urefu:",
+        "measuring": "inapima…",
+        "measureAgain": "Pima tena",
+        "unmeasurable": "{platform} haituambii urefu. Uweke ili muda wa kozi uwe sahihi.",
+        "transcript": "Nakala ya maneno",
+        "transcriptPlaceholder": "Bandika nakala ya maneno. Wanafunzi wanaweza kusoma pamoja, na somo linaweza kutafutwa.",
+        "minutes": "Dakika"
+      },
+      "upload": {
+        "linking": "Inaunganisha kutoka maktaba yako…",
+        "audioReady": "Sauti iko tayari",
+        "videoReady": "Video iko tayari",
+        "processing": "Inachakatwa, itakuwa tayari baada ya dakika chache",
+        "nothing": "Bado hakuna kilichopakiwa",
+        "fromLibrary": "Kutoka maktaba",
+        "replace": "Badilisha faili",
+        "choose": "Chagua faili",
+        "audioLimits": "MP3, M4A, AAC au OGG hadi MB 500; WAV hadi GB 1.",
+        "videoLimits": "MP4, MOV, WebM au MKV, hadi {size}.",
+        "saveAfter": "Hifadhi kipengele baada ya kuchagua ili urefu wake urekodiwe.",
+        "pickAudio": "Chagua sauti",
+        "pickVideo": "Chagua video"
+      },
+      "quiz": {
+        "title": "Jaribio",
+        "hint": "Chagua mojawapo ya majaribio yako yaliyochapishwa, au unda moja kutoka kwa lahajedwali.",
+        "choose": "Chagua jaribio",
+        "none": "Bado hakuna majaribio yaliyochapishwa",
+        "imported": "Jaribio lililoingizwa",
+        "questions": "{count, plural, one {swali #} other {maswali #}}",
+        "passMark": "Alama ya kufaulu (%)"
+      }
+    },
+    "module": {
+      "problems": {
+        "title": "Ipe moduli kichwa.",
+        "unlock": "Fungua baada ya siku 0 hadi 365.",
+        "passMark": "Alama ya kufaulu zoezi ni kati ya 0 na 100%.",
+        "attempts": "Nafasi za kujaribu ni 0 (bila kikomo) hadi 100.",
+        "reward": "Zawadi ni tokeni 0 hadi 10,000."
+      },
+      "number": "Moduli {number}",
+      "itemCount": "{count, plural, one {kipengele #} other {vipengele #}}",
+      "requiresCount": "Inahitaji {count}",
+      "delete": "Futa moduli",
+      "title": "Kichwa",
+      "summary": "Muhtasari",
+      "summaryPlaceholder": "Mstari mmoja kuhusu kile moduli hii inachoshughulikia",
+      "description": "Maelezo",
+      "descriptionPlaceholder": "Tambulisha moduli…",
+      "descriptionAria": "Maelezo ya moduli",
+      "objectives": "Malengo",
+      "objectivesHint": "Kile mwanafunzi anachoweza kufanya baada ya moduli hii. Anza na kitenzi.",
+      "addObjective": "Ongeza lengo",
+      "access": "Ufikiaji na ukamilishaji",
+      "requires": "Inahitaji",
+      "firstModule": "Moduli ya kwanza haiwezi kuhitaji nyingine. Moduli za baadaye zinaweza kuhitaji hii.",
+      "requiresHint": "Wanafunzi lazima wamalize moduli zilizowekewa alama kabla hii haijafunguka.",
+      "unlockAfter": "Fungua baada ya (siku tangu kujiandikisha)",
+      "unlockNow": "Fungua mara moja",
+      "preview": "Onyesho la bure",
+      "previewHint": "Mtu yeyote anaweza kufungua moduli hii kutoka ukurasa wa kozi.",
+      "requireAll": "Maliza kila kipengele cha lazima",
+      "requireAllHint": "Imezimwa: kufaulu zoezi pekee kunakamilisha moduli.",
+      "exerciseAndReward": "Zoezi na zawadi",
+      "exercise": "Zoezi la mwisho wa moduli",
+      "exerciseSet": "Zoezi limewekwa",
+      "noExercise": "Hakuna zoezi",
+      "passMark": "Alama ya kufaulu (%)",
+      "quizDefault": "Ya jaribio",
+      "attempts": "Nafasi za kujaribu",
+      "unlimited": "Bila kikomo",
+      "reward": "Zawadi (tokeni)",
+      "none": "Hakuna",
+      "discard": "Tupa mabadiliko",
+      "saving": "Inahifadhi…",
+      "save": "Hifadhi moduli",
+      "items": {
+        "untitled": "Bila kichwa",
+        "addedFromLibrary": "{count, plural, one {Kipengele kimeongezwa kutoka maktaba yako} other {Vipengele # vimeongezwa kutoka maktaba yako}}",
+        "libraryFailed": "Imeshindwa kuongeza kutoka maktaba.",
+        "addedThenStopped": "Imeongeza {count}, kisha ikasimama: {reason}",
+        "title": "Vipengele",
+        "hint": "Buruta ili kupanga upya. Fomu ya kila kipengele hubadilika kulingana na aina yake.",
+        "empty": "Bado hakuna vipengele.",
+        "reorder": "Hamisha {title}",
+        "optional": "si lazima",
+        "preview": "onyesho",
+        "delete": "Futa {title}",
+        "collapse": "Kunja",
+        "edit": "Hariri",
+        "add": "Ongeza kipengele",
+        "newTitle": "Kichwa ({kind})",
+        "newTitleAria": "Kichwa cha kipengele kipya",
+        "addButton": "Ongeza kipengele",
+        "recorded": "Umeshairekodi?",
+        "fromLibrary": "Ongeza video au sauti kutoka maktaba yako",
+        "libraryTitle": "Ongeza kutoka maktaba yako",
+        "libraryConfirm": "Ongeza"
+      }
+    },
+    "status": {
+      "draft": "Rasimu",
+      "review": "Inakaguliwa",
+      "published": "Imechapishwa",
+      "archived": "Imehifadhiwa kumbukumbu"
+    },
+    "questionKinds": {
+      "mcq": "Chaguo moja",
+      "multiSelect": "Chaguo nyingi",
+      "shortAnswer": "Jibu fupi",
+      "codeSnippet": "Kipande cha msimbo",
+      "notebook": "Zoezi la notebook"
+    },
+    "builder": {
+      "steps": {
+        "overview": "Muhtasari",
+        "curriculum": "Mtaala",
+        "pricing": "Bei na ufikiaji",
+        "media": "Media",
+        "review": "Kagua na uwasilishe"
+      },
+      "notFound": "Kozi haikupatikana",
+      "notFoundHint": "Huenda imefutwa.",
+      "backToCourses": "Rudi kwenye kozi",
+      "stepOf": "Hatua {step} kati ya {total}",
+      "back": "Rudi",
+      "stepsAria": "Hatua za kihariri cha kozi",
+      "frozenTitle": "Imechapishwa, kwa hiyo muundo umefungwa",
+      "frozenBody": "Moduli, vipengele na kichwa cha kozi iliyochapishwa haviwezi kubadilika. Ili kuvibadilisha, ondoa uchapishaji kwanza: hilo linawezekana pale ambapo hakuna aliye katikati ya kozi. Maelezo na bei bado vinaharirika.",
+      "overview": {
+        "title": "Kichwa",
+        "titleAria": "Kichwa cha kozi",
+        "summary": "Muhtasari wa mstari mmoja",
+        "summaryEmpty": "Ongeza muhtasari wa mstari mmoja",
+        "cover": "Picha ya jalada",
+        "updateCover": "Badilisha jalada",
+        "uploadCover": "Pakia jalada",
+        "generatedCover": "Jalada lililotengenezwa linatumika. Pakia lako katika hatua ya Media.",
+        "cardPreview": "Onyesho la kadi"
+      },
+      "curriculum": {
+        "missingExercise": "Kila moduli inahitaji zoezi la mwisho wa moduli kabla ya kuwasilisha. Linakosekana kwenye <strong>{modules}</strong>.",
+        "empty": "Bado hakuna moduli",
+        "emptyHint": "Ongeza moduli yako ya kwanza upande wa kulia ili kuanza kupanga kozi.",
+        "modules": "Moduli",
+        "reorder": "Hamisha {title}",
+        "itemCount": "{count, plural, one {kipengele #} other {vipengele #}}",
+        "newModule": "Kichwa cha moduli mpya",
+        "addModule": "Ongeza moduli",
+        "reorderHint": "Buruta ili kupanga upya. Moduli inaweza kuhitaji moduli zilizo juu yake tu."
+      },
+      "pricing": {
+        "title": "Bei na ufikiaji",
+        "hint": "Bure, au bei moja ambayo wanafunzi na mashirika hulipa kwa pesa au tokeni. Bei mpya inatumika kwa mnunuzi anayefuata tu."
+      },
+      "card": {
+        "noSummary": "Bado hakuna muhtasari.",
+        "view": "Tazama kozi"
+      },
+      "media": {
+        "title": "Media",
+        "hint": "Picha moja hutumika kama jalada la 3:1 na picha ndogo ya kadi ya 4:3, iliyokatwa ili itoshee. Bila picha, jalada lililotengenezwa hutumika.",
+        "card": "Kadi",
+        "header": "Kichwa cha ukurasa wa kozi"
+      },
+      "review": {
+        "yourOrg": "shirika lako",
+        "checks": {
+          "summary": "Kichwa na muhtasari wa mstari mmoja",
+          "outcomes": "Kile wanafunzi watakachopata",
+          "module": "Angalau moduli moja",
+          "lessons": "Kila moduli ina masomo",
+          "exercises": "Kila moduli inaisha na zoezi",
+          "cover": "Picha yako mwenyewe ya jalada"
+        },
+        "checkAndPublish": "Kagua na uchapishe",
+        "reviewAndSubmit": "Kagua na uwasilishe",
+        "hintOrgOnly": "Kozi hii ni ya wanachama wa {org} pekee. Kuichapisha kunaifanya ipatikane kwao mara moja, bila ukaguzi wa Datarango, na kisha inaweza kugawiwa kutoka kwenye console.",
+        "hintOrgPublic": "Mtu yeyote anaweza kupata kozi ya umma, kwa hiyo mkaguzi wa Datarango huiidhinisha kwanza. Wanachama wa {org} huipata ikishaidhinishwa.",
+        "hintPublic": "Idhini ya mkaguzi ndiyo inayochapisha kozi. Utaarifiwa kwa vyovyote vile, na kukataliwa huja na sababu.",
+        "who": "Nani anaweza kuisoma",
+        "membersOnly": "Wanachama wa {org} pekee",
+        "membersOnlyHint": "Inachapishwa mara moja, bila ukaguzi.",
+        "everyone": "Kila mtu",
+        "everyoneHint": "Huorodheshwa hadharani baada ya ukaguzi wa Datarango.",
+        "pending": "Inapatikana kwa {org}, na inasubiri ukaguzi kabla ya kuorodheshwa hadharani.",
+        "required": "Lazima",
+        "recommended": "Inapendekezwa",
+        "fix": "Rekebisha",
+        "inReview": "Iko kwa timu ya ukaguzi. Unaweza kuendelea kuhariri; ukaguzi hufanyika tena mkaguzi anapoamua.",
+        "withdrawing": "Inaondoa…",
+        "withdraw": "Rudisha kuwa rasimu",
+        "publishing": "Inachapisha…",
+        "publishTo": "Chapisha kwa {org}",
+        "submitting": "Inawasilisha…",
+        "submit": "Wasilisha kwa ukaguzi",
+        "fixed": "{status, select, draft {Kozi hii ni rasimu.} review {Kozi hii inakaguliwa.} published {Kozi hii imechapishwa.} other {Kozi hii imehifadhiwa kumbukumbu.}} Ili kubadilisha muundo wake, ondoa uchapishaji kwanza."
+      }
+    },
+    "question": {
+      "type": "Aina",
+      "points": "Pointi",
+      "prompt": "Swali",
+      "promptNotebook": "Eleza kazi. Markdown inafanya kazi: `code`, orodha, majedwali.",
+      "promptPlaceholder": "Unauliza nini?",
+      "options": "Chaguo",
+      "tickOne": "weka alama kwenye jibu moja sahihi",
+      "tickEvery": "weka alama kwenye kila jibu sahihi — mwanafunzi lazima achague seti hii hasa",
+      "optionCorrect": "Chaguo {number} ni sahihi",
+      "option": "Chaguo {number}",
+      "optionText": "Maandishi ya chaguo {number}",
+      "removeOption": "Ondoa chaguo {number}",
+      "addOption": "Ongeza chaguo",
+      "manual": "Nitasahihisha hili mwenyewe",
+      "manualHint": "Kwa majibu ambayo muundo hauwezi kuhukumu — maelezo, muundo, hoja. Majibu husubiri kwenye foleni yako ya kusahihisha, na mwanafunzi haambiwi kama amefaulu hadi utakapolisahihisha.",
+      "pattern": "Muundo wa jibu",
+      "patternHint": "Usemi wa kawaida (regex). Ulinganishaji hupuuza herufi kubwa/ndogo na huondoa nafasi pembeni, kwa hiyo <code>^pandas$</code> hukubali <code> PANDAS </code>. Uweke nanga kwa <code>^</code> na <code>$</code> isipokuwa unataka kulinganisha sehemu ya maandishi.",
+      "saving": "Inahifadhi…",
+      "cancel": "Ghairi",
+      "problems": {
+        "prompt": "Lipe swali maandishi.",
+        "tests": "Andika majaribio ya msimbo, au sahihisha hili mwenyewe.",
+        "testFunction": "Majaribio ya msimbo yanahitaji angalau kitendakazi kimoja cha test_*.",
+        "manualChoice": "Swali la chaguo husahihishwa kwa chaguo zake — zima usahihishaji wa mkono.",
+        "twoOptions": "Swali la chaguo linahitaji angalau chaguo mbili.",
+        "markCorrect": "Weka alama chaguo lipi ni sahihi.",
+        "oneCorrect": "Chaguo moja lina chaguo moja tu sahihi.",
+        "removedCorrect": "Chaguo sahihi limeondolewa — weka alama ya jibu tena.",
+        "pattern": "Weka muundo wa jibu."
+      },
+      "notebook": {
+        "starter": "Msimbo wa kuanzia",
+        "starterHint": "kile kihariri cha mwanafunzi hufungua nacho — kamwe si jibu",
+        "tests": "Majaribio ya msimbo yaliyofichwa",
+        "testsHint": "wanafunzi huona jina na matokeo ya kila jaribio, kamwe si msimbo huu",
+        "split": "Pointi hugawanywa kati ya majaribio: kufaulu 2 kati ya 3 kunapata theluthi mbili, zikishushwa chini.",
+        "review": "Nitakagua msimbo pia",
+        "reviewHint": "Kukiwa na majaribio, yanaweka alama kwanza kisha jibu husubiri kwenye foleni yako ya kusahihisha pamoja na ripoti ya majaribio, ambapo unaweka alama ya mwisho. Bila majaribio, unasahihisha peke yako."
+      },
+      "card": {
+        "save": "Hifadhi swali",
+        "reorder": "Hamisha swali {number}",
+        "noPrompt": "Hakuna swali",
+        "youMark": "Unasahihisha wewe",
+        "edit": "Hariri swali",
+        "delete": "Futa swali",
+        "noKey": "Hakuna majibu sahihi — kila jibu husubiri kwenye foleni yako ya kusahihisha.",
+        "matches": "Inalingana na <code>{pattern}</code>"
+      }
+    },
+    "quiz": {
+      "title": "Jaribio",
+      "loading": "Inapakia…",
+      "notFound": "Jaribio halikupatikana",
+      "notFoundHint": "Huenda limefutwa.",
+      "back": "Rudi kwenye majaribio",
+      "noDescription": "Bado hakuna maelezo.",
+      "published": "Imechapishwa",
+      "draft": "Rasimu",
+      "publishing": "Inachapisha…",
+      "publish": "Chapisha",
+      "all": "Majaribio yote",
+      "frozenTitle": "Jaribio hili limechapishwa na limefungwa",
+      "frozenGraded": "{count, plural, one {Nafasi # ya kujaribu imesahihishwa} other {Nafasi # za kujaribu zimesahihishwa}} kwa maswali haya na pointi zake — kuyahariri kungebadilisha maana ya alama hizo. Unda jaribio jipya badala yake.",
+      "frozenBody": "Kuhariri maswali kungebadilisha maana ya alama yoyote iliyorekodiwa. Unda jaribio jipya badala yake.",
+      "reward": "Zawadi ya kufaulu",
+      "notReady": "Bado haliko tayari kuchapishwa",
+      "notReadyBody": "Jaribio linahitaji angalau swali moja — tupu lingemfaulisha kila mwanafunzi kwa pointi 0 kati ya 0.",
+      "questions": "Maswali",
+      "questionsSummary": "{count} · {points, plural, one {pointi #} other {pointi #}} zinazopatikana · kufaulu ni {pass}%",
+      "noQuestions": "Bado hakuna maswali.",
+      "addQuestion": "Ongeza swali",
+      "rules": {
+        "passMark": "Alama ya kufaulu %",
+        "attempts": "Nafasi za kujaribu",
+        "timeLimit": "Kikomo cha muda",
+        "difficulty": "Ugumu",
+        "saving": "Inahifadhi…",
+        "save": "Hifadhi masharti",
+        "hint": "0 nafasi = bila kikomo · tupu = bila kikomo cha muda"
+      }
+    },
+    "createCourse": {
+      "new": "Kozi mpya",
+      "title": "Unda kozi",
+      "description": "Unaweza kuibadilisha jina baadaye. Slug lazima iwe ya kipekee kati ya kozi zako.",
+      "owner": "Ni ya nani",
+      "everyone": "Kila mtu kwenye Datarango (hukaguliwa)",
+      "membersOnly": "Wanachama wa {org} pekee",
+      "orgHint": "Inachapishwa moja kwa moja kwa wanachama wa {org}, bila ukaguzi. Haionekani kamwe kwenye katalogi ya umma na ni bure kwao.",
+      "everyoneHint": "Hukaguliwa na Datarango kabla ya kuchapishwa kwenye katalogi.",
+      "courseTitle": "Kichwa",
+      "titlePlaceholder": "Utangulizi wa Ujifunzaji wa Mashine",
+      "slug": "Slug",
+      "summary": "Muhtasari",
+      "summaryPlaceholder": "Kile mwanafunzi anachoondoka nacho.",
+      "difficulty": "Ugumu",
+      "difficultyHint": "Huonyeshwa kwa wanafunzi. Kila somo lililokamilika hupata XP 2, 5 au 10 kulingana na ugumu.",
+      "cover": "URL ya picha ya jalada",
+      "coverHint": "Si lazima — kiungo kamili cha http(s) cha picha ya jalada. Unaweza kukibadilisha baadaye.",
+      "cancel": "Ghairi",
+      "creating": "Inaunda…",
+      "create": "Unda kozi"
+    },
+    "overview": {
+      "overview": "Muhtasari",
+      "overviewHint": "Kozi inashughulikia nini na ni ya nani. Haya ni maandishi marefu kwenye ukurasa wa kozi; muhtasari ni mstari mmoja kwenye kadi.",
+      "overviewPlaceholder": "Anza na tatizo ambalo kozi inatatua, jinsi ilivyopangwa, na kile wanafunzi watakachojenga.",
+      "characters": "{used, number} / {max, number} herufi",
+      "outcomes": "Utakachojifunza",
+      "outcomesHint": "Tokeo moja kwa kila mstari. Huonyeshwa kama gridi juu ya ukurasa wa kozi, kwa hiyo anza na kitenzi — “Jenga mfumo wa kutafuta data”, si “Utafutaji”.",
+      "addOutcome": "Ongeza tokeo",
+      "prerequisites": "Mahitaji ya awali",
+      "prerequisitesHint": "Kile mtu anachopaswa kujua tayari. Acha tupu kama kozi haidhanii chochote.",
+      "addPrerequisite": "Ongeza hitaji",
+      "audience": "Ni ya nani",
+      "audienceHint": "Mstari mmoja unaotaja msomaji. Husaidia mtu kuamua haraka kama kozi inamfaa.",
+      "audiencePlaceholder": "Wachambuzi wanaohamia ujifunzaji wa mashine",
+      "difficulty": "Ugumu",
+      "difficultyHint": "Huonyeshwa kwenye ukurasa wa kozi. Kila somo lililokamilika hupata XP 2, 5 au 10 kulingana na ugumu.",
+      "entryTooLong": "Kila kipengee lazima kiwe na herufi {max} au chache.",
+      "saving": "Inahifadhi…",
+      "save": "Hifadhi muhtasari",
+      "entry": "{label} {number}",
+      "removeEntry": "Ondoa {label} {number}"
+    },
+    "createQuiz": {
+      "new": "Jaribio jipya",
+      "title": "Unda jaribio",
+      "description": "Mipangilio inaweza kuhaririwa hadi uchapishe. Kuchapisha hufanya jaribio lionekane kwa wanafunzi na hulifunga.",
+      "quizTitle": "Kichwa",
+      "titlePlaceholder": "Ukaguzi wa misingi ya pandas",
+      "quizDescription": "Maelezo",
+      "descriptionPlaceholder": "Kile jaribio hili linachokagua.",
+      "difficulty": "Ugumu",
+      "passMark": "Alama ya kufaulu %",
+      "attempts": "Nafasi za kujaribu",
+      "attemptsHint": "0 = bila kikomo",
+      "timeLimit": "Kikomo cha muda",
+      "timeLimitHint": "dakika, tupu = bila kikomo",
+      "cancel": "Ghairi",
+      "creating": "Inaunda…",
+      "create": "Unda jaribio"
+    },
+    "exercise": {
+      "change": "Badilisha zoezi la {module}",
+      "set": "Weka zoezi la {module}",
+      "isSet": "Zoezi limewekwa",
+      "none": "Hakuna zoezi",
+      "title": "Zoezi la mwisho wa moduli",
+      "description": "{module} hukamilika tu kila somo likimalizika <em>na</em> jaribio hili likifaulu. Majaribio yaliyochapishwa pekee yanaweza kutumika — rasimu haionekani kwa wanafunzi, kwa hiyo moduli isingeweza kukamilika kamwe.",
+      "loading": "Inapakia majaribio yako…",
+      "empty": "Bado hakuna majaribio yaliyochapishwa",
+      "drafts": "Una {count, plural, one {rasimu #} other {rasimu #}} — chapisha moja ili uitumie kama zoezi.",
+      "emptyHint": "Unda jaribio, ongeza maswali yake, kisha ulichapishe.",
+      "goToQuizzes": "Nenda kwenye majaribio",
+      "quizLine": "Kufaulu ni {pass}% · {attempts, plural, =0 {nafasi bila kikomo} one {nafasi #} other {nafasi #}}",
+      "current": "Kwa sasa limewekwa: <strong>{title}</strong>.",
+      "unlisted": "Yanaonyeshwa majaribio yako {shown} yaliyosasishwa karibuni — mengine {more} hayajaorodheshwa.",
+      "close": "Funga"
+    },
+    "pricing": {
+      "free": "Bure",
+      "freeHint": "Mtu yeyote anaweza kujiandikisha. Nzuri kwa kozi ya kwanza au utangulizi wa kozi ya kulipia.",
+      "paid": "Ya kulipia",
+      "paidHint": "Wanafunzi na mashirika huinunua kwa pesa, tokeni au mojawapo.",
+      "payWith": "Wanafunzi wanaweza kulipa kwa",
+      "modes": {
+        "both": {
+          "title": "Pesa au tokeni",
+          "hint": "Wanafunzi huchagua jinsi ya kulipa."
+        },
+        "cash": {
+          "title": "Pesa pekee",
+          "hint": "Malipo kwa kadi au benki; tokeni haziifungui."
+        },
+        "tokens": {
+          "title": "Tokeni pekee",
+          "hint": "Hufunguliwa kwa tokeni; hakuna malipo ya pesa."
+        }
+      },
+      "currency": "Sarafu",
+      "currencies": {
+        "NGN": "Naira (₦)",
+        "USD": "Dola za Marekani ($)"
+      },
+      "price": "Bei",
+      "learnersPay": "Wanafunzi hulipa",
+      "or": "au",
+      "tokens": "{count, plural, one {tokeni #} other {tokeni #}}",
+      "rate": "Tokeni moja ina thamani ya {value}. Bei ya tokeni hupandishwa juu na hufuata bei ya pesa.",
+      "publishedNote": "Kozi hii imechapishwa, kwa hiyo bure au ya kulipia haibadiliki. Bado unaweza kubadilisha bei kwa wanunuzi wa baadaye; walioshainunua wanaibakiza.",
+      "saving": "Inahifadhi…",
+      "save": "Hifadhi bei",
+      "onSale": "Inauzwa"
+    },
+    "quizzes": {
+      "columns": {
+        "quiz": "Jaribio",
+        "rules": "Masharti",
+        "status": "Hali",
+        "updated": "Imesasishwa"
+      },
+      "noDescription": "Hakuna maelezo.",
+      "rules": "Kufaulu ni {pass}% · {attempts, plural, =0 {Nafasi bila kikomo} one {Nafasi #} other {Nafasi #}} · {timed, select, no {Bila kikomo cha muda} other {dak {minutes}}}",
+      "published": "Imechapishwa",
+      "draft": "Rasimu",
+      "open": "Fungua",
+      "delete": "Futa",
+      "title": "Majaribio",
+      "subtitle": "Majaribio yanayojitegemea ambayo unaweza kuambatisha kwenye somo au kuweka kama zoezi la moduli.",
+      "empty": "Bado hakuna majaribio",
+      "emptyHint": "Kila moduli inahitaji zoezi la mwisho wa moduli kabla kozi yake haijachapishwa, na zoezi hilo ni jaribio — kwa hiyo kwa kawaida hapa ndipo pa kuanzia.",
+      "deleteDialog": {
+        "title": "Futa {title}?",
+        "description": "Rasimu na maswali yake huondolewa kabisa. Somo linalolitumia litaonyesha kuwa halipatikani hadi uchague jaribio lingine.",
+        "cancel": "Ghairi",
+        "deleting": "Inafuta…",
+        "confirm": "Futa jaribio"
+      }
+    },
+    "courseActions": {
+      "unpublish": "Ondoa uchapishaji",
+      "takenDown": {
+        "title": "{who, select, staff {Datarango} other {Shirika lako}} liliondoa uchapishaji wa kozi hii tarehe {when}",
+        "fixOrg": "Rekebisha kinachohitajika, kisha uichapishe tena kwa shirika lako.",
+        "fixReview": "Rekebisha kinachohitajika, kisha uiwasilishe tena kwa ukaguzi."
+      },
+      "delete": {
+        "button": "Futa kozi",
+        "title": "Futa {title}?",
+        "description": "Kozi, moduli zake na vipengele huondolewa kabisa. Hakuna aliyejiandikisha wala kuinunua, kwa hiyo hakuna mwanafunzi anayepoteza chochote.",
+        "cancel": "Ghairi",
+        "deleting": "Inafuta…"
+      }
+    },
+    "proctoring": {
+      "title": "Usimamizi",
+      "toggle": "Simamia jaribio hili",
+      "on": "Imewashwa: ukaguzi wa kivinjari wanafunzi wanapolifanya",
+      "off": "Imezimwa",
+      "standard": "Kawaida",
+      "strict": "Kali",
+      "checks": {
+        "fullscreen": {
+          "label": "Skrini nzima",
+          "hint": "Jaribio huendeshwa kwenye skrini nzima; kuiacha hurekodiwa baada ya muda wa neema."
+        },
+        "tabSwitch": {
+          "label": "Kubadilisha kichupo na dirisha",
+          "hint": "Kubadilisha kichupo, kupunguza au kwenda dirisha jingine."
+        },
+        "copyPaste": {
+          "label": "Kunakili na kubandika",
+          "hint": "Imezuiwa, na kila jaribio la kufanya hivyo hurekodiwa."
+        },
+        "extraDisplay": {
+          "label": "Skrini za ziada",
+          "hint": "Skrini ya pili imeunganishwa, pale kivinjari kinapoweza kugundua."
+        },
+        "camera": {
+          "label": "Kamera",
+          "hint": "Lazima iwashwe ili kuanza. Kujiona tu; hakuna kinachorekodiwa."
+        },
+        "microphone": {
+          "label": "Maikrofoni",
+          "hint": "Lazima iwashwe ili kuanza. Hakuna kinachorekodiwa."
+        }
+      },
+      "grace": "Muda wa neema (sekunde)",
+      "saving": "Inahifadhi…",
+      "save": "Hifadhi usimamizi",
+      "hint": "Wanafunzi huambiwa kinachokaguliwa kabla ya kuanza. Ripoti ni ishara kwako kukagua; hakuna kinachopunguzwa alama kiotomatiki."
+    },
+    "reward": {
+      "current": "kwa sasa inalipa {count, plural, one {tokeni #} other {tokeni #}}",
+      "tokens": "Tokeni",
+      "perUser": "Mara kwa kila mtu",
+      "saving": "Inahifadhi…",
+      "update": "Sasisha zawadi",
+      "set": "Weka zawadi",
+      "removing": "Inaondoa…",
+      "remove": "Ondoa",
+      "hint": "Wanafunzi huiona kabla ya kufanya jaribio. Kuibadilisha kunaathiri ufaulu wa baadaye tu — tokeni zilizokwisha kupatikana zinabaki.",
+      "none": "Bado hakuna zawadi. Weka moja na wanafunzi hulipwa kiotomatiki wanapofaulu.",
+      "default": "Zawadi"
+    },
+    "courses": {
+      "title": "Kozi",
+      "subtitle": "Kila kitu unachoandika.",
+      "status": "Hali",
+      "noMatch": "Hakuna kozi zinazolingana na vichujio hivi",
+      "empty": "Bado hakuna kozi",
+      "noMatchHint": "Jaribu kichujio kingine.",
+      "emptyHint": "Unda kozi yako ya kwanza ili kuanza kujenga moduli na masomo.",
+      "course": "Kozi",
+      "updated": "Imesasishwa",
+      "orgOnly": "{org} pekee",
+      "organization": "Shirika"
+    },
+    "attachments": {
+      "cap": "{type} hadi {size}",
+      "remove": "Ondoa {name}",
+      "upload": "Pakia faili",
+      "fromLibrary": "Kutoka maktaba",
+      "linkName": "Jina (si lazima)",
+      "linkNameAria": "Jina la kiungo",
+      "linkAddress": "Anwani ya kiungo",
+      "addLink": "Ongeza kiungo",
+      "libraryTitle": "Ambatisha faili kutoka maktaba yako",
+      "libraryConfirm": "Ambatisha"
+    },
+    "attempts": {
+      "title": "Nafasi za kujaribu",
+      "flagged": "{count} zenye ripoti za usimamizi",
+      "learner": "Mwanafunzi {id}",
+      "passed": "Amefaulu",
+      "notPassed": "Hajafaulu",
+      "reports": "{count, plural, one {ripoti #} other {ripoti #}}",
+      "clean": "Imesimamiwa · safi",
+      "violations": {
+        "fullscreen_exit": "Aliacha skrini nzima",
+        "tab_hidden": "Alibadilisha kichupo au alipunguza",
+        "window_blur": "Alienda dirisha jingine",
+        "copy": "Alijaribu kunakili",
+        "paste": "Alijaribu kubandika",
+        "extra_display": "Skrini ya ziada imeunganishwa",
+        "camera_off": "Kamera imezimwa",
+        "microphone_off": "Maikrofoni imezimwa"
+      },
+      "disclaimer": "Imeripotiwa na kivinjari cha mwanafunzi (ukaguzi wa {preset, select, strict {kiwango kikali} other {kiwango cha kawaida}}), kwa hiyo ichukue kama ishara, si ushahidi."
+    },
+    "quizImport": {
+      "csv": {
+        "empty": "Faili ni tupu.",
+        "header": "Safu ya kwanza lazima iwe kichwa cha kiolezo (type, question, …, answer).",
+        "type": "Safu {line}: type lazima iwe single, multiple au short.",
+        "prompt": "Safu {line}: swali ni tupu.",
+        "points": "Safu {line}: points lazima iwe namba kamili kati ya 1 na 100.",
+        "answer": "Safu {line}: jibu ni tupu.",
+        "twoOptions": "Safu {line}: swali la chaguo linahitaji angalau chaguo mbili.",
+        "unknownAnswer": "Safu {line}: jibu {answer} si mojawapo ya chaguo.",
+        "oneAnswer": "Safu {line}: swali la jibu moja lina herufi moja tu ya jibu.",
+        "noQuestions": "Hakuna maswali yaliyopatikana chini ya kichwa."
+      },
+      "creating": "Inaunda jaribio…",
+      "adding": "Inaongeza swali {number} kati ya {total}…",
+      "publishing": "Inachapisha…",
+      "imported": "{count, plural, one {Swali # limeingizwa} other {Maswali # yameingizwa}}.",
+      "failed": "Uingizaji umeshindwa.",
+      "title": "Pakia maswali kutoka lahajedwali",
+      "hint": "Swali moja kwa kila safu: chaguo moja au nyingi (majibu kwa herufi) na majibu mafupi (majibu yanayokubalika yakitenganishwa kwa |). Hifadhi kama CSV kisha upakie.",
+      "template": "Kiolezo cha mfano",
+      "importing": "Inaingiza…",
+      "upload": "Pakia CSV",
+      "more": "…na mengine {count}."
+    },
+    "questionImport": {
+      "rows": {
+        "unknownKind": "Aina “{kind}” haijulikani. Tumia mcq, multi_select, short_answer au code_snippet.",
+        "noKind": "Aina haipo.",
+        "noPrompt": "Swali halipo.",
+        "points": "Pointi lazima ziwe namba kamili ya angalau 1, si “{points}”.",
+        "twoOptions": "Weka angalau chaguo mbili, zikitenganishwa kwa |.",
+        "tooManyOptions": "Chaguo nyingi mno.",
+        "noLetter": "correct haipo: weka herufi ya chaguo, k.m. A.",
+        "unknownLetter": "correct inataja chaguo “{letter}”, ambalo halipo.",
+        "oneCorrect": "Chaguo moja lina chaguo moja tu sahihi; tumia multi_select kwa zaidi.",
+        "noPattern": "correct haipo: weka muundo wa jibu, au weka manual_review kuwa yes.",
+        "badPattern": "“{pattern}” si muundo halali."
+      }
+    },
+    "save": {
+      "saving": "Inahifadhi…",
+      "failed": "Badiliko la mwisho halikuhifadhiwa",
+      "saved": "Imehifadhiwa · {ago}",
+      "ago": {
+        "now": "sasa hivi",
+        "seconds": "sekunde {count} zilizopita",
+        "minutes": "dakika {count} zilizopita",
+        "while": "muda kidogo uliopita"
+      }
+    },
+    "cover": {
+      "title": "Picha ya jalada",
+      "hint": "Huonyeshwa kwenye kadi za katalogi na ukurasa wa kozi.",
+      "label": "Jalada la kozi",
+      "folder": "Majalada ya kozi"
+    },
+    "upload": {
+      "progress": "Inapakia… {percent}%",
+      "cancel": "Ghairi",
+      "aria": "Maendeleo ya upakiaji"
+    },
+    "markdown": {
+      "heading": "Kichwa",
+      "subheading": "Kichwa kidogo",
+      "bold": "Herufi nzito",
+      "italic": "Italiki",
+      "strike": "Mstari katikati",
+      "code": "Msimbo ndani ya mstari",
+      "link": "Kiungo",
+      "bullet": "Orodha ya vitone",
+      "numbered": "Orodha ya namba",
+      "quote": "Nukuu",
+      "codeBlock": "Kizuizi cha msimbo",
+      "undo": "Tendua",
+      "redo": "Rudia kitendo",
+      "linkPrompt": "Anwani ya kiungo",
+      "aria": "Uumbizaji"
+    },
+    "inlineEdit": {
+      "rename": "{label} (bofya ili kubadilisha jina)"
+    }
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Coins } from "lucide-react";
 
 import { Button, Input, Label } from "@datarango/ui";
@@ -30,12 +31,13 @@ import {
 export const RewardConfig = ({
   scope,
   targetId,
-  label = "Reward",
+  label,
 }: {
   scope: RewardScope;
   targetId: string;
   label?: string;
 }) => {
+  const t = useTranslations("courseBuilder.reward");
   const { data, isLoading } = useRewardRule(scope, targetId);
   const upsert = useUpsertRewardRule(scope, targetId);
   const remove = useDeleteRewardRule(scope, targetId);
@@ -80,18 +82,17 @@ export const RewardConfig = ({
     <form className="border-hairline bg-card rounded-xs border p-3" onSubmit={save}>
       <div className="mb-2 flex items-center gap-2">
         <Coins className="text-muted-foreground size-4" strokeWidth={1.5} />
-        <h2 className="font-heading text-ink text-sm font-medium">{label}</h2>
+        <h2 className="font-heading text-ink text-sm font-medium">{label ?? t("default")}</h2>
         {rule && (
           <span className="text-muted-foreground text-xs">
-            currently paying {rule.amount.toLocaleString()} token
-            {rule.amount === 1 ? "" : "s"}
+            {t("current", { count: rule.amount })}
           </span>
         )}
       </div>
 
       <div className="flex flex-wrap items-end gap-3">
         <div className="w-32 space-y-1.5">
-          <Label htmlFor="reward-amount">Tokens</Label>
+          <Label htmlFor="reward-amount">{t("tokens")}</Label>
           <Input
             id="reward-amount"
             min={1}
@@ -103,7 +104,7 @@ export const RewardConfig = ({
         </div>
 
         <div className="w-32 space-y-1.5">
-          <Label htmlFor="reward-per-user">Times per person</Label>
+          <Label htmlFor="reward-per-user">{t("perUser")}</Label>
           <Input
             id="reward-per-user"
             min={1}
@@ -119,7 +120,7 @@ export const RewardConfig = ({
           type="submit"
           variant="outline"
         >
-          {upsert.isPending ? "Saving…" : rule ? "Update reward" : "Set reward"}
+          {upsert.isPending ? t("saving") : rule ? t("update") : t("set")}
         </Button>
 
         {rule && (
@@ -130,16 +131,12 @@ export const RewardConfig = ({
             type="button"
             variant="ghost"
           >
-            {remove.isPending ? "Removing…" : "Remove"}
+            {remove.isPending ? t("removing") : t("remove")}
           </Button>
         )}
       </div>
 
-      <p className="text-muted-foreground mt-2 text-xs">
-        {rule
-          ? "Learners see this before they take the quiz. Changing it affects future passes only — tokens already earned stay earned."
-          : "No reward yet. Set one and learners are paid automatically when they pass."}
-      </p>
+      <p className="text-muted-foreground mt-2 text-xs">{rule ? t("hint") : t("none")}</p>
     </form>
   );
 };

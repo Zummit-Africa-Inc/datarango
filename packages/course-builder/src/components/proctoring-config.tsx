@@ -2,6 +2,7 @@
 
 import { ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 import {
   Button,
@@ -20,29 +21,16 @@ import {
   type ProctoringPreset,
 } from "../hooks/assessment";
 
-const CHECKS: { key: keyof ProctoringPolicy; label: string; hint: string }[] = [
-  {
-    key: "fullscreen",
-    label: "Fullscreen",
-    hint: "The quiz runs fullscreen; leaving it is logged after the grace.",
-  },
-  {
-    key: "tabSwitch",
-    label: "Tab and window switches",
-    hint: "Switching tab, minimizing or focusing another window.",
-  },
-  { key: "copyPaste", label: "Copy and paste", hint: "Blocked, and each try is logged." },
-  {
-    key: "extraDisplay",
-    label: "Extra displays",
-    hint: "A second screen connected, where the browser can tell.",
-  },
-  {
-    key: "camera",
-    label: "Camera",
-    hint: "Must be on to start. Self-view only; nothing is recorded.",
-  },
-  { key: "microphone", label: "Microphone", hint: "Must be on to start. Nothing is recorded." },
+/** Policy switches in display order; labels come from courseBuilder.proctoring.checks. */
+const CHECKS: {
+  key: "fullscreen" | "tabSwitch" | "copyPaste" | "extraDisplay" | "camera" | "microphone";
+}[] = [
+  { key: "fullscreen" },
+  { key: "tabSwitch" },
+  { key: "copyPaste" },
+  { key: "extraDisplay" },
+  { key: "camera" },
+  { key: "microphone" },
 ];
 
 /**
@@ -57,6 +45,7 @@ export const ProctoringConfig = ({
   quizId: string;
   policy: ProctoringPolicy | undefined;
 }) => {
+  const t = useTranslations("courseBuilder.proctoring");
   const save = useSetQuizProctoring(quizId);
   const [draft, setDraft] = useState<ProctoringPolicy>(
     policy ?? { ...proctoringPreset("standard"), enabled: false },
@@ -86,17 +75,15 @@ export const ProctoringConfig = ({
     >
       <div className="flex flex-wrap items-center gap-2">
         <ShieldCheck className="text-muted-foreground size-4" strokeWidth={1.5} />
-        <h2 className="font-heading text-ink text-sm font-medium">Proctoring</h2>
+        <h2 className="font-heading text-ink text-sm font-medium">{t("title")}</h2>
         <Switch
-          aria-label="Proctor this quiz"
+          aria-label={t("toggle")}
           checked={draft.enabled}
           onCheckedChange={(on) =>
             setDraft(on ? proctoringPreset(draft.preset) : { ...draft, enabled: false })
           }
         />
-        <span className="text-muted-foreground text-xs">
-          {draft.enabled ? "On: browser checks while learners take it" : "Off"}
-        </span>
+        <span className="text-muted-foreground text-xs">{draft.enabled ? t("on") : t("off")}</span>
       </div>
 
       {draft.enabled && (
@@ -107,8 +94,8 @@ export const ProctoringConfig = ({
             value={draft.preset}
             onValueChange={(v) => v && setDraft(proctoringPreset(v as ProctoringPreset))}
           >
-            <ToggleGroupItem value="standard">Standard</ToggleGroupItem>
-            <ToggleGroupItem value="strict">Strict</ToggleGroupItem>
+            <ToggleGroupItem value="standard">{t("standard")}</ToggleGroupItem>
+            <ToggleGroupItem value="strict">{t("strict")}</ToggleGroupItem>
           </ToggleGroup>
 
           <div className="grid gap-2 sm:grid-cols-2">
@@ -120,15 +107,17 @@ export const ProctoringConfig = ({
                   onCheckedChange={(on) => setDraft({ ...draft, [c.key]: on === true })}
                 />
                 <span>
-                  <span className="text-ink">{c.label}</span>
-                  <span className="text-muted-foreground block text-xs">{c.hint}</span>
+                  <span className="text-ink">{t(`checks.${c.key}.label`)}</span>
+                  <span className="text-muted-foreground block text-xs">
+                    {t(`checks.${c.key}.hint`)}
+                  </span>
                 </span>
               </label>
             ))}
           </div>
 
           <div className="w-40 space-y-1.5">
-            <Label htmlFor="proctoring-grace">Grace (seconds)</Label>
+            <Label htmlFor="proctoring-grace">{t("grace")}</Label>
             <Input
               id="proctoring-grace"
               type="number"
@@ -148,12 +137,9 @@ export const ProctoringConfig = ({
           variant="outline"
           disabled={!valid || !changed || save.isPending}
         >
-          {save.isPending ? "Saving…" : "Save proctoring"}
+          {save.isPending ? t("saving") : t("save")}
         </Button>
-        <p className="text-muted-foreground text-xs">
-          Learners are told what&apos;s checked before they start. Reports are signals for you to
-          review; nothing is marked down automatically.
-        </p>
+        <p className="text-muted-foreground text-xs">{t("hint")}</p>
       </div>
     </form>
   );

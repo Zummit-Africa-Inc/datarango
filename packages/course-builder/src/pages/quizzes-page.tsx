@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ExternalLink, Trash2 } from "lucide-react";
 
 import {
@@ -25,18 +26,10 @@ import { ExportButton } from "../components/export-button";
 import { CreateQuizDialog } from "../components/create-quiz-dialog";
 import { useDeleteQuiz, useMyQuizzes, type Quiz } from "../hooks/assessment";
 
-/** "Unlimited" is the meaning of 0, and reads better than the number. */
-const attemptsLabel = (maxAttempts: number) =>
-  maxAttempts === 0
-    ? "Unlimited attempts"
-    : `${maxAttempts} attempt${maxAttempts === 1 ? "" : "s"}`;
-
-const timeLabel = (seconds: number | null) =>
-  seconds === null ? "Untimed" : `${Math.round(seconds / 60)} min`;
-
 const PAGE_SIZE = 20;
 
 export function QuizzesPage() {
+  const t = useTranslations("courseBuilder.quizzes");
   const router = useRouter();
   const [page, setPage] = useState(1);
   const { data, isLoading } = useMyQuizzes({ page, pageSize: PAGE_SIZE });
@@ -49,39 +42,42 @@ export function QuizzesPage() {
         columns: [
           {
             id: "quiz",
-            header: "Quiz",
+            header: t("columns.quiz"),
             cell: ({ row }) => (
               <div className="min-w-0">
                 <p className="text-ink truncate font-medium">{row.original.title}</p>
                 <p className="text-muted-foreground truncate text-xs">
-                  {row.original.description || "No description."}
+                  {row.original.description || t("noDescription")}
                 </p>
               </div>
             ),
           },
           {
             id: "rules",
-            header: "Rules",
+            header: t("columns.rules"),
             cell: ({ row }) => (
               <span className="text-muted-foreground text-xs">
-                Pass {row.original.passThresholdPercent}% ·{" "}
-                {attemptsLabel(row.original.maxAttempts)} ·{" "}
-                {timeLabel(row.original.timeLimitSeconds)}
+                {t("rules", {
+                  pass: row.original.passThresholdPercent,
+                  attempts: row.original.maxAttempts,
+                  timed: row.original.timeLimitSeconds === null ? "no" : "yes",
+                  minutes: Math.round((row.original.timeLimitSeconds ?? 0) / 60),
+                })}
               </span>
             ),
           },
           {
             id: "status",
-            header: "Status",
+            header: t("columns.status"),
             cell: ({ row }) => (
               <Badge variant={row.original.status === "published" ? "success" : "outline"}>
-                {row.original.status === "published" ? "Published" : "Draft"}
+                {row.original.status === "published" ? t("published") : t("draft")}
               </Badge>
             ),
           },
           {
             id: "updated",
-            header: "Updated",
+            header: t("columns.updated"),
             cell: ({ row }) => (
               <span className="text-muted-foreground text-xs">
                 {new Date(row.original.updatedAt).toLocaleDateString()}
@@ -91,9 +87,9 @@ export function QuizzesPage() {
         ] satisfies Column<Quiz>[],
         // Only what this row allows: a published quiz is frozen and can't be deleted.
         actions: (quiz) => [
-          { label: "Open", icon: ExternalLink, href: `/quizzes/${quiz.id}` },
+          { label: t("open"), icon: ExternalLink, href: `/quizzes/${quiz.id}` },
           {
-            label: "Delete",
+            label: t("delete"),
             icon: Trash2,
             variant: "destructive",
             hidden: quiz.status !== "draft",
@@ -102,13 +98,13 @@ export function QuizzesPage() {
         ],
         onRowClick: (row) => router.push(`/quizzes/${row.original.id}`),
       }),
-    [router],
+    [router, t],
   );
 
   return (
     <PageLayout
-      title="Quizzes"
-      subtitle="Standalone quizzes you can attach to a lesson or set as a module exercise."
+      title={t("title")}
+      subtitle={t("subtitle")}
       actions={[
         <ExportButton
           key="export"
@@ -131,9 +127,8 @@ export function QuizzesPage() {
           onPageChange={setPage}
           showPageSizeChange={false}
           empty={{
-            title: "No quizzes yet",
-            description:
-              "Every module needs an end-of-module exercise before its course can be published, and that exercise is a quiz — so this is usually the first stop.",
+            title: t("empty"),
+            description: t("emptyHint"),
           }}
         />
       )}
@@ -144,27 +139,25 @@ export function QuizzesPage() {
 }
 
 const DeleteQuizDialog = ({ quiz, onDone }: { quiz: Quiz; onDone: () => void }) => {
+  const t = useTranslations("courseBuilder.quizzes.deleteDialog");
   const remove = useDeleteQuiz();
   return (
     <Dialog open onOpenChange={(o) => !o && onDone()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Delete {quiz.title}?</DialogTitle>
-          <DialogDescription>
-            The draft and its questions are removed for good. A lesson that uses it will show it as
-            unavailable until you pick another quiz.
-          </DialogDescription>
+          <DialogTitle>{t("title", { title: quiz.title })}</DialogTitle>
+          <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
           <Button
             variant="destructive"
             disabled={remove.isPending}
             onClick={() => remove.mutate({ quizId: quiz.id }, { onSuccess: onDone })}
           >
-            {remove.isPending ? "Deleting…" : "Delete quiz"}
+            {remove.isPending ? t("deleting") : t("confirm")}
           </Button>
         </DialogFooter>
       </DialogContent>

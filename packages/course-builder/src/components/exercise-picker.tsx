@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { AlertTriangle, Check } from "lucide-react";
 
@@ -41,6 +42,7 @@ export const ExercisePicker = ({
   onSelect: (quizId: string) => void;
   pending: boolean;
 }) => {
+  const t = useTranslations("courseBuilder.exercise");
   const [open, setOpen] = useState(false);
   // The library is paged now (it always claimed to be; the server ignored it).
   // A page rather than the whole library, and `total` says so out loud below
@@ -65,15 +67,15 @@ export const ExercisePicker = ({
           type="button"
           className="focus-visible:ring-ring rounded-xs focus-visible:ring-2 focus-visible:outline-none"
           aria-label={
-            exerciseId ? `Change exercise for ${moduleTitle}` : `Set exercise for ${moduleTitle}`
+            exerciseId ? t("change", { module: moduleTitle }) : t("set", { module: moduleTitle })
           }
         >
           {exerciseId ? (
-            <Badge variant="success">Exercise set</Badge>
+            <Badge variant="success">{t("isSet")}</Badge>
           ) : (
             <Badge variant="outline" className="gap-1">
               <AlertTriangle className="size-3" />
-              No exercise
+              {t("none")}
             </Badge>
           )}
         </button>
@@ -81,27 +83,26 @@ export const ExercisePicker = ({
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>End-of-module exercise</DialogTitle>
+          <DialogTitle>{t("title")}</DialogTitle>
           <DialogDescription>
-            {moduleTitle} completes only when every lesson is done <em>and</em> this quiz is passed.
-            Only published quizzes can be used — a draft is invisible to learners, so the module
-            could never be completed.
+            {t.rich("description", {
+              module: moduleTitle,
+              em: (chunks) => <em>{chunks}</em>,
+            })}
           </DialogDescription>
         </DialogHeader>
 
         <div className="max-h-80 space-y-1 overflow-y-auto overscroll-contain py-2">
           {isLoading ? (
-            <p className="text-muted-foreground text-sm">Loading your quizzes…</p>
+            <p className="text-muted-foreground text-sm">{t("loading")}</p>
           ) : publishable.length === 0 ? (
             <div className="border-hairline rounded-xs border px-4 py-6 text-center">
-              <p className="text-ink text-sm font-medium">No published quizzes yet</p>
+              <p className="text-ink text-sm font-medium">{t("empty")}</p>
               <p className="text-muted-foreground mt-1 text-sm">
-                {drafts.length > 0
-                  ? `You have ${drafts.length} draft${drafts.length === 1 ? "" : "s"} — publish one to use it as an exercise.`
-                  : "Create a quiz, add its questions, and publish it."}
+                {drafts.length > 0 ? t("drafts", { count: drafts.length }) : t("emptyHint")}
               </p>
               <Button asChild size="sm" variant="outline" className="mt-3">
-                <Link href="/quizzes">Go to quizzes</Link>
+                <Link href="/quizzes">{t("goToQuizzes")}</Link>
               </Button>
             </div>
           ) : (
@@ -121,10 +122,10 @@ export const ExercisePicker = ({
                   <span className="min-w-0 flex-1">
                     <span className="text-ink block truncate font-medium">{quiz.title}</span>
                     <span className="text-muted-foreground block truncate text-xs">
-                      Pass {quiz.passThresholdPercent}% ·{" "}
-                      {quiz.maxAttempts === 0
-                        ? "unlimited attempts"
-                        : `${quiz.maxAttempts} attempts`}
+                      {t("quizLine", {
+                        pass: quiz.passThresholdPercent,
+                        attempts: quiz.maxAttempts,
+                      })}
                     </span>
                   </span>
                 </button>
@@ -135,7 +136,10 @@ export const ExercisePicker = ({
 
         {current && (
           <p className="text-muted-foreground text-xs">
-            Currently set to <span className="text-ink font-medium">{current.title}</span>.
+            {t.rich("current", {
+              title: current.title,
+              strong: (chunks) => <span className="text-ink font-medium">{chunks}</span>,
+            })}
           </p>
         )}
 
@@ -144,13 +148,13 @@ export const ExercisePicker = ({
           // hundred of a longer library looks identical to one showing all of
           // them, and the quiz you want is simply never there.
           <p className="text-muted-foreground text-xs">
-            Showing your {PAGE_SIZE} most recently updated quizzes — {unlisted} more not listed.
+            {t("unlisted", { shown: PAGE_SIZE, more: unlisted })}
           </p>
         )}
 
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
-            Close
+            {t("close")}
           </Button>
         </DialogFooter>
       </DialogContent>

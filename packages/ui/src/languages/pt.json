@@ -4194,5 +4194,787 @@
       "hint": "JPEG, PNG, WebP, AVIF ou GIF, até 10 MB. Quem vê esta página pode ver a imagem.",
       "pickTitle": "Escolha uma imagem"
     }
+  },
+  "courseBuilder": {
+    "toasts": {
+      "quizCreated": "Quiz criado",
+      "quizPublished": "Quiz publicado",
+      "quizDeleted": "Quiz excluído",
+      "questionAdded": "Pergunta adicionada",
+      "questionRemoved": "Pergunta removida",
+      "proctoringSaved": "Supervisão salva",
+      "courseCreated": "Curso criado",
+      "publishedToOrg": "Publicado na sua organização",
+      "courseUpdated": "Curso atualizado",
+      "overviewSaved": "Apresentação salva",
+      "submittedForReview": "Enviado para revisão",
+      "withdrawn": "Retirado — voltou a ser rascunho",
+      "unpublished": "Publicação removida. O curso voltou a ser um rascunho.",
+      "courseDeleted": "Curso excluído",
+      "moduleAdded": "Módulo adicionado",
+      "moduleRemoved": "Módulo removido",
+      "lessonAdded": "Aula adicionada",
+      "lessonRemoved": "Aula removida",
+      "profileSaved": "Perfil público salvo",
+      "following": "Seguindo",
+      "followerRemoved": "Seguidor removido",
+      "moderationSaved": "Configurações de moderação salvas",
+      "learnerBlocked": "Aluno bloqueado",
+      "learnerUnblocked": "Aluno desbloqueado",
+      "economySaved": "Configurações de tokens salvas",
+      "rewardSaved": "Recompensa salva.",
+      "rewardRemoved": "Recompensa removida. Os tokens já ganhos são mantidos.",
+      "priceSaved": "Preço salvo."
+    },
+    "lesson": {
+      "title": "Título",
+      "kind": "Tipo",
+      "kindChangeWarning": "Mudar o tipo apaga, ao salvar, o que só o tipo anterior usava.",
+      "article": "Artigo",
+      "notebook": {
+        "title": "Notebook",
+        "hint": "Os alunos abrem uma cópia do modelo no espaço de notebooks e trabalham nela lá.",
+        "templateId": "ID do modelo"
+      },
+      "slides": {
+        "title": "Slides",
+        "hint": "Os alunos passam pela apresentação dentro da aula. Links do Google Slides, Canva e PDF funcionam.",
+        "deckLink": "Link da apresentação",
+        "count": "Número de slides"
+      },
+      "external": {
+        "title": "Página externa",
+        "hint": "Abre em uma nova aba. Os alunos a marcam como concluída quando voltam.",
+        "link": "Link",
+        "open": "Abrir link"
+      },
+      "notes": {
+        "instructions": "Instruções",
+        "title": "Notas para os alunos",
+        "hint": "Opcional. Exibido com o item.",
+        "placeholder": "Adicionar notas…",
+        "aria": "Notas"
+      },
+      "attachments": {
+        "title": "Anexos",
+        "hint": "Materiais, conjuntos de dados ou links que acompanham este item."
+      },
+      "required": {
+        "label": "Obrigatório",
+        "hint": "Conta para concluir o módulo."
+      },
+      "preview": {
+        "label": "Prévia gratuita",
+        "hint": "Qualquer pessoa pode abri-lo na página do curso."
+      },
+      "duration": "Cerca de {duration}",
+      "durationHint": "(calculado ao salvar)",
+      "discard": "Descartar",
+      "saving": "Salvando…",
+      "save": "Salvar item",
+      "problems": {
+        "title": "Dê um título ao item.",
+        "deckUrl": "O link da apresentação precisa começar com https://",
+        "externalUrl": "O link precisa começar com https://",
+        "templateId": "Isso não é um ID de modelo.",
+        "passMark": "A nota de aprovação vai de 1 a 100%.",
+        "notUrl": "Use um endereço web completo, começando com https://",
+        "wrongHost": "Isso não é um link do {platform}."
+      },
+      "kinds": {
+        "text": {
+          "label": "Artigo",
+          "hint": "Leitura formatada"
+        },
+        "video": {
+          "label": "Vídeo",
+          "hint": "Enviar ou vincular"
+        },
+        "audio": {
+          "label": "Áudio",
+          "hint": "Enviar ou vincular"
+        },
+        "quiz": {
+          "label": "Quiz",
+          "hint": "Escolher ou enviar"
+        },
+        "notebook": {
+          "label": "Notebook",
+          "hint": "Código prático"
+        },
+        "slides": {
+          "label": "Slides",
+          "hint": "Uma apresentação para folhear"
+        },
+        "external": {
+          "label": "Externo",
+          "hint": "Uma página em outro lugar"
+        }
+      },
+      "platforms": {
+        "upload": {
+          "label": "Enviar para o Datarango"
+        },
+        "youtube": {
+          "label": "YouTube"
+        },
+        "vimeo": {
+          "label": "Vimeo"
+        },
+        "loom": {
+          "label": "Loom"
+        },
+        "wistia": {
+          "label": "Wistia"
+        },
+        "direct": {
+          "label": "Link direto do arquivo"
+        },
+        "soundcloud": {
+          "label": "SoundCloud"
+        },
+        "spotify": {
+          "label": "Spotify"
+        },
+        "apple_podcasts": {
+          "label": "Apple Podcasts"
+        },
+        "video": {
+          "upload": "Transmitido pelo nosso player, com qualidade adaptável e estatísticas de visualização.",
+          "youtube": "Player do YouTube incorporado (privacidade aprimorada). Vídeos não listados funcionam; privados não.",
+          "vimeo": "Player do Vimeo incorporado. Permita a incorporação no datarango nas configurações de privacidade do vídeo.",
+          "loom": "Player do Loom incorporado.",
+          "wistia": "Player do Wistia incorporado.",
+          "direct": "Reproduzido no player do navegador. Use um link para um arquivo .mp4 ou .webm."
+        },
+        "audio": {
+          "upload": "Transmitido pelo nosso player no modo só áudio.",
+          "soundcloud": "Player do SoundCloud incorporado.",
+          "spotify": "Player do Spotify incorporado. Sem Spotify, os alunos ouvem só uma prévia das músicas; podcasts tocam por inteiro.",
+          "apple_podcasts": "Player do Apple Podcasts incorporado.",
+          "direct": "Reproduzido no player de áudio do navegador. Use um link para um arquivo .mp3, .m4a ou .ogg."
+        }
+      },
+      "media": {
+        "video": "Vídeo",
+        "audio": "Áudio",
+        "hint": "Onde ele está hospedado define como os alunos o veem.",
+        "link": "Link do {platform}",
+        "preview": "Prévia",
+        "length": "Duração:",
+        "measuring": "medindo…",
+        "measureAgain": "Medir de novo",
+        "unmeasurable": "O {platform} não informa a duração. Digite-a para que a duração do curso fique certa.",
+        "transcript": "Transcrição",
+        "transcriptPlaceholder": "Cole a transcrição. Os alunos podem acompanhar a leitura, e a aula fica pesquisável.",
+        "minutes": "Minutos"
+      },
+      "upload": {
+        "linking": "Vinculando da sua biblioteca…",
+        "audioReady": "Áudio pronto",
+        "videoReady": "Vídeo pronto",
+        "processing": "Processando, pronto em alguns minutos",
+        "nothing": "Nada enviado ainda",
+        "fromLibrary": "Da biblioteca",
+        "replace": "Substituir arquivo",
+        "choose": "Escolher arquivo",
+        "audioLimits": "MP3, M4A, AAC ou OGG até 500 MB; WAV até 1 GB.",
+        "videoLimits": "MP4, MOV, WebM ou MKV, até {size}.",
+        "saveAfter": "Salve o item depois de escolher para que a duração seja registrada.",
+        "pickAudio": "Escolher áudio",
+        "pickVideo": "Escolher um vídeo"
+      },
+      "quiz": {
+        "title": "Quiz",
+        "hint": "Escolha um dos seus quizzes publicados ou crie um a partir de uma planilha.",
+        "choose": "Escolher um quiz",
+        "none": "Nenhum quiz publicado ainda",
+        "imported": "Quiz importado",
+        "questions": "{count, plural, one {# pergunta} other {# perguntas}}",
+        "passMark": "Nota de aprovação (%)"
+      }
+    },
+    "module": {
+      "problems": {
+        "title": "Dê um título ao módulo.",
+        "unlock": "Liberação após 0 a 365 dias.",
+        "passMark": "A nota de aprovação do exercício vai de 0 a 100%.",
+        "attempts": "As tentativas vão de 0 (ilimitadas) a 100.",
+        "reward": "A recompensa vai de 0 a 10.000 tokens."
+      },
+      "number": "Módulo {number}",
+      "itemCount": "{count, plural, one {# item} other {# itens}}",
+      "requiresCount": "Requer {count}",
+      "delete": "Excluir módulo",
+      "title": "Título",
+      "summary": "Resumo",
+      "summaryPlaceholder": "Uma linha sobre o que este módulo aborda",
+      "description": "Descrição",
+      "descriptionPlaceholder": "Apresente o módulo…",
+      "descriptionAria": "Descrição do módulo",
+      "objectives": "Objetivos",
+      "objectivesHint": "O que o aluno consegue fazer depois deste módulo. Comece pelo verbo.",
+      "addObjective": "Adicionar objetivo",
+      "access": "Acesso e conclusão",
+      "requires": "Pré-requisitos",
+      "firstModule": "O primeiro módulo não pode exigir outro. Módulos posteriores podem exigir este.",
+      "requiresHint": "Os alunos precisam concluir os módulos marcados antes de este abrir.",
+      "unlockAfter": "Abrir depois de (dias desde a inscrição)",
+      "unlockNow": "Abrir imediatamente",
+      "preview": "Prévia gratuita",
+      "previewHint": "Qualquer pessoa pode abrir este módulo na página do curso.",
+      "requireAll": "Concluir todos os itens obrigatórios",
+      "requireAllHint": "Desligado: passar no exercício basta para concluir o módulo.",
+      "exerciseAndReward": "Exercício e recompensa",
+      "exercise": "Exercício de fim de módulo",
+      "exerciseSet": "Exercício definido",
+      "noExercise": "Sem exercício",
+      "passMark": "Nota de aprovação (%)",
+      "quizDefault": "Padrão do quiz",
+      "attempts": "Tentativas",
+      "unlimited": "Ilimitadas",
+      "reward": "Recompensa (tokens)",
+      "none": "Nenhuma",
+      "discard": "Descartar",
+      "saving": "Salvando…",
+      "save": "Salvar módulo",
+      "items": {
+        "untitled": "Sem título",
+        "addedFromLibrary": "{count, plural, one {Item adicionado da sua biblioteca} other {# itens adicionados da sua biblioteca}}",
+        "libraryFailed": "Não foi possível adicionar da biblioteca.",
+        "addedThenStopped": "{count} adicionado(s), depois parou: {reason}",
+        "title": "Itens",
+        "hint": "Arraste para reordenar. O formulário de cada item muda conforme o tipo.",
+        "empty": "Nenhum item ainda.",
+        "reorder": "Mover {title}",
+        "optional": "opcional",
+        "preview": "prévia",
+        "delete": "Excluir {title}",
+        "collapse": "Recolher",
+        "edit": "Editar",
+        "add": "Adicionar um item",
+        "newTitle": "Título ({kind})",
+        "newTitleAria": "Título do novo item",
+        "addButton": "Adicionar item",
+        "recorded": "Já gravou?",
+        "fromLibrary": "Adicione vídeos ou áudio da sua biblioteca",
+        "libraryTitle": "Adicionar da sua biblioteca",
+        "libraryConfirm": "Adicionar"
+      }
+    },
+    "status": {
+      "draft": "Rascunho",
+      "review": "Em revisão",
+      "published": "Publicado",
+      "archived": "Arquivado"
+    },
+    "questionKinds": {
+      "mcq": "Escolha única",
+      "multiSelect": "Múltipla escolha",
+      "shortAnswer": "Resposta curta",
+      "codeSnippet": "Trecho de código",
+      "notebook": "Exercício de notebook"
+    },
+    "builder": {
+      "steps": {
+        "overview": "Apresentação",
+        "curriculum": "Conteúdo",
+        "pricing": "Preço e acesso",
+        "media": "Mídia",
+        "review": "Revisar e enviar"
+      },
+      "notFound": "Curso não encontrado",
+      "notFoundHint": "Ele pode ter sido excluído.",
+      "backToCourses": "Voltar aos cursos",
+      "stepOf": "Etapa {step} de {total}",
+      "back": "Voltar",
+      "stepsAria": "Etapas do editor de curso",
+      "frozenTitle": "Publicado, então a estrutura está fixa",
+      "frozenBody": "Módulos, itens e o título de um curso publicado não podem mudar. Para mudá-los, remova a publicação primeiro: isso é possível quando ninguém estiver no meio do curso. A descrição e o preço continuam editáveis.",
+      "overview": {
+        "title": "Título",
+        "titleAria": "Título do curso",
+        "summary": "Resumo em uma linha",
+        "summaryEmpty": "Adicione um resumo em uma linha",
+        "cover": "Capa",
+        "updateCover": "Trocar capa",
+        "uploadCover": "Enviar uma capa",
+        "generatedCover": "Usando uma capa gerada. Envie a sua na etapa Mídia.",
+        "cardPreview": "Prévia do cartão"
+      },
+      "curriculum": {
+        "missingExercise": "Todo módulo precisa de um exercício de fim de módulo antes do envio. Falta em <strong>{modules}</strong>.",
+        "empty": "Nenhum módulo ainda",
+        "emptyHint": "Adicione seu primeiro módulo à direita para começar a montar o curso.",
+        "modules": "Módulos",
+        "reorder": "Mover {title}",
+        "itemCount": "{count, plural, one {# item} other {# itens}}",
+        "newModule": "Título do novo módulo",
+        "addModule": "Adicionar módulo",
+        "reorderHint": "Arraste para reordenar. Um módulo só pode exigir módulos acima dele."
+      },
+      "pricing": {
+        "title": "Preço e acesso",
+        "hint": "Gratuito, ou um preço que alunos e organizações pagam em dinheiro ou tokens. Um novo preço vale só para o próximo comprador."
+      },
+      "card": {
+        "noSummary": "Ainda sem resumo.",
+        "view": "Ver curso"
+      },
+      "media": {
+        "title": "Mídia",
+        "hint": "Uma imagem serve como capa 3:1 e miniatura 4:3 do cartão, recortada para caber. Sem ela, uma capa gerada é usada.",
+        "card": "Cartão",
+        "header": "Cabeçalho da página do curso"
+      },
+      "review": {
+        "yourOrg": "sua organização",
+        "checks": {
+          "summary": "Título e resumo em uma linha",
+          "outcomes": "O que os alunos vão alcançar",
+          "module": "Pelo menos um módulo",
+          "lessons": "Todo módulo tem aulas",
+          "exercises": "Todo módulo termina com um exercício",
+          "cover": "Sua própria imagem de capa"
+        },
+        "checkAndPublish": "Verificar e publicar",
+        "reviewAndSubmit": "Revisar e enviar",
+        "hintOrgOnly": "Este curso é só para membros de {org}. Ao publicar, ele fica disponível para eles na hora, sem revisão do Datarango, e pode ser atribuído pelo console.",
+        "hintOrgPublic": "Qualquer pessoa pode encontrar um curso público, então um revisor do Datarango o aprova primeiro. Os membros de {org} o recebem quando for aprovado.",
+        "hintPublic": "A aprovação de um revisor é o que publica o curso. Você será avisado de qualquer forma, e uma recusa vem com um motivo.",
+        "who": "Quem pode fazer",
+        "membersOnly": "Só membros de {org}",
+        "membersOnlyHint": "Publicado na hora, sem revisão.",
+        "everyone": "Todos",
+        "everyoneHint": "Listado publicamente após uma revisão do Datarango.",
+        "pending": "Disponível para {org} e aguardando revisão antes de ser listado publicamente.",
+        "required": "Obrigatório",
+        "recommended": "Recomendado",
+        "fix": "Corrigir",
+        "inReview": "Com a equipe de revisão. Você pode continuar editando; as verificações rodam de novo quando um revisor decidir.",
+        "withdrawing": "Retirando…",
+        "withdraw": "Voltar para rascunho",
+        "publishing": "Publicando…",
+        "publishTo": "Publicar para {org}",
+        "submitting": "Enviando…",
+        "submit": "Enviar para revisão",
+        "fixed": "{status, select, draft {Este curso é um rascunho.} review {Este curso está em revisão.} published {Este curso está publicado.} other {Este curso está arquivado.}} Para mudar a estrutura, remova a publicação primeiro."
+      }
+    },
+    "question": {
+      "type": "Tipo",
+      "points": "Pontos",
+      "prompt": "Enunciado",
+      "promptNotebook": "Descreva a tarefa. Markdown funciona: `code`, listas, tabelas.",
+      "promptPlaceholder": "O que você está perguntando?",
+      "options": "Opções",
+      "tickOne": "marque a única resposta correta",
+      "tickEvery": "marque cada resposta correta — o aluno precisa selecionar exatamente este conjunto",
+      "optionCorrect": "A opção {number} está correta",
+      "option": "Opção {number}",
+      "optionText": "Texto da opção {number}",
+      "removeOption": "Remover opção {number}",
+      "addOption": "Adicionar opção",
+      "manual": "Eu mesmo corrijo esta",
+      "manualHint": "Para respostas que um padrão não consegue julgar — uma explicação, um projeto, um raciocínio. Os envios aguardam na sua fila de correção, e o aluno só sabe se passou depois que você corrigir.",
+      "pattern": "Padrão de resposta",
+      "patternHint": "Uma expressão regular. A comparação ignora maiúsculas e remove espaços nas pontas, então <code>^pandas$</code> aceita <code> PANDAS </code>. Ancore com <code>^</code> e <code>$</code>, a menos que queira corresponder a um trecho.",
+      "saving": "Salvando…",
+      "cancel": "Cancelar",
+      "problems": {
+        "prompt": "Dê um enunciado à pergunta.",
+        "tests": "Escreva os testes ou corrija esta você mesmo.",
+        "testFunction": "Os testes precisam de pelo menos uma função test_*.",
+        "manualChoice": "Uma pergunta de escolha é corrigida pelas opções — desative a correção manual.",
+        "twoOptions": "Uma pergunta de escolha precisa de pelo menos duas opções.",
+        "markCorrect": "Marque qual opção está correta.",
+        "oneCorrect": "Escolha única tem exatamente uma opção correta.",
+        "removedCorrect": "Uma opção correta foi removida — marque a resposta de novo.",
+        "pattern": "Informe o padrão de resposta."
+      },
+      "notebook": {
+        "starter": "Código inicial",
+        "starterHint": "o que abre no editor do aluno — nunca a resposta",
+        "tests": "Testes ocultos",
+        "testsHint": "os alunos veem o nome e o resultado de cada teste, nunca este código",
+        "split": "Os pontos são divididos entre os testes: passar em 2 de 3 rende dois terços, arredondado para baixo.",
+        "review": "Também reviso o código",
+        "reviewHint": "Com testes, eles pontuam primeiro e o envio aguarda na sua fila de correção com o relatório dos testes, onde você define a nota final. Sem testes, você corrige sozinho."
+      },
+      "card": {
+        "save": "Salvar pergunta",
+        "reorder": "Mover pergunta {number}",
+        "noPrompt": "Sem enunciado",
+        "youMark": "Você corrige",
+        "edit": "Editar pergunta",
+        "delete": "Excluir pergunta",
+        "noKey": "Sem gabarito — todo envio aguarda na sua fila de correção.",
+        "matches": "Corresponde a <code>{pattern}</code>"
+      }
+    },
+    "quiz": {
+      "title": "Quiz",
+      "loading": "Carregando…",
+      "notFound": "Quiz não encontrado",
+      "notFoundHint": "Ele pode ter sido excluído.",
+      "back": "Voltar aos quizzes",
+      "noDescription": "Ainda sem descrição.",
+      "published": "Publicado",
+      "draft": "Rascunho",
+      "publishing": "Publicando…",
+      "publish": "Publicar",
+      "all": "Todos os quizzes",
+      "frozenTitle": "Este quiz está publicado e congelado",
+      "frozenGraded": "{count, plural, one {# tentativa foi corrigida} other {# tentativas foram corrigidas}} com estas perguntas e pontuações — editá-las mudaria o significado dessas notas. Crie um novo quiz.",
+      "frozenBody": "Editar as perguntas mudaria o significado de qualquer nota registrada. Crie um novo quiz.",
+      "reward": "Recompensa por passar",
+      "notReady": "Ainda não pode ser publicado",
+      "notReadyBody": "Um quiz precisa de pelo menos uma pergunta — um vazio aprovaria todos com 0 de 0 pontos.",
+      "questions": "Perguntas",
+      "questionsSummary": "{count} · {points, plural, one {# ponto} other {# pontos}} possíveis · aprovação com {pass}%",
+      "noQuestions": "Nenhuma pergunta ainda.",
+      "addQuestion": "Adicionar pergunta",
+      "rules": {
+        "passMark": "Nota de aprovação %",
+        "attempts": "Tentativas",
+        "timeLimit": "Limite de tempo",
+        "difficulty": "Dificuldade",
+        "saving": "Salvando…",
+        "save": "Salvar regras",
+        "hint": "0 tentativas = ilimitadas · vazio = sem limite de tempo"
+      }
+    },
+    "createCourse": {
+      "new": "Novo curso",
+      "title": "Criar um curso",
+      "description": "Você pode renomeá-lo depois. O slug precisa ser único entre os seus cursos.",
+      "owner": "Para quem é",
+      "everyone": "Todos no Datarango (com revisão)",
+      "membersOnly": "Só membros de {org}",
+      "orgHint": "Publicado direto para os membros de {org}, sem revisão. Nunca aparece no catálogo público e é gratuito para eles.",
+      "everyoneHint": "Revisado pelo Datarango antes de ser publicado no catálogo.",
+      "courseTitle": "Título",
+      "titlePlaceholder": "Introdução ao aprendizado de máquina",
+      "slug": "Slug",
+      "summary": "Resumo",
+      "summaryPlaceholder": "O que o aluno leva consigo.",
+      "difficulty": "Dificuldade",
+      "difficultyHint": "Mostrado aos alunos. Cada aula concluída rende 2, 5 ou 10 XP conforme a dificuldade.",
+      "cover": "URL da imagem de capa",
+      "coverHint": "Opcional — um link http(s) absoluto para uma imagem de capa. Você pode trocá-lo depois.",
+      "cancel": "Cancelar",
+      "creating": "Criando…",
+      "create": "Criar curso"
+    },
+    "overview": {
+      "overview": "Apresentação",
+      "overviewHint": "O que o curso aborda e para quem é. Este é o texto longo da página do curso; o resumo é a linha do cartão.",
+      "overviewPlaceholder": "Comece pelo problema que o curso resolve, como ele é estruturado e o que os alunos vão construir.",
+      "characters": "{used, number} / {max, number} caracteres",
+      "outcomes": "O que você vai aprender",
+      "outcomesHint": "Um resultado por linha. Eles aparecem em grade no topo da página do curso, então comece pelo verbo — “Construir um pipeline de recuperação”, não “Recuperação”.",
+      "addOutcome": "Adicionar resultado",
+      "prerequisites": "Pré-requisitos",
+      "prerequisitesHint": "O que a pessoa já deve saber. Deixe vazio se o curso não pressupõe nada.",
+      "addPrerequisite": "Adicionar pré-requisito",
+      "audience": "Para quem é",
+      "audienceHint": "Uma linha que nomeia o público. Ajuda a decidir rápido se o curso serve.",
+      "audiencePlaceholder": "Analistas migrando para aprendizado de máquina",
+      "difficulty": "Dificuldade",
+      "difficultyHint": "Mostrado na página do curso. Cada aula concluída rende 2, 5 ou 10 XP conforme a dificuldade.",
+      "entryTooLong": "Cada entrada deve ter no máximo {max} caracteres.",
+      "saving": "Salvando…",
+      "save": "Salvar apresentação",
+      "entry": "{label} {number}",
+      "removeEntry": "Remover {label} {number}"
+    },
+    "createQuiz": {
+      "new": "Novo quiz",
+      "title": "Criar um quiz",
+      "description": "As configurações podem ser editadas até a publicação. Publicar torna o quiz visível aos alunos e o congela.",
+      "quizTitle": "Título",
+      "titlePlaceholder": "Revisão dos fundamentos de pandas",
+      "quizDescription": "Descrição",
+      "descriptionPlaceholder": "O que este quiz verifica.",
+      "difficulty": "Dificuldade",
+      "passMark": "Nota de aprovação %",
+      "attempts": "Tentativas",
+      "attemptsHint": "0 = ilimitadas",
+      "timeLimit": "Limite de tempo",
+      "timeLimitHint": "minutos, vazio = sem limite",
+      "cancel": "Cancelar",
+      "creating": "Criando…",
+      "create": "Criar quiz"
+    },
+    "exercise": {
+      "change": "Trocar o exercício de {module}",
+      "set": "Definir o exercício de {module}",
+      "isSet": "Exercício definido",
+      "none": "Sem exercício",
+      "title": "Exercício de fim de módulo",
+      "description": "{module} só é concluído quando todas as aulas estão feitas <em>e</em> este quiz é aprovado. Só quizzes publicados podem ser usados — um rascunho é invisível para os alunos, então o módulo nunca poderia ser concluído.",
+      "loading": "Carregando seus quizzes…",
+      "empty": "Nenhum quiz publicado ainda",
+      "drafts": "Você tem {count, plural, one {# rascunho} other {# rascunhos}} — publique um para usá-lo como exercício.",
+      "emptyHint": "Crie um quiz, adicione as perguntas e publique-o.",
+      "goToQuizzes": "Ir para os quizzes",
+      "quizLine": "Aprovação com {pass}% · {attempts, plural, =0 {tentativas ilimitadas} one {# tentativa} other {# tentativas}}",
+      "current": "Definido atualmente: <strong>{title}</strong>.",
+      "unlisted": "Mostrando seus {shown} quizzes atualizados mais recentemente — mais {more} não listados.",
+      "close": "Fechar"
+    },
+    "pricing": {
+      "free": "Gratuito",
+      "freeHint": "Qualquer pessoa pode se inscrever. Bom para um primeiro curso ou como porta de entrada para um pago.",
+      "paid": "Pago",
+      "paidHint": "Alunos e organizações compram com dinheiro, tokens ou qualquer um dos dois.",
+      "payWith": "Os alunos podem pagar com",
+      "modes": {
+        "both": {
+          "title": "Dinheiro ou tokens",
+          "hint": "Os alunos escolhem como pagar."
+        },
+        "cash": {
+          "title": "Só dinheiro",
+          "hint": "Pagamento com cartão ou banco; tokens não o desbloqueiam."
+        },
+        "tokens": {
+          "title": "Só tokens",
+          "hint": "Desbloqueado com tokens; sem pagamento em dinheiro."
+        }
+      },
+      "currency": "Moeda",
+      "currencies": {
+        "NGN": "Naira (₦)",
+        "USD": "Dólares americanos ($)"
+      },
+      "price": "Preço",
+      "learnersPay": "Os alunos pagam",
+      "or": "ou",
+      "tokens": "{count, plural, one {# token} other {# tokens}}",
+      "rate": "Um token vale {value}. O preço em tokens é arredondado para cima e acompanha o preço em dinheiro.",
+      "publishedNote": "Este curso está publicado, então gratuito ou pago está definido. Você ainda pode mudar o preço para futuros compradores; quem já comprou mantém o acesso.",
+      "saving": "Salvando…",
+      "save": "Salvar preço",
+      "onSale": "À venda"
+    },
+    "quizzes": {
+      "columns": {
+        "quiz": "Quiz",
+        "rules": "Regras",
+        "status": "Status",
+        "updated": "Atualizado"
+      },
+      "noDescription": "Sem descrição.",
+      "rules": "Aprovação com {pass}% · {attempts, plural, =0 {Tentativas ilimitadas} one {# tentativa} other {# tentativas}} · {timed, select, no {Sem limite de tempo} other {{minutes} min}}",
+      "published": "Publicado",
+      "draft": "Rascunho",
+      "open": "Abrir",
+      "delete": "Excluir",
+      "title": "Quizzes",
+      "subtitle": "Quizzes independentes que você pode anexar a uma aula ou definir como exercício de módulo.",
+      "empty": "Nenhum quiz ainda",
+      "emptyHint": "Todo módulo precisa de um exercício de fim de módulo antes que o curso possa ser publicado, e esse exercício é um quiz — então este costuma ser o primeiro passo.",
+      "deleteDialog": {
+        "title": "Excluir {title}?",
+        "description": "O rascunho e suas perguntas são removidos de vez. Uma aula que o use vai mostrá-lo como indisponível até você escolher outro quiz.",
+        "cancel": "Cancelar",
+        "deleting": "Excluindo…",
+        "confirm": "Excluir quiz"
+      }
+    },
+    "courseActions": {
+      "unpublish": "Remover publicação",
+      "takenDown": {
+        "title": "{who, select, staff {O Datarango} other {Sua organização}} removeu a publicação deste curso em {when}",
+        "fixOrg": "Corrija o necessário e publique-o de novo para sua organização.",
+        "fixReview": "Corrija o necessário e envie-o de novo para revisão."
+      },
+      "delete": {
+        "button": "Excluir curso",
+        "title": "Excluir {title}?",
+        "description": "O curso, seus módulos e itens são removidos de vez. Ninguém se inscreveu nem o comprou, então nenhum aluno perde nada.",
+        "cancel": "Cancelar",
+        "deleting": "Excluindo…"
+      }
+    },
+    "proctoring": {
+      "title": "Supervisão",
+      "toggle": "Supervisionar este quiz",
+      "on": "Ligada: verificações do navegador enquanto os alunos fazem",
+      "off": "Desligada",
+      "standard": "Padrão",
+      "strict": "Rigorosa",
+      "checks": {
+        "fullscreen": {
+          "label": "Tela cheia",
+          "hint": "O quiz roda em tela cheia; sair dela é registrado após a tolerância."
+        },
+        "tabSwitch": {
+          "label": "Troca de aba e janela",
+          "hint": "Trocar de aba, minimizar ou focar outra janela."
+        },
+        "copyPaste": {
+          "label": "Copiar e colar",
+          "hint": "Bloqueado, e cada tentativa é registrada."
+        },
+        "extraDisplay": {
+          "label": "Telas extras",
+          "hint": "Uma segunda tela conectada, quando o navegador consegue detectar."
+        },
+        "camera": {
+          "label": "Câmera",
+          "hint": "Precisa estar ligada para começar. Só autovisualização; nada é gravado."
+        },
+        "microphone": {
+          "label": "Microfone",
+          "hint": "Precisa estar ligado para começar. Nada é gravado."
+        }
+      },
+      "grace": "Tolerância (segundos)",
+      "saving": "Salvando…",
+      "save": "Salvar supervisão",
+      "hint": "Os alunos sabem o que é verificado antes de começar. Os relatórios são sinais para você revisar; nada é descontado automaticamente."
+    },
+    "reward": {
+      "current": "pagando atualmente {count, plural, one {# token} other {# tokens}}",
+      "tokens": "Tokens",
+      "perUser": "Vezes por pessoa",
+      "saving": "Salvando…",
+      "update": "Atualizar recompensa",
+      "set": "Definir recompensa",
+      "removing": "Removendo…",
+      "remove": "Remover",
+      "hint": "Os alunos veem isso antes de fazer o quiz. Mudar afeta só aprovações futuras — tokens já ganhos continuam ganhos.",
+      "none": "Ainda sem recompensa. Defina uma e os alunos recebem automaticamente ao passar.",
+      "default": "Recompensa"
+    },
+    "courses": {
+      "title": "Cursos",
+      "subtitle": "Tudo o que você está criando.",
+      "status": "Status",
+      "noMatch": "Nenhum curso corresponde a estes filtros",
+      "empty": "Nenhum curso ainda",
+      "noMatchHint": "Tente outro filtro.",
+      "emptyHint": "Crie seu primeiro curso para começar a montar módulos e aulas.",
+      "course": "Curso",
+      "updated": "Atualizado",
+      "orgOnly": "Só {org}",
+      "organization": "Organização"
+    },
+    "attachments": {
+      "cap": "{type} até {size}",
+      "remove": "Remover {name}",
+      "upload": "Enviar arquivo",
+      "fromLibrary": "Da biblioteca",
+      "linkName": "Nome (opcional)",
+      "linkNameAria": "Nome do link",
+      "linkAddress": "Endereço do link",
+      "addLink": "Adicionar link",
+      "libraryTitle": "Anexar arquivos da sua biblioteca",
+      "libraryConfirm": "Anexar"
+    },
+    "attempts": {
+      "title": "Tentativas",
+      "flagged": "{count} com relatórios de supervisão",
+      "learner": "Aluno {id}",
+      "passed": "Aprovado",
+      "notPassed": "Não aprovado",
+      "reports": "{count, plural, one {# relatório} other {# relatórios}}",
+      "clean": "Supervisionado · sem ocorrências",
+      "violations": {
+        "fullscreen_exit": "Saiu da tela cheia",
+        "tab_hidden": "Trocou de aba ou minimizou",
+        "window_blur": "Focou outra janela",
+        "copy": "Tentou copiar",
+        "paste": "Tentou colar",
+        "extra_display": "Tela extra conectada",
+        "camera_off": "Câmera desligada",
+        "microphone_off": "Microfone desligado"
+      },
+      "disclaimer": "Informado pelo navegador do aluno (verificações {preset, select, strict {rigorosas} other {padrão}}), então trate como um sinal, não como prova."
+    },
+    "quizImport": {
+      "csv": {
+        "empty": "O arquivo está vazio.",
+        "header": "A primeira linha precisa ser o cabeçalho do modelo (type, question, …, answer).",
+        "type": "Linha {line}: type precisa ser single, multiple ou short.",
+        "prompt": "Linha {line}: a pergunta está vazia.",
+        "points": "Linha {line}: points precisa ser um número inteiro de 1 a 100.",
+        "answer": "Linha {line}: a resposta está vazia.",
+        "twoOptions": "Linha {line}: uma pergunta de escolha precisa de pelo menos duas opções.",
+        "unknownAnswer": "Linha {line}: a resposta {answer} não é uma das opções.",
+        "oneAnswer": "Linha {line}: uma pergunta de resposta única tem exatamente uma letra de resposta.",
+        "noQuestions": "Nenhuma pergunta encontrada abaixo do cabeçalho."
+      },
+      "creating": "Criando o quiz…",
+      "adding": "Adicionando a pergunta {number} de {total}…",
+      "publishing": "Publicando…",
+      "imported": "{count, plural, one {# pergunta importada} other {# perguntas importadas}}.",
+      "failed": "A importação falhou.",
+      "title": "Enviar perguntas de uma planilha",
+      "hint": "Uma pergunta por linha: escolha única ou múltipla (respostas por letra) e respostas curtas (respostas aceitas separadas por |). Salve como CSV e envie.",
+      "template": "Modelo de exemplo",
+      "importing": "Importando…",
+      "upload": "Enviar CSV",
+      "more": "…e mais {count}."
+    },
+    "questionImport": {
+      "rows": {
+        "unknownKind": "Tipo “{kind}” desconhecido. Use mcq, multi_select, short_answer ou code_snippet.",
+        "noKind": "Falta o tipo.",
+        "noPrompt": "Falta o enunciado.",
+        "points": "Os pontos precisam ser um número inteiro de pelo menos 1, não “{points}”.",
+        "twoOptions": "Informe pelo menos duas opções, separadas por |.",
+        "tooManyOptions": "Opções demais.",
+        "noLetter": "Falta correct: informe a letra da opção, por ex. A.",
+        "unknownLetter": "correct indica a opção “{letter}”, que não existe.",
+        "oneCorrect": "Escolha única tem exatamente uma opção correta; use multi_select para mais.",
+        "noPattern": "Falta correct: informe o padrão de resposta ou defina manual_review como yes.",
+        "badPattern": "“{pattern}” não é um padrão válido."
+      }
+    },
+    "save": {
+      "saving": "Salvando…",
+      "failed": "A última alteração não foi salva",
+      "saved": "Salvo · {ago}",
+      "ago": {
+        "now": "agora mesmo",
+        "seconds": "há {count} s",
+        "minutes": "há {count} min",
+        "while": "há algum tempo"
+      }
+    },
+    "cover": {
+      "title": "Imagem de capa",
+      "hint": "Exibida nos cartões do catálogo e na página do curso.",
+      "label": "Capa do curso",
+      "folder": "Capas de cursos"
+    },
+    "upload": {
+      "progress": "Enviando… {percent}%",
+      "cancel": "Cancelar",
+      "aria": "Progresso do envio"
+    },
+    "markdown": {
+      "heading": "Título",
+      "subheading": "Subtítulo",
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "strike": "Tachado",
+      "code": "Código em linha",
+      "link": "Link",
+      "bullet": "Lista com marcadores",
+      "numbered": "Lista numerada",
+      "quote": "Citação",
+      "codeBlock": "Bloco de código",
+      "undo": "Desfazer",
+      "redo": "Refazer",
+      "linkPrompt": "Endereço do link",
+      "aria": "Formatação"
+    },
+    "inlineEdit": {
+      "rename": "{label} (clique para renomear)"
+    }
   }
 }

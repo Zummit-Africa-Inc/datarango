@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { Button } from "@datarango/ui";
 
 /**
@@ -17,21 +19,22 @@ export const UploadProgress = ({
   fraction: number;
   onCancel?: () => void;
 }) => {
+  const t = useTranslations("courseBuilder.upload");
   const percent = Math.min(100, Math.round(fraction * 100));
 
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between text-xs">
-        <span className="text-muted-foreground">Uploading… {percent}%</span>
+        <span className="text-muted-foreground">{t("progress", { percent })}</span>
         {onCancel && (
           <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
-            Cancel
+            {t("cancel")}
           </Button>
         )}
       </div>
       <div
         role="progressbar"
-        aria-label="Upload progress"
+        aria-label={t("aria")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}

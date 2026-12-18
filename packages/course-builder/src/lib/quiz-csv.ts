@@ -70,24 +70,41 @@ export const parseCsv = (text: string): string[][] => {
 
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+/** A bad file or row: a key under courseBuilder.quizImport.csv, with what it needs. */
+export interface CsvProblem {
+  code:
+    | "empty"
+    | "header"
+    | "type"
+    | "prompt"
+    | "points"
+    | "answer"
+    | "twoOptions"
+    | "unknownAnswer"
+    | "oneAnswer"
+    | "noQuestions";
+  line?: number;
+  answer?: string;
+}
+
 export interface ParsedQuiz {
   questions: AddQuestionInput[];
-  errors: string[];
+  errors: CsvProblem[];
 }
 
 /** Turns an uploaded sheet into questions, with a readable error per bad row. */
 export const questionsFromCsv = (text: string): ParsedQuiz => {
   const rows = parseCsv(text);
-  const errors: string[] = [];
+  const errors: CsvProblem[] = [];
   const questions: AddQuestionInput[] = [];
-  if (rows.length === 0) return { questions, errors: ["The file is empty."] };
+  if (rows.length === 0) return { questions, errors: [{ code: "empty" }] };
 
   const header = rows[0]!.map((h) => h.trim().toLowerCase());
   const col = (name: string) => header.indexOf(name);
   if (col("type") < 0 || col("question") < 0 || col("answer") < 0) {
     return {
       questions,
-      errors: ["The first row must be the template's header (type, question, …, answer)."],
+      errors: [{ code: "header" }],
     };
   }
 
@@ -104,12 +121,12 @@ export const questionsFromCsv = (text: string): ParsedQuiz => {
     const points = get("points") ? Number(get("points")) : 1;
     const answer = get("answer");
 
-    if (!kind) return errors.push(`Row ${line}: type must be single, multiple or short.`);
-    if (!prompt) return errors.push(`Row ${line}: the question is empty.`);
+    if (!kind) return errors.push({ code: "type", line });
+    if (!prompt) return errors.push({ code: "prompt", line });
     if (!Number.isInteger(points) || points < 1 || points > 100) {
-      return errors.push(`Row ${line}: points must be a whole number from 1 to 100.`);
+      return errors.push({ code: "points", line });
     }
-    if (!answer) return errors.push(`Row ${line}: the answer is empty.`);
+    if (!answer) return errors.push({ code: "answer", line });
 
     if (kind === "shortAnswer") {
       const accepted = answer
@@ -129,8 +146,7 @@ export const questionsFromCsv = (text: string): ParsedQuiz => {
     const options = ["a", "b", "c", "d", "e", "f"]
       .map((id) => ({ id, text: get(`option_${id}`) }))
       .filter((o) => o.text);
-    if (options.length < 2)
-      return errors.push(`Row ${line}: a choice question needs at least two options.`);
+    if (options.length < 2) return errors.push({ code: "twoOptions", line });
 
     const correct = answer
       .split(/[;,\s]+/)
@@ -138,18 +154,19 @@ export const questionsFromCsv = (text: string): ParsedQuiz => {
       .filter(Boolean);
     const unknown = correct.filter((id) => !options.some((o) => o.id === id));
     if (unknown.length > 0) {
-      return errors.push(
-        `Row ${line}: answer ${unknown.join(", ").toUpperCase()} isn't one of the options.`,
-      );
+      return errors.push({
+        code: "unknownAnswer",
+        line,
+        answer: unknown.join(", ").toUpperCase(),
+      });
     }
     if (kind === "mcq" && correct.length !== 1) {
-      return errors.push(`Row ${line}: a single-answer question has exactly one answer letter.`);
+      return errors.push({ code: "oneAnswer", line });
     }
     questions.push({ kind, prompt, points, options, correct });
   });
 
-  if (questions.length === 0 && errors.length === 0)
-    errors.push("No questions found below the header.");
+  if (questions.length === 0 && errors.length === 0) errors.push({ code: "noQuestions" });
   return { questions, errors };
 };
 

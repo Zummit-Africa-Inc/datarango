@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useApi } from "@datarango/api";
 
 /**
@@ -100,12 +102,17 @@ export const useMyCreatorProfile = () =>
     },
   );
 
-export const useSaveCreatorProfile = () =>
-  useApi.mutation<CreatorProfileInput, CreatorProfile>("/learning/catalog/me/creator-profile", {
-    method: "PUT",
-    invalidates: [PROFILE],
-    toast: { success: "Public profile saved" },
-  });
+export const useSaveCreatorProfile = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<CreatorProfileInput, CreatorProfile>(
+    "/learning/catalog/me/creator-profile",
+    {
+      method: "PUT",
+      invalidates: [PROFILE],
+      toast: { success: t("profileSaved") },
+    },
+  );
+};
 
 // ── Audience ───────────────────────────────────────────────────────────────
 
@@ -138,11 +145,13 @@ export const useMyFollowing = (page: number) =>
     params: { page, pageSize: 20 },
   });
 
-export const useFollow = () =>
-  useApi.mutation<{ creatorId: string }, { following: boolean; followerCount: number }>(
+export const useFollow = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ creatorId: string }, { following: boolean; followerCount: number }>(
     (v) => `/learning/catalog/creators/${v.creatorId}/follow`,
-    { invalidates: [FOLLOWERS, FOLLOWING], toast: { success: "Following" } },
+    { invalidates: [FOLLOWERS, FOLLOWING], toast: { success: t("following") } },
   );
+};
 
 export const useUnfollow = () =>
   useApi.mutation<{ creatorId: string }, { following: boolean; followerCount: number }>(
@@ -150,11 +159,13 @@ export const useUnfollow = () =>
     { method: "DELETE", invalidates: [FOLLOWERS, FOLLOWING] },
   );
 
-export const useRemoveFollower = () =>
-  useApi.mutation<{ userId: string }, { removed: boolean }>(
+export const useRemoveFollower = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ userId: string }, { removed: boolean }>(
     (v) => `/learning/catalog/me/followers/${v.userId}`,
-    { method: "DELETE", invalidates: [FOLLOWERS], toast: { success: "Follower removed" } },
+    { method: "DELETE", invalidates: [FOLLOWERS], toast: { success: t("followerRemoved") } },
   );
+};
 
 export interface CourseFavoriteSummary {
   courseId: string;
@@ -190,8 +201,9 @@ export const useModeration = () =>
     orgScoped: false,
   });
 
-export const useSaveModeration = () =>
-  useApi.mutation<
+export const useSaveModeration = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<
     Partial<
       Pick<
         CreatorModeration,
@@ -202,8 +214,9 @@ export const useSaveModeration = () =>
   >("/learning/catalog/me/moderation", {
     method: "PUT",
     invalidates: [MODERATION],
-    toast: { success: "Moderation settings saved" },
+    toast: { success: t("moderationSaved") },
   });
+};
 
 export interface BlockedPerson {
   userId: string;
@@ -217,17 +230,24 @@ export const useBlocks = () =>
     orgScoped: false,
   });
 
-export const useBlock = () =>
-  useApi.mutation<{ userId: string; reason?: string }, unknown>("/learning/catalog/me/blocks", {
-    invalidates: [BLOCKS, FOLLOWERS],
-    toast: { success: "Learner blocked" },
-  });
-
-export const useUnblock = () =>
-  useApi.mutation<{ userId: string }, { unblocked: boolean }>(
-    (v) => `/learning/catalog/me/blocks/${v.userId}`,
-    { method: "DELETE", invalidates: [BLOCKS], toast: { success: "Learner unblocked" } },
+export const useBlock = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ userId: string; reason?: string }, unknown>(
+    "/learning/catalog/me/blocks",
+    {
+      invalidates: [BLOCKS, FOLLOWERS],
+      toast: { success: t("learnerBlocked") },
+    },
   );
+};
+
+export const useUnblock = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ userId: string }, { unblocked: boolean }>(
+    (v) => `/learning/catalog/me/blocks/${v.userId}`,
+    { method: "DELETE", invalidates: [BLOCKS], toast: { success: t("learnerUnblocked") } },
+  );
+};
 
 // ── Economy defaults ───────────────────────────────────────────────────────
 
@@ -246,12 +266,14 @@ const ECONOMY = ["creator-economy-settings"];
 export const useEconomySettings = () =>
   useApi.query<CreatorEconomySettings>(ECONOMY, "/economy/creator/settings", { orgScoped: false });
 
-export const useSaveEconomySettings = () =>
-  useApi.mutation<
+export const useSaveEconomySettings = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<
     Partial<Omit<CreatorEconomySettings, "creatorId" | "updatedAt">>,
     CreatorEconomySettings
   >("/economy/creator/settings", {
     method: "PUT",
     invalidates: [ECONOMY],
-    toast: { success: "Economy settings saved" },
+    toast: { success: t("economySaved") },
   });
+};

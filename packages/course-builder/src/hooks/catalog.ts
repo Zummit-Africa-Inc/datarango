@@ -2,6 +2,8 @@
 
 import type { Difficulty } from "@datarango/ui";
 
+import { useTranslations } from "next-intl";
+
 import { useApi } from "@datarango/api";
 
 /**
@@ -277,14 +279,16 @@ export const useCourseOwnerOrgs = () => {
  * Creates a course owned by an org, for its members only. The org comes from
  * the path; the gateway checks membership and org.courses.manage.
  */
-export const useCreateOrgCourse = () =>
-  useApi.mutation<
+export const useCreateOrgCourse = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<
     Omit<CreateCourseInput, "prices" | "creatorRevenueShareBps"> & { orgId: string },
     Course
   >((v) => `/learning/catalog/orgs/${v.orgId}/courses`, {
     invalidates: [COURSES],
-    toast: { success: "Course created" },
+    toast: { success: t("courseCreated") },
   });
+};
 
 /** Publishes an org course straight to that org's members. No platform review. */
 /** Org courses: everyone (reviewed first) or the org's members only (no review). */
@@ -298,20 +302,28 @@ export const useSetOrgCourseVisibility = (courseId: string, orgId: string) =>
     },
   );
 
-export const usePublishOrgCourse = (courseId: string, orgId: string) =>
-  useApi.mutation<void, Course>(`/learning/catalog/orgs/${orgId}/courses/${courseId}/publish`, {
-    invalidates: [COURSES, courseTreeKey(courseId)],
-    toast: { success: "Published to your organization" },
-  });
+export const usePublishOrgCourse = (courseId: string, orgId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<void, Course>(
+    `/learning/catalog/orgs/${orgId}/courses/${courseId}/publish`,
+    {
+      invalidates: [COURSES, courseTreeKey(courseId)],
+      toast: { success: t("publishedToOrg") },
+    },
+  );
+};
 
-export const useCreateCourse = () =>
-  useApi.mutation<CreateCourseInput, Course>("/learning/catalog/courses", {
+export const useCreateCourse = () => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<CreateCourseInput, Course>("/learning/catalog/courses", {
     invalidates: [COURSES],
-    toast: { success: "Course created" },
+    toast: { success: t("courseCreated") },
   });
+};
 
-export const useUpdateCourse = (courseId: string) =>
-  useApi.mutation<
+export const useUpdateCourse = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<
     {
       title?: string;
       summary?: string;
@@ -324,8 +336,9 @@ export const useUpdateCourse = (courseId: string) =>
   >(`/learning/catalog/courses/${courseId}`, {
     method: "PATCH",
     invalidates: [COURSES, courseTreeKey(courseId)],
-    toast: { success: "Course updated" },
+    toast: { success: t("courseUpdated") },
   });
+};
 
 /**
  * The description fields, on their own route because they are the one course
@@ -349,12 +362,17 @@ export interface CourseOverviewInput {
   difficulty?: Difficulty;
 }
 
-export const useUpdateCourseOverview = (courseId: string) =>
-  useApi.mutation<CourseOverviewInput, Course>(`/learning/catalog/courses/${courseId}/overview`, {
-    method: "PUT",
-    invalidates: [COURSES, courseTreeKey(courseId)],
-    toast: { success: "Overview saved" },
-  });
+export const useUpdateCourseOverview = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<CourseOverviewInput, Course>(
+    `/learning/catalog/courses/${courseId}/overview`,
+    {
+      method: "PUT",
+      invalidates: [COURSES, courseTreeKey(courseId)],
+      toast: { success: t("overviewSaved") },
+    },
+  );
+};
 
 /**
  * Hands the draft to the platform for review.
@@ -371,11 +389,13 @@ export const useUpdateCourseOverview = (courseId: string) =>
  * in a queue wasting a reviewer's time on a problem only the creator can fix.
  * The default error toast carries the server's message.
  */
-export const useSubmitForReview = (courseId: string) =>
-  useApi.mutation<void, Course>(`/learning/catalog/courses/${courseId}/submit`, {
+export const useSubmitForReview = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<void, Course>(`/learning/catalog/courses/${courseId}/submit`, {
     invalidates: [COURSES, courseTreeKey(courseId), REVIEW],
-    toast: { success: "Submitted for review" },
+    toast: { success: t("submittedForReview") },
   });
+};
 
 /**
  * Takes it back out of the queue.
@@ -383,11 +403,13 @@ export const useSubmitForReview = (courseId: string) =>
  * The creator changing their mind — distinct from a reviewer rejecting, which
  * carries a reason and a different audit trail.
  */
-export const useWithdrawFromReview = (courseId: string) =>
-  useApi.mutation<void, Course>(`/learning/catalog/courses/${courseId}/withdraw`, {
+export const useWithdrawFromReview = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<void, Course>(`/learning/catalog/courses/${courseId}/withdraw`, {
     invalidates: [COURSES, courseTreeKey(courseId), REVIEW],
-    toast: { success: "Withdrawn — back to draft" },
+    toast: { success: t("withdrawn") },
   });
+};
 
 export interface UnpublishCheck {
   courseId: string;
@@ -405,14 +427,16 @@ export const useUnpublishCheck = (courseId: string, enabled: boolean) =>
   );
 
 /** Back to draft; the server refuses while anyone is part-way through. */
-export const useUnpublishCourse = (courseId: string) =>
-  useApi.mutation<{ reason?: string }, { course: Course; activeLearners: number }>(
+export const useUnpublishCourse = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ reason?: string }, { course: Course; activeLearners: number }>(
     `/learning/catalog/courses/${courseId}/unpublish`,
     {
       invalidates: [COURSES, courseTreeKey(courseId), ["unpublish-check", courseId]],
-      toast: { success: "Unpublished. The course is a draft again." },
+      toast: { success: t("unpublished") },
     },
   );
+};
 
 /** Whether the author can delete it: nobody may ever have enrolled in or bought it. */
 export const useCourseUsage = (courseId: string) =>
@@ -423,20 +447,24 @@ export const useCourseUsage = (courseId: string) =>
   );
 
 /** Gone for good, with its modules and items; refused once anyone enrolled or bought it. */
-export const useDeleteCourse = (courseId: string) =>
-  useApi.mutation<void, { deleted: boolean }>(`/learning/catalog/courses/${courseId}`, {
+export const useDeleteCourse = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<void, { deleted: boolean }>(`/learning/catalog/courses/${courseId}`, {
     method: "DELETE",
     invalidates: [COURSES],
-    toast: { success: "Course deleted" },
+    toast: { success: t("courseDeleted") },
   });
+};
 
 // ── Modules ────────────────────────────────────────────────────────────────
 
-export const useAddModule = (courseId: string) =>
-  useApi.mutation<{ title: string; summary: string; position: number }, CourseTreeModule>(
+export const useAddModule = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ title: string; summary: string; position: number }, CourseTreeModule>(
     `/learning/catalog/courses/${courseId}/modules`,
-    { invalidates: [courseTreeKey(courseId)], toast: { success: "Module added" } },
+    { invalidates: [courseTreeKey(courseId)], toast: { success: t("moduleAdded") } },
   );
+};
 
 export const useUpdateModule = (courseId: string) =>
   useApi.mutation<ModuleInput, CourseTreeModule>((v) => `/learning/catalog/modules/${v.moduleId}`, {
@@ -444,15 +472,17 @@ export const useUpdateModule = (courseId: string) =>
     invalidates: [courseTreeKey(courseId)],
   });
 
-export const useRemoveModule = (courseId: string) =>
-  useApi.mutation<{ moduleId: string }, { lessonsRemoved: number }>(
+export const useRemoveModule = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ moduleId: string }, { lessonsRemoved: number }>(
     (v) => `/learning/catalog/modules/${v.moduleId}`,
     {
       method: "DELETE",
       invalidates: [courseTreeKey(courseId)],
-      toast: { success: "Module removed" },
+      toast: { success: t("moduleRemoved") },
     },
   );
+};
 
 /** The id list must be a full permutation — the backend rejects partial lists. */
 export const useReorderModules = (courseId: string) =>
@@ -463,8 +493,9 @@ export const useReorderModules = (courseId: string) =>
 
 // ── Lessons ────────────────────────────────────────────────────────────────
 
-export const useAddLesson = (courseId: string) =>
-  useApi.mutation<
+export const useAddLesson = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<
     LessonFields & {
       moduleId: string;
       kind: LessonKind;
@@ -475,8 +506,9 @@ export const useAddLesson = (courseId: string) =>
     Lesson
   >((v) => `/learning/catalog/modules/${v.moduleId}/lessons`, {
     invalidates: [courseTreeKey(courseId)],
-    toast: { success: "Lesson added" },
+    toast: { success: t("lessonAdded") },
   });
+};
 
 export const useUpdateLesson = (courseId: string) =>
   useApi.mutation<LessonFields & { lessonId: string }, Lesson>(
@@ -484,15 +516,17 @@ export const useUpdateLesson = (courseId: string) =>
     { method: "PATCH", invalidates: [courseTreeKey(courseId)] },
   );
 
-export const useRemoveLesson = (courseId: string) =>
-  useApi.mutation<{ lessonId: string }, { removed: boolean }>(
+export const useRemoveLesson = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ lessonId: string }, { removed: boolean }>(
     (v) => `/learning/catalog/lessons/${v.lessonId}`,
     {
       method: "DELETE",
       invalidates: [courseTreeKey(courseId)],
-      toast: { success: "Lesson removed" },
+      toast: { success: t("lessonRemoved") },
     },
   );
+};
 
 export const useReorderLessons = (courseId: string) =>
   useApi.mutation<{ moduleId: string; lessonIdsInOrder: string[] }, { reordered: number }>(

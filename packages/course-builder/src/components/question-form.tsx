@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Plus, Trash2 } from "lucide-react";
 
 import { CodeEditor } from "@datarango/notebook";
 import { Button, Checkbox, Input, Label, Textarea } from "@datarango/ui";
 
 import {
-  QUESTION_KIND_LABELS,
   isChoiceKind,
   type AuthoredQuestion,
   type QuestionKind,
@@ -71,39 +71,49 @@ export const draftFromQuestion = (question: AuthoredQuestion): QuestionDraft => 
  * validation so a creator finds out before the round trip — but the server still
  * checks, and its answer is the one that counts.
  */
-export const draftProblem = (draft: QuestionDraft): string | null => {
-  if (!draft.prompt.trim()) return "Give the question a prompt.";
+/** A draft's problem, as a key under courseBuilder.question.problems. */
+export type DraftProblem =
+  | "prompt"
+  | "tests"
+  | "testFunction"
+  | "manualChoice"
+  | "twoOptions"
+  | "markCorrect"
+  | "oneCorrect"
+  | "removedCorrect"
+  | "pattern";
+
+export const draftProblem = (draft: QuestionDraft): DraftProblem | null => {
+  if (!draft.prompt.trim()) return "prompt";
 
   if (draft.kind === "notebook") {
     const tests = draft.correct[0]?.trim() ?? "";
     if (!tests) {
-      return draft.requiresManualGrading ? null : "Write the tests, or mark this one yourself.";
+      return draft.requiresManualGrading ? null : "tests";
     }
-    return tests.includes("def test_") ? null : "The tests need at least one test_* function.";
+    return tests.includes("def test_") ? null : "testFunction";
   }
 
   // A manually-graded question is the one case with no key to validate — the
   // usual "needs an answer" rule is inverted, so it returns before reaching it.
   if (draft.requiresManualGrading) {
-    return isChoiceKind(draft.kind)
-      ? "A choice question is graded by its options — turn off manual marking."
-      : null;
+    return isChoiceKind(draft.kind) ? "manualChoice" : null;
   }
 
   if (isChoiceKind(draft.kind)) {
     const filled = draft.options.filter((o) => o.text.trim());
-    if (filled.length < 2) return "A choice question needs at least two options.";
-    if (draft.correct.length === 0) return "Mark which option is correct.";
+    if (filled.length < 2) return "twoOptions";
+    if (draft.correct.length === 0) return "markCorrect";
     if (draft.kind === "mcq" && draft.correct.length !== 1) {
-      return "Multiple choice takes exactly one correct option.";
+      return "oneCorrect";
     }
     if (!draft.correct.every((id) => filled.some((o) => o.id === id))) {
-      return "A correct option was removed — mark the answer again.";
+      return "removedCorrect";
     }
     return null;
   }
 
-  return draft.correct[0]?.trim() ? null : "Give the answer pattern.";
+  return draft.correct[0]?.trim() ? null : "pattern";
 };
 
 /** Drops blank options so a half-filled row never reaches the answer key. */
@@ -152,6 +162,8 @@ export const QuestionForm = ({
   submitLabel: string;
   pending: boolean;
 }) => {
+  const t = useTranslations("courseBuilder.question");
+  const tk = useTranslations("courseBuilder.questionKinds");
   const [showProblem, setShowProblem] = useState(false);
   const problem = draftProblem(draft);
 
@@ -207,7 +219,7 @@ export const QuestionForm = ({
     <form onSubmit={submit} className="space-y-3">
       <div className="flex flex-wrap items-end gap-3">
         <div className="space-y-1.5">
-          <Label htmlFor="question-kind">Type</Label>
+          <Label htmlFor="question-kind">{t("type")}</Label>
           <select
             id="question-kind"
             className="border-input bg-background h-9 rounded-xs border px-2 text-sm"
@@ -216,14 +228,14 @@ export const QuestionForm = ({
           >
             {KINDS.map((kind) => (
               <option key={kind} value={kind}>
-                {QUESTION_KIND_LABELS[kind]}
+                {tk(kind)}
               </option>
             ))}
           </select>
         </div>
 
         <div className="w-24 space-y-1.5">
-          <Label htmlFor="question-points">Points</Label>
+          <Label htmlFor="question-points">{t("points")}</Label>
           <Input
             id="question-points"
             type="number"
@@ -237,17 +249,13 @@ export const QuestionForm = ({
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="question-prompt">Prompt</Label>
+        <Label htmlFor="question-prompt">{t("prompt")}</Label>
         <Textarea
           id="question-prompt"
           rows={draft.kind === "notebook" ? 5 : 2}
           value={draft.prompt}
           onChange={(e) => onChange({ ...draft, prompt: e.target.value })}
-          placeholder={
-            draft.kind === "notebook"
-              ? "Describe the task. Markdown works: `code`, lists, tables."
-              : "What are you asking?"
-          }
+          placeholder={draft.kind === "notebook" ? t("promptNotebook") : t("promptPlaceholder")}
         />
       </div>
 
@@ -256,11 +264,9 @@ export const QuestionForm = ({
       ) : isChoiceKind(draft.kind) ? (
         <div className="space-y-2">
           <Label>
-            Options
+            {t("options")}
             <span className="text-muted-foreground ml-2 font-normal">
-              {draft.kind === "mcq"
-                ? "tick the one correct answer"
-                : "tick every correct answer — a learner has to select exactly this set"}
+              {draft.kind === "mcq" ? t("tickOne") : t("tickEvery")}
             </span>
           </Label>
 
@@ -269,13 +275,13 @@ export const QuestionForm = ({
               <Checkbox
                 checked={draft.correct.includes(option.id)}
                 onCheckedChange={() => toggleCorrect(option.id)}
-                aria-label={`Option ${index + 1} is correct`}
+                aria-label={t("optionCorrect", { number: index + 1 })}
               />
               <Input
                 className="flex-1"
                 value={option.text}
-                placeholder={`Option ${index + 1}`}
-                aria-label={`Option ${index + 1} text`}
+                placeholder={t("option", { number: index + 1 })}
+                aria-label={t("optionText", { number: index + 1 })}
                 onChange={(e) =>
                   onChange({
                     ...draft,
@@ -289,7 +295,7 @@ export const QuestionForm = ({
                 type="button"
                 size="sm"
                 variant="ghost"
-                aria-label={`Remove option ${index + 1}`}
+                aria-label={t("removeOption", { number: index + 1 })}
                 disabled={draft.options.length <= 2}
                 onClick={() =>
                   onChange({
@@ -318,7 +324,7 @@ export const QuestionForm = ({
             }
           >
             <Plus className="size-3.5" />
-            Add option
+            {t("addOption")}
           </Button>
         </div>
       ) : (
@@ -337,31 +343,26 @@ export const QuestionForm = ({
               }
             />
             <span className="text-sm">
-              I&apos;ll mark this one myself
-              <span className="text-muted-foreground block text-xs">
-                For answers a pattern can&apos;t judge — an explanation, a design, a bit of
-                reasoning. Submissions wait in your grading queue, and the learner isn&apos;t told
-                pass or fail until you&apos;ve marked it.
-              </span>
+              {t("manual")}
+              <span className="text-muted-foreground block text-xs">{t("manualHint")}</span>
             </span>
           </label>
 
           {!draft.requiresManualGrading && (
             <div className="space-y-1.5">
-              <Label htmlFor="question-pattern">Answer pattern</Label>
+              <Label htmlFor="question-pattern">{t("pattern")}</Label>
               <Input
                 id="question-pattern"
                 className="font-mono"
                 value={draft.correct[0] ?? ""}
                 onChange={(e) => onChange({ ...draft, correct: [e.target.value] })}
+                // eslint-disable-next-line i18next/no-literal-string -- code sample, the same in every language
                 placeholder="^pandas$"
               />
               <p className="text-muted-foreground text-xs">
-                A regular expression. Matching ignores case and trims surrounding whitespace, so{" "}
-                <code className="font-mono">^pandas$</code> accepts{" "}
-                <code className="font-mono">{" PANDAS "}</code>. Anchor it with{" "}
-                <code className="font-mono">^</code> and <code className="font-mono">$</code> unless
-                you mean to match a substring.
+                {t.rich("patternHint", {
+                  code: (chunks) => <code className="font-mono">{chunks}</code>,
+                })}
               </p>
             </div>
           )}
@@ -370,17 +371,17 @@ export const QuestionForm = ({
 
       {showProblem && problem && (
         <p className="text-destructive text-sm" role="alert">
-          {problem}
+          {t(`problems.${problem}`)}
         </p>
       )}
 
       <div className="flex items-center gap-2">
         <Button type="submit" size="sm" disabled={pending}>
-          {pending ? "Saving…" : submitLabel}
+          {pending ? t("saving") : submitLabel}
         </Button>
         {onCancel && (
           <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
-            Cancel
+            {t("cancel")}
           </Button>
         )}
       </div>
@@ -398,60 +399,56 @@ const NotebookFields = ({
 }: {
   draft: QuestionDraft;
   onChange: (next: QuestionDraft) => void;
-}) => (
-  <div className="space-y-3">
-    <div className="space-y-1.5">
-      <Label>
-        Starter code
-        <span className="text-muted-foreground ml-2 font-normal">
-          what the learner&apos;s editor opens with — never the answer
-        </span>
-      </Label>
-      <div className="border-hairline bg-muted/40 overflow-hidden rounded-xs border">
-        <CodeEditor
-          value={draft.starterCode}
-          language="python"
-          onChange={(starterCode) => onChange({ ...draft, starterCode })}
-          placeholder={"def add(a, b):\n    ..."}
-        />
+}) => {
+  const t = useTranslations("courseBuilder.question.notebook");
+  return (
+    <div className="space-y-3">
+      <div className="space-y-1.5">
+        <Label>
+          {t("starter")}
+          <span className="text-muted-foreground ml-2 font-normal">{t("starterHint")}</span>
+        </Label>
+        <div className="border-hairline bg-muted/40 overflow-hidden rounded-xs border">
+          <CodeEditor
+            value={draft.starterCode}
+            language="python"
+            onChange={(starterCode) => onChange({ ...draft, starterCode })}
+            // eslint-disable-next-line i18next/no-literal-string -- code sample, the same in every language
+            placeholder={"def add(a, b):\n    ..."}
+          />
+        </div>
       </div>
-    </div>
 
-    <div className="space-y-1.5">
-      <Label>
-        Hidden tests
-        <span className="text-muted-foreground ml-2 font-normal">
-          learners see each test&apos;s name and result, never this code
-        </span>
-      </Label>
-      <div className="border-hairline bg-muted/40 overflow-hidden rounded-xs border">
-        <CodeEditor
-          value={draft.correct[0] ?? ""}
-          language="python"
-          onChange={(tests) => onChange({ ...draft, correct: [tests] })}
-          placeholder="def test_something():"
-        />
+      <div className="space-y-1.5">
+        <Label>
+          {t("tests")}
+          <span className="text-muted-foreground ml-2 font-normal">{t("testsHint")}</span>
+        </Label>
+        <div className="border-hairline bg-muted/40 overflow-hidden rounded-xs border">
+          <CodeEditor
+            value={draft.correct[0] ?? ""}
+            language="python"
+            onChange={(tests) => onChange({ ...draft, correct: [tests] })}
+            // eslint-disable-next-line i18next/no-literal-string -- code sample, the same in every language
+            placeholder="def test_something():"
+          />
+        </div>
+        <p className="text-muted-foreground text-xs">{t("split")}</p>
       </div>
-      <p className="text-muted-foreground text-xs">
-        Points are split across tests: passing 2 of 3 earns two thirds, rounded down.
-      </p>
-    </div>
 
-    <label className="flex items-start gap-2">
-      <Checkbox
-        className="mt-0.5"
-        checked={draft.requiresManualGrading}
-        onCheckedChange={(checked) =>
-          onChange({ ...draft, requiresManualGrading: checked === true })
-        }
-      />
-      <span className="text-sm">
-        I&apos;ll review the code too
-        <span className="text-muted-foreground block text-xs">
-          With tests, they score it first and the submission then waits in your grading queue with
-          the test report, where you set the final mark. Without tests, you mark it alone.
+      <label className="flex items-start gap-2">
+        <Checkbox
+          className="mt-0.5"
+          checked={draft.requiresManualGrading}
+          onCheckedChange={(checked) =>
+            onChange({ ...draft, requiresManualGrading: checked === true })
+          }
+        />
+        <span className="text-sm">
+          {t("review")}
+          <span className="text-muted-foreground block text-xs">{t("reviewHint")}</span>
         </span>
-      </span>
-    </label>
-  </div>
-);
+      </label>
+    </div>
+  );
+};

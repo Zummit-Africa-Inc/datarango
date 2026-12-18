@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
@@ -108,10 +109,11 @@ const Toolbar = ({ editor }: { editor: Editor }) => {
     }),
   });
 
+  const t = useTranslations("courseBuilder.markdown");
   const chain = () => editor.chain().focus();
   const setLink = () => {
     const previous = editor.getAttributes("link").href as string | undefined;
-    const href = window.prompt("Link address", previous ?? "https://");
+    const href = window.prompt(t("linkPrompt"), previous ?? "https://");
     if (href === null) return;
     if (href.trim() === "") chain().extendMarkRange("link").unsetLink().run();
     else chain().extendMarkRange("link").setLink({ href: href.trim() }).run();
@@ -120,76 +122,76 @@ const Toolbar = ({ editor }: { editor: Editor }) => {
   const buttons: { label: string; icon: typeof Bold; active?: boolean; run: () => void }[][] = [
     [
       {
-        label: "Heading",
+        label: t("heading"),
         icon: Heading2,
         active: state.h2,
         run: () => chain().toggleHeading({ level: 2 }).run(),
       },
       {
-        label: "Subheading",
+        label: t("subheading"),
         icon: Heading3,
         active: state.h3,
         run: () => chain().toggleHeading({ level: 3 }).run(),
       },
     ],
     [
-      { label: "Bold", icon: Bold, active: state.bold, run: () => chain().toggleBold().run() },
+      { label: t("bold"), icon: Bold, active: state.bold, run: () => chain().toggleBold().run() },
       {
-        label: "Italic",
+        label: t("italic"),
         icon: Italic,
         active: state.italic,
         run: () => chain().toggleItalic().run(),
       },
       {
-        label: "Strikethrough",
+        label: t("strike"),
         icon: Strikethrough,
         active: state.strike,
         run: () => chain().toggleStrike().run(),
       },
       {
-        label: "Inline code",
+        label: t("code"),
         icon: Code,
         active: state.code,
         run: () => chain().toggleCode().run(),
       },
-      { label: "Link", icon: Link2, active: state.link, run: setLink },
+      { label: t("link"), icon: Link2, active: state.link, run: setLink },
     ],
     [
       {
-        label: "Bulleted list",
+        label: t("bullet"),
         icon: List,
         active: state.bullet,
         run: () => chain().toggleBulletList().run(),
       },
       {
-        label: "Numbered list",
+        label: t("numbered"),
         icon: ListOrdered,
         active: state.ordered,
         run: () => chain().toggleOrderedList().run(),
       },
       {
-        label: "Quote",
+        label: t("quote"),
         icon: Quote,
         active: state.quote,
         run: () => chain().toggleBlockquote().run(),
       },
       {
-        label: "Code block",
+        label: t("codeBlock"),
         icon: SquareCode,
         active: state.codeBlock,
         run: () => chain().toggleCodeBlock().run(),
       },
     ],
     [
-      { label: "Undo", icon: Undo2, run: () => chain().undo().run() },
-      { label: "Redo", icon: Redo2, run: () => chain().redo().run() },
+      { label: t("undo"), icon: Undo2, run: () => chain().undo().run() },
+      { label: t("redo"), icon: Redo2, run: () => chain().redo().run() },
     ],
   ];
 
   return (
     <div
       role="toolbar"
-      aria-label="Formatting"
+      aria-label={t("aria")}
       className="border-border bg-muted/40 flex flex-wrap items-center gap-1 border-b px-2 py-1.5"
     >
       {buttons.map((group, i) => (

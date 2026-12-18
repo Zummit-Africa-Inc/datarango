@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useApi } from "@datarango/api";
 
 /**
@@ -79,27 +81,31 @@ export const useMyRewardRules = () =>
     orgScoped: false,
   });
 
-export const useUpsertRewardRule = (scope: RewardScope, targetId: string) =>
-  useApi.mutation<
+export const useUpsertRewardRule = (scope: RewardScope, targetId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<
     { amount: number; maxAwardsPerUser: number; enabled: boolean },
     { rule: RewardRule }
   >(`/economy/rewards/rules/${scope}/${targetId}`, {
     method: "PUT",
     invalidates: [["reward-rule", scope, targetId], ["reward-rules"]],
-    toast: { success: "Reward saved." },
+    toast: { success: t("rewardSaved") },
   });
+};
 
-export const useDeleteRewardRule = (scope: RewardScope, targetId: string) =>
-  useApi.mutation<{ ruleId: string }, { deleted: boolean }>(
+export const useDeleteRewardRule = (scope: RewardScope, targetId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<{ ruleId: string }, { deleted: boolean }>(
     (v) => `/economy/rewards/rules/${v.ruleId}`,
     {
       method: "DELETE",
       invalidates: [["reward-rule", scope, targetId], ["reward-rules"]],
       // Says what removal actually does, because the obvious assumption is
       // wrong: the server keeps every grant it already made.
-      toast: { success: "Reward removed. Tokens already earned are untouched." },
+      toast: { success: t("rewardRemoved") },
     },
   );
+};
 
 export const useCoursePrice = (courseId: string) =>
   useApi.query<{ price: CoursePrice | null }>(
@@ -108,8 +114,9 @@ export const useCoursePrice = (courseId: string) =>
     { orgScoped: false, enabled: !!courseId },
   );
 
-export const useUpsertCoursePrice = (courseId: string) =>
-  useApi.mutation<
+export const useUpsertCoursePrice = (courseId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<
     {
       tokenPrice?: number;
       currency?: string;
@@ -121,8 +128,9 @@ export const useUpsertCoursePrice = (courseId: string) =>
   >(`/economy/prices/${courseId}`, {
     method: "PUT",
     invalidates: [["course-price", courseId], ["catalog-courses"]],
-    toast: { success: "Price saved." },
+    toast: { success: t("priceSaved") },
   });
+};
 
 // ── The creator's wallet ────────────────────────────────────────────────────
 

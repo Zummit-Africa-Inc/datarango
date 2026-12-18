@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 
 import {
@@ -54,6 +55,7 @@ export const CreateCourseDialog = ({
   /** Console: the course always belongs to `defaultOrgId`; no personal option. */
   orgOnly?: boolean;
 } = {}) => {
+  const t = useTranslations("courseBuilder.createCourse");
   const router = useRouter();
   const create = useCreateCourse();
   const createForOrg = useCreateOrgCourse();
@@ -119,54 +121,50 @@ export const CreateCourseDialog = ({
         if (!next) reset();
       }}
     >
-      <DialogTrigger asChild>{trigger ?? <Button>New course</Button>}</DialogTrigger>
+      <DialogTrigger asChild>{trigger ?? <Button>{t("new")}</Button>}</DialogTrigger>
       <DialogContent>
         <form onSubmit={submit}>
           <DialogHeader>
-            <DialogTitle>Create a course</DialogTitle>
-            <DialogDescription>
-              You can rename it later. The slug has to be unique across your own courses.
-            </DialogDescription>
+            <DialogTitle>{t("title")}</DialogTitle>
+            <DialogDescription>{t("description")}</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
             {!orgOnly && orgs.length > 0 && (
               <div className="space-y-1.5">
-                <Label htmlFor="course-owner">Who it&apos;s for</Label>
+                <Label htmlFor="course-owner">{t("owner")}</Label>
                 <Select value={effectiveOwner} onValueChange={setOwner}>
                   <SelectTrigger id="course-owner" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value={PERSONAL}>Everyone on Datarango (reviewed)</SelectItem>
+                    <SelectItem value={PERSONAL}>{t("everyone")}</SelectItem>
                     {orgs.map((o) => (
                       <SelectItem key={o.id} value={o.id}>
-                        {o.name} members only
+                        {t("membersOnly", { org: o.name })}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
                 <p className="text-muted-foreground text-xs">
-                  {ownerOrg
-                    ? `Publishes straight to ${ownerOrg.name}'s members, with no review. It never appears in the public catalogue and is free to them.`
-                    : "Reviewed by Datarango before it's published to the catalogue."}
+                  {ownerOrg ? t("orgHint", { org: ownerOrg.name }) : t("everyoneHint")}
                 </p>
               </div>
             )}
 
             <div className="space-y-1.5">
-              <Label htmlFor="course-title">Title</Label>
+              <Label htmlFor="course-title">{t("courseTitle")}</Label>
               <Input
                 id="course-title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Introduction to Machine Learning"
+                placeholder={t("titlePlaceholder")}
                 autoFocus
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="course-slug">Slug</Label>
+              <Label htmlFor="course-slug">{t("slug")}</Label>
               <Input
                 id="course-slug"
                 value={effectiveSlug}
@@ -179,30 +177,28 @@ export const CreateCourseDialog = ({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="course-summary">Summary</Label>
+              <Label htmlFor="course-summary">{t("summary")}</Label>
               <Textarea
                 id="course-summary"
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
-                placeholder="What a learner walks away with."
+                placeholder={t("summaryPlaceholder")}
                 rows={3}
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="course-difficulty">Difficulty</Label>
+              <Label htmlFor="course-difficulty">{t("difficulty")}</Label>
               <DifficultySelect
                 id="course-difficulty"
                 value={difficulty}
                 onChange={setDifficulty}
               />
-              <p className="text-muted-foreground text-xs">
-                Shown to learners. Each finished lesson earns 2, 5 or 10 XP by difficulty.
-              </p>
+              <p className="text-muted-foreground text-xs">{t("difficultyHint")}</p>
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="course-image-url">Cover image URL</Label>
+              <Label htmlFor="course-image-url">{t("cover")}</Label>
               <Input
                 id="course-image-url"
                 type="url"
@@ -210,21 +206,19 @@ export const CreateCourseDialog = ({
                 onChange={(e) => setImageUrl(e.target.value)}
                 placeholder="https://…"
               />
-              <p className="text-muted-foreground text-xs">
-                Optional — an absolute http(s) link to a cover image. You can change it later.
-              </p>
+              <p className="text-muted-foreground text-xs">{t("coverHint")}</p>
             </div>
           </div>
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
-              Cancel
+              {t("cancel")}
             </Button>
             <Button
               type="submit"
               disabled={!canSubmit || create.isPending || createForOrg.isPending}
             >
-              {create.isPending || createForOrg.isPending ? "Creating…" : "Create course"}
+              {create.isPending || createForOrg.isPending ? t("creating") : t("create")}
             </Button>
           </DialogFooter>
         </form>

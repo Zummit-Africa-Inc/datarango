@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
@@ -24,13 +25,6 @@ const PAGE_SIZE = 20;
 
 const STATUSES = ["draft", "review", "published", "archived"] as const satisfies CourseStatus[];
 
-const STATUS_OPTIONS = [
-  { label: "Draft", value: "draft" },
-  { label: "In review", value: "review" },
-  { label: "Published", value: "published" },
-  { label: "Archived", value: "archived" },
-];
-
 export function CoursesPage() {
   return (
     <Suspense fallback={<Skeleton skeleton="table" rows={5} columns={3} />}>
@@ -40,6 +34,9 @@ export function CoursesPage() {
 }
 
 const CourseList = () => {
+  const t = useTranslations("courseBuilder.courses");
+  const ts = useTranslations("courseBuilder.status");
+  const statusOptions = STATUSES.map((value) => ({ label: ts(value), value }));
   const { params, set, reset } = useListParams({
     status: listParam.manyOf(STATUSES),
     page: listParam.number(1),
@@ -64,8 +61,8 @@ const CourseList = () => {
 
   return (
     <PageLayout
-      title="Courses"
-      subtitle="Everything you're authoring."
+      title={t("title")}
+      subtitle={t("subtitle")}
       actions={[
         <ExportButton
           key="export"
@@ -85,8 +82,8 @@ const CourseList = () => {
         filters={[
           {
             key: "status",
-            label: "Status",
-            options: STATUS_OPTIONS,
+            label: t("status"),
+            options: statusOptions,
             value: params.status,
             onChange: (value) => set({ status: value as CourseStatus[] }),
           },
@@ -98,21 +95,17 @@ const CourseList = () => {
         <Skeleton skeleton="table" rows={5} columns={3} />
       ) : courses.length === 0 ? (
         <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">
-            {status ? "No courses match these filters" : "No courses yet"}
-          </p>
+          <p className="font-heading text-ink text-lg">{status ? t("noMatch") : t("empty")}</p>
           <p className="text-muted-foreground mt-1 text-sm">
-            {status
-              ? "Try a different filter."
-              : "Create your first course to start building modules and lessons."}
+            {status ? t("noMatchHint") : t("emptyHint")}
           </p>
         </div>
       ) : (
         <div className="border-hairline bg-card overflow-hidden rounded-xs border">
           <div className="border-hairline text-muted-foreground grid grid-cols-[1fr_auto_auto] gap-4 border-b px-4 py-2 text-xs font-medium uppercase">
-            <span>Course</span>
-            <span>Status</span>
-            <span className="text-right">Updated</span>
+            <span>{t("course")}</span>
+            <span>{t("status")}</span>
+            <span className="text-right">{t("updated")}</span>
           </div>
           {courses.map((course) => (
             <Link
@@ -132,7 +125,7 @@ const CourseList = () => {
                   <p className="text-foreground-muted truncate font-mono text-xs">{course.slug}</p>
                   {course.orgId && (
                     <Badge className="mt-1" size="sm" appearance="soft" tone="primary">
-                      {orgNames.get(course.orgId) ?? "Organization"} only
+                      {t("orgOnly", { org: orgNames.get(course.orgId) ?? t("organization") })}
                     </Badge>
                   )}
                 </div>
