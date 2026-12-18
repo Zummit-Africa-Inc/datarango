@@ -45,6 +45,7 @@ import {
   type Column,
   type CompetitionGrading,
   type Difficulty,
+  LeaderboardTable,
 } from "@datarango/ui";
 
 import { AnswerKeyDialog, CloseDialog } from "@/components/competition-dialogs";
@@ -282,21 +283,7 @@ export default function CompetitionDetailPage() {
       {live && (
         <section className="border-hairline bg-card rounded-xs border p-5">
           <h2 className="text-ink mb-3 text-sm font-medium">Leaderboard</h2>
-          {(board?.entries ?? []).length === 0 ? (
-            <p className="text-muted-foreground text-sm">No scored submissions yet.</p>
-          ) : (
-            <ol className="divide-hairline divide-y text-sm">
-              {board!.entries.map((e, i) => (
-                <li key={e.userId} className="flex items-center justify-between py-2">
-                  <span className="text-ink">
-                    <span className="text-muted-foreground me-3 tabular-nums">{i + 1}</span>
-                    {e.displayName || e.userId.slice(0, 8)}
-                  </span>
-                  <span className="mono-data tabular-nums">{e.score}</span>
-                </li>
-              ))}
-            </ol>
-          )}
+          <LeaderboardTable entries={board?.entries ?? []} empty="No scored submissions yet." />
         </section>
       )}
 

@@ -7,7 +7,15 @@ import { useMemo } from "react";
 import Link from "next/link";
 
 import { memberLabel, memberStatus, useOrgMember, usePermissionLabel } from "@/hooks/orgs";
-import { Badge, Button, PageLayout, PropertyList, Skeleton } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  DataTable,
+  PageLayout,
+  PropertyList,
+  Skeleton,
+  createColumns,
+} from "@datarango/ui";
 import { useCourseTitles } from "@/hooks/course-titles";
 import { useOrgAssignments } from "@/hooks/learning";
 import { useMemberAccess } from "@/hooks/policies";
@@ -178,28 +186,49 @@ const AssignedCourses = ({ orgId, userId }: { orgId: string; userId: string }) =
     () => (data?.assignments ?? []).filter((a) => a.userId === userId),
     [data, userId],
   );
+  const columns = useMemo(
+    () =>
+      createColumns<(typeof mine)[number]>({
+        columns: [
+          {
+            id: "course",
+            header: t("columns.course"),
+            cell: ({ row }) => (
+              <span className="text-ink">{titles.get(row.original.courseId) ?? t("course")}</span>
+            ),
+          },
+          {
+            id: "assigned",
+            header: t("columns.assigned"),
+            cell: ({ row }) => (
+              <span
+                className="text-muted-foreground text-xs"
+                title={formatDate(row.original.assignedAt)}
+              >
+                {formatRelative(row.original.assignedAt)}
+              </span>
+            ),
+          },
+        ],
+      }),
+    [t, titles, formatDate, formatRelative],
+  );
 
   return (
     <FormSection title={t("assigned")} description={t("assignedHint")}>
       <div className="sm:col-span-2">
         {isLoading ? (
           <Skeleton skeleton="table" rows={2} columns={2} />
-        ) : mine.length === 0 ? (
-          <p className="text-muted-foreground text-sm">{t("noneAssigned")}</p>
         ) : (
-          <ul className="divide-hairline divide-y text-sm">
-            {mine.map((a) => (
-              <li key={a.id} className="flex items-center justify-between gap-4 py-2">
-                <span className="text-ink truncate">{titles.get(a.courseId) ?? t("course")}</span>
-                <span
-                  className="text-muted-foreground shrink-0 text-xs"
-                  title={formatDate(a.assignedAt)}
-                >
-                  {t("assignedWhen", { when: formatRelative(a.assignedAt) })}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <DataTable
+            columns={columns}
+            data={mine}
+            total={mine.length}
+            pageSize={Math.max(mine.length, 1)}
+            onPageChange={() => undefined}
+            showPageSizeChange={false}
+            empty={{ title: t("noneAssigned") }}
+          />
         )}
       </div>
     </FormSection>

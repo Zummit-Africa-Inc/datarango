@@ -669,7 +669,13 @@
       "newer": "Plus récents",
       "older": "Plus anciens",
       "noModeration": "Aucune modération pour l'instant",
-      "noModerationHint": "Chaque action et son motif sont consignés ici."
+      "noModerationHint": "Chaque action et son motif sont consignés ici.",
+      "columns": {
+        "action": "Ce qui s'est passé",
+        "when": "Quand",
+        "thread": "Discussion",
+        "author": "Auteur"
+      }
     },
     "log": {
       "line": "<b>{actor}</b> · {action} : {target}",
@@ -2538,7 +2544,13 @@
       "compensated": "Compensé"
     },
     "open": "Ouvrir",
-    "refunded": "Remboursé intégralement"
+    "refunded": "Remboursé intégralement",
+    "columns": {
+      "entry": "Opération",
+      "date": "Date",
+      "amount": "Montant",
+      "balance": "Solde"
+    }
   },
   "achievements": {
     "title": "Réussites",
@@ -3223,7 +3235,11 @@
       "accessHint": "Les autorisations de son rôle après application des politiques d'accès.",
       "learningOnly": "Apprentissage uniquement — aucune autorisation dans l'organisation.",
       "policiesApplied": "Politiques appliquées :",
-      "via": "(via {via, select, role {le rôle} member {le membre} other {{via}}})"
+      "via": "(via {via, select, role {le rôle} member {le membre} other {{via}}})",
+      "columns": {
+        "course": "Cours",
+        "assigned": "Assigné"
+      }
     },
     "memberEdit": {
       "back": "Retour au membre",
@@ -3323,7 +3339,11 @@
         "noMoreMembers": "Plus aucun membre à associer",
         "chooseRole": "Choisir un rôle",
         "chooseMember": "Choisir un membre",
-        "attach": "Associer"
+        "attach": "Associer",
+        "columns": {
+          "target": "Rattachée à",
+          "attached": "Rattachée"
+        }
       }
     },
     "progressStatus": {
@@ -3695,7 +3715,15 @@
         "answers": "{count, plural, one {# réponse} other {# réponses}}",
         "points": "{count, plural, one {# pt à décider} other {# pts à décider}}",
         "waiting": "{days, plural, =0 {aujourd'hui} one {# jour} other {# jours}}"
-      }
+      },
+      "columns": {
+        "member": "Membre",
+        "quiz": "Quiz",
+        "answers": "À corriger",
+        "points": "Points à attribuer",
+        "waiting": "Attente"
+      },
+      "mark": "Corriger"
     },
     "gradeAttempt": {
       "needs": "Corriger les copies nécessite l'autorisation <code></code>.",
@@ -4084,6 +4112,14 @@
       "title": "Console Datarango",
       "template": "{page} · Console Datarango",
       "description": "Tableau de bord de l'organisation — membres, attributions, progression, facturation."
+    },
+    "wallet": {
+      "columns": {
+        "pack": "Pack",
+        "date": "Date",
+        "amount": "Montant",
+        "status": "Statut"
+      }
     }
   },
   "floatingLoader": {
@@ -4939,7 +4975,19 @@
         "camera_off": "Caméra désactivée",
         "microphone_off": "Microphone désactivé"
       },
-      "disclaimer": "Signalé par le navigateur de l'apprenant (contrôles {preset, select, strict {stricts} other {standard}}), à considérer comme un signal, pas une preuve."
+      "disclaimer": "Signalé par le navigateur de l'apprenant (contrôles {preset, select, strict {stricts} other {standard}}), à considérer comme un signal, pas une preuve.",
+      "columns": {
+        "learner": "Apprenant",
+        "submitted": "Envoyé",
+        "score": "Score",
+        "result": "Résultat",
+        "proctoring": "Surveillance"
+      },
+      "viewReport": "Rapport de surveillance",
+      "openReview": "Ouvrir la vérification",
+      "reportTitle": "Rapport de surveillance",
+      "held": "En attente de vérification",
+      "invalidated": "Invalidé"
     },
     "quizImport": {
       "csv": {
@@ -5036,7 +5084,14 @@
         "quiz": "Quiz",
         "noted": "Relevés",
         "state": "Statut",
-        "submitted": "Envoyé"
+        "submitted": "Envoyé",
+        "at": "Moment",
+        "event": "Événement",
+        "severity": "Gravité",
+        "source": "Source",
+        "outcome": "Décision",
+        "reason": "Motif",
+        "decided": "Décidé"
       },
       "learner": "Apprenant {id}",
       "noted": "{count, plural, one {# événement} other {# événements}}",
@@ -5096,5 +5151,10 @@
         "concurrent_session": "Autre quiz surveillé ouvert"
       }
     }
+  },
+  "leaderboardTable": {
+    "rank": "Rang",
+    "participant": "Participant",
+    "score": "Score"
   }
 }

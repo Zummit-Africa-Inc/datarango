@@ -709,7 +709,13 @@
       "newer": "Newer",
       "older": "Older",
       "noModeration": "No moderation yet",
-      "noModerationHint": "Every action and its reason is recorded here."
+      "noModerationHint": "Every action and its reason is recorded here.",
+      "columns": {
+        "action": "What happened",
+        "when": "When",
+        "thread": "Thread",
+        "author": "Author"
+      }
     },
     "log": {
       "line": "<b>{actor}</b> {action} {target}",
@@ -2745,7 +2751,13 @@
     },
     "open": "Open",
     "refunded": "Refunded in full",
-    "tokensWord": "{count, plural, one {token} other {tokens}}"
+    "tokensWord": "{count, plural, one {token} other {tokens}}",
+    "columns": {
+      "entry": "Entry",
+      "date": "Date",
+      "amount": "Amount",
+      "balance": "Balance"
+    }
   },
   "achievements": {
     "title": "Achievements",
@@ -3430,7 +3442,11 @@
       "accessHint": "Their role's permissions after any access policies are applied.",
       "learningOnly": "Learning only — no organization permissions.",
       "policiesApplied": "Policies applied:",
-      "via": "(via {via, select, role {role} member {member} other {{via}}})"
+      "via": "(via {via, select, role {role} member {member} other {{via}}})",
+      "columns": {
+        "course": "Course",
+        "assigned": "Assigned"
+      }
     },
     "memberEdit": {
       "back": "Back to member",
@@ -3537,7 +3553,11 @@
         "noMoreMembers": "No more members to attach",
         "chooseRole": "Choose a role",
         "chooseMember": "Choose a member",
-        "attach": "Attach"
+        "attach": "Attach",
+        "columns": {
+          "target": "Attached to",
+          "attached": "Attached"
+        }
       }
     },
     "progressStatus": {
@@ -3997,7 +4017,15 @@
         "answers": "{count, plural, one {# answer} other {# answers}}",
         "points": "{count, plural, one {# pt to decide} other {# pts to decide}}",
         "waiting": "{days, plural, =0 {today} one {# day} other {# days}}"
-      }
+      },
+      "columns": {
+        "member": "Member",
+        "quiz": "Quiz",
+        "answers": "To mark",
+        "points": "Points to decide",
+        "waiting": "Waiting"
+      },
+      "mark": "Mark"
     },
     "gradeAttempt": {
       "needs": "Marking submissions needs the <code></code> permission.",
@@ -4436,6 +4464,12 @@
         "doneTitleBare": "Tokens added",
         "doneBody": "They're in your organization's wallet, ready for competition prizes.",
         "toWallet": "Go to the wallet"
+      },
+      "columns": {
+        "pack": "Pack",
+        "date": "Date",
+        "amount": "Amount",
+        "status": "Status"
       }
     }
   },
@@ -5449,7 +5483,19 @@
         "camera_off": "Camera turned off",
         "microphone_off": "Microphone turned off"
       },
-      "disclaimer": "Reported by the learner's browser ({preset, select, strict {strict} other {standard}} checks), so treat it as a signal, not proof."
+      "disclaimer": "Reported by the learner's browser ({preset, select, strict {strict} other {standard}} checks), so treat it as a signal, not proof.",
+      "columns": {
+        "learner": "Learner",
+        "submitted": "Submitted",
+        "score": "Score",
+        "result": "Result",
+        "proctoring": "Proctoring"
+      },
+      "viewReport": "Proctoring report",
+      "openReview": "Open review",
+      "reportTitle": "Proctoring report",
+      "held": "Held for review",
+      "invalidated": "Invalidated"
     },
     "quizImport": {
       "csv": {
@@ -5546,7 +5592,14 @@
         "quiz": "Quiz",
         "noted": "Noted",
         "state": "Status",
-        "submitted": "Submitted"
+        "submitted": "Submitted",
+        "at": "Time",
+        "event": "Event",
+        "severity": "Severity",
+        "source": "Source",
+        "outcome": "Outcome",
+        "reason": "Reason",
+        "decided": "Decided"
       },
       "learner": "Learner {id}",
       "noted": "{count, plural, one {# event} other {# events}}",
@@ -5606,5 +5659,10 @@
         "concurrent_session": "Another proctored quiz open"
       }
     }
+  },
+  "leaderboardTable": {
+    "rank": "Rank",
+    "participant": "Participant",
+    "score": "Score"
   }
 }

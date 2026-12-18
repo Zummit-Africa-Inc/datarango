@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Button,
+  DataTable,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -21,6 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
+  createColumns,
 } from "@datarango/ui";
 
 import {
@@ -172,39 +174,56 @@ const Attachments = ({
 
   return (
     <FormSection title={t("title")} cols={1} description={t("description")}>
-      {policy.attachments.length === 0 ? (
-        <p className="text-muted-foreground text-sm">{t("none")}</p>
-      ) : (
-        <ul className="divide-hairline divide-y">
-          {policy.attachments.map((a) => (
-            <li key={a.id} className="flex items-center gap-3 py-2.5">
-              {a.targetType === "role" ? (
-                <UsersRound className="text-muted-foreground size-4 shrink-0" />
-              ) : (
-                <UserRound className="text-muted-foreground size-4 shrink-0" />
-              )}
-              <div className="min-w-0">
-                <p className="text-ink text-sm">{labelOf(a.targetType, a.target)}</p>
-                <p className="text-muted-foreground text-xs">
-                  {t("attachedWhen", { type: a.targetType, when: formatRelative(a.createdAt) })}
-                </p>
-              </div>
-              {canManage && (
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="ms-auto"
-                  disabled={detach.isPending}
-                  aria-label={t("detach", { name: labelOf(a.targetType, a.target) })}
-                  onClick={() => detach.mutate({ policyId: policy.id, attachmentId: a.id })}
-                >
-                  <Trash2 className="size-4" />
-                </Button>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+      <DataTable
+        columns={createColumns<(typeof policy.attachments)[number]>({
+          columns: [
+            {
+              id: "target",
+              header: t("columns.target"),
+              cell: ({ row }) => (
+                <div className="flex items-center gap-2">
+                  {row.original.targetType === "role" ? (
+                    <UsersRound className="text-muted-foreground size-4 shrink-0" />
+                  ) : (
+                    <UserRound className="text-muted-foreground size-4 shrink-0" />
+                  )}
+                  <span className="text-ink text-sm">
+                    {labelOf(row.original.targetType, row.original.target)}
+                  </span>
+                </div>
+              ),
+            },
+            {
+              id: "attached",
+              header: t("columns.attached"),
+              cell: ({ row }) => (
+                <span className="text-muted-foreground text-xs">
+                  {t("attachedWhen", {
+                    type: row.original.targetType,
+                    when: formatRelative(row.original.createdAt),
+                  })}
+                </span>
+              ),
+            },
+          ],
+          actions: canManage
+            ? (a) => [
+                {
+                  label: t("detach", { name: labelOf(a.targetType, a.target) }),
+                  icon: Trash2,
+                  variant: "destructive",
+                  onClick: () => detach.mutate({ policyId: policy.id, attachmentId: a.id }),
+                },
+              ]
+            : undefined,
+        })}
+        data={policy.attachments}
+        total={policy.attachments.length}
+        pageSize={Math.max(policy.attachments.length, 1)}
+        onPageChange={() => undefined}
+        showPageSizeChange={false}
+        empty={{ title: t("none") }}
+      />
 
       {canManage && (
         <div className="flex flex-wrap items-end gap-2">

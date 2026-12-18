@@ -73,7 +73,7 @@ export default function StudioWalletPage() {
               <p className="text-muted-foreground mt-1 text-sm">{t("emptyHint")}</p>
             </div>
           ) : (
-            <WalletStatement title={t("statement")} entries={entries} />
+            <WalletStatement title={t("statement")} entries={entries} table />
           )}
         </>
       )}

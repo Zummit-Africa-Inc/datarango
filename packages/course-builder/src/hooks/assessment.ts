@@ -169,6 +169,12 @@ export interface OwnerAttempt {
     violations: ProctoringViolation[];
     truncated: boolean;
   } | null;
+  /** Waiting on a proctoring reviewer's decision. */
+  proctoringHeld?: boolean;
+  /** Voided by a proctoring reviewer. */
+  invalidated?: boolean;
+  /** The proctoring session, when the attempt ran in one (links to its review). */
+  proctoringSessionId?: string | null;
 }
 
 const QUIZZES = ["assessment-quizzes"];

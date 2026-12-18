@@ -9,6 +9,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -18,6 +19,8 @@ import {
   PageLayout,
   PropertyList,
   Skeleton,
+  createColumns,
+  type Column,
 } from "@datarango/ui";
 
 import { Notice, formatDate, formatRelative } from "@/components/people-ui";
@@ -112,28 +115,17 @@ const UserDetail = ({ userId }: { userId: string }) => {
         />
       </section>
 
-      <section className="border-hairline bg-card rounded-xs border p-5">
-        <h2 className="text-ink mb-3 text-sm font-medium">Organisations</h2>
-        {user.orgs.length === 0 ? (
-          <p className="text-muted-foreground text-sm">Not a member of any organisation.</p>
-        ) : (
-          <ul className="space-y-2 text-sm">
-            {user.orgs.map((o) => (
-              <li key={o.orgId} className="flex flex-wrap items-center gap-2">
-                {canSeeOrgs ? (
-                  <Link href={`/organizations/${o.orgId}`} className="text-ink hover:underline">
-                    {o.name}
-                  </Link>
-                ) : (
-                  <span className="text-ink">{o.name}</span>
-                )}
-                <span className="text-muted-foreground">· {o.role}</span>
-                {!o.active && <Badge tone="neutral">Removed</Badge>}
-                {o.orgSuspended && <Badge tone="danger">Org suspended</Badge>}
-              </li>
-            ))}
-          </ul>
-        )}
+      <section className="space-y-2">
+        <h2 className="text-ink text-sm font-medium">Organizations</h2>
+        <DataTable
+          columns={orgColumns(canSeeOrgs)}
+          data={user.orgs}
+          total={user.orgs.length}
+          pageSize={Math.max(user.orgs.length, 1)}
+          onPageChange={() => undefined}
+          showPageSizeChange={false}
+          empty={{ title: "Not a member of any organization." }}
+        />
       </section>
 
       {confirming && (
@@ -169,3 +161,45 @@ const UserDetail = ({ userId }: { userId: string }) => {
     </div>
   );
 };
+
+type UserOrg = NonNullable<ReturnType<typeof usePlatformUser>["data"]>["orgs"][number];
+
+const orgColumns = (linkable: boolean) =>
+  createColumns<UserOrg>({
+    columns: [
+      {
+        id: "name",
+        header: "Organization",
+        cell: ({ row }) =>
+          linkable ? (
+            <Link
+              href={`/organizations/${row.original.orgId}`}
+              className="text-ink font-medium hover:underline"
+            >
+              {row.original.name}
+            </Link>
+          ) : (
+            <span className="text-ink font-medium">{row.original.name}</span>
+          ),
+      },
+      {
+        id: "role",
+        header: "Role",
+        cell: ({ row }) => <span className="text-muted-foreground">{row.original.role}</span>,
+      },
+      {
+        id: "status",
+        header: "Status",
+        cell: ({ row }) => (
+          <div className="flex flex-wrap gap-1">
+            {row.original.active ? (
+              <Badge tone="success">Member</Badge>
+            ) : (
+              <Badge tone="neutral">Removed</Badge>
+            )}
+            {row.original.orgSuspended && <Badge tone="danger">Org suspended</Badge>}
+          </div>
+        ),
+      },
+    ] satisfies Column<UserOrg>[],
+  });

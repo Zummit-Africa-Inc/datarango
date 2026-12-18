@@ -9,6 +9,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   DifficultySelect,
   asDifficulty,
   type Difficulty,
@@ -24,7 +25,9 @@ import {
   PageLayout,
   Skeleton,
   Textarea,
+  createColumns,
   toast,
+  type Column,
 } from "@datarango/ui";
 
 import { Field, FormSection } from "@/components/form";
@@ -290,35 +293,15 @@ const VersionCard = ({
           onDone={() => setLinking(false)}
         />
       )}
-      {files.length === 0 ? (
-        <p className="text-muted-foreground text-sm">No files or links yet.</p>
-      ) : (
-        <ul className="divide-hairline divide-y text-sm">
-          {files.map((f) => (
-            <li key={f.id} className="flex items-center justify-between gap-3 py-2">
-              {f.url ? (
-                <a
-                  href={f.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mono-data text-ink inline-flex min-w-0 items-center gap-1.5 hover:underline"
-                  title={f.url}
-                >
-                  <ExternalLink className="size-3.5 shrink-0" />
-                  <span className="truncate">{f.path}</span>
-                </a>
-              ) : (
-                <span className="mono-data text-ink truncate">{f.path}</span>
-              )}
-              <span className="text-muted-foreground shrink-0 text-xs">
-                {f.url
-                  ? `Link · ${new URL(f.url).host}`
-                  : `${formatBytes(f.sizeBytes)} · ${f.status === "ready" ? "Ready" : "Uploading"}`}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <DataTable
+        columns={fileColumns}
+        data={files}
+        total={files.length}
+        pageSize={Math.max(files.length, 1)}
+        onPageChange={() => undefined}
+        showPageSizeChange={false}
+        empty={{ title: "No files or links yet." }}
+      />
     </FormSection>
   );
 };
@@ -491,3 +474,54 @@ const DeleteDatasetDialog = ({ dataset, onDone }: { dataset: Dataset; onDone: ()
     </Dialog>
   );
 };
+
+const fileColumns = createColumns<DatasetFile>({
+  columns: [
+    {
+      id: "path",
+      header: "File",
+      cell: ({ row }) =>
+        row.original.url ? (
+          <a
+            href={row.original.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mono-data text-ink inline-flex min-w-0 items-center gap-1.5 hover:underline"
+            title={row.original.url}
+          >
+            <ExternalLink className="size-3.5 shrink-0" />
+            <span className="truncate">{row.original.path}</span>
+          </a>
+        ) : (
+          <span className="mono-data text-ink truncate">{row.original.path}</span>
+        ),
+    },
+    {
+      id: "kind",
+      header: "Kind",
+      cell: ({ row }) => (
+        <span className="text-muted-foreground text-xs">
+          {row.original.url ? `Link · ${new URL(row.original.url).host}` : "Upload"}
+        </span>
+      ),
+    },
+    {
+      id: "size",
+      header: "Size",
+      cell: ({ row }) => (
+        <span className="text-muted-foreground text-xs tabular-nums">
+          {row.original.url ? "—" : formatBytes(row.original.sizeBytes)}
+        </span>
+      ),
+    },
+    {
+      id: "status",
+      header: "Status",
+      cell: ({ row }) => (
+        <span className="text-muted-foreground text-xs">
+          {row.original.url ? "Linked" : row.original.status === "ready" ? "Ready" : "Uploading"}
+        </span>
+      ),
+    },
+  ] satisfies Column<DatasetFile>[],
+});

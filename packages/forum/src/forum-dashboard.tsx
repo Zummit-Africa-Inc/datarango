@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -11,8 +11,19 @@ import {
   Users,
 } from "lucide-react";
 
-import { Badge, Button, EmptyState, Skeleton, StatCard, TabList, TabPanel } from "@datarango/ui";
-import type { DashboardScope, ModerationLogEntry } from "./types";
+import {
+  Badge,
+  Button,
+  DataTable,
+  EmptyState,
+  Skeleton,
+  StatCard,
+  TabList,
+  TabPanel,
+  createColumns,
+  type Column,
+} from "@datarango/ui";
+import type { CourseForumSummary, DashboardScope, ModerationLogEntry, RecentThread } from "./types";
 import { useForumDashboard, useModerationLog } from "./hooks";
 import { CourseForum } from "./course-forum";
 import { useAgo } from "./forum-ui";
@@ -122,56 +133,15 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
               hint={t("dashboard.noDiscussionsHint")}
             />
           ) : (
-            <div className="border-border overflow-x-auto rounded-md border">
-              <table className="w-full text-sm">
-                <thead className="bg-muted/50 text-foreground-muted text-start text-xs">
-                  <tr>
-                    <th className="px-4 py-2 text-start font-medium">{t("dashboard.course")}</th>
-                    <th className="px-4 py-2 text-end font-medium">{t("tabs.threads")}</th>
-                    <th className="px-4 py-2 text-end font-medium">{t("replies")}</th>
-                    <th className="px-4 py-2 text-end font-medium">{t("tabs.followers")}</th>
-                    <th className="px-4 py-2 text-end font-medium">
-                      {t("dashboard.participants")}
-                    </th>
-                    <th className="px-4 py-2 text-end font-medium">{t("dashboard.attention")}</th>
-                    <th className="px-4 py-2 text-start font-medium">
-                      {t("dashboard.lastActivity")}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-border divide-y">
-                  {data.courses.map((c) => (
-                    <tr key={c.courseId}>
-                      <td className="px-4 py-2.5">
-                        <button
-                          type="button"
-                          className="text-foreground hover:text-primary text-start font-medium"
-                          onClick={() => open(c.courseId, c.courseTitle)}
-                        >
-                          {c.courseTitle}
-                        </button>
-                      </td>
-                      <td className="px-4 py-2.5 text-end tabular-nums">{c.threads}</td>
-                      <td className="px-4 py-2.5 text-end tabular-nums">{c.replies}</td>
-                      <td className="px-4 py-2.5 text-end tabular-nums">{c.followers}</td>
-                      <td className="px-4 py-2.5 text-end tabular-nums">{c.participants}</td>
-                      <td className="px-4 py-2.5 text-end tabular-nums">
-                        {c.needsAttention > 0 ? (
-                          <Badge tone="warning" size="sm">
-                            {c.needsAttention}
-                          </Badge>
-                        ) : (
-                          0
-                        )}
-                      </td>
-                      <td className="text-foreground-muted px-4 py-2.5">
-                        {c.lastActivityAt ? ago(c.lastActivityAt) : "—"}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <DataTable
+              columns={courseColumns(t, ago, open)}
+              data={data.courses}
+              total={data.courses.length}
+              pageSize={Math.max(data.courses.length, 1)}
+              onPageChange={() => undefined}
+              showPageSizeChange={false}
+              onRowClick={(row) => open(row.original.courseId, row.original.courseTitle)}
+            />
           )}
         </section>
 
@@ -180,36 +150,18 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
             <h2 className="font-display text-foreground font-semibold">
               {t("dashboard.recentThreads")}
             </h2>
-            {data.recentThreads.length === 0 ? (
-              <p className="text-foreground-muted text-sm">{t("dashboard.nothingYet")}</p>
-            ) : (
-              <ul className="divide-border border-border divide-y rounded-md border">
-                {data.recentThreads.map((th) => (
-                  <li key={th.id}>
-                    <button
-                      type="button"
-                      className="hover:bg-muted/50 block w-full px-4 py-2.5 text-start"
-                      onClick={() => open(th.courseId, th.courseTitle, th.id)}
-                    >
-                      <p className="text-foreground flex items-center gap-2 text-sm font-medium">
-                        <span className="truncate">{th.title}</span>
-                        {th.visibility !== "visible" && (
-                          <Badge tone="warning" size="sm">
-                            {isOneOf(VISIBILITIES, th.visibility)
-                              ? t(`visibility.${th.visibility}`)
-                              : th.visibility}
-                          </Badge>
-                        )}
-                      </p>
-                      <p className="text-foreground-subtle text-xs">
-                        {th.courseTitle} · {th.author.name} ·{" "}
-                        {t("replyCount", { count: th.replyCount })} · {ago(th.lastActivityAt)}
-                      </p>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <DataTable
+              columns={threadColumns(t, ago)}
+              data={data.recentThreads}
+              total={data.recentThreads.length}
+              pageSize={Math.max(data.recentThreads.length, 1)}
+              onPageChange={() => undefined}
+              showPageSizeChange={false}
+              onRowClick={(row) =>
+                open(row.original.courseId, row.original.courseTitle, row.original.id)
+              }
+              empty={{ title: t("dashboard.nothingYet") }}
+            />
           </section>
 
           <section className="space-y-3">
@@ -256,6 +208,70 @@ const FullLog = ({ scope }: { scope: DashboardScope }) => {
 const LogList = ({ entries }: { entries: ModerationLogEntry[] }) => {
   const t = useTranslations("forum");
   const ago = useAgo();
+  const columns = useMemo(
+    () =>
+      createColumns<ModerationLogEntry>({
+        columns: [
+          {
+            id: "action",
+            header: t("dashboard.columns.action"),
+            cell: ({ row }) => {
+              const e = row.original;
+              return (
+                <div className="min-w-0 space-y-0.5">
+                  <p className="text-foreground flex flex-wrap items-center gap-2 text-sm">
+                    <span>
+                      {t.rich("log.line", {
+                        actor: isOneOf(ROLES, e.actorRole)
+                          ? t(`log.role.${e.actorRole}`)
+                          : e.actorRole,
+                        action: isOneOf(ACTIONS, e.action) ? t(`log.action.${e.action}`) : e.action,
+                        target:
+                          e.targetType === "user"
+                            ? (e.targetUserName ?? t("log.aLearner"))
+                            : e.targetType === "thread"
+                              ? t("log.aThread")
+                              : t("log.aPost"),
+                        b: (chunks) => <span className="font-medium">{chunks}</span>,
+                      })}
+                      {e.targetType !== "user" &&
+                        e.targetUserName &&
+                        ` ${t("log.byAuthor", { name: e.targetUserName })}`}
+                    </span>
+                    {e.override && (
+                      <Badge tone="danger" size="sm">
+                        {t("log.override")}
+                      </Badge>
+                    )}
+                  </p>
+                  {e.reason && (
+                    <p className="text-foreground-muted text-xs break-words">{e.reason}</p>
+                  )}
+                </div>
+              );
+            },
+          },
+          {
+            id: "course",
+            header: t("dashboard.course"),
+            cell: ({ row }) => (
+              <span className="text-foreground-muted text-xs">
+                {row.original.courseTitle ?? "—"}
+              </span>
+            ),
+          },
+          {
+            id: "when",
+            header: t("dashboard.columns.when"),
+            cell: ({ row }) => (
+              <span className="text-foreground-subtle text-xs">{ago(row.original.createdAt)}</span>
+            ),
+          },
+        ] satisfies Column<ModerationLogEntry>[],
+      }),
+    [t, ago],
+  );
+
   if (entries.length === 0) {
     return (
       <EmptyState
@@ -267,38 +283,125 @@ const LogList = ({ entries }: { entries: ModerationLogEntry[] }) => {
     );
   }
   return (
-    <ul className="divide-border border-border divide-y rounded-md border">
-      {entries.map((e) => (
-        <li key={e.id} className="space-y-0.5 px-4 py-2.5 text-sm">
-          <p className="text-foreground flex flex-wrap items-center gap-2">
-            <span>
-              {t.rich("log.line", {
-                actor: isOneOf(ROLES, e.actorRole) ? t(`log.role.${e.actorRole}`) : e.actorRole,
-                action: isOneOf(ACTIONS, e.action) ? t(`log.action.${e.action}`) : e.action,
-                target:
-                  e.targetType === "user"
-                    ? (e.targetUserName ?? t("log.aLearner"))
-                    : e.targetType === "thread"
-                      ? t("log.aThread")
-                      : t("log.aPost"),
-                b: (chunks) => <span className="font-medium">{chunks}</span>,
-              })}
-              {e.targetType !== "user" &&
-                e.targetUserName &&
-                ` ${t("log.byAuthor", { name: e.targetUserName })}`}
-            </span>
-            {e.override && (
-              <Badge tone="danger" size="sm">
-                {t("log.override")}
+    <DataTable
+      columns={columns}
+      data={entries}
+      total={entries.length}
+      pageSize={Math.max(entries.length, 1)}
+      onPageChange={() => undefined}
+      showPageSizeChange={false}
+    />
+  );
+};
+
+type Translate = ReturnType<typeof useTranslations<"forum">>;
+type Ago = ReturnType<typeof useAgo>;
+
+const courseColumns = (t: Translate, ago: Ago, open: (id: string, title: string) => void) =>
+  createColumns<CourseForumSummary>({
+    columns: [
+      {
+        id: "course",
+        header: t("dashboard.course"),
+        cell: ({ row }) => (
+          <button
+            type="button"
+            className="text-foreground hover:text-primary text-start font-medium"
+            onClick={(e) => {
+              e.stopPropagation();
+              open(row.original.courseId, row.original.courseTitle);
+            }}
+          >
+            {row.original.courseTitle}
+          </button>
+        ),
+      },
+      {
+        id: "threads",
+        header: t("tabs.threads"),
+        cell: ({ row }) => <span className="tabular-nums">{row.original.threads}</span>,
+      },
+      {
+        id: "replies",
+        header: t("replies"),
+        cell: ({ row }) => <span className="tabular-nums">{row.original.replies}</span>,
+      },
+      {
+        id: "followers",
+        header: t("tabs.followers"),
+        cell: ({ row }) => <span className="tabular-nums">{row.original.followers}</span>,
+      },
+      {
+        id: "participants",
+        header: t("dashboard.participants"),
+        cell: ({ row }) => <span className="tabular-nums">{row.original.participants}</span>,
+      },
+      {
+        id: "attention",
+        header: t("dashboard.attention"),
+        cell: ({ row }) =>
+          row.original.needsAttention > 0 ? (
+            <Badge tone="warning" size="sm">
+              {row.original.needsAttention}
+            </Badge>
+          ) : (
+            <span className="tabular-nums">0</span>
+          ),
+      },
+      {
+        id: "lastActivity",
+        header: t("dashboard.lastActivity"),
+        cell: ({ row }) => (
+          <span className="text-foreground-muted text-xs">
+            {row.original.lastActivityAt ? ago(row.original.lastActivityAt) : "—"}
+          </span>
+        ),
+      },
+    ] satisfies Column<CourseForumSummary>[],
+  });
+
+const threadColumns = (t: Translate, ago: Ago) =>
+  createColumns<RecentThread>({
+    columns: [
+      {
+        id: "thread",
+        header: t("dashboard.columns.thread"),
+        cell: ({ row }) => (
+          <p className="text-foreground flex items-center gap-2 text-sm font-medium">
+            <span className="truncate">{row.original.title}</span>
+            {row.original.visibility !== "visible" && (
+              <Badge tone="warning" size="sm">
+                {isOneOf(VISIBILITIES, row.original.visibility)
+                  ? t(`visibility.${row.original.visibility}`)
+                  : row.original.visibility}
               </Badge>
             )}
           </p>
-          {e.reason && <p className="text-foreground-muted">{e.reason}</p>}
-          <p className="text-foreground-subtle text-xs">
-            {e.courseTitle ?? t("dashboard.course")} · {ago(e.createdAt)}
-          </p>
-        </li>
-      ))}
-    </ul>
-  );
-};
+        ),
+      },
+      {
+        id: "course",
+        header: t("dashboard.course"),
+        cell: ({ row }) => (
+          <span className="text-foreground-muted text-xs">{row.original.courseTitle}</span>
+        ),
+      },
+      {
+        id: "author",
+        header: t("dashboard.columns.author"),
+        cell: ({ row }) => <span className="text-xs">{row.original.author.name}</span>,
+      },
+      {
+        id: "replies",
+        header: t("replies"),
+        cell: ({ row }) => <span className="tabular-nums">{row.original.replyCount}</span>,
+      },
+      {
+        id: "lastActivity",
+        header: t("dashboard.lastActivity"),
+        cell: ({ row }) => (
+          <span className="text-foreground-subtle text-xs">{ago(row.original.lastActivityAt)}</span>
+        ),
+      },
+    ] satisfies Column<RecentThread>[],
+  });

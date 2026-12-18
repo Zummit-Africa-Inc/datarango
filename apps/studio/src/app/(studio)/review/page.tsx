@@ -9,7 +9,15 @@ import {
   useWithdrawFromReview,
   type Course,
 } from "@datarango/course-builder/hooks/catalog";
-import { Button, PageLayout, Skeleton, TabList } from "@datarango/ui";
+import {
+  Button,
+  DataTable,
+  PageLayout,
+  Skeleton,
+  TabList,
+  createColumns,
+  type Column,
+} from "@datarango/ui";
 import { CourseStatusBadge } from "@datarango/course-builder/components/course-status-badge";
 import { useInbox } from "@datarango/realtime";
 
@@ -141,33 +149,50 @@ const Section = ({
       <span className="text-muted-foreground font-sans text-xs">({courses.length})</span>
     </h2>
 
-    {courses.length === 0 ? (
-      <p className="text-muted-foreground border-hairline rounded-xs border px-4 py-3 text-sm">
-        {empty}
-      </p>
-    ) : (
-      <div className="border-hairline bg-card overflow-hidden rounded-xs border">
-        {courses.map((course) => (
-          <div
-            key={course.id}
-            className="border-hairline flex items-start gap-4 border-b px-4 py-3 last:border-0"
-          >
-            <div className="min-w-0 flex-1">
-              <Link
-                href={`/courses/${course.id}`}
-                className="text-ink hover:text-primary truncate text-sm font-medium transition-colors"
-              >
-                {course.title}
-              </Link>
-              <p className="text-muted-foreground truncate font-mono text-xs">{course.slug}</p>
-              {renderDetail?.(course)}
-            </div>
-            <CourseStatusBadge status={course.status} />
-            {renderAction?.(course)}
-          </div>
-        ))}
-      </div>
-    )}
+    <DataTable
+      columns={createColumns<Course>({
+        columns: [
+          {
+            id: "course",
+            header: "Course",
+            cell: ({ row }) => (
+              <div className="min-w-0">
+                <Link
+                  href={`/courses/${row.original.id}`}
+                  className="text-ink hover:text-primary truncate text-sm font-medium transition-colors"
+                >
+                  {row.original.title}
+                </Link>
+                <p className="text-muted-foreground truncate font-mono text-xs">
+                  {row.original.slug}
+                </p>
+                {renderDetail?.(row.original)}
+              </div>
+            ),
+          },
+          {
+            id: "status",
+            header: "Status",
+            cell: ({ row }) => <CourseStatusBadge status={row.original.status} />,
+          },
+          ...(renderAction
+            ? [
+                {
+                  id: "action",
+                  header: "",
+                  cell: ({ row }) => renderAction(row.original),
+                } satisfies Column<Course>,
+              ]
+            : []),
+        ] satisfies Column<Course>[],
+      })}
+      data={courses}
+      total={courses.length}
+      pageSize={Math.max(courses.length, 1)}
+      onPageChange={() => undefined}
+      showPageSizeChange={false}
+      empty={{ title: empty }}
+    />
   </section>
 );
 

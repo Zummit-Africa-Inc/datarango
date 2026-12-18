@@ -48,3 +48,4 @@ export * from "./difficulty";
 export * from "./competition-prize";
 export * from "./competition-grades";
 export * from "./token-wallet";
+export * from "./leaderboard-table";
