@@ -4224,7 +4224,9 @@
       "economySaved": "Mipangilio ya tokeni imehifadhiwa",
       "rewardSaved": "Zawadi imehifadhiwa.",
       "rewardRemoved": "Zawadi imeondolewa. Tokeni zilizokwisha kupatikana hazijaguswa.",
-      "priceSaved": "Bei imehifadhiwa."
+      "priceSaved": "Bei imehifadhiwa.",
+      "quizInUse": "Kozi inatumia jaribio hili. Liondoe kwenye kozi kwanza.",
+      "quizHasAttempts": "Mtu ameshawasilisha jaribio hili, kwa hiyo haliwezi kufutwa."
     },
     "lesson": {
       "title": "Kichwa",
@@ -4609,7 +4611,8 @@
         "edit": "Hariri swali",
         "delete": "Futa swali",
         "noKey": "Hakuna majibu sahihi — kila jibu husubiri kwenye foleni yako ya kusahihisha.",
-        "matches": "Inalingana na <code>{pattern}</code>"
+        "matches": "Inalingana na <code>{pattern}</code>",
+        "keepOne": "Jaribio lililochapishwa linahitaji angalau swali moja."
       }
     },
     "quiz": {
@@ -4624,9 +4627,8 @@
       "publishing": "Inachapisha…",
       "publish": "Chapisha",
       "all": "Majaribio yote",
-      "frozenTitle": "Jaribio hili limechapishwa na limefungwa",
+      "frozenTitle": "Mtu ameshawasilisha jaribio hili, kwa hiyo limefungwa",
       "frozenGraded": "{count, plural, one {Nafasi # ya kujaribu imesahihishwa} other {Nafasi # za kujaribu zimesahihishwa}} kwa maswali haya na pointi zake — kuyahariri kungebadilisha maana ya alama hizo. Unda jaribio jipya badala yake.",
-      "frozenBody": "Kuhariri maswali kungebadilisha maana ya alama yoyote iliyorekodiwa. Unda jaribio jipya badala yake.",
       "reward": "Zawadi ya kufaulu",
       "notReady": "Bado haliko tayari kuchapishwa",
       "notReadyBody": "Jaribio linahitaji angalau swali moja — tupu lingemfaulisha kila mwanafunzi kwa pointi 0 kati ya 0.",
@@ -4642,7 +4644,9 @@
         "saving": "Inahifadhi…",
         "save": "Hifadhi masharti",
         "hint": "0 nafasi = bila kikomo · tupu = bila kikomo cha muda"
-      }
+      },
+      "liveTitle": "Limechapishwa, na bado linaharirika",
+      "liveBody": "Wanafunzi wanaweza kulifanya sasa. Unaweza kuendelea kulihariri hadi jibu la kwanza liwasilishwe; baada ya hapo maswali na mipangilio hufungwa ili alama zilizorekodiwa zibaki na maana yake."
     },
     "createCourse": {
       "new": "Kozi mpya",
@@ -4777,7 +4781,7 @@
       "emptyHint": "Kila moduli inahitaji zoezi la mwisho wa moduli kabla kozi yake haijachapishwa, na zoezi hilo ni jaribio — kwa hiyo kwa kawaida hapa ndipo pa kuanzia.",
       "deleteDialog": {
         "title": "Futa {title}?",
-        "description": "Rasimu na maswali yake huondolewa kabisa. Somo linalolitumia litaonyesha kuwa halipatikani hadi uchague jaribio lingine.",
+        "description": "Jaribio na maswali yake huondolewa kabisa. Jaribio haliwezi kufutwa likishatumiwa na kozi au mtu akishaliwasilisha.",
         "cancel": "Ghairi",
         "deleting": "Inafuta…",
         "confirm": "Futa jaribio"

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Difficulty } from "@datarango/ui";
+import { toast, type Difficulty } from "@datarango/ui";
 
 import { useTranslations } from "next-intl";
 
@@ -260,6 +260,12 @@ export const usePublishQuiz = (quizId: string) => {
 };
 
 /** Drafts only: a published quiz has attempts pointing at it, so learning refuses. */
+/** Why the server can refuse a delete, keyed by its error code. */
+const DELETE_REFUSALS = {
+  "assessment.quiz_in_use": "quizInUse",
+  "assessment.quiz_has_attempts": "quizHasAttempts",
+} as const;
+
 export const useDeleteQuiz = () => {
   const t = useTranslations("courseBuilder.toasts");
   return useApi.mutation<{ quizId: string }, unknown>(
@@ -267,7 +273,11 @@ export const useDeleteQuiz = () => {
     {
       method: "DELETE",
       invalidates: [QUIZZES],
-      toast: { success: t("quizDeleted") },
+      toast: { success: t("quizDeleted"), error: false },
+      onError: (error) => {
+        const reason = DELETE_REFUSALS[error.problem.type as keyof typeof DELETE_REFUSALS];
+        toast.error(reason ? t(reason) : error.message);
+      },
     },
   );
 };

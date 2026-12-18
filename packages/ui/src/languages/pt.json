@@ -4224,7 +4224,9 @@
       "economySaved": "Configurações de tokens salvas",
       "rewardSaved": "Recompensa salva.",
       "rewardRemoved": "Recompensa removida. Os tokens já ganhos são mantidos.",
-      "priceSaved": "Preço salvo."
+      "priceSaved": "Preço salvo.",
+      "quizInUse": "Um curso usa este quiz. Remova-o do curso primeiro.",
+      "quizHasAttempts": "Alguém já enviou este quiz, então ele não pode ser excluído."
     },
     "lesson": {
       "title": "Título",
@@ -4609,7 +4611,8 @@
         "edit": "Editar pergunta",
         "delete": "Excluir pergunta",
         "noKey": "Sem gabarito — todo envio aguarda na sua fila de correção.",
-        "matches": "Corresponde a <code>{pattern}</code>"
+        "matches": "Corresponde a <code>{pattern}</code>",
+        "keepOne": "Um quiz publicado precisa de pelo menos uma pergunta."
       }
     },
     "quiz": {
@@ -4624,9 +4627,8 @@
       "publishing": "Publicando…",
       "publish": "Publicar",
       "all": "Todos os quizzes",
-      "frozenTitle": "Este quiz está publicado e congelado",
+      "frozenTitle": "Alguém já enviou este quiz, então ele está congelado",
       "frozenGraded": "{count, plural, one {# tentativa foi corrigida} other {# tentativas foram corrigidas}} com estas perguntas e pontuações — editá-las mudaria o significado dessas notas. Crie um novo quiz.",
-      "frozenBody": "Editar as perguntas mudaria o significado de qualquer nota registrada. Crie um novo quiz.",
       "reward": "Recompensa por passar",
       "notReady": "Ainda não pode ser publicado",
       "notReadyBody": "Um quiz precisa de pelo menos uma pergunta — um vazio aprovaria todos com 0 de 0 pontos.",
@@ -4642,7 +4644,9 @@
         "saving": "Salvando…",
         "save": "Salvar regras",
         "hint": "0 tentativas = ilimitadas · vazio = sem limite de tempo"
-      }
+      },
+      "liveTitle": "Publicado e ainda editável",
+      "liveBody": "Os alunos já podem fazê-lo. Você pode continuar editando até o primeiro envio; depois disso, as perguntas e configurações ficam fixas para que as notas registradas mantenham o significado."
     },
     "createCourse": {
       "new": "Novo curso",
@@ -4777,7 +4781,7 @@
       "emptyHint": "Todo módulo precisa de um exercício de fim de módulo antes que o curso possa ser publicado, e esse exercício é um quiz — então este costuma ser o primeiro passo.",
       "deleteDialog": {
         "title": "Excluir {title}?",
-        "description": "O rascunho e suas perguntas são removidos de vez. Uma aula que o use vai mostrá-lo como indisponível até você escolher outro quiz.",
+        "description": "O quiz e suas perguntas são removidos de vez. Um quiz não pode ser excluído depois que um curso o usa ou que alguém o envia.",
         "cancel": "Cancelar",
         "deleting": "Excluindo…",
         "confirm": "Excluir quiz"

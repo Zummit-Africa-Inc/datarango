@@ -4224,7 +4224,9 @@
       "economySaved": "Paramètres des jetons enregistrés",
       "rewardSaved": "Récompense enregistrée.",
       "rewardRemoved": "Récompense retirée. Les jetons déjà gagnés sont conservés.",
-      "priceSaved": "Prix enregistré."
+      "priceSaved": "Prix enregistré.",
+      "quizInUse": "Un cours utilise ce quiz. Retirez-le d'abord du cours.",
+      "quizHasAttempts": "Quelqu'un a déjà soumis ce quiz, il ne peut donc pas être supprimé."
     },
     "lesson": {
       "title": "Titre",
@@ -4609,7 +4611,8 @@
         "edit": "Modifier la question",
         "delete": "Supprimer la question",
         "noKey": "Pas de corrigé — chaque soumission attend dans votre file de correction.",
-        "matches": "Correspond à <code>{pattern}</code>"
+        "matches": "Correspond à <code>{pattern}</code>",
+        "keepOne": "Un quiz publié a besoin d'au moins une question."
       }
     },
     "quiz": {
@@ -4624,9 +4627,8 @@
       "publishing": "Publication…",
       "publish": "Publier",
       "all": "Tous les quiz",
-      "frozenTitle": "Ce quiz est publié et figé",
+      "frozenTitle": "Quelqu'un a déjà soumis ce quiz, il est donc figé",
       "frozenGraded": "{count, plural, one {# tentative a été notée} other {# tentatives ont été notées}} selon ces questions et leurs points — les modifier changerait le sens de ces scores. Créez plutôt un nouveau quiz.",
-      "frozenBody": "Modifier les questions changerait le sens des scores enregistrés. Créez plutôt un nouveau quiz.",
       "reward": "Récompense en cas de réussite",
       "notReady": "Pas prêt à être publié",
       "notReadyBody": "Un quiz a besoin d'au moins une question — un quiz vide ferait réussir chaque apprenant avec 0 point sur 0.",
@@ -4642,7 +4644,9 @@
         "saving": "Enregistrement…",
         "save": "Enregistrer les règles",
         "hint": "0 tentative = illimité · vide = sans limite de temps"
-      }
+      },
+      "liveTitle": "Publié, et encore modifiable",
+      "liveBody": "Les apprenants peuvent le passer dès maintenant. Vous pouvez le modifier jusqu'à la première soumission ; ensuite, les questions et les paramètres sont figés pour que les scores enregistrés gardent leur sens."
     },
     "createCourse": {
       "new": "Nouveau cours",
@@ -4777,7 +4781,7 @@
       "emptyHint": "Chaque module a besoin d'un exercice de fin de module avant que son cours puisse être publié, et cet exercice est un quiz — c'est donc souvent la première étape.",
       "deleteDialog": {
         "title": "Supprimer {title} ?",
-        "description": "Le brouillon et ses questions sont supprimés définitivement. Une leçon qui l'utilise l'affichera comme indisponible jusqu'à ce que vous choisissiez un autre quiz.",
+        "description": "Le quiz et ses questions sont supprimés définitivement. Un quiz ne peut plus être supprimé dès qu'un cours l'utilise ou que quelqu'un l'a soumis.",
         "cancel": "Annuler",
         "deleting": "Suppression…",
         "confirm": "Supprimer le quiz"

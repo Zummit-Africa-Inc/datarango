@@ -4224,7 +4224,9 @@
       "economySaved": "Ajustes de tokens guardados",
       "rewardSaved": "Recompensa guardada.",
       "rewardRemoved": "Recompensa quitada. Los tokens ya ganados se conservan.",
-      "priceSaved": "Precio guardado."
+      "priceSaved": "Precio guardado.",
+      "quizInUse": "Un curso usa este cuestionario. Quítalo primero del curso.",
+      "quizHasAttempts": "Alguien ya envió este cuestionario, así que no se puede eliminar."
     },
     "lesson": {
       "title": "Título",
@@ -4609,7 +4611,8 @@
         "edit": "Editar pregunta",
         "delete": "Eliminar pregunta",
         "noKey": "Sin clave de respuestas: cada envío espera en tu cola de calificación.",
-        "matches": "Coincide con <code>{pattern}</code>"
+        "matches": "Coincide con <code>{pattern}</code>",
+        "keepOne": "Un cuestionario publicado necesita al menos una pregunta."
       }
     },
     "quiz": {
@@ -4624,9 +4627,8 @@
       "publishing": "Publicando…",
       "publish": "Publicar",
       "all": "Todos los cuestionarios",
-      "frozenTitle": "Este cuestionario está publicado y bloqueado",
+      "frozenTitle": "Alguien ya envió este cuestionario, así que está bloqueado",
       "frozenGraded": "{count, plural, one {# intento se ha calificado} other {# intentos se han calificado}} con estas preguntas y sus puntos: editarlas cambiaría lo que significan esas notas. Crea un cuestionario nuevo.",
-      "frozenBody": "Editar las preguntas cambiaría lo que significa cualquier nota registrada. Crea un cuestionario nuevo.",
       "reward": "Recompensa por aprobar",
       "notReady": "Aún no se puede publicar",
       "notReadyBody": "Un cuestionario necesita al menos una pregunta: uno vacío aprobaría a todos con 0 de 0 puntos.",
@@ -4642,7 +4644,9 @@
         "saving": "Guardando…",
         "save": "Guardar reglas",
         "hint": "0 intentos = ilimitados · vacío = sin límite de tiempo"
-      }
+      },
+      "liveTitle": "Publicado y aún editable",
+      "liveBody": "Los estudiantes ya pueden hacerlo. Puedes seguir editándolo hasta el primer envío; después, las preguntas y los ajustes quedan fijos para que las notas registradas mantengan su significado."
     },
     "createCourse": {
       "new": "Nuevo curso",
@@ -4777,7 +4781,7 @@
       "emptyHint": "Cada módulo necesita un ejercicio de fin de módulo para que su curso se pueda publicar, y ese ejercicio es un cuestionario, así que este suele ser el primer paso.",
       "deleteDialog": {
         "title": "¿Eliminar {title}?",
-        "description": "El borrador y sus preguntas se eliminan para siempre. Una lección que lo use lo mostrará como no disponible hasta que elijas otro cuestionario.",
+        "description": "El cuestionario y sus preguntas se eliminan para siempre. No se puede eliminar un cuestionario que usa un curso o que alguien ya ha enviado.",
         "cancel": "Cancelar",
         "deleting": "Eliminando…",
         "confirm": "Eliminar cuestionario"

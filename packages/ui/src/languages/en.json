@@ -4734,7 +4734,9 @@
       "economySaved": "Economy settings saved",
       "rewardSaved": "Reward saved.",
       "rewardRemoved": "Reward removed. Tokens already earned are untouched.",
-      "priceSaved": "Price saved."
+      "priceSaved": "Price saved.",
+      "quizInUse": "A course uses this quiz. Remove it from the course first.",
+      "quizHasAttempts": "Somebody has submitted this quiz, so it can't be deleted."
     },
     "lesson": {
       "title": "Title",
@@ -5112,7 +5114,8 @@
         "edit": "Edit question",
         "delete": "Delete question",
         "noKey": "No answer key — every submission waits in your grading queue.",
-        "matches": "Matches <code>{pattern}</code>"
+        "matches": "Matches <code>{pattern}</code>",
+        "keepOne": "A published quiz needs at least one question."
       }
     },
     "questionKinds": {
@@ -5134,9 +5137,8 @@
       "publishing": "Publishing…",
       "publish": "Publish",
       "all": "All quizzes",
-      "frozenTitle": "This quiz is published and frozen",
+      "frozenTitle": "Somebody has submitted this quiz, so it's fixed",
       "frozenGraded": "{count, plural, one {# attempt has} other {# attempts have}} been graded against these questions and their point values — editing them in place would rewrite what those scores meant. Create a new quiz instead.",
-      "frozenBody": "Editing questions in place would change what any recorded score meant. Create a new quiz instead.",
       "reward": "Reward for passing",
       "notReady": "Not ready to publish",
       "notReadyBody": "A quiz needs at least one question — an empty one would pass every learner at 0 of 0 points.",
@@ -5152,7 +5154,9 @@
         "saving": "Saving…",
         "save": "Save rules",
         "hint": "0 attempts = unlimited · blank = untimed"
-      }
+      },
+      "liveTitle": "Published, and still editable",
+      "liveBody": "Learners can take it now. You can keep editing until the first submission; after that the questions and settings are fixed so recorded scores keep their meaning."
     },
     "createCourse": {
       "new": "New course",
@@ -5287,7 +5291,7 @@
       "emptyHint": "Every module needs an end-of-module exercise before its course can be published, and that exercise is a quiz — so this is usually the first stop.",
       "deleteDialog": {
         "title": "Delete {title}?",
-        "description": "The draft and its questions are removed for good. A lesson that uses it will show it as unavailable until you pick another quiz.",
+        "description": "The quiz and its questions are removed for good. A quiz can't be deleted once a course uses it or somebody has submitted it.",
         "cancel": "Cancel",
         "deleting": "Deleting…",
         "confirm": "Delete quiz"

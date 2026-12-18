@@ -64,7 +64,10 @@ export function QuizPage() {
     return ordered.length === serverQuestions.length ? ordered : serverQuestions;
   }, [serverQuestions, pendingOrder]);
 
-  const frozen = quiz?.status === "published";
+  const published = quiz?.status === "published";
+  // Editable until somebody submits it: a recorded score refers to these
+  // questions and points, so from then on they stay as they are.
+  const frozen = published && (quiz?.attemptsRecorded ?? 0) > 0;
 
   const applyOrder = (idsInOrder: string[]) => {
     setPendingOrder(idsInOrder);
@@ -115,13 +118,13 @@ export function QuizPage() {
       title={quiz.title}
       subtitle={quiz.description || t("noDescription")}
       actions={[
-        <Badge key="status" variant={frozen ? "success" : "outline"}>
-          {frozen ? t("published") : t("draft")}
+        <Badge key="status" variant={published ? "success" : "outline"}>
+          {published ? t("published") : t("draft")}
         </Badge>,
         ...(frozen ? [] : [<QuestionImport key="import" quizId={quizId} />]),
         <Button
           key="publish"
-          disabled={frozen || questions.length === 0 || publish.isPending}
+          disabled={published || questions.length === 0 || publish.isPending}
           onClick={() => publish.mutate()}
         >
           {publish.isPending ? t("publishing") : t("publish")}
@@ -140,25 +143,31 @@ export function QuizPage() {
         <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
           <p className="text-ink font-medium">{t("frozenTitle")}</p>
           <p className="text-muted-foreground mt-1">
-            {quiz.attemptsRecorded > 0
-              ? t("frozenGraded", { count: quiz.attemptsRecorded })
-              : t("frozenBody")}
+            {t("frozenGraded", { count: quiz.attemptsRecorded })}
           </p>
         </div>
       ) : (
-        <QuizSettings
-          passThresholdPercent={quiz.passThresholdPercent}
-          maxAttempts={quiz.maxAttempts}
-          timeLimitSeconds={quiz.timeLimitSeconds}
-          difficulty={asDifficulty(quiz.difficulty)}
-          pending={updateQuiz.isPending}
-          onSave={(next) => updateQuiz.mutate(next)}
-        />
+        <>
+          {published && (
+            <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+              <p className="text-ink font-medium">{t("liveTitle")}</p>
+              <p className="text-muted-foreground mt-1">{t("liveBody")}</p>
+            </div>
+          )}
+          <QuizSettings
+            passThresholdPercent={quiz.passThresholdPercent}
+            maxAttempts={quiz.maxAttempts}
+            timeLimitSeconds={quiz.timeLimitSeconds}
+            difficulty={asDifficulty(quiz.difficulty)}
+            pending={updateQuiz.isPending}
+            onSave={(next) => updateQuiz.mutate(next)}
+          />
+        </>
       )}
 
-      {/* Deliberately outside the `frozen` branch above. Publishing freezes the
-          grading contract — questions and point values — because a recorded
-          score must keep meaning what it meant. The reward is not part of that
+      {/* Deliberately outside the `frozen` branch above. The first submission
+          freezes the grading contract — questions and point values — because a
+          recorded score must keep meaning what it meant. The reward is not part of that
           contract: it is what the platform pays from now on, and every token
           already granted stays granted. A published quiz is exactly when a
           creator most wants to attach one. */}
@@ -202,6 +211,7 @@ export function QuizPage() {
                     index={index}
                     handle={handle}
                     frozen={!!frozen}
+                    removable={!published || questions.length > 1}
                   />
                 )}
               </SortableItem>
@@ -232,7 +242,7 @@ export function QuizPage() {
           </Button>
         ))}
 
-      {frozen && <QuizAttempts quizId={quizId} />}
+      {published && <QuizAttempts quizId={quizId} />}
     </PageLayout>
   );
 }
