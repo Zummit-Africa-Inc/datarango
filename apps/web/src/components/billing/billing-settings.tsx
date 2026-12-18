@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { Badge, Button, Skeleton, toast, useFormatMoney } from "@datarango/ui";
 
 import { BillingDetailsForm, billingComplete } from "@/components/billing/billing-details-form";
+import { PayoutAccountForm } from "@/components/billing/payout-account-form";
 import {
   EMPTY_BILLING,
   useBillingDetails,
@@ -26,6 +27,7 @@ export const BillingSettings = () => (
   <div className="space-y-6">
     <SavedDetails />
     <Purchases />
+    <PayoutAccountForm />
   </div>
 );
 

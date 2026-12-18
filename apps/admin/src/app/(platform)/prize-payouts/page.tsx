@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
+  Badge,
   Button,
   Dialog,
   DialogContent,
@@ -24,6 +25,7 @@ import {
   TableRow,
   ToggleGroup,
   ToggleGroupItem,
+  findCountry,
   formatMoney,
 } from "@datarango/ui";
 
@@ -31,8 +33,10 @@ import { formatDate } from "@/components/people-ui";
 import {
   useMarkPayoutPaid,
   usePrizePayouts,
-  type PayoutStatus,
+  type PayoutAccount,
   type PrizePayout,
+  type PayoutStatus,
+  type PrizePayoutRow,
 } from "@/hooks/arena";
 
 /**
@@ -44,7 +48,7 @@ export default function PrizePayoutsPage() {
   const canSeeUsers = useStaffPermission("users:accounts:view");
   const [status, setStatus] = useState<PayoutStatus>("owed");
   const { data, isLoading } = usePrizePayouts(status);
-  const [paying, setPaying] = useState<PrizePayout | null>(null);
+  const [paying, setPaying] = useState<PrizePayoutRow | null>(null);
   const items = data?.payouts ?? [];
 
   if (!canPay) {
@@ -94,12 +98,13 @@ export default function PrizePayoutsPage() {
                 <TableHead>Place</TableHead>
                 <TableHead>Winner</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
+                <TableHead>Bank details</TableHead>
                 <TableHead>{status === "owed" ? "Final since" : "Paid"}</TableHead>
                 <TableHead className="text-right">{status === "owed" ? "" : "Reference"}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {items.map((p) => (
+              {items.map(({ payout: p, account }) => (
                 <TableRow key={p.id}>
                   <TableCell className="text-ink">{p.competitionTitle}</TableCell>
                   <TableCell className="font-mono">{p.rank}</TableCell>
@@ -115,12 +120,21 @@ export default function PrizePayoutsPage() {
                   <TableCell className="text-right font-medium tabular-nums">
                     {formatMoney(p.amountMinor, p.currency)}
                   </TableCell>
+                  <TableCell className="text-sm">
+                    {account ? (
+                      <span className="text-ink">
+                        {account.bankName} · {account.bankCountry}
+                      </span>
+                    ) : (
+                      <Badge variant="outline">Not added yet</Badge>
+                    )}
+                  </TableCell>
                   <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
                     {formatDate(status === "owed" ? p.createdAt : (p.paidAt ?? p.createdAt))}
                   </TableCell>
                   <TableCell className="text-right">
                     {status === "owed" ? (
-                      <Button size="sm" onClick={() => setPaying(p)}>
+                      <Button size="sm" onClick={() => setPaying({ payout: p, account })}>
                         Record payment
                       </Button>
                     ) : (
@@ -134,12 +148,61 @@ export default function PrizePayoutsPage() {
         </div>
       )}
 
-      {paying && <PaidDialog payout={paying} onDone={() => setPaying(null)} />}
+      {paying && (
+        <PaidDialog
+          payout={paying.payout}
+          account={paying.account}
+          onDone={() => setPaying(null)}
+        />
+      )}
     </PageLayout>
   );
 }
 
-const PaidDialog = ({ payout, onDone }: { payout: PrizePayout; onDone: () => void }) => {
+/** The winner's bank details, laid out the way a transfer form asks for them. */
+const AccountDetails = ({ account }: { account: PayoutAccount | null }) => {
+  if (!account) {
+    return (
+      <p className="border-hairline bg-muted/40 rounded-xs border px-3 py-2 text-sm">
+        The winner hasn&apos;t added bank details yet. They add them in Settings › Billing on the
+        web app.
+      </p>
+    );
+  }
+  const rows: [string, string | null][] = [
+    ["Account name", account.accountName],
+    ["Account number", account.accountNumber],
+    ["Bank", account.bankName],
+    ["Bank country", findCountry(account.bankCountry)?.name ?? account.bankCountry],
+    ["SWIFT/BIC", account.swiftCode],
+    ["IBAN", account.iban],
+    ["Routing / sort code", account.routingNumber],
+    ["Bank address", account.bankAddress],
+    ["Account currency", account.currency],
+  ];
+  return (
+    <dl className="border-hairline grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-xs border p-3 text-sm">
+      {rows
+        .filter(([, v]) => v)
+        .map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-muted-foreground">{k}</dt>
+            <dd className="text-ink font-code break-all select-all">{v}</dd>
+          </div>
+        ))}
+    </dl>
+  );
+};
+
+const PaidDialog = ({
+  payout,
+  account,
+  onDone,
+}: {
+  payout: PrizePayout;
+  account: PayoutAccount | null;
+  onDone: () => void;
+}) => {
   const mark = useMarkPayoutPaid();
   const [reference, setReference] = useState("");
   return (
@@ -155,6 +218,7 @@ const PaidDialog = ({ payout, onDone }: { payout: PrizePayout; onDone: () => voi
             can&apos;t be changed afterwards.
           </DialogDescription>
         </DialogHeader>
+        <AccountDetails account={account} />
         <Input
           autoFocus
           placeholder="Payment reference"

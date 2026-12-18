@@ -908,6 +908,26 @@
         "paid": "Bezahlt",
         "granted": "Bezahlt",
         "declined": "Abgelehnt"
+      },
+      "payout": {
+        "title": "Preisauszahlungen",
+        "body": "Wenn du in einem Wettbewerb Geld gewinnst, überweisen wir es auf dieses Konto. Nur das Auszahlungsteam von Datarango sieht diese Angaben.",
+        "optional": "(optional)",
+        "fields": {
+          "accountName": "Name des Kontoinhabers",
+          "accountNumber": "Kontonummer",
+          "bankName": "Name der Bank",
+          "bankCountry": "Land der Bank",
+          "swiftCode": "SWIFT/BIC",
+          "iban": "IBAN",
+          "routingNumber": "Bankleitzahl oder Sort Code",
+          "currency": "Kontowährung (z. B. EUR)",
+          "bankAddress": "Adresse der Bank"
+        },
+        "wireHint": "Für eine Bank außerhalb Nigerias gib den SWIFT/BIC-Code und die IBAN oder Bankleitzahl an, die deine Bank für Auslandsüberweisungen nutzt.",
+        "save": "Bankdaten speichern",
+        "saving": "Wird gespeichert…",
+        "saved": "Bankdaten gespeichert"
       }
     },
     "toast": {
@@ -2309,7 +2329,11 @@
         "readability": "Lesbarkeit",
         "cashOwed": "Du hast {amount} gewonnen. Datarango meldet sich zur Auszahlung.",
         "cashPaid": "Du hast {amount} gewonnen. Der Betrag wurde ausgezahlt.",
-        "tokensWon": "Du hast {amount} gewonnen. Sie sind in deiner Wallet."
+        "tokensWon": "Du hast {amount} gewonnen. Sie sind in deiner Wallet.",
+        "payoutAccountNeeded": "Gib deine Bankdaten an, damit wir dir den Preis senden können.",
+        "payoutAccountSet": "Wir überweisen ihn auf das Bankkonto in deinen Einstellungen.",
+        "payoutAccountAdd": "Bankdaten angeben",
+        "payoutAccountEdit": "Bankdaten prüfen"
       }
     },
     "list": {

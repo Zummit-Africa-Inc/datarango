@@ -908,6 +908,26 @@
         "paid": "Paid",
         "granted": "Paid",
         "declined": "Declined"
+      },
+      "payout": {
+        "title": "Prize payouts",
+        "body": "If you win cash in a competition, we send it to this account by bank transfer. Only Datarango's payout team sees these details.",
+        "optional": "(optional)",
+        "fields": {
+          "accountName": "Name on the account",
+          "accountNumber": "Account number",
+          "bankName": "Bank name",
+          "bankCountry": "Bank country",
+          "swiftCode": "SWIFT/BIC code",
+          "iban": "IBAN",
+          "routingNumber": "Routing number or sort code",
+          "currency": "Account currency (e.g. USD)",
+          "bankAddress": "Bank address"
+        },
+        "wireHint": "For a bank outside Nigeria, add the SWIFT/BIC code and the IBAN or routing number your bank uses for international wires.",
+        "save": "Save bank details",
+        "saving": "Saving…",
+        "saved": "Bank details saved"
       }
     },
     "toast": {
@@ -2309,7 +2329,11 @@
         "readability": "Readability",
         "cashOwed": "You won {amount}. Datarango will be in touch to pay it.",
         "cashPaid": "You won {amount}. It has been paid.",
-        "tokensWon": "You won {amount}. They're in your wallet."
+        "tokensWon": "You won {amount}. They're in your wallet.",
+        "payoutAccountNeeded": "Add your bank details so we can send your prize.",
+        "payoutAccountSet": "We'll send it to the bank account in your settings.",
+        "payoutAccountAdd": "Add bank details",
+        "payoutAccountEdit": "Check bank details"
       }
     },
     "list": {
