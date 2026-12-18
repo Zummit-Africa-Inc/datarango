@@ -102,7 +102,64 @@ export interface CoursePurchase {
   status: "pending" | "paid" | "granted" | "declined";
   failureMessage: string | null;
   createdAt: string;
+  completedAt?: string | null;
+  /** Shown on the receipt, e.g. DR-CP-1A2B3C4D. */
+  receiptNumber?: string;
+  /** Who it was billed to, as given at checkout. Null for older purchases. */
+  billing?: BillingDetails | null;
 }
+
+/** Who a purchase is billed to. Name, email and country are required. */
+export interface BillingDetails {
+  fullName: string;
+  email: string;
+  /** ISO 3166-1 alpha-2. */
+  country: string;
+  addressLine: string | null;
+  city: string | null;
+  postalCode: string | null;
+  company: string | null;
+  taxId: string | null;
+}
+
+export const EMPTY_BILLING: BillingDetails = {
+  fullName: "",
+  email: "",
+  country: "",
+  addressLine: null,
+  city: null,
+  postalCode: null,
+  company: null,
+  taxId: null,
+};
+
+const BILLING_DETAILS = ["billing-details"];
+
+/** The details the last checkout used, to start the next one filled in. */
+export const useBillingDetails = () =>
+  useApi.query<{ details: BillingDetails | null }>(
+    BILLING_DETAILS,
+    "/economy/billing/billing-details",
+    {
+      orgScoped: false,
+    },
+  );
+
+export const useSaveBillingDetails = () =>
+  useApi.mutation<{ details: BillingDetails }, { details: BillingDetails }>(
+    "/economy/billing/billing-details",
+    { method: "PUT", invalidates: [BILLING_DETAILS] },
+  );
+
+/** The person's own course purchases, newest first. */
+export const useMyCoursePurchases = () =>
+  useApi.query<{ purchases: CoursePurchase[] }>(
+    ["course-purchases"],
+    "/economy/billing/course-purchases",
+    {
+      orgScoped: false,
+    },
+  );
 
 export interface PurchaseResult {
   purchase: CoursePurchase;
@@ -117,16 +174,17 @@ export interface PurchaseResult {
 
 /** Buys the course at its cash price: straight away, or via the provider's payment page. */
 export const useBuyCourse = (courseId: string) =>
-  useApi.mutation<{ courseId: string; forOrganization: boolean }, PurchaseResult>(
-    "/economy/billing/course-purchases",
-    {
-      invalidates: [
-        ["learning-enrollments"],
-        ["learning-progress", courseId],
-        ["course-purchases"],
-      ],
-    },
-  );
+  useApi.mutation<
+    { courseId: string; forOrganization: boolean; billing?: BillingDetails },
+    PurchaseResult
+  >("/economy/billing/course-purchases", {
+    invalidates: [
+      ["learning-enrollments"],
+      ["learning-progress", courseId],
+      ["course-purchases"],
+      BILLING_DETAILS,
+    ],
+  });
 
 /**
  * Settles a purchase after the payment page sends the buyer back. The server

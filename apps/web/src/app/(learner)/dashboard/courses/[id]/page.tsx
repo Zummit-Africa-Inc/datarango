@@ -44,7 +44,6 @@ import { Discussions } from "@/components/learning/discussions";
 import { Overview, useResumeTarget } from "@/components/learning/overview";
 import { Resources } from "@/components/learning/resources";
 import { Syllabus } from "@/components/learning/syllabus";
-import { useBuyCourse } from "@/hooks/creators";
 import { useCoursePrice, useRedeemCourse, useWalletBalance } from "@/hooks/economy";
 import {
   useCourseProgress,
@@ -325,10 +324,9 @@ const PurchaseCard = ({ courseId, tree }: { courseId: string; tree: CourseTree }
   );
 };
 
-/** Buy with cash: charged through the payment provider, then enrolled straight away. */
+/** Buy with cash: the checkout page takes billing details, then the payment provider. */
 const BuyWithCash = ({
   courseId,
-  title,
   amountMinor,
   currency,
 }: {
@@ -339,52 +337,15 @@ const BuyWithCash = ({
 }) => {
   const t = useTranslations("course.purchase");
   const formatMoney = useFormatMoney();
-  const [open, setOpen] = useState(false);
-  const [redirecting, setRedirecting] = useState(false);
-  const buy = useBuyCourse(courseId);
   const price = formatMoney(amountMinor, currency);
 
   return (
-    <>
-      <Button size="lg" className="w-full" onClick={() => setOpen(true)}>
+    <Button size="lg" className="w-full" asChild>
+      <Link href={`/dashboard/checkout/course/${courseId}`}>
         <CreditCard className="size-4" />
         {t("buyFor", { price })}
-      </Button>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("buyTitle", { title })}</DialogTitle>
-            <DialogDescription>{t("buyBody", { price })}</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button variant="outline">{t("cancel")}</Button>
-            </DialogClose>
-            <Button
-              disabled={buy.isPending || redirecting}
-              onClick={() =>
-                buy.mutate(
-                  { courseId, forOrganization: false },
-                  {
-                    onSuccess: (result) => {
-                      if (result.checkoutUrl) {
-                        setRedirecting(true);
-                        window.location.assign(result.checkoutUrl);
-                        return;
-                      }
-                      toast.success(t("purchased"));
-                      setOpen(false);
-                    },
-                  },
-                )
-              }
-            >
-              {redirecting ? t("redirecting") : buy.isPending ? t("paying") : t("pay", { price })}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
+      </Link>
+    </Button>
   );
 };
 
