@@ -22,15 +22,11 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  useClientPage,
   type Column,
 } from "@datarango/ui";
 
+import { ChangeHistory } from "@/components/change-history";
 import { ExportButton } from "@/components/export-button";
 import { InvoiceStatusBadge, SendInvoiceDialog } from "@/components/invoice-ui";
 import { Notice, formatDate } from "@/components/people-ui";
@@ -46,6 +42,7 @@ import {
   type OrgInvoice,
   type OrgInvoiceRow,
   type OrgSubscription,
+  type PriceOverride,
 } from "@/hooks/operations";
 
 /**
@@ -107,7 +104,7 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
         <section className="border-hairline bg-card rounded-xs border p-5">
           <h2 className="text-ink text-sm font-medium">No subscription</h2>
           <p className="text-muted-foreground mt-1 text-sm">
-            This organisation isn&apos;t subscribed to a plan.
+            This organization isn&apos;t subscribed to a plan.
           </p>
           {canManage && <SubscribeForm orgId={orgId} />}
         </section>
@@ -122,38 +119,9 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
         {data.overrides.length === 0 ? (
           <p className="text-muted-foreground px-4 pt-1 pb-4 text-sm">None ever set.</p>
         ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Price / seat</TableHead>
-                <TableHead>Standard</TableHead>
-                <TableHead className="min-w-48">Reason</TableHead>
-                <TableHead>Ends</TableHead>
-                <TableHead>Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.overrides.map((o) => (
-                <TableRow key={o.id}>
-                  <TableCell className="mono-data">
-                    {formatMoney(o.unitAmountMinor, o.currency)}
-                  </TableCell>
-                  <TableCell className="mono-data text-muted-foreground">
-                    {formatMoney(o.standardUnitAmountMinor, o.currency)}
-                  </TableCell>
-                  <TableCell className="text-sm">{o.reason}</TableCell>
-                  <TableCell className="text-muted-foreground text-xs">{o.endsAt}</TableCell>
-                  <TableCell>
-                    {o.active ? (
-                      <Badge tone="success">Active</Badge>
-                    ) : (
-                      <Badge tone="neutral">{o.revokedAt ? "Removed" : "Ended"}</Badge>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <div className="p-4 pt-3">
+            <OverrideTable overrides={data.overrides} />
+          </div>
         )}
       </section>
 
@@ -164,32 +132,76 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
         {data.audit.length === 0 ? (
           <p className="text-muted-foreground px-4 pt-1 pb-4 text-sm">Nothing recorded yet.</p>
         ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>When</TableHead>
-                <TableHead>Action</TableHead>
-                <TableHead>On</TableHead>
-                <TableHead className="min-w-48">Reason</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.audit.map((a) => (
-                <TableRow key={a.id}>
-                  <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                    {new Date(a.createdAt).toLocaleString()}
-                  </TableCell>
-                  <TableCell className="font-mono text-xs">{a.action}</TableCell>
-                  <TableCell className="text-xs">{a.entity}</TableCell>
-                  <TableCell className="text-sm">{a.reason ?? ""}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <div className="p-4 pt-3">
+            <ChangeHistory
+              subjectLabel="On"
+              entries={data.audit.map((a) => ({
+                id: a.id,
+                at: a.createdAt,
+                subject: a.entity,
+                summary: a.action,
+                reason: a.reason ?? "",
+              }))}
+            />
+          </div>
         )}
       </section>
     </div>
   );
+};
+
+/** Every negotiated price this org has had, the active one marked. */
+const OverrideTable = ({ overrides }: { overrides: PriceOverride[] }) => {
+  const paged = useClientPage(overrides, 10);
+  const columns = useMemo(
+    () =>
+      createColumns<PriceOverride>({
+        columns: [
+          {
+            id: "price",
+            header: "Price / seat",
+            cell: ({ row: { original: o } }) => (
+              <span className="mono-data">{formatMoney(o.unitAmountMinor, o.currency)}</span>
+            ),
+          },
+          {
+            id: "standard",
+            header: "Standard",
+            cell: ({ row: { original: o } }) => (
+              <span className="mono-data text-muted-foreground">
+                {formatMoney(o.standardUnitAmountMinor, o.currency)}
+              </span>
+            ),
+          },
+          {
+            id: "reason",
+            header: "Reason",
+            cell: ({ row: { original: o } }) => (
+              <span className="block min-w-48 text-sm whitespace-normal">{o.reason}</span>
+            ),
+          },
+          {
+            id: "ends",
+            header: "Ends",
+            cell: ({ row: { original: o } }) => (
+              <span className="text-muted-foreground text-xs">{o.endsAt}</span>
+            ),
+          },
+          {
+            id: "status",
+            header: "Status",
+            cell: ({ row: { original: o } }) =>
+              o.active ? (
+                <Badge tone="success">Active</Badge>
+              ) : (
+                <Badge tone="neutral">{o.revokedAt ? "Removed" : "Ended"}</Badge>
+              ),
+          },
+        ] satisfies Column<PriceOverride>[],
+      }),
+    [],
+  );
+  return <DataTable columns={columns} data={paged.rows} {...paged.table} />;
 };
 
 const Subscription = ({ sub }: { sub: OrgSubscription }) => (
@@ -285,7 +297,7 @@ const PriceOverrideForm = ({
       <div>
         <h2 className="text-ink text-sm font-medium">Negotiated price</h2>
         <p className="text-muted-foreground text-sm">
-          A per-seat price for this organisation, instead of the standard one. Always give the
+          A per-seat price for this organization, instead of the standard one. Always give the
           reason; it goes into the billing history.
         </p>
       </div>

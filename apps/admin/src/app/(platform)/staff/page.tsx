@@ -1,6 +1,6 @@
 "use client";
 
-import { Link2, MoreHorizontal, Phone, UserCog } from "lucide-react";
+import { Ban, KeyRound, Link2, Pencil, Phone, RotateCcw, Send, UserCog } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -9,17 +9,13 @@ import { useStaffPermission, useUser } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
   PageLayout,
   Select,
   SelectContent,
@@ -27,12 +23,9 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { Notice, SearchBox, formatDate, formatRelative } from "@/components/people-ui";
@@ -106,6 +99,174 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
     );
   }, [data, query, status]);
 
+  const paged = useClientPage(rows);
+  const columns = useMemo(
+    () =>
+      createColumns<StaffAccount>({
+        columns: [
+          {
+            id: "person",
+            header: "Person",
+            cell: ({ row: { original: account } }) => (
+              <div className="min-w-60">
+                <span className="text-ink block font-medium">
+                  {account.displayName}
+                  {account.id === myId && (
+                    <span className="text-muted-foreground font-normal"> (you)</span>
+                  )}
+                </span>
+                <span className="text-muted-foreground block text-xs">{account.email}</span>
+                {(account.jobTitle || account.department) && (
+                  <span className="text-muted-foreground block text-xs">
+                    {[account.jobTitle, account.department].filter(Boolean).join(" · ")}
+                  </span>
+                )}
+              </div>
+            ),
+          },
+          {
+            id: "roles",
+            header: "Roles",
+            cell: ({ row: { original: account } }) => (
+              <div className="min-w-48">
+                <div className="flex flex-wrap gap-1">
+                  {account.roles.length ? (
+                    account.roles.map((r) => (
+                      <Badge key={r.id} tone="primary">
+                        {r.name}
+                      </Badge>
+                    ))
+                  ) : (
+                    <span className="text-muted-foreground text-xs">No roles</span>
+                  )}
+                </div>
+                <span className="text-muted-foreground mt-1 block text-xs">
+                  {account.isSuperAdmin
+                    ? "Every permission"
+                    : `${account.permissionCount} permission${account.permissionCount === 1 ? "" : "s"}`}
+                </span>
+              </div>
+            ),
+          },
+          {
+            id: "status",
+            header: "Status",
+            cell: ({ row: { original: account } }) => (
+              <div>
+                <div className="flex flex-wrap gap-1">
+                  <Badge tone={STATUS[account.status].tone}>{STATUS[account.status].label}</Badge>
+                  {account.conflicts.length > 0 && (
+                    <Badge tone="danger" title="Their roles together break segregation of duties">
+                      Conflict
+                    </Badge>
+                  )}
+                </div>
+                <span className="text-muted-foreground mt-1 flex items-center gap-1 text-xs">
+                  {account.trustaigeLinked ? (
+                    <>
+                      <Link2 className="size-3" /> Trustaige linked
+                    </>
+                  ) : account.lastSignInAt ? (
+                    "Trustaige not linked yet"
+                  ) : (
+                    "Hasn't signed in"
+                  )}
+                </span>
+                {account.deactivatedAt && (
+                  <span className="text-muted-foreground block text-xs">
+                    since {formatDate(account.deactivatedAt)}
+                  </span>
+                )}
+              </div>
+            ),
+          },
+          {
+            id: "contact",
+            header: "Contact",
+            cell: ({ row: { original: account } }) => {
+              const time = localTime(account.timeZone);
+              return (
+                <div className="min-w-44 text-xs">
+                  {account.phone ? (
+                    <a
+                      href={`tel:${account.phone.replace(/[^\d+]/g, "")}`}
+                      className="flex items-center gap-1 hover:underline"
+                    >
+                      <Phone className="size-3" /> {account.phone}
+                    </a>
+                  ) : (
+                    <span className="text-muted-foreground">No phone</span>
+                  )}
+                  {time && (
+                    <span className="text-muted-foreground block">
+                      {time} local · {account.timeZone}
+                    </span>
+                  )}
+                </div>
+              );
+            },
+          },
+          {
+            id: "added",
+            header: "Added",
+            cell: ({ row: { original: account } }) => (
+              <span className="text-muted-foreground text-xs">
+                {formatDate(account.createdAt)}
+                <span className="block">
+                  {account.invitedBy ? `by ${account.invitedBy.name}` : "from configuration"}
+                </span>
+              </span>
+            ),
+          },
+          {
+            id: "lastSignIn",
+            header: "Last sign-in",
+            cell: ({ row: { original: account } }) => (
+              <span className="text-muted-foreground text-xs">
+                {formatRelative(account.lastSignInAt)}
+                {account.emailChangedAt && (
+                  <span className="block">email changed {formatDate(account.emailChangedAt)}</span>
+                )}
+              </span>
+            ),
+          },
+        ] satisfies Column<StaffAccount>[],
+        // You can't change your own roles or switch yourself off.
+        actions: canManage
+          ? (account) => {
+              const isSelf = account.id === myId;
+              const deactivated = account.status === "deactivated";
+              return [
+                { label: "Edit details", icon: Pencil, onClick: () => setEditingDetails(account) },
+                {
+                  label: "Change roles",
+                  icon: KeyRound,
+                  hidden: isSelf,
+                  onClick: () => setEditingRoles(account),
+                },
+                {
+                  label: "Resend invite",
+                  icon: Send,
+                  hidden: account.status !== "invited",
+                  onClick: () => resend.mutate({ accountId: account.id }),
+                },
+                {
+                  label: deactivated ? "Reactivate" : "Deactivate",
+                  icon: deactivated ? RotateCcw : Ban,
+                  variant: deactivated ? "default" : "destructive",
+                  hidden: isSelf,
+                  onClick: () =>
+                    deactivated
+                      ? setActive.mutate({ accountId: account.id, active: true })
+                      : setDeactivating(account),
+                },
+              ];
+            }
+          : undefined,
+      }),
+    [myId, canManage, resend, setActive],
+  );
+
   const counts = useMemo(() => {
     const c = { active: 0, invited: 0, deactivated: 0 };
     for (const a of data ?? []) c[a.status] += 1;
@@ -161,173 +322,7 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
       ) : rows.length === 0 ? (
         <Notice title="No one matches" body="Try another name, or clear the status filter." />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-60">Person</TableHead>
-                <TableHead className="min-w-48">Roles</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="min-w-44">Contact</TableHead>
-                <TableHead>Added</TableHead>
-                <TableHead>Last sign-in</TableHead>
-                <TableHead className="w-12">
-                  <span className="sr-only">Actions</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((account) => {
-                const isSelf = account.id === myId;
-                const time = localTime(account.timeZone);
-                return (
-                  <TableRow key={account.id}>
-                    <TableCell>
-                      <span className="text-ink block font-medium">
-                        {account.displayName}
-                        {isSelf && (
-                          <span className="text-muted-foreground font-normal"> (you)</span>
-                        )}
-                      </span>
-                      <span className="text-muted-foreground block text-xs">{account.email}</span>
-                      {(account.jobTitle || account.department) && (
-                        <span className="text-muted-foreground block text-xs">
-                          {[account.jobTitle, account.department].filter(Boolean).join(" · ")}
-                        </span>
-                      )}
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex flex-wrap gap-1">
-                        {account.roles.length ? (
-                          account.roles.map((r) => (
-                            <Badge key={r.id} tone="primary">
-                              {r.name}
-                            </Badge>
-                          ))
-                        ) : (
-                          <span className="text-muted-foreground text-xs">No roles</span>
-                        )}
-                      </div>
-                      <span className="text-muted-foreground mt-1 block text-xs">
-                        {account.isSuperAdmin
-                          ? "Every permission"
-                          : `${account.permissionCount} permission${account.permissionCount === 1 ? "" : "s"}`}
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex flex-wrap gap-1">
-                        <Badge tone={STATUS[account.status].tone}>
-                          {STATUS[account.status].label}
-                        </Badge>
-                        {account.conflicts.length > 0 && (
-                          <Badge
-                            tone="danger"
-                            title="Their roles together break segregation of duties"
-                          >
-                            Conflict
-                          </Badge>
-                        )}
-                      </div>
-                      <span className="text-muted-foreground mt-1 flex items-center gap-1 text-xs whitespace-nowrap">
-                        {account.trustaigeLinked ? (
-                          <>
-                            <Link2 className="size-3" /> Trustaige linked
-                          </>
-                        ) : account.lastSignInAt ? (
-                          "Trustaige not linked yet"
-                        ) : (
-                          "Hasn't signed in"
-                        )}
-                      </span>
-                      {account.deactivatedAt && (
-                        <span className="text-muted-foreground block text-xs">
-                          since {formatDate(account.deactivatedAt)}
-                        </span>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-xs">
-                      {account.phone ? (
-                        <a
-                          href={`tel:${account.phone.replace(/[^\d+]/g, "")}`}
-                          className="flex items-center gap-1 hover:underline"
-                        >
-                          <Phone className="size-3" /> {account.phone}
-                        </a>
-                      ) : (
-                        <span className="text-muted-foreground">No phone</span>
-                      )}
-                      {time && (
-                        <span className="text-muted-foreground block">
-                          {time} local · {account.timeZone}
-                        </span>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                      {formatDate(account.createdAt)}
-                      <span className="block">
-                        {account.invitedBy ? `by ${account.invitedBy.name}` : "from configuration"}
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                      {formatRelative(account.lastSignInAt)}
-                      {account.emailChangedAt && (
-                        <span className="block">
-                          email changed {formatDate(account.emailChangedAt)}
-                        </span>
-                      )}
-                    </TableCell>
-                    <TableCell>
-                      {canManage && (
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button
-                              aria-label={`Actions for ${account.email}`}
-                              size="sm"
-                              variant="ghost"
-                            >
-                              <MoreHorizontal className="size-4" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuItem onSelect={() => setEditingDetails(account)}>
-                              Edit details
-                            </DropdownMenuItem>
-                            {!isSelf && (
-                              <DropdownMenuItem onSelect={() => setEditingRoles(account)}>
-                                Change roles
-                              </DropdownMenuItem>
-                            )}
-                            {account.status === "invited" && (
-                              <DropdownMenuItem
-                                onSelect={() => resend.mutate({ accountId: account.id })}
-                              >
-                                Resend invite
-                              </DropdownMenuItem>
-                            )}
-                            {!isSelf && (
-                              <>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem
-                                  onSelect={() =>
-                                    account.status === "deactivated"
-                                      ? setActive.mutate({ accountId: account.id, active: true })
-                                      : setDeactivating(account)
-                                  }
-                                >
-                                  {account.status === "deactivated" ? "Reactivate" : "Deactivate"}
-                                </DropdownMenuItem>
-                              </>
-                            )}
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       {editingRoles && <RolesDialog account={editingRoles} onClose={() => setEditingRoles(null)} />}

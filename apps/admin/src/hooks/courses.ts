@@ -81,6 +81,8 @@ export const useStaffCourses = (filters: {
   status?: CourseStatus | "";
   owner?: CourseOwner | "";
   orgId?: string;
+  /** A column key, "-" first for newest/highest first (title, status, createdAt, updatedAt). */
+  sort?: string;
   page?: number;
   pageSize?: number;
 }) =>
@@ -91,6 +93,7 @@ export const useStaffCourses = (filters: {
       filters.status ?? "",
       filters.owner ?? "",
       filters.orgId ?? "",
+      filters.sort ?? "",
       String(filters.page ?? 1),
     ],
     "/staff/courses",
@@ -98,12 +101,15 @@ export const useStaffCourses = (filters: {
       orgScoped: false,
       params: {
         q: filters.query || undefined,
+        sort: filters.sort || undefined,
         status: filters.status || undefined,
         owner: filters.owner || undefined,
         orgId: filters.orgId || undefined,
         page: filters.page,
         pageSize: filters.pageSize ?? 25,
       },
+      // Keep the rows up while a new page, filter or sort loads.
+      keepPrevious: true,
     },
   );
 

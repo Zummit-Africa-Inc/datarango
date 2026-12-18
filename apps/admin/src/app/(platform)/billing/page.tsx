@@ -2,7 +2,8 @@
 
 import { Wallet } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
@@ -15,16 +16,13 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  DataTable,
+  createColumns,
+  type Column,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
-import { Notice, Pager, formatDate } from "@/components/people-ui";
+import { Notice, formatDate } from "@/components/people-ui";
 import {
   SUBSCRIPTION_STATUS_LABEL,
   formatMoney,
@@ -94,8 +92,120 @@ const Subscriptions = () => {
     pageSize: 100,
     enabled: canSeeUsers && userIds.length > 0,
   });
-  const orgName = new Map(orgs?.items.map((o) => [o.id, o.name]));
-  const userName = new Map(users?.items.map((u) => [u.userId, u.displayName]));
+  const router = useRouter();
+  const columns = useMemo(() => {
+    const orgName = new Map(orgs?.items.map((o) => [o.id, o.name]));
+    const userName = new Map(users?.items.map((u) => [u.userId, u.displayName]));
+    return createColumns<StaffSubscription>({
+      columns: [
+        {
+          id: "customer",
+          header: "Customer",
+          cell: ({ row: { original: sub } }) => {
+            const isOrg = !!sub.orgId;
+            const name = sub.orgId
+              ? orgName.get(sub.orgId)
+              : sub.userId
+                ? userName.get(sub.userId)
+                : undefined;
+            return (
+              <div className="min-w-48">
+                <span className="text-ink block font-medium">
+                  {name ?? (isOrg ? "Organization" : "Individual")}
+                </span>
+                <span className="text-muted-foreground block text-xs">
+                  {isOrg ? "Organization" : "Individual"}
+                </span>
+              </div>
+            );
+          },
+        },
+        {
+          id: "plan",
+          header: "Plan",
+          cell: ({ row: { original: sub } }) => (
+            <div className="min-w-40">
+              <span className="text-ink block text-sm">{sub.planName}</span>
+              <span className="text-muted-foreground block font-mono text-xs">{sub.planCode}</span>
+            </div>
+          ),
+        },
+        {
+          id: "status",
+          header: "Status",
+          cell: ({ row: { original: sub } }) => (
+            <div className="flex flex-wrap gap-1">
+              <Badge tone={STATUS_TONE[sub.status]}>{SUBSCRIPTION_STATUS_LABEL[sub.status]}</Badge>
+              {sub.cancelAtPeriodEnd && <Badge tone="warning">Cancelling</Badge>}
+            </div>
+          ),
+        },
+        {
+          id: "seats",
+          header: "Seats",
+          cell: ({ row: { original: sub } }) => (
+            <span className="mono-data text-sm">
+              {sub.orgId ? `${sub.consumedSeats} / ${sub.licensedSeats}` : "—"}
+            </span>
+          ),
+        },
+        {
+          id: "price",
+          header: "Price",
+          cell: ({ row: { original: sub } }) => (
+            <span className="text-sm">
+              <span className="mono-data">{formatMoney(sub.unitAmountMinor, sub.currency)}</span>
+              <span className="text-muted-foreground">
+                {sub.orgId ? " /seat" : ""} /{sub.interval === "yearly" ? "yr" : "mo"}
+              </span>
+              {sub.priceSource === "override" && (
+                <Badge tone="primary" className="ml-1">
+                  Negotiated
+                </Badge>
+              )}
+            </span>
+          ),
+        },
+        {
+          id: "started",
+          header: "Started",
+          cell: ({ row: { original: sub } }) => (
+            <span className="text-muted-foreground text-xs">{formatDate(sub.startedAt)}</span>
+          ),
+        },
+        {
+          id: "period",
+          header: "Current period",
+          cell: ({ row: { original: sub } }) => (
+            <span className="text-muted-foreground text-xs">
+              {formatDate(sub.currentPeriodStart)} – {formatDate(sub.currentPeriodEnd)}
+            </span>
+          ),
+        },
+        {
+          id: "renews",
+          header: "Renews / ends",
+          cell: ({ row: { original: sub } }) =>
+            sub.status === "cancelled" ? (
+              <span className="text-muted-foreground text-xs">Ended</span>
+            ) : (
+              <span className="text-xs">
+                <span className="text-muted-foreground">
+                  {sub.cancelAtPeriodEnd ? "Ends " : "Renews "}
+                </span>
+                {formatDate(sub.currentPeriodEnd)}
+              </span>
+            ),
+        },
+      ] satisfies Column<StaffSubscription>[],
+      // An org opens its billing page; a person opens their account if you may see it.
+      onRowClick: (row) => {
+        const sub = row.original;
+        if (sub.orgId) router.push(`/billing/${sub.orgId}`);
+        else if (canSeeUsers && sub.userId) router.push(`/users/${sub.userId}`);
+      },
+    });
+  }, [orgs, users, canSeeUsers, router]);
 
   return (
     <div className="space-y-4">
@@ -113,7 +223,7 @@ const Subscriptions = () => {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All customers</SelectItem>
-              <SelectItem value="business">Organisations</SelectItem>
+              <SelectItem value="business">Organizations</SelectItem>
               <SelectItem value="consumer">Individuals</SelectItem>
             </SelectContent>
           </Select>
@@ -159,123 +269,16 @@ const Subscriptions = () => {
           body={audience || status ? "Nothing matches these filters." : "None have started yet."}
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-48">Customer</TableHead>
-                <TableHead className="min-w-40">Plan</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Seats</TableHead>
-                <TableHead>Price</TableHead>
-                <TableHead>Started</TableHead>
-                <TableHead>Current period</TableHead>
-                <TableHead>Renews / ends</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((s) => (
-                <Row
-                  key={s.id}
-                  sub={s}
-                  name={
-                    s.orgId ? orgName.get(s.orgId) : s.userId ? userName.get(s.userId) : undefined
-                  }
-                  linkUser={canSeeUsers}
-                />
-              ))}
-            </TableBody>
-          </Table>
-        </div>
-      )}
-
-      {total > PAGE_SIZE && (
-        <Pager
-          page={page}
-          pages={Math.max(1, Math.ceil(total / PAGE_SIZE))}
+        <DataTable
+          columns={columns}
+          data={items}
           total={total}
-          onPage={setPage}
-          noun="subscription"
+          page={page}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+          showPageSizeChange={false}
         />
       )}
     </div>
-  );
-};
-
-const Row = ({
-  sub,
-  name,
-  linkUser,
-}: {
-  sub: StaffSubscription;
-  name: string | undefined;
-  linkUser: boolean;
-}) => {
-  const isOrg = !!sub.orgId;
-  const href = isOrg ? `/billing/${sub.orgId}` : linkUser ? `/users/${sub.userId}` : null;
-  const label = name ?? (isOrg ? "Organization" : "Individual");
-
-  return (
-    <TableRow>
-      <TableCell>
-        {href ? (
-          <Link href={href} className="block hover:underline">
-            <span className="text-ink block font-medium">{label}</span>
-            <span className="text-muted-foreground block text-xs">
-              {isOrg ? "Organization" : "Individual"}
-            </span>
-          </Link>
-        ) : (
-          <>
-            <span className="text-ink block font-medium">{label}</span>
-            <span className="text-muted-foreground block text-xs">
-              {isOrg ? "Organization" : "Individual"}
-            </span>
-          </>
-        )}
-      </TableCell>
-      <TableCell>
-        <span className="text-ink block text-sm">{sub.planName}</span>
-        <span className="text-muted-foreground block font-mono text-xs">{sub.planCode}</span>
-      </TableCell>
-      <TableCell>
-        <div className="flex flex-wrap gap-1">
-          <Badge tone={STATUS_TONE[sub.status]}>{SUBSCRIPTION_STATUS_LABEL[sub.status]}</Badge>
-          {sub.cancelAtPeriodEnd && <Badge tone="warning">Cancelling</Badge>}
-        </div>
-      </TableCell>
-      <TableCell className="mono-data text-sm whitespace-nowrap">
-        {isOrg ? `${sub.consumedSeats} / ${sub.licensedSeats}` : "—"}
-      </TableCell>
-      <TableCell className="text-sm whitespace-nowrap">
-        <span className="mono-data">{formatMoney(sub.unitAmountMinor, sub.currency)}</span>
-        <span className="text-muted-foreground">
-          {isOrg ? " /seat" : ""} /{sub.interval === "yearly" ? "yr" : "mo"}
-        </span>
-        {sub.priceSource === "override" && (
-          <Badge tone="primary" className="ml-1">
-            Negotiated
-          </Badge>
-        )}
-      </TableCell>
-      <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-        {formatDate(sub.startedAt)}
-      </TableCell>
-      <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-        {formatDate(sub.currentPeriodStart)} – {formatDate(sub.currentPeriodEnd)}
-      </TableCell>
-      <TableCell className="text-xs whitespace-nowrap">
-        {sub.status === "cancelled" ? (
-          <span className="text-muted-foreground">Ended</span>
-        ) : (
-          <>
-            <span className="text-muted-foreground">
-              {sub.cancelAtPeriodEnd ? "Ends " : "Renews "}
-            </span>
-            {formatDate(sub.currentPeriodEnd)}
-          </>
-        )}
-      </TableCell>
-    </TableRow>
   );
 };

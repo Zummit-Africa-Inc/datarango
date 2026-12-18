@@ -2,24 +2,21 @@
 
 import { Megaphone } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   PageLayout,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  type Column,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
-import { Notice, Pager, formatRelative } from "@/components/people-ui";
+import { Notice, formatRelative } from "@/components/people-ui";
 import {
   AUDIENCE_LABEL,
   BROADCAST_CATEGORIES,
@@ -40,6 +37,70 @@ export default function BroadcastsPage() {
   const canSend = useStaffPermission("notifications:broadcasts:send");
   const [page, setPage] = useState(1);
   const { data, isLoading } = useBroadcasts(page, canView);
+  const columns = useMemo(
+    () =>
+      createColumns<Broadcast>({
+        columns: [
+          {
+            id: "message",
+            header: "Message",
+            cell: ({ row: { original: b } }) => (
+              <div className="min-w-64">
+                <p className="text-ink font-medium">{b.title}</p>
+                <p className="text-muted-foreground line-clamp-1 max-w-md text-xs">{b.body}</p>
+                <p className="text-muted-foreground mt-1 flex gap-2 text-xs">
+                  <span>{categoryLabel(b.category)}</span>
+                  <span>{PRIORITY_LABEL[b.priority]} priority</span>
+                </p>
+              </div>
+            ),
+          },
+          {
+            id: "audience",
+            header: "Audience",
+            cell: ({ row: { original: b } }) => (
+              <span className="text-sm">
+                {AUDIENCE_LABEL[b.audience]}
+                <span className="text-muted-foreground block text-xs">
+                  {b.recipientCount.toLocaleString("en-US")} people
+                </span>
+              </span>
+            ),
+          },
+          {
+            id: "channels",
+            header: "Channels",
+            cell: ({ row: { original: b } }) => (
+              <span className="text-muted-foreground text-sm">{channels(b)}</span>
+            ),
+          },
+          {
+            id: "delivery",
+            header: "Delivery",
+            cell: ({ row: { original: b } }) =>
+              b.status === "sent" ? (
+                <Badge appearance="soft" tone="success">
+                  Sent
+                </Badge>
+              ) : (
+                <Badge appearance="soft" tone="info">
+                  {b.status === "queued"
+                    ? "Queued"
+                    : `Sending ${Math.floor((b.processedCount / Math.max(1, b.recipientCount)) * 100)}%`}
+                </Badge>
+              ),
+          },
+          {
+            id: "sent",
+            header: "Sent",
+            cell: ({ row: { original: b } }) => (
+              <span className="text-muted-foreground">{formatRelative(b.createdAt)}</span>
+            ),
+          },
+        ] satisfies Column<Broadcast>[],
+      }),
+    [],
+  );
 
   const action = [
     <ExportButton
@@ -86,69 +147,15 @@ export default function BroadcastsPage() {
           body="Send one to reach everyone, a group, or chosen people."
         />
       ) : (
-        <>
-          <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="min-w-64">Message</TableHead>
-                  <TableHead>Audience</TableHead>
-                  <TableHead>Channels</TableHead>
-                  <TableHead>Delivery</TableHead>
-                  <TableHead>Sent</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {items.map((b) => (
-                  <TableRow key={b.id}>
-                    <TableCell>
-                      <p className="text-ink font-medium">{b.title}</p>
-                      <p className="text-muted-foreground line-clamp-1 max-w-md text-xs">
-                        {b.body}
-                      </p>
-                      <p className="text-muted-foreground mt-1 flex gap-2 text-xs">
-                        <span>{categoryLabel(b.category)}</span>
-                        <span>{PRIORITY_LABEL[b.priority]} priority</span>
-                      </p>
-                    </TableCell>
-                    <TableCell className="text-sm whitespace-nowrap">
-                      {AUDIENCE_LABEL[b.audience]}
-                      <span className="text-muted-foreground block text-xs">
-                        {b.recipientCount.toLocaleString("en-US")} people
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
-                      {channels(b)}
-                    </TableCell>
-                    <TableCell className="whitespace-nowrap">
-                      {b.status === "sent" ? (
-                        <Badge appearance="soft" tone="success">
-                          Sent
-                        </Badge>
-                      ) : (
-                        <Badge appearance="soft" tone="info">
-                          {b.status === "queued"
-                            ? "Queued"
-                            : `Sending ${Math.floor((b.processedCount / Math.max(1, b.recipientCount)) * 100)}%`}
-                        </Badge>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground whitespace-nowrap">
-                      {formatRelative(b.createdAt)}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-          <Pager
-            page={page}
-            pages={Math.max(1, Math.ceil((data?.total ?? 0) / (data?.pageSize ?? 25)))}
-            total={data?.total ?? 0}
-            noun="broadcast"
-            onPage={setPage}
-          />
-        </>
+        <DataTable
+          columns={columns}
+          data={items}
+          total={data?.total ?? 0}
+          page={page}
+          pageSize={data?.pageSize ?? 25}
+          onPageChange={setPage}
+          showPageSizeChange={false}
+        />
       )}
     </PageLayout>
   );

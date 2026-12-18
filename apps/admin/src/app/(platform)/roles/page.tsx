@@ -1,13 +1,14 @@
 "use client";
 
-import { Check, KeyRound, Lock, ShieldAlert } from "lucide-react";
+import { Check, Eye, KeyRound, Lock, ShieldAlert } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   PageLayout,
   Sheet,
   SheetContent,
@@ -16,12 +17,9 @@ import {
   SheetHeader,
   SheetTitle,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
@@ -69,14 +67,80 @@ const Roles = ({ canManage }: { canManage: boolean }) => {
   const { data: catalog } = usePermissionCatalog();
   const [viewing, setViewing] = useState<string | null>(null);
 
-  const modulesOf = (role: StaffRole) => {
-    const modules = new Set(
-      (catalog?.permissions ?? [])
-        .filter((p) => role.permissions.includes(p.key))
-        .map((p) => p.module),
-    );
-    return [...modules].map(moduleTitle).join(", ");
-  };
+  const roles = useMemo(() => data ?? [], [data]);
+  const paged = useClientPage(roles);
+  const columns = useMemo(() => {
+    const modulesOf = (role: StaffRole) => {
+      const modules = new Set(
+        (catalog?.permissions ?? [])
+          .filter((p) => role.permissions.includes(p.key))
+          .map((p) => p.module),
+      );
+      return [...modules].map(moduleTitle).join(", ");
+    };
+    return createColumns<StaffRole>({
+      columns: [
+        {
+          id: "role",
+          header: "Role",
+          cell: ({ row: { original: role } }) => (
+            <div className="min-w-56">
+              <p className="text-ink flex items-center gap-1.5 font-medium">
+                {role.isSystem && <Lock className="text-muted-foreground size-3.5" />}
+                {role.name}
+              </p>
+              {role.description && (
+                <p className="text-muted-foreground mt-0.5 line-clamp-1 max-w-md text-xs">
+                  {role.description}
+                </p>
+              )}
+            </div>
+          ),
+        },
+        {
+          id: "permissions",
+          header: "Permissions",
+          cell: ({ row: { original: role } }) => (
+            <span className="mono-data">{role.isSystem ? "All" : role.permissions.length}</span>
+          ),
+        },
+        {
+          id: "areas",
+          header: "Areas",
+          cell: ({ row: { original: role } }) => (
+            <span className="text-muted-foreground block min-w-48 text-xs">
+              {role.isSystem ? "Everything" : modulesOf(role) || "None"}
+            </span>
+          ),
+        },
+        {
+          id: "people",
+          header: "People",
+          cell: ({ row: { original: role } }) => (
+            <span className="mono-data">{role.memberCount}</span>
+          ),
+        },
+        {
+          id: "type",
+          header: "Type",
+          cell: ({ row: { original: role } }) => (
+            <div className="flex flex-wrap gap-1">
+              {role.isSystem ? (
+                <Badge tone="primary">Built in</Badge>
+              ) : (
+                <Badge appearance="outline" tone="neutral">
+                  Custom
+                </Badge>
+              )}
+              {role.conflicts.length > 0 && <Badge tone="danger">Conflict</Badge>}
+            </div>
+          ),
+        },
+      ] satisfies Column<StaffRole>[],
+      actions: (role) => [{ label: "View", icon: Eye, onClick: () => setViewing(role.id) }],
+      onRowClick: (row) => setViewing(row.original.id),
+    });
+  }, [catalog]);
 
   // Looked up by id so the panel shows the saved version after an edit.
   const viewed = data?.find((r) => r.id === viewing) ?? null;
@@ -100,74 +164,7 @@ const Roles = ({ canManage }: { canManage: boolean }) => {
           body="Create a role to give staff a set of permissions."
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-56">Role</TableHead>
-                <TableHead>Permissions</TableHead>
-                <TableHead className="min-w-48">Areas</TableHead>
-                <TableHead>People</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>
-                  <span className="sr-only">Actions</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.map((role) => (
-                <TableRow
-                  key={role.id}
-                  className="cursor-pointer"
-                  onClick={() => setViewing(role.id)}
-                >
-                  <TableCell>
-                    <p className="text-ink flex items-center gap-1.5 font-medium">
-                      {role.isSystem && <Lock className="text-muted-foreground size-3.5" />}
-                      {role.name}
-                    </p>
-                    {role.description && (
-                      <p className="text-muted-foreground mt-0.5 line-clamp-1 max-w-md text-xs">
-                        {role.description}
-                      </p>
-                    )}
-                  </TableCell>
-                  <TableCell className="mono-data whitespace-nowrap">
-                    {role.isSystem ? "All" : role.permissions.length}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs">
-                    {role.isSystem ? "Everything" : modulesOf(role) || "None"}
-                  </TableCell>
-                  <TableCell className="mono-data">{role.memberCount}</TableCell>
-                  <TableCell>
-                    <div className="flex flex-wrap gap-1">
-                      {role.isSystem ? (
-                        <Badge tone="primary">Built in</Badge>
-                      ) : (
-                        <Badge appearance="outline" tone="neutral">
-                          Custom
-                        </Badge>
-                      )}
-                      {role.conflicts.length > 0 && <Badge tone="danger">Conflict</Badge>}
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setViewing(role.id);
-                      }}
-                    >
-                      View
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       {catalog && catalog.conflicts.length > 0 && <DutyRules conflicts={catalog.conflicts} />}

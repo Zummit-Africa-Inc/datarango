@@ -1,13 +1,14 @@
 "use client";
 
-import { Coins } from "lucide-react";
+import { Coins, Pencil } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -24,17 +25,14 @@ import {
   Skeleton,
   StatCard,
   Switch,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  type Column,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
+import { ChangeHistory } from "@/components/change-history";
 import { Field } from "@/components/form";
-import { Notice, Pager, formatDate } from "@/components/people-ui";
+import { Notice, formatDate } from "@/components/people-ui";
 import { usePlatformUsers } from "@/hooks/people";
 import {
   REWARD_SCOPE_LABEL,
@@ -108,10 +106,102 @@ const Rules = () => {
     pageSize: 100,
     enabled: canSeeUsers && ownerIds.length > 0,
   });
-  const ownerName = new Map(owners?.items.map((u) => [u.userId, u.displayName]));
   const ruleLabel = new Map(
     items.map((r) => [r.id, `${REWARD_SCOPE_LABEL[r.scope]} ${short(r.targetId)}`]),
   );
+  const columns = useMemo(() => {
+    const ownerName = new Map(owners?.items.map((u) => [u.userId, u.displayName]));
+    return createColumns<StaffRewardRule>({
+      columns: [
+        {
+          id: "paysFor",
+          header: "Pays for",
+          cell: ({ row: { original: r } }) => (
+            <div className="min-w-40">
+              <span className="text-ink block text-sm">{REWARD_SCOPE_LABEL[r.scope]}</span>
+              <span className="text-muted-foreground block font-mono text-xs">
+                {short(r.targetId)}
+              </span>
+            </div>
+          ),
+        },
+        {
+          id: "creator",
+          header: "Creator",
+          cell: ({ row: { original: r } }) =>
+            canSeeUsers ? (
+              <Link href={`/users/${r.ownerId}`} className="block min-w-40 text-sm hover:underline">
+                {ownerName.get(r.ownerId) ?? short(r.ownerId)}
+              </Link>
+            ) : (
+              <span className="font-mono text-xs">{short(r.ownerId)}</span>
+            ),
+        },
+        {
+          id: "pays",
+          header: "Pays",
+          cell: ({ row: { original: r } }) => (
+            <span className="text-sm">
+              <span className="mono-data">{r.amount.toLocaleString()}</span>
+              <span className="text-muted-foreground">
+                {" "}
+                tokens · {r.maxAwardsPerUser}× per person
+              </span>
+            </span>
+          ),
+        },
+        {
+          id: "paidOut",
+          header: "Paid out",
+          cell: ({ row: { original: r } }) => (
+            <span className="text-sm">
+              <span className="mono-data">{r.tokensPaid.toLocaleString()}</span>
+              <span className="text-muted-foreground">
+                {" "}
+                to {r.people.toLocaleString()} {r.people === 1 ? "person" : "people"}
+              </span>
+            </span>
+          ),
+        },
+        {
+          id: "lastPaid",
+          header: "Last paid",
+          cell: ({ row: { original: r } }) => (
+            <span className="text-muted-foreground text-xs">
+              {r.lastPaidAt ? formatDate(r.lastPaidAt) : "Never"}
+            </span>
+          ),
+        },
+        {
+          id: "state",
+          header: "State",
+          cell: ({ row: { original: r } }) => {
+            const st = ruleState(r);
+            return (
+              <div>
+                <Badge tone={STATE_TONE[st]}>{STATE_LABEL[st]}</Badge>
+                {r.held && r.heldReason && (
+                  <p className="text-muted-foreground mt-1 max-w-48 text-xs whitespace-normal">
+                    {r.heldReason}
+                  </p>
+                )}
+              </div>
+            );
+          },
+        },
+        {
+          id: "changed",
+          header: "Changed",
+          cell: ({ row: { original: r } }) => (
+            <span className="text-muted-foreground text-xs">{formatDate(r.updatedAt)}</span>
+          ),
+        },
+      ] satisfies Column<StaffRewardRule>[],
+      actions: canManage
+        ? (r) => [{ label: "Change", icon: Pencil, onClick: () => setEditing(r) }]
+        : undefined,
+    });
+  }, [owners, canSeeUsers, canManage]);
 
   return (
     <div className="space-y-6">
@@ -202,120 +292,29 @@ const Rules = () => {
           }
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-40">Pays for</TableHead>
-                <TableHead className="min-w-40">Creator</TableHead>
-                <TableHead>Pays</TableHead>
-                <TableHead>Paid out</TableHead>
-                <TableHead>Last paid</TableHead>
-                <TableHead>State</TableHead>
-                <TableHead>Changed</TableHead>
-                {canManage && <TableHead className="w-20" />}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((r) => {
-                const st = ruleState(r);
-                return (
-                  <TableRow key={r.id}>
-                    <TableCell>
-                      <span className="text-ink block text-sm">{REWARD_SCOPE_LABEL[r.scope]}</span>
-                      <span className="text-muted-foreground block font-mono text-xs">
-                        {short(r.targetId)}
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-sm">
-                      {canSeeUsers ? (
-                        <Link href={`/users/${r.ownerId}`} className="hover:underline">
-                          {ownerName.get(r.ownerId) ?? short(r.ownerId)}
-                        </Link>
-                      ) : (
-                        <span className="font-mono text-xs">{short(r.ownerId)}</span>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-sm whitespace-nowrap">
-                      <span className="mono-data">{r.amount.toLocaleString()}</span>
-                      <span className="text-muted-foreground">
-                        {" "}
-                        tokens · {r.maxAwardsPerUser}× per person
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-sm whitespace-nowrap">
-                      <span className="mono-data">{r.tokensPaid.toLocaleString()}</span>
-                      <span className="text-muted-foreground">
-                        {" "}
-                        to {r.people.toLocaleString()} {r.people === 1 ? "person" : "people"}
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                      {r.lastPaidAt ? formatDate(r.lastPaidAt) : "Never"}
-                    </TableCell>
-                    <TableCell>
-                      <Badge tone={STATE_TONE[st]}>{STATE_LABEL[st]}</Badge>
-                      {r.held && r.heldReason && (
-                        <p className="text-muted-foreground mt-1 max-w-48 text-xs">
-                          {r.heldReason}
-                        </p>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                      {formatDate(r.updatedAt)}
-                    </TableCell>
-                    {canManage && (
-                      <TableCell>
-                        <Button size="sm" variant="outline" onClick={() => setEditing(r)}>
-                          Change
-                        </Button>
-                      </TableCell>
-                    )}
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </div>
-      )}
-
-      {total > PAGE_SIZE && (
-        <Pager
-          page={page}
-          pages={Math.max(1, Math.ceil(total / PAGE_SIZE))}
+        <DataTable
+          columns={columns}
+          data={items}
           total={total}
-          onPage={setPage}
-          noun="rule"
+          page={page}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+          showPageSizeChange={false}
         />
       )}
 
       {data && data.history.length > 0 && (
         <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
           <h2 className="text-ink px-4 pt-4 text-sm font-medium">Staff changes</h2>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>When</TableHead>
-                <TableHead>Rule</TableHead>
-                <TableHead>Change</TableHead>
-                <TableHead className="min-w-64">Reason</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.history.map((h) => (
-                <TableRow key={h.id}>
-                  <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                    {new Date(h.at).toLocaleString()}
-                  </TableCell>
-                  <TableCell className="font-mono text-xs">
-                    {ruleLabel.get(h.ruleId) ?? short(h.ruleId)}
-                  </TableCell>
-                  <TableCell className="text-sm">{h.summary}</TableCell>
-                  <TableCell className="text-sm">{h.reason}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <div className="p-4 pt-3">
+            <ChangeHistory
+              subjectLabel="Rule"
+              entries={data.history.map((h) => ({
+                ...h,
+                subject: ruleLabel.get(h.ruleId) ?? short(h.ruleId),
+              }))}
+            />
+          </div>
         </section>
       )}
 

@@ -2,12 +2,14 @@
 
 import { MoreHorizontal, Trophy } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -15,12 +17,9 @@ import {
   PageLayout,
   PrizeShort,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
@@ -42,6 +41,83 @@ export default function CompetitionsPage() {
   const { data, isLoading } = useStaffCompetitions(canView);
   const [closing, setClosing] = useState<Competition | null>(null);
   const [answerKey, setAnswerKey] = useState<Competition | null>(null);
+  const router = useRouter();
+  const competitions = useMemo(() => data?.competitions ?? [], [data]);
+  const paged = useClientPage(competitions);
+  const columns = useMemo(
+    () =>
+      createColumns<Competition>({
+        columns: [
+          {
+            id: "competition",
+            header: "Competition",
+            cell: ({ row: { original: c } }) => (
+              <div className="min-w-64">
+                <p className="text-ink font-medium">{c.title}</p>
+                <p className="text-muted-foreground mono-data text-xs">{c.slug}</p>
+              </div>
+            ),
+          },
+          {
+            id: "status",
+            header: "Status",
+            cell: ({ row: { original: c } }) => (
+              <Badge
+                appearance={c.status === "closed" ? "outline" : "soft"}
+                tone={STATUS[c.status].tone}
+              >
+                {STATUS[c.status].label}
+              </Badge>
+            ),
+          },
+          {
+            id: "scoring",
+            header: "Scoring",
+            cell: ({ row: { original: c } }) => (
+              <span className="text-xs">
+                <span className="text-ink">{METRIC_LABEL[c.metric]}</span>
+                <span className="text-muted-foreground block">
+                  {HIGHER_IS_BETTER[c.metric] ? "Higher is better" : "Lower is better"}
+                </span>
+              </span>
+            ),
+          },
+          {
+            id: "ends",
+            header: "Ends",
+            cell: ({ row: { original: c } }) => (
+              <span className="text-muted-foreground">
+                {c.endsAt ? formatDate(c.endsAt) : "Not set"}
+              </span>
+            ),
+          },
+          {
+            id: "rewards",
+            header: "Rewards",
+            cell: ({ row: { original: c } }) => (
+              <span className="text-muted-foreground text-sm">
+                <PrizeShort prize={c.prize} />
+              </span>
+            ),
+          },
+          {
+            id: "actions",
+            header: () => <span className="sr-only">Actions</span>,
+            enableSorting: false,
+            cell: ({ row: { original: c } }) =>
+              canManage && c.status !== "closed" ? (
+                <CompetitionActions
+                  competition={c}
+                  onClose={() => setClosing(c)}
+                  onAnswerKey={() => setAnswerKey(c)}
+                />
+              ) : null,
+          },
+        ] satisfies Column<Competition>[],
+        onRowClick: (row) => router.push(`/competitions/${row.original.id}`),
+      }),
+    [canManage, router],
+  );
 
   if (!canView) {
     return (
@@ -53,8 +129,6 @@ export default function CompetitionsPage() {
       </PageLayout>
     );
   }
-
-  const competitions = data?.competitions ?? [];
 
   return (
     <PageLayout
@@ -86,33 +160,7 @@ export default function CompetitionsPage() {
           body="Publish a dataset first, then create a competition on it."
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-64">Competition</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Scoring</TableHead>
-                <TableHead>Ends</TableHead>
-                <TableHead>Rewards</TableHead>
-                <TableHead>
-                  <span className="sr-only">Actions</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {competitions.map((c) => (
-                <Row
-                  key={c.id}
-                  competition={c}
-                  canManage={canManage}
-                  onClose={() => setClosing(c)}
-                  onAnswerKey={() => setAnswerKey(c)}
-                />
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       {closing && <CloseDialog competition={closing} onDone={() => setClosing(null)} />}
@@ -127,14 +175,13 @@ const STATUS: Record<Competition["status"], { label: string; tone: "success" | "
   closed: { label: "Closed", tone: "neutral" },
 };
 
-const Row = ({
+/** Answer key, opening and closing. Items say why a competition can't open yet. */
+const CompetitionActions = ({
   competition: c,
-  canManage,
   onClose,
   onAnswerKey,
 }: {
   competition: Competition;
-  canManage: boolean;
   onClose: () => void;
   onAnswerKey: () => void;
 }) => {
@@ -147,65 +194,38 @@ const Row = ({
     !awaitingPrizeApproval(c);
 
   return (
-    <TableRow>
-      <TableCell>
-        <Link href={`/competitions/${c.id}`} className="text-ink font-medium hover:underline">
-          {c.title}
-        </Link>
-        <p className="text-muted-foreground mono-data text-xs">{c.slug}</p>
-      </TableCell>
-      <TableCell>
-        <Badge appearance={c.status === "closed" ? "outline" : "soft"} tone={STATUS[c.status].tone}>
-          {STATUS[c.status].label}
-        </Badge>
-      </TableCell>
-      <TableCell className="text-xs whitespace-nowrap">
-        <span className="text-ink">{METRIC_LABEL[c.metric]}</span>
-        <span className="text-muted-foreground block">
-          {HIGHER_IS_BETTER[c.metric] ? "Higher is better" : "Lower is better"}
-        </span>
-      </TableCell>
-      <TableCell className="text-muted-foreground whitespace-nowrap">
-        {c.endsAt ? formatDate(c.endsAt) : "Not set"}
-      </TableCell>
-      <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
-        <PrizeShort prize={c.prize} />
-      </TableCell>
-      <TableCell className="text-right">
-        {canManage && c.status !== "closed" && (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="icon-sm" variant="ghost" aria-label={`Actions for ${c.title}`}>
-                <MoreHorizontal className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-60">
-              {c.status === "draft" && (
-                <>
-                  <DropdownMenuItem onSelect={onAnswerKey}>Upload answer key…</DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={!canOpen || open.isPending}
-                    onSelect={() => open.mutate({ competitionId: c.id })}
-                  >
-                    {canOpen
-                      ? "Open to entries"
-                      : !c.hasSolution
-                        ? "Open (needs an answer key)"
-                        : awaitingPrizeApproval(c)
-                          ? "Open (prize money not approved yet)"
-                          : "Open (needs a future end date)"}
-                  </DropdownMenuItem>
-                </>
-              )}
-              {c.status === "open" && (
-                <DropdownMenuItem variant="destructive" onSelect={onClose}>
-                  Close competition
-                </DropdownMenuItem>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
-      </TableCell>
-    </TableRow>
+    <div className="flex justify-end">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button size="icon-sm" variant="ghost" aria-label={`Actions for ${c.title}`}>
+            <MoreHorizontal className="size-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-60">
+          {c.status === "draft" && (
+            <>
+              <DropdownMenuItem onSelect={onAnswerKey}>Upload answer key…</DropdownMenuItem>
+              <DropdownMenuItem
+                disabled={!canOpen || open.isPending}
+                onSelect={() => open.mutate({ competitionId: c.id })}
+              >
+                {canOpen
+                  ? "Open to entries"
+                  : !c.hasSolution
+                    ? "Open (needs an answer key)"
+                    : awaitingPrizeApproval(c)
+                      ? "Open (prize money not approved yet)"
+                      : "Open (needs a future end date)"}
+              </DropdownMenuItem>
+            </>
+          )}
+          {c.status === "open" && (
+            <DropdownMenuItem variant="destructive" onSelect={onClose}>
+              Close competition
+            </DropdownMenuItem>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 };

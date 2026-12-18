@@ -1,12 +1,13 @@
 "use client";
 
 import { BadgeCheck } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -17,13 +18,10 @@ import {
   PrizeSummary,
   Skeleton,
   TabList,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
   Textarea,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { formatDate } from "@/components/people-ui";
@@ -44,7 +42,80 @@ export default function PrizeApprovalsPage() {
   const { data, isLoading } = usePrizeReviews(status);
   const review = useReviewPrize();
   const [rejecting, setRejecting] = useState<Competition | null>(null);
-  const items = data?.competitions ?? [];
+  const items = useMemo(() => data?.competitions ?? [], [data]);
+  const paged = useClientPage(items);
+  const columns = useMemo(
+    () =>
+      createColumns<Competition>({
+        columns: [
+          {
+            id: "competition",
+            header: "Competition",
+            cell: ({ row: { original: c } }) => (
+              <div>
+                <span className="text-ink block font-medium">{c.title}</span>
+                <span className="text-muted-foreground font-code text-xs">{c.slug}</span>
+              </div>
+            ),
+          },
+          {
+            id: "organizer",
+            header: "Organizer",
+            cell: ({ row: { original: c } }) => (
+              <Badge appearance="outline" tone="neutral">
+                {c.orgId ? "Organization" : "Creator"}
+              </Badge>
+            ),
+          },
+          {
+            id: "prize",
+            header: "Prize",
+            cell: ({ row: { original: c } }) => (
+              <div className="min-w-64 whitespace-normal">
+                <PrizeSummary prize={c.prize} />
+              </div>
+            ),
+          },
+          {
+            id: "updated",
+            header: "Updated",
+            cell: ({ row: { original: c } }) => (
+              <span className="text-muted-foreground text-sm">{formatDate(c.updatedAt)}</span>
+            ),
+          },
+          {
+            id: "decision",
+            header: () => <span className="block text-right">Decision</span>,
+            enableSorting: false,
+            cell: ({ row: { original: c } }) =>
+              status === "pending" ? (
+                <div className="flex justify-end gap-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={review.isPending}
+                    onClick={() => setRejecting(c)}
+                  >
+                    Don&apos;t approve
+                  </Button>
+                  <Button
+                    size="sm"
+                    disabled={review.isPending}
+                    onClick={() => review.mutate({ competitionId: c.id, approve: true })}
+                  >
+                    Approve
+                  </Button>
+                </div>
+              ) : (
+                <span className="text-muted-foreground block text-right text-sm">
+                  {c.prizeApproval?.note ?? (status === "approved" ? "Approved" : "")}
+                </span>
+              ),
+          },
+        ] satisfies Column<Competition>[],
+      }),
+    [status, review],
+  );
 
   if (!canApprove) {
     return (
@@ -88,71 +159,7 @@ export default function PrizeApprovalsPage() {
           </p>
         </div>
       ) : (
-        <div className="border-hairline overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Competition</TableHead>
-                <TableHead>Organizer</TableHead>
-                <TableHead className="min-w-64">Prize</TableHead>
-                <TableHead>Updated</TableHead>
-                <TableHead className="text-right">Decision</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((c) => (
-                <TableRow key={c.id}>
-                  <TableCell>
-                    <span className="text-ink block font-medium">{c.title}</span>
-                    <span className="text-muted-foreground font-code text-xs">{c.slug}</span>
-                  </TableCell>
-                  <TableCell className="text-sm">
-                    {c.orgId ? (
-                      <Badge appearance="outline" tone="neutral">
-                        Organization
-                      </Badge>
-                    ) : (
-                      <Badge appearance="outline" tone="neutral">
-                        Creator
-                      </Badge>
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    <PrizeSummary prize={c.prize} />
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
-                    {formatDate(c.updatedAt)}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {status === "pending" ? (
-                      <div className="flex justify-end gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          disabled={review.isPending}
-                          onClick={() => setRejecting(c)}
-                        >
-                          Don&apos;t approve
-                        </Button>
-                        <Button
-                          size="sm"
-                          disabled={review.isPending}
-                          onClick={() => review.mutate({ competitionId: c.id, approve: true })}
-                        >
-                          Approve
-                        </Button>
-                      </div>
-                    ) : (
-                      <span className="text-muted-foreground text-sm">
-                        {c.prizeApproval?.note ?? (status === "approved" ? "Approved" : "")}
-                      </span>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       {rejecting && (

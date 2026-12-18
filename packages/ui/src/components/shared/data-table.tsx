@@ -90,6 +90,13 @@ export type ColumnsWithRowClick<TData extends RowData> = ColumnDef<
 
 type Features = DataTableFeatures;
 
+/**
+ * A column's `meta.className`, put on its header and every cell: how a page
+ * hides a column on small screens (`hidden md:table-cell`) or aligns it.
+ */
+const columnClass = (def: { meta?: unknown }) =>
+  (def.meta as { className?: string } | undefined)?.className;
+
 interface Props<TData extends RowData> {
   // A columns array holds columns with heterogeneous value types, so the element
   // `TValue` is `unknown` (matching what `useTable` expects); build them with a
@@ -291,7 +298,10 @@ export const DataTable = <TData extends RowData>({
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className="text-primary text-sm font-medium first:rounded-tl-lg last:rounded-tr-lg"
+                  className={cn(
+                    "text-primary text-sm font-medium first:rounded-tl-lg last:rounded-tr-lg",
+                    columnClass(header.column.columnDef),
+                  )}
                 >
                   {header.isPlaceholder ? null : header.column.getCanSort?.() ? (
                     <button
@@ -348,7 +358,10 @@ export const DataTable = <TData extends RowData>({
                   : {})}
               >
                 {row.getAllCells().map((cell) => (
-                  <TableCell key={cell.id} className="whitespace-nowrap">
+                  <TableCell
+                    key={cell.id}
+                    className={cn("whitespace-nowrap", columnClass(cell.column.columnDef))}
+                  >
                     <table.FlexRender cell={cell} />
                   </TableCell>
                 ))}

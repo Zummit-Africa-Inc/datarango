@@ -2,12 +2,14 @@
 
 import { Library } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   PageLayout,
   Select,
   SelectContent,
@@ -15,16 +17,13 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  type Column,
+  type DataTableSort,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
-import { Notice, Pager, SearchBox, formatDate, useDebounced } from "@/components/people-ui";
+import { Notice, SearchBox, formatDate, useDebounced } from "@/components/people-ui";
 import {
   COURSE_OWNER_LABEL,
   COURSE_STATUS_LABEL,
@@ -78,7 +77,16 @@ const CourseList = ({ canManage }: { canManage: boolean }) => {
   const [status, setStatus] = useState<CourseStatus | "">("");
   const [owner, setOwner] = useState<CourseOwner | "">("");
   const [page, setPage] = useState(1);
-  const { data, isLoading } = useStaffCourses({ query, status, owner, page, pageSize: PAGE_SIZE });
+  const [sort, setSort] = useState<DataTableSort | null>(null);
+  const router = useRouter();
+  const { data, isLoading } = useStaffCourses({
+    query,
+    status,
+    owner,
+    sort: sort ? `${sort.desc ? "-" : ""}${sort.id}` : undefined,
+    page,
+    pageSize: PAGE_SIZE,
+  });
   const items = data?.items ?? [];
   const total = data?.total ?? 0;
 
@@ -96,14 +104,75 @@ const CourseList = ({ canManage }: { canManage: boolean }) => {
     pageSize: 100,
     enabled: canSeeUsers && creatorIds.length > 0,
   });
-  const orgName = new Map(orgs?.items.map((o) => [o.id, o.name]));
-  const creatorName = new Map(creators?.items.map((u) => [u.userId, u.displayName]));
-  const ownerName = (c: StaffCourse) =>
-    c.owner === "platform"
-      ? "Datarango"
-      : c.owner === "organisation"
-        ? (orgName.get(c.orgId!) ?? "Organization")
-        : (creatorName.get(c.creatorId!) ?? "Creator");
+  const columns = useMemo(() => {
+    const orgName = new Map(orgs?.items.map((o) => [o.id, o.name]));
+    const creatorName = new Map(creators?.items.map((u) => [u.userId, u.displayName]));
+    const ownerName = (c: StaffCourse) =>
+      c.owner === "platform"
+        ? "Datarango"
+        : c.owner === "organisation"
+          ? (orgName.get(c.orgId!) ?? "Organization")
+          : (creatorName.get(c.creatorId!) ?? "Creator");
+    return createColumns<StaffCourse>({
+      columns: [
+        {
+          id: "title",
+          header: "Course",
+          cell: ({ row: { original: c } }) => (
+            <div className="min-w-64">
+              <span className="text-ink block font-medium">{c.title}</span>
+              <span className="text-muted-foreground line-clamp-1 block text-xs">{c.summary}</span>
+            </div>
+          ),
+        },
+        {
+          id: "owner",
+          header: "Owner",
+          enableSorting: false,
+          cell: ({ row: { original: c } }) => (
+            <span className="text-sm">
+              <span className="text-ink block">{ownerName(c)}</span>
+              <span className="text-muted-foreground block text-xs">
+                {COURSE_OWNER_LABEL[c.owner]}
+              </span>
+            </span>
+          ),
+        },
+        {
+          id: "status",
+          header: "Status",
+          cell: ({ row: { original: c } }) => (
+            <Badge tone={STATUS_TONE[c.status]}>{COURSE_STATUS_LABEL[c.status]}</Badge>
+          ),
+        },
+        {
+          id: "createdAt",
+          header: "Created",
+          cell: ({ row: { original: c } }) => (
+            <span className="text-muted-foreground text-xs">{formatDate(c.createdAt)}</span>
+          ),
+        },
+        {
+          id: "updatedAt",
+          header: "Last changed",
+          cell: ({ row: { original: c } }) => (
+            <span className="text-muted-foreground text-xs">{formatDate(c.updatedAt)}</span>
+          ),
+        },
+        {
+          id: "published",
+          header: "Published",
+          enableSorting: false,
+          cell: ({ row: { original: c } }) => (
+            <span className="text-muted-foreground text-xs">
+              {c.publishedAt ? formatDate(c.publishedAt) : "—"}
+            </span>
+          ),
+        },
+      ] satisfies Column<StaffCourse>[],
+      onRowClick: (row) => router.push(`/courses/${row.original.id}`),
+    });
+  }, [orgs, creators, router]);
 
   return (
     <div className="space-y-4">
@@ -185,61 +254,19 @@ const CourseList = ({ canManage }: { canManage: boolean }) => {
           body={query || status || owner ? "Nothing matches these filters." : "None written yet."}
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-64">Course</TableHead>
-                <TableHead>Owner</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Created</TableHead>
-                <TableHead>Last changed</TableHead>
-                <TableHead>Published</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((c) => (
-                <TableRow key={c.id}>
-                  <TableCell>
-                    <Link href={`/courses/${c.id}`} className="block hover:underline">
-                      <span className="text-ink block font-medium">{c.title}</span>
-                      <span className="text-muted-foreground line-clamp-1 block text-xs">
-                        {c.summary}
-                      </span>
-                    </Link>
-                  </TableCell>
-                  <TableCell className="text-sm">
-                    <span className="text-ink block">{ownerName(c)}</span>
-                    <span className="text-muted-foreground block text-xs">
-                      {COURSE_OWNER_LABEL[c.owner]}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    <Badge tone={STATUS_TONE[c.status]}>{COURSE_STATUS_LABEL[c.status]}</Badge>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                    {formatDate(c.createdAt)}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                    {formatDate(c.updatedAt)}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                    {c.publishedAt ? formatDate(c.publishedAt) : "—"}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
-      )}
-
-      {total > PAGE_SIZE && (
-        <Pager
-          page={page}
-          pages={Math.max(1, Math.ceil(total / PAGE_SIZE))}
+        <DataTable
+          columns={columns}
+          data={items}
           total={total}
-          onPage={setPage}
-          noun="course"
+          page={page}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+          showPageSizeChange={false}
+          sort={sort}
+          onSortChange={(next) => {
+            setSort(next);
+            setPage(1);
+          }}
         />
       )}
     </div>
