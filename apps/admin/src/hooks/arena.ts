@@ -458,9 +458,28 @@ export interface PrizePayout {
   createdAt: string;
 }
 
-/** Prize money owed to (or paid to) winners across every competition. */
+/** Where a winner asked for prize money to go. Null until they add it. */
+export interface PayoutAccount {
+  accountName: string;
+  accountNumber: string;
+  bankName: string;
+  bankCountry: string;
+  swiftCode: string | null;
+  iban: string | null;
+  routingNumber: string | null;
+  bankAddress: string | null;
+  currency: string | null;
+  updatedAt: string;
+}
+
+export interface PrizePayoutRow {
+  payout: PrizePayout;
+  account: PayoutAccount | null;
+}
+
+/** Prize money owed to (or paid to) winners across every competition, with their bank details. */
 export const usePrizePayouts = (status: PayoutStatus) =>
-  useApi.query<{ payouts: PrizePayout[] }>(
+  useApi.query<{ payouts: PrizePayoutRow[] }>(
     ["staff-prize-payouts", status],
     `/staff/arena/prize-payouts?status=${status}`,
   );

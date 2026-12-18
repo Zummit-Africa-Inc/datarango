@@ -58,6 +58,7 @@ import {
   useJoinCompetition,
   useLeaderboard,
   useMyGrade,
+  usePayoutAccount,
   useMySubmissions,
   putCodeToTicket,
   putSubmissionToTicket,
@@ -740,11 +741,32 @@ const MyGradeCard = ({ competition }: { competition: Competition }) => {
             : t("tokensWon", { amount: amount(tokenWin!, { kind: "token", currency: null }) })}
         </p>
       )}
+      {payout?.status === "owed" && <PayoutAccountPrompt />}
       {grade.readabilityNotes && (
         <p className="text-foreground-muted border-border border-t pt-3 text-xs">
           {grade.readabilityNotes}
         </p>
       )}
+    </div>
+  );
+};
+
+/** Cash is paid by bank transfer, so a winner without bank details is asked for them. */
+const PayoutAccountPrompt = () => {
+  const t = useTranslations("competitions.detail.grade");
+  const { data, isLoading } = usePayoutAccount();
+  if (isLoading) return null;
+  const has = !!data?.account;
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+      <p className="text-foreground-muted">
+        {has ? t("payoutAccountSet") : t("payoutAccountNeeded")}
+      </p>
+      <Button size="sm" variant={has ? "outline" : "default"} asChild>
+        <Link href="/dashboard/settings?tab=billing#payout-account">
+          {has ? t("payoutAccountEdit") : t("payoutAccountAdd")}
+        </Link>
+      </Button>
     </div>
   );
 };

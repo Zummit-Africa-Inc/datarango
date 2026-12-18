@@ -446,3 +446,33 @@ export const useMyGrade = (competitionId: string, enabled: boolean) =>
     `/arena/competitions/${competitionId}/grade/mine`,
     { enabled: !!competitionId && enabled },
   );
+
+/** Where the caller wants prize money sent. What a bank transfer or international wire asks for. */
+export interface PayoutAccount {
+  accountName: string;
+  accountNumber: string;
+  bankName: string;
+  /** ISO 3166-1 alpha-2. */
+  bankCountry: string;
+  swiftCode: string | null;
+  iban: string | null;
+  routingNumber: string | null;
+  bankAddress: string | null;
+  currency: string | null;
+  updatedAt?: string;
+}
+
+const PAYOUT_ACCOUNT = ["arena-payout-account"];
+
+export const usePayoutAccount = () =>
+  useApi.query<{ account: PayoutAccount | null }>(
+    PAYOUT_ACCOUNT,
+    "/arena/competitions/payout-account",
+    { orgScoped: false },
+  );
+
+export const useSavePayoutAccount = () =>
+  useApi.mutation<Omit<PayoutAccount, "updatedAt">, { account: PayoutAccount }>(
+    "/arena/competitions/payout-account",
+    { method: "PUT", invalidates: [PAYOUT_ACCOUNT] },
+  );
