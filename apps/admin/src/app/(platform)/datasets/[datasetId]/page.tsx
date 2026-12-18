@@ -2,13 +2,16 @@
 
 import { ArrowLeft, ExternalLink, FileUp, Link2 } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DifficultySelect,
+  asDifficulty,
+  type Difficulty,
   Dialog,
   DialogClose,
   DialogContent,
@@ -20,10 +23,11 @@ import {
   Label,
   PageLayout,
   Skeleton,
+  Textarea,
   toast,
 } from "@datarango/ui";
 
-import { FormSection } from "@/components/form";
+import { Field, FormSection } from "@/components/form";
 import { Notice, formatDate } from "@/components/people-ui";
 import {
   contentTypeFor,
@@ -33,9 +37,13 @@ import {
   useCompleteUpload,
   useCreateUpload,
   useCreateVersion,
+  useDatasetUsage,
   useDatasetVersions,
+  useDeleteDataset,
+  useUpdateDataset,
   usePublishVersion,
   useStaffDataset,
+  type Dataset,
   type DatasetFile,
   type DatasetVersion,
 } from "@/hooks/arena";
@@ -52,7 +60,9 @@ export default function DatasetPage() {
   const { data, isLoading } = useStaffDataset(canView ? datasetId : "");
   const { data: listing } = useDatasetVersions(canView ? datasetId : "");
   const createVersion = useCreateVersion(datasetId);
+  const { data: usage } = useDatasetUsage(canView ? datasetId : "");
   const [notes, setNotes] = useState("");
+  const [dialog, setDialog] = useState<"edit" | "delete" | null>(null);
 
   const back = (
     <Button key="back" asChild variant="ghost">
@@ -87,8 +97,42 @@ export default function DatasetPage() {
   const files = listing?.files ?? [];
   const hasDraft = versions.some((v) => v.status === "draft");
 
+  // Locked while any competition, drafts included, uses one of its versions.
+  const inUse = usage?.inUse ?? true;
+  const lockedHint = usage?.inUse
+    ? `${usage.competitions === 1 ? "A competition uses" : `${usage.competitions} competitions use`} this dataset. Publish a new version instead.`
+    : undefined;
+  const actions = [back];
+  if (canManage) {
+    actions.push(
+      <Button
+        key="edit"
+        variant="outline"
+        disabled={inUse}
+        title={lockedHint}
+        onClick={() => setDialog("edit")}
+      >
+        Edit
+      </Button>,
+      <Button
+        key="delete"
+        variant="outline"
+        disabled={inUse}
+        title={lockedHint}
+        onClick={() => setDialog("delete")}
+      >
+        Delete
+      </Button>,
+    );
+  }
+
   return (
-    <PageLayout title={dataset.title} subtitle={dataset.summary || undefined} actions={[back]}>
+    <PageLayout title={dataset.title} subtitle={dataset.summary || undefined} actions={actions}>
+      {canManage && usage?.inUse && <Notice title="In use by competitions" body={lockedHint!} />}
+      {dialog === "edit" && <EditDatasetDialog dataset={dataset} onDone={() => setDialog(null)} />}
+      {dialog === "delete" && (
+        <DeleteDatasetDialog dataset={dataset} onDone={() => setDialog(null)} />
+      )}
       <div className="text-muted-foreground flex flex-wrap items-center gap-3 text-sm">
         <Badge appearance="soft" tone={dataset.status === "published" ? "success" : "neutral"}>
           {dataset.status === "published" ? "Published" : "Draft"}
@@ -343,6 +387,106 @@ const AddLinkDialog = ({
             </Button>
           </DialogFooter>
         </form>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+const EditDatasetDialog = ({ dataset, onDone }: { dataset: Dataset; onDone: () => void }) => {
+  const update = useUpdateDataset(dataset.id);
+  const [title, setTitle] = useState(dataset.title);
+  const [summary, setSummary] = useState(dataset.summary);
+  const [license, setLicense] = useState(dataset.license);
+  const [tags, setTags] = useState(dataset.tags.join(", "));
+  const [difficulty, setDifficulty] = useState<Difficulty>(asDifficulty(dataset.difficulty));
+
+  return (
+    <Dialog open onOpenChange={(o) => !o && onDone()}>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Edit dataset</DialogTitle>
+          <DialogDescription>
+            Details only. Files live in versions, which can&apos;t change once published.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-4">
+          <Field label="Title" htmlFor="ds-title">
+            <Input id="ds-title" value={title} onChange={(e) => setTitle(e.target.value)} />
+          </Field>
+          <Field label="Summary" htmlFor="ds-summary">
+            <Textarea
+              id="ds-summary"
+              rows={3}
+              value={summary}
+              onChange={(e) => setSummary(e.target.value)}
+            />
+          </Field>
+          <Field label="License" htmlFor="ds-license">
+            <Input id="ds-license" value={license} onChange={(e) => setLicense(e.target.value)} />
+          </Field>
+          <Field label="Tags" htmlFor="ds-tags" hint="Comma-separated.">
+            <Input id="ds-tags" value={tags} onChange={(e) => setTags(e.target.value)} />
+          </Field>
+          <Field label="Difficulty" htmlFor="ds-difficulty">
+            <DifficultySelect id="ds-difficulty" value={difficulty} onChange={setDifficulty} />
+          </Field>
+        </div>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="ghost">Cancel</Button>
+          </DialogClose>
+          <Button
+            disabled={update.isPending || !title.trim() || !license.trim()}
+            onClick={() =>
+              update.mutate(
+                {
+                  title: title.trim(),
+                  summary: summary.trim(),
+                  license: license.trim(),
+                  tags: tags
+                    .split(",")
+                    .map((t) => t.trim())
+                    .filter(Boolean),
+                  difficulty,
+                },
+                { onSuccess: onDone },
+              )
+            }
+          >
+            {update.isPending ? "Saving…" : "Save changes"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+const DeleteDatasetDialog = ({ dataset, onDone }: { dataset: Dataset; onDone: () => void }) => {
+  const router = useRouter();
+  const remove = useDeleteDataset(dataset.id);
+  return (
+    <Dialog open onOpenChange={(o) => !o && onDone()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Delete {dataset.title}?</DialogTitle>
+          <DialogDescription>
+            Every version and file is removed for good. No competition uses it.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="ghost">Cancel</Button>
+          </DialogClose>
+          <Button
+            variant="destructive"
+            disabled={remove.isPending}
+            onClick={() =>
+              remove.mutate(undefined, { onSuccess: () => router.replace("/datasets") })
+            }
+          >
+            Delete
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

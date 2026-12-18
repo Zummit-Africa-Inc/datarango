@@ -1,11 +1,27 @@
 "use client";
 
-import { EyeOff, ShieldAlert } from "lucide-react";
+import { EyeOff, ShieldAlert, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { Button, UnpublishCourseDialog } from "@datarango/ui";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  UnpublishCourseDialog,
+} from "@datarango/ui";
 
-import { useUnpublishCheck, useUnpublishCourse, type Course } from "@/hooks/catalog";
+import {
+  useCourseUsage,
+  useDeleteCourse,
+  useUnpublishCheck,
+  useUnpublishCourse,
+  type Course,
+} from "@/hooks/catalog";
 
 /**
  * Unpublish a published course. The check runs when the dialog opens, so the
@@ -69,5 +85,52 @@ export const TakenDownNotice = ({ course }: { course: Course }) => {
         </p>
       </div>
     </div>
+  );
+};
+
+/**
+ * Delete a course nobody has ever enrolled in or bought, draft or published.
+ * Hidden otherwise: once anyone has, it's part of their record and can only
+ * be unpublished. The server checks again on delete.
+ */
+export const DeleteCourseButton = ({ course }: { course: Course }) => {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const usage = useCourseUsage(course.id);
+  const remove = useDeleteCourse(course.id);
+  if (!usage.data?.deletable) return null;
+
+  return (
+    <>
+      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
+        <Trash2 className="size-4" />
+        Delete course
+      </Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Delete {course.title}?</DialogTitle>
+            <DialogDescription>
+              The course, its modules and items are removed for good. Nobody has enrolled in or
+              bought it, so no learner loses anything.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              disabled={remove.isPending}
+              onClick={() =>
+                remove.mutate(undefined, { onSuccess: () => router.replace("/courses") })
+              }
+            >
+              {remove.isPending ? "Deleting…" : "Delete course"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
