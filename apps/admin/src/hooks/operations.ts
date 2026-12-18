@@ -587,22 +587,32 @@ export interface AuditEntry {
   occurredAt: string;
 }
 
-export const useAuditLog = (filters: {
+export const AUDIT_PATH = "/staff/audit";
+
+/** Query params of the audit log, shared by the list and its CSV export. */
+export const auditParams = (filters: {
   category?: AuditCategory | "";
   orgId?: string;
   before?: string;
   take?: number;
-}) =>
-  useApi.query<{ entries: AuditEntry[] }>(
-    ["staff-audit", filters.category ?? "", filters.orgId ?? "", filters.before ?? ""],
-    "/staff/audit",
-    {
-      orgScoped: false,
-      params: {
-        category: filters.category || undefined,
-        orgId: filters.orgId || undefined,
-        before: filters.before || undefined,
-        take: filters.take ?? 50,
-      },
-    },
+  q?: string;
+  from?: string;
+  to?: string;
+}) => ({
+  category: filters.category || undefined,
+  orgId: filters.orgId || undefined,
+  before: filters.before || undefined,
+  take: filters.take ?? 50,
+  q: filters.q || undefined,
+  from: filters.from || undefined,
+  to: filters.to || undefined,
+});
+
+export const useAuditLog = (filters: Parameters<typeof auditParams>[0]) => {
+  const params = auditParams(filters);
+  return useApi.query<{ entries: AuditEntry[] }>(
+    ["staff-audit", JSON.stringify(params)],
+    AUDIT_PATH,
+    { orgScoped: false, params, keepPrevious: true },
   );
+};

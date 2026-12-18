@@ -434,7 +434,16 @@
     "import": "Import",
     "export": "Export",
     "sort": "Sort",
-    "filters": "Filters"
+    "filters": "Filters",
+    "importTemplate": "Download template",
+    "importUpload": "Upload CSV",
+    "importMissing": "The file is missing these columns: {columns}",
+    "importEmpty": "The file has no rows.",
+    "importTooMany": "Import at most {max} rows at a time.",
+    "importDone": "{done} of {total} rows imported.",
+    "importPartial": "{done} of {total} rows imported. These failed:",
+    "importRow": "Row {row}: {reason}",
+    "importFailed": "The import failed."
   },
   "input": {
     "hidePassword": "Hide password",

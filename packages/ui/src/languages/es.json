@@ -395,7 +395,16 @@
     "import": "Importar",
     "export": "Exportar",
     "sort": "Orden",
-    "filters": "Filtros"
+    "filters": "Filtros",
+    "importTemplate": "Descargar plantilla",
+    "importUpload": "Subir CSV",
+    "importMissing": "Al archivo le faltan estas columnas: {columns}",
+    "importEmpty": "El archivo no tiene filas.",
+    "importTooMany": "Importa como máximo {max} filas a la vez.",
+    "importDone": "{done} de {total} filas importadas.",
+    "importPartial": "{done} de {total} filas importadas. Estas fallaron:",
+    "importRow": "Fila {row}: {reason}",
+    "importFailed": "La importación falló."
   },
   "input": {
     "hidePassword": "Ocultar contraseña",

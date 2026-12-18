@@ -395,7 +395,16 @@
     "import": "Ingiza",
     "export": "Hamisha",
     "sort": "Panga",
-    "filters": "Vichujio"
+    "filters": "Vichujio",
+    "importTemplate": "Pakua kiolezo",
+    "importUpload": "Pakia CSV",
+    "importMissing": "Faili inakosa safu hizi: {columns}",
+    "importEmpty": "Faili haina safu mlalo.",
+    "importTooMany": "Ingiza safu mlalo zisizozidi {max} kwa wakati mmoja.",
+    "importDone": "Safu mlalo {done} kati ya {total} zimeingizwa.",
+    "importPartial": "Safu mlalo {done} kati ya {total} zimeingizwa. Hizi zimeshindwa:",
+    "importRow": "Safu mlalo {row}: {reason}",
+    "importFailed": "Uingizaji umeshindwa."
   },
   "input": {
     "hidePassword": "Ficha nenosiri",

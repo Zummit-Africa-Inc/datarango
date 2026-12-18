@@ -2,6 +2,7 @@
 
 import { toast } from "sonner";
 import {
+  keepPreviousData,
   useInfiniteQuery,
   useMutation,
   useQuery,
@@ -43,6 +44,12 @@ interface QueryOptions<TData> {
    * true) — org switches must never serve cross-tenant cache (§3).
    */
   orgScoped?: boolean;
+  /**
+   * Keep showing the last result while the next one loads (a list whose
+   * search, sort or page just changed), so the table and its search box stay
+   * on screen instead of falling back to a loading state.
+   */
+  keepPrevious?: boolean;
 }
 
 /**
@@ -62,6 +69,7 @@ const useApiQuery = <TData>(key: QueryKey, path: string, options: QueryOptions<T
     queryFn: ({ signal }) => getApi().get<TData>(path, { params: options.params, signal }),
     enabled: options.enabled,
     staleTime: options.staleTime,
+    placeholderData: options.keepPrevious ? keepPreviousData : undefined,
     refetchInterval:
       typeof refetchInterval === "function"
         ? (query) => refetchInterval(query.state.data)
