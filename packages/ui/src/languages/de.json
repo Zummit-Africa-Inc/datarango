@@ -894,8 +894,21 @@
       "body": "System folgt der hellen oder dunklen Einstellung deines Geräts."
     },
     "billing": {
-      "title": "Die Abrechnung ist noch nicht live",
-      "body": "Alles auf der Plattform ist kostenlos, solange die Abrechnung aufgebaut wird. Es gibt keinen Tarif, keine hinterlegte Karte und nichts zu kündigen."
+      "detailsTitle": "Rechnungsdaten",
+      "detailsBody": "Die Kasse startet mit diesen Angaben, und sie erscheinen auf deinen Belegen.",
+      "save": "Speichern",
+      "saving": "Wird gespeichert…",
+      "saved": "Rechnungsdaten gespeichert",
+      "purchasesTitle": "Käufe",
+      "noPurchases": "Du hast noch keinen Kurs mit Geld gekauft.",
+      "aCourse": "Ein Kurs",
+      "receipt": "Beleg",
+      "status": {
+        "pending": "Ausstehend",
+        "paid": "Bezahlt",
+        "granted": "Bezahlt",
+        "declined": "Abgelehnt"
+      }
     },
     "toast": {
       "profileSaved": "Profil gespeichert",
@@ -4413,5 +4426,48 @@
       "publishing": "Deine Bewertungen sind veröffentlicht; die Endrangliste wird erstellt.",
       "final": "Das ist die Endrangliste."
     }
+  },
+  "checkout": {
+    "title": "Kasse",
+    "subtitle": "Prüfe, an wen die Rechnung geht, und bezahle dann auf der Seite des Zahlungsanbieters.",
+    "back": "Zurück zum Kurs",
+    "notForSale": "Dieser Kurs kann nicht mit Geld gekauft werden",
+    "notForSaleBody": "Er ist vielleicht kostenlos, nur mit Tokens erhältlich oder nicht mehr im Verkauf. Auf der Kursseite siehst du, wie du ihn bekommst.",
+    "billingTitle": "Rechnungsdaten",
+    "billingBody": "Sie erscheinen auf deinem Beleg und werden für deinen nächsten Kauf gespeichert.",
+    "summary": "Bestellübersicht",
+    "total": "Gesamt",
+    "pay": "{price} bezahlen",
+    "paying": "Zahlung wird gestartet…",
+    "redirecting": "Weiter zur Zahlung…",
+    "purchased": "Gekauft. Du bist eingeschrieben.",
+    "needDetails": "Gib einen Namen, eine gültige E-Mail und ein Land an, um fortzufahren.",
+    "secure": "Du bezahlst auf der sicheren Seite unseres Zahlungsanbieters. Wir sehen deine Karte nie."
+  },
+  "billingDetails": {
+    "optional": "(optional)",
+    "fields": {
+      "fullName": "Vollständiger Name",
+      "email": "Rechnungs-E-Mail",
+      "country": "Land",
+      "addressLine": "Adresse",
+      "city": "Stadt",
+      "postalCode": "Postleitzahl",
+      "company": "Firma",
+      "taxId": "Steuernummer"
+    }
+  },
+  "receipt": {
+    "title": "Beleg",
+    "numbered": "Beleg {number}",
+    "back": "Abrechnung",
+    "print": "Drucken",
+    "notFound": "Wir konnten diesen Beleg unter deinen Käufen nicht finden.",
+    "billedTo": "Rechnung an",
+    "from": "Von",
+    "noDetails": "Für diesen Kauf wurden keine Rechnungsdaten angegeben.",
+    "taxId": "Steuernummer: {taxId}",
+    "course": "Kurs",
+    "total": "Bezahlt"
   }
 }

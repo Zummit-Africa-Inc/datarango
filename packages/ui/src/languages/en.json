@@ -894,8 +894,21 @@
       "body": "System follows your device's light or dark setting."
     },
     "billing": {
-      "title": "Billing isn't live yet",
-      "body": "Everything on the platform is free while billing is being built. There is no plan, no card on file and nothing to cancel."
+      "detailsTitle": "Billing details",
+      "detailsBody": "Checkout starts with these, and they go on your receipts.",
+      "save": "Save details",
+      "saving": "Saving…",
+      "saved": "Billing details saved",
+      "purchasesTitle": "Purchases",
+      "noPurchases": "You haven't bought a course with cash yet.",
+      "aCourse": "A course",
+      "receipt": "Receipt",
+      "status": {
+        "pending": "Pending",
+        "paid": "Paid",
+        "granted": "Paid",
+        "declined": "Declined"
+      }
     },
     "toast": {
       "profileSaved": "Profile saved",
@@ -4413,5 +4426,48 @@
       "publishing": "Your grades are published; the final standings are being written.",
       "final": "These are the final standings."
     }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Check who this is billed to, then pay on the payment provider's page.",
+    "back": "Back to the course",
+    "notForSale": "This course can't be bought with cash",
+    "notForSaleBody": "It may be free, tokens only, or no longer on sale. Go back to the course to see how to get it.",
+    "billingTitle": "Billing details",
+    "billingBody": "These go on your receipt and are saved for your next purchase.",
+    "summary": "Order summary",
+    "total": "Total",
+    "pay": "Pay {price}",
+    "paying": "Starting payment…",
+    "redirecting": "Taking you to payment…",
+    "purchased": "Purchased. You're enrolled.",
+    "needDetails": "Add a name, a valid email and a country to continue.",
+    "secure": "You pay on our payment provider's secure page. We never see your card."
+  },
+  "billingDetails": {
+    "optional": "(optional)",
+    "fields": {
+      "fullName": "Full name",
+      "email": "Billing email",
+      "country": "Country",
+      "addressLine": "Address",
+      "city": "City",
+      "postalCode": "Postal code",
+      "company": "Company",
+      "taxId": "Tax ID"
+    }
+  },
+  "receipt": {
+    "title": "Receipt",
+    "numbered": "Receipt {number}",
+    "back": "Billing",
+    "print": "Print",
+    "notFound": "We couldn't find that receipt among your purchases.",
+    "billedTo": "Billed to",
+    "from": "From",
+    "noDetails": "No billing details were given for this purchase.",
+    "taxId": "Tax ID: {taxId}",
+    "course": "Course",
+    "total": "Total paid"
   }
 }

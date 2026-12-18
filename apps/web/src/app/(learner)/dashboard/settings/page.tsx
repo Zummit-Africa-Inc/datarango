@@ -12,6 +12,7 @@ import { SessionsSection } from "@/components/settings/sessions-section";
 import { EmailStatus } from "@/components/settings/email-status";
 import { ProfileForm } from "@/components/settings/profile-form";
 import { MfaSection } from "@/components/settings/mfa-section";
+import { BillingSettings } from "@/components/billing/billing-settings";
 
 const TABS = ["profile", "account", "appearance", "security", "billing", "notifications"] as const;
 
@@ -62,13 +63,7 @@ export default function SettingsPage() {
             </div>
           </TabPanel>
           <TabPanel selected={activeTab} value="billing">
-            {/* No billing backend exists — economy's billing module has no
-                subjects and no routes — so this says so plainly rather than
-                rendering controls that would fail, or a fake plan. */}
-            <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-              <p className="text-ink font-medium">{t("billing.title")}</p>
-              <p className="text-muted-foreground mt-1">{t("billing.body")}</p>
-            </div>
+            <BillingSettings />
           </TabPanel>
           <TabPanel selected={activeTab} value="notifications">
             <div className="space-y-6">
