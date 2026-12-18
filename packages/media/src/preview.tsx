@@ -1,5 +1,6 @@
 "use client";
 
+import MuxPlayer from "@mux/mux-player-react";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AlertCircle, Download, Eye, File, LoaderCircle } from "lucide-react";
@@ -17,6 +18,7 @@ import {
 } from "@datarango/ui";
 
 import {
+  isAudio,
   formatBytes,
   formatMediaDuration,
   requestDownloadUrl,
@@ -37,8 +39,6 @@ export const MediaStatusBadge = ({ status }: { status: MediaStatus }) => {
   const t = useTranslations("media.status");
   return <Badge variant={STATUS_VARIANT[status]}>{t(status)}</Badge>;
 };
-
-const playbackUrl = (playbackId: string) => `https://stream.mux.com/${playbackId}.m3u8`;
 
 /** Shows an image, plays a video, or offers a file to open. Links are signed at the moment of opening. */
 export const MediaPreview = ({
@@ -94,13 +94,17 @@ export const MediaPreview = ({
     if (asset.kind === "video") {
       if (!asset.muxPlaybackId)
         return centered(<AlertCircle className="text-foreground-muted size-8" />, t("noPlayback"));
+      // Mux streams are HLS, which only Safari plays in a bare <video>;
+      // the Mux player plays them everywhere, audio included.
+      const audio = isAudio(asset);
       return (
-        <video
-          src={playbackUrl(asset.muxPlaybackId)}
-          controls
-          playsInline
-          preload="metadata"
-          className="h-full w-full object-contain"
+        <MuxPlayer
+          playbackId={asset.muxPlaybackId}
+          streamType="on-demand"
+          audio={audio}
+          metadata={{ video_id: asset.id, video_title: asset.name }}
+          accentColor="var(--primary)"
+          className={cn("w-full", !audio && "aspect-video")}
         />
       );
     }
@@ -112,7 +116,7 @@ export const MediaPreview = ({
         t("preparing"),
       );
     if (asset.kind === "image") {
-      return <img src={url} alt={asset.name} className="max-h-full max-w-full object-contain" />;
+      return <img src={url} alt={asset.name} className="max-h-[60vh] max-w-full object-contain" />;
     }
     return (
       <div className="flex flex-col items-center gap-3 p-8 text-center">
@@ -130,21 +134,16 @@ export const MediaPreview = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className={cn(
-          "flex max-h-[90vh] flex-col overflow-hidden sm:max-w-150",
-          asset.kind === "video" && "aspect-video",
-        )}
-      >
+      <DialogContent className="flex max-h-[85vh] flex-col overflow-hidden sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="truncate">{asset.name}</DialogTitle>
+          <DialogTitle>{asset.name}</DialogTitle>
           <DialogDescription>
             {formatBytes(asset.sizeBytes)}
             {asset.durationSeconds ? ` · ${formatMediaDuration(asset.durationSeconds)}` : null}
             {asset.folder ? ` · ${asset.folder}` : null}
           </DialogDescription>
         </DialogHeader>
-        <div className="bg-muted flex min-h-48 flex-1 items-center justify-center overflow-hidden rounded-lg">
+        <div className="bg-muted flex min-h-32 flex-1 items-center justify-center overflow-hidden rounded-lg">
           {body()}
         </div>
         {url && (
