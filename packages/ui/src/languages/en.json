@@ -10,7 +10,8 @@
       "filterAll": "All",
       "filterVideo": "Video",
       "filterImages": "Images",
-      "filterFiles": "Files"
+      "filterFiles": "Files",
+      "floatingLoaderTitle": "Uploading {files} files"
     },
     "competitions": {
       "title": "Competitions",

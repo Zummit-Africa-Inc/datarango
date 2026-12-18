@@ -1,8 +1,9 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
+import { GitHubIcon, GoogleIcon } from "@datarango/ui";
 import { Button } from "@datarango/ui";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
@@ -31,10 +32,10 @@ export const SocialButtons = () => {
   return (
     <div className="space-y-2">
       <Button className="w-full" onClick={() => start("google")} type="button" variant="outline">
-        {t("continueWith", { provider: "Google" })}
+        <GoogleIcon /> {t("continueWith", { provider: "Google" })}
       </Button>
       <Button className="w-full" onClick={() => start("github")} type="button" variant="outline">
-        {t("continueWith", { provider: "GitHub" })}
+        <GitHubIcon /> {t("continueWith", { provider: "GitHub" })}
       </Button>
     </div>
   );

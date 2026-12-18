@@ -10,7 +10,8 @@
       "filterAll": "Alle",
       "filterVideo": "Video",
       "filterImages": "Bilder",
-      "filterFiles": "Dateien"
+      "filterFiles": "Dateien",
+      "floatingLoaderTitle": "{files} Dateien werden hochgeladen"
     },
     "competitions": {
       "title": "Wettbewerbe",

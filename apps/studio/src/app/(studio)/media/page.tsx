@@ -3,12 +3,12 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { useMediaLibrary, type MediaAsset, type MediaKind } from "@/hooks/media";
 import { DataTable, PageLayout, Skeleton, TabList } from "@datarango/ui";
 import { MediaUploadDialog } from "@/components/media-upload-dialog";
 import { createMediaColumns } from "@/config/columns/media-library";
 import { MediaPreview } from "@/components/media-preview";
 import { MediaLimits } from "@/components/media-limits";
-import { useMediaLibrary, type MediaAsset, type MediaKind } from "@/hooks/media";
 
 const PAGE_SIZE = 24;
 

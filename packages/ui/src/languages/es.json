@@ -10,7 +10,8 @@
       "filterAll": "Todo",
       "filterVideo": "Vídeo",
       "filterImages": "Imágenes",
-      "filterFiles": "Archivos"
+      "filterFiles": "Archivos",
+      "floatingLoaderTitle": "Subiendo {files} archivos"
     }
   },
   "shell": {
