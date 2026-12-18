@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Check, KeyRound, Lock } from "lucide-react";
+import { Check, Eye, KeyRound, Lock } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -9,6 +9,7 @@ import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   ListToolbar,
   PageLayout,
   Sheet,
@@ -18,12 +19,9 @@ import {
   SheetHeader,
   SheetTitle,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { Notice, Permission, matches, useRoleLabel } from "@/components/console-ui";
@@ -68,10 +66,83 @@ export default function RolesPage() {
     return counts;
   }, [members]);
 
-  const groupsOf = (role: OrgRole) =>
-    byGroup(role.permissions)
-      .map(([g]) => groupTitle(g))
-      .join(", ");
+  const total = catalog?.permissions.length ?? 0;
+  const rows = useMemo(
+    () =>
+      (roles ?? []).filter(
+        (r) =>
+          matches(search, r.name) &&
+          (type.length === 0 || type.includes(r.builtIn ? "builtIn" : "custom")),
+      ),
+    [roles, search, type],
+  );
+  const paged = useClientPage(rows);
+  const columns = useMemo(
+    () =>
+      createColumns<OrgRole>({
+        columns: [
+          {
+            id: "role",
+            header: t("role"),
+            cell: ({ row: { original: role } }) => (
+              <p className="text-ink flex min-w-48 items-center gap-1.5 font-medium">
+                {role.builtIn && <Lock className="text-muted-foreground size-3.5" />}
+                {roleLabel(role.name)}
+              </p>
+            ),
+          },
+          {
+            id: "permissions",
+            header: t("permissions"),
+            cell: ({ row: { original: role } }) => (
+              <span className="mono-data whitespace-nowrap">
+                {role.permissions.length}
+                {total > 0 && <span className="text-muted-foreground"> / {total}</span>}
+              </span>
+            ),
+          },
+          {
+            id: "areas",
+            header: t("areas"),
+            cell: ({ row: { original: role } }) => (
+              <span className="text-muted-foreground block min-w-48 text-xs">
+                {byGroup(role.permissions)
+                  .map(([g]) => groupTitle(g))
+                  .join(", ") || t("none")}
+              </span>
+            ),
+          },
+          ...(canViewMembers
+            ? [
+                {
+                  id: "members",
+                  header: t("members"),
+                  cell: ({ row: { original: role } }) => (
+                    <span className="mono-data">{holders.get(role.name) ?? 0}</span>
+                  ),
+                } satisfies Column<OrgRole>,
+              ]
+            : []),
+          {
+            id: "type",
+            header: t("type"),
+            cell: ({ row: { original: role } }) =>
+              role.builtIn ? (
+                <Badge tone="primary" appearance="soft">
+                  {t("builtIn")}
+                </Badge>
+              ) : (
+                <Badge appearance="outline" tone="neutral">
+                  {t("custom")}
+                </Badge>
+              ),
+          },
+        ] satisfies Column<OrgRole>[],
+        actions: (role) => [{ label: t("view"), icon: Eye, onClick: () => setViewing(role.id) }],
+        onRowClick: (row) => setViewing(row.original.id),
+      }),
+    [t, total, roleLabel, groupTitle, canViewMembers, holders],
+  );
 
   if (!activeOrgId) {
     return (
@@ -81,12 +152,6 @@ export default function RolesPage() {
     );
   }
 
-  const total = catalog?.permissions.length ?? 0;
-  const rows = (roles ?? []).filter(
-    (r) =>
-      matches(search, r.name) &&
-      (type.length === 0 || type.includes(r.builtIn ? "builtIn" : "custom")),
-  );
   const viewed = roles?.find((r) => r.id === viewing) ?? null;
 
   return (
@@ -135,71 +200,7 @@ export default function RolesPage() {
           body={t("noMatchHint")}
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-48">{t("role")}</TableHead>
-                <TableHead>{t("permissions")}</TableHead>
-                <TableHead className="min-w-48">{t("areas")}</TableHead>
-                {canViewMembers && <TableHead>{t("members")}</TableHead>}
-                <TableHead>{t("type")}</TableHead>
-                <TableHead>
-                  <span className="sr-only">{t("actions")}</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((role) => (
-                <TableRow
-                  key={role.id}
-                  className="cursor-pointer"
-                  onClick={() => setViewing(role.id)}
-                >
-                  <TableCell>
-                    <p className="text-ink flex items-center gap-1.5 font-medium">
-                      {role.builtIn && <Lock className="text-muted-foreground size-3.5" />}
-                      {roleLabel(role.name)}
-                    </p>
-                  </TableCell>
-                  <TableCell className="mono-data whitespace-nowrap">
-                    {role.permissions.length}
-                    {total > 0 && <span className="text-muted-foreground"> / {total}</span>}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs">
-                    {groupsOf(role) || t("none")}
-                  </TableCell>
-                  {canViewMembers && (
-                    <TableCell className="mono-data">{holders.get(role.name) ?? 0}</TableCell>
-                  )}
-                  <TableCell>
-                    {role.builtIn ? (
-                      <Badge tone="primary" appearance="soft">
-                        {t("builtIn")}
-                      </Badge>
-                    ) : (
-                      <Badge appearance="outline" tone="neutral">
-                        {t("custom")}
-                      </Badge>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-end">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setViewing(role.id);
-                      }}
-                    >
-                      {t("view")}
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       {viewed && (

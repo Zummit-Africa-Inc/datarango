@@ -3,12 +3,14 @@
 import { useTranslations } from "next-intl";
 import { Lock, MoreHorizontal, Trophy } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  DataTable,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -22,12 +24,9 @@ import {
   ListToolbar,
   PageLayout,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
@@ -57,6 +56,9 @@ export default function CompetitionsPage() {
 
   const { data: mine, isLoading } = useMyCompetitions();
   const { data: visible } = useOrgDiscoverable();
+  const router = useRouter();
+  const tm = useTranslations("competitions.metric");
+  const formatDate = useFormatDate();
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<string[]>([]);
@@ -72,6 +74,96 @@ export default function CompetitionsPage() {
     return [...own, ...others];
   }, [mine, visible]);
 
+  const shown = useMemo(
+    () =>
+      rows.filter(
+        (c) =>
+          matches(search, c.title, c.summary) &&
+          (status.length === 0 || status.includes(c.status)) &&
+          (scope.length === 0 ||
+            scope.includes(c.orgId && !c.isPublic ? "private" : "public") ||
+            (scope.includes("yours") && c.yours)),
+      ),
+    [rows, search, status, scope],
+  );
+  const paged = useClientPage(shown);
+  const columns = useMemo(
+    () =>
+      createColumns<Row>({
+        columns: [
+          {
+            id: "competition",
+            header: t("competition"),
+            cell: ({ row: { original: c } }) => (
+              <div className="min-w-64">
+                <p className="text-ink font-medium">{c.title}</p>
+                {c.summary && (
+                  <p className="text-muted-foreground mt-0.5 line-clamp-1 max-w-md text-xs">
+                    {c.summary}
+                  </p>
+                )}
+              </div>
+            ),
+          },
+          {
+            id: "status",
+            header: t("status"),
+            cell: ({ row }) => <StatusBadge status={row.original.status} />,
+          },
+          {
+            id: "scoring",
+            header: t("scoring"),
+            cell: ({ row: { original: c } }) => (
+              <span className="text-xs whitespace-nowrap">
+                <span className="text-ink">{tm(c.metric)}</span>
+                <span className="text-muted-foreground block">
+                  {HIGHER_IS_BETTER[c.metric] ? t("higher") : t("lower")}
+                </span>
+              </span>
+            ),
+          },
+          {
+            id: "ends",
+            header: t("ends"),
+            cell: ({ row: { original: c } }) => (
+              <span className="text-muted-foreground whitespace-nowrap">
+                {c.endsAt ? formatDate(c.endsAt) : t("notSet")}
+              </span>
+            ),
+          },
+          {
+            id: "visibility",
+            header: t("visibility"),
+            cell: ({ row: { original: c } }) => (
+              <span className="text-xs whitespace-nowrap">
+                <span className="text-ink flex items-center gap-1.5">
+                  {c.orgId && !c.isPublic ? (
+                    <Lock className="size-3.5" />
+                  ) : (
+                    <Trophy className="size-3.5" />
+                  )}
+                  {c.orgId && !c.isPublic ? t("private") : t("public")}
+                </span>
+                <span className="text-muted-foreground">
+                  {c.yours ? t("runByYou") : t("runByOther")}
+                </span>
+              </span>
+            ),
+          },
+          {
+            id: "actions",
+            header: () => <span className="sr-only">{t("actions")}</span>,
+            enableSorting: false,
+            cell: ({ row: { original: c } }) => (
+              <CompetitionActions competition={c} onClose={() => setClosing(c)} />
+            ),
+          },
+        ] satisfies Column<Row>[],
+        onRowClick: (row) => router.push(`/competitions/${row.original.id}`),
+      }),
+    [t, tm, formatDate, router],
+  );
+
   if (!activeOrgId) {
     return (
       <PageLayout title={t("title")} subtitle={t("pickOrg")}>
@@ -79,15 +171,6 @@ export default function CompetitionsPage() {
       </PageLayout>
     );
   }
-
-  const shown = rows.filter(
-    (c) =>
-      matches(search, c.title, c.summary) &&
-      (status.length === 0 || status.includes(c.status)) &&
-      (scope.length === 0 ||
-        scope.includes(c.orgId && !c.isPublic ? "private" : "public") ||
-        (scope.includes("yours") && c.yours)),
-  );
 
   return (
     <PageLayout
@@ -166,27 +249,7 @@ export default function CompetitionsPage() {
           }
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-64">{t("competition")}</TableHead>
-                <TableHead>{t("status")}</TableHead>
-                <TableHead>{t("scoring")}</TableHead>
-                <TableHead>{t("ends")}</TableHead>
-                <TableHead>{t("visibility")}</TableHead>
-                <TableHead>
-                  <span className="sr-only">{t("actions")}</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {shown.map((c) => (
-                <CompetitionRow key={c.id} competition={c} onClose={() => setClosing(c)} />
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       {closing && <CloseDialog competition={closing} onDone={() => setClosing(null)} />}
@@ -211,82 +274,50 @@ const StatusBadge = ({ status }: { status: Competition["status"] }) => {
   );
 };
 
-const CompetitionRow = ({ competition: c, onClose }: { competition: Row; onClose: () => void }) => {
+/** Opening and closing, for competitions you run. Items say why they can't be used yet. */
+const CompetitionActions = ({
+  competition: c,
+  onClose,
+}: {
+  competition: Row;
+  onClose: () => void;
+}) => {
   const t = useTranslations("console.competitions");
-  const tm = useTranslations("competitions.metric");
-  const formatDate = useFormatDate();
+  const tk = useTranslations("console.answerKey");
   const open = useOpenCompetition(c.id);
   const endsInFuture = !!c.endsAt && new Date(c.endsAt) > new Date();
-  const tk = useTranslations("console.answerKey");
   const canOpen =
     c.status === "draft" && endsInFuture && !!c.hasSolution && !awaitingPrizeApproval(c);
 
+  if (!c.yours || c.status === "closed") return null;
   return (
-    <TableRow>
-      <TableCell>
-        <Link href={`/competitions/${c.id}`} className="text-ink font-medium hover:underline">
-          {c.title}
-        </Link>
-        {c.summary && (
-          <p className="text-muted-foreground mt-0.5 line-clamp-1 max-w-md text-xs">{c.summary}</p>
-        )}
-      </TableCell>
-      <TableCell>
-        <StatusBadge status={c.status} />
-      </TableCell>
-      <TableCell className="text-xs whitespace-nowrap">
-        <span className="text-ink">{tm(c.metric)}</span>
-        <span className="text-muted-foreground block">
-          {HIGHER_IS_BETTER[c.metric] ? t("higher") : t("lower")}
-        </span>
-      </TableCell>
-      <TableCell className="text-muted-foreground whitespace-nowrap">
-        {c.endsAt ? formatDate(c.endsAt) : t("notSet")}
-      </TableCell>
-      <TableCell className="text-xs whitespace-nowrap">
-        <span className="text-ink flex items-center gap-1.5">
-          {c.orgId && !c.isPublic ? <Lock className="size-3.5" /> : <Trophy className="size-3.5" />}
-          {c.orgId && !c.isPublic ? t("private") : t("public")}
-        </span>
-        <span className="text-muted-foreground">{c.yours ? t("runByYou") : t("runByOther")}</span>
-      </TableCell>
-      <TableCell className="text-end">
-        {c.yours && c.status !== "closed" && (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                size="icon-sm"
-                variant="ghost"
-                aria-label={t("actionsFor", { title: c.title })}
-              >
-                <MoreHorizontal className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
-              {c.status === "draft" && (
-                <DropdownMenuItem
-                  disabled={!canOpen || open.isPending}
-                  onSelect={() => open.mutate()}
-                >
-                  {canOpen
-                    ? t("openEntries")
-                    : !c.hasSolution
-                      ? tk("needed")
-                      : awaitingPrizeApproval(c)
-                        ? t("openNeedsApproval")
-                        : t("openNeedsDate")}
-                </DropdownMenuItem>
-              )}
-              {c.status === "open" && (
-                <DropdownMenuItem variant="destructive" onSelect={onClose}>
-                  {t("close")}
-                </DropdownMenuItem>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
-      </TableCell>
-    </TableRow>
+    <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button size="icon-sm" variant="ghost" aria-label={t("actionsFor", { title: c.title })}>
+            <MoreHorizontal className="size-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-56">
+          {c.status === "draft" && (
+            <DropdownMenuItem disabled={!canOpen || open.isPending} onSelect={() => open.mutate()}>
+              {canOpen
+                ? t("openEntries")
+                : !c.hasSolution
+                  ? tk("needed")
+                  : awaitingPrizeApproval(c)
+                    ? t("openNeedsApproval")
+                    : t("openNeedsDate")}
+            </DropdownMenuItem>
+          )}
+          {c.status === "open" && (
+            <DropdownMenuItem variant="destructive" onSelect={onClose}>
+              {t("close")}
+            </DropdownMenuItem>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 };
 

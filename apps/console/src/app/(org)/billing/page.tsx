@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { AlertTriangle, CreditCard, Minus, Plus, Receipt, Users } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
@@ -16,12 +16,10 @@ import {
   Skeleton,
   TabList,
   TabPanel,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  DataTable,
+  createColumns,
+  useClientPage,
+  type Column,
   formatInvoiceNumber,
   useFormatMoney,
 } from "@datarango/ui";
@@ -580,7 +578,84 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
   const pay = usePayInvoice();
   const router = useRouter();
   const [status, setStatus] = useState<string[]>([]);
-  const rows = invoices.filter((i) => status.length === 0 || status.includes(i.status));
+  const rows = useMemo(
+    () => invoices.filter((i) => status.length === 0 || status.includes(i.status)),
+    [invoices, status],
+  );
+  const paged = useClientPage(rows);
+  const columns = useMemo(
+    () =>
+      createColumns<Invoice>({
+        columns: [
+          {
+            id: "invoice",
+            header: t("invoice"),
+            cell: ({ row: { original: i } }) => (
+              <span className="mono-data">{formatInvoiceNumber(i.number)}</span>
+            ),
+          },
+          {
+            id: "period",
+            header: t("period"),
+            cell: ({ row: { original: i } }) => (
+              <span>
+                {formatDate(i.periodStart)} – {formatDate(i.periodEnd)}
+              </span>
+            ),
+          },
+          {
+            id: "issued",
+            header: t("issued"),
+            cell: ({ row: { original: i } }) => (
+              <span className="text-muted-foreground">{formatDate(i.issuedAt)}</span>
+            ),
+          },
+          {
+            id: "due",
+            header: t("due"),
+            cell: ({ row: { original: i } }) => (
+              <span className="text-muted-foreground">
+                {i.paidAt ? t("paidOn", { date: formatDate(i.paidAt) }) : formatDate(i.dueOn)}
+              </span>
+            ),
+          },
+          {
+            id: "status",
+            header: t("status"),
+            cell: ({ row: { original: i } }) => <InvoiceBadge status={i.status} />,
+          },
+          {
+            id: "amount",
+            header: () => <span className="block text-end">{t("amount")}</span>,
+            cell: ({ row: { original: i } }) => (
+              <span className="text-ink mono-data block text-end font-medium">
+                {formatMoney(i.totalMinor, i.currency)}
+              </span>
+            ),
+          },
+          {
+            id: "actions",
+            header: () => <span className="sr-only">{t("actions")}</span>,
+            enableSorting: false,
+            cell: ({ row: { original: i } }) =>
+              canManage && (i.status === "open" || i.status === "uncollectible") ? (
+                <div className="flex justify-end">
+                  <Button
+                    disabled={pay.isPending}
+                    onClick={() => pay.mutate({ invoiceId: i.id })}
+                    size="sm"
+                    variant="outline"
+                  >
+                    {t("pay")}
+                  </Button>
+                </div>
+              ) : null,
+          },
+        ] satisfies Column<Invoice>[],
+        onRowClick: (row) => router.push(`/billing/invoices/${row.original.id}`),
+      }),
+    [t, formatDate, formatMoney, canManage, pay, router],
+  );
 
   if (invoices.length === 0) {
     return (
@@ -609,69 +684,7 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
           },
         ]}
       />
-      <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t("invoice")}</TableHead>
-              <TableHead className="min-w-48">{t("period")}</TableHead>
-              <TableHead>{t("issued")}</TableHead>
-              <TableHead>{t("due")}</TableHead>
-              <TableHead>{t("status")}</TableHead>
-              <TableHead className="text-end">{t("amount")}</TableHead>
-              <TableHead>
-                <span className="sr-only">{t("actions")}</span>
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((invoice) => (
-              <TableRow
-                className="cursor-pointer"
-                key={invoice.id}
-                onClick={() => router.push(`/billing/invoices/${invoice.id}`)}
-              >
-                <TableCell className="mono-data whitespace-nowrap">
-                  {formatInvoiceNumber(invoice.number)}
-                </TableCell>
-                <TableCell className="whitespace-nowrap">
-                  {formatDate(invoice.periodStart)} – {formatDate(invoice.periodEnd)}
-                </TableCell>
-                <TableCell className="text-muted-foreground whitespace-nowrap">
-                  {formatDate(invoice.issuedAt)}
-                </TableCell>
-                <TableCell className="text-muted-foreground whitespace-nowrap">
-                  {invoice.paidAt
-                    ? t("paidOn", { date: formatDate(invoice.paidAt) })
-                    : formatDate(invoice.dueOn)}
-                </TableCell>
-                <TableCell>
-                  <InvoiceBadge status={invoice.status} />
-                </TableCell>
-                <TableCell className="text-ink mono-data text-end font-medium whitespace-nowrap">
-                  {formatMoney(invoice.totalMinor, invoice.currency)}
-                </TableCell>
-                <TableCell className="text-end">
-                  {canManage &&
-                    (invoice.status === "open" || invoice.status === "uncollectible") && (
-                      <Button
-                        disabled={pay.isPending}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          pay.mutate({ invoiceId: invoice.id });
-                        }}
-                        size="sm"
-                        variant="outline"
-                      >
-                        {t("pay")}
-                      </Button>
-                    )}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <DataTable columns={columns} data={paged.rows} {...paged.table} />
     </>
   );
 };

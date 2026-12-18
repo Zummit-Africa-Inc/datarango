@@ -1,9 +1,21 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Ban, Eye, MailX, MoreHorizontal, Pencil, RotateCcw, Trash2, Users } from "lucide-react";
+import {
+  Ban,
+  Eye,
+  MailX,
+  MoreHorizontal,
+  Pencil,
+  RotateCcw,
+  Send,
+  Trash2,
+  Users,
+  XCircle,
+} from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useMemo, useState } from "react";
 
 import { ExportButton } from "@/components/export-button";
 import { InviteMemberDialog } from "@/components/invite-member-dialog";
@@ -18,6 +30,7 @@ import {
 import {
   Badge,
   Button,
+  DataTable,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -28,12 +41,9 @@ import {
   Skeleton,
   TabList,
   TabPanel,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 import {
   Notice,
@@ -171,12 +181,22 @@ const MemberTable = ({ orgId, members }: { orgId: string; members: OrgMember[] }
     [members, roleLabel],
   );
 
-  const rows = members.filter(
-    (m) =>
-      matches(search, m.displayName, m.email) &&
-      (roleFilter.length === 0 || roleFilter.includes(m.role)) &&
-      (status.length === 0 || status.includes(memberStatus(m))),
+  const rows = useMemo(
+    () =>
+      members.filter(
+        (m) =>
+          matches(search, m.displayName, m.email) &&
+          (roleFilter.length === 0 || roleFilter.includes(m.role)) &&
+          (status.length === 0 || status.includes(memberStatus(m))),
+      ),
+    [members, search, roleFilter, status],
   );
+  const paged = useClientPage(rows);
+  const onAction = useCallback(
+    (member: OrgMember, action: MemberAction) => setPending({ member, action }),
+    [setPending],
+  );
+  const columns = useMemberColumns(onAction);
 
   return (
     <div className="space-y-4">
@@ -217,30 +237,7 @@ const MemberTable = ({ orgId, members }: { orgId: string; members: OrgMember[] }
           body={members.length === 0 ? t("noneHint") : t("noMatchHint")}
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-64">{t("member")}</TableHead>
-                <TableHead>{t("role")}</TableHead>
-                <TableHead>{t("status")}</TableHead>
-                <TableHead>{t("joined")}</TableHead>
-                <TableHead>
-                  <span className="sr-only">{t("actions")}</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((m) => (
-                <MemberRow
-                  key={m.userId}
-                  member={m}
-                  onAction={(action) => setPending({ member: m, action })}
-                />
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
       <p className="text-muted-foreground text-xs">
         {t("shown", { shown: rows.length, count: members.length })}
@@ -264,108 +261,148 @@ const STATUS_TONE = {
   removed: "neutral",
 } as const;
 
-const MemberRow = ({
-  member,
-  onAction,
-}: {
-  member: OrgMember;
-  onAction: (action: "suspend" | "restore" | "delete") => void;
-}) => {
+type MemberAction = "suspend" | "restore" | "delete";
+
+const useMemberColumns = (onAction: (member: OrgMember, action: MemberAction) => void) => {
   const t = useTranslations("console.members");
   const roleLabel = useRoleLabel();
   const formatDate = useFormatDate();
   const formatRelative = useFormatRelative();
+  const router = useRouter();
+
+  return useMemo(
+    () =>
+      createColumns<OrgMember>({
+        columns: [
+          {
+            id: "member",
+            header: t("member"),
+            cell: ({ row: { original: member } }) => (
+              <span className="flex min-w-64 items-center gap-3">
+                <span className="bg-muted text-muted-foreground grid size-8 shrink-0 place-items-center rounded-full text-xs font-medium">
+                  {memberLabel(member).charAt(0).toUpperCase()}
+                </span>
+                <span className="min-w-0">
+                  <span className="text-ink block truncate font-medium">{memberLabel(member)}</span>
+                  {member.displayName && member.email && (
+                    <span className="text-muted-foreground block truncate text-xs">
+                      {member.email}
+                    </span>
+                  )}
+                </span>
+              </span>
+            ),
+          },
+          {
+            id: "role",
+            header: t("role"),
+            cell: ({ row: { original: member } }) => (
+              <Badge
+                appearance={member.role === "owner" ? "soft" : "outline"}
+                tone={member.role === "owner" ? "primary" : "neutral"}
+              >
+                {roleLabel(member.role)}
+              </Badge>
+            ),
+          },
+          {
+            id: "status",
+            header: t("status"),
+            cell: ({ row: { original: member } }) => {
+              const status = memberStatus(member);
+              return (
+                <Badge appearance="soft" tone={STATUS_TONE[status]}>
+                  {t(`statuses.${status}`)}
+                </Badge>
+              );
+            },
+          },
+          {
+            id: "joined",
+            header: t("joined"),
+            cell: ({ row: { original: member } }) => (
+              <span className="text-muted-foreground" title={formatDate(member.joinedAt)}>
+                {formatRelative(member.joinedAt)}
+              </span>
+            ),
+          },
+          {
+            id: "actions",
+            header: () => <span className="sr-only">{t("actions")}</span>,
+            enableSorting: false,
+            cell: ({ row: { original: member } }) => (
+              <MemberActions member={member} onAction={(action) => onAction(member, action)} />
+            ),
+          },
+        ] satisfies Column<OrgMember>[],
+        onRowClick: (row) => router.push(`/members/${row.original.userId}`),
+      }),
+    [t, roleLabel, formatDate, formatRelative, router, onAction],
+  );
+};
+
+/** What you may do to this member; the list depends on your role and theirs. */
+const MemberActions = ({
+  member,
+  onAction,
+}: {
+  member: OrgMember;
+  onAction: (action: MemberAction) => void;
+}) => {
+  const t = useTranslations("console.members");
   const can = useMemberActions(member);
   const href = `/members/${member.userId}`;
-  const status = memberStatus(member);
-
   return (
-    <TableRow>
-      <TableCell>
-        <Link href={href} className="group flex items-center gap-3">
-          <span className="bg-muted text-muted-foreground grid size-8 shrink-0 place-items-center rounded-full text-xs font-medium">
-            {memberLabel(member).charAt(0).toUpperCase()}
-          </span>
-          <span className="min-w-0">
-            <span className="text-ink block truncate font-medium group-hover:underline">
-              {memberLabel(member)}
-            </span>
-            {member.displayName && member.email && (
-              <span className="text-muted-foreground block truncate text-xs">{member.email}</span>
-            )}
-          </span>
-        </Link>
-      </TableCell>
-      <TableCell>
-        <Badge
-          appearance={member.role === "owner" ? "soft" : "outline"}
-          tone={member.role === "owner" ? "primary" : "neutral"}
-        >
-          {roleLabel(member.role)}
-        </Badge>
-      </TableCell>
-      <TableCell>
-        <Badge appearance="soft" tone={STATUS_TONE[status]}>
-          {t(`statuses.${status}`)}
-        </Badge>
-      </TableCell>
-      <TableCell
-        className="text-muted-foreground whitespace-nowrap"
-        title={formatDate(member.joinedAt)}
-      >
-        {formatRelative(member.joinedAt)}
-      </TableCell>
-      <TableCell className="text-end">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              aria-label={t("actionsFor", { name: memberLabel(member) })}
-            >
-              <MoreHorizontal className="size-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-48">
+    <div className="flex justify-end">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label={t("actionsFor", { name: memberLabel(member) })}
+          >
+            <MoreHorizontal className="size-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-48">
+          <DropdownMenuItem asChild>
+            <Link href={href}>
+              <Eye className="size-4" />
+              {t("view")}
+            </Link>
+          </DropdownMenuItem>
+          {can.edit && (
             <DropdownMenuItem asChild>
-              <Link href={href}>
-                <Eye className="size-4" />
-                {t("view")}
+              <Link href={`${href}/edit`}>
+                <Pencil className="size-4" />
+                {t("edit")}
               </Link>
             </DropdownMenuItem>
-            {can.edit && (
-              <DropdownMenuItem asChild>
-                <Link href={`${href}/edit`}>
-                  <Pencil className="size-4" />
-                  {t("edit")}
-                </Link>
+          )}
+          {can.suspend && (
+            <DropdownMenuItem onSelect={() => onAction("suspend")}>
+              <Ban className="size-4" />
+              {t("suspend")}
+            </DropdownMenuItem>
+          )}
+          {can.restore && (
+            <DropdownMenuItem onSelect={() => onAction("restore")}>
+              <RotateCcw className="size-4" />
+              {t("restore")}
+            </DropdownMenuItem>
+          )}
+          {can.delete && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem variant="destructive" onSelect={() => onAction("delete")}>
+                <Trash2 className="size-4" />
+                {t("delete")}
               </DropdownMenuItem>
-            )}
-            {can.suspend && (
-              <DropdownMenuItem onSelect={() => onAction("suspend")}>
-                <Ban className="size-4" />
-                {t("suspend")}
-              </DropdownMenuItem>
-            )}
-            {can.restore && (
-              <DropdownMenuItem onSelect={() => onAction("restore")}>
-                <RotateCcw className="size-4" />
-                {t("restore")}
-              </DropdownMenuItem>
-            )}
-            {can.delete && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive" onSelect={() => onAction("delete")}>
-                  <Trash2 className="size-4" />
-                  {t("delete")}
-                </DropdownMenuItem>
-              </>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </TableCell>
-    </TableRow>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 };
 
@@ -389,10 +426,78 @@ const InviteTable = ({
   const resend = useResendInvite(orgId);
   const revoke = useRevokeInvite(orgId);
 
-  const rows = invites.filter(
-    (i) =>
-      matches(search, i.email, i.invitedBy) &&
-      (state.length === 0 || state.includes(i.expired ? "expired" : "waiting")),
+  const rows = useMemo(
+    () =>
+      invites.filter(
+        (i) =>
+          matches(search, i.email, i.invitedBy) &&
+          (state.length === 0 || state.includes(i.expired ? "expired" : "waiting")),
+      ),
+    [invites, search, state],
+  );
+  const paged = useClientPage(rows);
+  const columns = useMemo(
+    () =>
+      createColumns<PendingInvite>({
+        columns: [
+          {
+            id: "email",
+            header: t("email"),
+            cell: ({ row: { original: invite } }) => (
+              <span className="text-ink block min-w-56 font-medium">{invite.email}</span>
+            ),
+          },
+          {
+            id: "role",
+            header: t("role"),
+            cell: ({ row: { original: invite } }) => roleLabel(invite.role),
+          },
+          {
+            id: "invitedBy",
+            header: t("invitedBy"),
+            cell: ({ row: { original: invite } }) => (
+              <span className="text-muted-foreground">{invite.invitedBy ?? "—"}</span>
+            ),
+          },
+          {
+            id: "sent",
+            header: t("sent"),
+            cell: ({ row: { original: invite } }) => (
+              <span className="text-muted-foreground">{formatRelative(invite.createdAt)}</span>
+            ),
+          },
+          {
+            id: "expires",
+            header: t("expires"),
+            cell: ({ row: { original: invite } }) =>
+              invite.expired ? (
+                <Badge appearance="soft" tone="warning">
+                  {t("expired")}
+                </Badge>
+              ) : (
+                <span className="text-muted-foreground">{formatDate(invite.expiresAt)}</span>
+              ),
+          },
+        ] satisfies Column<PendingInvite>[],
+        actions: canInvite
+          ? (invite) => [
+              {
+                label: t("resend"),
+                icon: Send,
+                hidden: resend.isPending,
+                onClick: () => resend.mutate({ inviteId: invite.id }),
+              },
+              {
+                label: t("revoke"),
+                icon: XCircle,
+                variant: "destructive",
+                hidden: revoke.isPending,
+                onClick: () => revoke.mutate({ inviteId: invite.id }),
+              },
+            ]
+          : undefined,
+      }),
+    [t, roleLabel, formatDate, formatRelative, canInvite, resend, revoke],
   );
 
   if (invites.length === 0) {
@@ -423,65 +528,7 @@ const InviteTable = ({
           },
         ]}
       />
-      <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="min-w-56">{t("email")}</TableHead>
-              <TableHead>{t("role")}</TableHead>
-              <TableHead>{t("invitedBy")}</TableHead>
-              <TableHead>{t("sent")}</TableHead>
-              <TableHead>{t("expires")}</TableHead>
-              <TableHead>
-                <span className="sr-only">{t("actions")}</span>
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((invite) => (
-              <TableRow key={invite.id}>
-                <TableCell className="text-ink font-medium">{invite.email}</TableCell>
-                <TableCell>{roleLabel(invite.role)}</TableCell>
-                <TableCell className="text-muted-foreground">{invite.invitedBy ?? "—"}</TableCell>
-                <TableCell className="text-muted-foreground whitespace-nowrap">
-                  {formatRelative(invite.createdAt)}
-                </TableCell>
-                <TableCell className="whitespace-nowrap">
-                  {invite.expired ? (
-                    <Badge appearance="soft" tone="warning">
-                      {t("expired")}
-                    </Badge>
-                  ) : (
-                    <span className="text-muted-foreground">{formatDate(invite.expiresAt)}</span>
-                  )}
-                </TableCell>
-                <TableCell className="text-end whitespace-nowrap">
-                  {canInvite && (
-                    <div className="flex justify-end gap-1">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={resend.isPending}
-                        onClick={() => resend.mutate({ inviteId: invite.id })}
-                      >
-                        {t("resend")}
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        disabled={revoke.isPending}
-                        onClick={() => revoke.mutate({ inviteId: invite.id })}
-                      >
-                        {t("revoke")}
-                      </Button>
-                    </div>
-                  )}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <DataTable columns={columns} data={paged.rows} {...paged.table} />
       <p className="text-muted-foreground text-xs">{t("resendHint")}</p>
     </div>
   );

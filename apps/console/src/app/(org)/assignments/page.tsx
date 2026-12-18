@@ -9,15 +9,13 @@ import { useActiveOrg, usePermission, usePermissionSomewhere } from "@datarango/
 import {
   Badge,
   Button,
+  DataTable,
   ListToolbar,
   PageLayout,
   Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  createColumns,
+  useClientPage,
+  type Column,
 } from "@datarango/ui";
 
 import { AssignmentImport } from "@/components/assignment-import";
@@ -31,7 +29,7 @@ import {
 } from "@/components/console-ui";
 import { useCourseTitles } from "@/hooks/course-titles";
 import { memberLabel, useOrgMembers } from "@/hooks/orgs";
-import { useOrgAssignments } from "@/hooks/learning";
+import { useOrgAssignments, type OrgAssignment } from "@/hooks/learning";
 
 /**
  * Every course this org has asked a member to take, as a searchable table.
@@ -76,6 +74,85 @@ export default function AssignmentsPage() {
     [assignments, byUser],
   );
 
+  const rows = useMemo(
+    () =>
+      assignments.filter((a) => {
+        const m = byUser.get(a.userId);
+        return (
+          matches(search, titles.get(a.courseId), m?.displayName, m?.email) &&
+          (course.length === 0 || course.includes(a.courseId)) &&
+          (member.length === 0 || member.includes(a.userId)) &&
+          (state.length === 0 || state.includes(a.activatedAt ? "active" : "pending"))
+        );
+      }),
+    [assignments, byUser, titles, search, course, member, state],
+  );
+  const paged = useClientPage(rows);
+  const columns = useMemo(
+    () =>
+      createColumns<OrgAssignment>({
+        columns: [
+          {
+            id: "course",
+            header: t("course"),
+            cell: ({ row: { original: a } }) => (
+              <span className="text-ink block min-w-56 font-medium">
+                {titles.get(a.courseId) ?? (
+                  <span className="text-muted-foreground font-mono text-xs">
+                    {a.courseId.slice(0, 8)}…
+                  </span>
+                )}
+              </span>
+            ),
+          },
+          {
+            id: "member",
+            header: t("member"),
+            cell: ({ row: { original: a } }) => {
+              const m = byUser.get(a.userId);
+              return m ? (
+                <div className="min-w-48">
+                  <span className="text-ink block">{memberLabel(m)}</span>
+                  {m.displayName && m.email && (
+                    <span className="text-muted-foreground block text-xs">{m.email}</span>
+                  )}
+                </div>
+              ) : (
+                <span className="text-muted-foreground text-xs">{t("former")}</span>
+              );
+            },
+          },
+          {
+            id: "assigned",
+            header: t("assigned"),
+            cell: ({ row: { original: a } }) => (
+              <span
+                className="text-muted-foreground whitespace-nowrap"
+                title={formatDate(a.assignedAt)}
+              >
+                {formatRelative(a.assignedAt)}
+              </span>
+            ),
+          },
+          {
+            id: "status",
+            header: t("status"),
+            cell: ({ row: { original: a } }) =>
+              a.activatedAt ? (
+                <Badge appearance="soft" tone="success">
+                  {t("active")}
+                </Badge>
+              ) : (
+                <Badge appearance="outline" tone="neutral">
+                  {t("pending")}
+                </Badge>
+              ),
+          },
+        ] satisfies Column<OrgAssignment>[],
+      }),
+    [t, titles, byUser, formatDate, formatRelative],
+  );
+
   if (!activeOrgId) {
     return (
       <PageLayout title={t("title")} subtitle={t("pickOrg")}>
@@ -94,16 +171,6 @@ export default function AssignmentsPage() {
       </PageLayout>
     );
   }
-
-  const rows = assignments.filter((a) => {
-    const m = byUser.get(a.userId);
-    return (
-      matches(search, titles.get(a.courseId), m?.displayName, m?.email) &&
-      (course.length === 0 || course.includes(a.courseId)) &&
-      (member.length === 0 || member.includes(a.userId)) &&
-      (state.length === 0 || state.includes(a.activatedAt ? "active" : "pending"))
-    );
-  });
 
   return (
     <PageLayout
@@ -183,63 +250,7 @@ export default function AssignmentsPage() {
           }
         />
       ) : (
-        <div className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="min-w-56">{t("course")}</TableHead>
-                <TableHead className="min-w-48">{t("member")}</TableHead>
-                <TableHead>{t("assigned")}</TableHead>
-                <TableHead>{t("status")}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((a) => {
-                const m = byUser.get(a.userId);
-                return (
-                  <TableRow key={a.id}>
-                    <TableCell className="text-ink font-medium">
-                      {titles.get(a.courseId) ?? (
-                        <span className="text-muted-foreground font-mono text-xs">
-                          {a.courseId.slice(0, 8)}…
-                        </span>
-                      )}
-                    </TableCell>
-                    <TableCell>
-                      {m ? (
-                        <>
-                          <span className="text-ink block">{memberLabel(m)}</span>
-                          {m.displayName && m.email && (
-                            <span className="text-muted-foreground block text-xs">{m.email}</span>
-                          )}
-                        </>
-                      ) : (
-                        <span className="text-muted-foreground text-xs">{t("former")}</span>
-                      )}
-                    </TableCell>
-                    <TableCell
-                      className="text-muted-foreground whitespace-nowrap"
-                      title={formatDate(a.assignedAt)}
-                    >
-                      {formatRelative(a.assignedAt)}
-                    </TableCell>
-                    <TableCell>
-                      {a.activatedAt ? (
-                        <Badge appearance="soft" tone="success">
-                          {t("active")}
-                        </Badge>
-                      ) : (
-                        <Badge appearance="outline" tone="neutral">
-                          {t("pending")}
-                        </Badge>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </div>
+        <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
       <p className="text-muted-foreground text-xs">
