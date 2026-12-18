@@ -5234,5 +5234,33 @@
       "passwordFailed": "Imeshindwa kuhifadhi nenosiri. Jaribu tena.",
       "openStudio": "Fungua Studio"
     }
+  },
+  "unsubscribe": {
+    "working": {
+      "title": "Inajiondoa…",
+      "body": "Subiri kidogo tunaposasisha mipangilio yako ya barua pepe."
+    },
+    "off": {
+      "title": "Umejiondoa",
+      "body": "Hatutakutumia tena barua pepe kuhusu {what}. Bado utaziona ndani ya programu."
+    },
+    "on": {
+      "title": "Umejiunga tena",
+      "body": "Tutakutumia tena barua pepe kuhusu {what}."
+    },
+    "error": {
+      "title": "Kiungo hiki hakikufanya kazi",
+      "body": "Huenda hakijakamilika. Unaweza kuchagua barua pepe unazopokea katika mipangilio yako."
+    },
+    "undo": "Tendua",
+    "again": "Jiondoe tena",
+    "manage": "Dhibiti mipangilio yote ya barua pepe",
+    "category": {
+      "general": "kozi na vyeti vyako",
+      "grading": "alama na usahihishaji",
+      "gamification": "viwango na beji",
+      "discussions": "majadiliano ya kozi",
+      "marketing": "habari na ofa"
+    }
   }
 }

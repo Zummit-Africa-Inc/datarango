@@ -5742,5 +5742,33 @@
       "passwordFailed": "Das Passwort konnte nicht gespeichert werden. Versuche es erneut.",
       "openStudio": "Studio öffnen"
     }
+  },
+  "unsubscribe": {
+    "working": {
+      "title": "Abmeldung läuft…",
+      "body": "Einen Moment, wir aktualisieren deine E-Mail-Einstellungen."
+    },
+    "off": {
+      "title": "Du bist abgemeldet",
+      "body": "Wir schicken dir keine E-Mails mehr zu {what}. In der App siehst du sie weiterhin."
+    },
+    "on": {
+      "title": "Du bist wieder angemeldet",
+      "body": "Wir schicken dir wieder E-Mails zu {what}."
+    },
+    "error": {
+      "title": "Dieser Link hat nicht funktioniert",
+      "body": "Er ist vielleicht unvollständig. In deinen Einstellungen kannst du wählen, welche E-Mails du bekommst."
+    },
+    "undo": "Rückgängig",
+    "again": "Erneut abmelden",
+    "manage": "Alle E-Mail-Einstellungen verwalten",
+    "category": {
+      "general": "deinen Kursen und Zertifikaten",
+      "grading": "Noten und Bewertungen",
+      "gamification": "Levels und Abzeichen",
+      "discussions": "Kursdiskussionen",
+      "marketing": "Neuigkeiten und Angeboten"
+    }
   }
 }
