@@ -283,6 +283,13 @@ export const useAddQuestion = (quizId: string) =>
     { invalidates: [quizKey(quizId)], toast: { success: "Question added" } },
   );
 
+/** For bulk import: same endpoint, no toast per row (the import sums them up). */
+export const useImportQuestion = (quizId: string) =>
+  useApi.mutation<AddQuestionInput, AuthoredQuestion>(
+    `/learning/assessment/quizzes/${quizId}/questions`,
+    { invalidates: [quizKey(quizId)], toast: { success: undefined, error: false } },
+  );
+
 /**
  * Options and `correct` are replaced wholesale when sent, and the server
  * validates the **merged** result — changing an MCQ's options without its key
