@@ -9,6 +9,13 @@ export { configureApi, getApi } from "./configure";
 export { connectGatewayChannel, connectGatewaySocket } from "./socket";
 export type { GatewayChannel, GatewaySocketOptions } from "./socket";
 export { ApiProvider, useOrgScope } from "./provider";
+export {
+  ApiPathScope,
+  scopedClient,
+  scopedPath,
+  useApiPathScope,
+  useScopedApi,
+} from "./path-scope";
 export { useApi, useApiMutation, useApiPaginated, useApiQuery } from "./use-api";
 export type { CursorPage, QueryParams } from "./types";
 export { uuidv7 } from "./uuid";

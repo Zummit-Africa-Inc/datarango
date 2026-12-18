@@ -26,7 +26,7 @@ import {
   type MediaAsset,
   type MediaKind,
 } from "./api";
-import { getApi } from "@datarango/api";
+import { useScopedApi } from "@datarango/api";
 
 import { FolderInput } from "./folder-input";
 import { useUploadQueue } from "./upload-queue";
@@ -74,12 +74,13 @@ export const MediaUploadDialog = ({
 
   // Names the library already has for that file type, asked as people type.
   const [taken, setTaken] = useState<Set<string>>(new Set());
+  const api = useScopedApi();
   const checkKey = files.map((p) => clashKey(shownName(p), p.file.type)).join("|");
   useEffect(() => {
     if (files.length === 0) return;
     let live = true;
     const timer = window.setTimeout(() => {
-      getApi()
+      api
         .post<{ name: string; contentType: string }[]>("/platform/media/names/check", {
           items: files.map((p) => ({ name: shownName(p), contentType: p.file.type })),
         })

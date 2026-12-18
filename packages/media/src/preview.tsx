@@ -1,5 +1,6 @@
 "use client";
 
+import { useScopedApi } from "@datarango/api";
 import MuxPlayer from "@mux/mux-player-react";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -51,6 +52,7 @@ export const MediaPreview = ({
   onOpenChange: (open: boolean) => void;
 }) => {
   const t = useTranslations("media.preview");
+  const api = useScopedApi();
   const [url, setUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const needsUrl = open && asset.status === "ready" && asset.kind !== "video";
@@ -60,13 +62,13 @@ export const MediaPreview = ({
     setFailed(false);
     if (!needsUrl) return;
     let cancelled = false;
-    requestDownloadUrl(asset.id)
+    requestDownloadUrl(asset.id, api)
       .then((r) => !cancelled && setUrl(r.url))
       .catch(() => !cancelled && setFailed(true));
     return () => {
       cancelled = true;
     };
-  }, [asset.id, needsUrl]);
+  }, [asset.id, needsUrl, api]);
 
   const centered = (icon: React.ReactNode, text: string, hint?: string) => (
     <div className="flex flex-col items-center gap-2 p-6 text-center">

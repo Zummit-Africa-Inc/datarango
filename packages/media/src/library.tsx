@@ -1,5 +1,6 @@
 "use client";
 
+import { useScopedApi } from "@datarango/api";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
@@ -75,6 +76,7 @@ export const iconFor = (asset: MediaAsset): LucideIcon =>
  */
 export const MediaLibrary = () => {
   const t = useTranslations("media.library");
+  const api = useScopedApi();
   const [kind, setKind] = useState<MediaKind | "all">("all");
   const [folder, setFolder] = useState(ALL);
   const [search, setSearch] = useState("");
@@ -95,7 +97,7 @@ export const MediaLibrary = () => {
   const [downloadFailed, setDownloadFailed] = useState(false);
   const download = (asset: MediaAsset) => {
     setDownloadFailed(false);
-    void downloadAsset(asset).catch(() => setDownloadFailed(true));
+    void downloadAsset(asset, api).catch(() => setDownloadFailed(true));
   };
 
   const columns = createColumns<MediaAsset>({

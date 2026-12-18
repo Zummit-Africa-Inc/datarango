@@ -13,10 +13,14 @@ import {
 import type { CursorPage, QueryParams } from "./types";
 import { useOrgScope } from "./provider";
 import { getApi } from "./configure";
+import { scopedClient, useApiPathScope } from "./path-scope";
 import { ApiError } from "./client";
 
-const scopeKey = (key: QueryKey, orgId: string | null, orgScoped: boolean): QueryKey =>
-  orgScoped && orgId ? [...key, { org: orgId }] : key;
+const scopeKey = (key: QueryKey, orgId: string | null, orgScoped: boolean, via = ""): QueryKey => {
+  const scoped = orgScoped && orgId ? [...key, { org: orgId }] : [...key];
+  // A path scope (admin acting as the platform) is a different resource.
+  return via ? [...scoped, { via }] : scoped;
+};
 
 const errorMessage = (error: Error): string =>
   error instanceof ApiError ? error.message : "Something went wrong";
@@ -62,11 +66,13 @@ interface QueryOptions<TData> {
  */
 const useApiQuery = <TData>(key: QueryKey, path: string, options: QueryOptions<TData> = {}) => {
   const orgId = useOrgScope();
+  const via = useApiPathScope();
   const { refetchInterval } = options;
 
   return useQuery<TData, ApiError>({
-    queryKey: scopeKey(key, orgId, options.orgScoped ?? true),
-    queryFn: ({ signal }) => getApi().get<TData>(path, { params: options.params, signal }),
+    queryKey: scopeKey(key, orgId, options.orgScoped ?? true, via),
+    queryFn: ({ signal }) =>
+      scopedClient(via, getApi()).get<TData>(path, { params: options.params, signal }),
     enabled: options.enabled,
     staleTime: options.staleTime,
     placeholderData: options.keepPrevious ? keepPreviousData : undefined,
@@ -113,26 +119,28 @@ const useApiMutation = <TVariables = void, TData = unknown>(
 ) => {
   const queryClient = useQueryClient();
   const orgId = useOrgScope();
+  const via = useApiPathScope();
   const method = options.method ?? "POST";
 
   return useMutation<TData, ApiError, TVariables, { snapshot: unknown }>({
     mutationFn: (variables) => {
       const target = typeof path === "function" ? path(variables) : path;
       const body = variables === undefined ? undefined : variables;
+      const api = scopedClient(via, getApi());
       switch (method) {
         case "POST":
-          return getApi().post<TData>(target, body);
+          return api.post<TData>(target, body);
         case "PUT":
-          return getApi().put<TData>(target, body);
+          return api.put<TData>(target, body);
         case "PATCH":
-          return getApi().patch<TData>(target, body);
+          return api.patch<TData>(target, body);
         case "DELETE":
-          return getApi().delete<TData>(target, body);
+          return api.delete<TData>(target, body);
       }
     },
     onMutate: async (variables) => {
       if (!options.optimistic) return { snapshot: undefined };
-      const key = scopeKey(options.optimistic.key, orgId, true);
+      const key = scopeKey(options.optimistic.key, orgId, true, via);
       await queryClient.cancelQueries({ queryKey: key });
       const snapshot = queryClient.getQueryData(key);
       queryClient.setQueryData(key, (current: unknown) =>
@@ -142,7 +150,10 @@ const useApiMutation = <TVariables = void, TData = unknown>(
     },
     onError: (error, variables, context) => {
       if (options.optimistic && context) {
-        queryClient.setQueryData(scopeKey(options.optimistic.key, orgId, true), context.snapshot);
+        queryClient.setQueryData(
+          scopeKey(options.optimistic.key, orgId, true, via),
+          context.snapshot,
+        );
       }
       if (options.toast?.error !== false) {
         toast.error(options.toast?.error ?? errorMessage(error));
@@ -183,12 +194,13 @@ interface PaginatedOptions {
  */
 const useApiPaginated = <TItem>(key: QueryKey, path: string, options: PaginatedOptions = {}) => {
   const orgId = useOrgScope();
+  const via = useApiPathScope();
 
   const result = useInfiniteQuery<CursorPage<TItem>, ApiError>({
-    queryKey: scopeKey(key, orgId, options.orgScoped ?? true),
+    queryKey: scopeKey(key, orgId, options.orgScoped ?? true, via),
     initialPageParam: null,
     queryFn: ({ pageParam, signal }) =>
-      getApi().get<CursorPage<TItem>>(path, {
+      scopedClient(via, getApi()).get<CursorPage<TItem>>(path, {
         params: {
           ...options.params,
           cursor: (pageParam as string | null) ?? undefined,
