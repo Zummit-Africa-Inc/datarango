@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { useSessionStore } from "@datarango/auth";
+import { ImageField } from "@datarango/media";
 import { Badge, Button, Input, Skeleton } from "@datarango/ui";
 
 import { Field } from "@/components/form";
@@ -44,6 +46,18 @@ const Profile = ({ me }: { me: StaffMe }) => {
     timeZone.trim() !== (a.timeZone ?? "");
   const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
+  // The photo saves on its own, as soon as it's chosen, with the saved details.
+  const savePhoto = (url: string | null) =>
+    save.mutate(
+      { displayName: a.displayName, phone: a.phone, timeZone: a.timeZone, avatarUrl: url ?? "" },
+      {
+        onSuccess: (saved) =>
+          useSessionStore.setState((s) => ({
+            user: s.user ? { ...s.user, avatarUrl: saved.account.avatarUrl ?? undefined } : s.user,
+          })),
+      },
+    );
+
   return (
     <div className="space-y-6">
       <section className="border-hairline bg-card rounded-xs border p-5">
@@ -51,6 +65,16 @@ const Profile = ({ me }: { me: StaffMe }) => {
         <p className="text-muted-foreground mt-1 mb-4 text-sm">
           Colleagues see these on the Staff page.
         </p>
+        <div className="mb-5">
+          <ImageField
+            label="Your photo"
+            shape="round"
+            folder="Profile photos"
+            value={a.avatarUrl}
+            disabled={save.isPending}
+            onChange={savePhoto}
+          />
+        </div>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Name" htmlFor="me-name">
             <Input

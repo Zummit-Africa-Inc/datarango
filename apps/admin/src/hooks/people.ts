@@ -172,6 +172,8 @@ export interface StaffAccount {
   id: string;
   email: string;
   displayName: string;
+  /** Profile photo link, if set. */
+  avatarUrl?: string | null;
   status: StaffStatus;
   createdAt: string;
   lastSignInAt: string | null;
@@ -349,10 +351,14 @@ export const useStaffMe = () => useApi.query<StaffMe>(ME, "/staff/me", { orgScop
 
 /** Your own name, phone and time zone. Never the email, title or department. */
 export const useUpdateMe = () =>
-  useApi.mutation<{ displayName: string; phone: string | null; timeZone: string | null }, StaffMe>(
-    "/staff/me",
-    { method: "PUT", invalidates: [ME, ACCOUNTS], toast: { success: "Profile saved" } },
-  );
+  useApi.mutation<
+    { displayName: string; phone: string | null; timeZone: string | null; avatarUrl?: string },
+    StaffMe
+  >("/staff/me", {
+    method: "PUT",
+    invalidates: [ME, ACCOUNTS],
+    toast: { success: "Profile saved" },
+  });
 
 /** Ends every admin session of yours, this one included. */
 export const useSignOutEverywhere = () =>

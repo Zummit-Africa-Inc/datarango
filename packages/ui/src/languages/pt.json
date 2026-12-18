@@ -908,7 +908,9 @@
       "locationPlaceholder": "Luanda, Angola",
       "bio": "Biografia",
       "bioPlaceholder": "Uma ou duas linhas sobre si e o que está a aprender.",
-      "remaining": "{count, plural, one {# caráter restante} other {# carateres restantes}}"
+      "remaining": "{count, plural, one {# caráter restante} other {# carateres restantes}}",
+      "photo": "Foto",
+      "photoFolder": "Fotos de perfil"
     },
     "email": {
       "verified": "Verificado",

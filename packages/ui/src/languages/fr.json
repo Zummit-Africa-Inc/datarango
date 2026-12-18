@@ -908,7 +908,9 @@
       "locationPlaceholder": "Dakar, Sénégal",
       "bio": "Bio",
       "bioPlaceholder": "Une ligne ou deux sur vous et ce que vous apprenez.",
-      "remaining": "{count, plural, one {# caractère restant} other {# caractères restants}}"
+      "remaining": "{count, plural, one {# caractère restant} other {# caractères restants}}",
+      "photo": "Photo",
+      "photoFolder": "Photos de profil"
     },
     "email": {
       "verified": "Vérifié",

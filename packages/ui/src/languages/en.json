@@ -983,7 +983,9 @@
       "locationPlaceholder": "Lagos, Nigeria",
       "bio": "Bio",
       "bioPlaceholder": "A line or two about you and what you're learning.",
-      "remaining": "{count, plural, one {# character remaining} other {# characters remaining}}"
+      "remaining": "{count, plural, one {# character remaining} other {# characters remaining}}",
+      "photo": "Photo",
+      "photoFolder": "Profile photos"
     },
     "email": {
       "verified": "Verified",
