@@ -17,14 +17,13 @@ import {
   Input,
   PageLayout,
   Skeleton,
+  TabList,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-  ToggleGroup,
-  ToggleGroupItem,
   findCountry,
   formatMoney,
 } from "@datarango/ui";
@@ -70,15 +69,14 @@ export default function PrizePayoutsPage() {
       title="Prize Payouts"
       subtitle="Prize money owed to winners once results are final. Pay it, then record the payment here."
     >
-      <ToggleGroup
-        type="single"
-        variant="outline"
-        value={status}
-        onValueChange={(v) => v && setStatus(v as PayoutStatus)}
-      >
-        <ToggleGroupItem value="owed">Owed</ToggleGroupItem>
-        <ToggleGroupItem value="paid">Paid</ToggleGroupItem>
-      </ToggleGroup>
+      <TabList
+        activeTab={status}
+        onTabChange={(v) => setStatus(v as PayoutStatus)}
+        tabs={[
+          { value: "owed", label: "Owed" },
+          { value: "paid", label: "Paid" },
+        ]}
+      />
 
       {isLoading ? (
         <Skeleton skeleton="table" rows={4} columns={6} />
