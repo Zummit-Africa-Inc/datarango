@@ -17,6 +17,7 @@ import {
   type Difficulty,
 } from "@datarango/ui";
 
+import { QuestionImport } from "@/components/question-import";
 import {
   QuestionForm,
   cleanDraft,
@@ -115,6 +116,7 @@ export default function QuizBuilderPage() {
         <Badge key="status" variant={frozen ? "success" : "outline"}>
           {frozen ? "Published" : "Draft"}
         </Badge>,
+        ...(frozen ? [] : [<QuestionImport key="import" quizId={quizId} />]),
         <Button
           key="publish"
           disabled={frozen || questions.length === 0 || publish.isPending}
