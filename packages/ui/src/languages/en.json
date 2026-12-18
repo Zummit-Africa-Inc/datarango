@@ -5374,7 +5374,8 @@
       "course": "Course",
       "updated": "Updated",
       "orgOnly": "{org} only",
-      "organization": "Organization"
+      "organization": "Organization",
+      "open": "Open"
     },
     "attachments": {
       "cap": "{type} up to {size}",

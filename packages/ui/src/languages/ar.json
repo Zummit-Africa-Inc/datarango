@@ -4864,7 +4864,8 @@
       "course": "الدورة",
       "updated": "آخر تحديث",
       "orgOnly": "{org} فقط",
-      "organization": "المؤسسة"
+      "organization": "المؤسسة",
+      "open": "فتح"
     },
     "attachments": {
       "cap": "{type} حتى {size}",

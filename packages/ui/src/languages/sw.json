@@ -4864,7 +4864,8 @@
       "course": "Kozi",
       "updated": "Imesasishwa",
       "orgOnly": "{org} pekee",
-      "organization": "Shirika"
+      "organization": "Shirika",
+      "open": "Fungua"
     },
     "attachments": {
       "cap": "{type} hadi {size}",

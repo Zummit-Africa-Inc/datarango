@@ -2,24 +2,26 @@
 
 import { Suspense, useMemo } from "react";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ExternalLink } from "lucide-react";
 
 import {
   Badge,
   CatalogueThumbnail,
+  DataTable,
   ListToolbar,
   PageLayout,
-  Pagination,
   Skeleton,
+  createColumns,
   listParam,
   useListParams,
+  type Column,
 } from "@datarango/ui";
 
 import { ExportButton } from "../components/export-button";
 import { CourseStatusBadge } from "../components/course-status-badge";
 import { CreateCourseDialog } from "../components/create-course-dialog";
-import { useMyCourses, useMyOrgs, type CourseStatus } from "../hooks/catalog";
+import { useMyCourses, useMyOrgs, type Course, type CourseStatus } from "../hooks/catalog";
 
 const PAGE_SIZE = 20;
 
@@ -58,6 +60,62 @@ const CourseList = () => {
   const search = useSearchParams();
   const { data: orgs } = useMyOrgs();
   const orgNames = useMemo(() => new Map((orgs ?? []).map((o) => [o.id, o.name])), [orgs]);
+  const router = useRouter();
+
+  const columns = useMemo(
+    () =>
+      createColumns<Course>({
+        columns: [
+          {
+            id: "course",
+            header: t("course"),
+            cell: ({ row }) => {
+              const course = row.original;
+              return (
+                <div className="flex min-w-0 items-center gap-3">
+                  <CatalogueThumbnail
+                    id={course.id}
+                    title={course.title}
+                    imageUrl={course.imageUrl}
+                    className="w-16 shrink-0 rounded-sm"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-ink truncate font-medium">{course.title}</p>
+                    <p className="text-muted-foreground truncate font-mono text-xs">
+                      {course.slug}
+                    </p>
+                    {course.orgId && (
+                      <Badge className="mt-1" size="sm" appearance="soft" tone="primary">
+                        {t("orgOnly", { org: orgNames.get(course.orgId) ?? t("organization") })}
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              );
+            },
+          },
+          {
+            id: "status",
+            header: t("status"),
+            cell: ({ row }) => <CourseStatusBadge status={row.original.status} />,
+          },
+          {
+            id: "updated",
+            header: t("updated"),
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs">
+                {new Date(row.original.updatedAt).toLocaleDateString()}
+              </span>
+            ),
+          },
+        ] satisfies Column<Course>[],
+        actions: (course) => [
+          { label: t("open"), icon: ExternalLink, href: `/courses/${course.id}` },
+        ],
+        onRowClick: (row) => router.push(`/courses/${row.original.id}`),
+      }),
+    [orgNames, router, t],
+  );
 
   return (
     <PageLayout
@@ -93,59 +151,21 @@ const CourseList = () => {
 
       {isLoading ? (
         <Skeleton skeleton="table" rows={5} columns={3} />
-      ) : courses.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">{status ? t("noMatch") : t("empty")}</p>
-          <p className="text-muted-foreground mt-1 text-sm">
-            {status ? t("noMatchHint") : t("emptyHint")}
-          </p>
-        </div>
       ) : (
-        <div className="border-hairline bg-card overflow-hidden rounded-xs border">
-          <div className="border-hairline text-muted-foreground grid grid-cols-[1fr_auto_auto] gap-4 border-b px-4 py-2 text-xs font-medium uppercase">
-            <span>{t("course")}</span>
-            <span>{t("status")}</span>
-            <span className="text-right">{t("updated")}</span>
-          </div>
-          {courses.map((course) => (
-            <Link
-              key={course.id}
-              href={`/courses/${course.id}`}
-              className="border-hairline hover:bg-muted/50 grid grid-cols-[1fr_auto_auto] items-center gap-4 border-b px-4 py-3 text-sm transition-colors last:border-0"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <CatalogueThumbnail
-                  id={course.id}
-                  title={course.title}
-                  imageUrl={course.imageUrl}
-                  className="w-16 shrink-0 rounded-sm"
-                />
-                <div className="min-w-0">
-                  <p className="text-foreground truncate font-medium">{course.title}</p>
-                  <p className="text-foreground-muted truncate font-mono text-xs">{course.slug}</p>
-                  {course.orgId && (
-                    <Badge className="mt-1" size="sm" appearance="soft" tone="primary">
-                      {t("orgOnly", { org: orgNames.get(course.orgId) ?? t("organization") })}
-                    </Badge>
-                  )}
-                </div>
-              </div>
-              <CourseStatusBadge status={course.status} />
-              <span className="text-muted-foreground text-right text-xs">
-                {new Date(course.updatedAt).toLocaleDateString()}
-              </span>
-            </Link>
-          ))}
-        </div>
+        <DataTable
+          columns={columns}
+          data={courses}
+          total={total}
+          page={page}
+          pageSize={PAGE_SIZE}
+          onPageChange={(next) => set({ page: next })}
+          showPageSizeChange={false}
+          empty={{
+            title: status ? t("noMatch") : t("empty"),
+            description: status ? t("noMatchHint") : t("emptyHint"),
+          }}
+        />
       )}
-
-      <Pagination
-        page={page}
-        pageSize={PAGE_SIZE}
-        total={total}
-        noun="course"
-        onPageChange={(next) => set({ page: next })}
-      />
     </PageLayout>
   );
 };

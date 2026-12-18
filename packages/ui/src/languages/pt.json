@@ -4864,7 +4864,8 @@
       "course": "Curso",
       "updated": "Atualizado",
       "orgOnly": "Só {org}",
-      "organization": "Organização"
+      "organization": "Organização",
+      "open": "Abrir"
     },
     "attachments": {
       "cap": "{type} até {size}",
