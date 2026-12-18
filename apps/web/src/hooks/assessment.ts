@@ -47,6 +47,41 @@ export interface QuizTakeView {
   attemptsUsed: number;
   pointsAvailable: number;
   questions: QuizQuestion[];
+  /** Browser checks the runner applies; `enabled` false when not proctored. */
+  proctoring?: ProctoringPolicy;
+}
+
+/**
+ * Proctoring, browser checks only: nothing is recorded or streamed (the
+ * camera is self-view), and what the browser reports goes with the
+ * submission for the quiz's owner to review.
+ */
+export interface ProctoringPolicy {
+  enabled: boolean;
+  preset: "standard" | "strict";
+  fullscreen: boolean;
+  tabSwitch: boolean;
+  copyPaste: boolean;
+  extraDisplay: boolean;
+  camera: boolean;
+  microphone: boolean;
+  graceSeconds: number;
+}
+
+export type ViolationCode =
+  | "fullscreen_exit"
+  | "tab_hidden"
+  | "window_blur"
+  | "copy"
+  | "paste"
+  | "extra_display"
+  | "camera_off"
+  | "microphone_off";
+
+export interface ProctoringViolation {
+  code: ViolationCode;
+  atSecond: number;
+  detail?: string | null;
 }
 
 /**
@@ -97,6 +132,8 @@ export interface SubmitQuizInput {
   moduleId?: string;
   /** Question id → selected option ids, or a single-element array of text. */
   responses: Record<string, string[]>;
+  /** What the browser saw during a proctored attempt. Ignored otherwise. */
+  violations?: ProctoringViolation[];
 }
 
 /**

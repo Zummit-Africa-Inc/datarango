@@ -86,6 +86,87 @@ export interface QuizAuthoringView {
   attemptsRecorded: number;
   updatedAt: string;
   questions: AuthoredQuestion[];
+  /** How the quiz is proctored. `enabled` false when it isn't. */
+  proctoring?: ProctoringPolicy;
+}
+
+// ── Proctoring (browser checks) ────────────────────────────────────────────
+
+export type ProctoringPreset = "standard" | "strict";
+
+/**
+ * The browser checks the quiz runner applies. Nothing is recorded or
+ * streamed: the camera is self-view only, and what the browser reports is
+ * kept on each attempt for the owner to review. Nothing is penalized
+ * automatically.
+ */
+export interface ProctoringPolicy {
+  enabled: boolean;
+  preset: ProctoringPreset;
+  fullscreen: boolean;
+  tabSwitch: boolean;
+  copyPaste: boolean;
+  extraDisplay: boolean;
+  camera: boolean;
+  microphone: boolean;
+  /** How long a learner may be out of fullscreen before it counts. */
+  graceSeconds: number;
+}
+
+/** Mirrors ProctoringPolicy.PresetDefaults in learning. */
+export const proctoringPreset = (preset: ProctoringPreset): ProctoringPolicy =>
+  preset === "strict"
+    ? {
+        enabled: true,
+        preset,
+        fullscreen: true,
+        tabSwitch: true,
+        copyPaste: true,
+        extraDisplay: true,
+        camera: true,
+        microphone: true,
+        graceSeconds: 5,
+      }
+    : {
+        enabled: true,
+        preset,
+        fullscreen: true,
+        tabSwitch: true,
+        copyPaste: true,
+        extraDisplay: false,
+        camera: true,
+        microphone: false,
+        graceSeconds: 10,
+      };
+
+export type ViolationCode =
+  | "fullscreen_exit"
+  | "tab_hidden"
+  | "window_blur"
+  | "copy"
+  | "paste"
+  | "extra_display"
+  | "camera_off"
+  | "microphone_off";
+
+export interface ProctoringViolation {
+  code: ViolationCode;
+  atSecond: number;
+  detail: string | null;
+}
+
+export interface OwnerAttempt {
+  attemptId: string;
+  userId: string;
+  submittedAt: string | null;
+  scorePercent: number;
+  passed: boolean;
+  status: string;
+  proctoring: {
+    policy: ProctoringPolicy;
+    violations: ProctoringViolation[];
+    truncated: boolean;
+  } | null;
 }
 
 const QUIZZES = ["assessment-quizzes"];
@@ -260,3 +341,21 @@ export const QUESTION_KIND_LABELS: Record<QuestionKind, string> = {
 
 /** True for the kinds whose answer key is option ids rather than a pattern. */
 export const isChoiceKind = (kind: QuestionKind) => kind === "mcq" || kind === "multiSelect";
+
+export const useSetQuizProctoring = (quizId: string) =>
+  useApi.mutation<{ policy: ProctoringPolicy }, { proctoring: ProctoringPolicy }>(
+    `/learning/assessment/quizzes/${quizId}/proctoring`,
+    {
+      method: "PUT",
+      invalidates: [quizKey(quizId)],
+      toast: { success: "Proctoring saved" },
+    },
+  );
+
+/** Every attempt on a quiz the caller owns, with what proctoring reported. */
+export const useQuizAttempts = (quizId: string) =>
+  useApi.query<{ attempts: OwnerAttempt[] }>(
+    ["assessment-quiz-attempts", quizId],
+    `/learning/assessment/quizzes/${quizId}/attempts`,
+    { orgScoped: false, enabled: !!quizId },
+  );

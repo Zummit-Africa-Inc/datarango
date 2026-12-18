@@ -3,11 +3,13 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
 import { useQueryClient } from "@tanstack/react-query";
 
 import { Badge, Button, Input, Markdown, Textarea, cn } from "@datarango/ui";
 import { CodeEditor } from "@datarango/notebook";
 
+import { ProctorBar, ProctorGate, useQuizProctor } from "@/components/learning/quiz-proctor";
 import {
   useAttempt,
   useMyAttempts,
@@ -62,6 +64,8 @@ export const QuizRunner = ({
   const format = useFormatter();
   const { data: quiz, isLoading } = useQuiz(quizId);
   const submit = useSubmitQuiz(quizId);
+  const proctoring = quiz?.proctoring?.enabled ? quiz.proctoring : undefined;
+  const proctor = useQuizProctor(proctoring);
 
   const [answers, setAnswers] = useState<Answers>({});
   const [result, setResult] = useState<AttemptResult | null>(null);
@@ -110,9 +114,18 @@ export const QuizRunner = ({
       }
     }
     submit.mutate(
-      { context, courseId, courseVersionId, lessonId, moduleId, responses },
+      {
+        context,
+        courseId,
+        courseVersionId,
+        lessonId,
+        moduleId,
+        responses,
+        ...(proctoring ? { violations: proctor.violations } : {}),
+      },
       {
         onSuccess: (attempt) => {
+          proctor.stop();
           setResult(attempt);
           // The attempt is graded and stored server-side now; keeping the draft
           // would repopulate a finished quiz on the next visit.
@@ -141,6 +154,7 @@ export const QuizRunner = ({
 
   const exhausted = attemptsLeft === 0;
   const retry = () => {
+    proctor.stop();
     setResult(null);
     setRetaking(true);
   };
@@ -176,8 +190,14 @@ export const QuizRunner = ({
     );
   }
 
+  // Proctored: say what's checked and get camera/fullscreen before the questions show.
+  if (proctoring && !proctor.started && !exhausted) {
+    return <ProctorGate policy={proctoring} proctor={proctor} title={quiz.title} />;
+  }
+
   return (
     <form onSubmit={onSubmit} className="space-y-6">
+      {proctoring && <ProctorBar policy={proctoring} proctor={proctor} />}
       <div className="border-hairline bg-card rounded-xs border p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-heading text-ink text-lg">{quiz.title}</h2>
