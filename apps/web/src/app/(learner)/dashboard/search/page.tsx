@@ -14,7 +14,7 @@ import {
   Trophy,
 } from "lucide-react";
 
-import { Badge, Button, PageLayout, Skeleton } from "@datarango/ui";
+import { Badge, Button, PageLayout, Skeleton, TabList } from "@datarango/ui";
 
 import { useSearch, type SearchHit, type SearchKind } from "@/hooks/search";
 
@@ -104,18 +104,11 @@ const SearchResults = () => {
 
   return (
     <PageLayout title={t("resultsTitle", { q })} subtitle={t("resultsSubtitle")}>
-      <div className="flex flex-wrap gap-2">
-        {KINDS.map((k) => (
-          <KindTab
-            key={k.kind}
-            active={kind === k.kind}
-            onClick={() => switchKind(k.kind)}
-            icon={k.icon}
-          >
-            {t(`tabs.${k.kind}`)}
-          </KindTab>
-        ))}
-      </div>
+      <TabList
+        activeTab={kind}
+        onTabChange={(next) => switchKind(next as SearchKind)}
+        tabs={KINDS.map((k) => ({ value: k.kind, label: t(`tabs.${k.kind}`), icon: k.icon }))}
+      />
 
       {isLoading ? (
         <Skeleton skeleton="list" count={5} />
@@ -174,32 +167,6 @@ const SearchResults = () => {
     </PageLayout>
   );
 };
-
-const KindTab = ({
-  active,
-  onClick,
-  icon: Icon,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  icon: typeof BookOpen;
-  children: React.ReactNode;
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-pressed={active}
-    className={
-      active
-        ? "border-primary-500 text-ink inline-flex items-center gap-1.5 rounded-xs border px-3 py-1.5 text-sm font-medium"
-        : "border-hairline text-muted-foreground hover:text-ink inline-flex items-center gap-1.5 rounded-xs border px-3 py-1.5 text-sm"
-    }
-  >
-    <Icon className="size-4" />
-    {children}
-  </button>
-);
 
 const ResultRow = ({ hit }: { hit: SearchHit }) => {
   const t = useTranslations("search");

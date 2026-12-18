@@ -1,6 +1,8 @@
 /* eslint-disable i18next/no-literal-string -- an internal, unlinked showcase of components with sample copy, not a page users see. */
 "use client";
 
+import { useState } from "react";
+
 import {
   ACCENTS,
   ACCENT_CLASSES,
@@ -41,10 +43,7 @@ import {
   SteppedProgress,
   Stripe,
   Switch,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+  TabList,
   ThemeToggle,
   Tooltip,
   TooltipContent,
@@ -309,31 +308,7 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
     </Section>
 
     <Section title="Tabs">
-      <Tabs defaultValue="details">
-        <TabsList>
-          <TabsTrigger value="details">Details</TabsTrigger>
-          <TabsTrigger value="content">
-            Content <Count>12</Count>
-          </TabsTrigger>
-          <TabsTrigger value="discussion">Discussion</TabsTrigger>
-        </TabsList>
-        <TabsContent value="details" className="text-foreground-muted text-sm">
-          Underline tabs for page sections.
-        </TabsContent>
-        <TabsContent value="content" className="text-foreground-muted text-sm">
-          Twelve lessons.
-        </TabsContent>
-        <TabsContent value="discussion" className="text-foreground-muted text-sm">
-          No posts yet.
-        </TabsContent>
-      </Tabs>
-      <Tabs variant="pill" defaultValue="all">
-        <TabsList>
-          <TabsTrigger value="all">All</TabsTrigger>
-          <TabsTrigger value="progress">In progress</TabsTrigger>
-          <TabsTrigger value="done">Completed</TabsTrigger>
-        </TabsList>
-      </Tabs>
+      <TabsDemo />
     </Section>
 
     <Section title="Navigation and details">
@@ -442,6 +417,39 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
 );
 
 /** Every primitive in light and dark, side by side (§3, §5). */
+const TABS_DEMO: Record<string, string> = {
+  details: "Tabs switch between views of one page.",
+  content: "Twelve lessons.",
+  discussion: "No posts yet.",
+};
+
+/** Every tab strip in the apps is a `TabList`; this shows it with a count and a disabled tab. */
+const TabsDemo = () => {
+  const [tab, setTab] = useState("details");
+  return (
+    <div className="space-y-3">
+      <TabList
+        activeTab={tab}
+        onTabChange={setTab}
+        tabs={[
+          { value: "details", label: "Details" },
+          {
+            value: "content",
+            label: (
+              <>
+                Content <Count>12</Count>
+              </>
+            ),
+          },
+          { value: "discussion", label: "Discussion" },
+          { value: "archived", label: "Archived", disabled: true },
+        ]}
+      />
+      <p className="text-foreground-muted text-sm">{TABS_DEMO[tab]}</p>
+    </div>
+  );
+};
+
 export const DesignPreview = () => (
   <main className="bg-background min-h-screen">
     <header className="border-border bg-background/90 sticky top-0 z-10 flex items-center justify-between border-b px-6 py-3 backdrop-blur">
