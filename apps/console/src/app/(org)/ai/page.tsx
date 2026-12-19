@@ -95,6 +95,9 @@ export default function AiSettingsPage() {
         <Skeleton skeleton="page" />
       ) : (
         <div className="space-y-6">
+          {settings?.hasMinors && (
+            <MinorsNotice hasKey={credentials.length > 0} dpaSigned={settings.dpaSigned} />
+          )}
           {usage && <UsageSection usage={usage} />}
           {settings && (
             <MeteringSection
@@ -119,6 +122,23 @@ export default function AiSettingsPage() {
     </PageLayout>
   );
 }
+
+/* --------------------------------- minors --------------------------------- */
+
+/** Learners under 18: AI runs only on the org's own key, with a signed DPA on record. */
+const MinorsNotice = ({ hasKey, dpaSigned }: { hasKey: boolean; dpaSigned: boolean }) => {
+  const t = useTranslations("console.ai.minors");
+  return (
+    <section className="border-hairline bg-card rounded-xs border p-5" role="status">
+      <h2 className="font-heading text-ink text-lg">{t("title")}</h2>
+      <p className="text-muted-foreground mt-1 max-w-prose text-sm">{t("body")}</p>
+      <ul className="text-ink mt-3 space-y-1 text-sm">
+        {!hasKey && <li>{t("needsKey")}</li>}
+        <li>{dpaSigned ? t("dpaOnRecord") : t("needsDpa")}</li>
+      </ul>
+    </section>
+  );
+};
 
 /* --------------------------------- funding -------------------------------- */
 

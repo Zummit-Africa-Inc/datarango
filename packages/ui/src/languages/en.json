@@ -4140,6 +4140,13 @@
         "body": "With keys for more than one provider, choose which one calls use. Automatic picks one of your verified keys.",
         "automatic": "Automatic",
         "unverified": "{provider} (no verified key)"
+      },
+      "minors": {
+        "title": "Learners under 18",
+        "body": "Your organization has learners under 18, so AI works only with your own provider key and a signed data-processing agreement.",
+        "needsKey": "Add a provider key below to turn AI on.",
+        "needsDpa": "Datarango has no signed data-processing agreement on record for you yet. Contact support to sign one.",
+        "dpaOnRecord": "A signed data-processing agreement is on record."
       }
     },
     "invoice": {

@@ -413,6 +413,13 @@ export const ADMIN_NAV: NavGroup[] = [
         permission: "rewards:flags:view",
       },
       {
+        label: "Platform AI Spend",
+        href: "/ai-spend",
+        icon: Sparkles,
+        keywords: ["ai", "embeddings", "openai", "cost", "tokens"],
+        permission: "ai:organizations:view",
+      },
+      {
         label: "Billing Operations",
         href: "/billing",
         icon: Wallet,

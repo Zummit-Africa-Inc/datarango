@@ -3838,6 +3838,13 @@
         "body": "Com chaves de mais de um fornecedor, escolha qual é usado nas chamadas. Automático escolhe uma das suas chaves verificadas.",
         "automatic": "Automático",
         "unverified": "{provider} (sem chave verificada)"
+      },
+      "minors": {
+        "title": "Alunos menores de 18 anos",
+        "body": "Sua organização tem alunos menores de 18 anos, então a IA só funciona com sua própria chave de provedor e um acordo de tratamento de dados assinado.",
+        "needsKey": "Adicione uma chave de provedor abaixo para ativar a IA.",
+        "needsDpa": "A Datarango ainda não tem um acordo de tratamento de dados assinado registrado para você. Fale com o suporte para assinar um.",
+        "dpaOnRecord": "Há um acordo de tratamento de dados assinado registrado."
       }
     },
     "invoice": {

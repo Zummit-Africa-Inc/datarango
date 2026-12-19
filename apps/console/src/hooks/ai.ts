@@ -55,6 +55,9 @@ export interface PutAiCredentialRequest {
 export interface AiSettings {
   meteredOptIn: boolean;
   preferredProvider: AiProvider | null;
+  /** Set by Datarango staff: learners under 18 ⇒ own key + signed DPA only. */
+  hasMinors: boolean;
+  dpaSigned: boolean;
 }
 
 export type AiFundingSource = "byok" | "platform_metered" | "platform_limited" | "platform_free";
