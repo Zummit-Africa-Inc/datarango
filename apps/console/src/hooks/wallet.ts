@@ -56,3 +56,10 @@ export const useConfirmOrgTokenPurchase = () =>
     "/economy/billing/token-purchases/confirm",
     { invalidates: [WALLET], toast: { error: false } },
   );
+
+/** Gives tokens from the org wallet to one member (org.rewards.manage + org.members.view). */
+export const useGiveOrgTokens = () =>
+  useApi.mutation<
+    { userId: string; amount: number; reason: string },
+    { transactionId: string; amount: number; orgBalance: number; replayed: boolean }
+  >("/economy/wallet/org/gifts", { invalidates: [WALLET] });

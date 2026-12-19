@@ -2555,7 +2555,9 @@
       "redemptionCommit": "Desbloqueio liquidado",
       "redemptionRelease": "Reembolsado",
       "adjustment": "Ajuste",
-      "purchase": "Comprado"
+      "purchase": "Comprado",
+      "clawback": "Retirado",
+      "orgGift": "Presente da organização"
     },
     "unlockFailed": "O desbloqueio não foi concluído",
     "unlocked": "Curso desbloqueado",
@@ -4140,6 +4142,19 @@
         "date": "Data",
         "amount": "Valor",
         "status": "Status"
+      },
+      "give": {
+        "action": "Dar tokens",
+        "title": "Dar tokens a um membro",
+        "description": "Da carteira da organização ({balance} disponíveis). O motivo aparece no extrato do membro e no da organização.",
+        "member": "Membro",
+        "memberPlaceholder": "Escolha um membro",
+        "amount": "Tokens",
+        "reason": "Motivo",
+        "reasonPlaceholder": "Por exemplo: melhor da turma de análise do 3.º trimestre",
+        "note": "Tokens dados não contam para os limites de ganhos do membro. Você não pode dar tokens a si mesmo.",
+        "submit": "Dar tokens",
+        "giving": "Enviando…"
       }
     }
   },
