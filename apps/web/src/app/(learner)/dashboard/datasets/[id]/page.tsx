@@ -81,7 +81,7 @@ export default function DatasetDetailPage() {
     >
       <Link
         href="/dashboard/datasets"
-        className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm transition-colors"
+        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-3.5 rtl:rotate-180" />
         {t("all")}
@@ -115,15 +115,15 @@ export default function DatasetDetailPage() {
       </div>
 
       {currentFiles.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <p className="font-heading text-ink">{t("noFiles")}</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
+          <p className="font-display text-foreground">{t("noFiles")}</p>
           <p className="text-muted-foreground mt-1 text-sm">{t("noFilesHint")}</p>
         </div>
       ) : (
-        <div className="border-hairline bg-card overflow-hidden rounded-xs border">
+        <div className="border-border bg-card overflow-hidden rounded-xs border">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-muted/50 text-muted-foreground border-hairline border-b text-start">
+              <tr className="bg-muted/50 text-muted-foreground border-border border-b text-start">
                 <th className="px-4 py-2.5 font-medium">{t("columns.file")}</th>
                 <th className="px-4 py-2.5 font-medium">{t("columns.size")}</th>
                 <th className="px-4 py-2.5 font-medium">{t("columns.type")}</th>
@@ -132,8 +132,8 @@ export default function DatasetDetailPage() {
             </thead>
             <tbody>
               {currentFiles.map((file) => (
-                <tr key={file.id} className="border-hairline border-b last:border-b-0">
-                  <td className="text-ink px-4 py-3 font-medium">{file.path}</td>
+                <tr key={file.id} className="border-border border-b last:border-b-0">
+                  <td className="text-foreground px-4 py-3 font-medium">{file.path}</td>
                   <td className="text-muted-foreground px-4 py-3">
                     {file.url ? "—" : formatBytes(format, file.sizeBytes)}
                   </td>
@@ -164,11 +164,11 @@ export default function DatasetDetailPage() {
 
       {(listing?.versions.length ?? 0) > 1 && (
         <div className="space-y-2">
-          <h2 className="font-heading text-ink text-lg">{t("history")}</h2>
+          <h2 className="font-display text-foreground text-lg">{t("history")}</h2>
           <ul className="divide-border divide-y">
             {listing!.versions.map((version) => (
               <li key={version.id} className="flex items-center justify-between py-2 text-sm">
-                <span className="text-ink">
+                <span className="text-foreground">
                   {t("version", { number: version.number })}
                   {version.notes && (
                     <span className="text-muted-foreground"> — {version.notes}</span>

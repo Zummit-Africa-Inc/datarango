@@ -25,7 +25,7 @@ export default function ReceiptPage() {
   const back = (
     <Link
       href={BACK}
-      className="text-muted-foreground hover:text-ink inline-flex items-center gap-1.5 text-sm print:hidden"
+      className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm print:hidden"
     >
       <ArrowLeft className="size-4 rtl:rotate-180" />
       {t("back")}
@@ -71,7 +71,7 @@ export default function ReceiptPage() {
             <p className="caption-upper text-muted-foreground">{t("billedTo")}</p>
             {b ? (
               <>
-                <p className="text-ink font-medium">{b.fullName}</p>
+                <p className="text-foreground font-medium">{b.fullName}</p>
                 {b.company && <p>{b.company}</p>}
                 {b.addressLine && <p>{b.addressLine}</p>}
                 {(b.city || b.postalCode) && (
@@ -89,14 +89,14 @@ export default function ReceiptPage() {
           </div>
           <div className="space-y-1 text-end text-sm">
             <p className="caption-upper text-muted-foreground">{t("from")}</p>
-            <p className="text-ink font-medium">Datarango</p>
+            <p className="text-foreground font-medium">Datarango</p>
             <PurchaseStatus status={purchase.status} />
           </div>
         </div>
 
         <div className="border-border border-t pt-4 text-sm">
           <div className="flex items-start justify-between gap-4">
-            <span className="text-ink">{tree?.course.title ?? t("course")}</span>
+            <span className="text-foreground">{tree?.course.title ?? t("course")}</span>
             <span className="tabular-nums">{total}</span>
           </div>
           <div className="border-border mt-4 flex items-center justify-between border-t pt-4 font-semibold">

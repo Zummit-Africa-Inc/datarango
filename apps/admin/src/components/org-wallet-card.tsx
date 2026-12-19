@@ -23,11 +23,11 @@ export const OrgWalletCard = ({ orgId }: { orgId: string }) => {
     Number.isInteger(value) && value > 0 && value <= 10_000_000 && memo.trim().length > 0;
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-5">
-      <h2 className="text-ink mb-2 flex items-center gap-2 text-sm font-medium">
+    <section className="border-border bg-card rounded-xs border p-5">
+      <h2 className="text-foreground mb-2 flex items-center gap-2 text-sm font-medium">
         <Coins className="size-4" /> Token wallet
       </h2>
-      <p className="text-ink font-display text-2xl font-semibold tabular-nums">
+      <p className="text-foreground font-display text-2xl font-semibold tabular-nums">
         {data ? data.balance.toLocaleString("en-US") : "—"}
         <span className="text-muted-foreground ms-1.5 text-sm font-normal">tokens</span>
       </p>

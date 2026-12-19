@@ -122,7 +122,7 @@ const Flags = () => {
             header: "Why",
             cell: ({ row: { original: f } }) => (
               <div className="min-w-56">
-                <span className="text-ink block text-sm">{FLAG_KIND_LABEL[f.kind]}</span>
+                <span className="text-foreground block text-sm">{FLAG_KIND_LABEL[f.kind]}</span>
                 <span className="text-muted-foreground block text-xs">{f.detail}</span>
               </div>
             ),
@@ -190,9 +190,9 @@ const Flags = () => {
       {isLoading ? (
         <Skeleton skeleton="table" />
       ) : items.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
           <ShieldAlert className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">No flagged wallets</p>
+          <p className="font-display text-foreground mt-3 text-lg">No flagged wallets</p>
           <p className="text-muted-foreground mt-1 text-sm">
             {status === "open" ? "Nothing needs a look right now." : "Nothing matches this filter."}
           </p>
@@ -267,7 +267,7 @@ const ReviewDialog = ({
               />
             </div>
 
-            <div className="border-hairline max-h-64 overflow-y-auto rounded-xs border">
+            <div className="border-border max-h-64 overflow-y-auto rounded-xs border">
               <table className="w-full text-xs">
                 <thead className="bg-muted/40 text-muted-foreground sticky top-0 text-left">
                   <tr>
@@ -278,11 +278,11 @@ const ReviewDialog = ({
                 </thead>
                 <tbody>
                   {wallet.entries.map((e) => (
-                    <tr key={e.id} className="border-hairline border-t">
+                    <tr key={e.id} className="border-border border-t">
                       <td className="text-muted-foreground px-3 py-1.5 whitespace-nowrap">
                         {new Date(e.createdAt).toLocaleString()}
                       </td>
-                      <td className="text-ink px-3 py-1.5">{e.memo || e.kind}</td>
+                      <td className="text-foreground px-3 py-1.5">{e.memo || e.kind}</td>
                       <td className="mono-data px-3 py-1.5 text-right">
                         {e.amount > 0 ? `+${e.amount}` : e.amount}
                       </td>
@@ -294,7 +294,7 @@ const ReviewDialog = ({
 
             {wallet.clawbacks.length > 0 && (
               <div className="space-y-1">
-                <p className="text-ink text-xs font-medium">Earlier clawbacks</p>
+                <p className="text-foreground text-xs font-medium">Earlier clawbacks</p>
                 {wallet.clawbacks.map((c) => (
                   <p key={c.id} className="text-muted-foreground text-xs">
                     {formatDate(c.createdAt)}: took {c.taken} of {c.requested}
@@ -412,9 +412,9 @@ const ReviewDialog = ({
 };
 
 const Stat = ({ label, value }: { label: string; value: string }) => (
-  <div className="border-hairline rounded-xs border px-3 py-2">
+  <div className="border-border rounded-xs border px-3 py-2">
     <p className="text-muted-foreground text-xs">{label}</p>
-    <p className="mono-data text-ink text-base">{value}</p>
+    <p className="mono-data text-foreground text-base">{value}</p>
   </div>
 );
 

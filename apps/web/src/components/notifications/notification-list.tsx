@@ -117,7 +117,7 @@ export function NotificationList() {
             hint={tab === "unread" ? t("page.empty.unreadHint") : t("page.empty.hint")}
           />
         ) : (
-          <ul className="border-hairline bg-card divide-hairline divide-y rounded-xs border">
+          <ul className="border-border bg-card divide-border divide-y rounded-xs border">
             {shown.map((entry) => (
               <NotificationRow
                 key={entry.id}
@@ -175,7 +175,9 @@ function NotificationRow({
 
   const text = (
     <>
-      <p className={unread ? "text-ink text-sm font-medium" : "text-ink text-sm"}>{copy.title}</p>
+      <p className={unread ? "text-foreground text-sm font-medium" : "text-foreground text-sm"}>
+        {copy.title}
+      </p>
       {copy.body && <p className="text-muted-foreground mt-0.5 text-sm">{copy.body}</p>}
       <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-xs">
         <time
@@ -202,7 +204,7 @@ function NotificationRow({
       <span
         className={
           unread
-            ? "bg-primary-500 mt-1.5 size-2 shrink-0 rounded-full"
+            ? "bg-primary mt-1.5 size-2 shrink-0 rounded-full"
             : "mt-1.5 size-2 shrink-0 rounded-full bg-transparent"
         }
         aria-label={unread ? t("unread") : t("read")}

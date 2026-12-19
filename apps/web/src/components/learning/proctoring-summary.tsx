@@ -31,10 +31,10 @@ const Panel = ({ summary, attemptId }: { summary: ProctoringSummary; attemptId: 
   const noted = summary.rules.reduce((sum, r) => sum + r.count, 0);
 
   return (
-    <div className="border-hairline bg-card space-y-3 rounded-xs border p-5">
+    <div className="border-border bg-card space-y-3 rounded-xs border p-5">
       <div className="flex items-center gap-2">
         <ShieldCheck className="text-muted-foreground size-4" />
-        <p className="font-heading text-ink text-sm">{t("title")}</p>
+        <p className="font-display text-foreground text-sm">{t("title")}</p>
         <span className="text-muted-foreground ml-auto text-xs">
           {summary.reviewState === "decided" && summary.outcome
             ? t(`outcome.${summary.outcome}`)

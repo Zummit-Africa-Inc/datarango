@@ -97,7 +97,7 @@ export default async function VerifyCertificatePage({
       <div className={certificate ? "mx-auto max-w-4xl" : "mx-auto max-w-xl"}>
         {certificate ? (
           <div className="space-y-6">
-            <p className="flex items-center justify-center gap-2 text-sm font-semibold tracking-widest text-emerald-700 uppercase">
+            <p className="text-success flex items-center justify-center gap-2 text-sm font-semibold tracking-widest uppercase">
               <BadgeCheck className="size-5" strokeWidth={1.5} />
               {t("verified")}
             </p>

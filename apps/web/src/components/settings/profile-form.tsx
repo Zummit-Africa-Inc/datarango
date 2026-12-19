@@ -70,9 +70,9 @@ export const ProfileForm = () => {
   };
 
   return (
-    <form onSubmit={submit} className="border-hairline bg-card space-y-5 rounded-xs border p-6">
+    <form onSubmit={submit} className="border-border bg-card space-y-5 rounded-xs border p-6">
       <div className="space-y-1">
-        <h2 className="font-heading text-ink text-lg">{t("profile.title")}</h2>
+        <h2 className="font-display text-foreground text-lg">{t("profile.title")}</h2>
         <p className="text-muted-foreground text-sm">{t("profile.body")}</p>
       </div>
 

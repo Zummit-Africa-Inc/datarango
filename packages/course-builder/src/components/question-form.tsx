@@ -408,7 +408,7 @@ const NotebookFields = ({
           {t("starter")}
           <span className="text-muted-foreground ml-2 font-normal">{t("starterHint")}</span>
         </Label>
-        <div className="border-hairline bg-muted/40 overflow-hidden rounded-xs border">
+        <div className="border-border bg-muted/40 overflow-hidden rounded-xs border">
           <CodeEditor
             value={draft.starterCode}
             language="python"
@@ -424,7 +424,7 @@ const NotebookFields = ({
           {t("tests")}
           <span className="text-muted-foreground ml-2 font-normal">{t("testsHint")}</span>
         </Label>
-        <div className="border-hairline bg-muted/40 overflow-hidden rounded-xs border">
+        <div className="border-border bg-muted/40 overflow-hidden rounded-xs border">
           <CodeEditor
             value={draft.correct[0] ?? ""}
             language="python"

@@ -57,7 +57,7 @@ export default function PrizePayoutsPage() {
             id: "competition",
             header: "Competition",
             cell: ({ row: { original: r } }) => (
-              <span className="text-ink">{r.payout.competitionTitle}</span>
+              <span className="text-foreground">{r.payout.competitionTitle}</span>
             ),
           },
           {
@@ -75,7 +75,7 @@ export default function PrizePayoutsPage() {
             }) => {
               const name = p.winnerName || p.userId.slice(0, 8);
               return canSeeUsers ? (
-                <Link href={`/users/${p.userId}`} className="text-ink hover:underline">
+                <Link href={`/users/${p.userId}`} className="text-foreground hover:underline">
                   {name}
                 </Link>
               ) : (
@@ -105,7 +105,7 @@ export default function PrizePayoutsPage() {
               },
             }) =>
               account ? (
-                <span className="text-ink text-sm">
+                <span className="text-foreground text-sm">
                   {account.bankName} · {account.bankCountry}
                 </span>
               ) : (
@@ -138,7 +138,7 @@ export default function PrizePayoutsPage() {
                     Record payment
                   </Button>
                 ) : (
-                  <span className="font-code text-sm">{r.payout.reference}</span>
+                  <span className="font-mono text-sm">{r.payout.reference}</span>
                 )}
               </div>
             ),
@@ -151,8 +151,8 @@ export default function PrizePayoutsPage() {
   if (!canPay) {
     return (
       <PageLayout title="Prize Payouts" subtitle="Prize money owed to competition winners.">
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <p className="font-heading text-ink text-lg">You can&apos;t see prize payouts</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
+          <p className="font-display text-foreground text-lg">You can&apos;t see prize payouts</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
             This needs the arena:prizes:payout permission. Ask a Super admin for a role that
             includes it.
@@ -188,9 +188,9 @@ export default function PrizePayoutsPage() {
       {isLoading ? (
         <Skeleton skeleton="table" rows={4} columns={6} />
       ) : items.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
           <Banknote className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">
+          <p className="font-display text-foreground mt-3 text-lg">
             {status === "owed" ? "Nothing owed" : "No payments recorded"}
           </p>
         </div>
@@ -213,7 +213,7 @@ export default function PrizePayoutsPage() {
 const AccountDetails = ({ account }: { account: PayoutAccount | null }) => {
   if (!account) {
     return (
-      <p className="border-hairline bg-muted/40 rounded-xs border px-3 py-2 text-sm">
+      <p className="border-border bg-muted/40 rounded-xs border px-3 py-2 text-sm">
         The winner hasn&apos;t added bank details yet. They add them in Settings › Billing on the
         web app.
       </p>
@@ -231,13 +231,13 @@ const AccountDetails = ({ account }: { account: PayoutAccount | null }) => {
     ["Account currency", account.currency],
   ];
   return (
-    <dl className="border-hairline grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-xs border p-3 text-sm">
+    <dl className="border-border grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-xs border p-3 text-sm">
       {rows
         .filter(([, v]) => v)
         .map(([k, v]) => (
           <div key={k} className="contents">
             <dt className="text-muted-foreground">{k}</dt>
-            <dd className="text-ink font-code break-all select-all">{v}</dd>
+            <dd className="text-foreground font-mono break-all select-all">{v}</dd>
           </div>
         ))}
     </dl>

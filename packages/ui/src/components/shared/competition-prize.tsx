@@ -249,7 +249,7 @@ export const PrizeSummary = ({
   }
   return (
     <div className={cn("space-y-1", className)}>
-      <p className="text-ink font-medium">
+      <p className="text-foreground font-medium">
         {t(prize.kind === "cash" ? "cashTotal" : "tokenTotal", {
           total: amount(prize.total, prize),
         })}
@@ -391,8 +391,8 @@ export const PrizeFields = ({
             )}
           </div>
 
-          <div className="border-hairline rounded-xs border">
-            <div className="text-muted-foreground border-hairline flex items-center justify-between border-b px-3 py-2 text-xs">
+          <div className="border-border rounded-xs border">
+            <div className="text-muted-foreground border-border flex items-center justify-between border-b px-3 py-2 text-xs">
               <span>
                 {value.allocation === "split"
                   ? value.percents
@@ -407,7 +407,7 @@ export const PrizeFields = ({
                 </Button>
               )}
             </div>
-            <ol className="divide-hairline divide-y">
+            <ol className="divide-border divide-y">
               {Array.from({ length: value.places }, (_, i) => (
                 <li key={i} className="flex items-center gap-3 px-3 py-1.5 text-sm">
                   <span className="text-muted-foreground w-12 shrink-0">
@@ -445,19 +445,19 @@ export const PrizeFields = ({
                       }}
                     />
                   )}
-                  <span className="text-ink ms-auto tabular-nums">
+                  <span className="text-foreground ms-auto tabular-nums">
                     {amount(preview[i] ?? 0, asPrize)}
                   </span>
                 </li>
               ))}
             </ol>
-            <div className="border-hairline flex justify-between border-t px-3 py-2 text-sm">
+            <div className="border-border flex justify-between border-t px-3 py-2 text-sm">
               <span className="text-muted-foreground">
                 {value.allocation === "split"
                   ? t("splitSum", { sum: percents.reduce((a, b) => a + b, 0) })
                   : t("total")}
               </span>
-              <span className="text-ink font-medium tabular-nums">
+              <span className="text-foreground font-medium tabular-nums">
                 {amount(
                   preview.reduce((a, b) => a + b, 0),
                   asPrize,

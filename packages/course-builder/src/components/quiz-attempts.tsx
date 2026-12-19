@@ -49,7 +49,7 @@ export const QuizAttempts = ({ quizId }: { quizId: string }) => {
             id: "learner",
             header: t("columns.learner"),
             cell: ({ row }) => (
-              <span className="text-ink font-mono text-xs">
+              <span className="text-foreground font-mono text-xs">
                 {t("learner", { id: row.original.userId.slice(0, 8) })}
               </span>
             ),
@@ -129,7 +129,7 @@ export const QuizAttempts = ({ quizId }: { quizId: string }) => {
   const flagged = attempts.filter((a) => (a.proctoring?.violations.length ?? 0) > 0).length;
   return (
     <section>
-      <h2 className="font-heading text-ink mb-2 text-sm font-medium">
+      <h2 className="font-display text-foreground mb-2 text-sm font-medium">
         {t("title")}{" "}
         <span className="text-muted-foreground font-normal">
           {attempts.length}
@@ -156,7 +156,7 @@ export const QuizAttempts = ({ quizId }: { quizId: string }) => {
           <ol className="text-muted-foreground max-h-80 space-y-1 overflow-y-auto text-sm">
             {(report?.proctoring?.violations ?? []).map((v, i) => (
               <li key={i} className="break-words">
-                <span className="text-ink font-mono">{clock(v.atSecond)}</span>{" "}
+                <span className="text-foreground font-mono">{clock(v.atSecond)}</span>{" "}
                 {VIOLATION_CODES.includes(v.code) ? t(`violations.${v.code}`) : v.code}
                 {v.detail && <span> · {v.detail}</span>}
               </li>

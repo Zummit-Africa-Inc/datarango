@@ -224,7 +224,7 @@ export default function CompetitionDetailPage() {
           )}
           {competition.orgId && !competition.isPublic ? tl("private") : tl("public")}
         </Badge>
-        <span className="text-muted-foreground font-code text-xs">{competition.slug}</span>
+        <span className="text-muted-foreground font-mono text-xs">{competition.slug}</span>
       </div>
 
       {competition.prize?.kind === "cash" &&
@@ -373,7 +373,7 @@ const EntriesSection = ({
             header: t("participant"),
             accessorFn: (e) => e.displayName || e.userId.slice(0, 8),
             cell: ({ row }) => (
-              <span className="text-ink font-medium">
+              <span className="text-foreground font-medium">
                 {row.original.displayName || row.original.userId.slice(0, 8)}
               </span>
             ),
@@ -418,7 +418,7 @@ const EntriesSection = ({
             header: t("bestScore"),
             accessorFn: (e) => (e.bestScore == null ? null : Number(e.bestScore)),
             cell: ({ row }) => (
-              <span className="font-code tabular-nums">{row.original.bestScore ?? "—"}</span>
+              <span className="font-mono tabular-nums">{row.original.bestScore ?? "—"}</span>
             ),
           },
           {

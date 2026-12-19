@@ -187,7 +187,7 @@ const Attachments = ({
                   ) : (
                     <UserRound className="text-muted-foreground size-4 shrink-0" />
                   )}
-                  <span className="text-ink text-sm">
+                  <span className="text-foreground text-sm">
                     {labelOf(row.original.targetType, row.original.target)}
                   </span>
                 </div>

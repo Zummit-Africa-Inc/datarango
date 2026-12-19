@@ -83,8 +83,8 @@ export const InviteMemberDialog = ({ orgId, roles }: { orgId: string; roles: str
             </DialogHeader>
             {sent.acceptUrl && (
               <div className="space-y-2">
-                <div className="border-hairline bg-muted/40 flex items-center gap-2 rounded-xs border p-2">
-                  <span className="mono-data text-ink min-w-0 flex-1 truncate text-xs">
+                <div className="border-border bg-muted/40 flex items-center gap-2 rounded-xs border p-2">
+                  <span className="mono-data text-foreground min-w-0 flex-1 truncate text-xs">
                     {sent.acceptUrl}
                   </span>
                   <CopyButton value={sent.acceptUrl} label={t("copyLink")} />

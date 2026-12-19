@@ -67,7 +67,7 @@ export const QuestionCard = ({
 
   if (editing) {
     return (
-      <div className="border-hairline bg-card mb-2 rounded-xs border p-3">
+      <div className="border-border bg-card mb-2 rounded-xs border p-3">
         <QuestionForm
           draft={draft}
           onChange={setDraft}
@@ -81,11 +81,11 @@ export const QuestionCard = ({
   }
 
   return (
-    <div className="border-hairline bg-card group mb-2 rounded-xs border">
+    <div className="border-border bg-card group mb-2 rounded-xs border">
       <div className="flex items-center gap-2 px-3 py-2.5">
         <button
           type="button"
-          className="text-muted-foreground hover:text-ink cursor-grab rounded-xs p-1 active:cursor-grabbing"
+          className="text-muted-foreground hover:text-foreground cursor-grab rounded-xs p-1 active:cursor-grabbing"
           aria-label={t("reorder", { number: index + 1 })}
           {...handle}
         >
@@ -96,7 +96,7 @@ export const QuestionCard = ({
           {String(index + 1).padStart(2, "0")}
         </span>
 
-        <p className="text-ink min-w-0 flex-1 truncate text-sm font-medium">
+        <p className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
           {question.prompt || <span className="text-muted-foreground italic">{t("noPrompt")}</span>}
         </p>
 
@@ -125,7 +125,7 @@ export const QuestionCard = ({
         )}
       </div>
 
-      <div className="border-hairline border-t px-3 py-2 pl-12">
+      <div className="border-border border-t px-3 py-2 pl-12">
         {question.requiresManualGrading ? (
           <p className="text-muted-foreground text-xs">{t("noKey")}</p>
         ) : isChoiceKind(question.kind) ? (
@@ -137,7 +137,7 @@ export const QuestionCard = ({
                   key={option.id}
                   className={
                     correct
-                      ? "text-ink flex items-center gap-1.5 text-xs font-medium"
+                      ? "text-foreground flex items-center gap-1.5 text-xs font-medium"
                       : "text-muted-foreground flex items-center gap-1.5 text-xs"
                   }
                 >
@@ -151,7 +151,7 @@ export const QuestionCard = ({
           <p className="text-muted-foreground text-xs">
             {t.rich("matches", {
               pattern: question.correct[0] ?? "",
-              code: (chunks) => <code className="text-ink font-mono">{chunks}</code>,
+              code: (chunks) => <code className="text-foreground font-mono">{chunks}</code>,
             })}
           </p>
         )}

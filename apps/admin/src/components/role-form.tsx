@@ -69,7 +69,7 @@ export const RoleForm = ({ role }: { role: StaffRole | null }) => {
         save();
       }}
     >
-      <section className="border-hairline bg-card grid gap-4 rounded-xs border p-5 md:grid-cols-3">
+      <section className="border-border bg-card grid gap-4 rounded-xs border p-5 md:grid-cols-3">
         <div className="space-y-2">
           <Label htmlFor="role-name">Name</Label>
           <Input id="role-name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -84,9 +84,9 @@ export const RoleForm = ({ role }: { role: StaffRole | null }) => {
         </div>
       </section>
 
-      <section className="border-hairline bg-card space-y-5 rounded-xs border p-5">
+      <section className="border-border bg-card space-y-5 rounded-xs border p-5">
         <div>
-          <h2 className="text-ink text-sm font-medium">Permissions</h2>
+          <h2 className="text-foreground text-sm font-medium">Permissions</h2>
           <p className="text-muted-foreground text-sm">
             You can only include permissions you hold. Permissions that mustn&apos;t be held
             together are greyed out once you pick the other one.

@@ -79,10 +79,12 @@ export const RewardConfig = ({
   }
 
   return (
-    <form className="border-hairline bg-card rounded-xs border p-3" onSubmit={save}>
+    <form className="border-border bg-card rounded-xs border p-3" onSubmit={save}>
       <div className="mb-2 flex items-center gap-2">
         <Coins className="text-muted-foreground size-4" strokeWidth={1.5} />
-        <h2 className="font-heading text-ink text-sm font-medium">{label ?? t("default")}</h2>
+        <h2 className="font-display text-foreground text-sm font-medium">
+          {label ?? t("default")}
+        </h2>
         {rule && (
           <span className="text-muted-foreground text-xs">
             {t("current", { count: rule.amount })}

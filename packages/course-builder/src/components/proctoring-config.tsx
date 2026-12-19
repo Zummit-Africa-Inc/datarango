@@ -67,7 +67,7 @@ export const ProctoringConfig = ({
 
   return (
     <form
-      className="border-hairline bg-card space-y-3 rounded-xs border p-3"
+      className="border-border bg-card space-y-3 rounded-xs border p-3"
       onSubmit={(e) => {
         e.preventDefault();
         if (valid) save.mutate({ policy: draft });
@@ -75,7 +75,7 @@ export const ProctoringConfig = ({
     >
       <div className="flex flex-wrap items-center gap-2">
         <ShieldCheck className="text-muted-foreground size-4" strokeWidth={1.5} />
-        <h2 className="font-heading text-ink text-sm font-medium">{t("title")}</h2>
+        <h2 className="font-display text-foreground text-sm font-medium">{t("title")}</h2>
         <Switch
           aria-label={t("toggle")}
           checked={draft.enabled}
@@ -107,7 +107,7 @@ export const ProctoringConfig = ({
                   onCheckedChange={(on) => setDraft({ ...draft, [c.key]: on === true })}
                 />
                 <span>
-                  <span className="text-ink">{t(`checks.${c.key}.label`)}</span>
+                  <span className="text-foreground">{t(`checks.${c.key}.label`)}</span>
                   <span className="text-muted-foreground block text-xs">
                     {t(`checks.${c.key}.hint`)}
                   </span>

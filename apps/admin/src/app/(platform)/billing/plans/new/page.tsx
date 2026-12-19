@@ -45,7 +45,7 @@ export default function NewPlanPage() {
     <PageLayout title="New plan" subtitle="Add a plan to the price book.">
       <Link
         href="/billing/plans"
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> Plans and pricing
       </Link>

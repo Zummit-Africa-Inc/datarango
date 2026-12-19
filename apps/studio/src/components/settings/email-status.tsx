@@ -23,14 +23,14 @@ export const EmailStatus = () => {
   };
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-6">
+    <section className="border-border bg-card rounded-xs border p-6">
       <div className="flex items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="font-heading text-ink text-lg">Email address</h2>
+          <h2 className="font-display text-foreground text-lg">Email address</h2>
           <p className="text-muted-foreground text-sm">{user.email}</p>
         </div>
         {user.emailVerified ? (
-          <span className="text-sm text-emerald-600">Verified</span>
+          <span className="text-success text-sm">Verified</span>
         ) : sent ? (
           <span className="text-muted-foreground text-sm">Verification sent</span>
         ) : (

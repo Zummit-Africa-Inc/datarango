@@ -40,7 +40,7 @@ export default function PlanPage() {
     <PageLayout title={plan?.name ?? "Plan"} subtitle={plan ? plan.code : undefined}>
       <Link
         href="/billing/plans"
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> Plans and pricing
       </Link>
@@ -55,7 +55,7 @@ export default function PlanPage() {
         <Notice title="Plan not found" body="No plan has that code." />
       ) : (
         <div className="space-y-6">
-          <section className="border-hairline bg-card rounded-xs border p-5">
+          <section className="border-border bg-card rounded-xs border p-5">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               {plan.effectiveTo ? (
                 <Badge tone="neutral">Replaced</Badge>

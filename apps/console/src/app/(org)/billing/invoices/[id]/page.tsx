@@ -56,7 +56,7 @@ export default function InvoicePage() {
       <Shell title={t("title")}>
         <Message title={t("cantSee")}>
           {t.rich("needs", {
-            code: () => <code className="font-code text-xs">org.billing.view</code>,
+            code: () => <code className="font-mono text-xs">org.billing.view</code>,
           })}
         </Message>
       </Shell>
@@ -77,7 +77,7 @@ export default function InvoicePage() {
         <Message title={t("notFound")}>
           {t.rich("notFoundBody", {
             link: (chunks) => (
-              <Link href={BACK} className="text-ink underline underline-offset-2">
+              <Link href={BACK} className="text-foreground underline underline-offset-2">
                 {chunks}
               </Link>
             ),
@@ -116,19 +116,19 @@ export default function InvoicePage() {
     >
       <Link
         href={BACK}
-        className="text-muted-foreground hover:text-ink inline-flex items-center gap-1.5 text-sm print:hidden"
+        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm print:hidden"
       >
         <ArrowLeft className="size-4 rtl:rotate-180" />
         {t("all")}
       </Link>
       {due && <DueNotice invoice={invoice} canManage={canManage} />}
 
-      <section className="border-hairline bg-card grid gap-px overflow-hidden rounded-xs border sm:grid-cols-2 lg:grid-cols-4">
+      <section className="border-border bg-card grid gap-px overflow-hidden rounded-xs border sm:grid-cols-2 lg:grid-cols-4">
         <Fact label={t("status")}>
           <InvoiceBadge status={invoice.status} />
         </Fact>
         <Fact label={t("amount")}>
-          <span className="mono-data text-ink text-lg font-medium">
+          <span className="mono-data text-foreground text-lg font-medium">
             {formatMoney(invoice.totalMinor, invoice.currency)}
           </span>
         </Fact>
@@ -138,7 +138,7 @@ export default function InvoicePage() {
         </Fact>
       </section>
 
-      <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
+      <section className="border-border bg-card overflow-x-auto rounded-xs border">
         {lines.length === 0 ? (
           <div className="px-6 py-10 text-center">
             <Receipt className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
@@ -158,7 +158,7 @@ export default function InvoicePage() {
             <TableBody>
               {lines.map((line, i) => (
                 <TableRow key={i}>
-                  <TableCell className="text-ink">{line.description}</TableCell>
+                  <TableCell className="text-foreground">{line.description}</TableCell>
                   <TableCell className="text-muted-foreground whitespace-nowrap">
                     {KINDS.includes(line.kind) ? t(`kind.${line.kind}`) : line.kind}
                   </TableCell>
@@ -166,7 +166,7 @@ export default function InvoicePage() {
                   <TableCell className="mono-data text-end whitespace-nowrap">
                     {formatMoney(line.unitAmountMinor, invoice.currency)}
                   </TableCell>
-                  <TableCell className="mono-data text-ink text-end whitespace-nowrap">
+                  <TableCell className="mono-data text-foreground text-end whitespace-nowrap">
                     {formatMoney(line.amountMinor, invoice.currency)}
                   </TableCell>
                 </TableRow>
@@ -177,7 +177,7 @@ export default function InvoicePage() {
                 <TableCell colSpan={4} className="text-end font-medium">
                   {t("total")}
                 </TableCell>
-                <TableCell className="mono-data text-ink text-end font-medium whitespace-nowrap">
+                <TableCell className="mono-data text-foreground text-end font-medium whitespace-nowrap">
                   {formatMoney(invoice.totalMinor, invoice.currency)}
                 </TableCell>
               </TableRow>
@@ -195,7 +195,7 @@ const Shell = ({ title, children }: { title: string; children: React.ReactNode }
     <PageLayout title={title}>
       <Link
         href={BACK}
-        className="text-muted-foreground hover:text-ink inline-flex items-center gap-1.5 text-sm"
+        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm"
       >
         <ArrowLeft className="size-4 rtl:rotate-180" />
         {t("all")}
@@ -206,8 +206,8 @@ const Shell = ({ title, children }: { title: string; children: React.ReactNode }
 };
 
 const Message = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-    <p className="text-ink font-medium">{title}</p>
+  <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+    <p className="text-foreground font-medium">{title}</p>
     <p className="text-muted-foreground mt-1">{children}</p>
   </div>
 );
@@ -223,8 +223,8 @@ const DueNotice = ({ invoice, canManage }: { invoice: Invoice; canManage: boolea
   const t = useTranslations("console.invoice");
   const formatDate = useFormatDate();
   return (
-    <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm print:hidden">
-      <p className="text-ink font-medium">
+    <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm print:hidden">
+      <p className="text-foreground font-medium">
         {invoice.status === "uncollectible"
           ? t("uncollectible")
           : t("dueOn", { date: formatDate(invoice.dueOn) })}

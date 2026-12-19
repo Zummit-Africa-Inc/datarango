@@ -266,13 +266,13 @@ export const ProctorGate = ({
   ).filter(([, on]) => on);
 
   return (
-    <div className="border-hairline bg-card space-y-4 rounded-xs border p-5">
+    <div className="border-border bg-card space-y-4 rounded-xs border p-5">
       <div className="flex items-center gap-2">
         <ShieldCheck className="text-muted-foreground size-5" strokeWidth={1.5} />
-        <h2 className="font-heading text-ink text-lg">{t("title", { title })}</h2>
+        <h2 className="font-display text-foreground text-lg">{t("title", { title })}</h2>
       </div>
       <p className="text-muted-foreground text-sm">{t("intro")}</p>
-      <ul className="text-ink list-disc space-y-1 ps-5 text-sm">
+      <ul className="text-foreground list-disc space-y-1 ps-5 text-sm">
         {checks.map(([key]) => (
           <li key={key}>{t(`checks.${key}`)}</li>
         ))}
@@ -280,7 +280,7 @@ export const ProctorGate = ({
       <p className="text-muted-foreground text-xs">{t("privacy")}</p>
 
       {unsupported ? (
-        <p className="border-hairline bg-muted/40 rounded-xs border px-3 py-2 text-sm">
+        <p className="border-border bg-muted/40 rounded-xs border px-3 py-2 text-sm">
           {t("unsupported")}
         </p>
       ) : (
@@ -320,10 +320,10 @@ export const ProctorGate = ({
 export const ProctorBar = ({ policy, proctor }: { policy: ProctoringPolicy; proctor: Proctor }) => {
   const t = useTranslations("quiz.proctor");
   return (
-    <div className="border-hairline bg-card sticky top-2 z-10 flex flex-wrap items-center gap-3 rounded-xs border px-3 py-2 text-sm">
+    <div className="border-border bg-card sticky top-2 z-10 flex flex-wrap items-center gap-3 rounded-xs border px-3 py-2 text-sm">
       <SelfView stream={proctor.stream} className="h-12 w-16" />
       <ShieldCheck className="text-muted-foreground size-4" strokeWidth={1.5} />
-      <span className="text-ink">{t("active")}</span>
+      <span className="text-foreground">{t("active")}</span>
       <span className="text-muted-foreground text-xs">
         {t("reports", { count: proctor.violations.length })}
       </span>

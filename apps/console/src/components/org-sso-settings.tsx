@@ -56,10 +56,10 @@ export const DomainsSection = ({ orgId, domains }: { orgId: string; domains: Org
   };
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-5">
+    <section className="border-border bg-card rounded-xs border p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="text-ink text-sm font-medium">{t("title")}</h2>
+          <h2 className="text-foreground text-sm font-medium">{t("title")}</h2>
           <p className="text-muted-foreground mt-1 max-w-prose text-sm">{t("body")}</p>
         </div>
       </div>
@@ -114,10 +114,12 @@ const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
   };
 
   return (
-    <li className="border-hairline rounded-xs border p-3">
+    <li className="border-border rounded-xs border p-3">
       <div className="flex flex-wrap items-center gap-3">
         <Globe className="text-muted-foreground size-4 shrink-0" />
-        <span className="mono-data text-ink min-w-0 flex-1 truncate text-sm">{domain.domain}</span>
+        <span className="mono-data text-foreground min-w-0 flex-1 truncate text-sm">
+          {domain.domain}
+        </span>
         {domain.verified ? (
           <Badge variant="success">
             <CheckCircle2 className="size-3" />
@@ -154,7 +156,9 @@ const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
         <p className="text-muted-foreground">{t("publish")}</p>
         <div className="flex items-center gap-2">
           <span className="text-muted-foreground w-12 shrink-0">{t("host")}</span>
-          <span className="mono-data text-ink min-w-0 flex-1 truncate">{domain.txtHost}</span>
+          <span className="mono-data text-foreground min-w-0 flex-1 truncate">
+            {domain.txtHost}
+          </span>
           <Button
             size="sm"
             variant="ghost"
@@ -166,7 +170,9 @@ const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
         </div>
         <div className="flex items-center gap-2">
           <span className="text-muted-foreground w-12 shrink-0">{t("value")}</span>
-          <span className="mono-data text-ink min-w-0 flex-1 truncate">{domain.txtRecord}</span>
+          <span className="mono-data text-foreground min-w-0 flex-1 truncate">
+            {domain.txtRecord}
+          </span>
           <Button
             size="sm"
             variant="ghost"
@@ -179,7 +185,7 @@ const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
       </div>
 
       {verify.error && (
-        <p className="text-error mt-2 text-xs">
+        <p className="text-danger mt-2 text-xs">
           {t("notVisible", { error: verify.error.message })}
         </p>
       )}
@@ -249,10 +255,10 @@ export const SsoSection = ({
   };
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-5">
+    <section className="border-border bg-card rounded-xs border p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="text-ink text-sm font-medium">{t("title")}</h2>
+          <h2 className="text-foreground text-sm font-medium">{t("title")}</h2>
           <p className="text-muted-foreground mt-1 max-w-prose text-sm">{t("body")}</p>
         </div>
         {sso && (
@@ -271,7 +277,7 @@ export const SsoSection = ({
       </div>
 
       {!hasVerifiedDomain && (
-        <div className="border-hairline bg-muted/40 mt-4 flex gap-3 rounded-xs border p-3">
+        <div className="border-border bg-muted/40 mt-4 flex gap-3 rounded-xs border p-3">
           <AlertTriangle className="text-muted-foreground mt-0.5 size-4 shrink-0" />
           <p className="text-muted-foreground text-sm">{t("noDomain")}</p>
         </div>
@@ -315,7 +321,7 @@ export const SsoSection = ({
           <Label htmlFor="defaultRole">{t("defaultRole")}</Label>
           <select
             id="defaultRole"
-            className="border-hairline bg-card focus-visible:ring-ring h-9 w-full rounded-xs border px-3 text-sm focus-visible:ring-1 focus-visible:outline-none"
+            className="border-border bg-card focus-visible:ring-ring h-9 w-full rounded-xs border px-3 text-sm focus-visible:ring-1 focus-visible:outline-none"
             value={defaultRole}
             onChange={(e) => setDefaultRole(e.target.value)}
           >
@@ -338,7 +344,7 @@ export const SsoSection = ({
             variant="ghost"
             disabled={remove.isPending}
             onClick={() => remove.mutate()}
-            className="text-error"
+            className="text-danger"
           >
             <Trash2 className="size-3.5" />
             {t("remove")}

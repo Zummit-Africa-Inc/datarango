@@ -60,8 +60,8 @@ const Profile = ({ me }: { me: StaffMe }) => {
 
   return (
     <div className="space-y-6">
-      <section className="border-hairline bg-card rounded-xs border p-5">
-        <h2 className="text-ink text-sm font-medium">About you</h2>
+      <section className="border-border bg-card rounded-xs border p-5">
+        <h2 className="text-foreground text-sm font-medium">About you</h2>
         <p className="text-muted-foreground mt-1 mb-4 text-sm">
           Colleagues see these on the Staff page.
         </p>
@@ -178,8 +178,8 @@ const Access = ({ me }: { me: StaffMe }) => {
   }
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-5">
-      <h2 className="text-ink text-sm font-medium">Your access</h2>
+    <section className="border-border bg-card rounded-xs border p-5">
+      <h2 className="text-foreground text-sm font-medium">Your access</h2>
       <p className="text-muted-foreground mt-1 mb-4 text-sm">
         Roles are given by staff managers. Nobody changes their own.
       </p>
@@ -198,7 +198,9 @@ const Access = ({ me }: { me: StaffMe }) => {
         <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {[...groups].map(([module, labels]) => (
             <div key={module}>
-              <dt className="text-ink text-xs font-medium uppercase">{moduleTitle(module)}</dt>
+              <dt className="text-foreground text-xs font-medium uppercase">
+                {moduleTitle(module)}
+              </dt>
               <dd>
                 <ul className="text-muted-foreground mt-1 space-y-0.5 text-sm">
                   {labels.map((l) => (

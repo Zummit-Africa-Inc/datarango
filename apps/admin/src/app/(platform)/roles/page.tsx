@@ -85,7 +85,7 @@ const Roles = ({ canManage }: { canManage: boolean }) => {
           header: "Role",
           cell: ({ row: { original: role } }) => (
             <div className="min-w-56">
-              <p className="text-ink flex items-center gap-1.5 font-medium">
+              <p className="text-foreground flex items-center gap-1.5 font-medium">
                 {role.isSystem && <Lock className="text-muted-foreground size-3.5" />}
                 {role.name}
               </p>
@@ -178,8 +178,8 @@ const Roles = ({ canManage }: { canManage: boolean }) => {
 const DutyRules = ({ conflicts }: { conflicts: StaffPermissionConflict[] }) => {
   const label = usePermissionLabel();
   return (
-    <section className="border-hairline bg-card rounded-xs border p-4">
-      <h2 className="text-ink flex items-center gap-2 text-sm font-medium">
+    <section className="border-border bg-card rounded-xs border p-4">
+      <h2 className="text-foreground flex items-center gap-2 text-sm font-medium">
         <ShieldAlert className="text-muted-foreground size-4" /> Segregation of duties
       </h2>
       <p className="text-muted-foreground mt-1 text-sm">
@@ -189,7 +189,7 @@ const DutyRules = ({ conflicts }: { conflicts: StaffPermissionConflict[] }) => {
       <ul className="mt-3 space-y-3">
         {conflicts.map((c) => (
           <li key={c.id} className="text-sm">
-            <p className="text-ink">
+            <p className="text-foreground">
               {label(c.first)} <span className="text-muted-foreground">and</span> {label(c.second)}
             </p>
             <p className="text-muted-foreground text-xs">{c.reason}</p>
@@ -266,7 +266,7 @@ const RoleSheet = ({
                     <li key={p.key} className="flex items-start gap-2 text-sm">
                       <Check className="text-success mt-0.5 size-4 shrink-0" />
                       <span>
-                        <span className="text-ink block">{p.label}</span>
+                        <span className="text-foreground block">{p.label}</span>
                         <span className="text-muted-foreground block font-mono text-xs">
                           {p.key}
                         </span>

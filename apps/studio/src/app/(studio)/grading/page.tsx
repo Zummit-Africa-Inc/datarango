@@ -36,7 +36,7 @@ export default function GradingPage() {
             header: "Quiz",
             cell: ({ row }) => (
               <div className="min-w-0">
-                <p className="text-ink truncate font-medium">{row.original.quizTitle}</p>
+                <p className="text-foreground truncate font-medium">{row.original.quizTitle}</p>
                 {/*
                   An id, not a name: names live in accounts and the grading
                   module has no business resolving them. A creator's quiz can be

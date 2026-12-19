@@ -76,10 +76,10 @@ export const MfaSection = () => {
   };
 
   return (
-    <section className="border-hairline bg-card space-y-4 rounded-xs border p-6">
+    <section className="border-border bg-card space-y-4 rounded-xs border p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="font-heading text-ink text-lg">{t("mfa.title")}</h2>
+          <h2 className="font-display text-foreground text-lg">{t("mfa.title")}</h2>
           <p className="text-muted-foreground text-sm">
             {enabled ? t("mfa.onBody") : t("mfa.offBody")}
           </p>
@@ -110,7 +110,7 @@ export const MfaSection = () => {
             <p className="text-sm font-medium">{t("mfa.step2")}</p>
             <OtpInput length={6} value={otp} onChange={setOtp} />
           </div>
-          {error && <p className="text-error text-sm">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
           <div className="flex gap-2">
             <Button onClick={confirm} disabled={busy || otp.length !== 6}>
               {busy ? t("mfa.confirming") : t("mfa.confirm")}
@@ -139,7 +139,7 @@ export const MfaSection = () => {
         <div className="space-y-3 border-t pt-4">
           <p className="text-sm font-medium">{t("mfa.disablePrompt")}</p>
           <OtpInput length={6} value={otp} onChange={setOtp} />
-          {error && <p className="text-error text-sm">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
           <div className="flex gap-2">
             <Button variant="destructive" onClick={disable} disabled={busy || otp.length !== 6}>
               {busy ? t("mfa.disabling") : t("mfa.disableSubmit")}

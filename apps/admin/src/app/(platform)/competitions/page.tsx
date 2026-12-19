@@ -53,7 +53,7 @@ export default function CompetitionsPage() {
             header: "Competition",
             cell: ({ row: { original: c } }) => (
               <div className="min-w-64">
-                <p className="text-ink font-medium">{c.title}</p>
+                <p className="text-foreground font-medium">{c.title}</p>
                 <p className="text-muted-foreground mono-data text-xs">{c.slug}</p>
               </div>
             ),
@@ -75,7 +75,7 @@ export default function CompetitionsPage() {
             header: "Scoring",
             cell: ({ row: { original: c } }) => (
               <span className="text-xs">
-                <span className="text-ink">{METRIC_LABEL[c.metric]}</span>
+                <span className="text-foreground">{METRIC_LABEL[c.metric]}</span>
                 <span className="text-muted-foreground block">
                   {HIGHER_IS_BETTER[c.metric] ? "Higher is better" : "Lower is better"}
                 </span>

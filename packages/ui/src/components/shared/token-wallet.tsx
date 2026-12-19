@@ -129,12 +129,12 @@ export const BuyTokensDialog = ({
                     aria-checked={active}
                     onClick={() => setChosen(packKey(p))}
                     className={cn(
-                      "border-hairline hover:bg-muted/50 flex items-start justify-between gap-3 rounded-xs border p-3 text-start transition-colors",
+                      "border-border hover:bg-muted/50 flex items-start justify-between gap-3 rounded-xs border p-3 text-start transition-colors",
                       active && "border-primary bg-primary-soft",
                     )}
                   >
                     <span>
-                      <span className="text-ink block font-medium tabular-nums">
+                      <span className="text-foreground block font-medium tabular-nums">
                         {t("tokens", { count: p.tokens })}
                       </span>
                       <span className="text-muted-foreground block text-xs">
@@ -144,7 +144,7 @@ export const BuyTokensDialog = ({
                       </span>
                     </span>
                     <span className="text-end">
-                      <span className="text-ink block font-medium tabular-nums">
+                      <span className="text-foreground block font-medium tabular-nums">
                         {formatCash(p.amountMinor, p.currency)}
                       </span>
                       {p.discountBps > 0 && (
@@ -198,13 +198,15 @@ export const StatementRow = ({ entry }: { entry: StatementLine }) => {
         : ArrowUpRight;
 
   return (
-    <li className="border-hairline flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0">
+    <li className="border-border flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0">
       <Icon
-        className={`size-4 shrink-0 ${incoming ? "text-emerald-600" : "text-muted-foreground"}`}
+        className={`size-4 shrink-0 ${incoming ? "text-success" : "text-muted-foreground"}`}
         strokeWidth={1.5}
       />
       <div className="min-w-0 flex-1">
-        <p className="text-ink truncate font-medium">{entry.memo || t(`kind.${entry.kind}`)}</p>
+        <p className="text-foreground truncate font-medium">
+          {entry.memo || t(`kind.${entry.kind}`)}
+        </p>
         <p className="text-muted-foreground mt-0.5 text-xs">
           {t(`kind.${entry.kind}`)} ·{" "}
           {format.dateTime(new Date(entry.createdAt), {
@@ -215,7 +217,7 @@ export const StatementRow = ({ entry }: { entry: StatementLine }) => {
         </p>
       </div>
       <span
-        className={`mono-data shrink-0 font-medium ${incoming ? "text-emerald-600" : "text-ink"}`}
+        className={`mono-data shrink-0 font-medium ${incoming ? "text-success" : "text-foreground"}`}
       >
         {format.number(entry.amount, { signDisplay: "exceptZero" })}
       </span>
@@ -242,8 +244,10 @@ export const WalletStatement = ({
   table ? (
     <StatementTable title={title} entries={entries} />
   ) : (
-    <div className="border-hairline bg-card rounded-xs border">
-      <h2 className="border-hairline text-ink border-b px-4 py-3 text-sm font-medium">{title}</h2>
+    <div className="border-border bg-card rounded-xs border">
+      <h2 className="border-border text-foreground border-b px-4 py-3 text-sm font-medium">
+        {title}
+      </h2>
       <ul>
         {entries.map((entry) => (
           <StatementRow entry={entry} key={entry.id} />
@@ -264,7 +268,7 @@ const StatementTable = ({ title, entries }: { title: string; entries: StatementL
             header: t("columns.entry"),
             cell: ({ row }) => (
               <div className="min-w-0">
-                <p className="text-ink truncate font-medium">
+                <p className="text-foreground truncate font-medium">
                   {row.original.memo || t(`kind.${row.original.kind}`)}
                 </p>
                 <p className="text-muted-foreground text-xs">{t(`kind.${row.original.kind}`)}</p>
@@ -291,7 +295,7 @@ const StatementTable = ({ title, entries }: { title: string; entries: StatementL
               <span
                 className={cn(
                   "mono-data font-medium",
-                  row.original.amount > 0 ? "text-emerald-600" : "text-ink",
+                  row.original.amount > 0 ? "text-success" : "text-foreground",
                 )}
               >
                 {format.number(row.original.amount, { signDisplay: "exceptZero" })}
@@ -314,7 +318,7 @@ const StatementTable = ({ title, entries }: { title: string; entries: StatementL
 
   return (
     <section className="space-y-2">
-      <h2 className="text-ink text-sm font-medium">{title}</h2>
+      <h2 className="text-foreground text-sm font-medium">{title}</h2>
       <DataTable
         columns={columns}
         data={entries}

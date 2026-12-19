@@ -48,9 +48,9 @@ export const PasswordSection = () => {
   };
 
   return (
-    <form onSubmit={submit} className="border-hairline bg-card space-y-5 rounded-xs border p-6">
+    <form onSubmit={submit} className="border-border bg-card space-y-5 rounded-xs border p-6">
       <div className="space-y-1">
-        <h2 className="font-heading text-ink text-lg">
+        <h2 className="font-display text-foreground text-lg">
           {hasPassword ? t("password.changeTitle") : t("password.setTitle")}
         </h2>
         <p className="text-muted-foreground text-sm">
@@ -135,7 +135,7 @@ const PasswordField = ({
           type="button"
           onClick={() => setShown((s) => !s)}
           aria-label={shown ? t("password.hide") : t("password.show")}
-          className="text-muted-foreground hover:text-ink absolute top-1/2 right-3 -translate-y-1/2"
+          className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2"
         >
           {shown ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
         </button>

@@ -194,7 +194,9 @@ const AssignedCourses = ({ orgId, userId }: { orgId: string; userId: string }) =
             id: "course",
             header: t("columns.course"),
             cell: ({ row }) => (
-              <span className="text-ink">{titles.get(row.original.courseId) ?? t("course")}</span>
+              <span className="text-foreground">
+                {titles.get(row.original.courseId) ?? t("course")}
+              </span>
             ),
           },
           {
@@ -267,7 +269,7 @@ const Access = ({ orgId, userId }: { orgId: string; userId: string }) => {
                     {i > 0 && ", "}
                     <Link
                       href={`/policies/${policy.id}`}
-                      className="text-ink underline underline-offset-2"
+                      className="text-foreground underline underline-offset-2"
                     >
                       {policy.name}
                     </Link>{" "}

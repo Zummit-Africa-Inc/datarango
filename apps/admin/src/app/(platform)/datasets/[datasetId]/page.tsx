@@ -486,14 +486,14 @@ const fileColumns = createColumns<DatasetFile>({
             href={row.original.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mono-data text-ink inline-flex min-w-0 items-center gap-1.5 hover:underline"
+            className="mono-data text-foreground inline-flex min-w-0 items-center gap-1.5 hover:underline"
             title={row.original.url}
           >
             <ExternalLink className="size-3.5 shrink-0" />
             <span className="truncate">{row.original.path}</span>
           </a>
         ) : (
-          <span className="mono-data text-ink truncate">{row.original.path}</span>
+          <span className="mono-data text-foreground truncate">{row.original.path}</span>
         ),
     },
     {

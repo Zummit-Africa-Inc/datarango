@@ -124,9 +124,9 @@ const Notebooks = () => {
           )}
         </>
       ) : (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
           <NotebookPen className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">{t("empty")}</p>
+          <p className="font-display text-foreground mt-3 text-lg">{t("empty")}</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">{t("emptyHint")}</p>
         </div>
       )}
@@ -183,7 +183,7 @@ const SessionCard = ({ session }: { session: NotebookSession }) => {
 
   // One line: status, what it means, time left — the image off to the right.
   return (
-    <div className="border-hairline bg-card flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xs border px-4 py-2.5">
+    <div className="border-border bg-card flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xs border px-4 py-2.5">
       {session.status === "pending" || session.status === "starting" ? (
         <Loader2 className="text-muted-foreground size-4 animate-spin" />
       ) : session.status === "failed" ? (
@@ -205,12 +205,12 @@ const SessionCard = ({ session }: { session: NotebookSession }) => {
             {" "}
             {t.rich("reason", {
               reason: session.stoppedReason,
-              b: (chunks) => <span className="text-ink">{chunks}</span>,
+              b: (chunks) => <span className="text-foreground">{chunks}</span>,
             })}
           </>
         )}
       </span>
-      <code className="text-muted-foreground font-code ms-auto text-xs">{session.image}</code>
+      <code className="text-muted-foreground ms-auto font-mono text-xs">{session.image}</code>
     </div>
   );
 };

@@ -67,7 +67,7 @@ export const RolePicker = ({
               }
             />
             <Label htmlFor={id} className="leading-tight font-normal">
-              <span className="text-ink block">{role.name}</span>
+              <span className="text-foreground block">{role.name}</span>
               {role.description && (
                 <span className="text-muted-foreground block text-xs">{role.description}</span>
               )}

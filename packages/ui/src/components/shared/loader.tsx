@@ -23,13 +23,13 @@ export const Loader = ({ className }: Props) => {
   return (
     <div
       className={cn(
-        "bg-canvas fixed top-0 left-0 z-50! grid h-screen w-screen place-items-center",
+        "bg-background-subtle fixed top-0 left-0 z-50! grid h-screen w-screen place-items-center",
         className,
       )}
     >
       <div className="text-center">
         <Logo />
-        <h6 className="text-ink text-xl">
+        <h6 className="text-foreground text-xl">
           {t("verbLine", { verb: verbs[verb % verbs.length] ?? "" })}
         </h6>
       </div>

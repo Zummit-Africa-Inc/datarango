@@ -60,7 +60,7 @@ export default function OrgBillingPage() {
     <PageLayout title="Organization billing" subtitle="Subscription, negotiated price and history.">
       <Link
         href="/billing"
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> Billing operations
       </Link>
@@ -93,16 +93,16 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
 
   return (
     <div className="space-y-6">
-      <div className="border-hairline bg-card rounded-xs border p-5">
-        <p className="font-heading text-ink text-xl">{org?.org.name ?? "Organization"}</p>
+      <div className="border-border bg-card rounded-xs border p-5">
+        <p className="font-display text-foreground text-xl">{org?.org.name ?? "Organization"}</p>
         <p className="text-muted-foreground font-mono text-xs">{orgId}</p>
       </div>
 
       {sub ? (
         <Subscription sub={sub} />
       ) : (
-        <section className="border-hairline bg-card rounded-xs border p-5">
-          <h2 className="text-ink text-sm font-medium">No subscription</h2>
+        <section className="border-border bg-card rounded-xs border p-5">
+          <h2 className="text-foreground text-sm font-medium">No subscription</h2>
           <p className="text-muted-foreground mt-1 text-sm">
             This organization isn&apos;t subscribed to a plan.
           </p>
@@ -114,8 +114,8 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
         <PriceOverrideForm orgId={orgId} currency={sub.currency} hasOverride={!!activeOverride} />
       )}
 
-      <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
-        <h2 className="text-ink px-4 pt-4 text-sm font-medium">Negotiated prices</h2>
+      <section className="border-border bg-card overflow-x-auto rounded-xs border">
+        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Negotiated prices</h2>
         {data.overrides.length === 0 ? (
           <p className="text-muted-foreground px-4 pt-1 pb-4 text-sm">None ever set.</p>
         ) : (
@@ -127,8 +127,8 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
 
       <Invoices orgId={orgId} canSend={canManage} />
 
-      <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
-        <h2 className="text-ink px-4 pt-4 text-sm font-medium">Billing history</h2>
+      <section className="border-border bg-card overflow-x-auto rounded-xs border">
+        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Billing history</h2>
         {data.audit.length === 0 ? (
           <p className="text-muted-foreground px-4 pt-1 pb-4 text-sm">Nothing recorded yet.</p>
         ) : (
@@ -205,9 +205,9 @@ const OverrideTable = ({ overrides }: { overrides: PriceOverride[] }) => {
 };
 
 const Subscription = ({ sub }: { sub: OrgSubscription }) => (
-  <section className="border-hairline bg-card rounded-xs border p-5">
+  <section className="border-border bg-card rounded-xs border p-5">
     <div className="mb-2 flex flex-wrap items-center gap-2">
-      <h2 className="text-ink text-sm font-medium">{sub.planName}</h2>
+      <h2 className="text-foreground text-sm font-medium">{sub.planName}</h2>
       <Badge tone={sub.grantsAccess ? "success" : "danger"}>{sub.status}</Badge>
       {sub.priceSource === "override" && <Badge tone="primary">Negotiated price</Badge>}
       {sub.cancelAtPeriodEnd && <Badge tone="warning">Cancels at period end</Badge>}
@@ -293,9 +293,9 @@ const PriceOverrideForm = ({
   const busy = set.isPending || remove.isPending;
 
   return (
-    <section className="border-hairline bg-card space-y-4 rounded-xs border p-5">
+    <section className="border-border bg-card space-y-4 rounded-xs border p-5">
       <div>
-        <h2 className="text-ink text-sm font-medium">Negotiated price</h2>
+        <h2 className="text-foreground text-sm font-medium">Negotiated price</h2>
         <p className="text-muted-foreground text-sm">
           A per-seat price for this organization, instead of the standard one. Always give the
           reason; it goes into the billing history.
@@ -374,7 +374,7 @@ const Invoices = ({ orgId, canSend }: { orgId: string; canSend: boolean }) => {
           id: "number",
           header: "Invoice",
           cell: ({ row }) => (
-            <span className="mono-data text-ink">
+            <span className="mono-data text-foreground">
               {formatInvoiceNumber(row.original.invoice.number)}
             </span>
           ),
@@ -442,7 +442,7 @@ const Invoices = ({ orgId, canSend }: { orgId: string; canSend: boolean }) => {
   return (
     <section className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-ink text-sm font-medium">Invoices</h2>
+        <h2 className="text-foreground text-sm font-medium">Invoices</h2>
         <ExportButton
           path={`/staff/billing/orgs/${orgId}/invoices`}
           name="invoices"

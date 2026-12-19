@@ -33,7 +33,7 @@ export const CreateFirstOrg = () => {
       <div className="w-full max-w-md space-y-6">
         <Logo />
         <div className="space-y-1">
-          <h1 className="font-heading text-ink text-2xl">{t("title")}</h1>
+          <h1 className="font-display text-foreground text-2xl">{t("title")}</h1>
           <p className="text-muted-foreground text-sm">{t("body")}</p>
         </div>
         <form className="space-y-4" onSubmit={submit}>

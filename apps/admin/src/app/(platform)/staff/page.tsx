@@ -109,7 +109,7 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
             header: "Person",
             cell: ({ row: { original: account } }) => (
               <div className="min-w-60">
-                <span className="text-ink block font-medium">
+                <span className="text-foreground block font-medium">
                   {account.displayName}
                   {account.id === myId && (
                     <span className="text-muted-foreground font-normal"> (you)</span>
@@ -373,7 +373,7 @@ const RolesDialog = ({ account, onClose }: { account: StaffAccount; onClose: () 
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent>
+      <DialogContent className="sm:max-w-150">
         <DialogHeader>
           <DialogTitle>Roles for {account.displayName}</DialogTitle>
           <DialogDescription>{account.email}</DialogDescription>

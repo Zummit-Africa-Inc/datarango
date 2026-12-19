@@ -129,10 +129,8 @@ const declarations = (vars: Record<string, string>) =>
     .map(([name, value]) => `${name}:${value};`)
     .join("");
 
-const scaleVars = (prefix: string, scale: ShadeScale, reverse = false) =>
-  Object.fromEntries(
-    SHADE_STEPS.map((s, i) => [`--${prefix}-${s}`, scale[SHADE_STEPS[reverse ? 10 - i : i]!]]),
-  );
+const scaleVars = (prefix: string, scale: ShadeScale) =>
+  Object.fromEntries(SHADE_STEPS.map((s) => [`--${prefix}-${s}`, scale[s]]));
 
 export interface OrgBrand {
   primaryColor?: string | null;
@@ -156,7 +154,7 @@ export const brandThemeCss = ({ primaryColor, secondaryColor }: OrgBrand) => {
     const darkAt = Math.min(at, 5);
     const darkPrimary = step(scale, darkAt);
 
-    Object.assign(light, scaleVars("legacy-primary", scale), scaleVars("brand-primary", scale), {
+    Object.assign(light, scaleVars("brand-primary", scale), {
       "--primary": lightPrimary,
       "--primary-hover": step(scale, at - 1),
       "--primary-pressed": step(scale, at + 2),
@@ -166,20 +164,15 @@ export const brandThemeCss = ({ primaryColor, secondaryColor }: OrgBrand) => {
       // Kept mid-scale so focus stays visible even for a very light brand.
       "--ring": step(scale, Math.min(Math.max(at, 4), 6)),
     });
-    Object.assign(
-      dark,
-      scaleVars("legacy-primary", scale, true),
-      scaleVars("brand-primary", scale),
-      {
-        "--primary": darkPrimary,
-        "--primary-hover": step(scale, darkAt - 1),
-        "--primary-pressed": step(scale, darkAt + 1),
-        "--primary-foreground": readableOn(darkPrimary),
-        "--primary-soft": scale[950],
-        "--primary-soft-foreground": scale[300],
-        "--ring": step(scale, darkAt - 1),
-      },
-    );
+    Object.assign(dark, scaleVars("brand-primary", scale), {
+      "--primary": darkPrimary,
+      "--primary-hover": step(scale, darkAt - 1),
+      "--primary-pressed": step(scale, darkAt + 1),
+      "--primary-foreground": readableOn(darkPrimary),
+      "--primary-soft": scale[950],
+      "--primary-soft-foreground": scale[300],
+      "--ring": step(scale, darkAt - 1),
+    });
   }
 
   if (isHexColor(secondaryColor)) {

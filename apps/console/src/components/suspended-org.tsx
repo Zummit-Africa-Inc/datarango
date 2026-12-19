@@ -40,7 +40,7 @@ export const SuspendedOrgGate = ({ children }: { children: ReactNode }) => {
     return (
       <>
         <div
-          className="border-destructive/30 bg-destructive/5 text-ink mb-6 flex items-start gap-3 rounded-lg border p-4 text-sm"
+          className="border-destructive/30 bg-destructive/5 text-foreground mb-6 flex items-start gap-3 rounded-lg border p-4 text-sm"
           role="alert"
         >
           <CircleAlert className="text-destructive mt-0.5 size-4 shrink-0" aria-hidden />
@@ -55,7 +55,7 @@ export const SuspendedOrgGate = ({ children }: { children: ReactNode }) => {
     <div className="grid flex-1 place-items-center">
       <div className="max-w-md space-y-4 text-center">
         <CircleAlert className="text-destructive mx-auto size-8" aria-hidden />
-        <h1 className="font-heading text-ink text-xl">{t("title")}</h1>
+        <h1 className="font-display text-foreground text-xl">{t("title")}</h1>
         <p className="text-muted-foreground text-sm">
           {canPay
             ? t("payerBody", { org: membership.orgName })

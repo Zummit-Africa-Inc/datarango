@@ -174,7 +174,7 @@ const CourseReview = () => {
         <BackToQueue />
         <div className="flex flex-wrap items-center gap-3">
           <div className="min-w-0 flex-1">
-            <h1 className="font-heading text-ink truncate text-2xl">{tree.course.title}</h1>
+            <h1 className="font-display text-foreground truncate text-2xl">{tree.course.title}</h1>
             <p className="text-muted-foreground text-xs">
               Step {stepIndex + 1} of {STEPS.length} · {step.label} · {reviewedCount} of{" "}
               {SECTIONS.length} sections reviewed
@@ -198,7 +198,7 @@ const CourseReview = () => {
         </div>
         <nav
           aria-label="Review steps"
-          className="border-hairline flex gap-1 overflow-x-auto border-b"
+          className="border-border flex gap-1 overflow-x-auto border-b"
         >
           {STEPS.map((s, i) => {
             const done = s.id !== "decision" && progress[s.id].reviewed;
@@ -212,8 +212,8 @@ const CourseReview = () => {
                 className={cn(
                   "-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm transition-colors",
                   current
-                    ? "border-primary text-ink font-medium"
-                    : "text-muted-foreground hover:text-ink border-transparent",
+                    ? "border-primary text-foreground font-medium"
+                    : "text-muted-foreground hover:text-foreground border-transparent",
                 )}
               >
                 <span
@@ -258,7 +258,7 @@ const CourseReview = () => {
 const BackToQueue = () => (
   <Link
     href="/review"
-    className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm"
+    className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
   >
     <ArrowLeft className="size-4" /> Review queue
   </Link>
@@ -279,9 +279,9 @@ const SectionReview = ({
   onNext?: () => void;
   nextLabel?: string;
 }) => (
-  <section className="border-hairline bg-card space-y-3 rounded-xs border p-5">
+  <section className="border-border bg-card space-y-3 rounded-xs border p-5">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h2 className="text-ink text-sm font-medium">Your review of {label.toLowerCase()}</h2>
+      <h2 className="text-foreground text-sm font-medium">Your review of {label.toLowerCase()}</h2>
       {state.reviewed && (
         <Badge tone="success" appearance="soft">
           Reviewed
@@ -334,7 +334,7 @@ const OverviewSection = ({ tree }: { tree: ReviewCourseTree }) => {
         <Panel>
           <div className="grid gap-5 lg:grid-cols-2">
             <Field label="Title">
-              <p className="font-heading text-ink text-2xl">{course.title}</p>
+              <p className="font-display text-foreground text-2xl">{course.title}</p>
             </Field>
             <Field label="One-line summary">
               <Text value={course.summary} empty="No summary" />
@@ -418,7 +418,7 @@ const ModuleReview = ({
     .filter(Boolean);
 
   return (
-    <section className="border-hairline bg-card rounded-xs border">
+    <section className="border-border bg-card rounded-xs border">
       <button
         type="button"
         onClick={onToggle}
@@ -429,7 +429,7 @@ const ModuleReview = ({
           {String(index + 1).padStart(2, "0")}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="text-ink block truncate font-medium">{module.title}</span>
+          <span className="text-foreground block truncate font-medium">{module.title}</span>
           <span className="text-muted-foreground block truncate text-xs">
             {module.lessons.length} item{module.lessons.length === 1 ? "" : "s"} ·{" "}
             {formatDuration(module.durationSeconds ?? 0)}
@@ -456,7 +456,7 @@ const ModuleReview = ({
       </button>
 
       {open && (
-        <div className="border-hairline space-y-5 border-t px-4 py-4">
+        <div className="border-border space-y-5 border-t px-4 py-4">
           <div className="grid gap-5 lg:grid-cols-2">
             <Field label="Description">
               {module.description ? (
@@ -512,7 +512,7 @@ const ModuleReview = ({
             {module.lessons.length === 0 ? (
               <Missing>No items</Missing>
             ) : (
-              <ul className="border-hairline divide-hairline mt-2 divide-y rounded-xs border">
+              <ul className="border-border divide-border mt-2 divide-y rounded-xs border">
                 {module.lessons.map((lesson) => (
                   <LessonReview key={lesson.id} lesson={lesson} />
                 ))}
@@ -542,7 +542,7 @@ const LessonReview = ({ lesson }: { lesson: ReviewLesson }) => {
           <Icon className="size-4" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="text-ink block truncate">{lesson.title}</span>
+          <span className="text-foreground block truncate">{lesson.title}</span>
           <span className="text-muted-foreground block text-xs">
             {label} · {formatDuration(lesson.durationSeconds ?? 0)}
             {lesson.isRequired === false && " · optional"}
@@ -559,7 +559,7 @@ const LessonReview = ({ lesson }: { lesson: ReviewLesson }) => {
         />
       </button>
       {open && (
-        <div className="bg-muted/20 border-hairline space-y-4 border-t px-4 py-4">
+        <div className="bg-muted/20 border-border space-y-4 border-t px-4 py-4">
           <LessonContent lesson={lesson} />
           <LessonExtras lesson={lesson} />
         </div>
@@ -621,7 +621,7 @@ const PricingSection = ({ tree }: { tree: ReviewCourseTree }) => {
             <Setting label="Checkout" value={wallet?.enabled ? "On sale" : "Not on sale yet"} />
           </dl>
         ) : (
-          <p className="text-ink text-sm">Free: anyone can enroll.</p>
+          <p className="text-foreground text-sm">Free: anyone can enroll.</p>
         )}
         <p className="text-muted-foreground text-xs">
           Owned by {tree.course.orgId ? "an organization" : "a creator"}.
@@ -660,7 +660,7 @@ const MediaSection = ({ tree }: { tree: ReviewCourseTree }) => (
           imageUrl={tree.course.imageUrl ?? null}
           iconTile
         />
-        <p className="font-heading text-ink text-xl">{tree.course.title}</p>
+        <p className="font-display text-foreground text-xl">{tree.course.title}</p>
       </div>
     </div>
   </div>
@@ -727,7 +727,7 @@ const Decision = ({
     <div className="grid gap-6 xl:grid-cols-2">
       <Panel>
         <SectionHeading title="Your review" hint="Every section, as the creator built it." />
-        <ul className="divide-hairline divide-y text-sm">
+        <ul className="divide-border divide-y text-sm">
           {SECTIONS.map((s) => (
             <li key={s.id} className="flex items-start gap-3 py-2.5">
               {progress[s.id].reviewed ? (
@@ -736,7 +736,7 @@ const Decision = ({
                 <CircleAlert className="text-warning mt-0.5 size-4 shrink-0" />
               )}
               <div className="min-w-0 flex-1">
-                <p className="text-ink font-medium">{s.label}</p>
+                <p className="text-foreground font-medium">{s.label}</p>
                 <p className="text-muted-foreground whitespace-pre-line">
                   {progress[s.id].notes.trim() ||
                     (progress[s.id].reviewed ? "No notes." : "Not reviewed yet.")}
@@ -750,7 +750,7 @@ const Decision = ({
         </ul>
         {blockers.length > 0 && (
           <div className="border-warning/40 bg-warning-soft/40 space-y-1 rounded-xs border p-3 text-sm">
-            <p className="text-ink font-medium">Worth a look before approving</p>
+            <p className="text-foreground font-medium">Worth a look before approving</p>
             <ul className="text-muted-foreground list-disc space-y-0.5 pl-5">
               {blockers.slice(0, 8).map((b) => (
                 <li key={b}>{b}</li>
@@ -787,7 +787,7 @@ const Decision = ({
             hint="The creator sees your reason word for word. It's the only thing that tells them what to change, so a reason is required."
           />
           <div className="space-y-1.5">
-            <label htmlFor="reject-reason" className="text-ink text-sm font-medium">
+            <label htmlFor="reject-reason" className="text-foreground text-sm font-medium">
               Reason <span className="text-destructive">*</span>
             </label>
             <Textarea
@@ -850,21 +850,21 @@ const Decision = ({
 /* ---------------------------------- pieces ---------------------------------- */
 
 const Panel = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <section className={cn("border-hairline bg-card space-y-5 rounded-xs border p-5", className)}>
+  <section className={cn("border-border bg-card space-y-5 rounded-xs border p-5", className)}>
     {children}
   </section>
 );
 
 const SectionHeading = ({ title, hint }: { title: string; hint: string }) => (
   <div>
-    <h2 className="font-heading text-ink text-xl">{title}</h2>
+    <h2 className="font-display text-foreground text-xl">{title}</h2>
     <p className="text-muted-foreground mt-1 text-sm">{hint}</p>
   </div>
 );
 
 const Text = ({ value, empty }: { value?: string | null; empty: string }) =>
   value?.trim() ? (
-    <p className="text-ink text-sm whitespace-pre-line">{value}</p>
+    <p className="text-foreground text-sm whitespace-pre-line">{value}</p>
   ) : (
     <Missing>{empty}</Missing>
   );
@@ -874,14 +874,14 @@ const PreviewCard = ({ tree }: { tree: ReviewCourseTree }) => {
   const wallet = data?.price;
   const prices = effectivePrices(tree, wallet);
   return (
-    <div className="border-hairline bg-card overflow-hidden rounded-xs border">
+    <div className="border-border bg-card overflow-hidden rounded-xs border">
       <CatalogueThumbnail
         id={tree.course.id}
         title={tree.course.title}
         imageUrl={tree.course.imageUrl ?? null}
       />
       <div className="space-y-2 p-4">
-        <p className="font-heading text-ink line-clamp-2 text-lg leading-snug">
+        <p className="font-display text-foreground line-clamp-2 text-lg leading-snug">
           {tree.course.title}
         </p>
         <p className="text-muted-foreground line-clamp-2 text-sm">
@@ -892,11 +892,11 @@ const PreviewCard = ({ tree }: { tree: ReviewCourseTree }) => {
           {prices.length > 0 ? (
             <Price pricing={pricingFromPrices(prices)} />
           ) : isPaid(tree, wallet) ? (
-            <span className="text-ink text-sm font-medium">
+            <span className="text-foreground text-sm font-medium">
               {wallet!.tokenPrice.toLocaleString()} tokens
             </span>
           ) : (
-            <span className="text-ink text-sm font-medium">Free</span>
+            <span className="text-foreground text-sm font-medium">Free</span>
           )}
         </div>
       </div>

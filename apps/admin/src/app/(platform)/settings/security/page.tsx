@@ -62,21 +62,21 @@ export default function SignInSettingsPage() {
 
   return (
     <div className="space-y-6">
-      <section className="border-hairline bg-card rounded-xs border p-5">
-        <h2 className="text-ink text-sm font-medium">Sign-in</h2>
-        <dl className="divide-hairline mt-3 divide-y">
+      <section className="border-border bg-card rounded-xs border p-5">
+        <h2 className="text-foreground text-sm font-medium">Sign-in</h2>
+        <dl className="divide-border mt-3 divide-y">
           {rows.map(([label, value]) => (
             <div key={label} className="grid gap-1 py-3 text-sm sm:grid-cols-[12rem_1fr]">
               <dt className="text-muted-foreground">{label}</dt>
-              <dd className="text-ink">{value}</dd>
+              <dd className="text-foreground">{value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="border-hairline bg-card flex flex-wrap items-center justify-between gap-4 rounded-xs border p-5">
+      <section className="border-border bg-card flex flex-wrap items-center justify-between gap-4 rounded-xs border p-5">
         <div className="max-w-xl">
-          <h2 className="text-ink text-sm font-medium">Sign out everywhere</h2>
+          <h2 className="text-foreground text-sm font-medium">Sign out everywhere</h2>
           <p className="text-muted-foreground mt-1 text-sm">
             Ends your admin sessions on every device, this one included. Use it if you signed in on
             a computer that isn't yours, or lost a device.
