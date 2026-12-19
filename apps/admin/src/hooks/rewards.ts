@@ -99,3 +99,89 @@ export const useUpdateRewardRule = () =>
 /** Which state a rule is in, for its badge. */
 export const ruleState = (r: Pick<StaffRewardRule, "enabled" | "held">): RewardState =>
   r.held ? "held" : r.enabled ? "paying" : "disabled";
+
+// ── Wallet abuse: flags and clawbacks ───────────────────────────────────────
+
+export type FlagStatus = "open" | "dismissed" | "clawedBack";
+export type FlagFilter = "open" | "dismissed" | "clawedback" | "all";
+
+export interface WalletFlag {
+  id: string;
+  userId: string;
+  kind: "velocity" | "burst";
+  detail: string;
+  status: FlagStatus;
+  createdAt: string;
+  resolvedAt: string | null;
+  resolvedBy: string | null;
+  resolution: string | null;
+}
+
+export interface WalletClawback {
+  id: string;
+  userId: string;
+  requested: number;
+  taken: number;
+  shortfall: number;
+  reason: string;
+  staffId: string;
+  flagId: string | null;
+  createdAt: string;
+}
+
+export interface StaffUserWallet {
+  userId: string;
+  balance: number;
+  entries: {
+    id: string;
+    kind: string;
+    amount: number;
+    balanceAfter: number;
+    reference: string;
+    memo: string;
+    createdAt: string;
+  }[];
+  totalEntries: number;
+  flags: WalletFlag[];
+  clawbacks: WalletClawback[];
+}
+
+const FLAGS = ["staff-wallet-flags"];
+const USER_WALLET = ["staff-user-wallet"];
+
+export const FLAG_KIND_LABEL: Record<WalletFlag["kind"], string> = {
+  velocity: "Velocity limit",
+  burst: "Burst",
+};
+
+export const useWalletFlags = (status: FlagFilter, page: number, pageSize = 25) =>
+  useApi.query<{ items: WalletFlag[]; total: number }>(
+    [...FLAGS, status, String(page)],
+    "/staff/rewards/flags",
+    { orgScoped: false, params: { status, page, pageSize }, keepPrevious: true },
+  );
+
+export const useStaffUserWallet = (userId: string | null) =>
+  useApi.query<StaffUserWallet>(
+    [...USER_WALLET, userId ?? ""],
+    `/staff/rewards/users/${userId}/wallet`,
+    {
+      orgScoped: false,
+      enabled: !!userId,
+    },
+  );
+
+export const useDismissFlag = () =>
+  useApi.mutation<{ flagId: string; note: string }, { flag: WalletFlag }>(
+    (v) => `/staff/rewards/flags/${v.flagId}/dismiss`,
+    { invalidates: [FLAGS, USER_WALLET], toast: { success: "Flag dismissed" } },
+  );
+
+export const useClawback = () =>
+  useApi.mutation<
+    { userId: string; amount: number; reason: string; flagId?: string },
+    { id: string; requested: number; taken: number; shortfall: number; balanceAfter: number }
+  >((v) => `/staff/rewards/users/${v.userId}/clawbacks`, {
+    invalidates: [FLAGS, USER_WALLET],
+    toast: { success: "Tokens taken back" },
+  });

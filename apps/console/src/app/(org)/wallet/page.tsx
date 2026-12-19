@@ -19,6 +19,7 @@ import {
 } from "@datarango/ui";
 
 import { Notice, Permission } from "@/components/console-ui";
+import { GiveTokensDialog } from "@/components/give-tokens-dialog";
 import {
   useBuyOrgTokens,
   useOrgStatement,
@@ -39,6 +40,10 @@ export default function OrgWalletPage() {
   const runsCompetitions = usePermission("org.competitions.manage");
   const canView = canSeeBilling || runsCompetitions;
   const canBuy = usePermission("org.billing.manage");
+  // Picking the member needs the member list too.
+  const canReward = usePermission("org.rewards.manage");
+  const canSeeMembers = usePermission("org.members.view");
+  const canGive = canReward && canSeeMembers;
   const { data, isLoading } = useOrgStatement();
   const { data: purchaseData } = useOrgTokenPurchases(canView);
   const { data: packs, isLoading: packsLoading } = useTokenPacks();
@@ -66,8 +71,9 @@ export default function OrgWalletPage() {
     <PageLayout
       title={t("title")}
       subtitle={t("subtitle")}
-      actions={
-        canBuy
+      actions={[
+        ...(canGive ? [<GiveTokensDialog key="give" balance={data?.balance ?? 0} />] : []),
+        ...(canBuy
           ? [
               <BuyTokensDialog
                 key="buy"
@@ -85,8 +91,8 @@ export default function OrgWalletPage() {
                 }
               />,
             ]
-          : []
-      }
+          : []),
+      ]}
     >
       {isLoading ? (
         <Skeleton skeleton="page" />

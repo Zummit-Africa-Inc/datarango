@@ -2761,7 +2761,9 @@
       "purchase": "Bought",
       "prizeHold": "Prize pool held",
       "prizePayout": "Prize",
-      "prizeRefund": "Prize pool returned"
+      "prizeRefund": "Prize pool returned",
+      "clawback": "Taken back",
+      "orgGift": "Gift from organization"
     },
     "unlockFailed": "Unlock did not complete",
     "unlocked": "Course unlocked",
@@ -4491,6 +4493,19 @@
         "date": "Date",
         "amount": "Amount",
         "status": "Status"
+      },
+      "give": {
+        "action": "Give tokens",
+        "title": "Give tokens to a member",
+        "description": "From the organization's wallet ({balance} available). The reason shows on their statement and the organization's.",
+        "member": "Member",
+        "memberPlaceholder": "Choose a member",
+        "amount": "Tokens",
+        "reason": "Reason",
+        "reasonPlaceholder": "For example: top of the Q3 analytics cohort",
+        "note": "Given tokens don't count towards the member's earning limits. You can't give tokens to yourself.",
+        "submit": "Give tokens",
+        "giving": "Giving…"
       }
     }
   },

@@ -2555,7 +2555,9 @@
       "redemptionCommit": "Déblocage réglé",
       "redemptionRelease": "Remboursé",
       "adjustment": "Ajustement",
-      "purchase": "Acheté"
+      "purchase": "Acheté",
+      "clawback": "Repris",
+      "orgGift": "Don de l'organisation"
     },
     "unlockFailed": "Le déblocage n'a pas abouti",
     "unlocked": "Cours débloqué",
@@ -4140,6 +4142,19 @@
         "date": "Date",
         "amount": "Montant",
         "status": "Statut"
+      },
+      "give": {
+        "action": "Donner des jetons",
+        "title": "Donner des jetons à un membre",
+        "description": "Depuis le portefeuille de l'organisation ({balance} disponibles). Le motif apparaît sur son relevé et sur celui de l'organisation.",
+        "member": "Membre",
+        "memberPlaceholder": "Choisir un membre",
+        "amount": "Jetons",
+        "reason": "Motif",
+        "reasonPlaceholder": "Par exemple : premier de la promotion analytique du T3",
+        "note": "Les jetons donnés ne comptent pas dans les plafonds de gains du membre. Vous ne pouvez pas vous en donner à vous-même.",
+        "submit": "Donner des jetons",
+        "giving": "Envoi…"
       }
     }
   },

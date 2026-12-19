@@ -30,6 +30,8 @@ export type StaffPermission =
   | "arena:prizes:payout"
   | "wallet:organizations:view"
   | "wallet:organizations:credit"
+  | "rewards:flags:view"
+  | "rewards:tokens:clawback"
   | "creator:courses:view"
   | "creator:courses:approve"
   | "billing:organization:view"

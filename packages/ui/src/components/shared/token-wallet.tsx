@@ -39,7 +39,9 @@ export type TransactionKind =
   | "purchase"
   | "prizeHold"
   | "prizePayout"
-  | "prizeRefund";
+  | "prizeRefund"
+  | "clawback"
+  | "orgGift";
 
 /** One line of a wallet statement, a person's or an organization's. */
 export interface StatementLine {
