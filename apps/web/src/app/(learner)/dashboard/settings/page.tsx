@@ -13,8 +13,17 @@ import { EmailStatus } from "@/components/settings/email-status";
 import { ProfileForm } from "@/components/settings/profile-form";
 import { MfaSection } from "@/components/settings/mfa-section";
 import { BillingSettings } from "@/components/billing/billing-settings";
+import { AiSettings } from "@/components/settings/ai-settings";
 
-const TABS = ["profile", "account", "appearance", "security", "billing", "notifications"] as const;
+const TABS = [
+  "profile",
+  "account",
+  "appearance",
+  "security",
+  "billing",
+  "notifications",
+  "ai",
+] as const;
 
 export default function SettingsPage() {
   const t = useTranslations("settings");
@@ -70,6 +79,9 @@ export default function SettingsPage() {
               <NotificationPreferences />
               <NotificationInbox />
             </div>
+          </TabPanel>
+          <TabPanel selected={activeTab} value="ai">
+            <AiSettings />
           </TabPanel>
         </div>
       </div>

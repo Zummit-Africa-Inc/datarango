@@ -851,7 +851,8 @@
       "appearance": "Mwonekano",
       "security": "Usalama",
       "billing": "Malipo",
-      "notifications": "Arifa"
+      "notifications": "Arifa",
+      "ai": "AI"
     },
     "theme": {
       "title": "Mandhari",
@@ -994,6 +995,17 @@
       "aNewBadge": "beji mpya",
       "badgeEarned": "Umepata beji: {name}.",
       "badgeEarnedDescription": "Umepata beji: {name} — {description}"
+    },
+    "ai": {
+      "title": "Msaidizi wa masomo wa AI",
+      "body": "AI imezimwa hadi uiwashe. Ikiwashwa, unaweza kumuuliza msaidizi wa masomo kuhusu kozi unayosoma.",
+      "on": "Imewashwa",
+      "off": "Imezimwa",
+      "free": "Bure: hadi tokeni {tokens} kwa siku, takriban maswali 10. Hutozwi chochote kamwe.",
+      "tokens": "Tokeni ni kipande cha neno. Swali na jibu lake kwa kawaida hutumia tokeni 1,000 hadi 3,000. Ukifikia kikomo cha siku, msaidizi anasimama hadi siku inayofuata (UTC).",
+      "org": "Kozi za shirika hutumia mipangilio ya AI ya shirika hilo.",
+      "privacy": "Maswali yako na maandishi ya kozi hutumwa kwa mtoa huduma wa AI ili kuandika kila jibu. Hayatumiwi kufunza modeli.",
+      "used": "Tokeni {used} kati ya {limit} za bure zimetumika leo"
     }
   },
   "notifications": {
@@ -2262,6 +2274,21 @@
       "openNotebooks": "Fungua notebook",
       "resources": "Rasilimali",
       "transcript": "Nakala ya maandishi"
+    },
+    "helper": {
+      "title": "Msaidizi wa masomo",
+      "on": "Imewashwa",
+      "off": "Imezimwa",
+      "offBody": "Uliza maswali kuhusu kozi hii na upate majibu yanayoonyesha masomo yalikotoka. AI imezimwa hadi uiwashe.",
+      "allowance": "Bure: hadi tokeni {tokens} kwa siku, takriban maswali 10. Hakuna malipo. Ukifikia kikomo, msaidizi anasimama hadi kesho.",
+      "privacy": "Maswali yako na maandishi ya kozi hutumwa kwa mtoa huduma wa AI ili kuandika jibu. Hayatumiwi kufunza modeli.",
+      "used": "Tokeni {used} kati ya {limit} za bure zimetumika leo",
+      "empty": "Uliza chochote kuhusu somo hili.",
+      "thinking": "Inafikiri…",
+      "sources": "Kutoka: {lessons}",
+      "placeholder": "Uliza kuhusu somo hili",
+      "ask": "Uliza",
+      "failed": "Msaidizi hakuweza kujibu. Jaribu tena baada ya muda mfupi."
     }
   },
   "course": {
@@ -3803,7 +3830,14 @@
         "keyFirst": "Ufunguo wako mwenyewe unatumiwa kwanza. Simu za kwa matumizi hutokea tu ukiacha kufanya kazi au ukiondolewa.",
         "on": "Imewashwa",
         "off": "Imezimwa",
-        "needs": "Kubadilisha hili kunahitaji <p></p>."
+        "needs": "Kubadilisha hili kunahitaji <p></p>.",
+        "noPrices": "Bei za AI kwa matumizi bado hazijawekwa. Hadi zitakapowekwa, matumizi yanarekodiwa lakini hayatozwi.",
+        "model": "Modeli",
+        "input": "Ingizo, kwa tokeni milioni 1",
+        "output": "Matokeo, kwa tokeni milioni 1",
+        "otherModels": "Modeli nyingine",
+        "priceNote": "Bei zinajumuisha faida ya Datarango ya {margin}% juu ya bei ya orodha ya mtoa huduma. Ingizo ni kinachotumwa kwa modeli (swali, maandishi ya kozi, historia); matokeo ni jibu.",
+        "aiOffFirst": "Washa AI hapo juu kabla ya kuwasha matumizi yanayotozwa."
       },
       "keys": {
         "title": "Funguo zako za watoa huduma",
@@ -3845,6 +3879,20 @@
         "needsKey": "Ongeza ufunguo wa mtoa huduma hapa chini ili kuwasha AI.",
         "needsDpa": "Datarango bado haina makubaliano ya uchakataji wa data yaliyosainiwa kwa ajili yako. Wasiliana na usaidizi ili kusaini.",
         "dpaOnRecord": "Makubaliano ya uchakataji wa data yaliyosainiwa yamerekodiwa."
+      },
+      "optIn": {
+        "title": "AI kwa shirika hili",
+        "bodyOff": "AI imezimwa. Hakuna mtu katika shirika lako anayeweza kutumia vipengele vya AI, na hakuna kinachorekodiwa wala kutozwa, hadi uiwashe.",
+        "bodyOn": "AI imewashwa kwa wanachama wa shirika lako. Kuizima kunasimamisha vipengele vyote vya AI mara moja.",
+        "on": "Imewashwa",
+        "off": "Imezimwa",
+        "howTitle": "Jinsi matumizi ya AI yanavyolipwa",
+        "included": "Imejumuishwa: wanachama wako wanashiriki tokeni {daily} kwa siku na {monthly} kwa mwezi bila malipo, kwa msaidizi wa masomo. Zikiisha, AI inasimama hadi siku au mwezi unaofuata.",
+        "includedGeneric": "Imejumuishwa: wanachama wako wanashiriki kiasi cha tokeni cha kila siku na kila mwezi bila malipo, kwa msaidizi wa masomo. Kikiisha, AI inasimama hadi kianze upya.",
+        "metered": "Kwa matumizi (si lazima, hapa chini): vipengele vyote vya AI, bei kwa kila tokeni milioni kwa kila modeli kama ilivyo kwenye jedwali, huongezwa kwenye ankara yako ijayo pamoja na viti vyako. Vikomo vya kila siku na kila mwezi bado vinatumika.",
+        "byok": "Ufunguo wako wa mtoa huduma: maombi yanaenda kwenye akaunti yako ya mtoa huduma na yeye ndiye anayekutoza. Datarango haiongezi malipo yoyote.",
+        "tokens": "Tokeni ni kipande cha neno, takriban herufi 4 za Kiingereza. Swali moja na jibu lake kwa kawaida hutumia tokeni 1,000 hadi 3,000.",
+        "needs": "Kubadilisha hili kunahitaji <p></p>."
       }
     },
     "invoice": {

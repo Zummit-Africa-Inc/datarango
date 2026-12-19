@@ -1,7 +1,15 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { AlertTriangle, CheckCircle2, KeyRound, ShieldCheck, Sparkles, Trash2 } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  KeyRound,
+  Power,
+  ShieldCheck,
+  Sparkles,
+  Trash2,
+} from "lucide-react";
 import { useState } from "react";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
@@ -12,14 +20,17 @@ import {
   AI_PROVIDERS,
   providerLabel,
   useAiCredentials,
+  useAiPricing,
   useAiSettings,
   useAiUsage,
   useDeleteAiCredential,
   usePutAiCredential,
+  useSetAiEnabled,
   useSetAiMetering,
   useSetPreferredAiProvider,
   type AiCredential,
   type AiFundingSource,
+  type AiPrice,
   type AiProvider,
   type AiUsage,
 } from "@/hooks/ai";
@@ -53,6 +64,7 @@ export default function AiSettingsPage() {
     inOrg && canManageSettings,
   );
   const { data: usageData } = useAiUsage(inOrg && canViewBilling);
+  const { data: pricing } = useAiPricing(canSeeSettings);
 
   if (!activeOrgId) {
     return (
@@ -98,12 +110,22 @@ export default function AiSettingsPage() {
           {settings?.hasMinors && (
             <MinorsNotice hasKey={credentials.length > 0} dpaSigned={settings.dpaSigned} />
           )}
-          {usage && <UsageSection usage={usage} />}
+          {settings && (
+            <OptInSection
+              enabled={settings.aiEnabled}
+              canManage={canManageSettings}
+              included={usage?.fundingSource === "platform_limited" ? usage : undefined}
+            />
+          )}
+          {settings?.aiEnabled && usage && <UsageSection usage={usage} />}
           {settings && (
             <MeteringSection
               optIn={settings.meteredOptIn}
+              aiEnabled={settings.aiEnabled}
               hasKey={credentials.length > 0}
               canManage={canManageBilling}
+              prices={pricing?.rates ?? []}
+              marginPercent={pricing?.marginPercent ?? 0}
             />
           )}
           {canManageSettings && (
@@ -239,14 +261,126 @@ const Meter = ({ label, used, limit }: { label: string; used: number; limit: num
 
 /* -------------------------------- metering -------------------------------- */
 
+/**
+ * AI is opt-in. Before the switch, the org sees the three ways AI is paid for,
+ * so turning it on is an informed choice: what is included, what is billed,
+ * and what their own key changes.
+ */
+const OptInSection = ({
+  enabled,
+  canManage,
+  included,
+}: {
+  enabled: boolean;
+  canManage: boolean;
+  included?: AiUsage;
+}) => {
+  const t = useTranslations("console.ai.optIn");
+  const format = useFormatter();
+  const setEnabled = useSetAiEnabled();
+  const n = (v: number | null | undefined) => (v == null ? "—" : format.number(v));
+
+  return (
+    <section className="border-hairline bg-card rounded-xs border p-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className="font-heading text-ink flex items-center gap-2 text-lg">
+            <Power className="size-4" />
+            {t("title")}
+          </h2>
+          <p className="text-muted-foreground mt-1 max-w-prose text-sm">
+            {enabled ? t("bodyOn") : t("bodyOff")}
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <Label htmlFor="ai-enabled" className="text-sm">
+            {enabled ? t("on") : t("off")}
+          </Label>
+          <Switch
+            id="ai-enabled"
+            checked={enabled}
+            disabled={!canManage || setEnabled.isPending}
+            onCheckedChange={(next) => setEnabled.mutate({ enabled: next })}
+          />
+        </div>
+      </div>
+      <h3 className="text-ink mt-4 text-sm font-medium">{t("howTitle")}</h3>
+      <ol className="text-muted-foreground mt-2 max-w-prose list-decimal space-y-2 ps-5 text-sm">
+        <li>
+          {included
+            ? t("included", { daily: n(included.dailyLimit), monthly: n(included.monthlyLimit) })
+            : t("includedGeneric")}
+        </li>
+        <li>{t("metered")}</li>
+        <li>{t("byok")}</li>
+      </ol>
+      <p className="text-muted-foreground mt-3 max-w-prose text-xs">{t("tokens")}</p>
+      {!canManage && (
+        <p className="text-muted-foreground mt-3 text-xs">
+          {t.rich("needs", { p: () => <span className="mono-data">org.settings.manage</span> })}
+        </p>
+      )}
+    </section>
+  );
+};
+
+/** Per-million-token prices, margin included, in the currency's major unit. */
+const PriceTable = ({ prices, marginPercent }: { prices: AiPrice[]; marginPercent: number }) => {
+  const t = useTranslations("console.ai.metering");
+  const format = useFormatter();
+  const money = (minor: number, currency: string) =>
+    format.number(minor / 100, { style: "currency", currency, maximumFractionDigits: 2 });
+
+  if (prices.length === 0) {
+    return <p className="text-muted-foreground mt-3 text-sm">{t("noPrices")}</p>;
+  }
+  return (
+    <div className="mt-3 overflow-x-auto">
+      <table className="w-full max-w-xl text-sm">
+        <thead>
+          <tr className="text-muted-foreground border-hairline border-b text-start text-xs">
+            <th className="py-1.5 text-start font-normal">{t("model")}</th>
+            <th className="py-1.5 text-end font-normal">{t("input")}</th>
+            <th className="py-1.5 text-end font-normal">{t("output")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {prices.map((p) => (
+            <tr key={`${p.currency}-${p.model}`} className="border-hairline border-b last:border-0">
+              <td className="mono-data text-ink py-1.5">
+                {p.model === "default" ? t("otherModels") : p.model}
+              </td>
+              <td className="text-ink py-1.5 text-end tabular-nums">
+                {money(p.inputPerMillionMinor, p.currency)}
+              </td>
+              <td className="text-ink py-1.5 text-end tabular-nums">
+                {money(p.outputPerMillionMinor, p.currency)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="text-muted-foreground mt-2 text-xs">
+        {t("priceNote", { margin: format.number(marginPercent) })}
+      </p>
+    </div>
+  );
+};
+
 const MeteringSection = ({
   optIn,
+  aiEnabled,
   hasKey,
   canManage,
+  prices,
+  marginPercent,
 }: {
   optIn: boolean;
+  aiEnabled: boolean;
   hasKey: boolean;
   canManage: boolean;
+  prices: AiPrice[];
+  marginPercent: number;
 }) => {
   const t = useTranslations("console.ai.metering");
   const setMetering = useSetAiMetering();
@@ -271,11 +405,13 @@ const MeteringSection = ({
           <Switch
             id="metered"
             checked={optIn}
-            disabled={!canManage || setMetering.isPending}
+            disabled={!canManage || !aiEnabled || setMetering.isPending}
             onCheckedChange={(next) => setMetering.mutate({ optIn: next })}
           />
         </div>
       </div>
+      <PriceTable prices={prices} marginPercent={marginPercent} />
+      {!aiEnabled && <p className="text-muted-foreground mt-3 text-xs">{t("aiOffFirst")}</p>}
       {!canManage && (
         <p className="text-muted-foreground mt-3 text-xs">
           {t.rich("needs", { p: () => <span className="mono-data">org.billing.manage</span> })}

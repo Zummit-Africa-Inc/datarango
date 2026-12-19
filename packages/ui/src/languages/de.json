@@ -893,7 +893,8 @@
       "appearance": "Darstellung",
       "security": "Sicherheit",
       "billing": "Abrechnung",
-      "notifications": "Benachrichtigungen"
+      "notifications": "Benachrichtigungen",
+      "ai": "KI"
     },
     "theme": {
       "title": "Design",
@@ -1068,6 +1069,17 @@
       "aNewBadge": "ein neues Abzeichen",
       "badgeEarned": "Abzeichen verdient: {name}.",
       "badgeEarnedDescription": "Abzeichen verdient: {name} – {description}"
+    },
+    "ai": {
+      "title": "KI-Lernhelfer",
+      "body": "KI ist aus, bis Sie sie einschalten. Eingeschaltet können Sie dem Lernhelfer Fragen zu Ihrem Kurs stellen.",
+      "on": "An",
+      "off": "Aus",
+      "free": "Kostenlos: bis zu {tokens} Tokens pro Tag, etwa 10 Fragen. Ihnen wird nie etwas berechnet.",
+      "tokens": "Ein Token ist ein Wortstück. Eine Frage mit Antwort braucht meist 1.000 bis 3.000 Tokens. Ist das Tageslimit erreicht, pausiert der Helfer bis zum nächsten Tag (UTC).",
+      "org": "Kurse einer Organisation nutzen stattdessen deren KI-Einstellungen.",
+      "privacy": "Ihre Fragen und der Kurstext werden an einen KI-Anbieter gesendet, um jede Antwort zu schreiben. Sie werden nicht zum Trainieren von Modellen verwendet.",
+      "used": "{used} von {limit} kostenlosen Tokens heute genutzt"
     }
   },
   "notifications": {
@@ -2444,7 +2456,22 @@
       "resources": "Ressourcen",
       "transcript": "Transkript"
     },
-    "position": "{module} · Lektion {n} von {total}"
+    "position": "{module} · Lektion {n} von {total}",
+    "helper": {
+      "title": "Lernhelfer",
+      "on": "An",
+      "off": "Aus",
+      "offBody": "Stellen Sie Fragen zu diesem Kurs und erhalten Sie Antworten mit Verweis auf die Lektionen, aus denen sie stammen. KI ist aus, bis Sie sie einschalten.",
+      "allowance": "Kostenlos: bis zu {tokens} Tokens pro Tag, etwa 10 Fragen. Es wird nichts berechnet. Ist das Limit erreicht, pausiert der Helfer bis morgen.",
+      "privacy": "Ihre Fragen und der Kurstext werden an einen KI-Anbieter gesendet, um die Antwort zu schreiben. Sie werden nicht zum Trainieren von Modellen verwendet.",
+      "used": "{used} von {limit} kostenlosen Tokens heute genutzt",
+      "empty": "Fragen Sie alles zu dieser Lektion.",
+      "thinking": "Denkt nach…",
+      "sources": "Aus: {lessons}",
+      "placeholder": "Frage zu dieser Lektion",
+      "ask": "Fragen",
+      "failed": "Der Helfer konnte nicht antworten. Versuchen Sie es gleich noch einmal."
+    }
   },
   "course": {
     "notFound": "Kurs nicht gefunden",
@@ -4105,7 +4132,14 @@
         "keyFirst": "Dein eigener Schlüssel wird zuerst verwendet. Aufrufe nach Verbrauch erfolgen nur, wenn er nicht mehr funktioniert oder entfernt wird.",
         "on": "An",
         "off": "Aus",
-        "needs": "Zum Ändern wird <p></p> benötigt."
+        "needs": "Zum Ändern wird <p></p> benötigt.",
+        "noPrices": "Für KI nach Verbrauch sind noch keine Preise festgelegt. Bis dahin wird die Nutzung erfasst, aber nicht berechnet.",
+        "model": "Modell",
+        "input": "Eingabe, pro 1 Mio. Tokens",
+        "output": "Ausgabe, pro 1 Mio. Tokens",
+        "otherModels": "Andere Modelle",
+        "priceNote": "Die Preise enthalten Datarangos Aufschlag von {margin} % auf den Listenpreis des Anbieters. Eingabe ist, was an das Modell geht (Frage, Kurstext, Verlauf); Ausgabe ist die Antwort.",
+        "aiOffFirst": "Schalten Sie oben KI ein, bevor Sie die Nutzung nach Verbrauch einschalten."
       },
       "keys": {
         "title": "Deine Anbieterschlüssel",
@@ -4147,6 +4181,20 @@
         "needsKey": "Fügen Sie unten einen Anbieterschlüssel hinzu, um KI einzuschalten.",
         "needsDpa": "Bei Datarango liegt noch keine unterzeichnete Auftragsverarbeitungsvereinbarung für Sie vor. Wenden Sie sich an den Support, um eine abzuschließen.",
         "dpaOnRecord": "Eine unterzeichnete Auftragsverarbeitungsvereinbarung liegt vor."
+      },
+      "optIn": {
+        "title": "KI für diese Organisation",
+        "bodyOff": "KI ist ausgeschaltet. Niemand in Ihrer Organisation kann KI-Funktionen nutzen, und nichts wird erfasst oder berechnet, bis Sie sie einschalten.",
+        "bodyOn": "KI ist für die Mitglieder Ihrer Organisation eingeschaltet. Ausschalten beendet sofort alle KI-Funktionen.",
+        "on": "An",
+        "off": "Aus",
+        "howTitle": "Wie die KI-Nutzung bezahlt wird",
+        "included": "Inklusive: Ihre Mitglieder teilen sich kostenlos {daily} Tokens pro Tag und {monthly} pro Monat für den Lernhelfer. Sind sie aufgebraucht, pausiert die KI bis zum nächsten Tag oder Monat.",
+        "includedGeneric": "Inklusive: Ihre Mitglieder teilen sich kostenlos ein tägliches und monatliches Token-Kontingent für den Lernhelfer. Ist es aufgebraucht, pausiert die KI bis zum Zurücksetzen.",
+        "metered": "Nach Verbrauch (optional, unten): alle KI-Funktionen, abgerechnet pro Million Tokens je Modell laut Tabelle, auf Ihrer nächsten Rechnung zusammen mit Ihren Plätzen. Die Tages- und Monatsgrenzen gelten weiterhin.",
+        "byok": "Ihr eigener Anbieterschlüssel: Aufrufe laufen über Ihr Anbieterkonto und werden von diesem abgerechnet. Datarango berechnet nichts zusätzlich.",
+        "tokens": "Ein Token ist ein Wortstück, etwa 4 Zeichen englischer Text. Eine Frage mit Antwort braucht meist 1.000 bis 3.000 Tokens.",
+        "needs": "Zum Ändern brauchen Sie <p></p>."
       }
     },
     "invoice": {
