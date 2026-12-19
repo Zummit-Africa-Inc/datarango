@@ -4140,6 +4140,13 @@
         "body": "Wenn Schlüssel für mehr als einen Anbieter vorliegen, wähle aus, welcher für Aufrufe verwendet wird. Automatisch wählt einen deiner verifizierten Schlüssel.",
         "automatic": "Automatisch",
         "unverified": "{provider} (kein verifizierter Schlüssel)"
+      },
+      "minors": {
+        "title": "Lernende unter 18",
+        "body": "Ihre Organisation hat Lernende unter 18, daher funktioniert KI nur mit Ihrem eigenen Anbieterschlüssel und einer unterzeichneten Auftragsverarbeitungsvereinbarung.",
+        "needsKey": "Fügen Sie unten einen Anbieterschlüssel hinzu, um KI einzuschalten.",
+        "needsDpa": "Bei Datarango liegt noch keine unterzeichnete Auftragsverarbeitungsvereinbarung für Sie vor. Wenden Sie sich an den Support, um eine abzuschließen.",
+        "dpaOnRecord": "Eine unterzeichnete Auftragsverarbeitungsvereinbarung liegt vor."
       }
     },
     "invoice": {

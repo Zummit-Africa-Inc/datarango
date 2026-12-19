@@ -3838,6 +3838,13 @@
         "body": "Ukiwa na funguo za watoa huduma zaidi ya mmoja, chagua yupi atumike kwa simu. Kiotomatiki huchagua mojawapo ya funguo zako zilizothibitishwa.",
         "automatic": "Kiotomatiki",
         "unverified": "{provider} (hakuna ufunguo uliothibitishwa)"
+      },
+      "minors": {
+        "title": "Wanafunzi walio chini ya miaka 18",
+        "body": "Shirika lako lina wanafunzi walio chini ya miaka 18, kwa hiyo AI inafanya kazi tu kwa ufunguo wako wa mtoa huduma na makubaliano ya uchakataji wa data yaliyosainiwa.",
+        "needsKey": "Ongeza ufunguo wa mtoa huduma hapa chini ili kuwasha AI.",
+        "needsDpa": "Datarango bado haina makubaliano ya uchakataji wa data yaliyosainiwa kwa ajili yako. Wasiliana na usaidizi ili kusaini.",
+        "dpaOnRecord": "Makubaliano ya uchakataji wa data yaliyosainiwa yamerekodiwa."
       }
     },
     "invoice": {

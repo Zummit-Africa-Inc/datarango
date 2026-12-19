@@ -3838,6 +3838,13 @@
         "body": "Si tienes claves de más de un proveedor, elige cuál usan las llamadas. Automático elige una de tus claves verificadas.",
         "automatic": "Automático",
         "unverified": "{provider} (sin clave verificada)"
+      },
+      "minors": {
+        "title": "Estudiantes menores de 18 años",
+        "body": "Tu organización tiene estudiantes menores de 18 años, así que la IA solo funciona con tu propia clave de proveedor y un acuerdo de tratamiento de datos firmado.",
+        "needsKey": "Añade una clave de proveedor abajo para activar la IA.",
+        "needsDpa": "Datarango aún no tiene registrado un acuerdo de tratamiento de datos firmado contigo. Contacta con soporte para firmarlo.",
+        "dpaOnRecord": "Hay un acuerdo de tratamiento de datos firmado registrado."
       }
     },
     "invoice": {

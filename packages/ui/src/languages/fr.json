@@ -3838,6 +3838,13 @@
         "body": "Si vous avez des clés pour plusieurs fournisseurs, choisissez celui qu'utilisent les appels. Automatique choisit l'une de vos clés vérifiées.",
         "automatic": "Automatique",
         "unverified": "{provider} (aucune clé vérifiée)"
+      },
+      "minors": {
+        "title": "Apprenants de moins de 18 ans",
+        "body": "Votre organisation compte des apprenants de moins de 18 ans : l'IA ne fonctionne qu'avec votre propre clé de fournisseur et un accord de traitement des données signé.",
+        "needsKey": "Ajoutez une clé de fournisseur ci-dessous pour activer l'IA.",
+        "needsDpa": "Datarango n'a pas encore d'accord de traitement des données signé pour vous. Contactez le support pour en signer un.",
+        "dpaOnRecord": "Un accord de traitement des données signé est enregistré."
       }
     },
     "invoice": {

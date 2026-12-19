@@ -32,6 +32,8 @@ export type StaffPermission =
   | "wallet:organizations:credit"
   | "rewards:flags:view"
   | "rewards:tokens:clawback"
+  | "ai:organizations:view"
+  | "ai:organizations:manage"
   | "creator:courses:view"
   | "creator:courses:approve"
   | "billing:organization:view"
