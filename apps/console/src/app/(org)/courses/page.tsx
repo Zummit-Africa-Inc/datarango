@@ -142,7 +142,7 @@ export default function OrgCoursesPage() {
       <p className="text-muted-foreground text-xs">
         {t.rich("footer", {
           link: (chunks) => (
-            <Link href="/assignments/new" className="text-ink underline underline-offset-2">
+            <Link href="/assignments/new" className="text-foreground underline underline-offset-2">
               {chunks}
             </Link>
           ),
@@ -176,7 +176,7 @@ const useCourseColumns = (orgId: string | null, userId: string | undefined) => {
             header: t("course"),
             cell: ({ row }) => (
               <div className="min-w-72">
-                <p className="text-ink font-medium">{row.original.title}</p>
+                <p className="text-foreground font-medium">{row.original.title}</p>
                 {row.original.summary && (
                   <p className="text-muted-foreground mt-0.5 line-clamp-1 max-w-lg text-xs">
                     {row.original.summary}

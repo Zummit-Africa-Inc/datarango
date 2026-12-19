@@ -110,7 +110,7 @@ const Subscriptions = () => {
                 : undefined;
             return (
               <div className="min-w-48">
-                <span className="text-ink block font-medium">
+                <span className="text-foreground block font-medium">
                   {name ?? (isOrg ? "Organization" : "Individual")}
                 </span>
                 <span className="text-muted-foreground block text-xs">
@@ -125,7 +125,7 @@ const Subscriptions = () => {
           header: "Plan",
           cell: ({ row: { original: sub } }) => (
             <div className="min-w-40">
-              <span className="text-ink block text-sm">{sub.planName}</span>
+              <span className="text-foreground block text-sm">{sub.planName}</span>
               <span className="text-muted-foreground block font-mono text-xs">{sub.planCode}</span>
             </div>
           ),

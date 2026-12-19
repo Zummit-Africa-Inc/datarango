@@ -36,7 +36,7 @@ export const NotificationInbox = () => {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <h3 className="text-ink text-sm font-medium">{t("title")}</h3>
+          <h3 className="text-foreground text-sm font-medium">{t("title")}</h3>
           {unread > 0 && <Badge variant="success">{t("unread", { count: unread })}</Badge>}
         </div>
         {unread > 0 && (
@@ -53,28 +53,28 @@ export const NotificationInbox = () => {
       </div>
 
       {items.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
           <Bell className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">{t("emptyTitle")}</p>
+          <p className="font-display text-foreground mt-3 text-lg">{t("emptyTitle")}</p>
           <p className="text-muted-foreground mt-1 text-sm">{t("emptyBody")}</p>
         </div>
       ) : (
-        <ul className="border-hairline bg-card rounded-xs border">
+        <ul className="border-border bg-card rounded-xs border">
           {items.map((entry) => (
             <li
-              className="border-hairline flex items-start gap-3 border-b px-4 py-3 text-sm last:border-b-0"
+              className="border-border flex items-start gap-3 border-b px-4 py-3 text-sm last:border-b-0"
               key={entry.id}
             >
               <span
                 className={
                   entry.readAt
                     ? "bg-muted mt-1.5 size-2 shrink-0 rounded-full"
-                    : "bg-primary-500 mt-1.5 size-2 shrink-0 rounded-full"
+                    : "bg-primary mt-1.5 size-2 shrink-0 rounded-full"
                 }
                 aria-label={entry.readAt ? t("read") : t("unreadDot")}
               />
               <div className="min-w-0 flex-1">
-                <p className="text-ink">{describe(entry)}</p>
+                <p className="text-foreground">{describe(entry)}</p>
                 <p className="text-muted-foreground mt-0.5 text-xs">
                   {format.dateTime(new Date(entry.createdAt), {
                     dateStyle: "medium",

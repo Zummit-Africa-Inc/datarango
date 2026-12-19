@@ -96,8 +96,8 @@ export const ExercisePicker = ({
           {isLoading ? (
             <p className="text-muted-foreground text-sm">{t("loading")}</p>
           ) : publishable.length === 0 ? (
-            <div className="border-hairline rounded-xs border px-4 py-6 text-center">
-              <p className="text-ink text-sm font-medium">{t("empty")}</p>
+            <div className="border-border rounded-xs border px-4 py-6 text-center">
+              <p className="text-foreground text-sm font-medium">{t("empty")}</p>
               <p className="text-muted-foreground mt-1 text-sm">
                 {drafts.length > 0 ? t("drafts", { count: drafts.length }) : t("emptyHint")}
               </p>
@@ -114,13 +114,15 @@ export const ExercisePicker = ({
                   type="button"
                   disabled={pending}
                   onClick={() => choose(quiz.id)}
-                  className="border-hairline hover:bg-muted/50 flex w-full items-center gap-3 rounded-xs border px-3 py-2 text-left text-sm transition-colors disabled:opacity-60"
+                  className="border-border hover:bg-muted/50 flex w-full items-center gap-3 rounded-xs border px-3 py-2 text-left text-sm transition-colors disabled:opacity-60"
                 >
                   <Check
-                    className={selected ? "text-ink size-4 shrink-0" : "size-4 shrink-0 opacity-0"}
+                    className={
+                      selected ? "text-foreground size-4 shrink-0" : "size-4 shrink-0 opacity-0"
+                    }
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="text-ink block truncate font-medium">{quiz.title}</span>
+                    <span className="text-foreground block truncate font-medium">{quiz.title}</span>
                     <span className="text-muted-foreground block truncate text-xs">
                       {t("quizLine", {
                         pass: quiz.passThresholdPercent,
@@ -138,7 +140,7 @@ export const ExercisePicker = ({
           <p className="text-muted-foreground text-xs">
             {t.rich("current", {
               title: current.title,
-              strong: (chunks) => <span className="text-ink font-medium">{chunks}</span>,
+              strong: (chunks) => <span className="text-foreground font-medium">{chunks}</span>,
             })}
           </p>
         )}

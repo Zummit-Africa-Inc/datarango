@@ -93,9 +93,9 @@ const SearchResults = () => {
   if (!q.trim()) {
     return (
       <PageLayout title={t("title")} subtitle={t("emptySubtitle")}>
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
           <SearchIcon className="text-muted-foreground mx-auto size-6" />
-          <p className="font-heading text-ink mt-3 text-lg">{t("empty")}</p>
+          <p className="font-display text-foreground mt-3 text-lg">{t("empty")}</p>
           <p className="text-muted-foreground mt-1 text-sm">{t("emptyHint")}</p>
         </div>
       </PageLayout>
@@ -113,8 +113,8 @@ const SearchResults = () => {
       {isLoading ? (
         <Skeleton skeleton="list" count={5} />
       ) : error ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <p className="font-heading text-ink text-lg">{t("unavailable")}</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
+          <p className="font-display text-foreground text-lg">{t("unavailable")}</p>
           {/*
             Search is an index over content that still exists — so the honest
             fallback is "browse instead", not "there's nothing here".
@@ -127,8 +127,8 @@ const SearchResults = () => {
           </Button>
         </div>
       ) : hits.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <p className="font-heading text-ink text-lg">{t(`noMatch.${kind}`, { q })}</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
+          <p className="font-display text-foreground text-lg">{t(`noMatch.${kind}`, { q })}</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">{t("noMatchHint")}</p>
         </div>
       ) : (
@@ -198,7 +198,7 @@ const ResultRow = ({ hit }: { hit: SearchHit }) => {
     <li>
       <Link
         href={href}
-        className="border-hairline bg-card hover:border-primary-500/40 block rounded-xs border px-4 py-3 transition-colors"
+        className="border-border bg-card hover:border-primary/40 block rounded-xs border px-4 py-3 transition-colors"
       >
         <div className="flex items-start gap-4">
           {imageUrl && (
@@ -210,7 +210,7 @@ const ResultRow = ({ hit }: { hit: SearchHit }) => {
           )}
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-3">
-              <p className="text-ink text-sm font-medium">{hit.title}</p>
+              <p className="text-foreground text-sm font-medium">{hit.title}</p>
               <div className="flex shrink-0 gap-1.5">
                 {status === "closed" && <Badge variant="ghost">{t("closed")}</Badge>}
                 <Badge variant="ghost">{t(`kind.${meta.kind}`)}</Badge>

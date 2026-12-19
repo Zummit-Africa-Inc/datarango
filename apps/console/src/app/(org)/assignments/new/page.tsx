@@ -172,7 +172,7 @@ export default function NewAssignmentPage() {
         <FormSection title={t("steps.review")} description={t("reviewHint")} cols={1}>
           <dl className="grid gap-4 text-sm sm:grid-cols-[10rem_1fr]">
             <dt className="text-muted-foreground">{t("steps.course")}</dt>
-            <dd className="text-ink">
+            <dd className="text-foreground">
               {course.title}
               {course.orgId && (
                 <Badge className="ms-2" appearance="soft" tone="primary">
@@ -182,7 +182,7 @@ export default function NewAssignmentPage() {
             </dd>
             <dt className="text-muted-foreground">{t("steps.members")}</dt>
             <dd>
-              <p className="text-ink">{t("people", { count: chosen.length })}</p>
+              <p className="text-foreground">{t("people", { count: chosen.length })}</p>
               <p className="text-muted-foreground mt-1 text-xs">
                 {chosen.slice(0, 12).map(memberLabel).join(", ")}
                 {chosen.length > 12 && ` ${t("andMore", { count: chosen.length - 12 })}`}
@@ -267,7 +267,7 @@ const CourseStep = ({
             source === "org"
               ? t.rich("noneOrg", {
                   link: (chunks) => (
-                    <Link href="/courses" className="text-ink underline underline-offset-2">
+                    <Link href="/courses" className="text-foreground underline underline-offset-2">
                       {chunks}
                     </Link>
                   ),
@@ -289,11 +289,11 @@ const CourseStep = ({
                   aria-checked={active}
                   onClick={() => onSelect(course)}
                   className={cn(
-                    "border-hairline hover:bg-muted/40 w-full rounded-xs border p-3 text-start transition-colors",
+                    "border-border hover:bg-muted/40 w-full rounded-xs border p-3 text-start transition-colors",
                     active && "border-primary bg-primary-soft/40",
                   )}
                 >
-                  <span className="text-ink block font-medium">{course.title}</span>
+                  <span className="text-foreground block font-medium">{course.title}</span>
                   {course.summary && (
                     <span className="text-muted-foreground mt-0.5 line-clamp-2 block text-sm">
                       {course.summary}
@@ -371,7 +371,7 @@ const MemberStep = ({
       {members.length === 0 ? (
         <Notice title={t("none")} body={t("noneHint")} />
       ) : (
-        <div className="border-hairline max-h-112 overflow-auto rounded-xs border">
+        <div className="border-border max-h-112 overflow-auto rounded-xs border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -413,7 +413,7 @@ const MemberStep = ({
                       />
                     </TableCell>
                     <TableCell>
-                      <span className="text-ink block">{memberLabel(m)}</span>
+                      <span className="text-foreground block">{memberLabel(m)}</span>
                       {m.displayName && m.email && (
                         <span className="text-muted-foreground block text-xs">{m.email}</span>
                       )}

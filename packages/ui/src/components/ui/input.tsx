@@ -25,7 +25,7 @@ function getPasswordStrength(password: string): PasswordStrength | null {
 }
 
 const strengthConfig: Record<PasswordStrength, { className: string }> = {
-  weak: { className: "bg-error-soft text-error" },
+  weak: { className: "bg-danger-soft text-danger" },
   fair: { className: "bg-warning-soft text-warning" },
   strong: { className: "bg-success-soft text-success" },
 };

@@ -390,7 +390,7 @@ export default function OverviewPage() {
 
       {work.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-ink text-sm font-medium">Waiting on staff</h2>
+          <h2 className="text-foreground text-sm font-medium">Waiting on staff</h2>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{work}</div>
         </section>
       )}
@@ -464,7 +464,7 @@ const Chart = ({
     <Skeleton skeleton="widget" />
   ) : empty ? (
     <div className="border-border bg-card flex h-full min-h-64 flex-col rounded-md border p-5">
-      <p className="text-ink text-sm font-medium">{widget.name}</p>
+      <p className="text-foreground text-sm font-medium">{widget.name}</p>
       <p className="text-muted-foreground m-auto text-sm">{empty}</p>
     </div>
   ) : (

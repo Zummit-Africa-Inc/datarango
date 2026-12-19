@@ -96,7 +96,7 @@ export default function CompetitionsPage() {
             header: t("competition"),
             cell: ({ row: { original: c } }) => (
               <div className="min-w-64">
-                <p className="text-ink font-medium">{c.title}</p>
+                <p className="text-foreground font-medium">{c.title}</p>
                 {c.summary && (
                   <p className="text-muted-foreground mt-0.5 line-clamp-1 max-w-md text-xs">
                     {c.summary}
@@ -115,7 +115,7 @@ export default function CompetitionsPage() {
             header: t("scoring"),
             cell: ({ row: { original: c } }) => (
               <span className="text-xs whitespace-nowrap">
-                <span className="text-ink">{tm(c.metric)}</span>
+                <span className="text-foreground">{tm(c.metric)}</span>
                 <span className="text-muted-foreground block">
                   {HIGHER_IS_BETTER[c.metric] ? t("higher") : t("lower")}
                 </span>
@@ -136,7 +136,7 @@ export default function CompetitionsPage() {
             header: t("visibility"),
             cell: ({ row: { original: c } }) => (
               <span className="text-xs whitespace-nowrap">
-                <span className="text-ink flex items-center gap-1.5">
+                <span className="text-foreground flex items-center gap-1.5">
                   {c.orgId && !c.isPublic ? (
                     <Lock className="size-3.5" />
                   ) : (

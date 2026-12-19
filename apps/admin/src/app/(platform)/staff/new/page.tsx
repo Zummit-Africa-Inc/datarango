@@ -31,7 +31,7 @@ export default function InviteStaffPage() {
     <PageLayout title="Invite staff" subtitle="Give someone an account in Datarango Admin.">
       <Link
         href="/staff"
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> Staff
       </Link>
@@ -41,8 +41,8 @@ export default function InviteStaffPage() {
           body="This needs the staff:accounts:manage permission."
         />
       ) : sent ? (
-        <section className="border-hairline bg-card space-y-4 rounded-xs border p-5">
-          <h2 className="text-ink font-medium">Invite sent to {sent.account.email}</h2>
+        <section className="border-border bg-card space-y-4 rounded-xs border p-5">
+          <h2 className="text-foreground font-medium">Invite sent to {sent.account.email}</h2>
           <p className="text-muted-foreground text-sm">
             If the email doesn&apos;t arrive, send them this link yourself. It is just the admin
             sign-in page: only the Trustaige account for {sent.account.email} gets in.

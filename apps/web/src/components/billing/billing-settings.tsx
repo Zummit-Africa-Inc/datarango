@@ -45,7 +45,7 @@ const SavedDetails = () => {
 
   return (
     <form
-      className="border-hairline space-y-4 rounded-xs border p-5"
+      className="border-border space-y-4 rounded-xs border p-5"
       onSubmit={(e) => {
         e.preventDefault();
         save.mutate({ details }, { onSuccess: () => toast.success(t("saved")) });
@@ -69,7 +69,7 @@ const Purchases = () => {
   const purchases = (data?.purchases ?? []).filter((p) => !p.buyerOrgId);
 
   return (
-    <section className="border-hairline rounded-xs border p-5">
+    <section className="border-border rounded-xs border p-5">
       <h2 className="text-base">{t("purchasesTitle")}</h2>
       {isLoading ? (
         <Skeleton skeleton="table" rows={3} columns={4} />
@@ -105,7 +105,7 @@ const PurchaseRow = ({ purchase }: { purchase: CoursePurchase }) => {
   return (
     <li className="flex flex-wrap items-center gap-3 py-3 text-sm">
       <div className="min-w-0 flex-1">
-        <p className="text-ink truncate font-medium">{tree?.course.title ?? t("aCourse")}</p>
+        <p className="text-foreground truncate font-medium">{tree?.course.title ?? t("aCourse")}</p>
         <p className="text-muted-foreground text-xs">
           {new Date(purchase.createdAt).toLocaleDateString()}
         </p>

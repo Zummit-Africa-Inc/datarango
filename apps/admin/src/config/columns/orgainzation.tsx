@@ -28,7 +28,7 @@ export function createOrganizationColumns({
         cell: ({ row }) => (
           <div className="flex items-center gap-2">
             <div>
-              <span className="text-ink block font-medium">{row.original.name}</span>
+              <span className="text-foreground block font-medium">{row.original.name}</span>
               <span className="text-muted-foreground block font-mono text-xs">
                 {row.original.slug}
               </span>

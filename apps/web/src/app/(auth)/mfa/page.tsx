@@ -61,7 +61,7 @@ const Page = () => {
     <AuthCard cell="mfa" title={t("mfa.title")} subtitle={t("mfa.subtitle")}>
       <form className="space-y-4" onSubmit={handleSubmit}>
         <OtpInput length={6} onChange={setCode} value={code} />
-        {error && <p className="text-error text-sm">{error}</p>}
+        {error && <p className="text-danger text-sm">{error}</p>}
         <Button className="w-full" disabled={submitting} type="submit">
           {submitting ? t("mfa.verifying") : t("mfa.submit")}
         </Button>

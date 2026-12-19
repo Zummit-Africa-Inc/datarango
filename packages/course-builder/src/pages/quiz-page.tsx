@@ -133,15 +133,15 @@ export function QuizPage() {
     >
       <Link
         href="/quizzes"
-        className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm transition-colors"
+        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-3.5" />
         {t("all")}
       </Link>
 
       {frozen ? (
-        <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-          <p className="text-ink font-medium">{t("frozenTitle")}</p>
+        <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+          <p className="text-foreground font-medium">{t("frozenTitle")}</p>
           <p className="text-muted-foreground mt-1">
             {t("frozenGraded", { count: quiz.attemptsRecorded })}
           </p>
@@ -149,8 +149,8 @@ export function QuizPage() {
       ) : (
         <>
           {published && (
-            <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-              <p className="text-ink font-medium">{t("liveTitle")}</p>
+            <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+              <p className="text-foreground font-medium">{t("liveTitle")}</p>
               <p className="text-muted-foreground mt-1">{t("liveBody")}</p>
             </div>
           )}
@@ -176,15 +176,15 @@ export function QuizPage() {
       <ProctoringConfig quizId={quizId} policy={quiz.proctoring} />
 
       {!frozen && questions.length === 0 && (
-        <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-          <p className="text-ink font-medium">{t("notReady")}</p>
+        <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+          <p className="text-foreground font-medium">{t("notReady")}</p>
           <p className="text-muted-foreground mt-1">{t("notReadyBody")}</p>
         </div>
       )}
 
       <div>
         <div className="mb-2 flex items-baseline justify-between">
-          <h2 className="font-heading text-ink text-sm font-medium">
+          <h2 className="font-display text-foreground text-sm font-medium">
             {t("questions")}{" "}
             <span className="text-muted-foreground font-normal">
               {t("questionsSummary", {
@@ -197,7 +197,7 @@ export function QuizPage() {
         </div>
 
         {questions.length === 0 ? (
-          <div className="border-hairline bg-card rounded-xs border px-6 py-10 text-center">
+          <div className="border-border bg-card rounded-xs border px-6 py-10 text-center">
             <p className="text-muted-foreground text-sm">{t("noQuestions")}</p>
           </div>
         ) : (
@@ -222,7 +222,7 @@ export function QuizPage() {
 
       {!frozen &&
         (adding ? (
-          <div className="border-hairline bg-card rounded-xs border p-3">
+          <div className="border-border bg-card rounded-xs border p-3">
             <QuestionForm
               draft={draft}
               onChange={setDraft}
@@ -312,7 +312,7 @@ const QuizSettings = ({
   };
 
   return (
-    <form onSubmit={save} className="border-hairline bg-card rounded-xs border p-3">
+    <form onSubmit={save} className="border-border bg-card rounded-xs border p-3">
       <div className="flex flex-wrap items-end gap-3">
         <div className="w-28 space-y-1.5">
           <Label htmlFor="settings-threshold">{t("passMark")}</Label>

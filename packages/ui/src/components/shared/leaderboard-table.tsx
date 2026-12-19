@@ -40,7 +40,7 @@ export const LeaderboardTable = ({
             id: "participant",
             header: t("participant"),
             cell: ({ row }) => (
-              <span className="text-ink">
+              <span className="text-foreground">
                 {row.original.displayName || row.original.userId.slice(0, 8)}
               </span>
             ),
@@ -48,7 +48,7 @@ export const LeaderboardTable = ({
           {
             id: "score",
             header: t("score"),
-            cell: ({ row }) => <span className="font-code tabular-nums">{row.original.score}</span>,
+            cell: ({ row }) => <span className="font-mono tabular-nums">{row.original.score}</span>,
           },
         ] satisfies Column<Ranked>[],
       }),

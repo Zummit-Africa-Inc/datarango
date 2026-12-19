@@ -211,7 +211,7 @@ export default function CreatorInvitePage() {
   const intro = (
     <div className="text-muted-foreground space-y-2 text-sm">
       <p>{invite.invitedBy ? t("intro.by", { name: invite.invitedBy }) : t("intro.anonymous")}</p>
-      <p className="text-ink font-medium">{t("intro.tokens", { tokens })}</p>
+      <p className="text-foreground font-medium">{t("intro.tokens", { tokens })}</p>
       <p>
         {t("intro.expires", {
           date: format.dateTime(new Date(invite.expiresAt), { dateStyle: "medium" }),
@@ -221,7 +221,7 @@ export default function CreatorInvitePage() {
   );
 
   const errorLine = error && (
-    <p role="alert" className="text-error text-sm">
+    <p role="alert" className="text-danger text-sm">
       {error}
     </p>
   );
@@ -389,7 +389,7 @@ const Welcome = ({ tokens, offerPassword }: { tokens: string; offerPassword: boo
               onChange={(e) => setPassword(e.target.value)}
             />
             {error && (
-              <p role="alert" className="text-error text-sm">
+              <p role="alert" className="text-danger text-sm">
                 {error}
               </p>
             )}

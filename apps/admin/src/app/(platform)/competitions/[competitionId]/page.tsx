@@ -236,8 +236,8 @@ export default function CompetitionDetailPage() {
         />
       )}
 
-      <section className="border-hairline bg-card rounded-xs border p-5">
-        <h2 className="text-ink mb-3 text-sm font-medium">Details</h2>
+      <section className="border-border bg-card rounded-xs border p-5">
+        <h2 className="text-foreground mb-3 text-sm font-medium">Details</h2>
         <PropertyList
           items={[
             {
@@ -281,8 +281,8 @@ export default function CompetitionDetailPage() {
       )}
 
       {live && (
-        <section className="border-hairline bg-card rounded-xs border p-5">
-          <h2 className="text-ink mb-3 text-sm font-medium">Leaderboard</h2>
+        <section className="border-border bg-card rounded-xs border p-5">
+          <h2 className="text-foreground mb-3 text-sm font-medium">Leaderboard</h2>
           <LeaderboardTable entries={board?.entries ?? []} empty="No scored submissions yet." />
         </section>
       )}
@@ -358,7 +358,7 @@ const Entries = ({
             header: "Participant",
             accessorFn: (e) => e.displayName || e.userId.slice(0, 8),
             cell: ({ row }) => (
-              <span className="text-ink font-medium">
+              <span className="text-foreground font-medium">
                 {row.original.displayName || row.original.userId.slice(0, 8)}
               </span>
             ),
@@ -421,9 +421,9 @@ const Entries = ({
   );
 
   return (
-    <section className="border-hairline bg-card space-y-4 rounded-xs border p-5">
+    <section className="border-border bg-card space-y-4 rounded-xs border p-5">
       <div>
-        <h2 className="text-ink text-sm font-medium">Entries</h2>
+        <h2 className="text-foreground text-sm font-medium">Entries</h2>
         <p className="text-muted-foreground mt-0.5 text-sm">
           Best score is the {higherIsBetter ? "highest" : "lowest"}.
         </p>
@@ -605,7 +605,7 @@ const GradingSection = ({
   const publish = usePublishResults(competitionId);
   return (
     <section className="space-y-3">
-      <h2 className="text-ink text-sm font-medium">Grading</h2>
+      <h2 className="text-foreground text-sm font-medium">Grading</h2>
       {data ? (
         <CompetitionGradesPanel
           grades={data}

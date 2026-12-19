@@ -59,7 +59,7 @@ export default function SettingsPage() {
             </div>
           </TabPanel>
           <TabPanel selected={activeTab} value="appearance">
-            <section className="border-hairline rounded-xs border p-5">
+            <section className="border-border rounded-xs border p-5">
               <h2 className="text-base">{t("theme.title")}</h2>
               <p className="text-muted-foreground mt-1 text-sm">{t("theme.body")}</p>
               <ThemeSelect className="mt-4" />

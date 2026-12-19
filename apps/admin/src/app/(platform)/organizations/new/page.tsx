@@ -50,7 +50,7 @@ export default function NewOrganizationPage() {
     <PageLayout title="New organisation" subtitle="Set up an organisation for an existing user.">
       <Link
         href="/organizations"
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> All organisations
       </Link>
@@ -204,7 +204,7 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
                 />
               </Field>
               <Field label="Estimated charge">
-                <p className="text-ink flex h-9 items-center text-sm">
+                <p className="text-foreground flex h-9 items-center text-sm">
                   {plan && seatCount > 0
                     ? `${formatMoney(plan.unitAmountMinor * seatCount, plan.currency)} / ${plan.interval}`
                     : "Choose a plan and seats"}

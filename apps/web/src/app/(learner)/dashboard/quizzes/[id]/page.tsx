@@ -25,7 +25,7 @@ export default function QuizPage() {
     <div className="mx-auto w-full max-w-3xl space-y-6">
       <Link
         href="/dashboard/quizzes"
-        className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm transition-colors"
+        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-3.5 rtl:rotate-180" />
         {t("all")}

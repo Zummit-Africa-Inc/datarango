@@ -18,12 +18,12 @@ export type TableActionVariant =
   "amber" | "default" | "destructive" | "info" | "success" | "warning";
 
 const variants: Record<TableActionVariant, string> = {
-  amber: "text-amber-500 hover:text-amber-600 hover:bg-amber-100/90",
-  default: "text-neutral-500 hover:text-neutral-600 hover:bg-neutral-100/90",
-  destructive: "text-red-500 hover:text-red-600 hover:bg-red-100/90",
-  info: "text-blue-500 hover:text-blue-600 hover:bg-blue-100/90",
-  success: "text-green-500 hover:text-green-600 hover:bg-green-100/10",
-  warning: "text-yellow-500 hover:text-yellow-600 hover:bg-yellow-100/10",
+  amber: "text-amber-soft-foreground hover:bg-amber-soft",
+  default: "text-foreground-muted hover:text-foreground hover:bg-muted",
+  destructive: "text-danger hover:bg-danger-soft",
+  info: "text-info hover:bg-info-soft",
+  success: "text-success hover:bg-success-soft",
+  warning: "text-warning hover:bg-warning-soft",
 };
 
 export interface TableActionItem<T> {
@@ -242,14 +242,14 @@ const STATUS_DEFAULTS: Record<string, StatusVariants> = {
 };
 
 export const STATUS_STYLES: Record<StatusVariants, string> = {
-  amber: "bg-amber-100 text-amber-600 border-amber-300",
-  danger: "bg-red-100 text-red-600 border-red-300",
+  amber: "bg-amber-soft text-amber-soft-foreground border-amber-soft-foreground/30",
+  danger: "bg-danger-soft text-danger border-danger/30",
   draft: "bg-muted text-muted-foreground border-border",
-  info: "bg-blue-100 text-blue-600 border-blue-300",
+  info: "bg-info-soft text-info border-info/30",
   neutral: "bg-muted text-muted-foreground border-border",
   outline: "bg-transparent text-foreground border-foreground",
-  success: "bg-green-100 text-green-600 border-green-300",
-  warning: "bg-yellow-100 text-yellow-600 border-yellow-300",
+  success: "bg-success-soft text-success border-success/30",
+  warning: "bg-warning-soft text-warning border-warning/30",
 };
 
 interface StatusCellProps<TStatus extends string> {

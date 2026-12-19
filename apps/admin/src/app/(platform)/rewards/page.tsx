@@ -118,7 +118,7 @@ const Rules = () => {
           header: "Pays for",
           cell: ({ row: { original: r } }) => (
             <div className="min-w-40">
-              <span className="text-ink block text-sm">{REWARD_SCOPE_LABEL[r.scope]}</span>
+              <span className="text-foreground block text-sm">{REWARD_SCOPE_LABEL[r.scope]}</span>
               <span className="text-muted-foreground block font-mono text-xs">
                 {short(r.targetId)}
               </span>
@@ -304,8 +304,8 @@ const Rules = () => {
       )}
 
       {data && data.history.length > 0 && (
-        <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <h2 className="text-ink px-4 pt-4 text-sm font-medium">Staff changes</h2>
+        <section className="border-border bg-card overflow-x-auto rounded-xs border">
+          <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Staff changes</h2>
           <div className="p-4 pt-3">
             <ChangeHistory
               subjectLabel="Rule"

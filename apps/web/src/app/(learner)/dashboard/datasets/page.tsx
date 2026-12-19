@@ -59,7 +59,7 @@ const DatasetsList = () => {
                 {/* The whole row opens it; the link keeps it reachable by keyboard and middle-click. */}
                 <Link
                   href={`/dashboard/datasets/${dataset.id}`}
-                  className="text-ink font-medium hover:underline"
+                  className="text-foreground font-medium hover:underline"
                 >
                   {dataset.title}
                 </Link>
@@ -141,8 +141,10 @@ const DatasetsList = () => {
       {isLoading ? (
         <Skeleton skeleton="list" rows={6} />
       ) : datasets.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">{submitted ? t("noMatch") : t("none")}</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
+          <p className="font-display text-foreground text-lg">
+            {submitted ? t("noMatch") : t("none")}
+          </p>
           <p className="text-muted-foreground mt-1 text-sm">
             {submitted ? t("noMatchHint") : t("noneHint")}
           </p>

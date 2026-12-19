@@ -78,7 +78,7 @@ export default function BillingPage() {
   if (!activeOrgId) {
     return (
       <PageLayout title={t("title")} subtitle={t("pickOrg")}>
-        <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
+        <p className="text-muted-foreground border-border bg-card rounded-xs border px-4 py-8 text-center text-sm">
           {tc("noOrg")}
         </p>
       </PageLayout>
@@ -88,11 +88,11 @@ export default function BillingPage() {
   if (!canView) {
     return (
       <PageLayout title={t("title")} subtitle={t("subtitleShort")}>
-        <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-          <p className="text-ink font-medium">{t("cantSee")}</p>
+        <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+          <p className="text-foreground font-medium">{t("cantSee")}</p>
           <p className="text-muted-foreground mt-1">
             {t.rich("needs", {
-              code: () => <code className="font-code text-xs">org.billing.view</code>,
+              code: () => <code className="font-mono text-xs">org.billing.view</code>,
             })}
           </p>
         </div>
@@ -185,11 +185,11 @@ const Summary = ({
 
   return (
     <div className="grid gap-4 lg:grid-cols-3">
-      <section className="border-hairline bg-card rounded-xs border p-5">
+      <section className="border-border bg-card rounded-xs border p-5">
         <p className="text-muted-foreground flex items-center gap-2 text-xs">
           <CreditCard className="size-3.5" /> {t("plan")}
         </p>
-        <p className="font-heading text-ink mt-2 text-xl">{subscription.planName}</p>
+        <p className="font-display text-foreground mt-2 text-xl">{subscription.planName}</p>
         <p className="text-muted-foreground mt-1 text-sm">
           {formatMoney(subscription.unitAmountMinor, subscription.currency)}{" "}
           {perPeriod(subscription)}
@@ -211,11 +211,11 @@ const Summary = ({
         </Badge>
       </section>
 
-      <section className="border-hairline bg-card rounded-xs border p-5">
+      <section className="border-border bg-card rounded-xs border p-5">
         <p className="text-muted-foreground flex items-center gap-2 text-xs">
           <Users className="size-3.5" /> {t("seats")}
         </p>
-        <p className="font-heading text-ink mt-2 text-xl">
+        <p className="font-display text-foreground mt-2 text-xl">
           {t.rich("inUse", {
             used,
             licensed,
@@ -242,11 +242,11 @@ const Summary = ({
         </p>
       </section>
 
-      <section className="border-hairline bg-card rounded-xs border p-5">
+      <section className="border-border bg-card rounded-xs border p-5">
         <p className="text-muted-foreground flex items-center gap-2 text-xs">
           <Receipt className="size-3.5" /> {due.length ? t("amountDue") : t("nextRenewal")}
         </p>
-        <p className="font-heading text-ink mt-2 text-xl">
+        <p className="font-display text-foreground mt-2 text-xl">
           {due.length
             ? formatMoney(dueTotal, due[0]!.currency)
             : seats
@@ -271,30 +271,32 @@ const PlanDetails = ({ subscription }: { subscription: Subscription }) => {
   const formatMoney = useFormatMoney();
   const perPeriod = usePerPeriod();
   return (
-    <section className="border-hairline bg-card rounded-xs border p-5">
-      <h2 className="text-ink text-sm font-medium">{t("title")}</h2>
+    <section className="border-border bg-card rounded-xs border p-5">
+      <h2 className="text-foreground text-sm font-medium">{t("title")}</h2>
       <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <dt className="text-muted-foreground text-xs">{t("plan")}</dt>
-          <dd className="text-ink mt-0.5">{subscription.planName}</dd>
+          <dd className="text-foreground mt-0.5">{subscription.planName}</dd>
         </div>
         <div>
           <dt className="text-muted-foreground text-xs">{t("price")}</dt>
-          <dd className="text-ink mt-0.5">
+          <dd className="text-foreground mt-0.5">
             {formatMoney(subscription.unitAmountMinor, subscription.currency)}{" "}
             {perPeriod(subscription)}
           </dd>
         </div>
         <div>
           <dt className="text-muted-foreground text-xs">{t("period")}</dt>
-          <dd className="text-ink mt-0.5">
+          <dd className="text-foreground mt-0.5">
             {formatDate(subscription.currentPeriodStart)} –{" "}
             {formatDate(subscription.currentPeriodEnd)}
           </dd>
         </div>
         <div>
           <dt className="text-muted-foreground text-xs">{t("billed")}</dt>
-          <dd className="text-ink mt-0.5">{t("interval", { interval: subscription.interval })}</dd>
+          <dd className="text-foreground mt-0.5">
+            {t("interval", { interval: subscription.interval })}
+          </dd>
         </div>
       </dl>
     </section>
@@ -330,8 +332,8 @@ const StatusBanner = ({
 
   if (subscription.cancelAtPeriodEnd) {
     return (
-      <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-        <p className="text-ink font-medium">
+      <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+        <p className="text-foreground font-medium">
           {t("cancelled", { date: formatDate(subscription.currentPeriodEnd) })}
         </p>
         <p className="text-muted-foreground mt-1">{t("cancelledBody")}</p>
@@ -347,7 +349,7 @@ const StatusBanner = ({
         suspended ? "border-danger/40 bg-danger-soft" : "border-warning/40 bg-warning-soft"
       }`}
     >
-      <p className="text-ink flex items-center gap-2 font-medium">
+      <p className="text-foreground flex items-center gap-2 font-medium">
         <AlertTriangle className={`size-4 ${suspended ? "text-danger" : "text-warning"}`} />
         {suspended ? t("suspended") : t("failed")}
       </p>
@@ -355,7 +357,7 @@ const StatusBanner = ({
         {suspended
           ? t("suspendedBody")
           : t.rich("failedBody", {
-              strong: (chunks) => <strong className="text-ink">{chunks}</strong>,
+              strong: (chunks) => <strong className="text-foreground">{chunks}</strong>,
             })}
       </p>
 
@@ -388,15 +390,15 @@ const NoSubscription = ({ canManage }: { canManage: boolean }) => {
 
   return (
     <>
-      <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-        <p className="text-ink font-medium">{t("title")}</p>
+      <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+        <p className="text-foreground font-medium">{t("title")}</p>
         <p className="text-muted-foreground mt-1">{t("body")}</p>
       </div>
 
       {!canManage ? (
-        <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
+        <p className="text-muted-foreground border-border bg-card rounded-xs border px-4 py-8 text-center text-sm">
           {t.rich("needs", {
-            code: () => <code className="font-code text-xs">org.billing.manage</code>,
+            code: () => <code className="font-mono text-xs">org.billing.manage</code>,
           })}
         </p>
       ) : (
@@ -447,12 +449,12 @@ const PlanCard = ({
   const formatMoney = useFormatMoney();
   const perPeriod = usePerPeriod();
   return (
-    <div className="border-hairline bg-card flex flex-col gap-3 rounded-xs border p-4">
+    <div className="border-border bg-card flex flex-col gap-3 rounded-xs border p-4">
       <div>
-        <h2 className="font-heading text-ink text-lg">{plan.name}</h2>
+        <h2 className="font-display text-foreground text-lg">{plan.name}</h2>
         <p className="text-muted-foreground mt-0.5 text-sm">{plan.description}</p>
       </div>
-      <p className="text-ink mono-data text-xl">
+      <p className="text-foreground mono-data text-xl">
         {formatMoney(plan.unitAmountMinor, plan.currency)}
         <span className="text-muted-foreground ms-1 text-sm">{perPeriod(plan)}</span>
       </p>
@@ -491,10 +493,10 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
   const belowConsumed = valid && next < seats.consumed;
 
   return (
-    <div className="border-hairline bg-card rounded-xs border p-5">
+    <div className="border-border bg-card rounded-xs border p-5">
       <div className="mb-3 flex items-center gap-2">
         <Users className="text-muted-foreground size-4" strokeWidth={1.5} />
-        <h2 className="text-ink text-sm font-medium">{t("title")}</h2>
+        <h2 className="text-foreground text-sm font-medium">{t("title")}</h2>
         <span className="text-muted-foreground text-xs">
           {t("inUse", { used: seats.consumed, licensed: seats.licensed })}
         </span>
@@ -554,17 +556,17 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
         </>
       ) : (
         <p className="text-muted-foreground text-xs">
-          {t.rich("needs", { code: () => <code className="font-code">org.billing.manage</code> })}
+          {t.rich("needs", { code: () => <code className="font-mono">org.billing.manage</code> })}
         </p>
       )}
 
       {seats.pendingLicensed != null && (
-        <p className="text-muted-foreground border-hairline mt-3 border-t pt-3 text-xs">
+        <p className="text-muted-foreground border-border mt-3 border-t pt-3 text-xs">
           {t.rich("queued", {
             count: seats.pendingLicensed,
             date: formatDate(seats.renewsOn),
             amount: formatMoney(seats.renewalAmountMinor, seats.currency),
-            strong: (chunks) => <strong className="text-ink">{chunks}</strong>,
+            strong: (chunks) => <strong className="text-foreground">{chunks}</strong>,
           })}
         </p>
       )}
@@ -630,7 +632,7 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
             id: "amount",
             header: () => <span className="block text-end">{t("amount")}</span>,
             cell: ({ row: { original: i } }) => (
-              <span className="text-ink mono-data block text-end font-medium">
+              <span className="text-foreground mono-data block text-end font-medium">
                 {formatMoney(i.totalMinor, i.currency)}
               </span>
             ),
@@ -661,9 +663,9 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
 
   if (invoices.length === 0) {
     return (
-      <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+      <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
         <Receipt className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-        <p className="font-heading text-ink mt-3 text-lg">{t("none")}</p>
+        <p className="font-display text-foreground mt-3 text-lg">{t("none")}</p>
         <p className="text-muted-foreground mt-1 text-sm">{t("noneHint")}</p>
       </div>
     );
@@ -706,8 +708,8 @@ const PaymentMethods = ({ orgId, canManage }: { orgId: string; canManage: boolea
   const card = data?.card ?? null;
 
   return (
-    <div className="border-hairline bg-card rounded-xs border p-5">
-      <h2 className="text-ink flex items-center gap-2 text-sm font-medium">
+    <div className="border-border bg-card rounded-xs border p-5">
+      <h2 className="text-foreground flex items-center gap-2 text-sm font-medium">
         <CreditCard className="text-muted-foreground size-4" strokeWidth={1.5} />
         {t("title")}
       </h2>
@@ -716,7 +718,7 @@ const PaymentMethods = ({ orgId, canManage }: { orgId: string; canManage: boolea
         <p className="text-muted-foreground mt-2 text-sm">…</p>
       ) : card ? (
         <div className="mt-2 text-sm">
-          <p className="text-ink font-medium">
+          <p className="text-foreground font-medium">
             {t("card", {
               brand: (card.brand ?? t("cardFallback")).toUpperCase(),
               last4: card.last4 ?? "····",
@@ -758,8 +760,8 @@ const CancelCard = () => {
   const [confirming, setConfirming] = useState(false);
 
   return (
-    <div className="border-hairline bg-card rounded-xs border p-5">
-      <h2 className="text-ink text-sm font-medium">{t("title")}</h2>
+    <div className="border-border bg-card rounded-xs border p-5">
+      <h2 className="text-foreground text-sm font-medium">{t("title")}</h2>
       <p className="text-muted-foreground mt-1 text-xs">{t("body")}</p>
 
       {confirming ? (

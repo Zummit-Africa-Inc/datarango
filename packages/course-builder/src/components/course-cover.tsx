@@ -27,7 +27,7 @@ export const CourseCover = ({
   const update = useUpdateCourse(courseId);
 
   return (
-    <div className="border-hairline bg-card rounded-xs border p-4">
+    <div className="border-border bg-card rounded-xs border p-4">
       <Label>{t("title")}</Label>
       <p className="text-muted-foreground mt-1 mb-3 text-xs">{t("hint")}</p>
       <ImageField

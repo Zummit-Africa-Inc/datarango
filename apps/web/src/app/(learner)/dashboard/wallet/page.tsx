@@ -76,9 +76,9 @@ export default function WalletPage() {
           </div>
 
           {entries.length === 0 ? (
-            <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
+            <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
               <Coins className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-              <p className="font-heading text-ink mt-3 text-lg">{t("empty")}</p>
+              <p className="font-display text-foreground mt-3 text-lg">{t("empty")}</p>
               <p className="text-muted-foreground mt-1 text-sm">{t("emptyHint")}</p>
               <div className="mt-6 flex flex-wrap justify-center gap-2">
                 <BuyTokensDialog />
@@ -88,8 +88,8 @@ export default function WalletPage() {
               </div>
             </div>
           ) : (
-            <div className="border-hairline bg-card rounded-xs border">
-              <h2 className="border-hairline text-ink border-b px-4 py-3 text-sm font-medium">
+            <div className="border-border bg-card rounded-xs border">
+              <h2 className="border-border text-foreground border-b px-4 py-3 text-sm font-medium">
                 {t("statement")}
               </h2>
               <ul>
@@ -101,8 +101,8 @@ export default function WalletPage() {
           )}
 
           {redemptions.length > 0 && (
-            <div className="border-hairline bg-card rounded-xs border">
-              <h2 className="border-hairline text-ink border-b px-4 py-3 text-sm font-medium">
+            <div className="border-border bg-card rounded-xs border">
+              <h2 className="border-border text-foreground border-b px-4 py-3 text-sm font-medium">
                 {t("unlocks")}
               </h2>
               <ul>
@@ -127,8 +127,8 @@ export default function WalletPage() {
 const RedemptionRow = ({ redemption }: { redemption: Redemption }) => {
   const t = useTranslations("wallet");
   return (
-    <li className="border-hairline flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0">
-      <span className="text-ink min-w-0 flex-1 truncate font-medium">
+    <li className="border-border flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0">
+      <span className="text-foreground min-w-0 flex-1 truncate font-medium">
         {redemption.status === "compensated" ? t("unlockFailed") : t("unlocked")}
       </span>
 

@@ -194,7 +194,10 @@ export default function OverviewPage() {
               title={t("nothing")}
               body={t.rich("nothingBody", {
                 link: (chunks) => (
-                  <Link href="/assignments/new" className="text-ink underline underline-offset-2">
+                  <Link
+                    href="/assignments/new"
+                    className="text-foreground underline underline-offset-2"
+                  >
                     {chunks}
                   </Link>
                 ),
@@ -228,7 +231,7 @@ export default function OverviewPage() {
               <p className="text-sm">
                 {t.rich("fullReports", {
                   link: (chunks) => (
-                    <Link href="/progress" className="text-ink underline underline-offset-2">
+                    <Link href="/progress" className="text-foreground underline underline-offset-2">
                       {chunks}
                     </Link>
                   ),

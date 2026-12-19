@@ -64,7 +64,7 @@ export const NotificationBell = () => {
       <PopoverContent align="end" className="min-w-125 p-0">
         <div className="flex items-center justify-between border-b px-4 py-3">
           <div className="flex items-center gap-2">
-            <p className="font-heading text-sm">{t("bell.title")}</p>
+            <p className="font-display text-sm">{t("bell.title")}</p>
             <span className="text-primary text-[6px]">{count > 9 ? "9+" : count}</span>
           </div>
           {hasUnread && (

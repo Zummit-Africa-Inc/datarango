@@ -77,13 +77,15 @@ export default function AiSettingsPage() {
   if (!canSeeSettings) {
     return (
       <PageLayout title={t("title")} subtitle={t("subtitleShort")}>
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
           <ShieldCheck className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="text-ink font-heading mt-3 text-lg">{t("cantSee")}</p>
+          <p className="text-foreground font-display mt-3 text-lg">{t("cantSee")}</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">
             {t.rich("cantSeeBody", {
-              settings: () => <span className="mono-data text-ink">org.settings.manage</span>,
-              billing: () => <span className="mono-data text-ink">org.billing.view</span>,
+              settings: () => (
+                <span className="mono-data text-foreground">org.settings.manage</span>
+              ),
+              billing: () => <span className="mono-data text-foreground">org.billing.view</span>,
             })}
           </p>
         </div>
@@ -151,10 +153,10 @@ export default function AiSettingsPage() {
 const MinorsNotice = ({ hasKey, dpaSigned }: { hasKey: boolean; dpaSigned: boolean }) => {
   const t = useTranslations("console.ai.minors");
   return (
-    <section className="border-hairline bg-card rounded-xs border p-5" role="status">
-      <h2 className="font-heading text-ink text-lg">{t("title")}</h2>
+    <section className="border-border bg-card rounded-xs border p-5" role="status">
+      <h2 className="font-display text-foreground text-lg">{t("title")}</h2>
       <p className="text-muted-foreground mt-1 max-w-prose text-sm">{t("body")}</p>
-      <ul className="text-ink mt-3 space-y-1 text-sm">
+      <ul className="text-foreground mt-3 space-y-1 text-sm">
         {!hasKey && <li>{t("needsKey")}</li>}
         <li>{dpaSigned ? t("dpaOnRecord") : t("needsDpa")}</li>
       </ul>
@@ -197,10 +199,12 @@ const UsageSection = ({ usage }: { usage: AiUsage }) => {
   const funding = useFunding()(usage.fundingSource);
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-4">
-      <h2 className="font-heading text-ink text-lg">{t("title")}</h2>
+    <section className="border-border bg-card rounded-xs border p-4">
+      <h2 className="font-display text-foreground text-lg">{t("title")}</h2>
       <p className="text-muted-foreground mt-1 max-w-prose text-sm">
-        <span className="text-ink font-medium">{funding?.label ?? usage.fundingSource}.</span>{" "}
+        <span className="text-foreground font-medium">
+          {funding?.label ?? usage.fundingSource}.
+        </span>{" "}
         {funding?.detail}
       </p>
 
@@ -227,7 +231,7 @@ const Meter = ({ label, used, limit }: { label: string; used: number; limit: num
     <div>
       <div className="flex items-baseline justify-between gap-2 text-sm">
         <span className="text-muted-foreground">{label}</span>
-        <span className="mono-data text-ink">
+        <span className="mono-data text-foreground">
           {tokens(used)}
           <span className="text-muted-foreground">
             {" "}
@@ -245,7 +249,7 @@ const Meter = ({ label, used, limit }: { label: string; used: number; limit: num
           aria-valuenow={used}
         >
           <div
-            className={`h-full rounded-full ${near ? "bg-amber-500" : "bg-primary"}`}
+            className={`h-full rounded-full ${near ? "bg-warning-solid" : "bg-primary"}`}
             style={{ width: `${share * 100}%` }}
           />
         </div>
@@ -281,10 +285,10 @@ const OptInSection = ({
   const n = (v: number | null | undefined) => (v == null ? "—" : format.number(v));
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-4">
+    <section className="border-border bg-card rounded-xs border p-4">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-heading text-ink flex items-center gap-2 text-lg">
+          <h2 className="font-display text-foreground flex items-center gap-2 text-lg">
             <Power className="size-4" />
             {t("title")}
           </h2>
@@ -304,7 +308,7 @@ const OptInSection = ({
           />
         </div>
       </div>
-      <h3 className="text-ink mt-4 text-sm font-medium">{t("howTitle")}</h3>
+      <h3 className="text-foreground mt-4 text-sm font-medium">{t("howTitle")}</h3>
       <ol className="text-muted-foreground mt-2 max-w-prose list-decimal space-y-2 ps-5 text-sm">
         <li>
           {included
@@ -338,7 +342,7 @@ const PriceTable = ({ prices, marginPercent }: { prices: AiPrice[]; marginPercen
     <div className="mt-3 overflow-x-auto">
       <table className="w-full max-w-xl text-sm">
         <thead>
-          <tr className="text-muted-foreground border-hairline border-b text-start text-xs">
+          <tr className="text-muted-foreground border-border border-b text-start text-xs">
             <th className="py-1.5 text-start font-normal">{t("model")}</th>
             <th className="py-1.5 text-end font-normal">{t("input")}</th>
             <th className="py-1.5 text-end font-normal">{t("output")}</th>
@@ -346,14 +350,14 @@ const PriceTable = ({ prices, marginPercent }: { prices: AiPrice[]; marginPercen
         </thead>
         <tbody>
           {prices.map((p) => (
-            <tr key={`${p.currency}-${p.model}`} className="border-hairline border-b last:border-0">
-              <td className="mono-data text-ink py-1.5">
+            <tr key={`${p.currency}-${p.model}`} className="border-border border-b last:border-0">
+              <td className="mono-data text-foreground py-1.5">
                 {p.model === "default" ? t("otherModels") : p.model}
               </td>
-              <td className="text-ink py-1.5 text-end tabular-nums">
+              <td className="text-foreground py-1.5 text-end tabular-nums">
                 {money(p.inputPerMillionMinor, p.currency)}
               </td>
-              <td className="text-ink py-1.5 text-end tabular-nums">
+              <td className="text-foreground py-1.5 text-end tabular-nums">
                 {money(p.outputPerMillionMinor, p.currency)}
               </td>
             </tr>
@@ -386,10 +390,10 @@ const MeteringSection = ({
   const setMetering = useSetAiMetering();
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-4">
+    <section className="border-border bg-card rounded-xs border p-4">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-heading text-ink flex items-center gap-2 text-lg">
+          <h2 className="font-display text-foreground flex items-center gap-2 text-lg">
             <Sparkles className="size-4" />
             {t("title")}
           </h2>
@@ -429,8 +433,8 @@ const KeysSection = ({ credentials }: { credentials: AiCredential[] }) => {
   const byProvider = new Map(credentials.map((c) => [c.provider, c]));
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-4">
-      <h2 className="font-heading text-ink flex items-center gap-2 text-lg">
+    <section className="border-border bg-card rounded-xs border p-4">
+      <h2 className="font-display text-foreground flex items-center gap-2 text-lg">
         <KeyRound className="size-4" />
         {t("title")}
       </h2>
@@ -473,9 +477,9 @@ const ProviderRow = ({
   const remove = useDeleteAiCredential();
 
   return (
-    <li className="border-hairline rounded-xs border p-3">
+    <li className="border-border rounded-xs border p-3">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="text-ink min-w-0 flex-1 text-sm font-medium">{label}</span>
+        <span className="text-foreground min-w-0 flex-1 text-sm font-medium">{label}</span>
         {credential ? (
           <>
             <span className="mono-data text-muted-foreground text-xs">••••{credential.last4}</span>
@@ -622,7 +626,7 @@ const KeyForm = ({
       </div>
       <p className="text-muted-foreground text-xs">{t("tiers")}</p>
 
-      {put.error && <p className="text-error text-xs">{put.error.message}</p>}
+      {put.error && <p className="text-danger text-xs">{put.error.message}</p>}
 
       <div className="flex flex-wrap gap-2">
         <Button size="sm" disabled={!canSave || put.isPending} onClick={save}>
@@ -655,12 +659,12 @@ const PreferredSection = ({
   }
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-4">
-      <h2 className="font-heading text-ink text-lg">{t("title")}</h2>
+    <section className="border-border bg-card rounded-xs border p-4">
+      <h2 className="font-display text-foreground text-lg">{t("title")}</h2>
       <p className="text-muted-foreground mt-1 max-w-prose text-sm">{t("body")}</p>
       <select
         aria-label={t("title")}
-        className="border-hairline bg-card focus-visible:ring-ring mt-3 h-9 w-full max-w-xs rounded-xs border px-3 text-sm focus-visible:ring-1 focus-visible:outline-none"
+        className="border-border bg-card focus-visible:ring-ring mt-3 h-9 w-full max-w-xs rounded-xs border px-3 text-sm focus-visible:ring-1 focus-visible:outline-none"
         value={preferred ?? ""}
         disabled={set.isPending}
         onChange={(e) => set.mutate({ provider: (e.target.value || null) as AiProvider | null })}

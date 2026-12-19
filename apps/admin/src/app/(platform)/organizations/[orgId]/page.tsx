@@ -39,7 +39,7 @@ export default function OrganizationPage() {
     <PageLayout title="Organization" subtitle="Members and status.">
       <Link
         href="/organizations"
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> All organisations
       </Link>
@@ -74,9 +74,9 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
 
   return (
     <div className="space-y-6">
-      <div className="border-hairline bg-card flex flex-wrap items-start justify-between gap-4 rounded-xs border p-5">
+      <div className="border-border bg-card flex flex-wrap items-start justify-between gap-4 rounded-xs border p-5">
         <div>
-          <p className="font-heading text-ink text-xl">{org.name}</p>
+          <p className="font-display text-foreground text-xl">{org.name}</p>
           <p className="text-muted-foreground font-mono text-xs">{org.slug}</p>
           <div className="mt-2">
             {suspended ? (
@@ -112,8 +112,8 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="border-hairline bg-card rounded-xs border p-5">
-          <h2 className="text-ink mb-2 text-sm font-medium">Account</h2>
+        <section className="border-border bg-card rounded-xs border p-5">
+          <h2 className="text-foreground mb-2 text-sm font-medium">Account</h2>
           <PropertyList
             items={[
               { label: "Created", value: formatDate(org.createdAt) },
@@ -127,8 +127,8 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
             ]}
           />
         </section>
-        <section className="border-hairline bg-card rounded-xs border p-5">
-          <h2 className="text-ink mb-2 text-sm font-medium">Details</h2>
+        <section className="border-border bg-card rounded-xs border p-5">
+          <h2 className="text-foreground mb-2 text-sm font-medium">Details</h2>
           <PropertyList
             items={[
               { label: "Website", value: org.profile.website ?? "—" },
@@ -152,8 +152,8 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
       <OrgWalletCard orgId={org.id} />
       <OrgAiCard orgId={org.id} />
 
-      <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
-        <h2 className="text-ink px-4 pt-4 text-sm font-medium">Members</h2>
+      <section className="border-border bg-card overflow-x-auto rounded-xs border">
+        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Members</h2>
         <div className="p-4 pt-3">
           <MemberTable members={members} canSeeUsers={canSeeUsers} />
         </div>
@@ -212,7 +212,7 @@ const MemberTable = ({
             header: "Person",
             cell: ({ row: { original: m } }) => (
               <div className="min-w-56">
-                <span className="text-ink block">{m.displayName ?? "Unknown user"}</span>
+                <span className="text-foreground block">{m.displayName ?? "Unknown user"}</span>
                 {canSeeUsers && (
                   <span className="text-muted-foreground block text-xs">{m.email}</span>
                 )}
