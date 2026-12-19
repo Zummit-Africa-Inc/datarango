@@ -2555,7 +2555,9 @@
       "redemptionCommit": "Ufunguaji umelipwa",
       "redemptionRelease": "Zimerudishwa",
       "adjustment": "Marekebisho",
-      "purchase": "Zilizonunuliwa"
+      "purchase": "Zilizonunuliwa",
+      "clawback": "Imerudishwa",
+      "orgGift": "Zawadi kutoka shirika"
     },
     "unlockFailed": "Ufunguaji haukukamilika",
     "unlocked": "Kozi imefunguliwa",
@@ -4140,6 +4142,19 @@
         "date": "Tarehe",
         "amount": "Kiasi",
         "status": "Hali"
+      },
+      "give": {
+        "action": "Toa tokeni",
+        "title": "Mpe mwanachama tokeni",
+        "description": "Kutoka kwenye pochi ya shirika ({balance} zinapatikana). Sababu inaonekana kwenye taarifa yake na ya shirika.",
+        "member": "Mwanachama",
+        "memberPlaceholder": "Chagua mwanachama",
+        "amount": "Tokeni",
+        "reason": "Sababu",
+        "reasonPlaceholder": "Kwa mfano: bora katika kundi la uchanganuzi la robo ya 3",
+        "note": "Tokeni zilizotolewa hazihesabiwi kwenye kikomo cha mapato ya mwanachama. Huwezi kujipa tokeni mwenyewe.",
+        "submit": "Toa tokeni",
+        "giving": "Inatoa…"
       }
     }
   },

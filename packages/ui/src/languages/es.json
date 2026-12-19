@@ -2555,7 +2555,9 @@
       "redemptionCommit": "Desbloqueo liquidado",
       "redemptionRelease": "Reembolsado",
       "adjustment": "Ajuste",
-      "purchase": "Comprado"
+      "purchase": "Comprado",
+      "clawback": "Retirado",
+      "orgGift": "Regalo de la organización"
     },
     "unlockFailed": "El desbloqueo no se completó",
     "unlocked": "Curso desbloqueado",
@@ -4140,6 +4142,19 @@
         "date": "Fecha",
         "amount": "Importe",
         "status": "Estado"
+      },
+      "give": {
+        "action": "Dar tokens",
+        "title": "Dar tokens a un miembro",
+        "description": "Desde la billetera de la organización ({balance} disponibles). El motivo aparece en su extracto y en el de la organización.",
+        "member": "Miembro",
+        "memberPlaceholder": "Elige un miembro",
+        "amount": "Tokens",
+        "reason": "Motivo",
+        "reasonPlaceholder": "Por ejemplo: el mejor del grupo de analítica del T3",
+        "note": "Los tokens dados no cuentan para los límites de ganancias del miembro. No puedes darte tokens a ti mismo.",
+        "submit": "Dar tokens",
+        "giving": "Enviando…"
       }
     }
   },

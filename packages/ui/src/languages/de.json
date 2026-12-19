@@ -2761,7 +2761,9 @@
       "purchase": "Gekauft",
       "prizeHold": "Preispool reserviert",
       "prizePayout": "Preis",
-      "prizeRefund": "Preispool zurückgebucht"
+      "prizeRefund": "Preispool zurückgebucht",
+      "clawback": "Zurückgebucht",
+      "orgGift": "Geschenk der Organisation"
     },
     "unlockFailed": "Freischaltung nicht abgeschlossen",
     "unlocked": "Kurs freigeschaltet",
@@ -4491,6 +4493,19 @@
         "date": "Datum",
         "amount": "Betrag",
         "status": "Status"
+      },
+      "give": {
+        "action": "Tokens vergeben",
+        "title": "Tokens an ein Mitglied vergeben",
+        "description": "Aus dem Wallet der Organisation ({balance} verfügbar). Der Grund erscheint auf dem Kontoauszug des Mitglieds und der Organisation.",
+        "member": "Mitglied",
+        "memberPlaceholder": "Mitglied auswählen",
+        "amount": "Tokens",
+        "reason": "Grund",
+        "reasonPlaceholder": "Zum Beispiel: Beste:r im Q3-Analytics-Kurs",
+        "note": "Vergebene Tokens zählen nicht zu den Verdienstgrenzen des Mitglieds. Sie können sich selbst keine Tokens vergeben.",
+        "submit": "Tokens vergeben",
+        "giving": "Wird vergeben…"
       }
     }
   },

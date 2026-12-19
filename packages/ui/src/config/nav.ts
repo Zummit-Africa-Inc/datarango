@@ -406,6 +406,13 @@ export const ADMIN_NAV: NavGroup[] = [
         permission: "rewards:rules:view",
       },
       {
+        label: "Flagged Wallets",
+        href: "/rewards/flags",
+        icon: ShieldAlert,
+        keywords: ["tokens", "abuse", "clawback", "velocity", "farming"],
+        permission: "rewards:flags:view",
+      },
+      {
         label: "Billing Operations",
         href: "/billing",
         icon: Wallet,
