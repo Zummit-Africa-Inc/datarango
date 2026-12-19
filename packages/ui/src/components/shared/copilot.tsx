@@ -143,8 +143,8 @@ const AnswerView = ({ answer, names }: { answer: CopilotAnswer; names: CopilotNa
   };
 
   return (
-    <section className="border-hairline bg-card space-y-4 rounded-xs border p-4" aria-live="polite">
-      <p className="text-ink text-sm whitespace-pre-wrap">{answer.narrative}</p>
+    <section className="border-border bg-card space-y-4 rounded-xs border p-4" aria-live="polite">
+      <p className="text-foreground text-sm whitespace-pre-wrap">{answer.narrative}</p>
       {answer.template ? (
         <>
           <p className="text-muted-foreground text-xs">
@@ -156,7 +156,7 @@ const AnswerView = ({ answer, names }: { answer: CopilotAnswer; names: CopilotNa
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-muted-foreground border-hairline border-b text-xs">
+                  <tr className="text-muted-foreground border-border border-b text-xs">
                     {answer.columns.map((c) => (
                       <th
                         key={c.key}
@@ -169,11 +169,11 @@ const AnswerView = ({ answer, names }: { answer: CopilotAnswer; names: CopilotNa
                 </thead>
                 <tbody>
                   {answer.rows.map((row, i) => (
-                    <tr key={i} className="border-hairline border-b last:border-0">
+                    <tr key={i} className="border-border border-b last:border-0">
                       {answer.columns.map((c) => (
                         <td
                           key={c.key}
-                          className={`text-ink py-1.5 pe-3 ${c.kind === "number" || c.kind === "percent" ? "text-end tabular-nums" : ""}`}
+                          className={`text-foreground py-1.5 pe-3 ${c.kind === "number" || c.kind === "percent" ? "text-end tabular-nums" : ""}`}
                         >
                           {c.key === "metric"
                             ? label("columns", String(row[c.key]))
