@@ -26,7 +26,7 @@ export default function EditOrganizationPage() {
     >
       <Link
         href={`/organizations/${orgId}`}
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> Back to the organisation
       </Link>

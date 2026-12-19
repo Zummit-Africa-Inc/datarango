@@ -283,7 +283,9 @@ const useMemberColumns = (onAction: (member: OrgMember, action: MemberAction) =>
                   {memberLabel(member).charAt(0).toUpperCase()}
                 </span>
                 <span className="min-w-0">
-                  <span className="text-ink block truncate font-medium">{memberLabel(member)}</span>
+                  <span className="text-foreground block truncate font-medium">
+                    {memberLabel(member)}
+                  </span>
                   {member.displayName && member.email && (
                     <span className="text-muted-foreground block truncate text-xs">
                       {member.email}
@@ -444,7 +446,7 @@ const InviteTable = ({
             id: "email",
             header: t("email"),
             cell: ({ row: { original: invite } }) => (
-              <span className="text-ink block min-w-56 font-medium">{invite.email}</span>
+              <span className="text-foreground block min-w-56 font-medium">{invite.email}</span>
             ),
           },
           {

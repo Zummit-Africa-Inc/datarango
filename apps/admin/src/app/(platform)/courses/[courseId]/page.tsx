@@ -34,7 +34,7 @@ export default function CoursePage() {
     <PageLayout title="Course" subtitle="Details and outline.">
       <Link
         href="/courses"
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> All courses
       </Link>
@@ -70,9 +70,9 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
 
   return (
     <div className="space-y-6">
-      <div className="border-hairline bg-card flex flex-wrap items-start justify-between gap-4 rounded-xs border p-5">
+      <div className="border-border bg-card flex flex-wrap items-start justify-between gap-4 rounded-xs border p-5">
         <div className="min-w-0">
-          <p className="font-heading text-ink text-xl">{course.title}</p>
+          <p className="font-display text-foreground text-xl">{course.title}</p>
           <p className="text-muted-foreground text-sm">{course.summary}</p>
           <div className="mt-2 flex flex-wrap gap-1">
             <Badge tone={course.status === "published" ? "success" : "neutral"}>
@@ -130,8 +130,8 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
       )}
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <section className="border-hairline bg-card rounded-xs border p-5 lg:col-span-1">
-          <h2 className="text-ink mb-2 text-sm font-medium">Course</h2>
+        <section className="border-border bg-card rounded-xs border p-5 lg:col-span-1">
+          <h2 className="text-foreground mb-2 text-sm font-medium">Course</h2>
           <PropertyList
             items={[
               {
@@ -157,9 +157,9 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
           />
         </section>
 
-        <section className="border-hairline bg-card space-y-4 rounded-xs border p-5 lg:col-span-2">
+        <section className="border-border bg-card space-y-4 rounded-xs border p-5 lg:col-span-2">
           <div>
-            <h2 className="text-ink text-sm font-medium">Overview</h2>
+            <h2 className="text-foreground text-sm font-medium">Overview</h2>
             <p className="text-muted-foreground mt-1 text-sm whitespace-pre-line">
               {data.overview ?? "No overview yet."}
             </p>
@@ -191,8 +191,8 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
         </section>
       </div>
 
-      <section className="border-hairline bg-card rounded-xs border p-5">
-        <h2 className="text-ink mb-3 text-sm font-medium">
+      <section className="border-border bg-card rounded-xs border p-5">
+        <h2 className="text-foreground mb-3 text-sm font-medium">
           Outline · {data.modules.length} modules, {lessonCount} lessons
         </h2>
         <CourseOutline modules={data.modules} />

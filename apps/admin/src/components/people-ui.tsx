@@ -42,9 +42,9 @@ export const Notice = ({
   body: string;
   icon?: ReactNode;
 }) => (
-  <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+  <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
     {icon}
-    <p className="font-heading text-ink mt-3 text-lg">{title}</p>
+    <p className="font-display text-foreground mt-3 text-lg">{title}</p>
     <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">{body}</p>
   </div>
 );

@@ -38,21 +38,21 @@ export const GradingAnswerRow = ({
   const response = answer.response.join(", ").trim();
 
   return (
-    <li className="border-hairline bg-card rounded-xs border">
+    <li className="border-border bg-card rounded-xs border">
       <div className="flex items-start gap-3 px-4 py-3">
         <span className="text-muted-foreground w-6 shrink-0 pt-0.5 text-xs tabular-nums">
           {format.number(index + 1, { minimumIntegerDigits: 2 })}
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="text-ink text-sm font-medium">{answer.prompt}</p>
+          <p className="text-foreground text-sm font-medium">{answer.prompt}</p>
 
           <div className="mt-2">
             <p className="text-muted-foreground text-xs">{t("theirAnswer")}</p>
             {response ? (
               <p
                 className={cn(
-                  "text-ink mt-1 text-sm whitespace-pre-wrap",
+                  "text-foreground mt-1 text-sm whitespace-pre-wrap",
                   answer.kind === "codeSnippet" && "bg-muted rounded-xs p-2 font-mono text-xs",
                 )}
               >
@@ -94,7 +94,7 @@ export const GradingAnswerRow = ({
 
       {outstanding && (
         <form
-          className="border-hairline space-y-2 border-t px-4 py-3"
+          className="border-border space-y-2 border-t px-4 py-3"
           onSubmit={(e) => {
             e.preventDefault();
             onGrade(points, feedback);
@@ -151,7 +151,7 @@ export const GradingAnswerRow = ({
       )}
 
       {answer.needsManualGrading && answer.graded && answer.feedback && (
-        <p className="border-hairline text-muted-foreground border-t px-4 py-2 text-xs">
+        <p className="border-border text-muted-foreground border-t px-4 py-2 text-xs">
           {t("given", { feedback: answer.feedback })}
         </p>
       )}

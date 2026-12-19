@@ -50,8 +50,8 @@ export const OrgAiCard = ({ orgId }: { orgId: string }) => {
   const org = data?.org;
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-5">
-      <h2 className="text-ink mb-2 flex items-center gap-2 text-sm font-medium">
+    <section className="border-border bg-card rounded-xs border p-5">
+      <h2 className="text-foreground mb-2 flex items-center gap-2 text-sm font-medium">
         <Bot className="size-4" /> AI
         {org?.hasByok && <Badge variant="outline">Own key</Badge>}
         {org?.meteredOptIn && <Badge variant="outline">Metered</Badge>}
@@ -106,7 +106,7 @@ const Limits = ({ org, canManage }: { org: OrgAi; canManage: boolean }) => {
         );
       }}
     >
-      <h3 className="text-ink text-xs font-medium">Token allowances</h3>
+      <h3 className="text-foreground text-xs font-medium">Token allowances</h3>
       <div className="grid grid-cols-2 gap-2">
         {LIMITS.map(({ key, label, field, span }) => {
           const defaults = field === "limited" ? org.defaultLimited : org.defaultMetered;
@@ -171,7 +171,7 @@ const Minors = ({ org, canManage }: { org: OrgAi; canManage: boolean }) => {
 
   return (
     <form
-      className="border-hairline mt-5 space-y-2 border-t pt-4"
+      className="border-border mt-5 space-y-2 border-t pt-4"
       onSubmit={(e) => {
         e.preventDefault();
         if (!valid) return;
@@ -186,7 +186,7 @@ const Minors = ({ org, canManage }: { org: OrgAi; canManage: boolean }) => {
         );
       }}
     >
-      <h3 className="text-ink text-xs font-medium">Learners under 18</h3>
+      <h3 className="text-foreground text-xs font-medium">Learners under 18</h3>
       <div className="flex items-center gap-2">
         <Checkbox
           id="has-minors"

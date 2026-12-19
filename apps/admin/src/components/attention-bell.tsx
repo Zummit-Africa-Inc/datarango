@@ -36,7 +36,7 @@ export const AttentionBell = ({ items, total }: { items: AttentionItem[]; total:
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 p-0">
         <div className="border-b px-4 py-3">
-          <p className="font-heading text-sm">Needs your attention</p>
+          <p className="font-display text-sm">Needs your attention</p>
         </div>
         {items.length === 0 ? (
           <p className="text-muted-foreground px-4 py-6 text-center text-sm">
@@ -56,7 +56,7 @@ export const AttentionBell = ({ items, total }: { items: AttentionItem[]; total:
                     {item.more ? "+" : ""}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="text-ink block text-sm font-medium">{item.label}</span>
+                    <span className="text-foreground block text-sm font-medium">{item.label}</span>
                     <span className="text-muted-foreground block text-xs">{item.description}</span>
                   </span>
                   <ChevronRight className="text-muted-foreground size-4" />

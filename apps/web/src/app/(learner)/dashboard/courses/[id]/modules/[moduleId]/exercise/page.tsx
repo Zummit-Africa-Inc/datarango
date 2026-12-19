@@ -117,7 +117,7 @@ export default function ModuleExercisePage() {
     >
       <Link
         href={`/dashboard/courses/${courseId}`}
-        className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm transition-colors"
+        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
       >
         <ArrowLeft className="size-3.5 rtl:rotate-180" />
         {t("overview")}
@@ -127,9 +127,9 @@ export default function ModuleExercisePage() {
         // Done is done: a passed exercise (or anything in a finished course)
         // takes no more attempts, and the server refuses them too. Offering a
         // retake here only sent learners round in a circle.
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
           <CheckCircle2 className="text-success mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">
+          <p className="font-display text-foreground mt-3 text-lg">
             {exercisePassed ? t("passedTitle") : t("closedTitle")}
           </p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">
@@ -142,9 +142,9 @@ export default function ModuleExercisePage() {
       ) : !lessonsDone ? (
         // Said before the quiz rather than after it: an attempt taken now still
         // costs an attempt against the limit, and would not complete the module.
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
           <Lock className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">{t("lessonsFirst")}</p>
+          <p className="font-display text-foreground mt-3 text-lg">{t("lessonsFirst")}</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">
             {t.rich("rule", { em: (chunks) => <em>{chunks}</em> })}
             {remaining > 0 && <> {t("remaining", { count: remaining })}</>}

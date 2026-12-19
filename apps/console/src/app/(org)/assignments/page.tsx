@@ -96,7 +96,7 @@ export default function AssignmentsPage() {
             id: "course",
             header: t("course"),
             cell: ({ row: { original: a } }) => (
-              <span className="text-ink block min-w-56 font-medium">
+              <span className="text-foreground block min-w-56 font-medium">
                 {titles.get(a.courseId) ?? (
                   <span className="text-muted-foreground font-mono text-xs">
                     {a.courseId.slice(0, 8)}…
@@ -112,7 +112,7 @@ export default function AssignmentsPage() {
               const m = byUser.get(a.userId);
               return m ? (
                 <div className="min-w-48">
-                  <span className="text-ink block">{memberLabel(m)}</span>
+                  <span className="text-foreground block">{memberLabel(m)}</span>
                   {m.displayName && m.email && (
                     <span className="text-muted-foreground block text-xs">{m.email}</span>
                   )}
@@ -258,7 +258,7 @@ export default function AssignmentsPage() {
           shown: rows.length,
           count: assignments.length,
           link: (chunks) => (
-            <Link href="/progress" className="text-ink underline underline-offset-2">
+            <Link href="/progress" className="text-foreground underline underline-offset-2">
               {chunks}
             </Link>
           ),

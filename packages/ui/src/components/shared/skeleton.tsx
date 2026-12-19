@@ -48,8 +48,8 @@ const TableSkeleton = ({ columns = 6, rows = 8 }: { columns?: number; rows?: num
   const colWidths = ["w-8", "w-32", "w-24", "w-20", "w-28", "w-16"];
 
   return (
-    <div className="bg-card border-hairline w-full overflow-hidden rounded-xs border">
-      <div className="border-hairline bg-muted flex h-11 items-center gap-4 border-b px-4">
+    <div className="bg-card border-border w-full overflow-hidden rounded-xs border">
+      <div className="border-border bg-muted flex h-11 items-center gap-4 border-b px-4">
         {Array.from({ length: columns }, (_, i) => (
           <Shimmer key={i} className={cn("h-3", colWidths[i % colWidths.length])} />
         ))}
@@ -58,7 +58,7 @@ const TableSkeleton = ({ columns = 6, rows = 8 }: { columns?: number; rows?: num
         <div
           key={i}
           className={cn(
-            "border-hairline flex h-12 items-center gap-4 border-b px-4 last:border-0",
+            "border-border flex h-12 items-center gap-4 border-b px-4 last:border-0",
             i % 2 === 0 ? "bg-card" : "bg-background-subtle",
           )}
           style={{ animationDelay: `${i * 60}ms` }}
@@ -172,7 +172,7 @@ const PageSkeleton = () => (
       </div>
       <Shimmer className="h-9 w-28 rounded-xs" />
     </div>
-    <div className="border-hairline bg-card space-y-4 rounded-xs border p-4">
+    <div className="border-border bg-card space-y-4 rounded-xs border p-4">
       <div className="flex items-center gap-3">
         <Shimmer className="h-8 w-24 rounded-xs" />
         <Shimmer className="h-8 w-24 rounded-xs" />
@@ -198,7 +198,7 @@ const ListSkeleton = ({ count = 6 }: { count?: number }) => (
       {Array.from({ length: count }, (_, i) => (
         <div
           key={i}
-          className="bg-card border-hairline overflow-hidden rounded-xs border"
+          className="bg-card border-border overflow-hidden rounded-xs border"
           style={{ animationDelay: `${i * 80}ms` }}
         >
           <Shimmer className="h-36 w-full rounded-none" />
@@ -228,14 +228,14 @@ const ListSkeleton = ({ count = 6 }: { count?: number }) => (
 
 const ProfileSkeleton = () => (
   <div className="space-y-6">
-    <div className="bg-card border-hairline flex items-center gap-5 rounded-xs border p-6">
+    <div className="bg-card border-border flex items-center gap-5 rounded-xs border p-6">
       <Shimmer className="size-16 rounded-full" />
       <div className="space-y-2">
         <Shimmer className="h-5 w-36" />
         <Shimmer className="h-3.5 w-48" />
       </div>
     </div>
-    <div className="bg-card border-hairline space-y-5 rounded-xs border p-6">
+    <div className="bg-card border-border space-y-5 rounded-xs border p-6">
       {Array.from({ length: 4 }, (_, i) => (
         <div key={i} className="space-y-1.5">
           <Shimmer className="h-3 w-24" />

@@ -65,8 +65,8 @@ const DatasetPicker = ({ sessionId }: { sessionId: string }) => {
       />
 
       {mounted && (
-        <div role="status" className="border-hairline bg-muted/40 rounded-xs border p-3 text-sm">
-          <p className="text-ink flex items-center gap-1.5 font-medium">
+        <div role="status" className="border-border bg-muted/40 rounded-xs border p-3 text-sm">
+          <p className="text-foreground flex items-center gap-1.5 font-medium">
             <Check className="text-success size-4" />
             {t("added", { title: mounted.title, version: mounted.version })}
           </p>
@@ -89,11 +89,11 @@ const DatasetPicker = ({ sessionId }: { sessionId: string }) => {
       ) : datasets.length === 0 ? (
         <p className="text-muted-foreground py-6 text-center text-sm">{t("none")}</p>
       ) : (
-        <ul className="divide-hairline border-hairline max-h-80 divide-y overflow-y-auto rounded-xs border">
+        <ul className="divide-border border-border max-h-80 divide-y overflow-y-auto rounded-xs border">
           {datasets.map((dataset) => (
             <li key={dataset.id} className="flex items-center gap-3 px-3 py-2.5">
               <div className="min-w-0 flex-1">
-                <p className="text-ink truncate text-sm font-medium">{dataset.title}</p>
+                <p className="text-foreground truncate text-sm font-medium">{dataset.title}</p>
                 <p className="text-muted-foreground truncate text-xs">{dataset.summary}</p>
               </div>
               <Button

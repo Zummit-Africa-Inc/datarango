@@ -152,7 +152,7 @@ export const QuizRunner = ({
 
   if (!quiz) {
     return (
-      <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
+      <p className="text-muted-foreground border-border bg-card rounded-xs border px-4 py-8 text-center text-sm">
         {t("unavailable")}
       </p>
     );
@@ -204,9 +204,9 @@ export const QuizRunner = ({
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {proctoring && <ProctorBar policy={proctoring} proctor={proctor} />}
-      <div className="border-hairline bg-card rounded-xs border p-4">
+      <div className="border-border bg-card rounded-xs border p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-heading text-ink text-lg">{quiz.title}</h2>
+          <h2 className="font-display text-foreground text-lg">{quiz.title}</h2>
           <div className="flex items-center gap-2 text-xs">
             <Badge variant="outline">
               {t("passAt", {
@@ -271,7 +271,7 @@ const QuestionField = ({
   const t = useTranslations("quiz.question");
   const format = useFormatter();
   return (
-    <fieldset className="border-hairline bg-card rounded-xs border p-4" disabled={disabled}>
+    <fieldset className="border-border bg-card rounded-xs border p-4" disabled={disabled}>
       <legend className="sr-only">{t("legend", { n: index + 1 })}</legend>
       <div className="flex items-start gap-3">
         <span className="text-muted-foreground w-6 shrink-0 text-xs tabular-nums">
@@ -280,9 +280,9 @@ const QuestionField = ({
         <div className="min-w-0 flex-1">
           {question.kind === "notebook" ? (
             // Exercise prompts are written like lesson text: code, lists, data.
-            <Markdown className="text-ink text-sm">{question.prompt}</Markdown>
+            <Markdown className="text-foreground text-sm">{question.prompt}</Markdown>
           ) : (
-            <p className="text-ink text-sm font-medium">{question.prompt}</p>
+            <p className="text-foreground text-sm font-medium">{question.prompt}</p>
           )}
           <p className="text-muted-foreground mt-0.5 text-xs">
             {t("points", { count: question.points })}
@@ -331,14 +331,14 @@ const QuestionField = ({
             )}
 
             {question.kind === "notebook" && (
-              <div className="border-hairline bg-muted/40 overflow-hidden rounded-xs border">
+              <div className="border-border bg-muted/40 overflow-hidden rounded-xs border">
                 <CodeEditor
                   value={value[0] ?? question.starterCode}
                   language="python"
                   onChange={(code) => onChange([code])}
                   placeholder={t("pythonPlaceholder")}
                 />
-                <p className="border-hairline text-muted-foreground border-t px-3 py-1.5 text-xs">
+                <p className="border-border text-muted-foreground border-t px-3 py-1.5 text-xs">
                   {t("hiddenTests")}
                 </p>
               </div>
@@ -434,25 +434,25 @@ export const QuizResult = ({
       {heading && <p className="text-muted-foreground text-xs font-medium uppercase">{heading}</p>}
       <div
         className={cn(
-          "border-hairline bg-card flex items-start gap-3 rounded-xs border p-5",
+          "border-border bg-card flex items-start gap-3 rounded-xs border p-5",
           testing || reviewing
-            ? "border-sky-600/40"
+            ? "border-info/40"
             : passed
-              ? "border-emerald-600/40"
-              : "border-amber-600/40",
+              ? "border-success/40"
+              : "border-warning/40",
         )}
       >
         {testing ? (
-          <Loader2 className="mt-0.5 size-5 shrink-0 animate-spin text-sky-600" />
+          <Loader2 className="text-info mt-0.5 size-5 shrink-0 animate-spin" />
         ) : reviewing ? (
-          <Clock className="mt-0.5 size-5 shrink-0 text-sky-600" />
+          <Clock className="text-info mt-0.5 size-5 shrink-0" />
         ) : passed ? (
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-600" />
+          <CheckCircle2 className="text-success mt-0.5 size-5 shrink-0" />
         ) : (
-          <XCircle className="mt-0.5 size-5 shrink-0 text-amber-600" />
+          <XCircle className="text-warning mt-0.5 size-5 shrink-0" />
         )}
         <div>
-          <p className="font-heading text-ink text-lg">
+          <p className="font-display text-foreground text-lg">
             {testing
               ? t("testing")
               : reviewing && held
@@ -505,7 +505,7 @@ export const QuizResult = ({
 
               {/* Say plainly whether this counted, rather than leaving it implied. */}
               {passed && context !== "standalone" && (
-                <p className="mt-2 text-sm text-emerald-700">
+                <p className="text-success mt-2 text-sm">
                   {detail
                     ? t("counts")
                     : submitted.courseProgressAdvanced
@@ -523,11 +523,11 @@ export const QuizResult = ({
 
       {proctored && <ProctoringSummaryPanel attemptId={submitted.attemptId} />}
 
-      <div className="border-hairline bg-card rounded-xs border">
-        <p className="border-hairline text-muted-foreground border-b px-4 py-2 text-xs font-medium uppercase">
+      <div className="border-border bg-card rounded-xs border">
+        <p className="border-border text-muted-foreground border-b px-4 py-2 text-xs font-medium uppercase">
           {t("perQuestion")}
         </p>
-        <ul className="divide-hairline divide-y px-4">
+        <ul className="divide-border divide-y px-4">
           {(answers ?? submitted.answers).map((answer, index) => (
             <AnswerRow
               key={answer.questionId}
@@ -641,11 +641,11 @@ const AnswerRow = ({
     <li className="py-2 text-sm">
       <div className="flex items-center gap-3">
         {awaitingTests ? (
-          <Loader2 className="size-4 shrink-0 animate-spin text-sky-600" />
+          <Loader2 className="text-info size-4 shrink-0 animate-spin" />
         ) : answer.awaitingReview ? (
-          <Clock className="size-4 shrink-0 text-sky-600" />
+          <Clock className="text-info size-4 shrink-0" />
         ) : answer.correct ? (
-          <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
+          <CheckCircle2 className="text-success size-4 shrink-0" />
         ) : (
           <XCircle className="text-muted-foreground size-4 shrink-0" />
         )}
@@ -662,7 +662,7 @@ const AnswerRow = ({
       {detail?.testReport && <TestReportView report={detail.testReport} />}
       {detail?.feedback && (
         <p className="text-muted-foreground ms-7 mt-1.5 text-xs">
-          <span className="text-ink font-medium">{t("markerNote")}</span> {detail.feedback}
+          <span className="text-foreground font-medium">{t("markerNote")}</span> {detail.feedback}
         </p>
       )}
     </li>
@@ -675,8 +675,8 @@ const TestReportView = ({ report }: { report: TestReport }) => {
   if ("error" in report) {
     return (
       <div className="ms-7 mt-2">
-        <p className="text-ink text-xs font-medium">{t("didNotFinish")}</p>
-        <pre className="bg-destructive/5 text-ink mt-1 overflow-x-auto rounded-xs px-2 py-1.5 text-xs whitespace-pre-wrap">
+        <p className="text-foreground text-xs font-medium">{t("didNotFinish")}</p>
+        <pre className="bg-destructive/5 text-foreground mt-1 overflow-x-auto rounded-xs px-2 py-1.5 text-xs whitespace-pre-wrap">
           {report.error}
         </pre>
       </div>
@@ -692,12 +692,12 @@ const TestReportView = ({ report }: { report: TestReport }) => {
           {report.tests.map((test) => (
             <li key={test.name} className="flex items-start gap-2 text-xs">
               {test.passed ? (
-                <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="text-success mt-0.5 size-3.5 shrink-0" />
               ) : (
-                <XCircle className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
+                <XCircle className="text-warning mt-0.5 size-3.5 shrink-0" />
               )}
               <span className="min-w-0">
-                <code className="text-ink">{test.name}</code>
+                <code className="text-foreground">{test.name}</code>
                 {!test.passed && test.message && (
                   <span className="text-muted-foreground block wrap-break-word">
                     {test.message}

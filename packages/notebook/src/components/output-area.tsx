@@ -51,7 +51,7 @@ const OutputView = ({ output }: { output: Output }) => {
 
 const Ansi = ({ text: raw, className }: { text: string; className?: string }) => (
   <pre
-    className={`font-code text-ink text-xs leading-relaxed whitespace-pre-wrap ${className ?? ""}`}
+    className={`text-foreground font-mono text-xs leading-relaxed whitespace-pre-wrap ${className ?? ""}`}
   >
     {parseAnsi(raw).map((segment, i) => (
       <span key={i} style={{ color: segment.color, fontWeight: segment.bold ? 600 : undefined }}>
@@ -139,7 +139,7 @@ const HtmlFrame = ({ html }: { html: string }) => {
   }, []);
 
   return (
-    <div ref={probe} className="text-ink">
+    <div ref={probe} className="text-foreground">
       {color && (
         <iframe
           ref={ref}

@@ -16,7 +16,7 @@ export const AiSettings = () => {
   const { data: usage } = usePersonalAiUsage(on);
 
   return (
-    <section className="border-hairline rounded-xs border p-5">
+    <section className="border-border rounded-xs border p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <h2 className="text-base">{t("title")}</h2>

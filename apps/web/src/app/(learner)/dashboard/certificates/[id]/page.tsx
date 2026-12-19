@@ -26,7 +26,7 @@ export default function CertificatePage() {
   const back = (
     <Link
       href="/dashboard/certificates"
-      className="text-muted-foreground hover:text-ink inline-flex items-center gap-1.5 text-sm"
+      className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm"
     >
       <ArrowLeft className="size-4 rtl:rotate-180" />
       {t("title")}

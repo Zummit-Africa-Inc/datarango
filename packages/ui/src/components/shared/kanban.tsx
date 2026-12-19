@@ -217,7 +217,7 @@ function KanbanColumn<T extends KanbanItemBase>({
                   {onDelete && (
                     <button
                       onClick={onDelete}
-                      className="text-danger flex items-center gap-x-2 rounded-xs px-2.5 py-1.5 text-sm hover:bg-red-50 dark:hover:bg-red-950/30"
+                      className="text-danger hover:bg-danger-soft flex items-center gap-x-2 rounded-xs px-2.5 py-1.5 text-sm"
                     >
                       <Trash2 className="size-3.5" />
                       {t("delete")}

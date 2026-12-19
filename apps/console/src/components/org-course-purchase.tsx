@@ -52,17 +52,17 @@ export const OrgCoursePurchase = ({ courseId, title }: { courseId: string; title
   const amount = formatMoney(price.amountMinor, price.currency);
 
   return (
-    <div className="border-hairline bg-muted/30 flex flex-wrap items-center gap-3 rounded-xs border p-4">
+    <div className="border-border bg-muted/30 flex flex-wrap items-center gap-3 rounded-xs border p-4">
       {owned ? (
         <>
           <CheckCircle2 className="text-success size-5 shrink-0" />
-          <p className="text-ink text-sm">{t("owned")}</p>
+          <p className="text-foreground text-sm">{t("owned")}</p>
         </>
       ) : (
         <>
           <CreditCard className="text-muted-foreground size-5 shrink-0" />
           <div className="min-w-0 flex-1 text-sm">
-            <p className="text-ink font-medium">{t("paid", { amount })}</p>
+            <p className="text-foreground font-medium">{t("paid", { amount })}</p>
             <p className="text-muted-foreground">{t("paidHint")}</p>
           </div>
           {canBuy ? (

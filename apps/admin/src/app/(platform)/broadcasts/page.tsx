@@ -46,7 +46,7 @@ export default function BroadcastsPage() {
             header: "Message",
             cell: ({ row: { original: b } }) => (
               <div className="min-w-64">
-                <p className="text-ink font-medium">{b.title}</p>
+                <p className="text-foreground font-medium">{b.title}</p>
                 <p className="text-muted-foreground line-clamp-1 max-w-md text-xs">{b.body}</p>
                 <p className="text-muted-foreground mt-1 flex gap-2 text-xs">
                   <span>{categoryLabel(b.category)}</span>

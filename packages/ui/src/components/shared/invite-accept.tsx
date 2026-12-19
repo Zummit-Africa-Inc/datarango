@@ -263,7 +263,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
   if (invalid || !invite || !invite.redeemable) {
     return (
       <Panel icon={<MailWarning className="text-foreground-muted size-8" strokeWidth={1.5} />}>
-        <h1 className="font-heading text-foreground text-2xl">{t("invalid.title")}</h1>
+        <h1 className="font-display text-foreground text-2xl">{t("invalid.title")}</h1>
         <p className="text-foreground-muted mt-2 text-sm">
           {invite && !invite.redeemable
             ? invite.invitedBy
@@ -306,7 +306,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
         align="left"
         top={back("details")}
       >
-        <h1 className="font-heading text-foreground text-2xl">{t("code.title")}</h1>
+        <h1 className="font-display text-foreground text-2xl">{t("code.title")}</h1>
         <p className="text-foreground-muted mt-2 text-sm">
           {t.rich("code.sent", {
             email: sent?.sentTo ?? "",
@@ -357,7 +357,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
   if (step === "name") {
     return (
       <Panel icon={<OrgMark invite={invite} />} align="left" top={back("code")}>
-        <h1 className="font-heading text-foreground text-2xl">{t("name.title")}</h1>
+        <h1 className="font-display text-foreground text-2xl">{t("name.title")}</h1>
         <p className="text-foreground-muted mt-2 text-sm">
           {t("name.body", { org: invite.orgName, email: sent?.sentTo ?? invite.email })}
         </p>
@@ -392,7 +392,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
   if (step === "mfa") {
     return (
       <Panel icon={<OrgMark invite={invite} />} align="left" top={back("details")}>
-        <h1 className="font-heading text-foreground text-2xl">{t("mfa.title")}</h1>
+        <h1 className="font-display text-foreground text-2xl">{t("mfa.title")}</h1>
         <p className="text-foreground-muted mt-2 text-sm">
           {useRecovery ? t("mfa.recoveryBody") : t("mfa.appBody")}
         </p>
@@ -445,7 +445,7 @@ export const InviteAccept = (props: InviteAcceptProps) => {
           ? t("details.invitedBy", { name: invite.invitedBy })
           : t("details.invited")}
       </p>
-      <h1 className="font-heading text-foreground mt-1 text-2xl">{invite.orgName}</h1>
+      <h1 className="font-display text-foreground mt-1 text-2xl">{invite.orgName}</h1>
       <p className="mt-3">
         <span className="border-border text-foreground inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium">
           {roleLabel(t, invite.role)}
@@ -579,7 +579,7 @@ const Done = ({
 
   return (
     <Panel icon={<CheckCircle2 className="text-success size-8" strokeWidth={1.5} />}>
-      <h1 className="font-heading text-foreground text-2xl">
+      <h1 className="font-display text-foreground text-2xl">
         {t("done.title", { org: joined.orgName })}
       </h1>
       <p className="text-foreground-muted mt-2 text-sm">
@@ -657,7 +657,7 @@ const OrgMark = ({ invite }: { invite: InvitePreview }) =>
       }
     >
       {invite.orgName ? (
-        <span className="font-heading text-xl font-semibold">
+        <span className="font-display text-xl font-semibold">
           {invite.orgName.charAt(0).toUpperCase()}
         </span>
       ) : (

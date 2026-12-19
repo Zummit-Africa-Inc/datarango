@@ -50,7 +50,7 @@ export default function DatasetsPage() {
             header: "Dataset",
             cell: ({ row: { original: d } }) => (
               <div className="min-w-64">
-                <p className="text-ink font-medium">{d.title}</p>
+                <p className="text-foreground font-medium">{d.title}</p>
                 <p className="text-muted-foreground mono-data text-xs">{d.slug}</p>
               </div>
             ),

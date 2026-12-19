@@ -45,7 +45,7 @@ export function ProctoringReviewPage({ scope }: { scope: ReviewScope }) {
             header: t("columns.quiz"),
             cell: ({ row }) => (
               <div className="min-w-0">
-                <p className="text-ink truncate font-medium">{row.original.title}</p>
+                <p className="text-foreground truncate font-medium">{row.original.title}</p>
                 {/* An id, not a name: proctoring keeps no directory of learners. */}
                 <p className="text-muted-foreground font-mono text-xs">
                   {t("learner", { id: row.original.userId.slice(0, 8) })}

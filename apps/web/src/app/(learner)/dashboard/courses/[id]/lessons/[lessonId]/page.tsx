@@ -660,7 +660,7 @@ const LinkedMedia = ({ lesson }: { lesson: Lesson }) => {
         <div
           className={cn(
             "border-border overflow-hidden rounded-lg border bg-black",
-            isVideo ? "aspect-video" : platform === "spotify" ? "h-[232px]" : "h-44",
+            isVideo ? "aspect-video" : platform === "spotify" ? "h-58" : "h-44",
           )}
         >
           <iframe

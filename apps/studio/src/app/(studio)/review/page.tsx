@@ -78,8 +78,8 @@ export default function ReviewStatusPage() {
       {isLoading ? (
         <Skeleton skeleton="table" rows={4} columns={3} />
       ) : courses.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">Nothing to review yet</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
+          <p className="font-display text-foreground text-lg">Nothing to review yet</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
             Build a course, give every module an exercise, and submit it. A reviewer publishes it —
             that is the only way a course reaches learners.
@@ -109,7 +109,7 @@ export default function ReviewStatusPage() {
               const rejection = rejections.get(course.id);
               return rejection ? (
                 <p className="text-muted-foreground mt-1 text-sm">
-                  <span className="text-ink font-medium">Reviewer:</span> {rejection.reason}
+                  <span className="text-foreground font-medium">Reviewer:</span> {rejection.reason}
                 </p>
               ) : null;
             }}
@@ -143,7 +143,7 @@ const Section = ({
   renderDetail?: (course: Course) => React.ReactNode;
 }) => (
   <section>
-    <h2 className="text-ink font-heading mb-2 flex items-center gap-2 text-sm">
+    <h2 className="text-foreground font-display mb-2 flex items-center gap-2 text-sm">
       <Icon className="text-muted-foreground size-4" />
       {title}
       <span className="text-muted-foreground font-sans text-xs">({courses.length})</span>
@@ -159,7 +159,7 @@ const Section = ({
               <div className="min-w-0">
                 <Link
                   href={`/courses/${row.original.id}`}
-                  className="text-ink hover:text-primary truncate text-sm font-medium transition-colors"
+                  className="text-foreground hover:text-primary truncate text-sm font-medium transition-colors"
                 >
                   {row.original.title}
                 </Link>

@@ -52,8 +52,10 @@ export default function DeadLettersPage() {
   if (!canRead) {
     return (
       <PageLayout title="Failed notifications" subtitle="The notification dead-letter queue.">
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <p className="font-heading text-ink text-lg">You can&apos;t see failed notifications</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
+          <p className="font-display text-foreground text-lg">
+            You can&apos;t see failed notifications
+          </p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
             Failed notifications show recipients&apos; addresses, so reading them needs the
             notifications.view permission.
@@ -139,7 +141,7 @@ const deadLetterColumns = (selectable: boolean) =>
         header: "Recipient",
         cell: ({ row }) => (
           <div className="min-w-0">
-            <p className="text-ink truncate">{row.original.recipient}</p>
+            <p className="text-foreground truncate">{row.original.recipient}</p>
             <p className="text-muted-foreground text-xs">
               {row.original.channel} · {row.original.category}
             </p>
@@ -151,7 +153,7 @@ const deadLetterColumns = (selectable: boolean) =>
         header: "Template",
         cell: ({ row }) => (
           <div className="min-w-0">
-            <p className="mono-data text-ink truncate text-xs">{row.original.template}</p>
+            <p className="mono-data text-foreground truncate text-xs">{row.original.template}</p>
             <p className="text-muted-foreground text-xs">
               {row.original.attempts} attempt{row.original.attempts === 1 ? "" : "s"}
             </p>

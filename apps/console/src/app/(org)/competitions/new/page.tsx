@@ -344,36 +344,36 @@ export default function NewCompetitionPage() {
         <FormSection title={t("steps.review")} description={t("reviewHint")} cols={1}>
           <dl className="grid gap-3 text-sm sm:grid-cols-[12rem_1fr]">
             <dt className="text-muted-foreground">{t("fieldTitle")}</dt>
-            <dd className="text-ink">{title}</dd>
+            <dd className="text-foreground">{title}</dd>
             <dt className="text-muted-foreground">{t("slug")}</dt>
             <dd className="mono-data">{effectiveSlug}</dd>
             <dt className="text-muted-foreground">{t("data")}</dt>
-            <dd className="text-ink">
+            <dd className="text-foreground">
               {dataset?.title} · {t("versionNumber", { number: version?.number ?? 0 })}
             </dd>
             <dt className="text-muted-foreground">{t("scoring")}</dt>
-            <dd className="text-ink">
+            <dd className="text-foreground">
               {t("scoringValue", {
                 metric: tm(metric),
                 direction: HIGHER_IS_BETTER[metric] ? "higher" : "lower",
               })}
             </dd>
             <dt className="text-muted-foreground">{tk("section")}</dt>
-            <dd className="text-ink">
+            <dd className="text-foreground">
               {answerKey.file?.name} · {answerKey.idColumn} / {answerKey.targetColumn}
             </dd>
             <dt className="text-muted-foreground">{t("ends")}</dt>
-            <dd className="text-ink">
+            <dd className="text-foreground">
               {endsAt ? formatDate(new Date(endsAt).toISOString()) : t("notSet")}
             </dd>
             <dt className="text-muted-foreground">{t("perDay")}</dt>
-            <dd className="text-ink">{format.number(maxPerDay)}</dd>
+            <dd className="text-foreground">{format.number(maxPerDay)}</dd>
             <dt className="text-muted-foreground">{t("rewards")}</dt>
-            <dd className="text-ink">
+            <dd className="text-foreground">
               <PrizeSummary prize={previewPrize(prize)} />
             </dd>
             <dt className="text-muted-foreground">{t("grading")}</dt>
-            <dd className="text-ink">
+            <dd className="text-foreground">
               <GradingSummary grading={grading} />
             </dd>
           </dl>

@@ -398,7 +398,7 @@ export const NotebookEditor = ({
 
   if (loadError) {
     return (
-      <div className="border-hairline bg-card rounded-xs border p-6 text-sm">
+      <div className="border-border bg-card rounded-xs border p-6 text-sm">
         <p className="text-destructive font-medium">{t("couldNotOpen", { path })}</p>
         <p className="text-muted-foreground mt-1">{loadError}</p>
       </div>
@@ -419,7 +419,7 @@ export const NotebookEditor = ({
   // The app disables text selection globally; code and outputs must be copyable.
   return (
     <div className="space-y-3 [&_*]:select-text">
-      <div className="border-hairline bg-card sticky top-0 z-10 flex flex-wrap items-center gap-1.5 rounded-xs border px-2 py-1.5">
+      <div className="border-border bg-card sticky top-0 z-10 flex flex-wrap items-center gap-1.5 rounded-xs border px-2 py-1.5">
         <Button
           size="sm"
           variant="ghost"
@@ -439,7 +439,7 @@ export const NotebookEditor = ({
         <Button size="sm" variant="ghost" disabled={!kernel} onClick={() => void restart()}>
           <RotateCcw /> {t("restart")}
         </Button>
-        <span className="bg-hairline mx-1 h-5 w-px" />
+        <span className="bg-border mx-1 h-5 w-px" />
         <Button size="sm" variant="ghost" onClick={() => insertAfter(selected, "code")}>
           <Code2 /> {t("code")}
         </Button>
@@ -525,11 +525,11 @@ const CellView = ({
       onMouseDown={onSelect}
       className={cn(
         "group bg-card relative rounded-xs border transition-colors",
-        selected ? "border-ink/40" : "border-hairline",
+        selected ? "border-foreground/40" : "border-border",
       )}
     >
       <div className="flex">
-        <div className="text-muted-foreground font-code flex w-14 shrink-0 flex-col items-end gap-1 pt-2 pr-2 text-[11px]">
+        <div className="text-muted-foreground flex w-14 shrink-0 flex-col items-end gap-1 pt-2 pr-2 font-mono text-[11px]">
           {isCode ? (
             <>
               <button
@@ -537,7 +537,7 @@ const CellView = ({
                 aria-label={t("runCell")}
                 disabled={!canRun}
                 onClick={() => onRun(false)}
-                className="hover:text-ink rounded p-0.5 disabled:opacity-40"
+                className="hover:text-foreground rounded p-0.5 disabled:opacity-40"
               >
                 {cell.run === "running" ? (
                   <Loader2 className="size-4 animate-spin" />
@@ -587,7 +587,7 @@ const CellView = ({
 
       <div
         className={cn(
-          "bg-card border-hairline absolute -top-3 right-2 flex items-center gap-0.5 rounded-xs border px-1 shadow-xs",
+          "bg-card border-border absolute -top-3 right-2 flex items-center gap-0.5 rounded-xs border px-1 shadow-xs",
           selected ? "flex" : "hidden group-hover:flex",
         )}
       >
@@ -643,7 +643,7 @@ const SaveIndicator = ({ state, onSave }: { state: SaveState; onSave: () => void
       title={t("saveShortcut")}
       className={cn(
         "flex items-center gap-1 text-xs",
-        state === "error" ? "text-destructive" : "text-muted-foreground hover:text-ink",
+        state === "error" ? "text-destructive" : "text-muted-foreground hover:text-foreground",
       )}
     >
       {state === "saving" ? (

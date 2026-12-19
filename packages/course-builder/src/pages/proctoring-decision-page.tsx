@@ -139,7 +139,7 @@ export function ProctoringDecisionPage({
   const back = (
     <Link
       href="/proctoring"
-      className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm"
+      className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
     >
       <ArrowLeft className="size-4" />
       {t("back")}
@@ -161,7 +161,7 @@ export function ProctoringDecisionPage({
     <PageLayout title={session.title} subtitle={t("learner", { id: session.userId.slice(0, 8) })}>
       {back}
 
-      <div className="border-hairline bg-card flex flex-wrap items-center gap-3 rounded-xs border px-4 py-3 text-sm">
+      <div className="border-border bg-card flex flex-wrap items-center gap-3 rounded-xs border px-4 py-3 text-sm">
         <Badge variant="secondary">
           {session.reviewState === "decided" && session.outcome
             ? t(`outcome.${session.outcome}`)
@@ -179,7 +179,7 @@ export function ProctoringDecisionPage({
       </div>
 
       {data.appealReason && (
-        <div className="border-hairline bg-card space-y-1 rounded-xs border p-4">
+        <div className="border-border bg-card space-y-1 rounded-xs border p-4">
           <p className="text-sm font-medium">{t("appealReason")}</p>
           <p className="text-sm break-words whitespace-pre-wrap">{data.appealReason}</p>
         </div>
@@ -214,7 +214,7 @@ export function ProctoringDecisionPage({
 
       {data.canDecide && (
         <form
-          className="border-hairline bg-card space-y-4 rounded-xs border p-4"
+          className="border-border bg-card space-y-4 rounded-xs border p-4"
           onSubmit={(e) => {
             e.preventDefault();
             if (outcome) decide.mutate({ outcome, rationale: rationale.trim() });
@@ -232,8 +232,8 @@ export function ProctoringDecisionPage({
                 aria-checked={outcome === value}
                 onClick={() => setOutcome(value)}
                 className={cn(
-                  "border-hairline rounded-xs border p-3 text-left text-sm transition-colors",
-                  outcome === value ? "border-primary-500 bg-muted" : "hover:border-primary-500/40",
+                  "border-border rounded-xs border p-3 text-left text-sm transition-colors",
+                  outcome === value ? "border-primary bg-muted" : "hover:border-primary/40",
                 )}
               >
                 <p className="font-medium">{t(`outcome.${value}`)}</p>

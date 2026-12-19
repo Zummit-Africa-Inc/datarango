@@ -358,9 +358,9 @@ const StatementCard = ({
   };
 
   return (
-    <div className="border-hairline rounded-xs border p-4">
+    <div className="border-border rounded-xs border p-4">
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <span className="text-ink text-sm font-medium">{t("title", { n: index + 1 })}</span>
+        <span className="text-foreground text-sm font-medium">{t("title", { n: index + 1 })}</span>
         <Select
           value={statement.effect}
           onValueChange={(v) => onChange({ effect: v as PolicyEffect })}
@@ -393,7 +393,7 @@ const StatementCard = ({
       <p className="text-muted-foreground mb-2 text-xs font-medium uppercase">{t("actions")}</p>
       <label className="mb-3 flex items-center gap-2 text-sm">
         <Checkbox checked={all} onCheckedChange={(on) => setActions(on === true ? ["*"] : [])} />
-        <span className="text-ink">{t("every")}</span>
+        <span className="text-foreground">{t("every")}</span>
         <code className="text-muted-foreground text-xs">*</code>
       </label>
 
@@ -409,7 +409,7 @@ const StatementCard = ({
                   checked={areaOn}
                   onCheckedChange={(on) => toggleArea(group, permissions, on === true)}
                 />
-                <span className="text-ink font-medium">{groupTitle(group)}</span>
+                <span className="text-foreground font-medium">{groupTitle(group)}</span>
                 <code className="text-muted-foreground text-xs">{wildcard}</code>
               </label>
               <ul className="ms-6 space-y-1.5">
@@ -423,7 +423,7 @@ const StatementCard = ({
                         onCheckedChange={(on) => toggle(p, on === true)}
                       />
                       <span>
-                        <span className="text-ink block">{permissionLabel(p)}</span>
+                        <span className="text-foreground block">{permissionLabel(p)}</span>
                         <span className="text-muted-foreground block font-mono text-xs">{p}</span>
                       </span>
                     </label>

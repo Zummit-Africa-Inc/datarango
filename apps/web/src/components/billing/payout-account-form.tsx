@@ -121,7 +121,7 @@ export const PayoutAccountForm = () => {
   return (
     <form
       id="payout-account"
-      className="border-hairline space-y-4 rounded-xs border p-5"
+      className="border-border space-y-4 rounded-xs border p-5"
       onSubmit={(e) => {
         e.preventDefault();
         save.mutate(draft, {

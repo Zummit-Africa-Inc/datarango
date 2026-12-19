@@ -338,7 +338,11 @@ const GeneralTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings 
 const Fact = ({ label, value, mono }: { label: string; value: ReactNode; mono?: boolean }) => (
   <div>
     <p className="text-muted-foreground text-xs">{label}</p>
-    <p className={mono ? "mono-data text-ink mt-0.5 text-sm" : "text-ink mt-0.5 text-sm"}>
+    <p
+      className={
+        mono ? "mono-data text-foreground mt-0.5 text-sm" : "text-foreground mt-0.5 text-sm"
+      }
+    >
       {value}
     </p>
   </div>
@@ -401,11 +405,11 @@ const BrandingTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings
             <img
               src={logoUrl}
               alt=""
-              className="border-hairline size-10 rounded-sm border object-contain"
+              className="border-border size-10 rounded-sm border object-contain"
             />
           ) : (
             <span
-              className="bg-muted text-ink grid size-10 place-items-center rounded-sm font-semibold"
+              className="bg-muted text-foreground grid size-10 place-items-center rounded-sm font-semibold"
               style={
                 primaryColor && primaryValid
                   ? { backgroundColor: primaryColor, color: readableOn(primaryColor) }
@@ -416,7 +420,7 @@ const BrandingTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings
             </span>
           )}
           <div>
-            <p className="text-ink text-sm font-medium">{name}</p>
+            <p className="text-foreground text-sm font-medium">{name}</p>
             <p className="text-muted-foreground text-xs">{t("organization")}</p>
           </div>
         </div>
@@ -464,7 +468,7 @@ const ColorField = ({
         <input
           type="color"
           aria-label={t("pick", { label })}
-          className="border-hairline h-10 w-12 shrink-0 cursor-pointer rounded-xs border bg-transparent p-1"
+          className="border-border h-10 w-12 shrink-0 cursor-pointer rounded-xs border bg-transparent p-1"
           value={value && HEX.test(value) ? value : "#3b5bdb"}
           onChange={(e) => onChange(e.target.value)}
         />
@@ -608,7 +612,7 @@ const NotificationsTab = ({ orgId, settings }: { orgId: string; settings: OrgSet
         {row("sendInviteEmails", t("emailInvites"), t("emailInvitesHint"))}
       </FormSection>
       <FormSection title={t("admins")} description={t("adminsHint")} cols={1}>
-        <div className="divide-hairline divide-y">
+        <div className="divide-border divide-y">
           {row("notifyAdminsOnJoin", t("joins"), t("joinsHint"))}
           {row("notifyAdminsOnLeave", t("removed"), t("removedHint"))}
         </div>

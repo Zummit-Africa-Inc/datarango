@@ -90,7 +90,9 @@ const Directory = ({ type }: { type: UserType }) => {
         header: "Name",
         cell: ({ row }) => (
           <Link href={`/users/${row.original.userId}`} className="block min-w-56 hover:underline">
-            <span className="text-ink block truncate font-medium">{row.original.displayName}</span>
+            <span className="text-foreground block truncate font-medium">
+              {row.original.displayName}
+            </span>
             <span className="text-muted-foreground block truncate text-xs">
               {row.original.email}
             </span>
@@ -139,7 +141,7 @@ const Directory = ({ type }: { type: UserType }) => {
         cell: ({ row }) => (
           <span className="text-muted-foreground text-xs whitespace-nowrap">
             {signInMethods(row.original)}
-            {row.original.mfaEnabled && <span className="text-ink"> · 2FA</span>}
+            {row.original.mfaEnabled && <span className="text-foreground"> · 2FA</span>}
           </span>
         ),
       },

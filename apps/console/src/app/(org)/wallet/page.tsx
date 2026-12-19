@@ -114,9 +114,9 @@ export default function OrgWalletPage() {
           </div>
 
           {entries.length === 0 ? (
-            <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
+            <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
               <Coins className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-              <p className="font-heading text-ink mt-3 text-lg">{t("empty")}</p>
+              <p className="font-display text-foreground mt-3 text-lg">{t("empty")}</p>
               <p className="text-muted-foreground mt-1 text-sm">
                 {canBuy ? t("emptyHint") : t("emptyHintNoBuy")}
               </p>
@@ -146,7 +146,7 @@ const Purchases = ({ purchases }: { purchases: Purchase[] }) => {
             id: "pack",
             header: t("columns.pack"),
             cell: ({ row }) => (
-              <span className="text-ink font-medium">
+              <span className="text-foreground font-medium">
                 {t("pack", { tokens: format.number(row.original.tokens) })}
               </span>
             ),
@@ -194,7 +194,7 @@ const Purchases = ({ purchases }: { purchases: Purchase[] }) => {
 
   return (
     <section className="space-y-2">
-      <h2 className="text-ink text-sm font-medium">{t("purchases")}</h2>
+      <h2 className="text-foreground text-sm font-medium">{t("purchases")}</h2>
       <DataTable
         columns={columns}
         data={purchases}

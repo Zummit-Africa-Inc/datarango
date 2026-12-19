@@ -57,7 +57,7 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
               <div className="border-border bg-card rounded-lg border" key={module.id}>
                 <div className="border-border flex items-center gap-3 border-b px-4 py-3">
                   {done ? (
-                    <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="text-success size-4 shrink-0" />
                   ) : (
                     <Circle className="text-foreground-muted size-4 shrink-0" />
                   )}
@@ -84,7 +84,7 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
                         {isEnrolled ? (
                           lessonDone ? (
                             <CheckCircle2
-                              className="size-3.5 shrink-0 text-emerald-600"
+                              className="text-success size-3.5 shrink-0"
                               aria-label={t("completed")}
                             />
                           ) : (
@@ -135,7 +135,7 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
                   >
                     {isEnrolled && moduleProgress?.exercisePassed ? (
                       <CheckCircle2
-                        className="size-3.5 shrink-0 text-emerald-600"
+                        className="text-success size-3.5 shrink-0"
                         aria-label={t("passed")}
                       />
                     ) : isEnrolled ? (

@@ -34,21 +34,21 @@ export const GradingAnswerRow = ({
   const response = answer.response.join(", ").trim();
 
   return (
-    <li className="border-hairline bg-card rounded-xs border">
+    <li className="border-border bg-card rounded-xs border">
       <div className="flex items-start gap-3 px-4 py-3">
         <span className="text-muted-foreground w-6 shrink-0 pt-0.5 text-xs tabular-nums">
           {String(index + 1).padStart(2, "0")}
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="text-ink text-sm font-medium">{answer.prompt}</p>
+          <p className="text-foreground text-sm font-medium">{answer.prompt}</p>
 
           <div className="mt-2">
             <p className="text-muted-foreground text-xs">Their answer</p>
             {response ? (
               <p
                 className={cn(
-                  "text-ink mt-1 text-sm whitespace-pre-wrap",
+                  "text-foreground mt-1 text-sm whitespace-pre-wrap",
                   (answer.kind === "codeSnippet" || answer.kind === "notebook") &&
                     "bg-muted max-h-96 overflow-auto rounded-xs p-2 font-mono text-xs",
                 )}
@@ -89,7 +89,7 @@ export const GradingAnswerRow = ({
 
       {outstanding && (
         <form
-          className="border-hairline space-y-2 border-t px-4 py-3"
+          className="border-border space-y-2 border-t px-4 py-3"
           onSubmit={(e) => {
             e.preventDefault();
             onGrade(points, feedback);
@@ -144,7 +144,7 @@ export const GradingAnswerRow = ({
       )}
 
       {answer.needsManualGrading && answer.graded && answer.feedback && (
-        <p className="border-hairline text-muted-foreground border-t px-4 py-2 text-xs">
+        <p className="border-border text-muted-foreground border-t px-4 py-2 text-xs">
           Your feedback: {answer.feedback}
         </p>
       )}
@@ -172,24 +172,24 @@ const TestReport = ({ json }: { json: string }) => {
     <div className="mt-3">
       <p className="text-muted-foreground text-xs">Tests</p>
       {"error" in report ? (
-        <pre className="bg-destructive/5 text-ink mt-1 overflow-x-auto rounded-xs px-2 py-1.5 text-xs whitespace-pre-wrap">
+        <pre className="bg-destructive/5 text-foreground mt-1 overflow-x-auto rounded-xs px-2 py-1.5 text-xs whitespace-pre-wrap">
           {report.error}
         </pre>
       ) : (
         <>
-          <p className="text-ink mt-1 text-sm">
+          <p className="text-foreground mt-1 text-sm">
             {report.passed} of {report.total} passed
           </p>
           <ul className="mt-1 space-y-0.5">
             {report.tests?.map((test) => (
               <li key={test.name} className="flex items-start gap-2 text-xs">
                 {test.passed ? (
-                  <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-emerald-600" />
+                  <CheckCircle2 className="text-success mt-0.5 size-3.5 shrink-0" />
                 ) : (
-                  <XCircle className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
+                  <XCircle className="text-warning mt-0.5 size-3.5 shrink-0" />
                 )}
                 <span className="min-w-0">
-                  <code className="text-ink">{test.name}</code>
+                  <code className="text-foreground">{test.name}</code>
                   {!test.passed && test.message && (
                     <span className="text-muted-foreground block wrap-break-word">
                       {test.message}
