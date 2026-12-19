@@ -4232,6 +4232,17 @@
       "cardDoneTitle": "Kadi imehifadhiwa",
       "cardDoneBody": "Usasishaji utatozwa kwenye kadi hii. Malipo ya ukaguzi yanarejeshwa.",
       "toBilling": "Rudi kwenye malipo"
+    },
+    "insights": {
+      "title": "Uliza AI",
+      "subtitle": "Maswali kuhusu masomo ya shirika lako, yanajibiwa kutoka kwenye ripoti zako.",
+      "unknownMember": "Mwanachama wa zamani",
+      "unknownCourse": "Kozi",
+      "examples": {
+        "behind": "Nani anabaki nyuma?",
+        "courses": "Kila kozi inaendeleaje?",
+        "trend": "Wanachama walikuwa na shughuli kiasi gani katika wiki 8 zilizopita?"
+      }
     }
   },
   "floatingLoader": {
@@ -5418,5 +5429,63 @@
     "confirm": "Thibitisha usajili",
     "confirming": "Inathibitisha…",
     "home": "Rudi Datarango"
+  },
+  "copilot": {
+    "placeholder": "Uliza swali kuhusu data yako",
+    "ask": "Uliza",
+    "asking": "Inafanya kazi…",
+    "how": "AI inachagua moja ya ripoti zako zilizopo na kuifupisha. Namba kwenye jedwali zinatoka moja kwa moja kwenye ripoti hiyo, kwa ruhusa zako. Inatumia tokeni za AI.",
+    "source": "Kutoka kwenye ripoti: {report}",
+    "noRows": "Ripoti bado haina safu.",
+    "canAnswer": "Ninaweza kujibu kutoka kwenye ripoti hizi:",
+    "yes": "Ndiyo",
+    "no": "Hapana",
+    "reports": {
+      "org_summary": "Muhtasari wa shirika",
+      "completion_by_course": "Ukamilishaji kwa kozi",
+      "members_falling_behind": "Wanachama walio nyuma",
+      "top_learners": "Wanafunzi wanaoongoza",
+      "weekly_activity": "Shughuli za kila wiki",
+      "busiest_days": "Siku zenye shughuli nyingi",
+      "course_progress": "Maendeleo katika kozi moja",
+      "open_wallet_flags": "Alama za pochi zilizo wazi",
+      "review_queue": "Foleni ya ukaguzi wa kozi"
+    },
+    "columns": {
+      "metric": "Kipimo",
+      "value": "Thamani",
+      "assignments": "Ugawaji",
+      "membersAssigned": "Wanachama waliogawiwa",
+      "courses": "Kozi",
+      "courseId": "Kozi",
+      "assigned": "Waliogawiwa",
+      "completed": "Waliokamilisha",
+      "inProgress": "Wanaendelea",
+      "notStarted": "Hawajaanza",
+      "completionRate": "Kiwango cha ukamilishaji",
+      "averageProgress": "Wastani wa maendeleo",
+      "userId": "Mwanachama",
+      "percentComplete": "% imekamilika",
+      "lastActivityAt": "Mara ya mwisho",
+      "lessonsCompleted30d": "Masomo (siku 30)",
+      "coursesCompleted": "Kozi zilizokamilika",
+      "coursesAssigned": "Kozi zilizogawiwa",
+      "weekStart": "Wiki ya",
+      "activeLearners": "Wanafunzi hai",
+      "lessonsCompleted": "Masomo yaliyokamilika",
+      "completions": "Ukamilishaji",
+      "day": "Siku",
+      "lessonsTotal": "Jumla ya masomo",
+      "modulesCompleted": "Moduli zilizokamilika",
+      "modulesTotal": "Jumla ya moduli",
+      "kind": "Aina",
+      "detail": "Maelezo",
+      "createdAt": "Iliwekwa alama",
+      "title": "Kichwa",
+      "creatorId": "Mtayarishaji",
+      "moduleCount": "Moduli",
+      "submittedAt": "Iliwasilishwa",
+      "publicListing": "Orodha tu"
+    }
   }
 }

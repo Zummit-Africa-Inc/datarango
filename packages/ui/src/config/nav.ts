@@ -249,6 +249,13 @@ export const ORG_NAV: NavGroup[] = [
         keywords: ["progress"],
       },
       {
+        label: "Ask AI",
+        href: "/insights",
+        icon: Sparkles,
+        permission: "org.reports.view",
+        keywords: ["ai", "copilot", "questions", "analytics", "insights"],
+      },
+      {
         label: "Billing",
         href: "/billing",
         icon: CreditCard,
@@ -411,6 +418,12 @@ export const ADMIN_NAV: NavGroup[] = [
         icon: ShieldAlert,
         keywords: ["tokens", "abuse", "clawback", "velocity", "farming"],
         permission: "rewards:flags:view",
+      },
+      {
+        label: "Ask AI",
+        href: "/ask",
+        icon: Sparkles,
+        keywords: ["ai", "copilot", "questions", "flags", "review queue"],
       },
       {
         label: "Platform AI Spend",

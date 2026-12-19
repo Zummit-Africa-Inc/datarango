@@ -4232,6 +4232,17 @@
       "cardDoneTitle": "Carte enregistrée",
       "cardDoneBody": "Les renouvellements seront débités sur cette carte. Le débit de vérification est en cours de remboursement.",
       "toBilling": "Retour à la facturation"
+    },
+    "insights": {
+      "title": "Demander à l'IA",
+      "subtitle": "Des questions sur l'apprentissage de votre organisation, avec des réponses tirées de vos rapports.",
+      "unknownMember": "Ancien membre",
+      "unknownCourse": "Cours",
+      "examples": {
+        "behind": "Qui prend du retard ?",
+        "courses": "Comment avance chaque cours ?",
+        "trend": "Quelle a été l'activité des membres ces 8 dernières semaines ?"
+      }
     }
   },
   "floatingLoader": {
@@ -5418,5 +5429,63 @@
     "confirm": "Confirmer l'abonnement",
     "confirming": "Confirmation…",
     "home": "Retour à Datarango"
+  },
+  "copilot": {
+    "placeholder": "Posez une question sur vos données",
+    "ask": "Demander",
+    "asking": "En cours…",
+    "how": "L'IA choisit l'un de vos rapports existants et le résume. Les chiffres du tableau viennent directement de ce rapport, avec vos permissions. Utilise des jetons d'IA.",
+    "source": "D'après le rapport : {report}",
+    "noRows": "Le rapport n'a encore aucune ligne.",
+    "canAnswer": "Je peux répondre à partir de ces rapports :",
+    "yes": "Oui",
+    "no": "Non",
+    "reports": {
+      "org_summary": "Synthèse de l'organisation",
+      "completion_by_course": "Achèvement par cours",
+      "members_falling_behind": "Membres en retard",
+      "top_learners": "Apprenants les plus actifs",
+      "weekly_activity": "Activité hebdomadaire",
+      "busiest_days": "Jours les plus actifs",
+      "course_progress": "Progression dans un cours",
+      "open_wallet_flags": "Signalements de portefeuilles ouverts",
+      "review_queue": "File de revue des cours"
+    },
+    "columns": {
+      "metric": "Indicateur",
+      "value": "Valeur",
+      "assignments": "Affectations",
+      "membersAssigned": "Membres affectés",
+      "courses": "Cours",
+      "courseId": "Cours",
+      "assigned": "Affectés",
+      "completed": "Terminés",
+      "inProgress": "En cours",
+      "notStarted": "Pas commencés",
+      "completionRate": "Taux d'achèvement",
+      "averageProgress": "Progression moyenne",
+      "userId": "Membre",
+      "percentComplete": "% terminé",
+      "lastActivityAt": "Dernière activité",
+      "lessonsCompleted30d": "Leçons (30 jours)",
+      "coursesCompleted": "Cours terminés",
+      "coursesAssigned": "Cours affectés",
+      "weekStart": "Semaine du",
+      "activeLearners": "Apprenants actifs",
+      "lessonsCompleted": "Leçons terminées",
+      "completions": "Achèvements",
+      "day": "Jour",
+      "lessonsTotal": "Total des leçons",
+      "modulesCompleted": "Modules terminés",
+      "modulesTotal": "Total des modules",
+      "kind": "Type",
+      "detail": "Détail",
+      "createdAt": "Signalé le",
+      "title": "Titre",
+      "creatorId": "Créateur",
+      "moduleCount": "Modules",
+      "submittedAt": "Soumis le",
+      "publicListing": "Référencement seul"
+    }
   }
 }

@@ -4583,6 +4583,17 @@
       "cardDoneTitle": "Karte gespeichert",
       "cardDoneBody": "Verlängerungen werden über diese Karte abgerechnet. Die Prüfbelastung wird erstattet.",
       "toBilling": "Zurück zur Abrechnung"
+    },
+    "insights": {
+      "title": "KI fragen",
+      "subtitle": "Fragen zum Lernen in Ihrer Organisation, beantwortet aus Ihren Berichten.",
+      "unknownMember": "Ehemaliges Mitglied",
+      "unknownCourse": "Kurs",
+      "examples": {
+        "behind": "Wer gerät in Rückstand?",
+        "courses": "Wie läuft jeder Kurs?",
+        "trend": "Wie aktiv waren die Mitglieder in den letzten 8 Wochen?"
+      }
     }
   },
   "difficulty": {
@@ -5926,5 +5937,63 @@
     "confirm": "Abonnement bestätigen",
     "confirming": "Wird bestätigt…",
     "home": "Zurück zu Datarango"
+  },
+  "copilot": {
+    "placeholder": "Stellen Sie eine Frage zu Ihren Daten",
+    "ask": "Fragen",
+    "asking": "Wird bearbeitet…",
+    "how": "Die KI wählt einen Ihrer vorhandenen Berichte und fasst ihn zusammen. Die Zahlen in der Tabelle stammen direkt aus diesem Bericht, mit Ihren Berechtigungen. Verbraucht KI-Tokens.",
+    "source": "Aus dem Bericht: {report}",
+    "noRows": "Der Bericht hat noch keine Zeilen.",
+    "canAnswer": "Ich kann aus diesen Berichten antworten:",
+    "yes": "Ja",
+    "no": "Nein",
+    "reports": {
+      "org_summary": "Übersicht der Organisation",
+      "completion_by_course": "Abschluss je Kurs",
+      "members_falling_behind": "Mitglieder im Rückstand",
+      "top_learners": "Aktivste Lernende",
+      "weekly_activity": "Wöchentliche Aktivität",
+      "busiest_days": "Aktivste Tage",
+      "course_progress": "Fortschritt in einem Kurs",
+      "open_wallet_flags": "Offene Wallet-Markierungen",
+      "review_queue": "Kurs-Prüfwarteschlange"
+    },
+    "columns": {
+      "metric": "Kennzahl",
+      "value": "Wert",
+      "assignments": "Zuweisungen",
+      "membersAssigned": "Zugewiesene Mitglieder",
+      "courses": "Kurse",
+      "courseId": "Kurs",
+      "assigned": "Zugewiesen",
+      "completed": "Abgeschlossen",
+      "inProgress": "In Bearbeitung",
+      "notStarted": "Nicht begonnen",
+      "completionRate": "Abschlussquote",
+      "averageProgress": "Ø Fortschritt",
+      "userId": "Mitglied",
+      "percentComplete": "% abgeschlossen",
+      "lastActivityAt": "Zuletzt aktiv",
+      "lessonsCompleted30d": "Lektionen (30 Tage)",
+      "coursesCompleted": "Kurse abgeschlossen",
+      "coursesAssigned": "Kurse zugewiesen",
+      "weekStart": "Woche ab",
+      "activeLearners": "Aktive Lernende",
+      "lessonsCompleted": "Lektionen abgeschlossen",
+      "completions": "Abschlüsse",
+      "day": "Tag",
+      "lessonsTotal": "Lektionen gesamt",
+      "modulesCompleted": "Module abgeschlossen",
+      "modulesTotal": "Module gesamt",
+      "kind": "Art",
+      "detail": "Detail",
+      "createdAt": "Markiert am",
+      "title": "Titel",
+      "creatorId": "Ersteller",
+      "moduleCount": "Module",
+      "submittedAt": "Eingereicht am",
+      "publicListing": "Nur Listung"
+    }
   }
 }
