@@ -35,7 +35,9 @@ export const NewsletterSignup = () => {
       }
       const body = (await res.json().catch(() => null)) as { type?: string; code?: string } | null;
       const code = body?.type ?? body?.code;
-      setState(res.status === 429 ? "tooMany" : code === "newsletter.invalid_email" ? "invalid" : "error");
+      setState(
+        res.status === 429 ? "tooMany" : code === "newsletter.invalid_email" ? "invalid" : "error",
+      );
     } catch {
       setState("error");
     }
@@ -54,7 +56,7 @@ export const NewsletterSignup = () => {
         <Input
           aria-label={t("label")}
           autoComplete="email"
-          className="border-white/15 bg-white/5 text-on-band placeholder:text-on-band-muted"
+          className="text-on-band placeholder:text-on-band-muted border-white/15 bg-white/5"
           onChange={(e) => {
             setEmail(e.target.value);
             if (state !== "sending") setState("idle");
