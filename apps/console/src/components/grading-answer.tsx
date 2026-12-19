@@ -139,7 +139,6 @@ export const GradingAnswerRow = ({
                       answer: response,
                       pointsAvailable: answer.pointsAvailable,
                       kind: answer.kind,
-                      testReport: answer.autoGradeReport ?? null,
                     },
                     {
                       onSuccess: (suggested) => {
