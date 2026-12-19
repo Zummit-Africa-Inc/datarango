@@ -873,7 +873,9 @@
       "passwordSet": "Mot de passe défini",
       "othersSignedOut": "Vos autres appareils seront déconnectés d'ici 10 minutes.",
       "allCaughtUp": "Tout est à jour",
-      "preferencesSaved": "Préférences enregistrées"
+      "preferencesSaved": "Préférences enregistrées",
+      "newsletterPending": "Consultez votre boîte de réception pour confirmer votre abonnement",
+      "newsletterOff": "Vous êtes désabonné de la newsletter"
     },
     "mfa": {
       "startFailed": "Impossible de lancer la configuration à deux facteurs.",
@@ -959,6 +961,11 @@
       "channel": {
         "email": "E-mail",
         "inApp": "Dans l'application"
+      },
+      "newsletter": {
+        "label": "Newsletter Datarango",
+        "detail": "Nouveaux cours, compétitions et astuces data, environ une fois par mois.",
+        "pending": "Consultez votre boîte de réception : nous avons envoyé un lien de confirmation à l'e-mail de votre compte."
       }
     },
     "inbox": {
@@ -1375,7 +1382,19 @@
       "terms": "Conditions d'utilisation"
     },
     "copyright": "© {year} Datarango. Tous droits réservés.",
-    "madeFor": "Conçu pour celles et ceux qui construisent, partout."
+    "madeFor": "Conçu pour celles et ceux qui construisent, partout.",
+    "newsletter": {
+      "title": "Recevez la newsletter",
+      "body": "Nouveaux cours, compétitions et astuces data, environ une fois par mois. Désabonnement à tout moment.",
+      "label": "Adresse e-mail",
+      "placeholder": "vous@exemple.com",
+      "submit": "S'abonner",
+      "sending": "Abonnement…",
+      "sent": "Consultez votre boîte de réception : un lien vous permet de confirmer votre abonnement.",
+      "invalid": "Saisissez une adresse e-mail valide.",
+      "tooMany": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "error": "Un problème est survenu. Veuillez réessayer."
+    }
   },
   "cookies": {
     "open": "Ouvrir les préférences de cookies",
@@ -5262,5 +5281,22 @@
       "discussions": "les discussions de cours",
       "marketing": "les actualités et offres"
     }
+  },
+  "newsletterConfirm": {
+    "ready": {
+      "title": "Confirmez votre abonnement",
+      "body": "Confirmez pour recevoir la newsletter Datarango."
+    },
+    "done": {
+      "title": "Vous êtes abonné",
+      "body": "Merci d'avoir confirmé. Vous pouvez vous désabonner depuis n'importe quel e-mail de la newsletter."
+    },
+    "error": {
+      "title": "Ce lien n'a pas fonctionné",
+      "body": "Il a peut-être expiré ou déjà été utilisé. Vous pouvez vous réabonner depuis le pied de page de notre site."
+    },
+    "confirm": "Confirmer l'abonnement",
+    "confirming": "Confirmation…",
+    "home": "Retour à Datarango"
   }
 }

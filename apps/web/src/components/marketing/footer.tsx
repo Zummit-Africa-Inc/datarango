@@ -4,6 +4,8 @@ import Link from "next/link";
 import { FacebookIcon, InstagramIcon, TwitterIcon, YouTubeIcon } from "@datarango/ui";
 import { Logo } from "@datarango/ui";
 
+import { NewsletterSignup } from "./newsletter-signup";
+
 const COLUMNS = [
   {
     heading: "product",
@@ -78,6 +80,7 @@ export const MarketingFooter = () => {
               {t("tagline")}
             </p>
           </div>
+          <NewsletterSignup />
           <div className="flex items-center gap-x-4">
             {ROWS.map((row) => (
               <Link

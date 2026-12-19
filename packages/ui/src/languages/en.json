@@ -946,7 +946,9 @@
       "passwordSet": "Password set",
       "othersSignedOut": "Other devices will be signed out within 10 minutes.",
       "allCaughtUp": "All caught up",
-      "preferencesSaved": "Preferences saved"
+      "preferencesSaved": "Preferences saved",
+      "newsletterPending": "Check your inbox to confirm your subscription",
+      "newsletterOff": "You're unsubscribed from the newsletter"
     },
     "mfa": {
       "startFailed": "Couldn't start two-factor setup.",
@@ -1032,6 +1034,11 @@
       "channel": {
         "email": "Email",
         "inApp": "In-app"
+      },
+      "newsletter": {
+        "label": "Datarango newsletter",
+        "detail": "New courses, competitions and data tips, about once a month.",
+        "pending": "Check your inbox: we sent a confirmation link to your account email."
       }
     },
     "inbox": {
@@ -1537,7 +1544,19 @@
       "terms": "Terms of use"
     },
     "copyright": "© {year} Datarango. All rights reserved.",
-    "madeFor": "Made for builders, everywhere."
+    "madeFor": "Made for builders, everywhere.",
+    "newsletter": {
+      "title": "Get the newsletter",
+      "body": "New courses, competitions and data tips, about once a month. Unsubscribe anytime.",
+      "label": "Email address",
+      "placeholder": "you@example.com",
+      "submit": "Subscribe",
+      "sending": "Subscribing…",
+      "sent": "Check your inbox for a link to confirm your subscription.",
+      "invalid": "Enter a valid email address.",
+      "tooMany": "Too many attempts. Please try again in a few minutes.",
+      "error": "Something went wrong. Please try again."
+    }
   },
   "cookies": {
     "open": "Open cookie preferences",
@@ -5770,5 +5789,22 @@
       "discussions": "course discussions",
       "marketing": "news and offers"
     }
+  },
+  "newsletterConfirm": {
+    "ready": {
+      "title": "Confirm your subscription",
+      "body": "Confirm to start getting the Datarango newsletter."
+    },
+    "done": {
+      "title": "You're subscribed",
+      "body": "Thanks for confirming. You can unsubscribe from any newsletter email."
+    },
+    "error": {
+      "title": "This link didn't work",
+      "body": "It may have expired or already been used. You can subscribe again from the footer of our website."
+    },
+    "confirm": "Confirm subscription",
+    "confirming": "Confirming…",
+    "home": "Back to Datarango"
   }
 }

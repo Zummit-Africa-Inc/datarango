@@ -946,7 +946,9 @@
       "passwordSet": "Passwort festgelegt",
       "othersSignedOut": "Andere Geräte werden innerhalb von 10 Minuten abgemeldet.",
       "allCaughtUp": "Alles auf dem neuesten Stand",
-      "preferencesSaved": "Einstellungen gespeichert"
+      "preferencesSaved": "Einstellungen gespeichert",
+      "newsletterPending": "Sieh in deinem Posteingang nach, um dein Abonnement zu bestätigen",
+      "newsletterOff": "Du hast den Newsletter abbestellt"
     },
     "mfa": {
       "startFailed": "Die Einrichtung der Zwei-Faktor-Authentifizierung konnte nicht gestartet werden.",
@@ -1032,6 +1034,11 @@
       "channel": {
         "email": "E-Mail",
         "inApp": "In-App"
+      },
+      "newsletter": {
+        "label": "Datarango-Newsletter",
+        "detail": "Neue Kurse, Wettbewerbe und Daten-Tipps, etwa einmal im Monat.",
+        "pending": "Sieh in deinem Posteingang nach: Wir haben einen Bestätigungslink an die E-Mail-Adresse deines Kontos geschickt."
       }
     },
     "inbox": {
@@ -1537,7 +1544,19 @@
       "terms": "Nutzungsbedingungen"
     },
     "copyright": "© {year} Datarango. Alle Rechte vorbehalten.",
-    "madeFor": "Gemacht für Macher:innen, überall."
+    "madeFor": "Gemacht für Macher:innen, überall.",
+    "newsletter": {
+      "title": "Newsletter abonnieren",
+      "body": "Neue Kurse, Wettbewerbe und Daten-Tipps, etwa einmal im Monat. Jederzeit abbestellbar.",
+      "label": "E-Mail-Adresse",
+      "placeholder": "du@beispiel.de",
+      "submit": "Abonnieren",
+      "sending": "Wird abonniert…",
+      "sent": "Sieh in deinem Posteingang nach: Wir haben dir einen Link zur Bestätigung geschickt.",
+      "invalid": "Gib eine gültige E-Mail-Adresse ein.",
+      "tooMany": "Zu viele Versuche. Bitte versuche es in ein paar Minuten erneut.",
+      "error": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    }
   },
   "cookies": {
     "open": "Cookie-Einstellungen öffnen",
@@ -5770,5 +5789,22 @@
       "discussions": "Kursdiskussionen",
       "marketing": "Neuigkeiten und Angeboten"
     }
+  },
+  "newsletterConfirm": {
+    "ready": {
+      "title": "Abonnement bestätigen",
+      "body": "Bestätige, um den Datarango-Newsletter zu erhalten."
+    },
+    "done": {
+      "title": "Du hast den Newsletter abonniert",
+      "body": "Danke für die Bestätigung. Du kannst ihn in jeder Newsletter-E-Mail abbestellen."
+    },
+    "error": {
+      "title": "Dieser Link hat nicht funktioniert",
+      "body": "Er ist vielleicht abgelaufen oder wurde schon verwendet. Du kannst dich über die Fußzeile unserer Website erneut anmelden."
+    },
+    "confirm": "Abonnement bestätigen",
+    "confirming": "Wird bestätigt…",
+    "home": "Zurück zu Datarango"
   }
 }

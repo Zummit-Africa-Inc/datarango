@@ -873,7 +873,9 @@
       "passwordSet": "Contraseña establecida",
       "othersSignedOut": "Se cerrará la sesión en tus otros dispositivos en unos 10 minutos.",
       "allCaughtUp": "Estás al día",
-      "preferencesSaved": "Preferencias guardadas"
+      "preferencesSaved": "Preferencias guardadas",
+      "newsletterPending": "Revisa tu bandeja de entrada para confirmar tu suscripción",
+      "newsletterOff": "Te has dado de baja del boletín"
     },
     "mfa": {
       "startFailed": "No se pudo iniciar la configuración de la verificación en dos pasos.",
@@ -959,6 +961,11 @@
       "channel": {
         "email": "Correo",
         "inApp": "En la app"
+      },
+      "newsletter": {
+        "label": "Boletín de Datarango",
+        "detail": "Nuevos cursos, competiciones y consejos de datos, más o menos una vez al mes.",
+        "pending": "Revisa tu bandeja de entrada: enviamos un enlace de confirmación al correo de tu cuenta."
       }
     },
     "inbox": {
@@ -1375,7 +1382,19 @@
       "terms": "Términos de uso"
     },
     "copyright": "© {year} Datarango. Todos los derechos reservados.",
-    "madeFor": "Hecho para quienes construyen, en todas partes."
+    "madeFor": "Hecho para quienes construyen, en todas partes.",
+    "newsletter": {
+      "title": "Recibe el boletín",
+      "body": "Nuevos cursos, competiciones y consejos de datos, más o menos una vez al mes. Date de baja cuando quieras.",
+      "label": "Correo electrónico",
+      "placeholder": "tu@ejemplo.com",
+      "submit": "Suscribirse",
+      "sending": "Suscribiendo…",
+      "sent": "Revisa tu bandeja de entrada: te enviamos un enlace para confirmar tu suscripción.",
+      "invalid": "Introduce un correo electrónico válido.",
+      "tooMany": "Demasiados intentos. Vuelve a intentarlo en unos minutos.",
+      "error": "Algo salió mal. Vuelve a intentarlo."
+    }
   },
   "cookies": {
     "open": "Abrir preferencias de cookies",
@@ -5262,5 +5281,22 @@
       "discussions": "debates de los cursos",
       "marketing": "novedades y ofertas"
     }
+  },
+  "newsletterConfirm": {
+    "ready": {
+      "title": "Confirma tu suscripción",
+      "body": "Confirma para empezar a recibir el boletín de Datarango."
+    },
+    "done": {
+      "title": "Ya estás suscrito",
+      "body": "Gracias por confirmar. Puedes darte de baja desde cualquier correo del boletín."
+    },
+    "error": {
+      "title": "Este enlace no funcionó",
+      "body": "Puede que haya caducado o que ya se haya usado. Puedes suscribirte de nuevo desde el pie de página de nuestro sitio."
+    },
+    "confirm": "Confirmar suscripción",
+    "confirming": "Confirmando…",
+    "home": "Volver a Datarango"
   }
 }
