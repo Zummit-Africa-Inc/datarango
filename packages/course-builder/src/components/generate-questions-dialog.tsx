@@ -170,11 +170,11 @@ export const GenerateQuestionsDialog = ({
             <p className="text-muted-foreground text-sm">{t("review")}</p>
             <ol className="space-y-3">
               {drafts.map((q, i) => (
-                <li key={i} className="border-hairline rounded-xs border p-3">
+                <li key={i} className="border-border rounded-xs border p-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-2">
                       <Badge variant="outline">{t(`kind.${q.kind}`)}</Badge>
-                      <p className="text-ink text-sm font-medium">{q.prompt}</p>
+                      <p className="text-foreground text-sm font-medium">{q.prompt}</p>
                       {q.options.length > 0 && (
                         <ul className="space-y-1 text-sm">
                           {q.options.map((o) => (
