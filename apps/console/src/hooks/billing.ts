@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
+import { toast } from "@datarango/ui";
 
 /**
  * The org's subscription, seats and invoices.
@@ -127,15 +128,29 @@ export const useInvoice = (invoiceId: string | null) =>
     { enabled: !!invoiceId },
   );
 
+/** Sends the browser to Paystack's page when the server opened one. */
+const toCheckout = (url: string | null | undefined) => {
+  if (url) window.location.assign(url);
+  return !!url;
+};
+
+/**
+ * Starts a subscription. With no card on file the first invoice is paid on
+ * Paystack's page, which keeps the card for renewals: the browser goes there.
+ */
 export const useSubscribe = () => {
   const t = useTranslations("console.toasts");
-  return useApi.mutation<{ planCode: string; seats: number }, { subscription: Subscription }>(
-    "/economy/billing",
-    {
-      invalidates: [BILLING],
-      toast: { success: t("subscriptionStarted") },
+  return useApi.mutation<
+    { planCode: string; seats: number },
+    { subscription: Subscription; checkoutUrl?: string | null; checkoutError?: string | null }
+  >("/economy/billing", {
+    invalidates: [BILLING],
+    onSuccess: (r) => {
+      if (toCheckout(r.checkoutUrl)) return;
+      if (r.checkoutError) toast.error(r.checkoutError);
+      else toast.success(t("subscriptionStarted"));
     },
-  );
+  });
 };
 
 /**
@@ -153,16 +168,59 @@ export const useSetSeats = () =>
   });
 
 /** What a customer presses after fixing their card. */
+/** Pays an invoice: on the saved card, or on Paystack's page when there isn't one. */
 export const usePayInvoice = () => {
   const t = useTranslations("console.toasts");
-  return useApi.mutation<{ invoiceId: string }, { invoice: Invoice }>(
+  return useApi.mutation<{ invoiceId: string }, { invoice: Invoice; checkoutUrl?: string | null }>(
     (v) => `/economy/billing/invoices/${v.invoiceId}/pay`,
     {
       invalidates: [BILLING],
-      toast: { success: t("paymentDone") },
+      onSuccess: (r) => {
+        if (!toCheckout(r.checkoutUrl)) toast.success(t("paymentDone"));
+      },
     },
   );
 };
+
+/** The card renewals charge. Null until a payment on Paystack's page saves one. */
+export interface PaymentCard {
+  brand: string | null;
+  last4: string | null;
+  expMonth: string | null;
+  expYear: string | null;
+  savedAt: string;
+}
+
+export const usePaymentMethod = (orgId: string | null, enabled = true) =>
+  useApi.query<{ card: PaymentCard | null }>(
+    [...BILLING, orgId ?? "", "card"],
+    "/economy/billing/payment-method",
+    {
+      enabled: !!orgId && enabled,
+    },
+  );
+
+/** Opens Paystack's page for a small charge that saves a new card; refunded once saved. */
+export const useChangeCard = () =>
+  useApi.mutation<Record<string, never>, { checkoutUrl: string; amountMinor: number }>(
+    "/economy/billing/payment-method",
+    { onSuccess: (r) => toCheckout(r.checkoutUrl) },
+  );
+
+export const useConfirmCardChange = () =>
+  useApi.mutation<
+    { reference: string },
+    { state: "saved" | "failed" | "processing"; card: PaymentCard | null; message: string | null }
+  >("/economy/billing/payment-method/confirm", { invalidates: [BILLING], toast: { error: false } });
+
+export const useConfirmInvoicePayment = () =>
+  useApi.mutation<
+    { reference: string },
+    { invoice: Invoice; state: "paid" | "failed" | "processing"; message: string | null }
+  >("/economy/billing/invoices/confirm-payment", {
+    invalidates: [BILLING],
+    toast: { error: false },
+  });
 
 export const useCancelSubscription = () => {
   const t = useTranslations("console.toasts");

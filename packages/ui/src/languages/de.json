@@ -4262,8 +4262,16 @@
         "pay": "Zahlen"
       },
       "payment": {
-        "title": "Zahlungsmethoden sind noch nicht angebunden",
-        "body": "Rechnungen werden nach dem echten Zeitplan ausgestellt, eingezogen und angemahnt, jedoch über einen Entwicklungsprozessor – daher liegt keine Karte vor, die wir anzeigen könnten, und hier wird niemand belastet. Karten- und Bankdaten kommen mit dem Zahlungsanbieter."
+        "title": "Zahlungskarte",
+        "none": "Noch keine Karte gespeichert. Die Karte, mit der du deine nächste Rechnung bezahlst, wird gespeichert und Verlängerungen werden automatisch darüber abgerechnet.",
+        "card": "{brand} mit Endziffern {last4}",
+        "cardFallback": "Karte",
+        "expires": "Gültig bis {month}/{year}",
+        "renews": "Verlängerungen werden automatisch über diese Karte abgerechnet.",
+        "add": "Karte hinzufügen",
+        "change": "Karte ändern",
+        "opening": "Paystack wird geöffnet…",
+        "checkNote": "Paystack belastet {amount}, um die Karte zu prüfen. Der Betrag wird erstattet, sobald die Karte gespeichert ist."
       },
       "cancel": {
         "title": "Abonnement kündigen",
@@ -4492,6 +4500,13 @@
         "amount": "Betrag",
         "status": "Status"
       }
+    },
+    "billingReturn": {
+      "invoiceDoneTitle": "Rechnung bezahlt",
+      "invoiceDoneBody": "Danke. Deine Karte ist gespeichert und Verlängerungen werden automatisch darüber abgerechnet.",
+      "cardDoneTitle": "Karte gespeichert",
+      "cardDoneBody": "Verlängerungen werden über diese Karte abgerechnet. Die Prüfbelastung wird erstattet.",
+      "toBilling": "Zurück zur Abrechnung"
     }
   },
   "difficulty": {
