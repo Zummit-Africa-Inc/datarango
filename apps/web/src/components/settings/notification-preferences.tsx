@@ -6,7 +6,9 @@ import { Skeleton, Switch } from "@datarango/ui";
 
 import {
   type PreferenceChannel,
+  useNewsletter,
   useNotificationPreferences,
+  useSetNewsletter,
   useSetNotificationPreferences,
 } from "@/hooks/notifications";
 
@@ -74,6 +76,38 @@ export const NotificationPreferences = () => {
           </div>
         </div>
       ))}
+      <NewsletterRow />
+    </div>
+  );
+};
+
+/**
+ * The newsletter, kept apart from the categories above: it is marketing sent
+ * from Brevo, and turning it on is double opt-in (a link to the account email).
+ */
+const NewsletterRow = () => {
+  const t = useTranslations("settings");
+  const { data, isLoading } = useNewsletter();
+  const set = useSetNewsletter();
+  const status = data?.status ?? "none";
+
+  return (
+    <div className="flex flex-wrap items-center gap-4 px-4 py-3">
+      <div className="min-w-0 flex-1">
+        <p className="text-ink text-sm">{t("prefs.newsletter.label")}</p>
+        <p className="text-muted-foreground text-xs">
+          {status === "pending" ? t("prefs.newsletter.pending") : t("prefs.newsletter.detail")}
+        </p>
+      </div>
+      <label className="flex items-center gap-2 text-sm">
+        <Switch
+          aria-label={t("prefs.newsletter.label")}
+          checked={status !== "none"}
+          disabled={isLoading || set.isPending}
+          onCheckedChange={(value) => set.mutate({ subscribed: value })}
+        />
+        {t("prefs.channel.email")}
+      </label>
     </div>
   );
 };

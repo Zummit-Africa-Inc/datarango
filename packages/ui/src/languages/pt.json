@@ -873,7 +873,9 @@
       "passwordSet": "Palavra-passe definida",
       "othersSignedOut": "Os outros dispositivos terminam a sessão dentro de 10 minutos.",
       "allCaughtUp": "Tudo em dia",
-      "preferencesSaved": "Preferências guardadas"
+      "preferencesSaved": "Preferências guardadas",
+      "newsletterPending": "Verifique sua caixa de entrada para confirmar sua inscrição",
+      "newsletterOff": "Você cancelou a inscrição na newsletter"
     },
     "mfa": {
       "startFailed": "Não foi possível iniciar a configuração de dois fatores.",
@@ -959,6 +961,11 @@
       "channel": {
         "email": "E-mail",
         "inApp": "Na aplicação"
+      },
+      "newsletter": {
+        "label": "Newsletter da Datarango",
+        "detail": "Novos cursos, competições e dicas de dados, cerca de uma vez por mês.",
+        "pending": "Verifique sua caixa de entrada: enviamos um link de confirmação para o e-mail da sua conta."
       }
     },
     "inbox": {
@@ -1375,7 +1382,19 @@
       "terms": "Termos de utilização"
     },
     "copyright": "© {year} Datarango. Todos os direitos reservados.",
-    "madeFor": "Feito para quem constrói, em todo o lado."
+    "madeFor": "Feito para quem constrói, em todo o lado.",
+    "newsletter": {
+      "title": "Receba a newsletter",
+      "body": "Novos cursos, competições e dicas de dados, cerca de uma vez por mês. Cancele quando quiser.",
+      "label": "Endereço de e-mail",
+      "placeholder": "voce@exemplo.com",
+      "submit": "Inscrever-se",
+      "sending": "Inscrevendo…",
+      "sent": "Verifique sua caixa de entrada: enviamos um link para confirmar sua inscrição.",
+      "invalid": "Digite um endereço de e-mail válido.",
+      "tooMany": "Muitas tentativas. Tente novamente em alguns minutos.",
+      "error": "Algo deu errado. Tente novamente."
+    }
   },
   "cookies": {
     "open": "Abrir preferências de cookies",
@@ -5262,5 +5281,22 @@
       "discussions": "discussões dos cursos",
       "marketing": "novidades e ofertas"
     }
+  },
+  "newsletterConfirm": {
+    "ready": {
+      "title": "Confirme sua inscrição",
+      "body": "Confirme para começar a receber a newsletter da Datarango."
+    },
+    "done": {
+      "title": "Inscrição confirmada",
+      "body": "Obrigado por confirmar. Você pode cancelar a inscrição em qualquer e-mail da newsletter."
+    },
+    "error": {
+      "title": "Este link não funcionou",
+      "body": "Ele pode ter expirado ou já ter sido usado. Você pode se inscrever novamente pelo rodapé do nosso site."
+    },
+    "confirm": "Confirmar inscrição",
+    "confirming": "Confirmando…",
+    "home": "Voltar para a Datarango"
   }
 }

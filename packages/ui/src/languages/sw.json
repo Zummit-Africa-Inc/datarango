@@ -873,7 +873,9 @@
       "passwordSet": "Nenosiri limewekwa",
       "othersSignedOut": "Vifaa vingine vitatolewa ndani ya dakika 10.",
       "allCaughtUp": "Umesoma zote",
-      "preferencesSaved": "Mapendeleo yamehifadhiwa"
+      "preferencesSaved": "Mapendeleo yamehifadhiwa",
+      "newsletterPending": "Angalia kikasha chako ili kuthibitisha usajili wako",
+      "newsletterOff": "Umejiondoa kwenye jarida"
     },
     "mfa": {
       "startFailed": "Haikuweza kuanzisha uthibitishaji wa hatua mbili.",
@@ -959,6 +961,11 @@
       "channel": {
         "email": "Barua pepe",
         "inApp": "Ndani ya programu"
+      },
+      "newsletter": {
+        "label": "Jarida la Datarango",
+        "detail": "Kozi mpya, mashindano na vidokezo vya data, takriban mara moja kwa mwezi.",
+        "pending": "Angalia kikasha chako: tumetuma kiungo cha uthibitisho kwa barua pepe ya akaunti yako."
       }
     },
     "inbox": {
@@ -1375,7 +1382,19 @@
       "terms": "Masharti ya matumizi"
     },
     "copyright": "© {year} Datarango. Haki zote zimehifadhiwa.",
-    "madeFor": "Imetengenezwa kwa wajenzi, kila mahali."
+    "madeFor": "Imetengenezwa kwa wajenzi, kila mahali.",
+    "newsletter": {
+      "title": "Pata jarida letu",
+      "body": "Kozi mpya, mashindano na vidokezo vya data, takriban mara moja kwa mwezi. Jiondoe wakati wowote.",
+      "label": "Anwani ya barua pepe",
+      "placeholder": "wewe@mfano.com",
+      "submit": "Jisajili",
+      "sending": "Inasajili…",
+      "sent": "Angalia kikasha chako: tumetuma kiungo cha kuthibitisha usajili wako.",
+      "invalid": "Weka anwani sahihi ya barua pepe.",
+      "tooMany": "Majaribio mengi mno. Jaribu tena baada ya dakika chache.",
+      "error": "Hitilafu imetokea. Tafadhali jaribu tena."
+    }
   },
   "cookies": {
     "open": "Fungua mapendeleo ya vidakuzi",
@@ -5262,5 +5281,22 @@
       "discussions": "majadiliano ya kozi",
       "marketing": "habari na ofa"
     }
+  },
+  "newsletterConfirm": {
+    "ready": {
+      "title": "Thibitisha usajili wako",
+      "body": "Thibitisha ili uanze kupokea jarida la Datarango."
+    },
+    "done": {
+      "title": "Umesajiliwa",
+      "body": "Asante kwa kuthibitisha. Unaweza kujiondoa kupitia barua pepe yoyote ya jarida."
+    },
+    "error": {
+      "title": "Kiungo hiki hakikufanya kazi",
+      "body": "Huenda muda wake umekwisha au kimeshatumika. Unaweza kujisajili tena kupitia sehemu ya chini ya tovuti yetu."
+    },
+    "confirm": "Thibitisha usajili",
+    "confirming": "Inathibitisha…",
+    "home": "Rudi Datarango"
   }
 }

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
+import { toast } from "@datarango/ui";
 import type { NotificationPriority } from "@datarango/realtime";
 
 /**
@@ -109,4 +110,31 @@ export const useSetNotificationPreferences = () => {
     invalidates: [PREFERENCES],
     toast: { success: t("toast.preferencesSaved") },
   });
+};
+
+/** none, pending (confirmation link sent) or subscribed. */
+export type NewsletterStatus = "none" | "pending" | "subscribed";
+
+const NEWSLETTER = ["platform-newsletter"];
+
+/** The caller's newsletter subscription, by their account email. */
+export const useNewsletter = () =>
+  useApi.query<{ status: NewsletterStatus }>(NEWSLETTER, "/platform/newsletter", {
+    orgScoped: false,
+  });
+
+/** Turning it on sends a confirmation link (double opt-in); turning it off is immediate. */
+export const useSetNewsletter = () => {
+  const t = useTranslations("settings");
+  return useApi.mutation<{ subscribed: boolean }, { status: NewsletterStatus }>(
+    "/platform/newsletter",
+    {
+      method: "PUT",
+      invalidates: [NEWSLETTER],
+      onSuccess: (data) =>
+        toast.success(
+          data.status === "none" ? t("toast.newsletterOff") : t("toast.newsletterPending"),
+        ),
+    },
+  );
 };
