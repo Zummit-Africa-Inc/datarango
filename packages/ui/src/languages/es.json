@@ -3962,8 +3962,16 @@
         "pay": "Pagar"
       },
       "payment": {
-        "title": "Los métodos de pago todavía no están conectados",
-        "body": "Las facturas se emiten, se cobran y se reclaman según el calendario real, pero con un procesador de desarrollo: por eso no hay ninguna tarjeta registrada para mostrarte y aquí no se le cobra a nadie. Los datos de tarjeta y bancarios llegarán con el proveedor de pagos."
+        "title": "Tarjeta de pago",
+        "none": "Aún no hay ninguna tarjeta guardada. La tarjeta con la que pagues tu próxima factura se guardará y las renovaciones se cobrarán en ella automáticamente.",
+        "card": "{brand} terminada en {last4}",
+        "cardFallback": "Tarjeta",
+        "expires": "Vence {month}/{year}",
+        "renews": "Las renovaciones se cobran automáticamente en esta tarjeta.",
+        "add": "Añadir tarjeta",
+        "change": "Cambiar tarjeta",
+        "opening": "Abriendo Paystack…",
+        "checkNote": "Paystack cobra {amount} para verificar la tarjeta. Se reembolsa cuando la tarjeta queda guardada."
       },
       "cancel": {
         "title": "Cancelar suscripción",
@@ -4156,6 +4164,13 @@
         "submit": "Dar tokens",
         "giving": "Enviando…"
       }
+    },
+    "billingReturn": {
+      "invoiceDoneTitle": "Factura pagada",
+      "invoiceDoneBody": "Gracias. Tu tarjeta está guardada y las renovaciones se cobrarán en ella automáticamente.",
+      "cardDoneTitle": "Tarjeta guardada",
+      "cardDoneBody": "Las renovaciones se cobrarán en esta tarjeta. El cargo de verificación se está reembolsando.",
+      "toBilling": "Volver a facturación"
     }
   },
   "floatingLoader": {

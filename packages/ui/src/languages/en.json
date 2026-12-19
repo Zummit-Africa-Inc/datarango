@@ -4264,8 +4264,16 @@
         "pay": "Pay"
       },
       "payment": {
-        "title": "Payment methods aren't connected yet",
-        "body": "Invoices are issued, collected and chased on the real schedule, but against a development processor — so there is no card on file to show you, and nothing here is charging anyone. Card and bank details arrive with the payment provider."
+        "title": "Payment card",
+        "none": "No card saved yet. The card you pay your next invoice with is saved, and renewals are charged to it automatically.",
+        "card": "{brand} ending in {last4}",
+        "cardFallback": "Card",
+        "expires": "Expires {month}/{year}",
+        "renews": "Renewals are charged to this card automatically.",
+        "add": "Add a card",
+        "change": "Change card",
+        "opening": "Opening Paystack…",
+        "checkNote": "Paystack charges {amount} to check the card. It's refunded once the card is saved."
       },
       "cancel": {
         "title": "Cancel subscription",
@@ -4507,6 +4515,13 @@
         "submit": "Give tokens",
         "giving": "Giving…"
       }
+    },
+    "billingReturn": {
+      "invoiceDoneTitle": "Invoice paid",
+      "invoiceDoneBody": "Thanks. Your card is saved, and renewals will be charged to it automatically.",
+      "cardDoneTitle": "Card saved",
+      "cardDoneBody": "Renewals will be charged to this card. The check charge is being refunded.",
+      "toBilling": "Back to billing"
     }
   },
   "difficulty": {

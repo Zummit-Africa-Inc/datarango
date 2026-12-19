@@ -8,6 +8,7 @@ import { CheckoutReturn, type CheckoutReturnState } from "@datarango/ui";
 
 import { useConfirmOrgCoursePurchase, type PurchaseResult } from "@/hooks/course-purchases";
 import { useConfirmOrgTokenPurchase } from "@/hooks/wallet";
+import { useConfirmCardChange, useConfirmInvoicePayment } from "@/hooks/billing";
 
 const AUTO_CHECKS = 4;
 
@@ -29,10 +30,69 @@ export default function OrgPaystackReturnPage() {
 const ReturnFor = () => {
   const params = useSearchParams();
   const reference = params.get("reference") ?? params.get("trxref");
+  if (reference?.startsWith("dr-inv-") || reference?.startsWith("dr-card-")) {
+    return <BillingReturn reference={reference} />;
+  }
   return reference?.startsWith("dr-tp-") ? (
     <TokenReturn reference={reference} />
   ) : (
     <PaystackReturn />
+  );
+};
+
+/**
+ * Paystack's return for a subscription invoice (`dr-inv-…`) or a card change
+ * (`dr-card-…`). Both save the card renewals are charged to.
+ */
+const BillingReturn = ({ reference }: { reference: string }) => {
+  const t = useTranslations("console.billingReturn");
+  const invoice = reference.startsWith("dr-inv-");
+  const confirmInvoice = useConfirmInvoicePayment();
+  const confirmCard = useConfirmCardChange();
+  const [state, setState] = useState<CheckoutReturnState>("checking");
+  const [message, setMessage] = useState<string | null>(null);
+  const checks = useRef(0);
+
+  const check = useCallback(() => {
+    checks.current += 1;
+    const settle = (s: string, m: string | null) => {
+      setMessage(m);
+      setState(s === "paid" || s === "saved" ? "done" : s === "failed" ? "declined" : "processing");
+    };
+    const fail = (e: Error) => {
+      setMessage(e.message);
+      setState("status" in e && e.status === 404 ? "unknown" : "processing");
+    };
+    if (invoice) {
+      confirmInvoice.mutate(
+        { reference },
+        { onSuccess: (r) => settle(r.state, r.message), onError: fail },
+      );
+    } else {
+      confirmCard.mutate(
+        { reference },
+        { onSuccess: (r) => settle(r.state, r.message), onError: fail },
+      );
+    }
+  }, [reference, invoice]);
+
+  useEffect(check, [check]);
+  useEffect(() => {
+    if (state !== "processing" || checks.current >= AUTO_CHECKS) return;
+    const timer = setTimeout(check, 3000);
+    return () => clearTimeout(timer);
+  }, [state, check]);
+
+  return (
+    <CheckoutReturn
+      state={state}
+      doneTitle={invoice ? t("invoiceDoneTitle") : t("cardDoneTitle")}
+      doneBody={invoice ? t("invoiceDoneBody") : t("cardDoneBody")}
+      message={state === "declined" || state === "processing" ? message : null}
+      primary={{ href: "/billing", label: t("toBilling") }}
+      onRetry={check}
+      retrying={confirmInvoice.isPending || confirmCard.isPending}
+    />
   );
 };
 

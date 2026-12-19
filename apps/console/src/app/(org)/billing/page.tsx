@@ -29,8 +29,10 @@ import { useFormatDate } from "@/components/console-ui";
 import { useTabParam } from "@/hooks/use-tab-param";
 import {
   useCancelSubscription,
+  useChangeCard,
   useInvoices,
   usePayInvoice,
+  usePaymentMethod,
   usePlans,
   useSeatLedger,
   useSetSeats,
@@ -144,7 +146,7 @@ export default function BillingPage() {
 
             <TabPanel selected={tab} value="plan" innerClassName="mt-5 space-y-4" animated={false}>
               <PlanDetails subscription={subscription} />
-              <PaymentMethods />
+              <PaymentMethods orgId={activeOrgId} canManage={canManage} />
               {canManage && !subscription.cancelAtPeriodEnd && <CancelCard />}
             </TabPanel>
           </div>
@@ -689,25 +691,63 @@ const InvoiceList = ({ invoices, canManage }: { invoices: Invoice[]; canManage: 
   );
 };
 
+/** Card verification charge (₦50), refunded once the card is saved. */
+const CARD_CHECK_MINOR = 5_000;
+
 /**
- * Payment methods.
- *
- * <b>Says what is true rather than showing an empty card list.</b> No payment
- * provider is connected yet — billing runs against a development provider that
- * collects everything — so there is no card on file to display, and a "no cards
- * added" empty state would imply somebody could add one. The confirmed shape is
- * Paystack for NGN and Stripe for everything else, behind an interface that is
- * already wired; what is missing is the API keys and the two adapters.
+ * The card renewals are charged to. Paying an invoice on Paystack's page saves
+ * it; changing it opens the page for a small charge that is refunded.
  */
-const PaymentMethods = () => {
+const PaymentMethods = ({ orgId, canManage }: { orgId: string; canManage: boolean }) => {
   const t = useTranslations("console.billing.payment");
+  const formatMoney = useFormatMoney();
+  const { data, isLoading } = usePaymentMethod(orgId);
+  const change = useChangeCard();
+  const card = data?.card ?? null;
+
   return (
-    <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-      <p className="text-ink flex items-center gap-2 font-medium">
+    <div className="border-hairline bg-card rounded-xs border p-5">
+      <h2 className="text-ink flex items-center gap-2 text-sm font-medium">
         <CreditCard className="text-muted-foreground size-4" strokeWidth={1.5} />
         {t("title")}
-      </p>
-      <p className="text-muted-foreground mt-1">{t("body")}</p>
+      </h2>
+
+      {isLoading ? (
+        <p className="text-muted-foreground mt-2 text-sm">…</p>
+      ) : card ? (
+        <div className="mt-2 text-sm">
+          <p className="text-ink font-medium">
+            {t("card", {
+              brand: (card.brand ?? t("cardFallback")).toUpperCase(),
+              last4: card.last4 ?? "····",
+            })}
+          </p>
+          {card.expMonth && card.expYear && (
+            <p className="text-muted-foreground mt-0.5 text-xs">
+              {t("expires", { month: card.expMonth, year: card.expYear })}
+            </p>
+          )}
+          <p className="text-muted-foreground mt-2 text-xs">{t("renews")}</p>
+        </div>
+      ) : (
+        <p className="text-muted-foreground mt-2 text-sm">{t("none")}</p>
+      )}
+
+      {canManage && (
+        <div className="mt-3">
+          <Button
+            disabled={change.isPending}
+            onClick={() => change.mutate({})}
+            size="sm"
+            variant="outline"
+          >
+            {change.isPending ? t("opening") : card ? t("change") : t("add")}
+          </Button>
+          <p className="text-muted-foreground mt-2 text-xs">
+            {t("checkNote", { amount: formatMoney(CARD_CHECK_MINOR, "NGN") })}
+          </p>
+        </div>
+      )}
     </div>
   );
 };

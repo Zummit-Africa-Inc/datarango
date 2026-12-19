@@ -3962,8 +3962,16 @@
         "pay": "Payer"
       },
       "payment": {
-        "title": "Les moyens de paiement ne sont pas encore connectés",
-        "body": "Les factures sont émises, encaissées et relancées selon le vrai calendrier, mais auprès d'un processeur de développement — il n'y a donc aucune carte enregistrée à vous montrer, et rien ici ne débite qui que ce soit. Les coordonnées de carte et bancaires arriveront avec le prestataire de paiement."
+        "title": "Carte de paiement",
+        "none": "Aucune carte enregistrée. La carte utilisée pour payer votre prochaine facture sera enregistrée et les renouvellements y seront débités automatiquement.",
+        "card": "{brand} se terminant par {last4}",
+        "cardFallback": "Carte",
+        "expires": "Expire {month}/{year}",
+        "renews": "Les renouvellements sont débités automatiquement sur cette carte.",
+        "add": "Ajouter une carte",
+        "change": "Changer de carte",
+        "opening": "Ouverture de Paystack…",
+        "checkNote": "Paystack débite {amount} pour vérifier la carte. Ce montant est remboursé une fois la carte enregistrée."
       },
       "cancel": {
         "title": "Annuler l'abonnement",
@@ -4156,6 +4164,13 @@
         "submit": "Donner des jetons",
         "giving": "Envoi…"
       }
+    },
+    "billingReturn": {
+      "invoiceDoneTitle": "Facture payée",
+      "invoiceDoneBody": "Merci. Votre carte est enregistrée et les renouvellements y seront débités automatiquement.",
+      "cardDoneTitle": "Carte enregistrée",
+      "cardDoneBody": "Les renouvellements seront débités sur cette carte. Le débit de vérification est en cours de remboursement.",
+      "toBilling": "Retour à la facturation"
     }
   },
   "floatingLoader": {
