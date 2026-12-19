@@ -3075,7 +3075,13 @@
       "feedbackPlaceholder": "Ce qui était bien, ce qui manquait…",
       "feedbackHint": "L'apprenant le voit. Une note seule n'explique rien — c'est ce qui justifie l'attente d'une correction à la main.",
       "record": "Enregistrer la note",
-      "given": "Commentaire donné : {feedback}"
+      "given": "Commentaire donné : {feedback}",
+      "hint": {
+        "suggest": "Suggérer une note",
+        "pending": "Suggestion…",
+        "filled": "Suggestion de l'IA, remplie ci-dessous : {reasoning} Vérifiez-la et modifiez ce qu'il faut avant d'enregistrer la note.",
+        "noReasoning": "aucune justification."
+      }
     },
     "policyEditor": {
       "section": "Politique",
@@ -5262,6 +5268,35 @@
         "heartbeat_missed": "Connexion perdue",
         "concurrent_session": "Autre quiz surveillé ouvert"
       }
+    },
+    "quizDrafts": {
+      "open": "Générer avec l'IA",
+      "title": "Générer des questions avec l'IA",
+      "description": "Collez le contenu couvert par ce quiz. L'IA en tire des brouillons de questions ; vous relisez chacune et n'ajoutez que celles que vous voulez.",
+      "source": "Contenu du cours",
+      "sourceHint": "Collez le texte d'une leçon, des notes ou une transcription…",
+      "sourceCount": "{n} caractères (au moins {min})",
+      "count": "Questions",
+      "kinds": "Types",
+      "kind": {
+        "mcq": "Choix unique",
+        "multiSelect": "Choix multiple",
+        "shortAnswer": "Réponse courte",
+        "codeSnippet": "Code",
+        "notebook": "Notebook"
+      },
+      "cost": "Cela utilise des jetons d'IA de l'allocation de votre organisation, ou la vôtre si vous n'en avez pas. Les questions sont des brouillons : rien n'est ajouté au quiz tant que vous ne l'ajoutez pas.",
+      "generate": "Générer",
+      "generating": "Génération…",
+      "review": "Vérifiez chaque question avant de l'ajouter. Les questions ajoutées se modifient comme les autres.",
+      "correct": "Bonne réponse",
+      "why": "Pourquoi : {text}",
+      "modelAnswer": "Réponse modèle : {text}",
+      "manual": "Vous corrigez les réponses à cette question à la main.",
+      "add": "Ajouter",
+      "added": "Ajoutée",
+      "again": "Recommencer",
+      "done": "Terminé"
     }
   },
   "leaderboardTable": {

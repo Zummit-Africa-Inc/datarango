@@ -3075,7 +3075,13 @@
       "feedbackPlaceholder": "O que estava bem, o que faltava…",
       "feedbackHint": "O formando vê isto. Uma nota sozinha não explica nada — é isto que justifica a espera por uma correção manual.",
       "record": "Registar nota",
-      "given": "Comentário dado: {feedback}"
+      "given": "Comentário dado: {feedback}",
+      "hint": {
+        "suggest": "Sugerir uma nota",
+        "pending": "Sugerindo…",
+        "filled": "Sugestão da IA, preenchida abaixo: {reasoning} Confira e altere o que precisar antes de registrar a nota.",
+        "noReasoning": "sem justificativa."
+      }
     },
     "policyEditor": {
       "section": "Política",
@@ -5262,6 +5268,35 @@
         "heartbeat_missed": "Conexão perdida",
         "concurrent_session": "Outro quiz supervisionado aberto"
       }
+    },
+    "quizDrafts": {
+      "open": "Gerar com IA",
+      "title": "Gerar perguntas com IA",
+      "description": "Cole o material que este quiz cobre. A IA cria rascunhos de perguntas a partir dele; você revisa cada uma e adiciona só as que quiser.",
+      "source": "Material do curso",
+      "sourceHint": "Cole o texto de uma aula, anotações ou uma transcrição…",
+      "sourceCount": "{n} caracteres (mínimo {min})",
+      "count": "Perguntas",
+      "kinds": "Tipos",
+      "kind": {
+        "mcq": "Escolha única",
+        "multiSelect": "Múltipla escolha",
+        "shortAnswer": "Resposta curta",
+        "codeSnippet": "Código",
+        "notebook": "Notebook"
+      },
+      "cost": "Isto usa tokens de IA da cota da sua organização, ou da sua se você não estiver em uma. As perguntas são rascunhos: nada entra no quiz até você adicionar.",
+      "generate": "Gerar",
+      "generating": "Gerando…",
+      "review": "Confira cada pergunta antes de adicionar. Perguntas adicionadas podem ser editadas como qualquer outra.",
+      "correct": "Resposta correta",
+      "why": "Por quê: {text}",
+      "modelAnswer": "Resposta modelo: {text}",
+      "manual": "Você corrige as respostas desta pergunta manualmente.",
+      "add": "Adicionar",
+      "added": "Adicionada",
+      "again": "Recomeçar",
+      "done": "Concluir"
     }
   },
   "leaderboardTable": {

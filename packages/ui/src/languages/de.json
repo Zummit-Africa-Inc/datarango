@@ -3285,7 +3285,13 @@
       "feedbackPlaceholder": "Was war gut, was hat gefehlt…",
       "feedbackHint": "Die lernende Person sieht dies. Eine bloße Punktzahl erklärt nichts – genau deshalb lohnt sich das Warten auf eine manuelle Bewertung.",
       "record": "Bewertung erfassen",
-      "given": "Gegebenes Feedback: {feedback}"
+      "given": "Gegebenes Feedback: {feedback}",
+      "hint": {
+        "suggest": "Bewertung vorschlagen",
+        "pending": "Wird vorgeschlagen…",
+        "filled": "KI-Vorschlag, unten eingetragen: {reasoning} Prüfen und ändern Sie ihn, bevor Sie die Bewertung speichern.",
+        "noReasoning": "keine Begründung."
+      }
     },
     "policyEditor": {
       "section": "Richtlinie",
@@ -5770,6 +5776,35 @@
         "heartbeat_missed": "Verbindung unterbrochen",
         "concurrent_session": "Weiteres beaufsichtigtes Quiz geöffnet"
       }
+    },
+    "quizDrafts": {
+      "open": "Mit KI erstellen",
+      "title": "Fragen mit KI erstellen",
+      "description": "Fügen Sie den Stoff ein, den dieses Quiz abdeckt. Die KI entwirft daraus Fragen; Sie prüfen jede und fügen nur die gewünschten hinzu.",
+      "source": "Kursmaterial",
+      "sourceHint": "Lektionstext, Notizen oder ein Transkript einfügen…",
+      "sourceCount": "{n} Zeichen (mindestens {min})",
+      "count": "Fragen",
+      "kinds": "Arten",
+      "kind": {
+        "mcq": "Einfachauswahl",
+        "multiSelect": "Mehrfachauswahl",
+        "shortAnswer": "Kurzantwort",
+        "codeSnippet": "Code",
+        "notebook": "Notebook"
+      },
+      "cost": "Dies verbraucht KI-Tokens aus dem Kontingent Ihrer Organisation, oder aus Ihrem eigenen, wenn Sie keiner angehören. Die Fragen sind Entwürfe: Nichts kommt ins Quiz, bevor Sie es hinzufügen.",
+      "generate": "Erstellen",
+      "generating": "Wird erstellt…",
+      "review": "Prüfen Sie jede Frage, bevor Sie sie hinzufügen. Hinzugefügte Fragen lassen sich wie alle anderen bearbeiten.",
+      "correct": "Richtige Antwort",
+      "why": "Warum: {text}",
+      "modelAnswer": "Musterantwort: {text}",
+      "manual": "Antworten auf diese Frage bewerten Sie von Hand.",
+      "add": "Hinzufügen",
+      "added": "Hinzugefügt",
+      "again": "Neu beginnen",
+      "done": "Fertig"
     }
   },
   "leaderboardTable": {

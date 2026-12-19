@@ -19,6 +19,7 @@ import {
 } from "@datarango/ui";
 
 import { QuestionImport } from "../components/question-import";
+import { GenerateQuestionsDialog } from "../components/generate-questions-dialog";
 import {
   QuestionForm,
   cleanDraft,
@@ -121,7 +122,12 @@ export function QuizPage() {
         <Badge key="status" variant={published ? "success" : "outline"}>
           {published ? t("published") : t("draft")}
         </Badge>,
-        ...(frozen ? [] : [<QuestionImport key="import" quizId={quizId} />]),
+        ...(frozen
+          ? []
+          : [
+              <GenerateQuestionsDialog key="generate" quizId={quizId} quizTitle={quiz.title} />,
+              <QuestionImport key="import" quizId={quizId} />,
+            ]),
         <Button
           key="publish"
           disabled={published || questions.length === 0 || publish.isPending}

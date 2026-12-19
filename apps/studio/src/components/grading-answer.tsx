@@ -1,10 +1,10 @@
 "use client";
 
-import { CheckCircle2, Clock, XCircle } from "lucide-react";
+import { CheckCircle2, Clock, Sparkles, XCircle } from "lucide-react";
 import { useState } from "react";
 
 import { Badge, Button, Input, Textarea, cn } from "@datarango/ui";
-import type { GradingAnswer } from "@/hooks/grading";
+import { useGradingHint, type GradingAnswer } from "@/hooks/grading";
 
 /**
  * One answer on the grading screen.
@@ -29,6 +29,7 @@ export const GradingAnswerRow = ({
 }) => {
   const [points, setPoints] = useState(answer.pointsAwarded);
   const [feedback, setFeedback] = useState(answer.feedback ?? "");
+  const hint = useGradingHint();
 
   const outstanding = answer.needsManualGrading && !answer.graded;
   const response = answer.response.join(", ").trim();
@@ -118,7 +119,43 @@ export const GradingAnswerRow = ({
               />
             </div>
             <p className="text-muted-foreground pb-2 text-xs">out of {answer.pointsAvailable}</p>
+            {response && (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="ms-auto mb-1"
+                disabled={hint.isPending || disabled}
+                onClick={() =>
+                  hint.mutate(
+                    {
+                      prompt: answer.prompt,
+                      answer: response,
+                      pointsAvailable: answer.pointsAvailable,
+                      kind: answer.kind,
+                      testReport: answer.autoGradeReport ?? null,
+                    },
+                    {
+                      onSuccess: (suggested) => {
+                        setPoints(suggested.points);
+                        setFeedback(suggested.feedback);
+                      },
+                    },
+                  )
+                }
+              >
+                <Sparkles className="size-3.5" />
+                {hint.isPending ? "Suggesting…" : "Suggest a mark"}
+              </Button>
+            )}
           </div>
+          {hint.data && (
+            <p className="text-muted-foreground text-xs">
+              AI suggestion, filled in below: {hint.data.reasoning || "no reasoning given"} Check it
+              and change anything before recording the mark.
+            </p>
+          )}
+          {hint.error && <p className="text-destructive text-xs">{hint.error.message}</p>}
 
           <div className="space-y-1.5">
             <label className="text-xs font-medium" htmlFor={`feedback-${answer.answerId}`}>

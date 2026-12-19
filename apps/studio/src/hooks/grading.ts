@@ -133,3 +133,22 @@ export const useGradeAnswer = (attemptId: string) =>
       invalidates: [attemptKey(attemptId), QUEUE],
     },
   );
+
+/** A suggested mark for one hand-graded answer. The grader decides; nothing is saved. */
+export interface GradingHint {
+  points: number;
+  feedback: string;
+  reasoning: string;
+}
+
+export const useGradingHint = () =>
+  useApi.mutation<
+    {
+      prompt: string;
+      answer: string;
+      pointsAvailable: number;
+      kind: string;
+      testReport?: string | null;
+    },
+    GradingHint
+  >("/ai/assistant/grading-hints", { toast: { success: undefined, error: false } });
