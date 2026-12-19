@@ -3960,8 +3960,16 @@
         "pay": "Lipa"
       },
       "payment": {
-        "title": "Njia za malipo bado hazijaunganishwa",
-        "body": "Ankara zinatolewa, kutozwa na kufuatiliwa kwa ratiba halisi, lakini kwenye kichakataji cha majaribio — kwa hivyo hakuna kadi iliyohifadhiwa ya kukuonyesha, na hakuna kitu hapa kinachomtoza mtu. Maelezo ya kadi na benki yatakuja pamoja na mtoa huduma wa malipo."
+        "title": "Kadi ya malipo",
+        "none": "Bado hakuna kadi iliyohifadhiwa. Kadi utakayotumia kulipa ankara yako ijayo itahifadhiwa, na usasishaji utatozwa kwayo moja kwa moja.",
+        "card": "{brand} inayoishia {last4}",
+        "cardFallback": "Kadi",
+        "expires": "Inaisha {month}/{year}",
+        "renews": "Usasishaji unatozwa kwenye kadi hii moja kwa moja.",
+        "add": "Ongeza kadi",
+        "change": "Badilisha kadi",
+        "opening": "Inafungua Paystack…",
+        "checkNote": "Paystack inatoza {amount} kukagua kadi. Kiasi hicho kinarejeshwa kadi ikishahifadhiwa."
       },
       "cancel": {
         "title": "Ghairi usajili",
@@ -4141,6 +4149,13 @@
         "amount": "Kiasi",
         "status": "Hali"
       }
+    },
+    "billingReturn": {
+      "invoiceDoneTitle": "Ankara imelipwa",
+      "invoiceDoneBody": "Asante. Kadi yako imehifadhiwa, na usasishaji utatozwa kwayo moja kwa moja.",
+      "cardDoneTitle": "Kadi imehifadhiwa",
+      "cardDoneBody": "Usasishaji utatozwa kwenye kadi hii. Malipo ya ukaguzi yanarejeshwa.",
+      "toBilling": "Rudi kwenye malipo"
     }
   },
   "floatingLoader": {
