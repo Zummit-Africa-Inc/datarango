@@ -5234,5 +5234,33 @@
       "passwordFailed": "Impossible d'enregistrer le mot de passe. Réessayez.",
       "openStudio": "Ouvrir Studio"
     }
+  },
+  "unsubscribe": {
+    "working": {
+      "title": "Désabonnement…",
+      "body": "Un instant, nous mettons à jour vos préférences e-mail."
+    },
+    "off": {
+      "title": "Vous êtes désabonné",
+      "body": "Nous ne vous enverrons plus d'e-mails sur {what}. Vous les verrez toujours dans l'application."
+    },
+    "on": {
+      "title": "Vous êtes de nouveau abonné",
+      "body": "Nous vous enverrons de nouveau des e-mails sur {what}."
+    },
+    "error": {
+      "title": "Ce lien n'a pas fonctionné",
+      "body": "Il est peut-être incomplet. Vous pouvez choisir les e-mails que vous recevez dans vos paramètres."
+    },
+    "undo": "Annuler",
+    "again": "Se désabonner à nouveau",
+    "manage": "Gérer tous les paramètres e-mail",
+    "category": {
+      "general": "vos cours et certificats",
+      "grading": "les notes et corrections",
+      "gamification": "les niveaux et badges",
+      "discussions": "les discussions de cours",
+      "marketing": "les actualités et offres"
+    }
   }
 }

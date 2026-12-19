@@ -5234,5 +5234,33 @@
       "passwordFailed": "No se pudo guardar la contraseña. Inténtalo de nuevo.",
       "openStudio": "Abrir Studio"
     }
+  },
+  "unsubscribe": {
+    "working": {
+      "title": "Cancelando la suscripción…",
+      "body": "Un momento mientras actualizamos tus ajustes de correo."
+    },
+    "off": {
+      "title": "Has cancelado la suscripción",
+      "body": "Ya no te enviaremos correos sobre {what}. Seguirás viéndolos en la aplicación."
+    },
+    "on": {
+      "title": "Te has vuelto a suscribir",
+      "body": "Volveremos a enviarte correos sobre {what}."
+    },
+    "error": {
+      "title": "Este enlace no ha funcionado",
+      "body": "Puede que esté incompleto. Puedes elegir qué correos recibes en tus ajustes."
+    },
+    "undo": "Deshacer",
+    "again": "Cancelar la suscripción otra vez",
+    "manage": "Gestionar todos los ajustes de correo",
+    "category": {
+      "general": "tus cursos y certificados",
+      "grading": "calificaciones y correcciones",
+      "gamification": "niveles e insignias",
+      "discussions": "debates de los cursos",
+      "marketing": "novedades y ofertas"
+    }
   }
 }

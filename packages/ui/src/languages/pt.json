@@ -5234,5 +5234,33 @@
       "passwordFailed": "Não foi possível salvar a senha. Tente novamente.",
       "openStudio": "Abrir o Studio"
     }
+  },
+  "unsubscribe": {
+    "working": {
+      "title": "Cancelando a inscrição…",
+      "body": "Um momento enquanto atualizamos suas configurações de e-mail."
+    },
+    "off": {
+      "title": "Inscrição cancelada",
+      "body": "Não enviaremos mais e-mails sobre {what}. Você continuará vendo isso no app."
+    },
+    "on": {
+      "title": "Você se inscreveu novamente",
+      "body": "Voltaremos a enviar e-mails sobre {what}."
+    },
+    "error": {
+      "title": "Este link não funcionou",
+      "body": "Ele pode estar incompleto. Você pode escolher quais e-mails recebe nas configurações."
+    },
+    "undo": "Desfazer",
+    "again": "Cancelar inscrição novamente",
+    "manage": "Gerenciar todas as configurações de e-mail",
+    "category": {
+      "general": "seus cursos e certificados",
+      "grading": "notas e correções",
+      "gamification": "níveis e medalhas",
+      "discussions": "discussões dos cursos",
+      "marketing": "novidades e ofertas"
+    }
   }
 }

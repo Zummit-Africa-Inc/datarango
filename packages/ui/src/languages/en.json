@@ -5742,5 +5742,33 @@
       "passwordFailed": "Couldn't save the password. Try again.",
       "openStudio": "Open Studio"
     }
+  },
+  "unsubscribe": {
+    "working": {
+      "title": "Unsubscribing…",
+      "body": "One moment while we update your email settings."
+    },
+    "off": {
+      "title": "You're unsubscribed",
+      "body": "We won't email you about {what} any more. You'll still see these in the app."
+    },
+    "on": {
+      "title": "You're subscribed again",
+      "body": "We'll email you about {what} again."
+    },
+    "error": {
+      "title": "This link didn't work",
+      "body": "It may be incomplete. You can choose which emails you get in your settings."
+    },
+    "undo": "Undo",
+    "again": "Unsubscribe again",
+    "manage": "Manage all email settings",
+    "category": {
+      "general": "your courses and certificates",
+      "grading": "grades and marking",
+      "gamification": "levels and badges",
+      "discussions": "course discussions",
+      "marketing": "news and offers"
+    }
   }
 }
