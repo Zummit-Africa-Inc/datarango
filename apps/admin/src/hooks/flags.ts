@@ -4,9 +4,15 @@ import { useApi } from "@datarango/api";
 
 /**
  * Feature flags. A flag starts off; when enabled it is on for its targeted
- * organisations and for a stable percentage of everyone else. Every change
- * needs a reason and goes into the flag's history.
+ * organizations and for a stable percentage of everyone else, and off for
+ * every member of an organization it is switched off for. Every change,
+ * deleting included, needs a reason and goes into the flag's history.
  */
+
+export interface FlagOrg {
+  id: string;
+  name: string | null;
+}
 
 export interface FeatureFlag {
   id: string;
@@ -15,7 +21,9 @@ export interface FeatureFlag {
   description: string | null;
   enabled: boolean;
   rolloutPercent: number;
-  orgs: { id: string; name: string | null }[];
+  orgs: FlagOrg[];
+  /** Organizations whose members never get the flag, whatever else says on. */
+  excludedOrgs: FlagOrg[];
   createdAt: string;
   updatedAt: string;
   updatedBy: string | null;
@@ -24,7 +32,7 @@ export interface FeatureFlag {
 export interface FlagChange {
   id: string;
   flagKey: string;
-  action: "created" | "updated";
+  action: "created" | "updated" | "deleted";
   summary: string;
   reason: string;
   at: string;
@@ -58,6 +66,7 @@ export const useUpdateFlag = () =>
       enabled: boolean;
       rolloutPercent: number;
       orgIds: string[];
+      excludedOrgIds: string[];
       reason: string;
     },
     { key: string }
@@ -67,13 +76,28 @@ export const useUpdateFlag = () =>
     toast: { success: "Flag updated" },
   });
 
+/** Removes a flag. Apps read it as off from then on; its changes stay in the history. */
+export const useDeleteFlag = () =>
+  useApi.mutation<{ key: string; reason: string }, { key: string }>(
+    (v) => `/staff/flags/${v.key}`,
+    {
+      method: "DELETE",
+      invalidates: [FLAGS],
+      toast: { success: "Flag deleted" },
+    },
+  );
+
+const orgCount = (n: number) => `${n} organization${n === 1 ? "" : "s"}`;
+
 /** A short description of who a flag is on for. */
-export const flagReach = (f: Pick<FeatureFlag, "enabled" | "rolloutPercent" | "orgs">) => {
+export const flagReach = (
+  f: Pick<FeatureFlag, "enabled" | "rolloutPercent" | "orgs" | "excludedOrgs">,
+) => {
   if (!f.enabled) return "Off for everyone";
-  if (f.rolloutPercent >= 100) return "On for everyone";
+  const except = f.excludedOrgs.length > 0 ? `, except ${orgCount(f.excludedOrgs.length)}` : "";
+  if (f.rolloutPercent >= 100) return `On for everyone${except}`;
   const parts: string[] = [];
   if (f.rolloutPercent > 0) parts.push(`${f.rolloutPercent}% of people`);
-  if (f.orgs.length > 0)
-    parts.push(`${f.orgs.length} organisation${f.orgs.length === 1 ? "" : "s"}`);
-  return parts.length ? `On for ${parts.join(" and ")}` : "On, but reaches nobody yet";
+  if (f.orgs.length > 0) parts.push(orgCount(f.orgs.length));
+  return parts.length ? `On for ${parts.join(" and ")}${except}` : "On, but reaches nobody yet";
 };

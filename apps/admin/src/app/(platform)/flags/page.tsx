@@ -1,6 +1,6 @@
 "use client";
 
-import { Flag, Pencil, X } from "lucide-react";
+import { Flag, Pencil, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
@@ -31,9 +31,11 @@ import { Notice, SearchBox, formatDate, useDebounced } from "@/components/people
 import {
   flagReach,
   useCreateFlag,
+  useDeleteFlag,
   useFeatureFlags,
   useUpdateFlag,
   type FeatureFlag,
+  type FlagOrg,
 } from "@/hooks/flags";
 import { usePlatformOrgs } from "@/hooks/operations";
 
@@ -41,7 +43,8 @@ const KEY = /^[a-z0-9][a-z0-9._-]{1,79}$/;
 
 /**
  * Feature flags: switch features on without a deploy, for a percentage of
- * people or for chosen organizations. Apps read the flags on for their user
+ * people or for chosen organizations, and off for organizations that should
+ * not have a feature. Flags can be added, changed and deleted. Apps read the flags on for their user
  * from GET /flags.
  */
 export default function FeatureFlagsPage() {
@@ -69,6 +72,7 @@ const Flags = () => {
   const { data, isLoading } = useFeatureFlags();
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<FeatureFlag | null>(null);
+  const [deleting, setDeleting] = useState<FeatureFlag | null>(null);
   const flags = useMemo(() => data?.flags ?? [], [data]);
   const paged = useClientPage(flags);
   const columns = useMemo(
@@ -119,12 +123,23 @@ const Flags = () => {
             id: "orgs",
             header: "Organizations",
             cell: ({ row: { original: f } }) =>
-              f.orgs.length === 0 ? (
+              f.orgs.length === 0 && f.excludedOrgs.length === 0 ? (
                 <span className="text-muted-foreground text-sm">None</span>
               ) : (
-                <span className="line-clamp-2 block min-w-40 text-sm whitespace-normal">
-                  {f.orgs.map((o) => o.name ?? o.id.slice(0, 8)).join(", ")}
-                </span>
+                <div className="min-w-40 space-y-1 text-sm whitespace-normal">
+                  {f.orgs.length > 0 && (
+                    <span className="line-clamp-2 block">
+                      <span className="text-muted-foreground text-xs">Always on: </span>
+                      {orgNames(f.orgs)}
+                    </span>
+                  )}
+                  {f.excludedOrgs.length > 0 && (
+                    <span className="line-clamp-2 block">
+                      <span className="text-muted-foreground text-xs">Always off: </span>
+                      {orgNames(f.excludedOrgs)}
+                    </span>
+                  )}
+                </div>
               ),
           },
           {
@@ -139,7 +154,15 @@ const Flags = () => {
           },
         ] satisfies Column<FeatureFlag>[],
         actions: canManage
-          ? (f) => [{ label: "Change", icon: Pencil, onClick: () => setEditing(f) }]
+          ? (f) => [
+              { label: "Change", icon: Pencil, onClick: () => setEditing(f) },
+              {
+                label: "Delete",
+                icon: Trash2,
+                variant: "destructive",
+                onClick: () => setDeleting(f),
+              },
+            ]
           : undefined,
         onRowClick: canManage ? (row) => setEditing(row.original) : undefined,
       }),
@@ -181,10 +204,25 @@ const Flags = () => {
       )}
 
       {creating && <CreateFlag onClose={() => setCreating(false)} />}
-      {editing && <EditFlag key={editing.id} flag={editing} onClose={() => setEditing(null)} />}
+      {editing && (
+        <EditFlag
+          key={editing.id}
+          flag={editing}
+          onClose={() => setEditing(null)}
+          onDelete={() => {
+            setDeleting(editing);
+            setEditing(null);
+          }}
+        />
+      )}
+      {deleting && (
+        <DeleteFlag key={deleting.id} flag={deleting} onClose={() => setDeleting(null)} />
+      )}
     </div>
   );
 };
+
+const orgNames = (orgs: FlagOrg[]) => orgs.map((o) => o.name ?? o.id.slice(0, 8)).join(", ");
 
 const CreateFlag = ({ onClose }: { onClose: () => void }) => {
   const create = useCreateFlag();
@@ -255,18 +293,133 @@ const CreateFlag = ({ onClose }: { onClose: () => void }) => {
   );
 };
 
-const EditFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void }) => {
+/** The chosen organizations as removable chips, with a search to add more. */
+const OrgPicker = ({
+  id,
+  orgs,
+  onAdd,
+  onRemove,
+}: {
+  id: string;
+  orgs: FlagOrg[];
+  onAdd: (org: FlagOrg) => void;
+  onRemove: (id: string) => void;
+}) => {
+  const [search, setSearch] = useState("");
+  const query = useDebounced(search.trim());
+  const { data: found } = usePlatformOrgs({ query, pageSize: 8, enabled: query.length >= 2 });
+  const chosen = new Set(orgs.map((o) => o.id));
+  const matches = (found?.items ?? []).filter((o) => !chosen.has(o.id));
+
+  return (
+    <div id={id} className="space-y-2">
+      {orgs.length > 0 && (
+        <div className="flex flex-wrap gap-1">
+          {orgs.map((o) => (
+            <Badge key={o.id} tone="neutral" className="gap-1">
+              {o.name ?? o.id.slice(0, 8)}
+              <button
+                type="button"
+                aria-label={`Remove ${o.name ?? "organization"}`}
+                onClick={() => onRemove(o.id)}
+              >
+                <X className="size-3" />
+              </button>
+            </Badge>
+          ))}
+        </div>
+      )}
+      <SearchBox
+        label="Find an organization"
+        placeholder="Search organizations"
+        value={search}
+        onChange={setSearch}
+      />
+      {query.length >= 2 && (
+        <div className="border-border divide-border divide-y rounded-xs border">
+          {matches.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              className="hover:bg-muted block w-full px-3 py-2 text-left text-sm"
+              onClick={() => {
+                onAdd({ id: o.id, name: o.name });
+                setSearch("");
+              }}
+            >
+              {o.name}
+              <span className="text-muted-foreground ml-2 font-mono text-xs">{o.slug}</span>
+            </button>
+          ))}
+          {found && matches.length === 0 && (
+            <p className="text-muted-foreground px-3 py-2 text-sm">No matches.</p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const DeleteFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void }) => {
+  const remove = useDeleteFlag();
+  const [reason, setReason] = useState("");
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="sm:max-w-xl">
+        <DialogHeader>
+          <DialogTitle>Delete {flag.name}?</DialogTitle>
+          <DialogDescription className="font-mono">{flag.key}</DialogDescription>
+        </DialogHeader>
+        <p className="text-sm">
+          {flag.enabled
+            ? `This flag is on (${flagReach(flag).toLowerCase()}). Deleting it turns the feature off for everyone straight away, wherever the code still checks this key.`
+            : "This flag is off, so nobody loses anything. Code that still checks this key keeps reading it as off."}{" "}
+          Its changes stay in the history below.
+        </p>
+        <Field label="Reason" htmlFor="delete-flag-reason" hint="Kept in the flag's changes.">
+          <Input
+            id="delete-flag-reason"
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+          />
+        </Field>
+        <DialogFooter>
+          <Button variant="ghost" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button
+            variant="danger"
+            disabled={reason.trim().length < 3 || remove.isPending}
+            onClick={() =>
+              remove.mutate({ key: flag.key, reason: reason.trim() }, { onSuccess: onClose })
+            }
+          >
+            Delete flag
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+const EditFlag = ({
+  flag,
+  onClose,
+  onDelete,
+}: {
+  flag: FeatureFlag;
+  onClose: () => void;
+  onDelete: () => void;
+}) => {
   const update = useUpdateFlag();
   const [name, setName] = useState(flag.name);
   const [description, setDescription] = useState(flag.description ?? "");
   const [enabled, setEnabled] = useState(flag.enabled);
   const [rollout, setRollout] = useState(flag.rolloutPercent);
   const [orgs, setOrgs] = useState(flag.orgs);
+  const [excluded, setExcluded] = useState(flag.excludedOrgs ?? []);
   const [reason, setReason] = useState("");
-  const [search, setSearch] = useState("");
-  const query = useDebounced(search.trim());
-  const { data: found } = usePlatformOrgs({ query, pageSize: 8, enabled: query.length >= 2 });
-  const chosen = new Set(orgs.map((o) => o.id));
   const valid = name.trim().length > 0 && reason.trim().length >= 3;
 
   return (
@@ -284,7 +437,7 @@ const EditFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void })
             <span>
               On
               <span className="text-muted-foreground block text-xs">
-                Off means off for everyone, targeted organizations included.
+                Off means off for everyone, always-on organizations included.
               </span>
             </span>
             <Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Flag on" />
@@ -320,55 +473,31 @@ const EditFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void })
             span="full"
             hint="Every active member gets the flag while it's on, whatever the rollout."
           >
-            <div className="space-y-2">
-              {orgs.length > 0 && (
-                <div className="flex flex-wrap gap-1">
-                  {orgs.map((o) => (
-                    <Badge key={o.id} tone="neutral" className="gap-1">
-                      {o.name ?? o.id.slice(0, 8)}
-                      <button
-                        type="button"
-                        aria-label={`Remove ${o.name ?? "organization"}`}
-                        onClick={() => setOrgs((list) => list.filter((x) => x.id !== o.id))}
-                      >
-                        <X className="size-3" />
-                      </button>
-                    </Badge>
-                  ))}
-                </div>
-              )}
-              <SearchBox
-                label="Find an organization"
-                placeholder="Search organizations"
-                value={search}
-                onChange={setSearch}
-              />
-              {query.length >= 2 && (
-                <div className="border-border divide-border divide-y rounded-xs border">
-                  {(found?.items ?? [])
-                    .filter((o) => !chosen.has(o.id))
-                    .map((o) => (
-                      <button
-                        key={o.id}
-                        type="button"
-                        className="hover:bg-muted block w-full px-3 py-2 text-left text-sm"
-                        onClick={() => {
-                          setOrgs((list) => [...list, { id: o.id, name: o.name }]);
-                          setSearch("");
-                        }}
-                      >
-                        {o.name}
-                        <span className="text-muted-foreground ml-2 font-mono text-xs">
-                          {o.slug}
-                        </span>
-                      </button>
-                    ))}
-                  {found && found.items.filter((o) => !chosen.has(o.id)).length === 0 && (
-                    <p className="text-muted-foreground px-3 py-2 text-sm">No matches.</p>
-                  )}
-                </div>
-              )}
-            </div>
+            <OrgPicker
+              id="edit-flag-orgs"
+              orgs={orgs}
+              onAdd={(o) => {
+                setOrgs((list) => [...list, o]);
+                setExcluded((list) => list.filter((x) => x.id !== o.id));
+              }}
+              onRemove={(id) => setOrgs((list) => list.filter((x) => x.id !== id))}
+            />
+          </Field>
+          <Field
+            label="Always off for these organizations"
+            htmlFor="edit-flag-excluded"
+            span="full"
+            hint="No member of these organizations gets the flag, even at 100% or if another of their organizations is always on."
+          >
+            <OrgPicker
+              id="edit-flag-excluded"
+              orgs={excluded}
+              onAdd={(o) => {
+                setExcluded((list) => [...list, o]);
+                setOrgs((list) => list.filter((x) => x.id !== o.id));
+              }}
+              onRemove={(id) => setExcluded((list) => list.filter((x) => x.id !== id))}
+            />
           </Field>
           <Field
             label="Reason"
@@ -384,6 +513,9 @@ const EditFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void })
           </Field>
         </div>
         <DialogFooter>
+          <Button variant="ghost" className="text-danger sm:mr-auto" onClick={onDelete}>
+            Delete flag
+          </Button>
           <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>
@@ -398,6 +530,7 @@ const EditFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void })
                   enabled,
                   rolloutPercent: rollout,
                   orgIds: orgs.map((o) => o.id),
+                  excludedOrgIds: excluded.map((o) => o.id),
                   reason: reason.trim(),
                 },
                 { onSuccess: onClose },
