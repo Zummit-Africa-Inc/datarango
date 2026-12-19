@@ -80,7 +80,7 @@ const CourseList = () => {
                     className="w-16 shrink-0 rounded-sm"
                   />
                   <div className="min-w-0">
-                    <p className="text-ink truncate font-medium">{course.title}</p>
+                    <p className="text-foreground truncate font-medium">{course.title}</p>
                     <p className="text-muted-foreground truncate font-mono text-xs">
                       {course.slug}
                     </p>

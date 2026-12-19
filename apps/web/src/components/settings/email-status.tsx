@@ -25,14 +25,14 @@ export const EmailStatus = () => {
   };
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-6">
+    <section className="border-border bg-card rounded-xs border p-6">
       <div className="flex items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="font-heading text-ink text-lg">{t("profile.email")}</h2>
+          <h2 className="font-display text-foreground text-lg">{t("profile.email")}</h2>
           <p className="text-muted-foreground text-sm">{user.email}</p>
         </div>
         {user.emailVerified ? (
-          <span className="text-sm text-emerald-600">{t("email.verified")}</span>
+          <span className="text-success text-sm">{t("email.verified")}</span>
         ) : sent ? (
           <span className="text-muted-foreground text-sm">{t("email.sent")}</span>
         ) : (

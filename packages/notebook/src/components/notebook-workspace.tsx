@@ -84,9 +84,9 @@ export const NotebookWorkspace = ({
           handleRef={editor}
         />
       ) : (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
           <FileText className="text-muted-foreground mx-auto size-7" strokeWidth={1.5} />
-          <p className="text-ink mt-3 font-medium">{t("noneOpen")}</p>
+          <p className="text-foreground mt-3 font-medium">{t("noneOpen")}</p>
           <p className="text-muted-foreground mt-1 text-sm">{t("noneOpenHint")}</p>
           <div className="mt-3 flex justify-center">
             <KernelBadge status={status} />
@@ -167,7 +167,7 @@ const NotebookHistory = ({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-80 gap-0 p-0 sm:max-w-80">
-        <SheetHeader className="border-hairline border-b">
+        <SheetHeader className="border-border border-b">
           <div className="flex items-center justify-between pr-8">
             <SheetTitle>{t("history")}</SheetTitle>
             <Button
@@ -312,7 +312,7 @@ const FileRow = ({
       <button
         type="button"
         onClick={onOpen}
-        className="text-ink hover:text-ink/80 flex min-w-0 flex-1 items-start gap-2 py-1.5 text-start"
+        className="text-foreground hover:text-foreground/80 flex min-w-0 flex-1 items-start gap-2 py-1.5 text-start"
       >
         <FileText className="text-muted-foreground mt-0.5 size-3.5 shrink-0" />
         <span className="min-w-0">

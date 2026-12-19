@@ -15,7 +15,7 @@ export default function NewRolePage() {
     <PageLayout title="New role" subtitle="A named set of permissions to give staff.">
       <Link
         href="/roles"
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> Roles & Permissions
       </Link>

@@ -79,7 +79,7 @@ export default function PoliciesPage() {
             header: t("policy"),
             cell: ({ row: { original: p } }) => (
               <div className="min-w-56">
-                <p className="text-ink font-medium">{p.name}</p>
+                <p className="text-foreground font-medium">{p.name}</p>
                 {p.description && <p className="text-muted-foreground text-xs">{p.description}</p>}
               </div>
             ),
@@ -175,7 +175,10 @@ export default function PoliciesPage() {
             canManage
               ? t.rich("noneManage", {
                   link: (chunks) => (
-                    <Link href="/policies/new" className="text-ink underline underline-offset-2">
+                    <Link
+                      href="/policies/new"
+                      className="text-foreground underline underline-offset-2"
+                    >
                       {chunks}
                     </Link>
                   ),
@@ -224,7 +227,7 @@ const StatementSummary = ({
       <Badge tone={first.effect === "deny" ? "danger" : "success"} appearance="soft">
         {first.effect === "deny" ? t("deny") : t("allow")}
       </Badge>
-      <span className="text-ink">{describeStatement(first, courseTitle)}</span>
+      <span className="text-foreground">{describeStatement(first, courseTitle)}</span>
       {rest.length > 0 && (
         <span className="text-muted-foreground">{t("more", { count: rest.length })}</span>
       )}
@@ -297,7 +300,7 @@ const AccessChecker = ({
                   : "role",
               {
                 role: roleLabel(access.role),
-                b: (chunks) => <span className="text-ink font-medium">{chunks}</span>,
+                b: (chunks) => <span className="text-foreground font-medium">{chunks}</span>,
               },
             )}
           </p>
@@ -316,7 +319,7 @@ const AccessChecker = ({
               <li key={p} className="flex items-start gap-2 text-sm">
                 <Check className="text-success mt-0.5 size-4 shrink-0" />
                 <span>
-                  <span className="text-ink">{permissionLabel(p)}</span>
+                  <span className="text-foreground">{permissionLabel(p)}</span>
                   {parsed.added.includes(p) && (
                     <span className="text-muted-foreground"> · {t("added")}</span>
                   )}
@@ -350,7 +353,7 @@ const AccessChecker = ({
                       {t.rich("onlyOn", {
                         permission: permissionLabel(perm),
                         course,
-                        b: (chunks) => <span className="text-ink">{chunks}</span>,
+                        b: (chunks) => <span className="text-foreground">{chunks}</span>,
                       })}
                     </li>
                   );
@@ -363,7 +366,7 @@ const AccessChecker = ({
                       {t.rich("except", {
                         permission: permissionLabel(perm),
                         course,
-                        b: (chunks) => <span className="text-ink">{chunks}</span>,
+                        b: (chunks) => <span className="text-foreground">{chunks}</span>,
                       })}
                     </li>
                   );

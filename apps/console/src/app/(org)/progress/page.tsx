@@ -120,7 +120,7 @@ export default function ProgressPage() {
       */}
       {activeOrgId && <OrgReportsPanel orgId={activeOrgId} members={byUserId} />}
 
-      <h2 className="font-heading text-ink pt-4 text-lg">{t("byCourse")}</h2>
+      <h2 className="font-display text-foreground pt-4 text-lg">{t("byCourse")}</h2>
 
       {assignmentsLoading ? (
         <Skeleton skeleton="table" rows={3} columns={2} />
@@ -140,7 +140,7 @@ export default function ProgressPage() {
                     setCourseId(course.id);
                     setBucket("all");
                   }}
-                  className={`border-hairline flex items-center gap-2 rounded-xs border px-3 py-2 text-sm transition-colors ${
+                  className={`border-border flex items-center gap-2 rounded-xs border px-3 py-2 text-sm transition-colors ${
                     course.id === courseId ? "bg-muted" : "hover:bg-muted/50"
                   }`}
                 >
@@ -341,7 +341,7 @@ const MemberProgressCell = ({
       <span className="block min-w-0">
         {member ? (
           <>
-            <span className="text-ink block truncate">{memberLabel(member)}</span>
+            <span className="text-foreground block truncate">{memberLabel(member)}</span>
             {member.displayName && member.email && (
               <span className="text-muted-foreground block truncate text-xs">{member.email}</span>
             )}
@@ -387,7 +387,7 @@ const MemberProgressCell = ({
             >
               <span
                 className={`block h-2 rounded-full transition-all ${
-                  progress.completed ? "bg-green-500" : "bg-primary-500"
+                  progress.completed ? "bg-success-solid" : "bg-primary"
                 }`}
                 style={{ width: `${progress.percentComplete}%` }}
               />
@@ -417,8 +417,8 @@ const MemberProgressCell = ({
 };
 
 const Notice = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-    <p className="text-ink font-medium">{title}</p>
+  <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+    <p className="text-foreground font-medium">{title}</p>
     <p className="text-muted-foreground mt-1">{children}</p>
   </div>
 );

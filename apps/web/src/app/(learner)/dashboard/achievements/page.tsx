@@ -89,7 +89,7 @@ export default function AchievementsPage() {
           {standing && <LevelBar standing={standing} />}
 
           <section>
-            <h2 className="font-heading text-ink mb-3 text-lg">
+            <h2 className="font-display text-foreground mb-3 text-lg">
               {t("badges")}{" "}
               {earned.length > 0 && (
                 <span className="text-muted-foreground text-sm">
@@ -98,7 +98,7 @@ export default function AchievementsPage() {
               )}
             </h2>
             {badges.length === 0 ? (
-              <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
+              <p className="text-muted-foreground border-border bg-card rounded-xs border px-4 py-8 text-center text-sm">
                 {t("noBadges")}
               </p>
             ) : (
@@ -111,23 +111,23 @@ export default function AchievementsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-ink mb-3 text-lg">{t("certificates")}</h2>
+            <h2 className="font-display text-foreground mb-3 text-lg">{t("certificates")}</h2>
             {issued.length === 0 ? (
-              <p className="text-muted-foreground border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
+              <p className="text-muted-foreground border-border bg-card rounded-xs border px-4 py-8 text-center text-sm">
                 {t("noCertificates")}
               </p>
             ) : (
-              <ul className="border-hairline bg-card rounded-xs border">
+              <ul className="border-border bg-card rounded-xs border">
                 {issued.map((certificate) => (
                   <li
-                    className="border-hairline flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0"
+                    className="border-border flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0"
                     key={certificate.id}
                   >
-                    <BadgeCheck className="size-4 shrink-0 text-emerald-600" />
-                    <span className="text-ink min-w-0 flex-1 truncate font-medium">
+                    <BadgeCheck className="text-success size-4 shrink-0" />
+                    <span className="text-foreground min-w-0 flex-1 truncate font-medium">
                       {certificate.courseTitle}
                     </span>
-                    <code className="text-muted-foreground font-code shrink-0 text-xs">
+                    <code className="text-muted-foreground shrink-0 font-mono text-xs">
                       {certificate.serial}
                     </code>
                     <Button asChild size="sm" variant="ghost">
@@ -159,9 +159,11 @@ const LevelBar = ({ standing }: { standing: Standing }) => {
       : 0;
 
   return (
-    <div className="border-hairline bg-card rounded-xs border px-4 py-3">
+    <div className="border-border bg-card rounded-xs border px-4 py-3">
       <div className="flex items-center justify-between text-sm">
-        <span className="text-ink font-medium">{t("levelN", { level: standing.level })}</span>
+        <span className="text-foreground font-medium">
+          {t("levelN", { level: standing.level })}
+        </span>
         <span className="text-muted-foreground mono-data text-xs">
           {t("toNext", {
             xp: standing.xpIntoLevel,
@@ -179,7 +181,7 @@ const LevelBar = ({ standing }: { standing: Standing }) => {
         role="progressbar"
       >
         <div
-          className="bg-primary-500 h-full rounded-full transition-[width]"
+          className="bg-primary h-full rounded-full transition-[width]"
           style={{ width: `${percent}%` }}
         />
       </div>
@@ -200,17 +202,17 @@ const BadgeCard = ({
   const progress = Math.min(badgeProgress(badge, standing), badge.threshold);
 
   return (
-    <div
-      className={`border-hairline rounded-xs border p-4 ${isEarned ? "bg-card" : "bg-muted/30"}`}
-    >
+    <div className={`border-border rounded-xs border p-4 ${isEarned ? "bg-card" : "bg-muted/30"}`}>
       <div className="flex items-start gap-3">
         {isEarned ? (
-          <Award className="size-5 shrink-0 text-amber-500" strokeWidth={1.5} />
+          <Award className="text-warning size-5 shrink-0" strokeWidth={1.5} />
         ) : (
           <Lock className="text-muted-foreground size-5 shrink-0" strokeWidth={1.5} />
         )}
         <div className="min-w-0 flex-1">
-          <p className={`truncate font-medium ${isEarned ? "text-ink" : "text-muted-foreground"}`}>
+          <p
+            className={`truncate font-medium ${isEarned ? "text-foreground" : "text-muted-foreground"}`}
+          >
             {badge.name}
           </p>
           <p className="text-muted-foreground mt-0.5 text-xs">{badge.description}</p>

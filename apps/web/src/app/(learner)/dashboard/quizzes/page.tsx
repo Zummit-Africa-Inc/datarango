@@ -50,8 +50,10 @@ const QuizzesList = () => {
       {isLoading ? (
         <Skeleton skeleton="list" count={6} />
       ) : quizzes.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">{submitted ? t("noMatch") : t("none")}</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
+          <p className="font-display text-foreground text-lg">
+            {submitted ? t("noMatch") : t("none")}
+          </p>
           <p className="text-muted-foreground mt-1 text-sm">
             {submitted ? t("noMatchHint") : t("noneHint")}
           </p>
@@ -83,10 +85,10 @@ const QuizCard = ({ quiz }: { quiz: QuizLibraryItem }) => {
   return (
     <Link
       href={`/dashboard/quizzes/${quiz.quizId}`}
-      className="border-hairline bg-card hover:border-primary-500/40 flex flex-col rounded-xs border p-5 transition-colors"
+      className="border-border bg-card hover:border-primary/40 flex flex-col rounded-xs border p-5 transition-colors"
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 className="font-heading text-ink text-lg leading-snug">{quiz.title}</h2>
+        <h2 className="font-display text-foreground text-lg leading-snug">{quiz.title}</h2>
         {/*
           Awaiting review outranks the others: a learner with a submission
           being marked has neither passed nor merely "attempted", and telling
@@ -147,7 +149,7 @@ const QuizCard = ({ quiz }: { quiz: QuizLibraryItem }) => {
         </p>
       )}
 
-      <span className="text-primary-500 mt-4 text-sm font-medium">
+      <span className="text-primary mt-4 text-sm font-medium">
         {quiz.awaitingReview
           ? t("viewSubmission")
           : exhausted

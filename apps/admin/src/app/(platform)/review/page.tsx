@@ -36,8 +36,8 @@ export default function ReviewQueuePage() {
   if (!canReview) {
     return (
       <PageLayout title="Review queue" subtitle="Courses waiting on a platform decision.">
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <p className="font-heading text-ink text-lg">You can&apos;t review courses</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
+          <p className="font-display text-foreground text-lg">You can&apos;t review courses</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
             Deciding what the platform publishes needs the courses.review permission. Ask a Super
             admin to give you a role that includes it.
@@ -55,9 +55,9 @@ export default function ReviewQueuePage() {
       {isLoading ? (
         <Skeleton skeleton="table" rows={4} columns={6} />
       ) : items.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
           <ClipboardList className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">Nothing waiting</p>
+          <p className="font-display text-foreground mt-3 text-lg">Nothing waiting</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
             Courses appear here when a creator submits them. A course cannot reach learners any
             other way.
@@ -119,7 +119,7 @@ const QueueTable = ({
             header: "Course",
             cell: ({ row: { original: item } }) => (
               <div className="max-w-md min-w-64">
-                <span className="text-ink block truncate font-medium">{item.title}</span>
+                <span className="text-foreground block truncate font-medium">{item.title}</span>
                 {item.publicListing && (
                   <span className="text-warning block text-xs">
                     Public listing only (already live for its organization)
@@ -138,7 +138,7 @@ const QueueTable = ({
               linkCreator ? (
                 <Link
                   href={`/users/${item.creatorId}`}
-                  className="text-ink text-sm hover:underline"
+                  className="text-foreground text-sm hover:underline"
                 >
                   View creator
                 </Link>

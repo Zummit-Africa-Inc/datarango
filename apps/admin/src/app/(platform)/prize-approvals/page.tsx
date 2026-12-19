@@ -53,8 +53,8 @@ export default function PrizeApprovalsPage() {
             header: "Competition",
             cell: ({ row: { original: c } }) => (
               <div>
-                <span className="text-ink block font-medium">{c.title}</span>
-                <span className="text-muted-foreground font-code text-xs">{c.slug}</span>
+                <span className="text-foreground block font-medium">{c.title}</span>
+                <span className="text-muted-foreground font-mono text-xs">{c.slug}</span>
               </div>
             ),
           },
@@ -120,8 +120,8 @@ export default function PrizeApprovalsPage() {
   if (!canApprove) {
     return (
       <PageLayout title="Prize Approvals" subtitle="Competitions offering prize money.">
-        <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
-          <p className="font-heading text-ink text-lg">You can&apos;t approve prize money</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
+          <p className="font-display text-foreground text-lg">You can&apos;t approve prize money</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
             This needs the arena:prizes:approve permission. Ask a Super admin for a role that
             includes it.
@@ -149,9 +149,9 @@ export default function PrizeApprovalsPage() {
       {isLoading ? (
         <Skeleton skeleton="table" rows={4} columns={5} />
       ) : items.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
           <BadgeCheck className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">Nothing here</p>
+          <p className="font-display text-foreground mt-3 text-lg">Nothing here</p>
           <p className="text-muted-foreground mt-1 text-sm">
             {status === "pending"
               ? "No prize money is waiting for a decision."

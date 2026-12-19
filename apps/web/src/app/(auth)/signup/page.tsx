@@ -133,7 +133,7 @@ const Page = () => {
             />
           </div>
           {error && (
-            <p role="alert" className="text-error text-sm">
+            <p role="alert" className="text-danger text-sm">
               {error}
             </p>
           )}
@@ -193,7 +193,7 @@ const Page = () => {
             type="password"
           />
         </div>
-        {error && <p className="text-error text-sm">{error}</p>}
+        {error && <p className="text-danger text-sm">{error}</p>}
         <Button className="w-full" disabled={submitting} type="submit">
           {submitting ? t("signup.submitting") : t("signup.submit")}
         </Button>

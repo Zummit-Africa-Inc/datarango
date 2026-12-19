@@ -147,7 +147,9 @@ const Invitations = ({ canManage }: { canManage: boolean }) => {
             header: "Invited",
             cell: ({ row: { original: i } }) => (
               <div className="min-w-56">
-                <span className="text-ink block truncate font-medium">{i.name || i.email}</span>
+                <span className="text-foreground block truncate font-medium">
+                  {i.name || i.email}
+                </span>
                 {i.name && (
                   <span className="text-muted-foreground block truncate text-xs">{i.email}</span>
                 )}
@@ -409,7 +411,7 @@ const useCreatorColumns = (canSeeAccounts: boolean, accounts: Map<string, Platfo
                 : creator.headline;
               return (
                 <div className="min-w-56">
-                  <span className="text-ink block truncate font-medium">{name}</span>
+                  <span className="text-foreground block truncate font-medium">{name}</span>
                   {detail && (
                     <span className="text-muted-foreground block truncate text-xs">{detail}</span>
                   )}

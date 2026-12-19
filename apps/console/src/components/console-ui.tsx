@@ -24,9 +24,9 @@ export const Notice = ({
   icon?: ReactNode;
   action?: ReactNode;
 }) => (
-  <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+  <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
     {icon}
-    <p className="font-heading text-ink mt-3 text-lg">{title}</p>
+    <p className="font-display text-foreground mt-3 text-lg">{title}</p>
     <div className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">{body}</div>
     {action && <div className="mt-4 flex justify-center">{action}</div>}
   </div>
@@ -34,14 +34,14 @@ export const Notice = ({
 
 /** A one-line hint above a screen, for the "you can see this but not change it" case. */
 export const Callout = ({ title, children }: { title: string; children?: ReactNode }) => (
-  <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-    <p className="text-ink font-medium">{title}</p>
+  <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+    <p className="text-foreground font-medium">{title}</p>
     {children && <div className="text-muted-foreground mt-1">{children}</div>}
   </div>
 );
 
 export const Permission = ({ name }: { name: string }) => (
-  <code className="font-code text-xs">{name}</code>
+  <code className="font-mono text-xs">{name}</code>
 );
 
 /** A titled card holding one group of fields. */
@@ -58,10 +58,10 @@ export const FormSection = ({
   action?: ReactNode;
   children?: ReactNode;
 }) => (
-  <section className="border-hairline bg-card rounded-xs border p-5">
+  <section className="border-border bg-card rounded-xs border p-5">
     <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
-        <h2 className="text-ink text-sm font-medium">{title}</h2>
+        <h2 className="text-foreground text-sm font-medium">{title}</h2>
         {description && <p className="text-muted-foreground mt-0.5 text-sm">{description}</p>}
       </div>
       {action}
@@ -112,7 +112,7 @@ export const ToggleRow = ({
 }) => (
   <div className="flex items-start justify-between gap-6 py-3 md:col-span-full">
     <div className="min-w-0">
-      <p className="text-ink text-sm">{title}</p>
+      <p className="text-foreground text-sm">{title}</p>
       {description && <p className="text-muted-foreground mt-0.5 text-xs">{description}</p>}
     </div>
     <div className="shrink-0 pt-0.5">{control}</div>
@@ -188,14 +188,14 @@ export const Steps = ({
   current: number;
   onGo: (index: number) => void;
 }) => (
-  <ol className="border-hairline bg-card grid rounded-xs border sm:grid-flow-col">
+  <ol className="border-border bg-card grid rounded-xs border sm:grid-flow-col">
     {steps.map((label, index) => {
       const done = index < current;
       const active = index === current;
       return (
         <li
           key={label}
-          className="border-hairline border-b last:border-b-0 sm:border-e sm:border-b-0 sm:last:border-e-0"
+          className="border-border border-b last:border-b-0 sm:border-e sm:border-b-0 sm:last:border-e-0"
         >
           <button
             type="button"
@@ -209,13 +209,16 @@ export const Steps = ({
                 "grid size-6 shrink-0 place-items-center rounded-full border text-xs font-medium",
                 active && "border-primary bg-primary text-primary-foreground",
                 done && "border-success bg-success-soft text-success",
-                !active && !done && "border-hairline text-muted-foreground",
+                !active && !done && "border-border text-muted-foreground",
               )}
             >
               {done ? <Check className="size-3.5" /> : index + 1}
             </span>
             <span
-              className={cn("text-sm", active ? "text-ink font-medium" : "text-muted-foreground")}
+              className={cn(
+                "text-sm",
+                active ? "text-foreground font-medium" : "text-muted-foreground",
+              )}
             >
               {label}
             </span>

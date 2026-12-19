@@ -65,7 +65,7 @@ export const CheckoutReturn = ({
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-6 py-16 text-center">
       {view.icon}
-      <h1 className="font-heading text-ink mt-4 text-2xl">{view.title}</h1>
+      <h1 className="font-display text-foreground mt-4 text-2xl">{view.title}</h1>
       <p className="text-muted-foreground mt-2 text-sm">{view.body}</p>
       {state !== "checking" && (
         <div className="mt-6 flex flex-wrap justify-center gap-2">

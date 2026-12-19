@@ -43,7 +43,7 @@ export default function UserPage() {
       <button
         type="button"
         onClick={() => (window.history.length > 1 ? router.back() : router.push("/users"))}
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> Back
       </button>
@@ -72,9 +72,9 @@ const UserDetail = ({ userId }: { userId: string }) => {
 
   return (
     <div className="space-y-6">
-      <div className="border-hairline bg-card flex flex-wrap items-start justify-between gap-4 rounded-xs border p-5">
+      <div className="border-border bg-card flex flex-wrap items-start justify-between gap-4 rounded-xs border p-5">
         <div className="min-w-0">
-          <p className="font-heading text-ink text-xl">{user.displayName}</p>
+          <p className="font-display text-foreground text-xl">{user.displayName}</p>
           <p className="text-muted-foreground text-sm">{user.email}</p>
           <div className="mt-2 flex flex-wrap gap-1">
             {suspended ? (
@@ -101,8 +101,8 @@ const UserDetail = ({ userId }: { userId: string }) => {
         )}
       </div>
 
-      <section className="border-hairline bg-card rounded-xs border p-5">
-        <h2 className="text-ink mb-2 text-sm font-medium">Account</h2>
+      <section className="border-border bg-card rounded-xs border p-5">
+        <h2 className="text-foreground mb-2 text-sm font-medium">Account</h2>
         <PropertyList
           items={[
             { label: "Joined", value: formatDate(user.createdAt) },
@@ -116,7 +116,7 @@ const UserDetail = ({ userId }: { userId: string }) => {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-ink text-sm font-medium">Organizations</h2>
+        <h2 className="text-foreground text-sm font-medium">Organizations</h2>
         <DataTable
           columns={orgColumns(canSeeOrgs)}
           data={user.orgs}
@@ -174,12 +174,12 @@ const orgColumns = (linkable: boolean) =>
           linkable ? (
             <Link
               href={`/organizations/${row.original.orgId}`}
-              className="text-ink font-medium hover:underline"
+              className="text-foreground font-medium hover:underline"
             >
               {row.original.name}
             </Link>
           ) : (
-            <span className="text-ink font-medium">{row.original.name}</span>
+            <span className="text-foreground font-medium">{row.original.name}</span>
           ),
       },
       {

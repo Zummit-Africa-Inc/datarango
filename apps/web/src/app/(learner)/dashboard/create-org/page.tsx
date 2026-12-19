@@ -64,7 +64,7 @@ export default function CreateOrgPage() {
           />
         </div>
         {error && (
-          <p role="alert" className="text-error text-sm">
+          <p role="alert" className="text-danger text-sm">
             {error}
           </p>
         )}

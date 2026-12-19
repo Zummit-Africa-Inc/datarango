@@ -120,7 +120,7 @@ export const RoleForm = ({
                       onCheckedChange={(on) => setMany([permission], on === true)}
                     />
                     <label htmlFor={`perm-${permission}`} className="text-sm">
-                      <span className="text-ink block">{permissionLabel(permission)}</span>
+                      <span className="text-foreground block">{permissionLabel(permission)}</span>
                       <span className="text-muted-foreground block font-mono text-xs">
                         {permission}
                       </span>

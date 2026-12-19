@@ -40,8 +40,8 @@ export default function GradeAttemptPage() {
   if (!attempt) {
     return (
       <PageLayout title="Grading">
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
-          <p className="font-heading text-ink text-lg">Not yours to mark</p>
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
+          <p className="font-display text-foreground text-lg">Not yours to mark</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
             This submission either doesn&apos;t exist or isn&apos;t on one of your quizzes.
           </p>
@@ -69,17 +69,17 @@ export default function GradeAttemptPage() {
 
       {outcome?.finalised ? (
         <div
-          className={`border-hairline bg-card flex items-start gap-3 rounded-xs border p-5 ${
-            outcome.passed ? "border-emerald-600/40" : "border-amber-600/40"
+          className={`border-border bg-card flex items-start gap-3 rounded-xs border p-5 ${
+            outcome.passed ? "border-success/40" : "border-warning/40"
           }`}
         >
           {outcome.passed ? (
-            <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-600" />
+            <CheckCircle2 className="text-success mt-0.5 size-5 shrink-0" />
           ) : (
-            <XCircle className="mt-0.5 size-5 shrink-0 text-amber-600" />
+            <XCircle className="text-warning mt-0.5 size-5 shrink-0" />
           )}
           <div>
-            <p className="font-heading text-ink text-lg">
+            <p className="font-display text-foreground text-lg">
               Marked — {outcome.passed ? "passed" : "did not pass"} at {outcome.scorePercent}%
             </p>
             <p className="text-muted-foreground mt-1 text-sm">
@@ -96,7 +96,7 @@ export default function GradeAttemptPage() {
           </div>
         </div>
       ) : (
-        <div className="border-hairline bg-card flex flex-wrap items-center gap-3 rounded-xs border px-4 py-3">
+        <div className="border-border bg-card flex flex-wrap items-center gap-3 rounded-xs border px-4 py-3">
           <Badge variant="outline">
             {outstanding} answer{outstanding === 1 ? "" : "s"} left to mark
           </Badge>

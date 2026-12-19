@@ -85,7 +85,7 @@ export default function RolesPage() {
             id: "role",
             header: t("role"),
             cell: ({ row: { original: role } }) => (
-              <p className="text-ink flex min-w-48 items-center gap-1.5 font-medium">
+              <p className="text-foreground flex min-w-48 items-center gap-1.5 font-medium">
                 {role.builtIn && <Lock className="text-muted-foreground size-3.5" />}
                 {roleLabel(role.name)}
               </p>
@@ -265,7 +265,7 @@ const RoleSheet = ({
                     <li key={p} className="flex items-start gap-2 text-sm">
                       <Check className="text-success mt-0.5 size-4 shrink-0" />
                       <span>
-                        <span className="text-ink block">{permissionLabel(p)}</span>
+                        <span className="text-foreground block">{permissionLabel(p)}</span>
                         <span className="text-muted-foreground block font-mono text-xs">{p}</span>
                       </span>
                     </li>

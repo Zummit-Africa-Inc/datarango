@@ -94,7 +94,7 @@ export const CompetitionGradesPanel = ({
       {grades.entries.length === 0 ? (
         <p className="text-muted-foreground text-sm">{t("empty")}</p>
       ) : (
-        <div className="border-hairline overflow-x-auto rounded-xs border">
+        <div className="border-border overflow-x-auto rounded-xs border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -119,7 +119,7 @@ export const CompetitionGradesPanel = ({
               {grades.entries.map((e) => (
                 <TableRow key={e.userId}>
                   <TableCell className="font-mono">{e.finalRank ?? "—"}</TableCell>
-                  <TableCell className="text-ink">
+                  <TableCell className="text-foreground">
                     {e.displayName || e.userId.slice(0, 8)}
                   </TableCell>
                   <TableCell className="text-right font-mono">{e.metricScore}</TableCell>

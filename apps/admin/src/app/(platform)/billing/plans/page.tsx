@@ -55,7 +55,7 @@ export default function PlansPage() {
     >
       <Link
         href="/billing"
-        className="text-muted-foreground hover:text-ink mb-4 inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" /> Billing operations
       </Link>
@@ -108,7 +108,7 @@ const PriceBookView = ({ canManage }: { canManage: boolean }) => {
             header: "Plan",
             cell: ({ row: { original: p } }) => (
               <div className="min-w-48">
-                <span className="text-ink block font-medium">{p.name}</span>
+                <span className="text-foreground block font-medium">{p.name}</span>
                 <span className="text-muted-foreground block font-mono text-xs">{p.code}</span>
               </div>
             ),
@@ -254,16 +254,16 @@ const PriceBookView = ({ canManage }: { canManage: boolean }) => {
         )}
       </div>
 
-      <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
-        <h2 className="text-ink px-4 pt-4 text-sm font-medium">Plans</h2>
+      <section className="border-border bg-card overflow-x-auto rounded-xs border">
+        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Plans</h2>
         <div className="p-4 pt-3">
           <DataTable columns={planColumns} data={pagedPlans.rows} {...pagedPlans.table} />
         </div>
       </section>
 
-      <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
+      <section className="border-border bg-card overflow-x-auto rounded-xs border">
         <div className="px-4 pt-4">
-          <h2 className="text-ink text-sm font-medium">Enterprise seat bands</h2>
+          <h2 className="text-foreground text-sm font-medium">Enterprise seat bands</h2>
           <p className="text-muted-foreground text-sm">
             Per-seat monthly prices by organization size. A band with no price is quoted by sales.
           </p>
@@ -273,8 +273,8 @@ const PriceBookView = ({ canManage }: { canManage: boolean }) => {
         </div>
       </section>
 
-      <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
-        <h2 className="text-ink px-4 pt-4 text-sm font-medium">Price changes</h2>
+      <section className="border-border bg-card overflow-x-auto rounded-xs border">
+        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Price changes</h2>
         {data.history.length === 0 ? (
           <p className="text-muted-foreground px-4 pt-1 pb-4 text-sm">
             No changes since prices became editable here.

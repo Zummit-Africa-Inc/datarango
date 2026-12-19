@@ -95,7 +95,7 @@ const Page = () => {
             onChange={(e) => setConfirm(e.target.value)}
           />
         </div>
-        {error && <p className="text-error text-sm">{error}</p>}
+        {error && <p className="text-danger text-sm">{error}</p>}
         <Button className="w-full" disabled={submitting} type="submit">
           {submitting ? t("reset.submitting") : t("reset.submit")}
         </Button>

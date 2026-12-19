@@ -46,8 +46,8 @@ export default function StudioCompetitionsPage() {
             header: t("competition"),
             cell: ({ row }) => (
               <div className="min-w-0">
-                <p className="text-ink truncate font-medium">{row.original.title}</p>
-                <span className="text-muted-foreground font-code block text-xs">
+                <p className="text-foreground truncate font-medium">{row.original.title}</p>
+                <span className="text-muted-foreground block font-mono text-xs">
                   {row.original.slug}
                 </span>
               </div>
@@ -106,9 +106,9 @@ export default function StudioCompetitionsPage() {
       {isLoading ? (
         <Skeleton skeleton="table" rows={4} columns={5} />
       ) : mine.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
           <Trophy className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">{t("empty")}</p>
+          <p className="font-display text-foreground mt-3 text-lg">{t("empty")}</p>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">{t("emptyHint")}</p>
         </div>
       ) : (

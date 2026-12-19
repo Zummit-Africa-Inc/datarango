@@ -143,7 +143,7 @@ export default function NewBroadcastPage() {
             <Label
               key={a}
               htmlFor={`aud-${a}`}
-              className="border-hairline flex cursor-pointer items-center gap-2 rounded-xs border p-3 font-normal"
+              className="border-border flex cursor-pointer items-center gap-2 rounded-xs border p-3 font-normal"
             >
               <RadioGroupItem id={`aud-${a}`} value={a} />
               {AUDIENCE_LABEL[a]}
@@ -311,7 +311,7 @@ const Chips = ({ picked, onRemove }: { picked: Picked[]; onRemove: (id: string) 
       {picked.map((p) => (
         <li
           key={p.id}
-          className="bg-muted text-ink inline-flex items-center gap-1 rounded-full py-1 pr-1 pl-3 text-xs"
+          className="bg-muted text-foreground inline-flex items-center gap-1 rounded-full py-1 pr-1 pl-3 text-xs"
         >
           {p.label}
           <button
@@ -350,7 +350,7 @@ const OrgPicker = ({
         placeholder="Find an organization…"
       />
       {q && (
-        <ul className="border-hairline divide-hairline max-w-sm divide-y rounded-xs border">
+        <ul className="border-border divide-border max-w-sm divide-y rounded-xs border">
           {(data?.items ?? []).map((o) => (
             <li key={o.id}>
               <button
@@ -395,7 +395,7 @@ const PeoplePicker = ({
         placeholder="Name or email…"
       />
       {q && (
-        <ul className="border-hairline divide-hairline max-w-sm divide-y rounded-xs border">
+        <ul className="border-border divide-border max-w-sm divide-y rounded-xs border">
           {(data?.items ?? []).map((u) => (
             <li key={u.userId}>
               <button

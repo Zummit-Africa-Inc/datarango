@@ -226,7 +226,7 @@ const Settings = ({ view, canManage }: { view: SecurityView; canManage: boolean 
       </Section>
 
       {canManage && (
-        <div className="border-hairline bg-card flex flex-wrap items-end gap-3 rounded-xs border p-4">
+        <div className="border-border bg-card flex flex-wrap items-end gap-3 rounded-xs border p-4">
           <div className="min-w-64 flex-1">
             <Field
               label="Reason for the change"
@@ -279,8 +279,8 @@ const Settings = ({ view, canManage }: { view: SecurityView; canManage: boolean 
       )}
 
       {view.history.length > 0 && (
-        <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <h2 className="text-ink px-4 pt-4 text-sm font-medium">History</h2>
+        <section className="border-border bg-card overflow-x-auto rounded-xs border">
+          <h2 className="text-foreground px-4 pt-4 text-sm font-medium">History</h2>
           <div className="p-4 pt-3">
             <ChangeHistory entries={view.history.map((h) => ({ ...h, by: h.actor }))} />
           </div>
@@ -301,8 +301,8 @@ const Section = ({
   description: string;
   children: ReactNode;
 }) => (
-  <section className="border-hairline bg-card rounded-xs border p-5">
-    <h2 className="text-ink text-sm font-medium">{title}</h2>
+  <section className="border-border bg-card rounded-xs border p-5">
+    <h2 className="text-foreground text-sm font-medium">{title}</h2>
     <p className="text-muted-foreground mt-1 mb-4 text-sm">{description}</p>
     <div className="grid gap-5 sm:grid-cols-2">{children}</div>
   </section>

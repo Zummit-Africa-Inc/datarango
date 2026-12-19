@@ -80,7 +80,7 @@ const Flags = () => {
             header: "Flag",
             cell: ({ row: { original: f } }) => (
               <div className="min-w-56">
-                <span className="text-ink block font-medium">{f.name}</span>
+                <span className="text-foreground block font-medium">{f.name}</span>
                 <span className="text-muted-foreground block font-mono text-xs">{f.key}</span>
                 {f.description && (
                   <span className="text-muted-foreground line-clamp-2 block max-w-sm text-xs whitespace-normal">
@@ -169,8 +169,8 @@ const Flags = () => {
       )}
 
       {data && data.history.length > 0 && (
-        <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
-          <h2 className="text-ink px-4 pt-4 text-sm font-medium">Changes</h2>
+        <section className="border-border bg-card overflow-x-auto rounded-xs border">
+          <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Changes</h2>
           <div className="p-4 pt-3">
             <ChangeHistory
               subjectLabel="Flag"
@@ -344,7 +344,7 @@ const EditFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void })
                 onChange={setSearch}
               />
               {query.length >= 2 && (
-                <div className="border-hairline divide-hairline divide-y rounded-xs border">
+                <div className="border-border divide-border divide-y rounded-xs border">
                   {(found?.items ?? [])
                     .filter((o) => !chosen.has(o.id))
                     .map((o) => (

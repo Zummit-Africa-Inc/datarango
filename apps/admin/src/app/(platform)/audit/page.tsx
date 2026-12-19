@@ -102,7 +102,7 @@ const AuditLog = () => {
         header: "What happened",
         cell: ({ row }) => (
           <div className="min-w-72">
-            <p className="text-ink text-sm">{row.original.summary}</p>
+            <p className="text-foreground text-sm">{row.original.summary}</p>
             <p className="text-muted-foreground font-mono text-xs">{row.original.action}</p>
           </div>
         ),

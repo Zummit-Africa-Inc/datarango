@@ -33,8 +33,8 @@ export const OrgReportsPanel = ({
   const reportWidgets = useReportWidgets();
   if (error) {
     return (
-      <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-        <p className="text-ink font-medium">{t("loadFailed")}</p>
+      <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+        <p className="text-foreground font-medium">{t("loadFailed")}</p>
         <p className="text-muted-foreground mt-1">{error.message}</p>
       </div>
     );

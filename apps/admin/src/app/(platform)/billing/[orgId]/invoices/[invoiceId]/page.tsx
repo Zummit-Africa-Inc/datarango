@@ -46,7 +46,7 @@ export default function OrgInvoicePage() {
   const back = (
     <Link
       href={`/billing/${orgId}`}
-      className="text-muted-foreground hover:text-ink inline-flex items-center gap-1 text-sm print:hidden"
+      className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm print:hidden"
     >
       <ArrowLeft className="size-4" /> {org?.org.name ?? "Organization"} billing
     </Link>
@@ -104,12 +104,12 @@ export default function OrgInvoicePage() {
     >
       {back}
 
-      <section className="border-hairline bg-card grid gap-px overflow-hidden rounded-xs border sm:grid-cols-2 lg:grid-cols-4">
+      <section className="border-border bg-card grid gap-px overflow-hidden rounded-xs border sm:grid-cols-2 lg:grid-cols-4">
         <Fact label="Status">
           <InvoiceStatusBadge status={invoice.status} />
         </Fact>
         <Fact label="Amount">
-          <span className="mono-data text-ink text-lg font-medium">
+          <span className="mono-data text-foreground text-lg font-medium">
             {formatMoney(invoice.totalMinor, invoice.currency)}
           </span>
         </Fact>
@@ -119,7 +119,7 @@ export default function OrgInvoicePage() {
         </Fact>
       </section>
 
-      <section className="border-hairline bg-card overflow-x-auto rounded-xs border">
+      <section className="border-border bg-card overflow-x-auto rounded-xs border">
         {lines.length === 0 ? (
           <div className="px-6 py-10 text-center">
             <Receipt className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
@@ -139,7 +139,7 @@ export default function OrgInvoicePage() {
             <TableBody>
               {lines.map((line, i) => (
                 <TableRow key={i}>
-                  <TableCell className="text-ink">{line.description}</TableCell>
+                  <TableCell className="text-foreground">{line.description}</TableCell>
                   <TableCell className="text-muted-foreground whitespace-nowrap">
                     {KIND[line.kind] ?? line.kind}
                   </TableCell>
@@ -147,7 +147,7 @@ export default function OrgInvoicePage() {
                   <TableCell className="mono-data text-end whitespace-nowrap">
                     {formatMoney(line.unitAmountMinor, invoice.currency)}
                   </TableCell>
-                  <TableCell className="mono-data text-ink text-end whitespace-nowrap">
+                  <TableCell className="mono-data text-foreground text-end whitespace-nowrap">
                     {formatMoney(line.amountMinor, invoice.currency)}
                   </TableCell>
                 </TableRow>
@@ -158,7 +158,7 @@ export default function OrgInvoicePage() {
                 <TableCell colSpan={4} className="text-end font-medium">
                   Total
                 </TableCell>
-                <TableCell className="mono-data text-ink text-end font-medium whitespace-nowrap">
+                <TableCell className="mono-data text-foreground text-end font-medium whitespace-nowrap">
                   {formatMoney(invoice.totalMinor, invoice.currency)}
                 </TableCell>
               </TableRow>
@@ -167,8 +167,8 @@ export default function OrgInvoicePage() {
         )}
       </section>
 
-      <section className="border-hairline bg-card overflow-x-auto rounded-xs border print:hidden">
-        <h2 className="text-ink px-4 pt-4 text-sm font-medium">Sent</h2>
+      <section className="border-border bg-card overflow-x-auto rounded-xs border print:hidden">
+        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Sent</h2>
         {sends.length === 0 ? (
           <p className="text-muted-foreground px-4 pt-1 pb-4 text-sm">Never emailed by staff.</p>
         ) : (

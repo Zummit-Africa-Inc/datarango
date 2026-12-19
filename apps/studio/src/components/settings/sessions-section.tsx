@@ -20,10 +20,10 @@ export const SessionsSection = () => {
   const [confirming, setConfirming] = useState(false);
 
   return (
-    <section className="border-hairline bg-card rounded-xs border p-6">
+    <section className="border-border bg-card rounded-xs border p-6">
       <div className="flex items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="font-heading text-ink text-lg">Sign out of other devices</h2>
+          <h2 className="font-display text-foreground text-lg">Sign out of other devices</h2>
           <p className="text-muted-foreground text-sm">
             Ends your sessions in every other browser and device. You stay signed in here.
           </p>

@@ -120,7 +120,7 @@ const CourseList = ({ canManage }: { canManage: boolean }) => {
           header: "Course",
           cell: ({ row: { original: c } }) => (
             <div className="min-w-64">
-              <span className="text-ink block font-medium">{c.title}</span>
+              <span className="text-foreground block font-medium">{c.title}</span>
               <span className="text-muted-foreground line-clamp-1 block text-xs">{c.summary}</span>
             </div>
           ),
@@ -131,7 +131,7 @@ const CourseList = ({ canManage }: { canManage: boolean }) => {
           enableSorting: false,
           cell: ({ row: { original: c } }) => (
             <span className="text-sm">
-              <span className="text-ink block">{ownerName(c)}</span>
+              <span className="text-foreground block">{ownerName(c)}</span>
               <span className="text-muted-foreground block text-xs">
                 {COURSE_OWNER_LABEL[c.owner]}
               </span>

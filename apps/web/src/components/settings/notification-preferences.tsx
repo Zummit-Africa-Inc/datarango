@@ -41,21 +41,21 @@ export const NotificationPreferences = () => {
     save.mutate({ preferences: [{ category, channel, enabled: value }] });
 
   return (
-    <div className="border-hairline bg-card rounded-xs border">
-      <div className="border-hairline border-b px-4 py-3">
+    <div className="border-border bg-card rounded-xs border">
+      <div className="border-border border-b px-4 py-3">
         <WebPushToggle />
       </div>
-      <div className="border-hairline border-b px-4 py-3">
-        <p className="text-ink font-medium">{t("prefs.title")}</p>
+      <div className="border-border border-b px-4 py-3">
+        <p className="text-foreground font-medium">{t("prefs.title")}</p>
         <p className="text-muted-foreground mt-0.5 text-sm">{t("prefs.body")}</p>
       </div>
       {ROWS.map((row) => (
         <div
-          className="border-hairline flex flex-wrap items-center gap-4 border-b px-4 py-3 last:border-0"
+          className="border-border flex flex-wrap items-center gap-4 border-b px-4 py-3 last:border-0"
           key={row.category}
         >
           <div className="min-w-0 flex-1">
-            <p className="text-ink text-sm">{t(`prefs.${row.category}.label`)}</p>
+            <p className="text-foreground text-sm">{t(`prefs.${row.category}.label`)}</p>
             <p className="text-muted-foreground text-xs">{t(`prefs.${row.category}.detail`)}</p>
           </div>
           <div className="flex items-center gap-5">
@@ -94,7 +94,7 @@ const NewsletterRow = () => {
   return (
     <div className="flex flex-wrap items-center gap-4 px-4 py-3">
       <div className="min-w-0 flex-1">
-        <p className="text-ink text-sm">{t("prefs.newsletter.label")}</p>
+        <p className="text-foreground text-sm">{t("prefs.newsletter.label")}</p>
         <p className="text-muted-foreground text-xs">
           {status === "pending" ? t("prefs.newsletter.pending") : t("prefs.newsletter.detail")}
         </p>

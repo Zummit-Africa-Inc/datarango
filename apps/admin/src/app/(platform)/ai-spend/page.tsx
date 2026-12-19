@@ -82,7 +82,7 @@ const Spend = () => {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-4">
-        <p className="text-ink text-sm">
+        <p className="text-foreground text-sm">
           <span className="font-display text-2xl font-semibold tabular-nums">
             {total.toLocaleString("en-US")}
           </span>{" "}

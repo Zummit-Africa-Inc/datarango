@@ -22,10 +22,10 @@ export const FormSection = ({
   action?: ReactNode;
   children?: ReactNode;
 }) => (
-  <section className="border-hairline bg-card rounded-xs border p-5">
+  <section className="border-border bg-card rounded-xs border p-5">
     <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h2 className="text-ink text-sm font-medium">{title}</h2>
+        <h2 className="text-foreground text-sm font-medium">{title}</h2>
         {description && <p className="text-muted-foreground mt-0.5 text-sm">{description}</p>}
       </div>
       {action}

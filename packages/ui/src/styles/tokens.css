@@ -1,8 +1,8 @@
 /*
  * Datarango design tokens (DESIGN-HANDOFF.md §2). The only place colours,
  * fonts, radii and shadows are defined. Components use the semantic and
- * accent tokens; the "legacy aliases" block maps the v1.1 names onto them
- * until the purge phase removes those names.
+ * accent tokens only; `pnpm lint` rejects raw palette steps and the old v1.1
+ * names.
  */
 
 @import "tw-animate-css";
@@ -109,17 +109,6 @@
   --chart-6: var(--teal-solid);
   --chart-muted: #e7e5e4;
 
-  --legacy-primary-50: #fff4f1;
-  --legacy-primary-100: #ffe7df;
-  --legacy-primary-200: #ffcebe;
-  --legacy-primary-300: #ffa88b;
-  --legacy-primary-400: #ce4300;
-  --legacy-primary-500: #c23f00;
-  --legacy-primary-600: #8b2a00;
-  --legacy-primary-700: #8b2a00;
-  --legacy-primary-800: #6c1f00;
-  --legacy-primary-900: #431000;
-  --legacy-primary-950: #431000;
   --radius: 12px;
 
   /* Secondary brand color. Violet by default; an org's branding replaces it
@@ -218,18 +207,6 @@
   --teal-shape: #0f766e;
 
   --chart-muted: #44403c;
-
-  --legacy-primary-50: #431000;
-  --legacy-primary-100: #431000;
-  --legacy-primary-200: #6c1f00;
-  --legacy-primary-300: #8b2a00;
-  --legacy-primary-400: #fc7242;
-  --legacy-primary-500: #e9500a;
-  --legacy-primary-600: #fc7242;
-  --legacy-primary-700: #ffa88b;
-  --legacy-primary-800: #ffa88b;
-  --legacy-primary-900: #ffcebe;
-  --legacy-primary-950: #ffe7df;
 
   /* Secondary brand color. Violet by default; an org's branding replaces it
      (see brand-theme.ts), along with the primary scale above. */
@@ -362,33 +339,6 @@
   --color-destructive: var(--danger-solid);
   --color-destructive-foreground: #ffffff;
   --color-input: var(--border-strong);
-
-  /* legacy aliases (v1.1 names) — removed in the purge phase */
-  --font-heading: var(--font-display);
-  --font-mono-data: var(--font-mono);
-  --font-code: var(--font-mono);
-  --color-canvas: var(--background-subtle);
-  --color-canvas-soft: var(--background);
-  --color-surface-card: var(--surface);
-  --color-surface-strong: var(--muted);
-  --color-ink: var(--foreground);
-  --color-body: var(--foreground);
-  --color-muted-soft: var(--foreground-subtle);
-  --color-hairline: var(--border);
-  --color-hairline-strong: var(--border-strong);
-  --color-error: var(--danger);
-  --color-error-soft: var(--danger-soft);
-  --color-primary-50: var(--legacy-primary-50);
-  --color-primary-100: var(--legacy-primary-100);
-  --color-primary-200: var(--legacy-primary-200);
-  --color-primary-300: var(--legacy-primary-300);
-  --color-primary-400: var(--legacy-primary-400);
-  --color-primary-500: var(--legacy-primary-500);
-  --color-primary-600: var(--legacy-primary-600);
-  --color-primary-700: var(--legacy-primary-700);
-  --color-primary-800: var(--legacy-primary-800);
-  --color-primary-900: var(--legacy-primary-900);
-  --color-primary-950: var(--legacy-primary-950);
 
   /* Secondary brand scale: bg-secondary-500, text-secondary-700, ... */
   --color-secondary-50: var(--brand-secondary-50);

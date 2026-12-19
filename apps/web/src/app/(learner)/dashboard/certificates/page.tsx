@@ -20,9 +20,9 @@ export default function CertificatesPage() {
       {isLoading ? (
         <Skeleton skeleton="list" rows={3} />
       ) : certificates.length === 0 ? (
-        <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
+        <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
           <BadgeCheck className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-          <p className="font-heading text-ink mt-3 text-lg">{t("empty")}</p>
+          <p className="font-display text-foreground mt-3 text-lg">{t("empty")}</p>
           <p className="text-muted-foreground mt-1 text-sm">{t("emptyHint")}</p>
           <Button asChild className="mt-6" variant="outline">
             <Link href="/dashboard/courses">{t("browse")}</Link>
@@ -32,13 +32,13 @@ export default function CertificatesPage() {
         <div className="space-y-3">
           {certificates.map((certificate) => (
             <div
-              className="border-hairline bg-card flex flex-wrap items-center gap-4 rounded-xs border p-5"
+              className="border-border bg-card flex flex-wrap items-center gap-4 rounded-xs border p-5"
               key={certificate.id}
             >
-              <BadgeCheck className="size-6 shrink-0 text-emerald-600" strokeWidth={1.5} />
+              <BadgeCheck className="text-success size-6 shrink-0" strokeWidth={1.5} />
 
               <div className="min-w-0 flex-1">
-                <h2 className="font-heading text-ink truncate text-lg">
+                <h2 className="font-display text-foreground truncate text-lg">
                   <Link
                     href={`/dashboard/certificates/${certificate.id}`}
                     className="hover:underline"

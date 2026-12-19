@@ -67,9 +67,9 @@ export default function StudioWalletPage() {
             />
           </div>
           {entries.length === 0 ? (
-            <div className="border-hairline bg-card rounded-xs border px-6 py-16 text-center">
+            <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
               <Coins className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-              <p className="font-heading text-ink mt-3 text-lg">{t("empty")}</p>
+              <p className="font-display text-foreground mt-3 text-lg">{t("empty")}</p>
               <p className="text-muted-foreground mt-1 text-sm">{t("emptyHint")}</p>
             </div>
           ) : (

@@ -52,7 +52,7 @@ export const Field = ({ label, children }: { label: string; children: React.Reac
 export const Setting = ({ label, value }: { label: string; value: string }) => (
   <div>
     <dt className="text-muted-foreground text-xs">{label}</dt>
-    <dd className="text-ink">{value}</dd>
+    <dd className="text-foreground">{value}</dd>
   </div>
 );
 
@@ -62,7 +62,7 @@ export const Missing = ({ children }: { children: React.ReactNode }) => (
 
 export const Bullets = ({ items, empty }: { items?: string[]; empty: string }) =>
   items && items.length > 0 ? (
-    <ul className="text-ink list-disc space-y-1 pl-5 text-sm">
+    <ul className="text-foreground list-disc space-y-1 pl-5 text-sm">
       {items.map((item, i) => (
         <li key={i}>{item}</li>
       ))}
@@ -160,7 +160,7 @@ const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {
 
   if (lesson.muxPlaybackId) {
     return (
-      <div className="border-hairline overflow-hidden rounded-xs border bg-black">
+      <div className="border-border overflow-hidden rounded-xs border bg-black">
         <MuxPlayer
           playbackId={lesson.muxPlaybackId}
           streamType="on-demand"
@@ -179,7 +179,7 @@ const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {
     return (
       <div
         className={cn(
-          "border-hairline overflow-hidden rounded-xs border bg-black",
+          "border-border overflow-hidden rounded-xs border bg-black",
           isVideo ? "aspect-video" : platform === "spotify" ? "h-58" : "h-44",
         )}
       >
@@ -199,7 +199,7 @@ const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {
       src={url}
       controls
       preload="metadata"
-      className="border-hairline aspect-video w-full rounded-xs border bg-black"
+      className="border-border aspect-video w-full rounded-xs border bg-black"
     />
   ) : (
     <audio src={url} controls preload="metadata" className="w-full" />
@@ -237,7 +237,7 @@ export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
     }
     case "quiz":
       return lesson.quizId ? (
-        <p className="text-ink text-sm">
+        <p className="text-foreground text-sm">
           {lesson.quizQuestionCount ?? "Some"} questions, pass at {lesson.passScore ?? 70}%.
         </p>
       ) : (
@@ -249,7 +249,7 @@ export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
       return (
         <div className="space-y-3 text-sm">
           {deck && (
-            <div className="border-hairline aspect-video overflow-hidden rounded-xs border bg-black">
+            <div className="border-border aspect-video overflow-hidden rounded-xs border bg-black">
               <iframe
                 src={deck}
                 title={lesson.title}
@@ -279,7 +279,7 @@ export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
     case "notebook":
       return lesson.notebookTemplateId ? (
         <div className="space-y-2 text-sm">
-          <p className="text-ink">
+          <p className="text-foreground">
             A notebook template is attached{" "}
             <span className="text-muted-foreground font-mono text-xs">
               ({lesson.notebookTemplateId})
@@ -317,7 +317,7 @@ export const LessonExtras = ({ lesson }: { lesson: ReviewLesson }) => (
     )}
     {lesson.transcript && (
       <details className="text-sm">
-        <summary className="text-ink cursor-pointer font-medium">Transcript</summary>
+        <summary className="text-foreground cursor-pointer font-medium">Transcript</summary>
         <p className="text-muted-foreground mt-2 whitespace-pre-line">{lesson.transcript}</p>
       </details>
     )}
@@ -388,9 +388,9 @@ const QuizDetail = ({
 
       <ol className="space-y-3">
         {quiz.questions.map((q, i) => (
-          <li key={q.id} className="border-hairline rounded-xs border p-3">
+          <li key={q.id} className="border-border rounded-xs border p-3">
             <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-ink font-medium">Question {i + 1}</span>
+              <span className="text-foreground font-medium">Question {i + 1}</span>
               <Badge appearance="outline" tone="neutral">
                 {QUESTION_KIND[q.kind] ?? q.kind}
               </Badge>
@@ -401,7 +401,7 @@ const QuizDetail = ({
                 </Badge>
               )}
             </div>
-            <p className="text-ink text-sm whitespace-pre-line">{q.prompt}</p>
+            <p className="text-foreground text-sm whitespace-pre-line">{q.prompt}</p>
             {q.starterCode && (
               <pre className="bg-muted mt-2 overflow-x-auto rounded-xs p-2 font-mono text-xs">
                 {q.starterCode}
@@ -416,7 +416,7 @@ const QuizDetail = ({
                       key={o.id}
                       className={cn(
                         "flex items-start gap-2 rounded-xs px-2 py-1",
-                        right ? "bg-success/10 text-ink" : "text-muted-foreground",
+                        right ? "bg-success/10 text-foreground" : "text-muted-foreground",
                       )}
                     >
                       <Check
@@ -433,7 +433,7 @@ const QuizDetail = ({
               </ul>
             ) : q.correct.length > 0 ? (
               <p className="text-muted-foreground mt-2 text-sm">
-                Accepted: <span className="text-ink">{q.correct.join(" · ")}</span>
+                Accepted: <span className="text-foreground">{q.correct.join(" · ")}</span>
               </p>
             ) : (
               !q.requiresManualGrading && <Missing>No answer key</Missing>
@@ -482,7 +482,9 @@ const LessonModalBody = ({
           <Icon className="mr-1 inline size-3.5 align-[-2px]" />
           {label}
         </Eyebrow>
-        <DialogTitle className="font-heading text-ink pr-8 text-xl">{lesson.title}</DialogTitle>
+        <DialogTitle className="font-display text-foreground pr-8 text-xl">
+          {lesson.title}
+        </DialogTitle>
         <DialogDescription>{moduleTitle}</DialogDescription>
       </DialogHeader>
 
@@ -526,7 +528,9 @@ const ExerciseDialog = ({
         <div className="space-y-5">
           <DialogHeader>
             <Eyebrow>Module exercise</Eyebrow>
-            <DialogTitle className="font-heading text-ink pr-8 text-xl">{module.title}</DialogTitle>
+            <DialogTitle className="font-display text-foreground pr-8 text-xl">
+              {module.title}
+            </DialogTitle>
             <DialogDescription>
               Learners pass this to finish the module
               {module.requireAllRequiredItems === false ? "" : ", after every required item"}.
@@ -558,7 +562,7 @@ export const CourseOutline = ({ modules }: { modules: ReviewModule[] }) => {
 
   return (
     <>
-      <div className="border-hairline divide-hairline divide-y rounded-xs border">
+      <div className="border-border divide-border divide-y rounded-xs border">
         {modules.map((module, i) => (
           <ModuleItem
             key={module.id}
@@ -618,7 +622,7 @@ const ModuleItem = ({
           {String(index + 1).padStart(2, "0")}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="text-ink block truncate font-medium">{module.title}</span>
+          <span className="text-foreground block truncate font-medium">{module.title}</span>
           <span className="text-muted-foreground block truncate text-xs">
             {plural(module.lessons.length, "item")} · {formatDuration(module.durationSeconds ?? 0)}
             {module.summary ? ` · ${module.summary}` : ""}
@@ -645,7 +649,7 @@ const ModuleItem = ({
       </button>
 
       {open && (
-        <div id={panelId} className="border-hairline space-y-5 border-t px-4 py-4">
+        <div id={panelId} className="border-border space-y-5 border-t px-4 py-4">
           <div className="grid gap-5 lg:grid-cols-2">
             <Field label="Description">
               {module.description ? (
@@ -700,7 +704,7 @@ const ModuleItem = ({
 
           <div>
             <Eyebrow>Items</Eyebrow>
-            <ul className="border-hairline divide-hairline mt-2 divide-y rounded-xs border">
+            <ul className="border-border divide-border mt-2 divide-y rounded-xs border">
               {module.lessons.map((lesson) => {
                 const { icon: Icon, label } = kindOf(lesson.kind);
                 const missing = missingContent(lesson);
@@ -715,7 +719,7 @@ const ModuleItem = ({
                         <Icon className="size-4" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="text-ink block truncate">{lesson.title}</span>
+                        <span className="text-foreground block truncate">{lesson.title}</span>
                         <span className="text-muted-foreground block text-xs">
                           {label} · {formatDuration(lesson.durationSeconds ?? 0)}
                           {lesson.kind === "quiz" && ` · pass at ${lesson.passScore ?? 70}%`}
@@ -744,7 +748,7 @@ const ModuleItem = ({
                       <HelpCircle className="size-4" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="text-ink block truncate">Module exercise</span>
+                      <span className="text-foreground block truncate">Module exercise</span>
                       <span className="text-muted-foreground block text-xs">
                         Quiz · pass at {module.exercisePassScore ?? 70}%
                       </span>

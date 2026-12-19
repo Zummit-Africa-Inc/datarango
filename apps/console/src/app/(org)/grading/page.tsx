@@ -115,7 +115,7 @@ const QueueTable = ({
               // permission" don't look like the same thing.
               return (
                 <div className="min-w-0">
-                  <p className="text-ink truncate font-medium">
+                  <p className="text-foreground truncate font-medium">
                     {member ? memberLabel(member) : `${row.original.userId.slice(0, 8)}…`}
                   </p>
                   {!member && (
@@ -195,8 +195,8 @@ const QueueTable = ({
 };
 
 const Notice = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="border-hairline bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-    <p className="text-ink font-medium">{title}</p>
+  <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
+    <p className="text-foreground font-medium">{title}</p>
     <p className="text-muted-foreground mt-1">{children}</p>
   </div>
 );

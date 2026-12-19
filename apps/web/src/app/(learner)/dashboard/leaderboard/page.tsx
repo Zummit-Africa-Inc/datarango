@@ -54,14 +54,14 @@ export default function LeaderboardPage() {
           </div>
 
           {players.length === 0 ? (
-            <div className="border-hairline bg-card rounded-xs border px-4 py-8 text-center text-sm">
+            <div className="border-border bg-card rounded-xs border px-4 py-8 text-center text-sm">
               <p className="text-muted-foreground">{t("empty")}</p>
               <Button asChild className="mt-4" size="sm" variant="secondary">
                 <Link href="/dashboard/my-courses">{t("myCourses")}</Link>
               </Button>
             </div>
           ) : (
-            <ul className="border-hairline bg-card rounded-xs border">
+            <ul className="border-border bg-card rounded-xs border">
               {players.map((player) => (
                 <LeaderboardRow key={player.userId} player={player} />
               ))}
@@ -78,14 +78,16 @@ const LeaderboardRow = ({ player }: { player: RankedPlayer }) => {
   const format = useFormatter();
   return (
     <li
-      className={`border-hairline flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0 ${
+      className={`border-border flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0 ${
         player.isYou ? "bg-muted/40" : ""
       }`}
     >
       <span className="text-muted-foreground mono-data w-6 shrink-0 text-end text-xs">
         {format.number(player.rank)}
       </span>
-      <span className="text-ink min-w-0 flex-1 truncate font-medium">{player.displayName}</span>
+      <span className="text-foreground min-w-0 flex-1 truncate font-medium">
+        {player.displayName}
+      </span>
       {player.isYou && <Badge variant="outline">{t("you")}</Badge>}
       {player.currentStreak > 0 && (
         <span className="text-muted-foreground flex shrink-0 items-center gap-1 text-xs">
@@ -96,7 +98,7 @@ const LeaderboardRow = ({ player }: { player: RankedPlayer }) => {
       <span className="text-muted-foreground shrink-0 text-xs">
         {t("levelShort", { level: player.level })}
       </span>
-      <span className="text-ink mono-data w-20 shrink-0 text-end font-medium">
+      <span className="text-foreground mono-data w-20 shrink-0 text-end font-medium">
         {format.number(player.xp)}
       </span>
     </li>

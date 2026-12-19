@@ -15,9 +15,9 @@ import { Paperclip } from "lucide-react";
 export const Resources = () => {
   const t = useTranslations("resources");
   return (
-    <div className="border-hairline bg-card rounded-xs border px-6 py-12 text-center">
+    <div className="border-border bg-card rounded-xs border px-6 py-12 text-center">
       <Paperclip className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-      <p className="text-ink font-heading mt-3 text-lg">{t("empty")}</p>
+      <p className="text-foreground font-display mt-3 text-lg">{t("empty")}</p>
       <p className="text-muted-foreground mx-auto mt-1 max-w-prose text-sm">{t("emptyHint")}</p>
     </div>
   );
