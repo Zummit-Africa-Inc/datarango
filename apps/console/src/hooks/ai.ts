@@ -53,6 +53,8 @@ export interface PutAiCredentialRequest {
 }
 
 export interface AiSettings {
+  /** AI is opt-in: nothing runs, is recorded or billed until an org admin turns it on. */
+  aiEnabled: boolean;
   meteredOptIn: boolean;
   preferredProvider: AiProvider | null;
   /** Set by Datarango staff: learners under 18 ⇒ own key + signed DPA only. */
@@ -127,6 +129,30 @@ export const useSetAiMetering = () =>
     method: "PUT",
     invalidates: [settingsKey, usageKey],
   });
+
+export const useSetAiEnabled = () =>
+  useApi.mutation<{ enabled: boolean }, { settings: AiSettings }>(
+    "/ai/providers/settings/enabled",
+    {
+      method: "PUT",
+      invalidates: [settingsKey, usageKey],
+    },
+  );
+
+/** Metered AI prices, per model and currency, per million tokens, margin included. */
+export interface AiPrice {
+  currency: string;
+  model: string;
+  inputPerMillionMinor: number;
+  outputPerMillionMinor: number;
+}
+
+export const useAiPricing = (enabled: boolean) =>
+  useApi.query<{ marginPercent: number; rates: AiPrice[] }>(
+    ["ai-pricing"],
+    "/economy/billing/ai-pricing",
+    { enabled, staleTime: 60 * 60 * 1000 },
+  );
 
 export const useSetPreferredAiProvider = () => {
   const t = useTranslations("console.toasts");

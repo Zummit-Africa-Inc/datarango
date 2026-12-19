@@ -158,6 +158,51 @@ export const createClient = ({
     };
   };
 
+  /**
+   * POST that answers with a Server-Sent Events stream (the study helper).
+   * Same headers, idempotency and refresh as every other call; a refusal
+   * before the stream starts throws {@link ApiError}. Each event is handed to
+   * `onEvent` as it arrives.
+   */
+  const stream = async (
+    path: string,
+    body: unknown,
+    onEvent: (event: string, data: unknown) => void,
+    options?: RequestOptions,
+  ): Promise<void> => {
+    const res = await send("POST", path, body, options);
+    const reader = res.body?.getReader();
+    if (!reader) return;
+    const decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let end = buffer.indexOf("\n\n");
+      while (end !== -1) {
+        const block = buffer.slice(0, end);
+        buffer = buffer.slice(end + 2);
+        let name = "message";
+        let data = "";
+        for (const line of block.split("\n")) {
+          if (line.startsWith("event:")) name = line.slice(6).trim();
+          else if (line.startsWith("data:")) data += line.slice(5).trim();
+        }
+        if (data) {
+          let parsed: unknown = data;
+          try {
+            parsed = JSON.parse(data);
+          } catch {
+            // Not JSON: hand over the raw text.
+          }
+          onEvent(name, parsed);
+        }
+        end = buffer.indexOf("\n\n");
+      }
+    }
+  };
+
   return {
     /**
      * The gateway origin this client talks to.
@@ -170,6 +215,7 @@ export const createClient = ({
     baseUrl,
     get: <T>(path: string, options?: RequestOptions) => request<T>("GET", path, undefined, options),
     download,
+    stream,
     post: <T>(path: string, body?: unknown, options?: RequestOptions) =>
       request<T>("POST", path, body, options),
     put: <T>(path: string, body?: unknown, options?: RequestOptions) =>

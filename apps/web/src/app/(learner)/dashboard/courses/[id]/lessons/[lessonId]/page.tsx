@@ -29,6 +29,7 @@ import {
 
 import { Badge, Button, EmptyState, Markdown, Skeleton, SteppedProgress, cn } from "@datarango/ui";
 import { LastAttemptReview, QuizRunner } from "@/components/learning/quiz-runner";
+import { StudyHelper } from "@/components/learning/study-helper";
 import {
   useCompleteLesson,
   useCourseProgress,
@@ -212,6 +213,7 @@ export default function LessonPlayerPage() {
             label={t("percentComplete", { percent: progress?.percentComplete ?? 0 })}
           />
         </section>
+        <StudyHelper courseId={courseId} lessonId={lessonId} />
         <Curriculum
           courseId={courseId}
           tree={tree}

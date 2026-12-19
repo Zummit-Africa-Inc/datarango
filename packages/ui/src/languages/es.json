@@ -851,7 +851,8 @@
       "appearance": "Apariencia",
       "security": "Seguridad",
       "billing": "Facturación",
-      "notifications": "Notificaciones"
+      "notifications": "Notificaciones",
+      "ai": "IA"
     },
     "theme": {
       "title": "Tema",
@@ -994,6 +995,17 @@
       "aNewBadge": "una insignia nueva",
       "badgeEarned": "Insignia obtenida: {name}.",
       "badgeEarnedDescription": "Insignia obtenida: {name} — {description}"
+    },
+    "ai": {
+      "title": "Asistente de estudio con IA",
+      "body": "La IA está desactivada hasta que la actives. Cuando está activada, puedes preguntar al asistente sobre el curso que estás haciendo.",
+      "on": "Activado",
+      "off": "Desactivado",
+      "free": "Gratis: hasta {tokens} tokens al día, unas 10 preguntas. Nunca se te cobra.",
+      "tokens": "Un token es un trozo de palabra. Una pregunta con su respuesta suele usar entre 1.000 y 3.000 tokens. Al llegar al límite diario, el asistente se detiene hasta el día siguiente (UTC).",
+      "org": "Los cursos de una organización usan la configuración de IA de esa organización.",
+      "privacy": "Tus preguntas y el texto del curso se envían a un proveedor de IA para redactar cada respuesta. No se usan para entrenar modelos.",
+      "used": "{used} de {limit} tokens gratuitos usados hoy"
     }
   },
   "notifications": {
@@ -2262,6 +2274,21 @@
       "openNotebooks": "Abrir notebooks",
       "resources": "Recursos",
       "transcript": "Transcripción"
+    },
+    "helper": {
+      "title": "Asistente de estudio",
+      "on": "Activado",
+      "off": "Desactivado",
+      "offBody": "Haz preguntas sobre este curso y recibe respuestas que indican de qué lecciones salen. La IA está desactivada hasta que la actives.",
+      "allowance": "Gratis: hasta {tokens} tokens al día, unas 10 preguntas. No se cobra nada. Al llegar al límite, el asistente se detiene hasta mañana.",
+      "privacy": "Tus preguntas y el texto del curso se envían a un proveedor de IA para redactar la respuesta. No se usan para entrenar modelos.",
+      "used": "{used} de {limit} tokens gratuitos usados hoy",
+      "empty": "Pregunta lo que quieras sobre esta lección.",
+      "thinking": "Pensando…",
+      "sources": "De: {lessons}",
+      "placeholder": "Pregunta sobre esta lección",
+      "ask": "Preguntar",
+      "failed": "El asistente no pudo responder. Inténtalo de nuevo en un momento."
     }
   },
   "course": {
@@ -3803,7 +3830,14 @@
         "keyFirst": "Primero se usa tu propia clave. Las llamadas por consumo solo ocurren si deja de funcionar o se quita.",
         "on": "Activado",
         "off": "Desactivado",
-        "needs": "Para cambiar esto se necesita <p></p>."
+        "needs": "Para cambiar esto se necesita <p></p>.",
+        "noPrices": "Aún no se han fijado los precios de la IA por consumo. Hasta entonces, el uso por consumo se registra pero no se factura.",
+        "model": "Modelo",
+        "input": "Entrada, por millón de tokens",
+        "output": "Salida, por millón de tokens",
+        "otherModels": "Otros modelos",
+        "priceNote": "Los precios incluyen el margen del {margin} % de Datarango sobre el precio de lista del proveedor. La entrada es lo que se envía al modelo (pregunta, texto del curso, historial); la salida es la respuesta.",
+        "aiOffFirst": "Activa la IA arriba antes de activar el uso por consumo."
       },
       "keys": {
         "title": "Tus claves de proveedor",
@@ -3845,6 +3879,20 @@
         "needsKey": "Añade una clave de proveedor abajo para activar la IA.",
         "needsDpa": "Datarango aún no tiene registrado un acuerdo de tratamiento de datos firmado contigo. Contacta con soporte para firmarlo.",
         "dpaOnRecord": "Hay un acuerdo de tratamiento de datos firmado registrado."
+      },
+      "optIn": {
+        "title": "IA para esta organización",
+        "bodyOff": "La IA está desactivada. Nadie en tu organización puede usar funciones de IA, y no se registra ni se factura nada, hasta que la actives.",
+        "bodyOn": "La IA está activada para los miembros de tu organización. Desactivarla detiene de inmediato todas las funciones de IA.",
+        "on": "Activada",
+        "off": "Desactivada",
+        "howTitle": "Cómo se paga el uso de la IA",
+        "included": "Incluido: tus miembros comparten {daily} tokens al día y {monthly} al mes sin coste, para el asistente de estudio. Cuando se agotan, la IA se detiene hasta el día o el mes siguiente.",
+        "includedGeneric": "Incluido: tus miembros comparten una asignación diaria y mensual de tokens sin coste, para el asistente de estudio. Cuando se agota, la IA se detiene hasta que se reinicia.",
+        "metered": "Por consumo (opcional, abajo): todas las funciones de IA, con precio por millón de tokens para cada modelo según la tabla, añadidas a tu próxima factura junto con tus puestos. Los límites diarios y mensuales siguen aplicándose.",
+        "byok": "Tu propia clave de proveedor: las llamadas van a tu cuenta del proveedor y este las factura. Datarango no añade ningún cargo.",
+        "tokens": "Un token es un trozo de palabra, unos 4 caracteres en inglés. Una pregunta con su respuesta suele usar entre 1.000 y 3.000 tokens.",
+        "needs": "Cambiar esto requiere <p></p>."
       }
     },
     "invoice": {

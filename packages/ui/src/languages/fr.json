@@ -851,7 +851,8 @@
       "appearance": "Apparence",
       "security": "Sécurité",
       "billing": "Facturation",
-      "notifications": "Notifications"
+      "notifications": "Notifications",
+      "ai": "IA"
     },
     "theme": {
       "title": "Thème",
@@ -994,6 +995,17 @@
       "aNewBadge": "un nouveau badge",
       "badgeEarned": "Badge obtenu : {name}.",
       "badgeEarnedDescription": "Badge obtenu : {name} — {description}"
+    },
+    "ai": {
+      "title": "Assistant d'étude IA",
+      "body": "L'IA est désactivée tant que vous ne l'activez pas. Une fois activée, vous pouvez interroger l'assistant d'étude sur le cours que vous suivez.",
+      "on": "Activé",
+      "off": "Désactivé",
+      "free": "Gratuit : jusqu'à {tokens} jetons par jour, environ 10 questions. Vous n'êtes jamais facturé.",
+      "tokens": "Un jeton est un morceau de mot. Une question et sa réponse utilisent en général 1 000 à 3 000 jetons. Une fois la limite quotidienne atteinte, l'assistant fait une pause jusqu'au lendemain (UTC).",
+      "org": "Les cours d'une organisation utilisent plutôt les réglages d'IA de cette organisation.",
+      "privacy": "Vos questions et le texte du cours sont envoyés à un fournisseur d'IA pour rédiger chaque réponse. Ils ne servent pas à entraîner des modèles.",
+      "used": "{used} sur {limit} jetons gratuits utilisés aujourd'hui"
     }
   },
   "notifications": {
@@ -2262,6 +2274,21 @@
       "openNotebooks": "Ouvrir les notebooks",
       "resources": "Ressources",
       "transcript": "Transcription"
+    },
+    "helper": {
+      "title": "Assistant d'étude",
+      "on": "Activé",
+      "off": "Désactivé",
+      "offBody": "Posez des questions sur ce cours et obtenez des réponses qui renvoient aux leçons d'où elles viennent. L'IA est désactivée tant que vous ne l'activez pas.",
+      "allowance": "Gratuit : jusqu'à {tokens} jetons par jour, environ 10 questions. Rien n'est facturé. Une fois la limite atteinte, l'assistant fait une pause jusqu'à demain.",
+      "privacy": "Vos questions et le texte du cours sont envoyés à un fournisseur d'IA pour rédiger la réponse. Ils ne servent pas à entraîner des modèles.",
+      "used": "{used} sur {limit} jetons gratuits utilisés aujourd'hui",
+      "empty": "Posez n'importe quelle question sur cette leçon.",
+      "thinking": "Réflexion…",
+      "sources": "Source : {lessons}",
+      "placeholder": "Posez une question sur cette leçon",
+      "ask": "Demander",
+      "failed": "L'assistant n'a pas pu répondre. Réessayez dans un instant."
     }
   },
   "course": {
@@ -3803,7 +3830,14 @@
         "keyFirst": "Votre propre clé est utilisée en premier. Les appels au compteur n'ont lieu que si elle cesse de fonctionner ou est supprimée.",
         "on": "Activée",
         "off": "Désactivée",
-        "needs": "La modification nécessite <p></p>."
+        "needs": "La modification nécessite <p></p>.",
+        "noPrices": "Les tarifs de l'IA au compteur ne sont pas encore définis. En attendant, l'utilisation au compteur est enregistrée mais pas facturée.",
+        "model": "Modèle",
+        "input": "Entrée, par million de jetons",
+        "output": "Sortie, par million de jetons",
+        "otherModels": "Autres modèles",
+        "priceNote": "Les tarifs incluent la marge de {margin} % de Datarango sur le prix catalogue du fournisseur. L'entrée est ce qui est envoyé au modèle (question, texte du cours, historique) ; la sortie est la réponse.",
+        "aiOffFirst": "Activez l'IA ci-dessus avant d'activer l'utilisation au compteur."
       },
       "keys": {
         "title": "Vos clés de fournisseur",
@@ -3845,6 +3879,20 @@
         "needsKey": "Ajoutez une clé de fournisseur ci-dessous pour activer l'IA.",
         "needsDpa": "Datarango n'a pas encore d'accord de traitement des données signé pour vous. Contactez le support pour en signer un.",
         "dpaOnRecord": "Un accord de traitement des données signé est enregistré."
+      },
+      "optIn": {
+        "title": "IA pour cette organisation",
+        "bodyOff": "L'IA est désactivée. Personne dans votre organisation ne peut utiliser les fonctions d'IA, et rien n'est enregistré ni facturé, tant que vous ne l'activez pas.",
+        "bodyOn": "L'IA est activée pour les membres de votre organisation. La désactiver arrête immédiatement toutes les fonctions d'IA.",
+        "on": "Activée",
+        "off": "Désactivée",
+        "howTitle": "Comment l'utilisation de l'IA est payée",
+        "included": "Inclus : vos membres partagent {daily} jetons par jour et {monthly} par mois sans frais, pour l'assistant d'étude. Une fois épuisés, l'IA s'arrête jusqu'au jour ou au mois suivant.",
+        "includedGeneric": "Inclus : vos membres partagent une allocation quotidienne et mensuelle de jetons sans frais, pour l'assistant d'étude. Une fois épuisée, l'IA s'arrête jusqu'à sa réinitialisation.",
+        "metered": "Au compteur (facultatif, ci-dessous) : toutes les fonctions d'IA, facturées par million de jetons pour chaque modèle comme indiqué dans le tableau, ajoutées à votre prochaine facture avec vos sièges. Les plafonds quotidiens et mensuels s'appliquent toujours.",
+        "byok": "Votre propre clé de fournisseur : les appels passent par votre compte fournisseur et sont facturés par lui. Datarango n'ajoute aucuns frais.",
+        "tokens": "Un jeton est un morceau de mot, environ 4 caractères en anglais. Une question et sa réponse utilisent en général 1 000 à 3 000 jetons.",
+        "needs": "Modifier ce paramètre nécessite <p></p>."
       }
     },
     "invoice": {

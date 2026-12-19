@@ -893,7 +893,8 @@
       "appearance": "Appearance",
       "security": "Security",
       "billing": "Billing",
-      "notifications": "Notifications"
+      "notifications": "Notifications",
+      "ai": "AI"
     },
     "theme": {
       "title": "Theme",
@@ -1068,6 +1069,17 @@
       "aNewBadge": "a new badge",
       "badgeEarned": "Badge earned: {name}.",
       "badgeEarnedDescription": "Badge earned: {name} — {description}"
+    },
+    "ai": {
+      "title": "AI study helper",
+      "body": "AI is off until you turn it on. When it's on, you can ask the study helper about the course you're taking.",
+      "on": "On",
+      "off": "Off",
+      "free": "Free: up to {tokens} tokens a day, about 10 questions. You are never charged.",
+      "tokens": "A token is a piece of a word. A question and its answer usually use 1,000 to 3,000 tokens. When you reach the daily limit, the helper pauses until tomorrow (UTC).",
+      "org": "Courses from an organization use that organization's AI settings instead.",
+      "privacy": "Your questions and the course text are sent to an AI provider to write each answer. They are not used to train models.",
+      "used": "{used} of {limit} free tokens used today"
     }
   },
   "notifications": {
@@ -2444,7 +2456,22 @@
       "resources": "Resources",
       "transcript": "Transcript"
     },
-    "position": "{module} · Lesson {n} of {total}"
+    "position": "{module} · Lesson {n} of {total}",
+    "helper": {
+      "title": "Study helper",
+      "on": "On",
+      "off": "Off",
+      "offBody": "Ask questions about this course and get answers that point to the lessons they come from. AI is off until you turn it on.",
+      "allowance": "Free: up to {tokens} tokens a day, about 10 questions. Nothing is charged. When you reach the limit, the helper pauses until tomorrow.",
+      "privacy": "Your questions and the course text are sent to an AI provider to write the answer. They are not used to train models.",
+      "used": "{used} of {limit} free tokens used today",
+      "empty": "Ask anything about this lesson.",
+      "thinking": "Thinking…",
+      "sources": "From: {lessons}",
+      "placeholder": "Ask about this lesson",
+      "ask": "Ask",
+      "failed": "The helper couldn't answer. Try again in a moment."
+    }
   },
   "course": {
     "notFound": "Course not found",
@@ -4105,7 +4132,14 @@
         "keyFirst": "Your own key is used first. Metered calls only happen if it stops working or is removed.",
         "on": "On",
         "off": "Off",
-        "needs": "Changing this needs <p></p>."
+        "needs": "Changing this needs <p></p>.",
+        "noPrices": "Prices for metered AI have not been set yet. Until they are, metered usage is recorded but not billed.",
+        "model": "Model",
+        "input": "Input, per 1M tokens",
+        "output": "Output, per 1M tokens",
+        "otherModels": "Other models",
+        "priceNote": "Prices include Datarango's {margin}% margin over the provider's list price. Input is what is sent to the model (question, course text, history); output is the answer.",
+        "aiOffFirst": "Turn AI on above before turning on metered use."
       },
       "keys": {
         "title": "Your provider keys",
@@ -4147,6 +4181,20 @@
         "needsKey": "Add a provider key below to turn AI on.",
         "needsDpa": "Datarango has no signed data-processing agreement on record for you yet. Contact support to sign one.",
         "dpaOnRecord": "A signed data-processing agreement is on record."
+      },
+      "optIn": {
+        "title": "AI for this organization",
+        "bodyOff": "AI is off. Nobody in your organization can use AI features, and nothing is recorded or billed, until you turn it on.",
+        "bodyOn": "AI is on for your organization's members. Turning it off stops every AI feature straight away.",
+        "on": "On",
+        "off": "Off",
+        "howTitle": "How AI usage is paid for",
+        "included": "Included: your members share {daily} tokens a day and {monthly} a month at no charge, for the study helper. When they run out, AI stops until the next day or month.",
+        "includedGeneric": "Included: your members share a daily and monthly token allowance at no charge, for the study helper. When it runs out, AI stops until it resets.",
+        "metered": "Metered (optional, below): every AI feature, priced per million tokens for each model as shown in the table, added to your next invoice with your seats. Daily and monthly caps still apply.",
+        "byok": "Your own provider key: calls go to your provider account and are billed by them. Datarango adds no charge.",
+        "tokens": "A token is a piece of a word, about 4 characters of English. A typical question and answer uses 1,000 to 3,000 tokens.",
+        "needs": "Changing this needs <p></p>."
       }
     },
     "invoice": {
