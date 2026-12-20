@@ -131,7 +131,9 @@
     "rolesPermissions": "Roles & Permissions",
     "profile": "Profile",
     "signInSessions": "Sign-in & Sessions",
-    "proctoring": "Proctoring"
+    "proctoring": "Proctoring",
+    "arena": "Arena",
+    "economy": "Economy"
   },
   "invite": {
     "back": "Back",

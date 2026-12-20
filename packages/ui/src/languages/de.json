@@ -131,7 +131,9 @@
     "rolesPermissions": "Rollen & Berechtigungen",
     "profile": "Profil",
     "signInSessions": "Anmeldung & Sitzungen",
-    "proctoring": "Prüfungsaufsicht"
+    "proctoring": "Prüfungsaufsicht",
+    "arena": "Arena",
+    "economy": "Wirtschaft"
   },
   "invite": {
     "back": "Zurück",
