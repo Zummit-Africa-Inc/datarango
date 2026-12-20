@@ -1,5 +1,6 @@
 "use client";
 
+import { useFlag } from "@datarango/api";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
@@ -41,6 +42,8 @@ import {
 
 export function QuizPage() {
   const t = useTranslations("courseBuilder.quiz");
+  // Flag key ai.creator-tools (FLAGS.aiCreatorTools once #155 is merged).
+  const aiTools = useFlag("ai.creator-tools");
   const params = useParams<{ quizId: string }>();
   const quizId = params.quizId;
 
@@ -125,7 +128,15 @@ export function QuizPage() {
         ...(frozen
           ? []
           : [
-              <GenerateQuestionsDialog key="generate" quizId={quizId} quizTitle={quiz.title} />,
+              ...(aiTools
+                ? [
+                    <GenerateQuestionsDialog
+                      key="generate"
+                      quizId={quizId}
+                      quizTitle={quiz.title}
+                    />,
+                  ]
+                : []),
               <QuestionImport key="import" quizId={quizId} />,
             ]),
         <Button
