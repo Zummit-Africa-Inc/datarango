@@ -2677,7 +2677,8 @@
         "clean": "No issues",
         "flagged": "Noted, result stands",
         "invalidated": "Invalidated",
-        "excused": "Excused"
+        "excused": "Excused",
+        "closed": "Closed without review"
       },
       "codes": {
         "fullscreen_exit": "Left full screen",
@@ -5285,6 +5286,8 @@
       "stepsAria": "Builder steps",
       "frozenTitle": "Published, so the structure is fixed",
       "frozenBody": "Modules, items and the title can't change on a published course. To change them, unpublish it first: that's possible once nobody is part-way through. The description and the price stay editable.",
+      "orgDeletedTitle": "This organization was deleted",
+      "orgDeletedBody": "This course belonged to an organization that has been deleted. It stays archived: it can't be published, submitted for review or made public again.",
       "overview": {
         "title": "Title",
         "titleAria": "Course title",
@@ -5856,7 +5859,8 @@
         "clean": "No issues",
         "flagged": "Noted, result stands",
         "invalidated": "Invalidated",
-        "excused": "Excused"
+        "excused": "Excused",
+        "closed": "Closed (organization deleted)"
       },
       "outcomeHint": {
         "clean": "Nothing wrong. The result counts.",

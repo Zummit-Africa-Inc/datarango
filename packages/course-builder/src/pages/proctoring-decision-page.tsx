@@ -22,13 +22,13 @@ import {
 import {
   useDecide,
   useReviewDetail,
-  type ProctoringOutcome,
   type ReviewDecision,
+  type ReviewerOutcome,
   type ReviewScope,
   type TimelineEntry,
 } from "../hooks/proctoring";
 
-const OUTCOMES: ProctoringOutcome[] = ["clean", "flagged", "excused", "invalidated"];
+const OUTCOMES: ReviewerOutcome[] = ["clean", "flagged", "excused", "invalidated"];
 const MIN_RATIONALE = 10;
 
 const clock = (seconds: number) =>
@@ -49,7 +49,7 @@ export function ProctoringDecisionPage({
   const format = useFormatter();
   const { data, isLoading } = useReviewDetail(scope, sessionId);
   const decide = useDecide(scope, sessionId);
-  const [outcome, setOutcome] = useState<ProctoringOutcome | null>(null);
+  const [outcome, setOutcome] = useState<ReviewerOutcome | null>(null);
   const [rationale, setRationale] = useState("");
   const [confirmingInvalidate, setConfirmingInvalidate] = useState(false);
 

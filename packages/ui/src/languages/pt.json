@@ -2470,7 +2470,8 @@
         "clean": "Sem problemas",
         "flagged": "Registrado, resultado mantido",
         "invalidated": "Invalidado",
-        "excused": "Justificado"
+        "excused": "Justificado",
+        "closed": "Encerrado sem revisão"
       },
       "codes": {
         "fullscreen_exit": "Saiu da tela cheia",
@@ -4787,6 +4788,8 @@
       "stepsAria": "Etapas do editor de curso",
       "frozenTitle": "Publicado, então a estrutura está fixa",
       "frozenBody": "Módulos, itens e o título de um curso publicado não podem mudar. Para mudá-los, remova a publicação primeiro: isso é possível quando ninguém estiver no meio do curso. A descrição e o preço continuam editáveis.",
+      "orgDeletedTitle": "Esta organização foi excluída",
+      "orgDeletedBody": "Este curso pertencia a uma organização que foi excluída. Ele continua arquivado: não pode ser publicado, enviado para revisão nem tornado público novamente.",
       "overview": {
         "title": "Título",
         "titleAria": "Título do curso",
@@ -5345,7 +5348,8 @@
         "clean": "Sem problemas",
         "flagged": "Registrado, resultado mantido",
         "invalidated": "Invalidado",
-        "excused": "Justificado"
+        "excused": "Justificado",
+        "closed": "Encerrado (organização excluída)"
       },
       "outcomeHint": {
         "clean": "Nada de errado. O resultado conta.",

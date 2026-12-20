@@ -260,7 +260,8 @@ export interface AttemptDetail {
   invalidated?: boolean;
 }
 
-export type ProctoringOutcome = "clean" | "flagged" | "invalidated" | "excused";
+/** `closed`: the organization that would have reviewed it was deleted; the result stands. */
+export type ProctoringOutcome = "clean" | "flagged" | "invalidated" | "excused" | "closed";
 
 /** What the learner may see about proctoring on one of their attempts (never the evidence). */
 export interface ProctoringSummary {

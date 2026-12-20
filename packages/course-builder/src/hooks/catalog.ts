@@ -59,6 +59,12 @@ export interface Course {
   unpublishedByRole?: "creator" | "organization" | "staff" | null;
   unpublishReason?: string | null;
   /**
+   * When the organization that owned the course was deleted. Such a course
+   * stays archived: learning refuses review, publish and visibility changes
+   * (`catalog.org_deleted`).
+   */
+  orgDeletedAt?: string | null;
+  /**
    * Cover image, as an absolute http(s) URL, or null when the creator has set
    * none. Not a media-library asset id: that bucket is private and its GETs
    * expire, so a card cannot render one without a signing round trip.

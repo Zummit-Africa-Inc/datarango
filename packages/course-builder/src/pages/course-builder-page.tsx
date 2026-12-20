@@ -184,6 +184,9 @@ const CourseBuilder = () => {
       </header>
 
       <TakenDownNotice course={tree.course} />
+      {tree.course.orgDeletedAt && (
+        <Notice title={t("orgDeletedTitle")}>{t("orgDeletedBody")}</Notice>
+      )}
       {frozen && (
         <Notice title={t("frozenTitle")} action={<UnpublishCourseButton course={tree.course} />}>
           {t("frozenBody")}
@@ -621,7 +624,7 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
         }
       />
 
-      {orgId && (
+      {orgId && !tree.course.orgDeletedAt && (
         <fieldset className="border-border bg-card space-y-2 rounded-lg border p-4">
           <legend className="text-foreground px-1 text-sm font-medium">{t("who")}</legend>
           {[
