@@ -338,7 +338,7 @@ export const Teams = () => {
           <h2 className="font-display mt-5 text-3xl font-semibold tracking-tight lg:text-5xl">
             {t("title")}
           </h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed opacity-85">{t("body")}</p>
+          <p className="mt-5 max-w-md text-lg leading-relaxed">{t("body")}</p>
           <ul className="mt-6 space-y-3">
             {TEAM_POINTS.map((point) => (
               <li className="flex items-start gap-3" key={point.key}>

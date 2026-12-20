@@ -30,7 +30,8 @@
   --border: #e7e5e4;
   --border-strong: #d6d3d1;
   --foreground: #1c1917;
-  --foreground-muted: #78716c;
+  /* A shade under stone-500: #78716c is 4.4:1 on --muted (tabs, neutral badges, table heads). */
+  --foreground-muted: #716a65;
   --foreground-subtle: #a8a29e;
   --muted: #f5f5f4;
   --primary: #c23f00;

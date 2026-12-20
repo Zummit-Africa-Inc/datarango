@@ -355,6 +355,7 @@
     "system": "Système"
   },
   "common": {
+    "rowActions": "Actions de la ligne",
     "close": "Fermer",
     "more": "{count} de plus",
     "noResults": "Aucun résultat",

@@ -38,10 +38,6 @@ function CommandDialog({
   const t = useTranslations("commandPalette");
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title ?? t("title")}</DialogTitle>
-        <DialogDescription>{description ?? t("description")}</DialogDescription>
-      </DialogHeader>
       <DialogContent
         className={cn(
           "top-[20%] translate-y-0 overflow-hidden rounded-lg! p-0 sm:max-w-xl",
@@ -49,6 +45,11 @@ function CommandDialog({
         )}
         showCloseButton={showCloseButton}
       >
+        {/* Inside the content so it names the dialog and isn't in the page while closed. */}
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title ?? t("title")}</DialogTitle>
+          <DialogDescription>{description ?? t("description")}</DialogDescription>
+        </DialogHeader>
         {children}
       </DialogContent>
     </Dialog>
@@ -112,7 +113,7 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "text-foreground **:[[cmdk-group-heading]]:text-foreground-subtle overflow-hidden p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:tracking-[0.06em] **:[[cmdk-group-heading]]:uppercase",
+        "text-foreground **:[[cmdk-group-heading]]:text-foreground-muted overflow-hidden p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:tracking-[0.06em] **:[[cmdk-group-heading]]:uppercase",
         className,
       )}
       {...props}

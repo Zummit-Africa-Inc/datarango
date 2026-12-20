@@ -395,6 +395,7 @@
     "system": "System"
   },
   "common": {
+    "rowActions": "Zeilenaktionen",
     "close": "Schließen",
     "more": "{count} weitere",
     "noResults": "Keine Ergebnisse",

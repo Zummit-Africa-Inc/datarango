@@ -299,7 +299,7 @@ export const DataTable = <TData extends RowData>({
                 <TableHead
                   key={header.id}
                   className={cn(
-                    "text-primary text-sm font-medium first:rounded-tl-lg last:rounded-tr-lg",
+                    "text-primary-soft-foreground text-sm font-medium first:rounded-tl-lg last:rounded-tr-lg",
                     columnClass(header.column.columnDef),
                   )}
                 >
@@ -318,6 +318,9 @@ export const DataTable = <TData extends RowData>({
                         <ArrowUpDown className="size-3 opacity-40" />
                       )}
                     </button>
+                  ) : header.column.columnDef.header === "" ? (
+                    // A column of row buttons has no visible heading; name it for screen readers.
+                    <span className="sr-only">{t("rowActions")}</span>
                   ) : (
                     <table.FlexRender header={header} />
                   )}
@@ -336,13 +339,14 @@ export const DataTable = <TData extends RowData>({
                 // text on a 25% primary wash. A lighter wash keeps contrast intact.
                 className={cn(
                   "data-[state=selected]:bg-primary/10 h-14",
-                  handleRowClick && "cursor-pointer",
+                  handleRowClick &&
+                    "focus-visible:outline-ring cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2",
                 )}
-                // Only announced as a control when it actually is one — a plain table
-                // row must not claim to be a button to a screen reader.
+                // Clickable rows stay rows: `role="button"` would hide the cells from
+                // table navigation and nest the row's own buttons inside a button.
+                // Focus and Enter/Space still open the row.
                 {...(handleRowClick
                   ? {
-                      role: "button",
                       tabIndex: 0,
                       onClick: (event: MouseEvent<HTMLTableRowElement>) => {
                         if (!isInteractiveTarget(event.target)) handleRowClick(row);

@@ -1,7 +1,7 @@
 "use client";
 
 import { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { cn } from "../../lib";
 
@@ -27,6 +27,13 @@ export const TabList = ({
   tabButtonClassName,
   tabListClassName,
 }: Props) => {
+  // Many screens use the tab list as a filter with no `TabPanel`; pointing
+  // `aria-controls` at an id that isn't in the page is invalid ARIA.
+  const [hasPanel, setHasPanel] = useState(false);
+  useEffect(() => {
+    setHasPanel(document.getElementById(`tabpanel-${activeTab}`) !== null);
+  }, [activeTab]);
+
   return (
     <div
       role="tablist"
@@ -40,7 +47,7 @@ export const TabList = ({
           type="button"
           role="tab"
           id={`tab-${tab.value}`}
-          aria-controls={`tabpanel-${tab.value}`}
+          aria-controls={hasPanel && activeTab === tab.value ? `tabpanel-${tab.value}` : undefined}
           aria-selected={activeTab === tab.value}
           className={cn(
             "focus-visible:ring-ring inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150 ease-out outline-none focus-visible:ring-2",

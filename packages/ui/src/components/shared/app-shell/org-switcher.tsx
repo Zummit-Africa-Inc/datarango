@@ -96,7 +96,7 @@ export const OrgSwitcher = ({ current, tenants, onChange, collapsed }: OrgSwitch
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent side="top" align="start" className="w-60">
-        <DropdownMenuLabel className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+        <DropdownMenuLabel className="text-foreground-muted text-xs font-medium tracking-[0.06em] uppercase">
           {t("organizations")}
         </DropdownMenuLabel>
         {tenants.map((tenant) => (

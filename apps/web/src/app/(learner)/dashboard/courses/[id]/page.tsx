@@ -215,7 +215,7 @@ const StudyCard = ({
       <p className="text-foreground-muted text-sm">{message}</p>
       {resume && (
         <div className="bg-muted/60 rounded-md p-3">
-          <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+          <p className="text-foreground-muted text-xs font-medium tracking-[0.06em] uppercase">
             {done ? t("revisit") : percent > 0 ? t("upNext") : t("startWith")}
           </p>
           <p className="text-foreground mt-0.5 truncate text-sm font-medium">{resume.title}</p>
