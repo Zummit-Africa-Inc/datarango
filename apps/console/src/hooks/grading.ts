@@ -119,3 +119,22 @@ export const useOrgGradeAnswer = (orgId: string | null, attemptId: string) =>
     (v) => `/learning/assessment/orgs/${orgId}/grading/answers/${v.answerId}`,
     { invalidates: [attemptKey(attemptId), QUEUE] },
   );
+
+/** A suggested mark for one hand-graded answer. The instructor decides; nothing is saved. */
+export interface GradingHint {
+  points: number;
+  feedback: string;
+  reasoning: string;
+}
+
+export const useGradingHint = () =>
+  useApi.mutation<
+    {
+      prompt: string;
+      answer: string;
+      pointsAvailable: number;
+      kind: string;
+      testReport?: string | null;
+    },
+    GradingHint
+  >("/ai/assistant/grading-hints", { toast: { success: undefined, error: false } });

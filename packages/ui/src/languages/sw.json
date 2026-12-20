@@ -3078,7 +3078,13 @@
       "feedbackPlaceholder": "Kilichokuwa kizuri, kilichokosekana…",
       "feedbackHint": "Mwanafunzi anaona haya. Alama peke yake haielezi chochote — ndiyo sababu kusahihisha kwa mkono kunastahili kusubiri.",
       "record": "Rekodi alama",
-      "given": "Maoni yaliyotolewa: {feedback}"
+      "given": "Maoni yaliyotolewa: {feedback}",
+      "hint": {
+        "suggest": "Pendekeza alama",
+        "pending": "Inapendekeza…",
+        "filled": "Pendekezo la AI, limejazwa hapa chini: {reasoning} Likague na ubadilishe chochote kabla ya kurekodi alama.",
+        "noReasoning": "hakuna sababu iliyotolewa."
+      }
     },
     "policyEditor": {
       "section": "Sera",
@@ -5265,6 +5271,35 @@
         "heartbeat_missed": "Muunganisho ulikatika",
         "concurrent_session": "Jaribio jingine linalosimamiwa limefunguliwa"
       }
+    },
+    "quizDrafts": {
+      "open": "Tengeneza kwa AI",
+      "title": "Tengeneza maswali kwa AI",
+      "description": "Bandika maudhui ambayo jaribio hili linashughulikia. AI inaandaa rasimu za maswali kutoka humo; unakagua kila moja na kuongeza tu unayotaka.",
+      "source": "Maudhui ya kozi",
+      "sourceHint": "Bandika maandishi ya somo, maelezo au nakala…",
+      "sourceCount": "Herufi {n} (angalau {min})",
+      "count": "Maswali",
+      "kinds": "Aina",
+      "kind": {
+        "mcq": "Chaguo moja",
+        "multiSelect": "Chaguo nyingi",
+        "shortAnswer": "Jibu fupi",
+        "codeSnippet": "Msimbo",
+        "notebook": "Notebook"
+      },
+      "cost": "Hii inatumia tokeni za AI kutoka kwa kiasi cha shirika lako, au chako ikiwa hauko kwenye shirika. Maswali ni rasimu: hakuna kinachoongezwa kwenye jaribio hadi uongeze.",
+      "generate": "Tengeneza",
+      "generating": "Inatengeneza…",
+      "review": "Kagua kila swali kabla ya kuliongeza. Maswali yaliyoongezwa yanahaririwa kama mengine.",
+      "correct": "Jibu sahihi",
+      "why": "Kwa nini: {text}",
+      "modelAnswer": "Jibu la mfano: {text}",
+      "manual": "Unasahihisha majibu ya swali hili kwa mkono.",
+      "add": "Ongeza",
+      "added": "Imeongezwa",
+      "again": "Anza upya",
+      "done": "Maliza"
     }
   },
   "leaderboardTable": {

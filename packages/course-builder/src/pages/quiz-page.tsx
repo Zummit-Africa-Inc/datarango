@@ -20,6 +20,7 @@ import {
 } from "@datarango/ui";
 
 import { QuestionImport } from "../components/question-import";
+import { GenerateQuestionsDialog } from "../components/generate-questions-dialog";
 import {
   QuestionForm,
   cleanDraft,
@@ -41,6 +42,7 @@ import {
 
 export function QuizPage() {
   const t = useTranslations("courseBuilder.quiz");
+  const aiTools = useFlag(FLAGS.aiCreatorTools);
   const proctoringOn = useFlag(FLAGS.proctoring);
   const params = useParams<{ quizId: string }>();
   const quizId = params.quizId;
@@ -123,7 +125,20 @@ export function QuizPage() {
         <Badge key="status" variant={published ? "success" : "outline"}>
           {published ? t("published") : t("draft")}
         </Badge>,
-        ...(frozen ? [] : [<QuestionImport key="import" quizId={quizId} />]),
+        ...(frozen
+          ? []
+          : [
+              ...(aiTools
+                ? [
+                    <GenerateQuestionsDialog
+                      key="generate"
+                      quizId={quizId}
+                      quizTitle={quiz.title}
+                    />,
+                  ]
+                : []),
+              <QuestionImport key="import" quizId={quizId} />,
+            ]),
         <Button
           key="publish"
           disabled={published || questions.length === 0 || publish.isPending}

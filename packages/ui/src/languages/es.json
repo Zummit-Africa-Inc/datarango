@@ -3078,7 +3078,13 @@
       "feedbackPlaceholder": "Qué estuvo bien, qué faltó…",
       "feedbackHint": "El estudiante lo ve. Una calificación sola no explica nada; por eso vale la pena esperar una corrección manual.",
       "record": "Registrar calificación",
-      "given": "Comentarios: {feedback}"
+      "given": "Comentarios: {feedback}",
+      "hint": {
+        "suggest": "Sugerir una nota",
+        "pending": "Sugiriendo…",
+        "filled": "Sugerencia de la IA, rellenada abajo: {reasoning} Revísala y cambia lo que haga falta antes de registrar la nota.",
+        "noReasoning": "sin justificación."
+      }
     },
     "policyEditor": {
       "section": "Política",
@@ -5265,6 +5271,35 @@
         "heartbeat_missed": "Se perdió la conexión",
         "concurrent_session": "Otro cuestionario supervisado abierto"
       }
+    },
+    "quizDrafts": {
+      "open": "Generar con IA",
+      "title": "Generar preguntas con IA",
+      "description": "Pega el material que cubre este cuestionario. La IA redacta preguntas a partir de él; revisas cada una y añades solo las que quieras.",
+      "source": "Material del curso",
+      "sourceHint": "Pega el texto de una lección, notas o una transcripción…",
+      "sourceCount": "{n} caracteres (mínimo {min})",
+      "count": "Preguntas",
+      "kinds": "Tipos",
+      "kind": {
+        "mcq": "Opción única",
+        "multiSelect": "Opción múltiple",
+        "shortAnswer": "Respuesta corta",
+        "codeSnippet": "Código",
+        "notebook": "Notebook"
+      },
+      "cost": "Esto usa tokens de IA de la asignación de tu organización, o de la tuya si no perteneces a ninguna. Las preguntas son borradores: no se añade nada al cuestionario hasta que lo añadas tú.",
+      "generate": "Generar",
+      "generating": "Generando…",
+      "review": "Revisa cada pregunta antes de añadirla. Las preguntas añadidas se editan como cualquier otra.",
+      "correct": "Respuesta correcta",
+      "why": "Por qué: {text}",
+      "modelAnswer": "Respuesta modelo: {text}",
+      "manual": "Las respuestas a esta pregunta las corriges a mano.",
+      "add": "Añadir",
+      "added": "Añadida",
+      "again": "Empezar de nuevo",
+      "done": "Listo"
     }
   },
   "leaderboardTable": {

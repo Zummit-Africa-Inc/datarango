@@ -3288,7 +3288,13 @@
       "feedbackPlaceholder": "What was good, what was missing…",
       "feedbackHint": "The learner sees this. A bare score explains nothing — it's the reason marking by hand is worth the wait.",
       "record": "Record mark",
-      "given": "Feedback given: {feedback}"
+      "given": "Feedback given: {feedback}",
+      "hint": {
+        "suggest": "Suggest a mark",
+        "pending": "Suggesting…",
+        "filled": "AI suggestion, filled in below: {reasoning} Check it and change anything before recording the mark.",
+        "noReasoning": "no reasoning given."
+      }
     },
     "policyEditor": {
       "section": "Policy",
@@ -5773,6 +5779,35 @@
         "heartbeat_missed": "Connection lost",
         "concurrent_session": "Another proctored quiz open"
       }
+    },
+    "quizDrafts": {
+      "open": "Generate with AI",
+      "title": "Generate questions with AI",
+      "description": "Paste the material this quiz covers. The AI drafts questions from it; you review each one and add only those you want.",
+      "source": "Course material",
+      "sourceHint": "Paste lesson text, notes or a transcript…",
+      "sourceCount": "{n} characters (at least {min})",
+      "count": "Questions",
+      "kinds": "Kinds",
+      "kind": {
+        "mcq": "Single choice",
+        "multiSelect": "Multiple choice",
+        "shortAnswer": "Short answer",
+        "codeSnippet": "Code",
+        "notebook": "Notebook"
+      },
+      "cost": "This uses AI tokens from your organization's allowance, or your own if you aren't in one. Questions are drafts: nothing is added to the quiz until you add it.",
+      "generate": "Generate",
+      "generating": "Generating…",
+      "review": "Check each question before adding it. Added questions can be edited like any other.",
+      "correct": "Correct answer",
+      "why": "Why: {text}",
+      "modelAnswer": "Model answer: {text}",
+      "manual": "You mark answers to this question by hand.",
+      "add": "Add",
+      "added": "Added",
+      "again": "Start over",
+      "done": "Done"
     }
   },
   "leaderboardTable": {

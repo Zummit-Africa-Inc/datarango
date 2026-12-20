@@ -391,3 +391,27 @@ export const useQuizAttempts = (quizId: string) =>
     `/learning/assessment/quizzes/${quizId}/attempts`,
     { orgScoped: false, enabled: !!quizId },
   );
+
+/** A question the AI drafted from the creator's material. Nothing is saved until added. */
+export interface DraftQuestion {
+  kind: QuestionKind;
+  prompt: string;
+  options: QuizOption[];
+  correct: string[];
+  requiresManualGrading: boolean;
+  /** Why the answer is right, or the model answer for a hand-graded question. */
+  explanation: string;
+}
+
+export interface DraftQuizInput {
+  source: string;
+  count: number;
+  kinds: QuestionKind[];
+  language: string;
+  title?: string;
+}
+
+export const useDraftQuiz = () =>
+  useApi.mutation<DraftQuizInput, { questions: DraftQuestion[] }>("/ai/assistant/quiz-drafts", {
+    toast: { success: undefined, error: false },
+  });
