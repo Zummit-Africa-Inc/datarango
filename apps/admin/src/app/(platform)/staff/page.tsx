@@ -9,6 +9,7 @@ import { useStaffPermission, useUser } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
   Dialog,
   DialogContent,
@@ -334,34 +335,20 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
         />
       )}
       {deactivating && (
-        <Dialog open onOpenChange={(open) => !open && setDeactivating(null)}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Deactivate {deactivating.displayName}?</DialogTitle>
-              <DialogDescription>
-                They can't sign in, and any open admin session ends within ten minutes. Their roles
-                are kept, so reactivating restores the same access. They&apos;re emailed either way.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button variant="ghost" onClick={() => setDeactivating(null)}>
-                Cancel
-              </Button>
-              <Button
-                variant="destructive"
-                disabled={setActive.isPending}
-                onClick={() =>
-                  setActive.mutate(
-                    { accountId: deactivating.id, active: false },
-                    { onSuccess: () => setDeactivating(null) },
-                  )
-                }
-              >
-                Deactivate
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        <ConfirmDestructive
+          open
+          onOpenChange={(open) => !open && setDeactivating(null)}
+          title={`Deactivate ${deactivating.displayName}?`}
+          description="They can't sign in, and any open admin session ends within ten minutes. Their roles are kept, so reactivating restores the same access. They're emailed either way."
+          confirmLabel="Hold to deactivate"
+          pending={setActive.isPending}
+          onConfirm={() =>
+            setActive.mutate(
+              { accountId: deactivating.id, active: false },
+              { onSuccess: () => setDeactivating(null) },
+            )
+          }
+        />
       )}
     </div>
   );

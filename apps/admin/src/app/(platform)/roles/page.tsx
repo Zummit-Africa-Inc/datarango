@@ -8,6 +8,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
   PageLayout,
   Sheet,
@@ -281,14 +282,24 @@ const RoleSheet = ({
 
         {canManage && !role.isSystem && (
           <SheetFooter className="flex-row justify-between">
-            <Button
-              variant="destructive"
-              disabled={remove.isPending || role.memberCount > 0}
-              title={role.memberCount > 0 ? "Remove it from everyone first" : undefined}
-              onClick={() => remove.mutate({ roleId: role.id }, { onSuccess: onClose })}
-            >
-              Delete role
-            </Button>
+            <ConfirmDestructive
+              mode="type"
+              phrase={role.name}
+              title={`Delete ${role.name}?`}
+              description="The role is removed for good. Nobody holds it, so nobody loses access."
+              confirmLabel="Delete role"
+              pending={remove.isPending}
+              onConfirm={() => remove.mutate({ roleId: role.id }, { onSuccess: onClose })}
+              trigger={
+                <Button
+                  variant="destructive"
+                  disabled={remove.isPending || role.memberCount > 0}
+                  title={role.memberCount > 0 ? "Remove it from everyone first" : undefined}
+                >
+                  Delete role
+                </Button>
+              }
+            />
             <Button asChild>
               <Link href={`/roles/${role.id}`}>Edit role</Link>
             </Button>

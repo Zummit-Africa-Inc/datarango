@@ -7,12 +7,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
+  ConfirmDestructive,
   Input,
   PageLayout,
   Skeleton,
@@ -335,31 +330,19 @@ const SignOutAllDialog = ({ onClose }: { onClose: () => void }) => {
   const [reason, setReason] = useState("");
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Sign out all staff?</DialogTitle>
-          <DialogDescription>
-            Every admin session ends, yours included, within ten minutes. Everyone signs in again
-            with Trustaige. Use this if a device or account may be compromised.
-          </DialogDescription>
-        </DialogHeader>
-        <Field label="Reason" htmlFor="sign-out-reason" hint="Kept in the history.">
-          <Input id="sign-out-reason" value={reason} onChange={(e) => setReason(e.target.value)} />
-        </Field>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button
-            variant="destructive"
-            disabled={reason.trim().length < 3 || signOut.isPending}
-            onClick={() => signOut.mutate({ reason: reason.trim() }, { onSuccess: onClose })}
-          >
-            Sign everyone out
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmDestructive
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title="Sign out all staff?"
+      description="Every admin session ends, yours included, within ten minutes. Everyone signs in again with Trustaige. Use this if a device or account may be compromised."
+      confirmLabel="Hold to sign everyone out"
+      confirmDisabled={reason.trim().length < 3}
+      pending={signOut.isPending}
+      onConfirm={() => signOut.mutate({ reason: reason.trim() }, { onSuccess: onClose })}
+    >
+      <Field label="Reason" htmlFor="sign-out-reason" hint="Kept in the history.">
+        <Input id="sign-out-reason" value={reason} onChange={(e) => setReason(e.target.value)} />
+      </Field>
+    </ConfirmDestructive>
   );
 };

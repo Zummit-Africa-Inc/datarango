@@ -9,6 +9,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   createColumns,
   DataTable,
   formatInvoiceNumber,
@@ -327,13 +328,18 @@ const PriceOverrideForm = ({
       </div>
       <div className="flex flex-wrap justify-end gap-2">
         {hasOverride && (
-          <Button
-            variant="destructive"
-            disabled={busy || reason.trim().length < 3}
-            onClick={() => remove.mutate({ orgId, reason: reason.trim() })}
-          >
-            Remove negotiated price
-          </Button>
+          <ConfirmDestructive
+            title="Remove the negotiated price?"
+            description="The organization goes back to the standard per-seat price. The reason you gave goes into the billing history."
+            confirmLabel="Hold to remove"
+            pending={remove.isPending}
+            onConfirm={() => remove.mutate({ orgId, reason: reason.trim() })}
+            trigger={
+              <Button variant="destructive" disabled={busy || reason.trim().length < 3}>
+                Remove negotiated price
+              </Button>
+            }
+          />
         )}
         <Button
           disabled={busy || !(minor > 0) || reason.trim().length < 3}
