@@ -1,6 +1,6 @@
 "use client";
 
-import { useFlag } from "@datarango/api";
+import { FLAGS, useFlag } from "@datarango/api";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
@@ -28,8 +28,7 @@ const TABS = [
 ] as const;
 
 export default function SettingsPage() {
-  // Flag key account.self-deletion (FLAGS.accountSelfDeletion once #155 is merged).
-  const selfDeletion = useFlag("account.self-deletion");
+  const selfDeletion = useFlag(FLAGS.accountSelfDeletion);
   const t = useTranslations("settings");
   const [activeTab, setActiveTab] = useState<string>("profile");
   const tabs = TABS.map((value) => ({ value, label: t(`tabs.${value}`) }));
