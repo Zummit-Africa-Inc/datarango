@@ -9,6 +9,7 @@ import { NotificationPreferences } from "@/components/settings/notification-pref
 import { NotificationInbox } from "@/components/settings/notification-inbox";
 import { PasswordSection } from "@/components/settings/password-section";
 import { SessionsSection } from "@/components/settings/sessions-section";
+import { DeleteAccountSection } from "@/components/settings/delete-account-section";
 import { EmailStatus } from "@/components/settings/email-status";
 import { ProfileForm } from "@/components/settings/profile-form";
 import { MfaSection } from "@/components/settings/mfa-section";
@@ -56,6 +57,7 @@ export default function SettingsPage() {
             <div className="space-y-6">
               <EmailStatus />
               <SessionsSection />
+              <DeleteAccountSection />
             </div>
           </TabPanel>
           <TabPanel selected={activeTab} value="appearance">

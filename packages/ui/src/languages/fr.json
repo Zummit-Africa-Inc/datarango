@@ -876,7 +876,9 @@
       "allCaughtUp": "Tout est à jour",
       "preferencesSaved": "Préférences enregistrées",
       "newsletterPending": "Consultez votre boîte de réception pour confirmer votre abonnement",
-      "newsletterOff": "Vous êtes désabonné de la newsletter"
+      "newsletterOff": "Vous êtes désabonné de la newsletter",
+      "deletionScheduled": "Suppression du compte programmée. Nous vous avons envoyé la date par e-mail.",
+      "deletionCancelled": "Suppression du compte annulée"
     },
     "mfa": {
       "startFailed": "Impossible de lancer la configuration à deux facteurs.",
@@ -1006,6 +1008,31 @@
       "org": "Les cours d'une organisation utilisent plutôt les réglages d'IA de cette organisation.",
       "privacy": "Vos questions et le texte du cours sont envoyés à un fournisseur d'IA pour rédiger chaque réponse. Ils ne servent pas à entraîner des modèles.",
       "used": "{used} sur {limit} jetons gratuits utilisés aujourd'hui"
+    },
+    "deletion": {
+      "title": "Supprimer le compte",
+      "body": "Effacez définitivement votre compte Datarango. {days, plural, =0 {La suppression est immédiate.} one {Vous avez # jour pour changer d'avis.} other {Vous avez # jours pour changer d'avis.}}",
+      "deletedTitle": "Supprimé",
+      "deletedBody": "Votre profil, vos identifiants et sessions, inscriptions, progression, tentatives de quiz, certificats, notifications et préférences, abonnement à la newsletter, conversations avec l'assistant, notebooks et leurs fichiers, images téléversées, jeux de données non publiés et cours sans inscrits. Vos messages du forum sont vidés et marqués comme supprimés.",
+      "keptTitle": "Conservé, sans votre nom",
+      "keptBody": "Les écritures du portefeuille, factures et paiements (sans vos données personnelles, car la loi nous oblige à les conserver), participations et classements des compétitions, décisions de surveillance, cours et jeux de données publiés utilisés par d'autres, et données d'utilisation. Ils apparaissent sous « Utilisateur supprimé ».",
+      "graceTitle": "Délai de grâce",
+      "graceBody": "La suppression a lieu {days, plural, =0 {immédiatement} one {# jour après votre confirmation} other {# jours après votre confirmation}}. D'ici là, vous pouvez vous connecter et l'annuler ici.",
+      "blocked": "Vous êtes propriétaire de ces organisations. Transférez-en la propriété avant de supprimer votre compte :",
+      "submit": "Supprimer mon compte",
+      "confirmTitle": "Supprimer votre compte ?",
+      "confirmBody": "Confirmez votre identité. Votre compte sera effacé {days, plural, =0 {immédiatement} one {dans # jour} other {dans # jours}}, de manière irréversible.",
+      "password": "Mot de passe",
+      "sendCode": "M'envoyer un code",
+      "resendCode": "Envoyer un autre code",
+      "codeSent": "Nous avons envoyé un code à {email}.",
+      "code": "Code reçu par e-mail",
+      "confirm": "Supprimer le compte",
+      "submitting": "Programmation…",
+      "scheduled": "Votre compte sera supprimé le {date}.",
+      "scheduledByStaff": "Le support Datarango a programmé la suppression de votre compte le {date}.",
+      "cancel": "Annuler la suppression",
+      "cancelling": "Annulation…"
     }
   },
   "notifications": {

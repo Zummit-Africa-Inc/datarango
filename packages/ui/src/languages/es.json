@@ -876,7 +876,9 @@
       "allCaughtUp": "Estás al día",
       "preferencesSaved": "Preferencias guardadas",
       "newsletterPending": "Revisa tu bandeja de entrada para confirmar tu suscripción",
-      "newsletterOff": "Te has dado de baja del boletín"
+      "newsletterOff": "Te has dado de baja del boletín",
+      "deletionScheduled": "Eliminación de la cuenta programada. Te enviamos la fecha por correo.",
+      "deletionCancelled": "Eliminación de la cuenta cancelada"
     },
     "mfa": {
       "startFailed": "No se pudo iniciar la configuración de la verificación en dos pasos.",
@@ -1006,6 +1008,31 @@
       "org": "Los cursos de una organización usan la configuración de IA de esa organización.",
       "privacy": "Tus preguntas y el texto del curso se envían a un proveedor de IA para redactar cada respuesta. No se usan para entrenar modelos.",
       "used": "{used} de {limit} tokens gratuitos usados hoy"
+    },
+    "deletion": {
+      "title": "Eliminar cuenta",
+      "body": "Borra de forma permanente tu cuenta de Datarango. {days, plural, =0 {La eliminación es inmediata.} one {Tienes # día para cambiar de opinión.} other {Tienes # días para cambiar de opinión.}}",
+      "deletedTitle": "Se elimina",
+      "deletedBody": "Tu perfil, datos de acceso y sesiones, inscripciones, progreso, intentos de cuestionarios, certificados, notificaciones y preferencias, suscripción al boletín, conversaciones con el asistente, notebooks y sus archivos, imágenes subidas, conjuntos de datos no publicados y cursos sin inscritos. Tus publicaciones del foro se vacían y se marcan como eliminadas.",
+      "keptTitle": "Se conserva, sin tu nombre",
+      "keptBody": "Los movimientos de la billetera, facturas y pagos (sin tus datos personales, porque la ley nos obliga a conservarlos), participaciones y clasificaciones en competencias, decisiones de supervisión, cursos y conjuntos de datos publicados que usan otras personas, y registros de uso. Aparecen como \"Usuario eliminado\".",
+      "graceTitle": "Periodo de gracia",
+      "graceBody": "La eliminación ocurre {days, plural, =0 {de inmediato} one {# día después de confirmar} other {# días después de confirmar}}. Hasta entonces puedes iniciar sesión y cancelarla aquí.",
+      "blocked": "Eres propietario de estas organizaciones. Transfiere la propiedad antes de eliminar tu cuenta:",
+      "submit": "Eliminar mi cuenta",
+      "confirmTitle": "¿Eliminar tu cuenta?",
+      "confirmBody": "Confirma que eres tú. Tu cuenta se borrará {days, plural, =0 {de inmediato} one {en # día} other {en # días}} y no se puede deshacer.",
+      "password": "Contraseña",
+      "sendCode": "Enviarme un código",
+      "resendCode": "Enviar otro código",
+      "codeSent": "Enviamos un código a {email}.",
+      "code": "Código del correo",
+      "confirm": "Eliminar cuenta",
+      "submitting": "Programando…",
+      "scheduled": "Tu cuenta se eliminará el {date}.",
+      "scheduledByStaff": "El soporte de Datarango programó la eliminación de tu cuenta para el {date}.",
+      "cancel": "Cancelar eliminación",
+      "cancelling": "Cancelando…"
     }
   },
   "notifications": {
