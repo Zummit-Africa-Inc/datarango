@@ -9,6 +9,7 @@ import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
   ListToolbar,
   PageLayout,
@@ -278,14 +279,24 @@ const RoleSheet = ({
 
         {canManage && !role.builtIn && (
           <SheetFooter className="flex-row justify-between">
-            <Button
-              variant="destructive"
-              disabled={remove.isPending || inUse}
-              title={inUse ? t("inUse") : undefined}
-              onClick={() => remove.mutate({ roleId: role.id }, { onSuccess: onClose })}
-            >
-              {t("delete")}
-            </Button>
+            <ConfirmDestructive
+              trigger={
+                <Button
+                  variant="destructive"
+                  disabled={remove.isPending || inUse}
+                  title={inUse ? t("inUse") : undefined}
+                >
+                  {t("delete")}
+                </Button>
+              }
+              title={t("deleteTitle", { name: roleLabel(role.name) })}
+              description={t("deleteBody")}
+              mode="type"
+              phrase={roleLabel(role.name)}
+              confirmLabel={t("delete")}
+              pending={remove.isPending}
+              onConfirm={() => remove.mutate({ roleId: role.id }, { onSuccess: onClose })}
+            />
             <Button asChild>
               <Link href={`/roles/${role.id}`}>{t("edit")}</Link>
             </Button>

@@ -2949,7 +2949,9 @@
         "empty": "Aucune autorisation. Un membre avec ce rôle peut se connecter et ne voit rien d'autre.",
         "inUse": "Déplacez d'abord ses membres vers un autre rôle",
         "delete": "Supprimer le rôle",
-        "edit": "Modifier le rôle"
+        "edit": "Modifier le rôle",
+        "deleteTitle": "Supprimer le rôle {name} ?",
+        "deleteBody": "Personne ne le détient, donc l'accès de personne ne change. Cette action est irréversible."
       },
       "newSubtitle": "Choisissez précisément ce que peuvent faire les membres ayant ce rôle.",
       "all": "Tous les rôles",
@@ -3005,7 +3007,8 @@
         "title": "Suspendre {name} ?",
         "body": "Cette personne perd l'accès à cette organisation et à ses cours en moins d'une minute, mais reste membre : son rôle, sa place et sa progression sont conservés. Rétablissez-la pour tout lui rendre.",
         "confirm": "Suspendre",
-        "pending": "Suspension…"
+        "pending": "Suspension…",
+        "hold": "Maintenir pour suspendre"
       },
       "restore": {
         "title": "Rétablir {name} ?",
@@ -3017,7 +3020,8 @@
         "title": "Retirer {name} ?",
         "body": "Cette personne est retirée de l'organisation et perd l'accès immédiatement, et sa place est libérée. Son propre historique d'apprentissage lui reste. Vous pourrez l'inviter à nouveau plus tard.",
         "confirm": "Retirer",
-        "pending": "Retrait…"
+        "pending": "Retrait…",
+        "hold": "Maintenir pour retirer"
       }
     },
     "permissions": {
@@ -3188,7 +3192,10 @@
         "copyHost": "Copier l'hôte",
         "value": "Valeur",
         "copyValue": "Copier la valeur",
-        "notVisible": "{error} — l'enregistrement ne nous est pas encore visible."
+        "notVisible": "{error} — l'enregistrement ne nous est pas encore visible.",
+        "removeTitle": "Retirer {domain} ?",
+        "removeBody": "Les connexions depuis ce domaine ne sont plus rattachées à cette organisation : l'authentification unique s'arrête pour ces adresses jusqu'à ce que vous le revendiquiez et le vérifiiez à nouveau.",
+        "removeHold": "Maintenir pour retirer"
       },
       "connection": {
         "title": "Authentification unique",
@@ -3209,7 +3216,12 @@
         "defaultRoleHint": "Appliqué quand quelqu'un se connecte pour la première fois via votre IdP.",
         "save": "Enregistrer la connexion",
         "saveChanges": "Enregistrer les modifications",
-        "remove": "Supprimer la connexion"
+        "remove": "Supprimer la connexion",
+        "disableTitle": "Désactiver l'authentification unique ?",
+        "disableBody": "Les personnes ne sont plus redirigées vers votre fournisseur d'identité et se connectent avec un mot de passe. La connexion est conservée, vous pourrez la réactiver.",
+        "disableHold": "Maintenir pour désactiver",
+        "removeTitle": "Supprimer la connexion d'authentification unique ?",
+        "removeBody": "La connexion et son secret client enregistré sont supprimés, et les personnes se connectent avec un mot de passe. Cette action est irréversible."
       }
     },
     "toasts": {
@@ -3299,7 +3311,10 @@
         "actions": "Actions",
         "resend": "Renvoyer",
         "revoke": "Révoquer",
-        "resendHint": "Renvoyer crée un nouveau lien avec une nouvelle échéance ; l'ancien lien cesse de fonctionner."
+        "resendHint": "Renvoyer crée un nouveau lien avec une nouvelle échéance ; l'ancien lien cesse de fonctionner.",
+        "revokeTitle": "Révoquer l'invitation de {email} ?",
+        "revokeBody": "Le lien de leur e-mail cesse de fonctionner immédiatement. Vous pourrez les inviter à nouveau plus tard.",
+        "revokeHold": "Maintenir pour révoquer"
       }
     },
     "member": {
@@ -3432,7 +3447,10 @@
         "columns": {
           "target": "Rattachée à",
           "attached": "Rattachée"
-        }
+        },
+        "detachTitle": "Détacher cette politique de {name} ?",
+        "detachBody": "Leur accès redevient celui que leur donnent leurs rôles et leurs autres politiques. Vous pourrez la rattacher plus tard.",
+        "detachHold": "Maintenir pour détacher"
       }
     },
     "progressStatus": {
@@ -3722,7 +3740,8 @@
         "body": "Les participations s'arrêtent et le classement devient définitif. Une compétition clôturée ne peut pas rouvrir.",
         "keep": "La laisser ouverte",
         "closing": "Clôture…",
-        "confirm": "Clôturer la compétition"
+        "confirm": "Clôturer la compétition",
+        "hold": "Maintenir pour clôturer le concours"
       }
     },
     "newCompetition": {
@@ -3889,7 +3908,10 @@
         "notSet": "Non définie",
         "replace": "Remplacer",
         "add": "Ajouter une clé",
-        "remove": "Supprimer la clé {provider}"
+        "remove": "Supprimer la clé {provider}",
+        "removeTitle": "Retirer votre clé {provider} ?",
+        "removeBody": "La clé enregistrée est supprimée et ne peut pas être récupérée. Pour utiliser à nouveau votre propre compte fournisseur, ajoutez-la de nouveau.",
+        "removeConfirm": "Retirer la clé"
       },
       "form": {
         "apiKey": "Clé d'API",
@@ -4072,7 +4094,8 @@
         "body": "L'annulation arrête le prochain renouvellement. Cette période est déjà payée : les membres gardent leurs places et leur accès jusqu'à sa fin — annuler ne vous fait jamais perdre ce que vous avez acheté.",
         "cancelling": "Annulation…",
         "confirm": "Oui, annuler en fin de période",
-        "keep": "Le conserver"
+        "keep": "Le conserver",
+        "hold": "Maintenir pour annuler en fin de période"
       }
     },
     "settings": {

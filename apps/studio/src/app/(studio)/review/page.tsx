@@ -11,6 +11,7 @@ import {
 } from "@datarango/course-builder/hooks/catalog";
 import {
   Button,
+  ConfirmDestructive,
   DataTable,
   PageLayout,
   Skeleton,
@@ -198,14 +199,21 @@ const Section = ({
 
 const WithdrawButton = ({ course }: { course: Course }) => {
   const withdraw = useWithdrawFromReview(course.id);
+  const [open, setOpen] = useState(false);
   return (
-    <Button
-      size="sm"
-      variant="outline"
-      disabled={withdraw.isPending}
-      onClick={() => withdraw.mutate()}
-    >
-      {withdraw.isPending ? "Withdrawing…" : "Withdraw"}
-    </Button>
+    <ConfirmDestructive
+      open={open}
+      onOpenChange={setOpen}
+      trigger={
+        <Button size="sm" variant="outline" disabled={withdraw.isPending}>
+          {withdraw.isPending ? "Withdrawing…" : "Withdraw"}
+        </Button>
+      }
+      title={`Withdraw ${course.title} from review?`}
+      description="It leaves the review queue and goes back to being a draft. To publish it, you'll need to submit it again."
+      confirmLabel="Hold to withdraw"
+      pending={withdraw.isPending}
+      onConfirm={() => withdraw.mutate(undefined, { onSuccess: () => setOpen(false) })}
+    />
   );
 };

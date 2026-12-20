@@ -8,13 +8,8 @@ import { useMemo, useState } from "react";
 import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Button,
+  ConfirmDestructive,
   DataTable,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   PageLayout,
   Select,
   SelectContent,
@@ -49,7 +44,6 @@ export default function PolicyPage() {
   const router = useRouter();
   const { activeOrgId } = useActiveOrg();
   const t = useTranslations("console.policies");
-  const tc = useTranslations("console.common");
   const canManage = usePermission("org.roles.manage");
   const canView = usePermission("org.members.view");
   const { data: catalog } = useOrgPermissionCatalog();
@@ -101,34 +95,20 @@ export default function PolicyPage() {
         </div>
       )}
 
-      {policy && confirming && (
-        <Dialog open onOpenChange={(open) => !open && setConfirming(false)}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>{t("deleteTitle", { name: policy.name })}</DialogTitle>
-              <DialogDescription>
-                {t("deleteBody", { count: policy.attachments.length })}
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button variant="ghost" onClick={() => setConfirming(false)}>
-                {tc("cancel")}
-              </Button>
-              <Button
-                variant="destructive"
-                disabled={remove.isPending}
-                onClick={() =>
-                  remove.mutate(
-                    { policyId: policy.id },
-                    { onSuccess: () => router.push("/policies") },
-                  )
-                }
-              >
-                {t("deletePolicy")}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+      {policy && (
+        <ConfirmDestructive
+          open={confirming}
+          onOpenChange={setConfirming}
+          title={t("deleteTitle", { name: policy.name })}
+          description={t("deleteBody", { count: policy.attachments.length })}
+          mode="type"
+          phrase={policy.name}
+          confirmLabel={t("deletePolicy")}
+          pending={remove.isPending}
+          onConfirm={() =>
+            remove.mutate({ policyId: policy.id }, { onSuccess: () => router.push("/policies") })
+          }
+        />
       )}
     </PageLayout>
   );
@@ -153,6 +133,7 @@ const Attachments = ({
   const detach = useDetachPolicy(orgId);
   const [type, setType] = useState<PolicyTargetType>("role");
   const [target, setTarget] = useState("");
+  const [detaching, setDetaching] = useState<(typeof policy.attachments)[number] | null>(null);
 
   const byUser = useMemo(() => new Map((members ?? []).map((m) => [m.userId, m])), [members]);
   const attached = new Set(policy.attachments.map((a) => `${a.targetType}:${a.target}`));
@@ -212,7 +193,7 @@ const Attachments = ({
                   label: t("detach", { name: labelOf(a.targetType, a.target) }),
                   icon: Trash2,
                   variant: "destructive",
-                  onClick: () => detach.mutate({ policyId: policy.id, attachmentId: a.id }),
+                  onClick: () => setDetaching(a),
                 },
               ]
             : undefined,
@@ -223,6 +204,24 @@ const Attachments = ({
         onPageChange={() => undefined}
         showPageSizeChange={false}
         empty={{ title: t("none") }}
+      />
+
+      <ConfirmDestructive
+        open={!!detaching}
+        onOpenChange={(open) => !open && setDetaching(null)}
+        title={t("detachTitle", {
+          name: detaching ? labelOf(detaching.targetType, detaching.target) : "",
+        })}
+        description={t("detachBody")}
+        confirmLabel={t("detachHold")}
+        pending={detach.isPending}
+        onConfirm={() =>
+          detaching &&
+          detach.mutate(
+            { policyId: policy.id, attachmentId: detaching.id },
+            { onSuccess: () => setDetaching(null) },
+          )
+        }
       />
 
       {canManage && (

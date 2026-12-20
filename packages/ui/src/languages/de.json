@@ -3159,7 +3159,9 @@
         "empty": "Keine Berechtigungen. Ein Mitglied mit dieser Rolle kann sich anmelden und sieht sonst nichts.",
         "inUse": "Verschiebe die Mitglieder zuerst in eine andere Rolle",
         "delete": "Rolle löschen",
-        "edit": "Rolle bearbeiten"
+        "edit": "Rolle bearbeiten",
+        "deleteTitle": "Rolle {name} löschen?",
+        "deleteBody": "Niemand hat sie, daher ändert sich niemandes Zugriff. Das kann nicht rückgängig gemacht werden."
       },
       "newSubtitle": "Wähle genau aus, was Mitglieder mit dieser Rolle tun können.",
       "all": "Alle Rollen",
@@ -3215,7 +3217,8 @@
         "title": "{name} sperren?",
         "body": "Die Person verliert innerhalb einer Minute den Zugriff auf diese Organisation und ihre Kurse, bleibt aber Mitglied: Rolle, Platz und Fortschritt bleiben erhalten. Stelle den Zugang wieder her, um alles zurückzugeben.",
         "confirm": "Sperren",
-        "pending": "Wird gesperrt…"
+        "pending": "Wird gesperrt…",
+        "hold": "Zum Sperren gedrückt halten"
       },
       "restore": {
         "title": "Zugang für {name} wiederherstellen?",
@@ -3227,7 +3230,8 @@
         "title": "{name} entfernen?",
         "body": "Die Person wird aus dieser Organisation entfernt und verliert sofort den Zugriff, ihr Platz wird frei. Die eigene Lernhistorie bleibt ihr erhalten. Du kannst sie später erneut einladen.",
         "confirm": "Entfernen",
-        "pending": "Wird entfernt…"
+        "pending": "Wird entfernt…",
+        "hold": "Zum Entfernen gedrückt halten"
       }
     },
     "permissions": {
@@ -3398,7 +3402,10 @@
         "copyHost": "Host kopieren",
         "value": "Wert",
         "copyValue": "Wert kopieren",
-        "notVisible": "{error} – der Eintrag ist für uns noch nicht sichtbar."
+        "notVisible": "{error} – der Eintrag ist für uns noch nicht sichtbar.",
+        "removeTitle": "{domain} entfernen?",
+        "removeBody": "Anmeldungen von dieser Domain werden dieser Organisation nicht mehr zugeordnet, daher endet Single Sign-on für diese Adressen, bis du sie erneut beanspruchst und verifizierst.",
+        "removeHold": "Zum Entfernen gedrückt halten"
       },
       "connection": {
         "title": "Single Sign-on",
@@ -3419,7 +3426,12 @@
         "defaultRoleHint": "Wird angewendet, wenn sich jemand zum ersten Mal über deinen IdP anmeldet.",
         "save": "Verbindung speichern",
         "saveChanges": "Änderungen speichern",
-        "remove": "Verbindung entfernen"
+        "remove": "Verbindung entfernen",
+        "disableTitle": "Single Sign-on ausschalten?",
+        "disableBody": "Personen werden nicht mehr zu deinem Identitätsanbieter geleitet und melden sich mit einem Passwort an. Die Verbindung bleibt erhalten, du kannst sie wieder einschalten.",
+        "disableHold": "Zum Ausschalten gedrückt halten",
+        "removeTitle": "Single-Sign-on-Verbindung entfernen?",
+        "removeBody": "Die Verbindung und ihr gespeichertes Client-Secret werden gelöscht, und Personen melden sich mit einem Passwort an. Das kann nicht rückgängig gemacht werden."
       }
     },
     "toasts": {
@@ -3506,7 +3518,10 @@
         "actions": "Aktionen",
         "resend": "Erneut senden",
         "revoke": "Widerrufen",
-        "resendHint": "Durch erneutes Senden wird ein neuer Link mit neuem Ablaufdatum erstellt; der alte Link funktioniert nicht mehr."
+        "resendHint": "Durch erneutes Senden wird ein neuer Link mit neuem Ablaufdatum erstellt; der alte Link funktioniert nicht mehr.",
+        "revokeTitle": "Einladung für {email} widerrufen?",
+        "revokeBody": "Der Link in der E-Mail funktioniert sofort nicht mehr. Du kannst die Person später erneut einladen.",
+        "revokeHold": "Zum Widerrufen gedrückt halten"
       }
     },
     "member": {
@@ -3646,7 +3661,10 @@
         "columns": {
           "target": "Angehängt an",
           "attached": "Angehängt"
-        }
+        },
+        "detachTitle": "Diese Richtlinie von {name} lösen?",
+        "detachBody": "Der Zugriff entspricht wieder dem, was Rollen und andere Richtlinien gewähren. Du kannst sie später wieder anhängen.",
+        "detachHold": "Zum Lösen gedrückt halten"
       }
     },
     "progressStatus": {
@@ -3942,7 +3960,8 @@
         "body": "Einreichungen enden und die Bestenliste wird endgültig. Ein geschlossener Wettbewerb kann nicht wieder geöffnet werden.",
         "keep": "Geöffnet lassen",
         "closing": "Wird geschlossen…",
-        "confirm": "Wettbewerb schließen"
+        "confirm": "Wettbewerb schließen",
+        "hold": "Zum Schließen des Wettbewerbs gedrückt halten"
       },
       "openNeedsApproval": "Öffnen (Preisgeld noch nicht genehmigt)"
     },
@@ -4191,7 +4210,10 @@
         "notSet": "Nicht festgelegt",
         "replace": "Ersetzen",
         "add": "Schlüssel hinzufügen",
-        "remove": "{provider}-Schlüssel entfernen"
+        "remove": "{provider}-Schlüssel entfernen",
+        "removeTitle": "Deinen {provider}-Schlüssel entfernen?",
+        "removeBody": "Der gespeicherte Schlüssel wird gelöscht und kann nicht wiederhergestellt werden. Um dein eigenes Anbieterkonto wieder zu nutzen, füge den Schlüssel erneut hinzu.",
+        "removeConfirm": "Schlüssel entfernen"
       },
       "form": {
         "apiKey": "API-Schlüssel",
@@ -4374,7 +4396,8 @@
         "body": "Eine Kündigung stoppt die nächste Verlängerung. Dieser Zeitraum ist bereits bezahlt, sodass Mitglieder ihre Plätze und ihren Zugriff bis zum Ende behalten – durch Kündigen geht nie etwas verloren, wofür du bereits bezahlt hast.",
         "cancelling": "Wird gekündigt…",
         "confirm": "Ja, zum Ende des Zeitraums kündigen",
-        "keep": "Behalten"
+        "keep": "Behalten",
+        "hold": "Zum Kündigen zum Periodenende gedrückt halten"
       }
     },
     "settings": {

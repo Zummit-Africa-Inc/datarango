@@ -13,7 +13,16 @@ import {
 import { useState } from "react";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
-import { Badge, Button, Input, Label, PageLayout, Skeleton, Switch } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  ConfirmDestructive,
+  Input,
+  Label,
+  PageLayout,
+  Skeleton,
+  Switch,
+} from "@datarango/ui";
 
 import { useFormatDate } from "@/components/console-ui";
 import {
@@ -508,15 +517,25 @@ const ProviderRow = ({
           </Button>
         )}
         {credential && !editing && (
-          <Button
-            size="sm"
-            variant="ghost"
-            disabled={remove.isPending}
-            onClick={() => remove.mutate({ provider })}
-            aria-label={t("remove", { provider: label })}
-          >
-            <Trash2 className="size-3.5" />
-          </Button>
+          <ConfirmDestructive
+            trigger={
+              <Button
+                size="sm"
+                variant="ghost"
+                disabled={remove.isPending}
+                aria-label={t("remove", { provider: label })}
+              >
+                <Trash2 className="size-3.5" />
+              </Button>
+            }
+            title={t("removeTitle", { provider: label })}
+            description={t("removeBody")}
+            mode="type"
+            phrase={label}
+            confirmLabel={t("removeConfirm")}
+            pending={remove.isPending}
+            onConfirm={() => remove.mutate({ provider })}
+          />
         )}
       </div>
 
