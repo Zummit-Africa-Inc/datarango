@@ -2470,7 +2470,8 @@
         "clean": "Hakuna tatizo",
         "flagged": "Imebainishwa, matokeo yanabaki",
         "invalidated": "Imebatilishwa",
-        "excused": "Imesamehewa"
+        "excused": "Imesamehewa",
+        "closed": "Imefungwa bila ukaguzi"
       },
       "codes": {
         "fullscreen_exit": "Alitoka skrini nzima",
@@ -4787,6 +4788,8 @@
       "stepsAria": "Hatua za kihariri cha kozi",
       "frozenTitle": "Imechapishwa, kwa hiyo muundo umefungwa",
       "frozenBody": "Moduli, vipengele na kichwa cha kozi iliyochapishwa haviwezi kubadilika. Ili kuvibadilisha, ondoa uchapishaji kwanza: hilo linawezekana pale ambapo hakuna aliye katikati ya kozi. Maelezo na bei bado vinaharirika.",
+      "orgDeletedTitle": "Shirika hili limefutwa",
+      "orgDeletedBody": "Kozi hii ilikuwa ya shirika ambalo limefutwa. Inabaki kwenye kumbukumbu: haiwezi kuchapishwa, kutumwa kwa ukaguzi wala kuwekwa wazi kwa umma tena.",
       "overview": {
         "title": "Kichwa",
         "titleAria": "Kichwa cha kozi",
@@ -5345,7 +5348,8 @@
         "clean": "Hakuna tatizo",
         "flagged": "Imebainishwa, matokeo yanabaki",
         "invalidated": "Imebatilishwa",
-        "excused": "Imesamehewa"
+        "excused": "Imesamehewa",
+        "closed": "Imefungwa (shirika limefutwa)"
       },
       "outcomeHint": {
         "clean": "Hakuna kosa. Matokeo yanahesabiwa.",

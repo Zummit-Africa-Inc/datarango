@@ -13,7 +13,14 @@ import { useApi, useOrgScope } from "@datarango/api";
  */
 export type ReviewScope = "personal" | "org";
 
-export type ProctoringOutcome = "clean" | "flagged" | "invalidated" | "excused";
+/** What a reviewer can record. */
+export type ReviewerOutcome = "clean" | "flagged" | "invalidated" | "excused";
+/**
+ * Every outcome a session can show: a reviewer's, or `closed`, recorded by the
+ * system when the organization that would review it was deleted (the result
+ * stands; not appealable).
+ */
+export type ProctoringOutcome = ReviewerOutcome | "closed";
 export type ReviewState = "none" | "pending" | "decided" | "appealed";
 export type ReviewStatusFilter = "open" | "decided" | "all";
 
@@ -117,7 +124,7 @@ export const useReviewDetail = (scope: ReviewScope, sessionId: string) => {
 
 export const useDecide = (scope: ReviewScope, sessionId: string) => {
   const { base } = useBase(scope);
-  return useApi.mutation<{ outcome: ProctoringOutcome; rationale: string }, ReviewDecision>(
+  return useApi.mutation<{ outcome: ReviewerOutcome; rationale: string }, ReviewDecision>(
     `${base}/${sessionId}/decision`,
     { invalidates: [QUEUE] },
   );

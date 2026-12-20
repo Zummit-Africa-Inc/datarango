@@ -2677,7 +2677,8 @@
         "clean": "Keine Auffälligkeiten",
         "flagged": "Vermerkt, Ergebnis bleibt",
         "invalidated": "Ungültig",
-        "excused": "Entschuldigt"
+        "excused": "Entschuldigt",
+        "closed": "Ohne Prüfung abgeschlossen"
       },
       "codes": {
         "fullscreen_exit": "Vollbild verlassen",
@@ -5298,6 +5299,8 @@
       "stepsAria": "Schritte im Kurs-Editor",
       "frozenTitle": "Veröffentlicht, daher ist die Struktur fest",
       "frozenBody": "Module, Elemente und Titel eines veröffentlichten Kurses können nicht geändert werden. Heb dazu zuerst die Veröffentlichung auf – das geht, sobald niemand mehr mitten im Kurs ist. Beschreibung und Preis bleiben bearbeitbar.",
+      "orgDeletedTitle": "Diese Organisation wurde gelöscht",
+      "orgDeletedBody": "Dieser Kurs gehörte zu einer Organisation, die gelöscht wurde. Er bleibt archiviert: Er kann nicht erneut veröffentlicht, zur Prüfung eingereicht oder öffentlich gemacht werden.",
       "overview": {
         "title": "Titel",
         "titleAria": "Kurstitel",
@@ -5856,7 +5859,8 @@
         "clean": "Keine Auffälligkeiten",
         "flagged": "Vermerkt, Ergebnis bleibt",
         "invalidated": "Ungültig",
-        "excused": "Entschuldigt"
+        "excused": "Entschuldigt",
+        "closed": "Abgeschlossen (Organisation gelöscht)"
       },
       "outcomeHint": {
         "clean": "Alles in Ordnung. Das Ergebnis zählt.",

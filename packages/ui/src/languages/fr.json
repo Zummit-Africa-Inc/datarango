@@ -2470,7 +2470,8 @@
         "clean": "Aucun problème",
         "flagged": "Relevé, résultat maintenu",
         "invalidated": "Invalidé",
-        "excused": "Excusé"
+        "excused": "Excusé",
+        "closed": "Clôturé sans examen"
       },
       "codes": {
         "fullscreen_exit": "Sortie du plein écran",
@@ -4787,6 +4788,8 @@
       "stepsAria": "Étapes de l'éditeur de cours",
       "frozenTitle": "Publié, la structure est donc figée",
       "frozenBody": "Les modules, les éléments et le titre d'un cours publié ne peuvent pas changer. Pour les modifier, retirez d'abord la publication : c'est possible dès que personne n'est en cours de route. La description et le prix restent modifiables.",
+      "orgDeletedTitle": "Cette organisation a été supprimée",
+      "orgDeletedBody": "Ce cours appartenait à une organisation qui a été supprimée. Il reste archivé : il ne peut plus être publié, soumis à examen ni rendu public.",
       "overview": {
         "title": "Titre",
         "titleAria": "Titre du cours",
@@ -5345,7 +5348,8 @@
         "clean": "Aucun problème",
         "flagged": "Relevé, résultat maintenu",
         "invalidated": "Invalidé",
-        "excused": "Excusé"
+        "excused": "Excusé",
+        "closed": "Clôturé (organisation supprimée)"
       },
       "outcomeHint": {
         "clean": "Rien d'anormal. Le résultat compte.",
