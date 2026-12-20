@@ -66,6 +66,27 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { BadgeArt } from "@/components/achievements/badge-art";
+import type { BadgeCriterion } from "@/hooks/economy";
+
+/** Every achievement badge the platform seeds: kind and milestone. */
+const ACHIEVEMENTS: [BadgeCriterion, number][] = [
+  ["lessonsCompleted", 1],
+  ["lessonsCompleted", 10],
+  ["lessonsCompleted", 50],
+  ["quizzesPassed", 1],
+  ["quizzesPassed", 10],
+  ["quizzesPassed", 50],
+  ["coursesCompleted", 1],
+  ["coursesCompleted", 5],
+  ["streakDays", 3],
+  ["streakDays", 7],
+  ["streakDays", 30],
+  ["xpTotal", 300],
+  ["xpTotal", 1000],
+  ["xpTotal", 4500],
+];
+
 const SWATCHES = [
   ["background", "bg-background"],
   ["background-subtle", "bg-background-subtle"],
@@ -229,6 +250,31 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
         <Badge variant="warning">In review</Badge>
         <Badge variant="outline">Draft</Badge>
       </Row>
+    </Section>
+
+    <Section title="Achievement badges">
+      {[true, false].map((earned) => (
+        <div key={String(earned)} className="grid grid-cols-7 gap-3">
+          {ACHIEVEMENTS.map(([criterion, threshold]) => (
+            <BadgeArt
+              key={`${criterion}-${threshold}`}
+              badge={{ criterion, threshold }}
+              earned={earned}
+            />
+          ))}
+        </div>
+      ))}
+      <div className="flex gap-2">
+        {ACHIEVEMENTS.slice(0, 5).map(([criterion, threshold]) => (
+          <BadgeArt
+            key={`${criterion}-${threshold}`}
+            badge={{ criterion, threshold }}
+            earned
+            size="sm"
+            className="w-11"
+          />
+        ))}
+      </div>
     </Section>
 
     <Section title="Cards">

@@ -3,10 +3,11 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo } from "react";
 import Link from "next/link";
-import { Award, BadgeCheck, Flame, Lock, Sparkles } from "lucide-react";
+import { Award, BadgeCheck, Flame, Sparkles } from "lucide-react";
 
 import { Button, PageLayout, Skeleton, Statistics } from "@datarango/ui";
 
+import { BadgeArt } from "@/components/achievements/badge-art";
 import { useMyCertificates } from "@/hooks/learning";
 import {
   badgeProgress,
@@ -102,11 +103,11 @@ export default function AchievementsPage() {
                 {t("noBadges")}
               </p>
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
                 {[...earned, ...locked].map((badge) => (
                   <BadgeCard badge={badge} key={badge.id} standing={standing} />
                 ))}
-              </div>
+              </ul>
             )}
           </section>
 
@@ -189,6 +190,10 @@ const LevelBar = ({ standing }: { standing: Standing }) => {
   );
 };
 
+/**
+ * One badge on the shelf: the square art, its name, why it is earned, and
+ * either the date it was earned or how far along the learner is.
+ */
 const BadgeCard = ({
   badge,
   standing,
@@ -200,38 +205,40 @@ const BadgeCard = ({
   const format = useFormatter();
   const isEarned = badge.earnedAt !== null;
   const progress = Math.min(badgeProgress(badge, standing), badge.threshold);
+  const percent = badge.threshold > 0 ? Math.round((progress / badge.threshold) * 100) : 0;
 
   return (
-    <div className={`border-border rounded-xs border p-4 ${isEarned ? "bg-card" : "bg-muted/30"}`}>
-      <div className="flex items-start gap-3">
-        {isEarned ? (
-          <Award className="text-warning size-5 shrink-0" strokeWidth={1.5} />
-        ) : (
-          <Lock className="text-muted-foreground size-5 shrink-0" strokeWidth={1.5} />
-        )}
-        <div className="min-w-0 flex-1">
-          <p
-            className={`truncate font-medium ${isEarned ? "text-foreground" : "text-muted-foreground"}`}
-          >
-            {badge.name}
-          </p>
-          <p className="text-muted-foreground mt-0.5 text-xs">{badge.description}</p>
+    <li className="border-border bg-card flex flex-col gap-3 rounded-lg border p-3">
+      <BadgeArt badge={badge} earned={isEarned} />
+      <div className="min-w-0">
+        <p
+          className={`truncate text-sm font-semibold ${isEarned ? "text-foreground" : "text-foreground-muted"}`}
+        >
+          {badge.name}
+        </p>
+        <p className="text-muted-foreground mt-0.5 line-clamp-2 min-h-8 text-xs">
+          {badge.description}
+        </p>
 
-          {isEarned ? (
-            <p className="text-muted-foreground mt-2 text-xs">
-              {t("earnedOn", {
-                date: format.dateTime(new Date(badge.earnedAt!), { dateStyle: "medium" }),
-              })}
-            </p>
-          ) : (
-            // The number, not just a bar: "7 of 10" is what tells somebody
-            // whether it is worth one more push tonight.
-            <p className="text-muted-foreground mono-data mt-2 text-xs">
+        {isEarned ? (
+          <p className="text-muted-foreground mt-2 text-xs">
+            {t("earnedOn", {
+              date: format.dateTime(new Date(badge.earnedAt!), { dateStyle: "medium" }),
+            })}
+          </p>
+        ) : (
+          // The number, not just a bar: "7 of 10" is what tells somebody
+          // whether it is worth one more push tonight.
+          <div className="mt-2">
+            <div className="bg-muted h-1 w-full overflow-hidden rounded-full">
+              <div className="bg-primary h-full rounded-full" style={{ width: `${percent}%` }} />
+            </div>
+            <p className="text-muted-foreground mono-data mt-1 text-xs">
               {t("progress", { done: progress, total: badge.threshold })}
             </p>
-          )}
-        </div>
+          </div>
+        )}
       </div>
-    </div>
+    </li>
   );
 };
