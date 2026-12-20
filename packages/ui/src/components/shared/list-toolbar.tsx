@@ -88,7 +88,7 @@ const ToolbarSearch = ({
         }}
         className="border-input bg-surface text-foreground placeholder:text-foreground-subtle focus-visible:border-ring focus-visible:ring-ring/20 h-10 w-full rounded-md border pr-10 pl-9 text-sm outline-none focus-visible:ring-3 [&::-webkit-search-cancel-button]:hidden"
       />
-      <kbd className="border-border text-foreground-subtle pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded-xs border px-1.5 font-mono text-[0.6875rem] md:block">
+      <kbd className="border-border text-foreground-muted pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded-xs border px-1.5 font-mono text-[0.6875rem] md:block">
         /
       </kbd>
     </div>
@@ -215,7 +215,7 @@ const ViewToggle = ({ view }: { view: NonNullable<ListToolbarProps["view"]> }) =
           aria-label={label}
           aria-pressed={view.value === value}
           onClick={() => view.onChange(value)}
-          className="text-foreground-subtle hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground focus-visible:ring-ring inline-flex size-7 items-center justify-center rounded-sm outline-none focus-visible:ring-2"
+          className="text-foreground-muted hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground focus-visible:ring-ring inline-flex size-7 items-center justify-center rounded-sm outline-none focus-visible:ring-2"
         >
           <Icon className="size-4" />
         </button>
@@ -288,7 +288,7 @@ export const ListToolbar = ({
               key={`${filter.key}:${value}`}
               className="bg-primary-soft text-primary-soft-foreground inline-flex h-7 items-center gap-1 rounded-full pr-1 pl-3 text-xs font-medium"
             >
-              <span className="opacity-70">{filter.label}:</span> {label}
+              <span className="opacity-90">{filter.label}:</span> {label}
               <button
                 type="button"
                 aria-label={t("removeFilter", { filter: filter.label, value: label })}
@@ -319,7 +319,7 @@ export const ListToolbar = ({
             <div className="flex-1 overflow-y-auto p-4">
               {filters.map((filter) => (
                 <fieldset key={filter.key} className="mb-4 last:mb-0">
-                  <legend className="text-foreground-subtle mb-1 text-xs font-medium tracking-[0.06em] uppercase">
+                  <legend className="text-foreground-muted mb-1 text-xs font-medium tracking-[0.06em] uppercase">
                     {filter.label}
                   </legend>
                   <FilterOptions filter={filter} />

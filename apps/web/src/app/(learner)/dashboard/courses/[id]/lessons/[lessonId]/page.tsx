@@ -1,5 +1,6 @@
 "use client";
 
+import { FLAGS, useFlag } from "@datarango/api";
 import { useFormatter, useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import MuxPlayer from "@mux/mux-player-react";
@@ -48,6 +49,7 @@ export default function LessonPlayerPage() {
   const courseId = params.id;
   const lessonId = params.lessonId;
   const router = useRouter();
+  const studyHelperOn = useFlag(FLAGS.studyHelper);
 
   const { data: tree, isLoading } = useCourseTree(courseId);
   const { data: enrollments } = useMyEnrollments();
@@ -213,7 +215,7 @@ export default function LessonPlayerPage() {
             label={t("percentComplete", { percent: progress?.percentComplete ?? 0 })}
           />
         </section>
-        <StudyHelper courseId={courseId} lessonId={lessonId} />
+        {studyHelperOn && <StudyHelper courseId={courseId} lessonId={lessonId} />}
         <Curriculum
           courseId={courseId}
           tree={tree}
@@ -305,7 +307,7 @@ const Curriculum = ({
                 className="hover:bg-muted focus-visible:ring-ring flex w-full items-center gap-2 rounded-md px-2 py-2 text-start outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="text-foreground-subtle block text-[0.6875rem] font-medium tracking-[0.06em] uppercase">
+                  <span className="text-foreground-muted block text-[0.6875rem] font-medium tracking-[0.06em] uppercase">
                     {t("module", { n: modIndex + 1 })}
                   </span>
                   <span className="text-foreground block truncate text-sm font-medium">

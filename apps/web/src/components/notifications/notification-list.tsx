@@ -207,6 +207,7 @@ function NotificationRow({
             ? "bg-primary mt-1.5 size-2 shrink-0 rounded-full"
             : "mt-1.5 size-2 shrink-0 rounded-full bg-transparent"
         }
+        role="img"
         aria-label={unread ? t("unread") : t("read")}
       />
       {/* Opening a notification counts as reading it. */}

@@ -195,7 +195,7 @@ export const SteppedProgress = ({
               <span
                 className={cn(
                   "absolute top-6 text-xs whitespace-nowrap",
-                  reached ? "text-foreground font-medium" : "text-foreground-subtle",
+                  reached ? "text-foreground font-medium" : "text-foreground-muted",
                 )}
               >
                 {step.label}

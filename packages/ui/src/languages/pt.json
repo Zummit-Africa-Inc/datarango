@@ -355,6 +355,7 @@
     "system": "Sistema"
   },
   "common": {
+    "rowActions": "Ações da linha",
     "close": "Fechar",
     "more": "mais {count}",
     "noResults": "Sem resultados",
@@ -5410,5 +5411,9 @@
     "confirm": "Confirmar inscrição",
     "confirming": "Confirmando…",
     "home": "Voltar para a Datarango"
+  },
+  "featureOff": {
+    "title": "Ainda não disponível",
+    "hint": "Este recurso ainda não foi ativado para a sua conta. Pode chegar em breve."
   }
 }

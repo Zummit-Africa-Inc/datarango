@@ -127,7 +127,7 @@ export default function DatasetDetailPage() {
                 <th className="px-4 py-2.5 font-medium">{t("columns.file")}</th>
                 <th className="px-4 py-2.5 font-medium">{t("columns.size")}</th>
                 <th className="px-4 py-2.5 font-medium">{t("columns.type")}</th>
-                <th className="px-4 py-2.5" />
+                <td className="px-4 py-2.5" />
               </tr>
             </thead>
             <tbody>
