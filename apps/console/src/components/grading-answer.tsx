@@ -1,5 +1,6 @@
 "use client";
 
+import { useFlag } from "@datarango/api";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { CheckCircle2, Clock, Sparkles, XCircle } from "lucide-react";
@@ -34,6 +35,8 @@ export const GradingAnswerRow = ({
   const [points, setPoints] = useState(answer.pointsAwarded);
   const [feedback, setFeedback] = useState(answer.feedback ?? "");
   const hint = useGradingHint();
+  // Flag key ai.creator-tools (FLAGS.aiCreatorTools once #155 is merged).
+  const aiTools = useFlag("ai.creator-tools");
 
   const outstanding = answer.needsManualGrading && !answer.graded;
   const response = answer.response.join(", ").trim();
@@ -125,7 +128,7 @@ export const GradingAnswerRow = ({
             <p className="text-muted-foreground pb-2 text-xs">
               {t("outOf", { total: answer.pointsAvailable })}
             </p>
-            {response && (
+            {response && aiTools && (
               <Button
                 type="button"
                 size="sm"
