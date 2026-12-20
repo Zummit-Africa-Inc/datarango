@@ -131,7 +131,10 @@
     "rolesPermissions": "Rollen & Berechtigungen",
     "profile": "Profil",
     "signInSessions": "Anmeldung & Sitzungen",
-    "proctoring": "Prüfungsaufsicht"
+    "proctoring": "Prüfungsaufsicht",
+    "arena": "Arena",
+    "economy": "Wirtschaft",
+    "askAi": "KI fragen"
   },
   "invite": {
     "back": "Zurück",

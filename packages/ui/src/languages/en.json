@@ -131,7 +131,10 @@
     "rolesPermissions": "Roles & Permissions",
     "profile": "Profile",
     "signInSessions": "Sign-in & Sessions",
-    "proctoring": "Proctoring"
+    "proctoring": "Proctoring",
+    "arena": "Arena",
+    "economy": "Economy",
+    "askAi": "Ask AI"
   },
   "invite": {
     "back": "Back",
