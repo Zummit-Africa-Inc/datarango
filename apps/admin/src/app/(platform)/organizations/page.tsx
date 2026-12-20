@@ -8,10 +8,10 @@ import Link from "next/link";
 import { ExportButton } from "@/components/export-button";
 import { createOrganizationColumns } from "@/config/columns/orgainzation";
 import { useStaffPermission } from "@datarango/auth";
-import { Button, DataTable, PageLayout, Skeleton } from "@datarango/ui";
+import { Button, ConfirmDestructive, DataTable, PageLayout, Skeleton } from "@datarango/ui";
 
 import { Notice, SearchBox, useDebounced } from "@/components/people-ui";
-import { PlatformOrg, usePlatformOrgs } from "@/hooks/operations";
+import { PlatformOrg, usePlatformOrgs, useSetOrgSuspended } from "@/hooks/operations";
 
 const PAGE_SIZE = 25;
 
@@ -19,6 +19,9 @@ const PAGE_SIZE = 25;
 export default function OrganizationsPage() {
   const canView = useStaffPermission("orgs:organizations:view");
   const canManage = useStaffPermission("orgs:organizations:create");
+  const canSuspend = useStaffPermission("orgs:organizations:manage");
+  const setSuspended = useSetOrgSuspended();
+  const [suspending, setSuspending] = useState<PlatformOrg | null>(null);
   const router = useRouter();
 
   const [input, setInput] = useState("");
@@ -28,18 +31,15 @@ export default function OrganizationsPage() {
   const orgs = data?.items ?? [];
   const total = data?.total ?? 0;
 
-  const handleDelete = (_org: PlatformOrg) => {};
-
-  const handleRestore = (_org: PlatformOrg) => {};
-
-  const handleSuspend = (_org: PlatformOrg) => {};
-
   const columns = createOrganizationColumns({
     canManage,
-    onDelete: handleDelete,
+    canSuspend,
+    // Hidden in the columns until organization deletion exists.
+    onDelete: () => undefined,
     onEdit: (org) => router.push(`/organizations/${org.id}/edit`),
-    onRestore: handleRestore,
-    onSuspend: handleSuspend,
+    // Restoring gives access back, so it needs no confirmation.
+    onRestore: (org) => setSuspended.mutate({ orgId: org.id, suspended: false }),
+    onSuspend: setSuspending,
     onView: (org) => router.push(`/organizations/${org.id}`),
   });
 
@@ -91,6 +91,23 @@ export default function OrganizationsPage() {
               page={page}
               pageSize={PAGE_SIZE}
               onRowClick={(org) => router.push(`/organizations/${org.id}`)}
+            />
+          )}
+
+          {suspending && (
+            <ConfirmDestructive
+              open
+              onOpenChange={(open) => !open && setSuspending(null)}
+              title={`Suspend ${suspending.name}?`}
+              description={`Members whose sign-in is managed by ${suspending.name} are blocked until it's restored. Owners and admins can still sign in to sort out billing. A later billing event (a payment, say) can lift the suspension.`}
+              confirmLabel="Hold to suspend"
+              pending={setSuspended.isPending}
+              onConfirm={() =>
+                setSuspended.mutate(
+                  { orgId: suspending.id, suspended: true },
+                  { onSuccess: () => setSuspending(null) },
+                )
+              }
             />
           )}
         </div>
