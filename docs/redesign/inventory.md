@@ -141,7 +141,7 @@ Purged in Phase 7 (see the phase log): the aliases above no longer exist.
 - `baseline/light/…`: 56 screens before any change.
 - `phase-1/{light,dark}/…`: after Phase 1.
 - `phase-2/design-system-page-{light,dark}.png`: the primitives preview.
-- `phase-8/{light,dark}/<app>/…`: the Phase 8 QA pass, 103 routes per theme.
+- `phase-8/{light,dark}/<app>/…`: the Phase 8 QA pass, 103 routes per theme; `phase-8/sheets/` puts each route's light and dark captures side by side (the signed-in ones were taken while the compose backend was up).
 
 ## Phase log
 
