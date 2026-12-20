@@ -4,7 +4,10 @@ import { createColumns, DateCell, StatusCell } from "@datarango/ui";
 import { PlatformOrg } from "@/hooks/operations";
 
 interface CreateOrganizationColumnProps {
+  /** orgs:organizations:create — edit an organization. */
   canManage: boolean;
+  /** orgs:organizations:manage — suspend and restore. */
+  canSuspend: boolean;
   onView: (org: PlatformOrg) => void;
   onEdit: (org: PlatformOrg) => void;
   onSuspend: (org: PlatformOrg) => void;
@@ -14,6 +17,7 @@ interface CreateOrganizationColumnProps {
 
 export function createOrganizationColumns({
   canManage,
+  canSuspend,
   onDelete,
   onEdit,
   onRestore,
@@ -69,21 +73,22 @@ export function createOrganizationColumns({
           icon: AlertOctagon,
           onClick: onSuspend,
           variant: "warning",
-          hidden: status === "suspended" && !canManage,
+          hidden: status === "suspended" || !canSuspend,
         },
         {
           label: "Restore",
           icon: RotateCcw,
           onClick: onRestore,
           variant: "success",
-          hidden: status === "active" && !canManage,
+          hidden: status === "active" || !canSuspend,
         },
         {
           label: "Delete",
           icon: Trash2,
           onClick: onDelete,
           variant: "destructive",
-          hidden: !canManage,
+          // Organization deletion has no backend yet; shown once it does.
+          hidden: true,
         },
       ];
     },
