@@ -8,6 +8,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
   Dialog,
   DialogContent,
@@ -136,6 +137,7 @@ const Invitations = ({ canManage }: { canManage: boolean }) => {
   });
   const resend = useResendCreatorInvite();
   const revoke = useRevokeCreatorInvite();
+  const [withdrawing, setWithdrawing] = useState<CreatorInvite | null>(null);
   const items = data?.items ?? [];
 
   const columns = useMemo(
@@ -206,14 +208,14 @@ const Invitations = ({ canManage }: { canManage: boolean }) => {
                             label: "Withdraw",
                             icon: Ban,
                             variant: "destructive" as const,
-                            onClick: () => revoke.mutate({ inviteId: i.id }),
+                            onClick: () => setWithdrawing(i),
                           },
                         ]
                       : []),
                   ]
           : undefined,
       }),
-    [canManage, resend, revoke],
+    [canManage, resend],
   );
 
   return (
@@ -259,6 +261,19 @@ const Invitations = ({ canManage }: { canManage: boolean }) => {
             title: query || status !== "all" ? "No invitations match" : "No invitations yet",
             description: "Invite a creator and their invitation shows up here.",
           }}
+        />
+      )}
+      {withdrawing && (
+        <ConfirmDestructive
+          open
+          onOpenChange={(o) => !o && setWithdrawing(null)}
+          title={`Withdraw the invitation to ${withdrawing.name || withdrawing.email}?`}
+          description="The link in their email stops working. You can send a new invitation later."
+          confirmLabel="Hold to withdraw"
+          pending={revoke.isPending}
+          onConfirm={() =>
+            revoke.mutate({ inviteId: withdrawing.id }, { onSuccess: () => setWithdrawing(null) })
+          }
         />
       )}
     </div>

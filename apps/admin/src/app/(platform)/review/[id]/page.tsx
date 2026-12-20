@@ -10,6 +10,7 @@ import {
   Badge,
   Button,
   CatalogueCover,
+  ConfirmDestructive,
   CatalogueThumbnail,
   Markdown,
   PageLayout,
@@ -830,16 +831,21 @@ const Decision = ({
                 Use my section notes
               </Button>
             )}
-            <Button
-              variant="destructive"
-              disabled={!reasonValid || busy}
-              onClick={() =>
+            <ConfirmDestructive
+              title={`Send ${tree.course.title} back to the creator?`}
+              description="The creator sees your reason word for word, and the course leaves the review queue."
+              confirmLabel="Hold to send back"
+              pending={reject.isPending}
+              onConfirm={() =>
                 reject.mutate({ courseId: tree.course.id, reason: trimmed }, { onSuccess: done })
               }
-            >
-              <X className="size-4" />
-              {reject.isPending ? "Sending…" : "Send back"}
-            </Button>
+              trigger={
+                <Button variant="destructive" disabled={!reasonValid || busy}>
+                  <X className="size-4" />
+                  {reject.isPending ? "Sending…" : "Send back"}
+                </Button>
+              }
+            />
           </div>
         </Panel>
       </div>
