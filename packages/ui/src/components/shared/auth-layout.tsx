@@ -111,12 +111,18 @@ const AuthAside = ({ content }: { content: AuthAsideContent }) => {
         <p
           className={cn(
             "font-mono text-xs tracking-wide uppercase",
-            band ? "text-on-band-muted" : "opacity-70",
+            band ? "text-on-band-muted" : "opacity-90",
           )}
         >
           {content.kicker}
         </p>
-        <h2 className="font-display mt-3 max-w-md text-4xl leading-[1.05] font-semibold tracking-tight text-balance xl:text-5xl">
+        <h2
+          className={cn(
+            "font-display mt-3 max-w-md text-4xl leading-[1.05] font-semibold tracking-tight text-balance xl:text-5xl",
+            // Headings default to --foreground, which is dark-on-dark on the band in light theme.
+            band && "text-on-band",
+          )}
+        >
           {content.headline}
         </h2>
         <ul className="mt-8 space-y-3">

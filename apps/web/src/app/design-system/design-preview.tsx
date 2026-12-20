@@ -66,6 +66,27 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { BadgeArt } from "@/components/achievements/badge-art";
+import type { BadgeCriterion } from "@/hooks/economy";
+
+/** Every achievement badge the platform seeds: kind and milestone. */
+const ACHIEVEMENTS: [BadgeCriterion, number][] = [
+  ["lessonsCompleted", 1],
+  ["lessonsCompleted", 10],
+  ["lessonsCompleted", 50],
+  ["quizzesPassed", 1],
+  ["quizzesPassed", 10],
+  ["quizzesPassed", 50],
+  ["coursesCompleted", 1],
+  ["coursesCompleted", 5],
+  ["streakDays", 3],
+  ["streakDays", 7],
+  ["streakDays", 30],
+  ["xpTotal", 300],
+  ["xpTotal", 1000],
+  ["xpTotal", 4500],
+];
+
 const SWATCHES = [
   ["background", "bg-background"],
   ["background-subtle", "bg-background-subtle"],
@@ -102,7 +123,7 @@ const PEOPLE = [
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="border-border space-y-4 border-t pt-6">
-    <h2 className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+    <h2 className="text-foreground-muted text-xs font-medium tracking-[0.06em] uppercase">
       {title}
     </h2>
     {children}
@@ -120,7 +141,7 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
     <Section title="Typography">
       <div className="space-y-3">
         <p className="font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.03em]">
-          Play. Learn. <span className="text-primary">Build.</span>
+          Play. Learn. Build.
         </p>
         <h1 className="text-[2.25rem] leading-[1.15] tracking-[-0.02em]">Heading one</h1>
         <h2 className="text-[1.75rem] leading-[1.2] tracking-[-0.02em]">Heading two</h2>
@@ -141,7 +162,7 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
           competitions.
         </p>
         <p className="text-foreground-muted text-[0.8125rem]">Small and meta text</p>
-        <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+        <p className="text-foreground-muted text-xs font-medium tracking-[0.06em] uppercase">
           Overline
         </p>
         <code className="bg-muted rounded-sm px-1.5 py-0.5 font-mono text-sm">
@@ -150,7 +171,7 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
       </div>
     </Section>
 
-    <Section title="Colour">
+    <Section title="Color">
       <div className="grid grid-cols-5 gap-2">
         {SWATCHES.map(([name, cls]) => (
           <div key={name} className="space-y-1">
@@ -231,6 +252,31 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
       </Row>
     </Section>
 
+    <Section title="Achievement badges">
+      {[true, false].map((earned) => (
+        <div key={String(earned)} className="grid grid-cols-7 gap-3">
+          {ACHIEVEMENTS.map(([criterion, threshold]) => (
+            <BadgeArt
+              key={`${criterion}-${threshold}`}
+              badge={{ criterion, threshold }}
+              earned={earned}
+            />
+          ))}
+        </div>
+      ))}
+      <div className="flex gap-2">
+        {ACHIEVEMENTS.slice(0, 5).map(([criterion, threshold]) => (
+          <BadgeArt
+            key={`${criterion}-${threshold}`}
+            badge={{ criterion, threshold }}
+            earned
+            size="sm"
+            className="w-11"
+          />
+        ))}
+      </div>
+    </Section>
+
     <Section title="Cards">
       <div className="grid gap-4 sm:grid-cols-2">
         <Card>
@@ -261,7 +307,7 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
       <div className={cn("relative overflow-hidden rounded-lg p-6", ACCENT_CLASSES.violet.tile)}>
         <Trophy aria-hidden="true" className="mb-6 size-10" />
         <p className="font-display text-xl font-semibold">Competitions</p>
-        <p className="text-sm opacity-80">Colour tile with a corner shape.</p>
+        <p className="text-sm opacity-80">Color tile with a corner shape.</p>
         <Circle accent="violet" size={120} className="absolute -top-10 -right-10" />
       </div>
     </Section>
@@ -369,7 +415,7 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
           </DropdownMenuContent>
         </DropdownMenu>
       </Row>
-      <p className="text-foreground-subtle text-xs">
+      <p className="text-foreground-muted text-xs">
         Menus and tooltips open in a portal, so they follow the page theme rather than this panel.
       </p>
     </Section>
@@ -391,7 +437,7 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
         <EmptyState
           icon={BookOpen}
           title="No courses yet"
-          hint="Courses you enrol in will appear here."
+          hint="Courses you enroll in will appear here."
           action={<Button size="sm">Browse courses</Button>}
         />
       </Card>

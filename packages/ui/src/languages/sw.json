@@ -355,6 +355,7 @@
     "system": "Mfumo"
   },
   "common": {
+    "rowActions": "Vitendo vya safu",
     "close": "Funga",
     "more": "{count} zaidi",
     "noResults": "Hakuna matokeo",
@@ -5418,5 +5419,9 @@
     "confirm": "Thibitisha usajili",
     "confirming": "Inathibitisha…",
     "home": "Rudi Datarango"
+  },
+  "featureOff": {
+    "title": "Bado haipatikani",
+    "hint": "Kipengele hiki bado hakijawashwa kwa akaunti yako. Huenda kikakufikia hivi karibuni."
   }
 }

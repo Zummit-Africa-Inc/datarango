@@ -28,7 +28,7 @@ const buttonVariants = cva(
         link: "text-primary h-auto px-0 underline-offset-4 hover:underline",
         band: "bg-band text-on-band hover:bg-band-elevated",
         ink: "bg-band text-on-band hover:bg-band-elevated",
-        "default-inverse": "text-primary bg-white hover:bg-white/90",
+        "default-inverse": "text-primary dark:text-primary-pressed bg-white hover:bg-white/90",
       },
       size: {
         default:

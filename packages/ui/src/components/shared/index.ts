@@ -33,6 +33,7 @@ export * from "./theme";
 export * from "./stat-card";
 export * from "./progress";
 export * from "./empty-state";
+export * from "./feature-off";
 export * from "./property-list";
 export * from "./bar-chart";
 export * from "./app-shell";

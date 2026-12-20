@@ -395,6 +395,7 @@
     "system": "System"
   },
   "common": {
+    "rowActions": "Zeilenaktionen",
     "close": "Schließen",
     "more": "{count} weitere",
     "noResults": "Keine Ergebnisse",
@@ -5926,5 +5927,9 @@
     "confirm": "Abonnement bestätigen",
     "confirming": "Wird bestätigt…",
     "home": "Zurück zu Datarango"
+  },
+  "featureOff": {
+    "title": "Noch nicht verfügbar",
+    "hint": "Diese Funktion ist für Ihr Konto noch nicht aktiviert. Sie kommt vielleicht bald."
   }
 }

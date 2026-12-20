@@ -282,7 +282,7 @@ const CourseStep = ({
           {courses.map((course) => {
             const active = selected?.id === course.id;
             return (
-              <li key={course.id}>
+              <li key={course.id} role="presentation">
                 <button
                   type="button"
                   role="radio"

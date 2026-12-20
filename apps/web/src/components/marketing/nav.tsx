@@ -102,16 +102,22 @@ const LanguageSwitcher = ({ compact = false }: { compact?: boolean }) => {
   return (
     <Popover onOpenChange={setOpen} open={open}>
       <PopoverTrigger
-        aria-label={t("language")}
+        aria-label={compact ? t("language") : undefined}
         className={cn(
-          "hover:bg-muted flex items-center justify-center gap-1.5 rounded-full text-sm font-medium transition-colors outline-none",
+          "hover:bg-muted focus-visible:ring-ring flex items-center justify-center gap-1.5 rounded-full text-sm font-medium transition-colors outline-none focus-visible:ring-2",
           compact ? "size-10" : "h-9 px-3",
         )}
         title={LOCALE_LABEL[locale]}
         type="button"
       >
-        <Languages className="size-4" />
-        {!compact && <span>{locale.toUpperCase()}</span>}
+        <Languages aria-hidden="true" className="size-4" />
+        {/* The visible code stays part of the name (WCAG 2.5.3). */}
+        {!compact && (
+          <span>
+            <span className="sr-only">{t("language")}: </span>
+            {locale.toUpperCase()}
+          </span>
+        )}
       </PopoverTrigger>
       <PopoverContent align="end" className="w-44 rounded-xl p-1.5" sideOffset={8}>
         <p className="text-foreground-muted px-2.5 py-1.5 text-xs font-medium">{t("language")}</p>
@@ -171,7 +177,7 @@ export const MarketingNav = () => {
           <Popover onOpenChange={setExploreOpen} open={exploreOpen}>
             <PopoverTrigger
               className={cn(
-                "hover:bg-muted flex items-center gap-x-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors outline-none",
+                "hover:bg-muted focus-visible:ring-ring flex items-center gap-x-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2",
                 exploreOpen || exploreActive ? "text-foreground" : "text-foreground-muted",
                 exploreOpen && "bg-muted",
               )}
@@ -222,9 +228,7 @@ export const MarketingNav = () => {
                   </div>
                   <div className="p-3.5">
                     <p className="text-sm font-semibold">{t("newToData")}</p>
-                    <p className="mt-0.5 text-xs leading-relaxed opacity-85">
-                      {t("newToDataBody")}
-                    </p>
+                    <p className="mt-0.5 text-xs leading-relaxed">{t("newToDataBody")}</p>
                     <p className="mt-2 flex items-center gap-1 text-xs font-semibold">
                       {t("startFree")}
                       <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180" />

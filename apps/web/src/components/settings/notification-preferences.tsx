@@ -1,5 +1,6 @@
 "use client";
 
+import { FLAGS, useFlag } from "@datarango/api";
 import { useTranslations } from "next-intl";
 import { WebPushToggle } from "@datarango/realtime";
 import { Skeleton, Switch } from "@datarango/ui";
@@ -30,6 +31,7 @@ export const NotificationPreferences = () => {
   const t = useTranslations("settings");
   const { data, isLoading } = useNotificationPreferences();
   const save = useSetNotificationPreferences();
+  const webPushOn = useFlag(FLAGS.webPush);
 
   if (isLoading) return <Skeleton skeleton="list" rows={2} />;
 
@@ -42,9 +44,11 @@ export const NotificationPreferences = () => {
 
   return (
     <div className="border-border bg-card rounded-xs border">
-      <div className="border-border border-b px-4 py-3">
-        <WebPushToggle />
-      </div>
+      {webPushOn && (
+        <div className="border-border border-b px-4 py-3">
+          <WebPushToggle />
+        </div>
+      )}
       <div className="border-border border-b px-4 py-3">
         <p className="text-foreground font-medium">{t("prefs.title")}</p>
         <p className="text-muted-foreground mt-0.5 text-sm">{t("prefs.body")}</p>

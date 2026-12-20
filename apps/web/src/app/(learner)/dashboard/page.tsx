@@ -5,7 +5,6 @@ import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
   BookOpenCheck,
   Activity,
   CalendarClock,
@@ -25,6 +24,7 @@ import {
   type DailyActivity,
 } from "@/hooks/economy";
 import { useMyAttempts, type QuizAttempt } from "@/hooks/assessment";
+import { BadgeArt } from "@/components/achievements/badge-art";
 import { CourseCard } from "@/components/learning/course-card";
 import { useDiscoverCompetitions } from "@/hooks/arena";
 import {
@@ -483,13 +483,11 @@ const RecentBadges = () => {
       ) : (
         <ul className="grid grid-cols-2 gap-2">
           {earned.map((badge) => (
-            <li
-              key={badge.id}
-              title={badge.description}
-              className="bg-amber-soft text-amber-soft-foreground flex flex-col items-center gap-1 rounded-md px-2 py-3 text-center"
-            >
-              <Award aria-hidden="true" className="size-6" />
-              <span className="line-clamp-2 text-xs font-semibold">{badge.name}</span>
+            <li key={badge.id} title={badge.description} className="flex items-center gap-2">
+              <BadgeArt badge={badge} earned size="sm" className="w-11 shrink-0" />
+              <span className="text-foreground line-clamp-2 text-xs font-semibold">
+                {badge.name}
+              </span>
             </li>
           ))}
         </ul>

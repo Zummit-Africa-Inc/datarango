@@ -59,7 +59,12 @@ export const BarChart = ({
       </figcaption>
       <div aria-hidden="true" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
-          <RechartsBarChart data={data} margin={{ top: 8, right: 0, bottom: 0, left: 0 }}>
+          <RechartsBarChart
+            // Hidden from assistive tech (the caption reads the data), so keep it out of the tab order too.
+            accessibilityLayer={false}
+            data={data}
+            margin={{ top: 8, right: 0, bottom: 0, left: 0 }}
+          >
             <XAxis
               dataKey="label"
               axisLine={false}

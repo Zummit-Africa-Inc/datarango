@@ -142,13 +142,16 @@ export const UserCard = ({ collapsed, ...props }: UserMenuProps & { collapsed?: 
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={t("accountMenu", { name: props.user.name })}
+          // Expanded, the visible name and role are the button's name (WCAG 2.5.3).
+          aria-label={collapsed ? t("accountMenu", { name: props.user.name }) : undefined}
           className={cn(
             "hover:bg-muted focus-visible:ring-ring data-[state=open]:bg-muted flex w-full items-center gap-3 rounded-sm text-left outline-none focus-visible:ring-2",
             collapsed ? "justify-center p-1.5" : "p-2",
           )}
         >
-          <UserAvatar name={props.user.name} src={props.user.avatarUrl} />
+          <span aria-hidden="true" className="contents">
+            <UserAvatar name={props.user.name} src={props.user.avatarUrl} />
+          </span>
           {!collapsed && (
             <>
               <span className="min-w-0 flex-1">
@@ -183,7 +186,10 @@ export const UserAvatarMenu = (props: UserMenuProps) => {
           aria-label={t("accountMenu", { name: props.user.name })}
           className="focus-visible:ring-ring rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         >
-          <UserAvatar name={props.user.name} src={props.user.avatarUrl} />
+          {/* The initials are decoration; the label names the button. */}
+          <span aria-hidden="true" className="contents">
+            <UserAvatar name={props.user.name} src={props.user.avatarUrl} />
+          </span>
         </button>
       </DropdownMenuTrigger>
       <UserMenuContent {...props} side="bottom" />
