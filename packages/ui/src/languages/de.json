@@ -953,7 +953,9 @@
       "allCaughtUp": "Alles auf dem neuesten Stand",
       "preferencesSaved": "Einstellungen gespeichert",
       "newsletterPending": "Sieh in deinem Posteingang nach, um dein Abonnement zu bestätigen",
-      "newsletterOff": "Du hast den Newsletter abbestellt"
+      "newsletterOff": "Du hast den Newsletter abbestellt",
+      "deletionScheduled": "Kontolöschung geplant. Wir haben dir das Datum per E-Mail geschickt.",
+      "deletionCancelled": "Kontolöschung abgebrochen"
     },
     "mfa": {
       "startFailed": "Die Einrichtung der Zwei-Faktor-Authentifizierung konnte nicht gestartet werden.",
@@ -1084,6 +1086,33 @@
       "org": "Kurse einer Organisation nutzen stattdessen deren KI-Einstellungen.",
       "privacy": "Ihre Fragen und der Kurstext werden an einen KI-Anbieter gesendet, um jede Antwort zu schreiben. Sie werden nicht zum Trainieren von Modellen verwendet.",
       "used": "{used} von {limit} kostenlosen Tokens heute genutzt"
+    },
+    "deletion": {
+      "title": "Konto löschen",
+      "body": "Lösche dein Datarango-Konto endgültig. {days, plural, =0 {Die Löschung erfolgt sofort.} one {Du hast # Tag Zeit, es dir anders zu überlegen.} other {Du hast # Tage Zeit, es dir anders zu überlegen.}}",
+      "deletedTitle": "Wird gelöscht",
+      "deletedBody": "Dein Profil, Anmeldedaten und Sitzungen, Einschreibungen, Fortschritt, Quizversuche, Zertifikate, Benachrichtigungen und Einstellungen, Newsletter-Abo, Assistenten-Chats, Notebooks und ihre Dateien, hochgeladene Bilder, unveröffentlichte Datensätze und Kurse ohne Einschreibungen. Deine Forenbeiträge werden geleert und als gelöscht markiert.",
+      "keptTitle": "Bleibt erhalten, ohne deinen Namen",
+      "keptBody": "Wallet-Buchungen, Rechnungen und Zahlungen (ohne deine persönlichen Daten, da wir sie gesetzlich aufbewahren müssen), Wettbewerbsbeiträge und Ranglisten, Prüfungsaufsichtsentscheidungen, veröffentlichte Kurse und Datensätze, die andere nutzen, sowie Nutzungsdaten. Sie erscheinen als „Gelöschter Benutzer“.",
+      "graceTitle": "Karenzzeit",
+      "graceBody": "Die Löschung erfolgt {days, plural, =0 {sofort} one {# Tag nach deiner Bestätigung} other {# Tage nach deiner Bestätigung}}. Bis dahin kannst du dich anmelden und sie hier abbrechen.",
+      "blocked": "Dir gehören diese Organisationen. Übertrage die Inhaberschaft, bevor du dein Konto löschst:",
+      "submit": "Mein Konto löschen",
+      "confirmTitle": "Konto löschen?",
+      "confirmBody": "Bestätige, dass du es bist. Dein Konto wird {days, plural, =0 {sofort} one {in # Tag} other {in # Tagen}} gelöscht, und das lässt sich nicht rückgängig machen.",
+      "password": "Passwort",
+      "sendCode": "Code per E-Mail senden",
+      "resendCode": "Neuen Code senden",
+      "codeSent": "Wir haben einen Code an {email} gesendet.",
+      "code": "Code aus der E-Mail",
+      "confirm": "Konto löschen",
+      "submitting": "Wird geplant…",
+      "scheduled": "Dein Konto wird am {date} gelöscht.",
+      "scheduledByStaff": "Der Datarango-Support hat die Löschung deines Kontos für den {date} geplant.",
+      "cancel": "Löschung abbrechen",
+      "cancelling": "Wird abgebrochen…",
+      "typePhrase": "LÖSCHEN",
+      "typeLabel": "Geben Sie <strong>{phrase}</strong> ein, um zu bestätigen"
     }
   },
   "notifications": {

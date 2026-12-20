@@ -880,7 +880,9 @@
       "allCaughtUp": "Tudo em dia",
       "preferencesSaved": "Preferências guardadas",
       "newsletterPending": "Verifique sua caixa de entrada para confirmar sua inscrição",
-      "newsletterOff": "Você cancelou a inscrição na newsletter"
+      "newsletterOff": "Você cancelou a inscrição na newsletter",
+      "deletionScheduled": "Exclusão da conta agendada. Enviamos a data por e-mail.",
+      "deletionCancelled": "Exclusão da conta cancelada"
     },
     "mfa": {
       "startFailed": "Não foi possível iniciar a configuração de dois fatores.",
@@ -1010,6 +1012,33 @@
       "org": "Cursos de uma organização usam as configurações de IA dessa organização.",
       "privacy": "Suas perguntas e o texto do curso são enviados a um provedor de IA para escrever cada resposta. Eles não são usados para treinar modelos.",
       "used": "{used} de {limit} tokens grátis usados hoje"
+    },
+    "deletion": {
+      "title": "Excluir conta",
+      "body": "Apague permanentemente sua conta Datarango. {days, plural, =0 {A exclusão é imediata.} one {Você tem # dia para mudar de ideia.} other {Você tem # dias para mudar de ideia.}}",
+      "deletedTitle": "Excluído",
+      "deletedBody": "Seu perfil, dados de acesso e sessões, matrículas, progresso, tentativas de quiz, certificados, notificações e preferências, assinatura da newsletter, conversas com o assistente, notebooks e seus arquivos, imagens enviadas, conjuntos de dados não publicados e cursos sem matrículas. Suas postagens no fórum são esvaziadas e marcadas como excluídas.",
+      "keptTitle": "Mantido, sem o seu nome",
+      "keptBody": "Lançamentos da carteira, faturas e pagamentos (sem seus dados pessoais, pois a lei exige que os guardemos), participações e classificações em competições, decisões de supervisão, cursos e conjuntos de dados publicados usados por outras pessoas, e registros de uso. Eles aparecem como \"Usuário excluído\".",
+      "graceTitle": "Período de carência",
+      "graceBody": "A exclusão acontece {days, plural, =0 {na hora} one {# dia após a confirmação} other {# dias após a confirmação}}. Até lá, você pode entrar e cancelar aqui.",
+      "blocked": "Você é proprietário destas organizações. Transfira a propriedade antes de excluir sua conta:",
+      "submit": "Excluir minha conta",
+      "confirmTitle": "Excluir sua conta?",
+      "confirmBody": "Confirme que é você. Sua conta será apagada {days, plural, =0 {na hora} one {em # dia} other {em # dias}}, e isso não pode ser desfeito.",
+      "password": "Senha",
+      "sendCode": "Enviar um código por e-mail",
+      "resendCode": "Enviar outro código",
+      "codeSent": "Enviamos um código para {email}.",
+      "code": "Código do e-mail",
+      "confirm": "Excluir conta",
+      "submitting": "Agendando…",
+      "scheduled": "Sua conta será excluída em {date}.",
+      "scheduledByStaff": "O suporte da Datarango agendou a exclusão da sua conta para {date}.",
+      "cancel": "Cancelar exclusão",
+      "cancelling": "Cancelando…",
+      "typePhrase": "EXCLUIR",
+      "typeLabel": "Digite <strong>{phrase}</strong> para confirmar"
     }
   },
   "notifications": {

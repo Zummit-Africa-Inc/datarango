@@ -880,7 +880,9 @@
       "allCaughtUp": "Umesoma zote",
       "preferencesSaved": "Mapendeleo yamehifadhiwa",
       "newsletterPending": "Angalia kikasha chako ili kuthibitisha usajili wako",
-      "newsletterOff": "Umejiondoa kwenye jarida"
+      "newsletterOff": "Umejiondoa kwenye jarida",
+      "deletionScheduled": "Ufutaji wa akaunti umepangwa. Tumekutumia tarehe kwa barua pepe.",
+      "deletionCancelled": "Ufutaji wa akaunti umesitishwa"
     },
     "mfa": {
       "startFailed": "Haikuweza kuanzisha uthibitishaji wa hatua mbili.",
@@ -1010,6 +1012,33 @@
       "org": "Kozi za shirika hutumia mipangilio ya AI ya shirika hilo.",
       "privacy": "Maswali yako na maandishi ya kozi hutumwa kwa mtoa huduma wa AI ili kuandika kila jibu. Hayatumiwi kufunza modeli.",
       "used": "Tokeni {used} kati ya {limit} za bure zimetumika leo"
+    },
+    "deletion": {
+      "title": "Futa akaunti",
+      "body": "Futa kabisa akaunti yako ya Datarango. {days, plural, =0 {Hufanyika mara moja.} one {Una siku # ya kubadili nia.} other {Una siku # za kubadili nia.}}",
+      "deletedTitle": "Kinachofutwa",
+      "deletedBody": "Wasifu wako, taarifa za kuingia na vipindi, usajili wa kozi, maendeleo, majaribio ya maswali, vyeti, arifa na mapendeleo, usajili wa jarida, mazungumzo na msaidizi, notebook na faili zake, picha ulizopakia, seti za data ambazo hazijachapishwa, na kozi ambazo hakuna aliyejiandikisha. Machapisho yako ya jukwaa yanaondolewa maudhui na kuwekwa alama ya kufutwa.",
+      "keptTitle": "Kinachobaki, bila jina lako",
+      "keptBody": "Maingizo ya pochi, ankara na malipo (bila taarifa zako binafsi, kwa kuwa sheria inatutaka tuyahifadhi), ushiriki na viwango vya mashindano, maamuzi ya usimamizi wa mitihani, kozi na seti za data zilizochapishwa zinazotumiwa na wengine, na kumbukumbu za matumizi. Vinaonekana kama \"Mtumiaji aliyefutwa\".",
+      "graceTitle": "Muda wa neema",
+      "graceBody": "Ufutaji hufanyika {days, plural, =0 {mara moja} one {siku # baada ya kuthibitisha} other {siku # baada ya kuthibitisha}}. Hadi hapo unaweza kuingia na kuusitisha hapa.",
+      "blocked": "Wewe ni mmiliki wa mashirika haya. Hamishia umiliki kwa mtu mwingine kabla ya kufuta akaunti yako:",
+      "submit": "Futa akaunti yangu",
+      "confirmTitle": "Futa akaunti yako?",
+      "confirmBody": "Thibitisha kuwa ni wewe. Akaunti yako itafutwa {days, plural, =0 {mara moja} one {baada ya siku #} other {baada ya siku #}}, na hili haliwezi kutenduliwa.",
+      "password": "Nenosiri",
+      "sendCode": "Nitumie msimbo",
+      "resendCode": "Tuma msimbo mwingine",
+      "codeSent": "Tumetuma msimbo kwa {email}.",
+      "code": "Msimbo kutoka barua pepe",
+      "confirm": "Futa akaunti",
+      "submitting": "Inapanga…",
+      "scheduled": "Akaunti yako itafutwa tarehe {date}.",
+      "scheduledByStaff": "Huduma kwa wateja wa Datarango imepanga akaunti yako ifutwe tarehe {date}.",
+      "cancel": "Sitisha ufutaji",
+      "cancelling": "Inasitisha…",
+      "typePhrase": "FUTA",
+      "typeLabel": "Andika <strong>{phrase}</strong> ili kuthibitisha"
     }
   },
   "notifications": {

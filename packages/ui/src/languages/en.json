@@ -953,7 +953,9 @@
       "allCaughtUp": "All caught up",
       "preferencesSaved": "Preferences saved",
       "newsletterPending": "Check your inbox to confirm your subscription",
-      "newsletterOff": "You're unsubscribed from the newsletter"
+      "newsletterOff": "You're unsubscribed from the newsletter",
+      "deletionScheduled": "Account deletion scheduled. We've emailed you the date.",
+      "deletionCancelled": "Account deletion cancelled"
     },
     "mfa": {
       "startFailed": "Couldn't start two-factor setup.",
@@ -1084,6 +1086,33 @@
       "org": "Courses from an organization use that organization's AI settings instead.",
       "privacy": "Your questions and the course text are sent to an AI provider to write each answer. They are not used to train models.",
       "used": "{used} of {limit} free tokens used today"
+    },
+    "deletion": {
+      "title": "Delete account",
+      "body": "Permanently erase your Datarango account. {days, plural, =0 {It happens right away.} one {You have # day to change your mind.} other {You have # days to change your mind.}}",
+      "deletedTitle": "Deleted",
+      "deletedBody": "Your profile, sign-in details and sessions, enrollments, progress, quiz attempts, certificates, notifications and preferences, newsletter subscription, assistant chats, notebooks and their files, uploaded images, unpublished datasets, and courses no one has enrolled in. Your forum posts are emptied and marked deleted.",
+      "keptTitle": "Kept, without your name",
+      "keptBody": "Wallet ledger entries, invoices and payments (stripped of your personal details, as the law requires us to keep them), competition entries and rankings, proctoring decisions, published courses and datasets other people use, and usage records. They appear as \"Deleted user\".",
+      "graceTitle": "Grace period",
+      "graceBody": "Deletion happens {days, plural, =0 {right away} one {# day after you confirm} other {# days after you confirm}}. Until then you can sign in and cancel it here.",
+      "blocked": "You own these organizations. Transfer ownership to someone else before you delete your account:",
+      "submit": "Delete my account",
+      "confirmTitle": "Delete your account?",
+      "confirmBody": "Confirm it's you. Your account is erased {days, plural, =0 {right away} one {in # day} other {in # days}}, and that cannot be undone.",
+      "password": "Password",
+      "sendCode": "Email me a code",
+      "resendCode": "Send another code",
+      "codeSent": "We sent a code to {email}.",
+      "code": "Code from the email",
+      "confirm": "Delete account",
+      "submitting": "Scheduling…",
+      "scheduled": "Your account will be deleted on {date}.",
+      "scheduledByStaff": "Datarango support scheduled your account for deletion on {date}.",
+      "cancel": "Cancel deletion",
+      "cancelling": "Cancelling…",
+      "typePhrase": "DELETE",
+      "typeLabel": "Type <strong>{phrase}</strong> to confirm"
     }
   },
   "notifications": {

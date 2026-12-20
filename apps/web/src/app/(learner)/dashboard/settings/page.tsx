@@ -1,5 +1,6 @@
 "use client";
 
+import { FLAGS, useFlag } from "@datarango/api";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
@@ -9,6 +10,7 @@ import { NotificationPreferences } from "@/components/settings/notification-pref
 import { NotificationInbox } from "@/components/settings/notification-inbox";
 import { PasswordSection } from "@/components/settings/password-section";
 import { SessionsSection } from "@/components/settings/sessions-section";
+import { DeleteAccountSection } from "@/components/settings/delete-account-section";
 import { EmailStatus } from "@/components/settings/email-status";
 import { ProfileForm } from "@/components/settings/profile-form";
 import { MfaSection } from "@/components/settings/mfa-section";
@@ -26,6 +28,7 @@ const TABS = [
 ] as const;
 
 export default function SettingsPage() {
+  const selfDeletion = useFlag(FLAGS.accountSelfDeletion);
   const t = useTranslations("settings");
   const [activeTab, setActiveTab] = useState<string>("profile");
   const tabs = TABS.map((value) => ({ value, label: t(`tabs.${value}`) }));
@@ -56,6 +59,7 @@ export default function SettingsPage() {
             <div className="space-y-6">
               <EmailStatus />
               <SessionsSection />
+              {selfDeletion && <DeleteAccountSection />}
             </div>
           </TabPanel>
           <TabPanel selected={activeTab} value="appearance">
