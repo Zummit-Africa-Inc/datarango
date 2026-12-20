@@ -392,7 +392,8 @@
     "importDone": "{done} de {total} linhas importadas.",
     "importPartial": "{done} de {total} linhas importadas. Estas falharam:",
     "importRow": "Linha {row}: {reason}",
-    "importFailed": "A importação falhou."
+    "importFailed": "A importação falhou.",
+    "rowActions": "Ações da linha"
   },
   "input": {
     "hidePassword": "Ocultar palavra-passe",
@@ -5487,5 +5488,9 @@
       "submittedAt": "Enviado em",
       "publicListing": "Só listagem"
     }
+  },
+  "featureOff": {
+    "title": "Ainda não disponível",
+    "hint": "Este recurso ainda não foi ativado para a sua conta. Pode chegar em breve."
   }
 }

@@ -392,7 +392,8 @@
     "importDone": "{done} de {total} filas importadas.",
     "importPartial": "{done} de {total} filas importadas. Estas fallaron:",
     "importRow": "Fila {row}: {reason}",
-    "importFailed": "La importación falló."
+    "importFailed": "La importación falló.",
+    "rowActions": "Acciones de la fila"
   },
   "input": {
     "hidePassword": "Ocultar contraseña",
@@ -5487,5 +5488,9 @@
       "submittedAt": "Enviado el",
       "publicListing": "Solo listado"
     }
+  },
+  "featureOff": {
+    "title": "Aún no disponible",
+    "hint": "Esta función todavía no está activada para tu cuenta. Puede que llegue pronto."
   }
 }

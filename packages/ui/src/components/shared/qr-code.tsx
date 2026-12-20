@@ -25,6 +25,13 @@ export const QrCode = ({
     aria-label={label}
     className={cn("inline-block rounded-xs border bg-white p-3", className)}
   >
-    <QRCodeSVG value={value} size={size} level="M" bgColor="#ffffff" fgColor="#000000" />
+    <QRCodeSVG
+      aria-hidden="true"
+      value={value}
+      size={size}
+      level="M"
+      bgColor="#ffffff"
+      fgColor="#000000"
+    />
   </div>
 );

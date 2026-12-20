@@ -3,9 +3,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo } from "react";
 
-import { useApi } from "@datarango/api";
+import { FLAGS, useApi, useFlagState } from "@datarango/api";
 import { useActiveOrg } from "@datarango/auth";
-import { Copilot, PageLayout, type CopilotAnswer } from "@datarango/ui";
+import { Copilot, FeatureOff, Loader, PageLayout, type CopilotAnswer } from "@datarango/ui";
 
 import { useCourseTitles } from "@/hooks/course-titles";
 import { useOrgMembers } from "@/hooks/orgs";
@@ -15,7 +15,15 @@ import { useOrgMembers } from "@/hooks/orgs";
  * only picks one of the org's reports and summarizes it; the table is the
  * report itself, run with the asker's own permissions.
  */
+/** Ask AI for the organization, behind the ai.copilots flag. */
 export default function InsightsPage() {
+  const { on, loading } = useFlagState(FLAGS.aiCopilots);
+  if (loading) return <Loader />;
+  if (!on) return <FeatureOff />;
+  return <Insights />;
+}
+
+function Insights() {
   const t = useTranslations("console.insights");
   const locale = useLocale();
   const { activeOrgId } = useActiveOrg();

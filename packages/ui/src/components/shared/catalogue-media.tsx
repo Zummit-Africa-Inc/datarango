@@ -77,7 +77,8 @@ export const CatalogueThumbnail = ({
 
   return (
     <div
-      role="img"
+      // An image can't hold controls; with children (badges, an upload button) it's a group.
+      role={children ? "group" : "img"}
       aria-label={title}
       className={cn(
         "relative isolate aspect-4/3 w-full overflow-hidden",
@@ -142,7 +143,7 @@ export const CatalogueCover = ({
   return (
     <div className={cn("relative", iconTile && "mb-8", className)}>
       <div
-        role="img"
+        role={children ? "group" : "img"}
         aria-label={title}
         className={cn(
           "relative isolate aspect-3/1 max-h-72 w-full overflow-hidden rounded-lg",

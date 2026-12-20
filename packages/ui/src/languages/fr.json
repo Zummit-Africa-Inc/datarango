@@ -392,7 +392,8 @@
     "importDone": "{done} lignes sur {total} importées.",
     "importPartial": "{done} lignes sur {total} importées. Celles-ci ont échoué :",
     "importRow": "Ligne {row} : {reason}",
-    "importFailed": "L'import a échoué."
+    "importFailed": "L'import a échoué.",
+    "rowActions": "Actions de la ligne"
   },
   "input": {
     "hidePassword": "Masquer le mot de passe",
@@ -5487,5 +5488,9 @@
       "submittedAt": "Soumis le",
       "publicListing": "Référencement seul"
     }
+  },
+  "featureOff": {
+    "title": "Pas encore disponible",
+    "hint": "Cette fonctionnalité n'a pas encore été activée pour votre compte. Elle pourrait bientôt l'être."
   }
 }

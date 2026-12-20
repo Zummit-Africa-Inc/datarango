@@ -432,7 +432,8 @@
     "importDone": "{done} of {total} rows imported.",
     "importPartial": "{done} of {total} rows imported. These failed:",
     "importRow": "Row {row}: {reason}",
-    "importFailed": "The import failed."
+    "importFailed": "The import failed.",
+    "rowActions": "Row actions"
   },
   "input": {
     "hidePassword": "Hide password",
@@ -5995,5 +5996,9 @@
       "submittedAt": "Submitted",
       "publicListing": "Listing only"
     }
+  },
+  "featureOff": {
+    "title": "Not available yet",
+    "hint": "This feature hasn't been turned on for your account. It may come to you soon."
   }
 }

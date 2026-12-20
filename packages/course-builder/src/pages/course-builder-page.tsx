@@ -280,7 +280,7 @@ const OverviewStep = ({
       </div>
 
       <aside className="space-y-4">
-        <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+        <p className="text-foreground-muted text-xs font-medium tracking-[0.06em] uppercase">
           {t("cover")}
         </p>
         <CatalogueCover id={course.id} title={course.title} imageUrl={course.imageUrl} iconTile>
@@ -297,7 +297,7 @@ const OverviewStep = ({
         {!course.imageUrl && (
           <p className="text-foreground-muted pt-8 text-xs">{t("generatedCover")}</p>
         )}
-        <p className="text-foreground-subtle pt-2 text-xs font-medium tracking-[0.06em] uppercase">
+        <p className="text-foreground-muted pt-2 text-xs font-medium tracking-[0.06em] uppercase">
           {t("cardPreview")}
         </p>
         <PreviewCard tree={tree} />
@@ -487,7 +487,7 @@ const PricingStep = ({ tree }: { tree: CourseTree }) => {
         <CoursePricing course={tree.course} />
       </section>
       <aside className="space-y-2">
-        <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+        <p className="text-foreground-muted text-xs font-medium tracking-[0.06em] uppercase">
           {t("overview.cardPreview")}
         </p>
         <PreviewCard tree={tree} />
@@ -534,13 +534,13 @@ const MediaStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean }) => {
       <CourseCover courseId={tree.course.id} imageUrl={tree.course.imageUrl} frozen={frozen} />
       <div className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
         <div className="space-y-2">
-          <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+          <p className="text-foreground-muted text-xs font-medium tracking-[0.06em] uppercase">
             {t("card")}
           </p>
           <PreviewCard tree={tree} />
         </div>
         <div className="space-y-2">
-          <p className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+          <p className="text-foreground-muted text-xs font-medium tracking-[0.06em] uppercase">
             {t("header")}
           </p>
           <CatalogueCover

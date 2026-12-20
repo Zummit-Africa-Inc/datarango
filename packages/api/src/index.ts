@@ -19,5 +19,6 @@ export {
 export { useApi, useApiMutation, useApiPaginated, useApiQuery } from "./use-api";
 export type { CursorPage, QueryParams } from "./types";
 export { uuidv7 } from "./uuid";
-export { useFeatureFlags, useFlag } from "./flags";
+export { FLAGS, useFeatureFlags, useFlag, useFlagCheck, useFlagState } from "./flags";
+export type { FlagKey } from "./flags";
 export { useListExport } from "./use-list-export";

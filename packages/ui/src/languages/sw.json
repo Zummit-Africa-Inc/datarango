@@ -392,7 +392,8 @@
     "importDone": "Safu mlalo {done} kati ya {total} zimeingizwa.",
     "importPartial": "Safu mlalo {done} kati ya {total} zimeingizwa. Hizi zimeshindwa:",
     "importRow": "Safu mlalo {row}: {reason}",
-    "importFailed": "Uingizaji umeshindwa."
+    "importFailed": "Uingizaji umeshindwa.",
+    "rowActions": "Vitendo vya safu"
   },
   "input": {
     "hidePassword": "Ficha nenosiri",
@@ -5487,5 +5488,9 @@
       "submittedAt": "Iliwasilishwa",
       "publicListing": "Orodha tu"
     }
+  },
+  "featureOff": {
+    "title": "Bado haipatikani",
+    "hint": "Kipengele hiki bado hakijawashwa kwa akaunti yako. Huenda kikakufikia hivi karibuni."
   }
 }

@@ -101,7 +101,7 @@ export default function AboutPage() {
               <h3 className="font-display text-xl font-semibold">
                 {t(`values.${value.key}.title`)}
               </h3>
-              <p className="mt-3 leading-relaxed opacity-85">{t(`values.${value.key}.body`)}</p>
+              <p className="mt-3 leading-relaxed">{t(`values.${value.key}.body`)}</p>
             </StaggerItem>
           ))}
         </Stagger>

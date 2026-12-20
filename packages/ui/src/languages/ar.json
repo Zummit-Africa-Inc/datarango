@@ -392,7 +392,8 @@
     "importDone": "تم استيراد {done} من {total} صفوف.",
     "importPartial": "تم استيراد {done} من {total} صفوف. فشلت هذه الصفوف:",
     "importRow": "الصف {row}: {reason}",
-    "importFailed": "فشل الاستيراد."
+    "importFailed": "فشل الاستيراد.",
+    "rowActions": "إجراءات الصف"
   },
   "input": {
     "hidePassword": "إخفاء كلمة المرور",
@@ -5487,5 +5488,9 @@
       "submittedAt": "تاريخ الإرسال",
       "publicListing": "إدراج فقط"
     }
+  },
+  "featureOff": {
+    "title": "غير متاح بعد",
+    "hint": "لم يتم تفعيل هذه الميزة لحسابك بعد. قد تصلك قريبًا."
   }
 }

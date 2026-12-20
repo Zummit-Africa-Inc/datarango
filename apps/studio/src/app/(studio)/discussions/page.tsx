@@ -1,10 +1,14 @@
 "use client";
 
+import { FLAGS, useFlagState } from "@datarango/api";
 import { ForumDashboard } from "@datarango/forum";
-import { PageLayout } from "@datarango/ui";
+import { FeatureOff, Loader, PageLayout } from "@datarango/ui";
 
 /** Every discussion on the creator's courses, with their moderator tools. */
 export default function DiscussionsPage() {
+  const { on, loading } = useFlagState(FLAGS.courseDiscussions);
+  if (loading) return <Loader />;
+  if (!on) return <FeatureOff />;
   return (
     <PageLayout
       title="Discussions"

@@ -432,7 +432,8 @@
     "importDone": "{done} von {total} Zeilen importiert.",
     "importPartial": "{done} von {total} Zeilen importiert. Diese sind fehlgeschlagen:",
     "importRow": "Zeile {row}: {reason}",
-    "importFailed": "Der Import ist fehlgeschlagen."
+    "importFailed": "Der Import ist fehlgeschlagen.",
+    "rowActions": "Zeilenaktionen"
   },
   "input": {
     "hidePassword": "Passwort ausblenden",
@@ -5995,5 +5996,9 @@
       "submittedAt": "Eingereicht am",
       "publicListing": "Nur Listung"
     }
+  },
+  "featureOff": {
+    "title": "Noch nicht verfügbar",
+    "hint": "Diese Funktion ist für Ihr Konto noch nicht aktiviert. Sie kommt vielleicht bald."
   }
 }

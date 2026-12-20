@@ -4,8 +4,9 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Plus } from "lucide-react";
 
+import { useFlagCheck } from "@datarango/api";
 import { createAuthClient, useAuthStatus, useUser } from "@datarango/auth";
-import { AppShell, CREATOR_NAV, Loader } from "@datarango/ui";
+import { AppShell, CREATOR_NAV, Loader, filterNav } from "@datarango/ui";
 
 import { CreateCourseDialog } from "@datarango/course-builder/components/create-course-dialog";
 
@@ -20,6 +21,7 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
   const pathname = usePathname();
   const status = useAuthStatus();
   const user = useUser();
+  const flagOn = useFlagCheck();
 
   // No session → hand off to the BFF sign-in, which completes via the shared
   // SSO cookie if the user is already signed into any Datarango app.
@@ -35,7 +37,7 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
 
   return (
     <AppShell
-      nav={CREATOR_NAV}
+      nav={filterNav(CREATOR_NAV, () => true, flagOn)}
       homeHref="/dashboard"
       product="Studio"
       primaryAction={{
