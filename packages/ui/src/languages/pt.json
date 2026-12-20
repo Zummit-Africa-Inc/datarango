@@ -91,7 +91,9 @@
     "rolesPermissions": "Funções e permissões",
     "profile": "Perfil",
     "signInSessions": "Login e sessões",
-    "proctoring": "Supervisão"
+    "proctoring": "Supervisão",
+    "arena": "Arena",
+    "economy": "Economia"
   },
   "invite": {
     "back": "Voltar",

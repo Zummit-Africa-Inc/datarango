@@ -91,7 +91,9 @@
     "rolesPermissions": "الأدوار والصلاحيات",
     "profile": "الملف الشخصي",
     "signInSessions": "تسجيل الدخول والجلسات",
-    "proctoring": "المراقبة"
+    "proctoring": "المراقبة",
+    "arena": "الساحة",
+    "economy": "الاقتصاد"
   },
   "invite": {
     "back": "رجوع",

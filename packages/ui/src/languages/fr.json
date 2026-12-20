@@ -91,7 +91,9 @@
     "rolesPermissions": "Rôles et autorisations",
     "profile": "Profil",
     "signInSessions": "Connexion et sessions",
-    "proctoring": "Surveillance"
+    "proctoring": "Surveillance",
+    "arena": "Arène",
+    "economy": "Économie"
   },
   "invite": {
     "back": "Retour",
