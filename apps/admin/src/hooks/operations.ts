@@ -96,6 +96,8 @@ export interface PlatformOrgPage {
   total: number;
   page: number;
   pageSize: number;
+  /** The configured grace period of a scheduled deletion (accounts `OrgDeletion:GraceDays`). */
+  deletionGraceDays?: number;
 }
 
 export interface PlatformOrgMember {
@@ -110,6 +112,8 @@ export interface PlatformOrgMember {
 export interface PlatformOrgDetail {
   org: PlatformOrg;
   members: PlatformOrgMember[];
+  /** The configured grace period of a scheduled deletion (accounts `OrgDeletion:GraceDays`). */
+  deletionGraceDays?: number;
 }
 
 const ORGS = ["staff-orgs"];
