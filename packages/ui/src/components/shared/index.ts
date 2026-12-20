@@ -50,3 +50,4 @@ export * from "./competition-prize";
 export * from "./competition-grades";
 export * from "./token-wallet";
 export * from "./leaderboard-table";
+export * from "./copilot";

@@ -258,6 +258,14 @@ export const ORG_NAV: NavGroup[] = [
         keywords: ["progress"],
       },
       {
+        label: "Ask AI",
+        href: "/insights",
+        icon: Sparkles,
+        permission: "org.reports.view",
+        flag: "ai.copilots",
+        keywords: ["ai", "copilot", "questions", "analytics", "insights"],
+      },
+      {
         label: "Billing",
         href: "/billing",
         icon: CreditCard,
@@ -300,6 +308,12 @@ export const ADMIN_NAV: NavGroup[] = [
   {
     items: [
       { label: "Overview", href: "/overview", icon: LayoutDashboard },
+      {
+        label: "Ask AI",
+        href: "/ask",
+        icon: Sparkles,
+        keywords: ["ai", "copilot", "questions", "flags", "review queue"],
+      },
       {
         // Each kind of person has its own list: people who learn, people who
         // run an organization, people who publish courses, and our own staff.

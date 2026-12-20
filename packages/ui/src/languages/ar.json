@@ -93,7 +93,8 @@
     "signInSessions": "تسجيل الدخول والجلسات",
     "proctoring": "المراقبة",
     "arena": "الساحة",
-    "economy": "الاقتصاد"
+    "economy": "الاقتصاد",
+    "askAi": "اسأل الذكاء الاصطناعي"
   },
   "invite": {
     "back": "رجوع",
@@ -357,7 +358,6 @@
     "system": "النظام"
   },
   "common": {
-    "rowActions": "إجراءات الصف",
     "close": "إغلاق",
     "more": "{count} أخرى",
     "noResults": "لا توجد نتائج",
@@ -395,7 +395,8 @@
     "importDone": "تم استيراد {done} من {total} صفوف.",
     "importPartial": "تم استيراد {done} من {total} صفوف. فشلت هذه الصفوف:",
     "importRow": "الصف {row}: {reason}",
-    "importFailed": "فشل الاستيراد."
+    "importFailed": "فشل الاستيراد.",
+    "rowActions": "إجراءات الصف"
   },
   "input": {
     "hidePassword": "إخفاء كلمة المرور",
@@ -4235,6 +4236,17 @@
       "cardDoneTitle": "تم حفظ البطاقة",
       "cardDoneBody": "ستُخصم التجديدات من هذه البطاقة. يجري استرداد مبلغ التحقق.",
       "toBilling": "العودة إلى الفوترة"
+    },
+    "insights": {
+      "title": "اسأل الذكاء الاصطناعي",
+      "subtitle": "أسئلة عن التعلّم في مؤسستك، تُجاب من تقاريرك.",
+      "unknownMember": "عضو سابق",
+      "unknownCourse": "دورة",
+      "examples": {
+        "behind": "من المتأخرون؟",
+        "courses": "كيف تسير كل دورة؟",
+        "trend": "ما مدى نشاط الأعضاء خلال آخر 8 أسابيع؟"
+      }
     }
   },
   "floatingLoader": {
@@ -5421,6 +5433,64 @@
     "confirm": "تأكيد الاشتراك",
     "confirming": "جارٍ التأكيد…",
     "home": "العودة إلى Datarango"
+  },
+  "copilot": {
+    "placeholder": "اطرح سؤالًا عن بياناتك",
+    "ask": "اسأل",
+    "asking": "جارٍ العمل…",
+    "how": "يختار الذكاء الاصطناعي أحد تقاريرك الحالية ويلخّصه. الأرقام في الجدول مأخوذة مباشرة من ذلك التقرير وبصلاحياتك. يستهلك رموز ذكاء اصطناعي.",
+    "source": "من التقرير: {report}",
+    "noRows": "لا يحتوي التقرير على صفوف بعد.",
+    "canAnswer": "يمكنني الإجابة من هذه التقارير:",
+    "yes": "نعم",
+    "no": "لا",
+    "reports": {
+      "org_summary": "ملخص المؤسسة",
+      "completion_by_course": "الإكمال حسب الدورة",
+      "members_falling_behind": "أعضاء متأخرون",
+      "top_learners": "أكثر المتعلمين نشاطًا",
+      "weekly_activity": "النشاط الأسبوعي",
+      "busiest_days": "أكثر الأيام نشاطًا",
+      "course_progress": "التقدم في دورة واحدة",
+      "open_wallet_flags": "تنبيهات المحافظ المفتوحة",
+      "review_queue": "قائمة مراجعة الدورات"
+    },
+    "columns": {
+      "metric": "المقياس",
+      "value": "القيمة",
+      "assignments": "التكليفات",
+      "membersAssigned": "الأعضاء المكلّفون",
+      "courses": "الدورات",
+      "courseId": "الدورة",
+      "assigned": "مكلّفون",
+      "completed": "مكتمل",
+      "inProgress": "قيد التقدم",
+      "notStarted": "لم يبدأ",
+      "completionRate": "معدل الإكمال",
+      "averageProgress": "متوسط التقدم",
+      "userId": "العضو",
+      "percentComplete": "٪ مكتمل",
+      "lastActivityAt": "آخر نشاط",
+      "lessonsCompleted30d": "الدروس (30 يومًا)",
+      "coursesCompleted": "الدورات المكتملة",
+      "coursesAssigned": "الدورات المكلّف بها",
+      "weekStart": "أسبوع",
+      "activeLearners": "المتعلمون النشطون",
+      "lessonsCompleted": "الدروس المكتملة",
+      "completions": "الإكمالات",
+      "day": "اليوم",
+      "lessonsTotal": "إجمالي الدروس",
+      "modulesCompleted": "الوحدات المكتملة",
+      "modulesTotal": "إجمالي الوحدات",
+      "kind": "النوع",
+      "detail": "التفاصيل",
+      "createdAt": "تاريخ التنبيه",
+      "title": "العنوان",
+      "creatorId": "المنشئ",
+      "moduleCount": "الوحدات",
+      "submittedAt": "تاريخ الإرسال",
+      "publicListing": "إدراج فقط"
+    }
   },
   "featureOff": {
     "title": "غير متاح بعد",

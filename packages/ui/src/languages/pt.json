@@ -93,7 +93,8 @@
     "signInSessions": "Login e sessões",
     "proctoring": "Supervisão",
     "arena": "Arena",
-    "economy": "Economia"
+    "economy": "Economia",
+    "askAi": "Perguntar à IA"
   },
   "invite": {
     "back": "Voltar",
@@ -357,7 +358,6 @@
     "system": "Sistema"
   },
   "common": {
-    "rowActions": "Ações da linha",
     "close": "Fechar",
     "more": "mais {count}",
     "noResults": "Sem resultados",
@@ -395,7 +395,8 @@
     "importDone": "{done} de {total} linhas importadas.",
     "importPartial": "{done} de {total} linhas importadas. Estas falharam:",
     "importRow": "Linha {row}: {reason}",
-    "importFailed": "A importação falhou."
+    "importFailed": "A importação falhou.",
+    "rowActions": "Ações da linha"
   },
   "input": {
     "hidePassword": "Ocultar palavra-passe",
@@ -4235,6 +4236,17 @@
       "cardDoneTitle": "Cartão salvo",
       "cardDoneBody": "As renovações serão cobradas neste cartão. A cobrança de verificação está sendo reembolsada.",
       "toBilling": "Voltar para cobrança"
+    },
+    "insights": {
+      "title": "Perguntar à IA",
+      "subtitle": "Perguntas sobre o aprendizado da sua organização, respondidas com os seus relatórios.",
+      "unknownMember": "Ex-membro",
+      "unknownCourse": "Curso",
+      "examples": {
+        "behind": "Quem está ficando para trás?",
+        "courses": "Como está cada curso?",
+        "trend": "Como foi a atividade dos membros nas últimas 8 semanas?"
+      }
     }
   },
   "floatingLoader": {
@@ -5421,6 +5433,64 @@
     "confirm": "Confirmar inscrição",
     "confirming": "Confirmando…",
     "home": "Voltar para a Datarango"
+  },
+  "copilot": {
+    "placeholder": "Faça uma pergunta sobre seus dados",
+    "ask": "Perguntar",
+    "asking": "Processando…",
+    "how": "A IA escolhe um dos seus relatórios existentes e o resume. Os números da tabela vêm direto desse relatório, com as suas permissões. Usa tokens de IA.",
+    "source": "Do relatório: {report}",
+    "noRows": "O relatório ainda não tem linhas.",
+    "canAnswer": "Posso responder a partir destes relatórios:",
+    "yes": "Sim",
+    "no": "Não",
+    "reports": {
+      "org_summary": "Resumo da organização",
+      "completion_by_course": "Conclusão por curso",
+      "members_falling_behind": "Membros atrasados",
+      "top_learners": "Alunos mais ativos",
+      "weekly_activity": "Atividade semanal",
+      "busiest_days": "Dias mais ativos",
+      "course_progress": "Progresso em um curso",
+      "open_wallet_flags": "Alertas de carteira abertos",
+      "review_queue": "Fila de revisão de cursos"
+    },
+    "columns": {
+      "metric": "Métrica",
+      "value": "Valor",
+      "assignments": "Atribuições",
+      "membersAssigned": "Membros atribuídos",
+      "courses": "Cursos",
+      "courseId": "Curso",
+      "assigned": "Atribuídos",
+      "completed": "Concluídos",
+      "inProgress": "Em andamento",
+      "notStarted": "Não iniciados",
+      "completionRate": "Taxa de conclusão",
+      "averageProgress": "Progresso médio",
+      "userId": "Membro",
+      "percentComplete": "% concluído",
+      "lastActivityAt": "Última atividade",
+      "lessonsCompleted30d": "Aulas (30 dias)",
+      "coursesCompleted": "Cursos concluídos",
+      "coursesAssigned": "Cursos atribuídos",
+      "weekStart": "Semana de",
+      "activeLearners": "Alunos ativos",
+      "lessonsCompleted": "Aulas concluídas",
+      "completions": "Conclusões",
+      "day": "Dia",
+      "lessonsTotal": "Total de aulas",
+      "modulesCompleted": "Módulos concluídos",
+      "modulesTotal": "Total de módulos",
+      "kind": "Tipo",
+      "detail": "Detalhe",
+      "createdAt": "Sinalizado em",
+      "title": "Título",
+      "creatorId": "Criador",
+      "moduleCount": "Módulos",
+      "submittedAt": "Enviado em",
+      "publicListing": "Só listagem"
+    }
   },
   "featureOff": {
     "title": "Ainda não disponível",

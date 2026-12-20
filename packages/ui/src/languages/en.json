@@ -133,7 +133,8 @@
     "signInSessions": "Sign-in & Sessions",
     "proctoring": "Proctoring",
     "arena": "Arena",
-    "economy": "Economy"
+    "economy": "Economy",
+    "askAi": "Ask AI"
   },
   "invite": {
     "back": "Back",
@@ -397,7 +398,6 @@
     "system": "System"
   },
   "common": {
-    "rowActions": "Row actions",
     "close": "Close",
     "more": "{count} more",
     "noResults": "No results",
@@ -435,7 +435,8 @@
     "importDone": "{done} of {total} rows imported.",
     "importPartial": "{done} of {total} rows imported. These failed:",
     "importRow": "Row {row}: {reason}",
-    "importFailed": "The import failed."
+    "importFailed": "The import failed.",
+    "rowActions": "Row actions"
   },
   "input": {
     "hidePassword": "Hide password",
@@ -4586,6 +4587,17 @@
       "cardDoneTitle": "Card saved",
       "cardDoneBody": "Renewals will be charged to this card. The check charge is being refunded.",
       "toBilling": "Back to billing"
+    },
+    "insights": {
+      "title": "Ask AI",
+      "subtitle": "Questions about your organization's learning, answered from your reports.",
+      "unknownMember": "Former member",
+      "unknownCourse": "Course",
+      "examples": {
+        "behind": "Who is falling behind?",
+        "courses": "How is each course going?",
+        "trend": "How active were members over the last 8 weeks?"
+      }
     }
   },
   "difficulty": {
@@ -5929,6 +5941,64 @@
     "confirm": "Confirm subscription",
     "confirming": "Confirming…",
     "home": "Back to Datarango"
+  },
+  "copilot": {
+    "placeholder": "Ask a question about your data",
+    "ask": "Ask",
+    "asking": "Working…",
+    "how": "The AI picks one of your existing reports and summarizes it. The numbers in the table come straight from that report, with your permissions. Uses AI tokens.",
+    "source": "From the report: {report}",
+    "noRows": "The report has no rows yet.",
+    "canAnswer": "I can answer from these reports:",
+    "yes": "Yes",
+    "no": "No",
+    "reports": {
+      "org_summary": "Organization summary",
+      "completion_by_course": "Completion by course",
+      "members_falling_behind": "Members falling behind",
+      "top_learners": "Top learners",
+      "weekly_activity": "Weekly activity",
+      "busiest_days": "Busiest days",
+      "course_progress": "Progress in one course",
+      "open_wallet_flags": "Open wallet flags",
+      "review_queue": "Course review queue"
+    },
+    "columns": {
+      "metric": "Metric",
+      "value": "Value",
+      "assignments": "Assignments",
+      "membersAssigned": "Members assigned",
+      "courses": "Courses",
+      "courseId": "Course",
+      "assigned": "Assigned",
+      "completed": "Completed",
+      "inProgress": "In progress",
+      "notStarted": "Not started",
+      "completionRate": "Completion rate",
+      "averageProgress": "Average progress",
+      "userId": "Member",
+      "percentComplete": "% complete",
+      "lastActivityAt": "Last active",
+      "lessonsCompleted30d": "Lessons (30 days)",
+      "coursesCompleted": "Courses completed",
+      "coursesAssigned": "Courses assigned",
+      "weekStart": "Week of",
+      "activeLearners": "Active learners",
+      "lessonsCompleted": "Lessons completed",
+      "completions": "Completions",
+      "day": "Day",
+      "lessonsTotal": "Lessons total",
+      "modulesCompleted": "Modules completed",
+      "modulesTotal": "Modules total",
+      "kind": "Kind",
+      "detail": "Detail",
+      "createdAt": "Flagged",
+      "title": "Title",
+      "creatorId": "Creator",
+      "moduleCount": "Modules",
+      "submittedAt": "Submitted",
+      "publicListing": "Listing only"
+    }
   },
   "featureOff": {
     "title": "Not available yet",
