@@ -1,5 +1,6 @@
 "use client";
 
+import { FLAGS, useFlag } from "@datarango/api";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
@@ -40,6 +41,7 @@ import {
 
 export function QuizPage() {
   const t = useTranslations("courseBuilder.quiz");
+  const proctoringOn = useFlag(FLAGS.proctoring);
   const params = useParams<{ quizId: string }>();
   const quizId = params.quizId;
 
@@ -173,7 +175,11 @@ export function QuizPage() {
           creator most wants to attach one. */}
       <RewardConfig label={t("reward")} scope="quiz" targetId={quizId} />
 
-      <ProctoringConfig quizId={quizId} policy={quiz.proctoring} />
+      {/* Behind the proctoring flag for new setups; a quiz that is already
+          proctored keeps its settings so it can still be changed or turned off. */}
+      {(proctoringOn || quiz.proctoring?.enabled) && (
+        <ProctoringConfig quizId={quizId} policy={quiz.proctoring} />
+      )}
 
       {!frozen && questions.length === 0 && (
         <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">

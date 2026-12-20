@@ -1,9 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { FLAGS, useFlagState } from "@datarango/api";
 import { useActiveOrg, usePermission } from "@datarango/auth";
 import { ForumBaseContext, ForumDashboard, forumBase } from "@datarango/forum";
-import { EmptyState, PageLayout } from "@datarango/ui";
+import { EmptyState, FeatureOff, Loader, PageLayout } from "@datarango/ui";
 import { MessagesSquare } from "lucide-react";
 
 /**
@@ -14,6 +15,10 @@ export default function OrgDiscussionsPage() {
   const { activeOrgId } = useActiveOrg();
   const t = useTranslations("console.discussions");
   const canManage = usePermission("org.courses.manage");
+  const flag = useFlagState(FLAGS.courseDiscussions);
+
+  if (flag.loading) return <Loader />;
+  if (!flag.on) return <FeatureOff />;
 
   return (
     <PageLayout title={t("title")} subtitle={t("subtitle")}>

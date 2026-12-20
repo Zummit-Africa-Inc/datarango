@@ -1,5 +1,6 @@
 "use client";
 
+import { FLAGS, useFlag } from "@datarango/api";
 import { useFormatter, useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import MuxPlayer from "@mux/mux-player-react";
@@ -48,6 +49,7 @@ export default function LessonPlayerPage() {
   const courseId = params.id;
   const lessonId = params.lessonId;
   const router = useRouter();
+  const studyHelperOn = useFlag(FLAGS.studyHelper);
 
   const { data: tree, isLoading } = useCourseTree(courseId);
   const { data: enrollments } = useMyEnrollments();
@@ -213,7 +215,7 @@ export default function LessonPlayerPage() {
             label={t("percentComplete", { percent: progress?.percentComplete ?? 0 })}
           />
         </section>
-        <StudyHelper courseId={courseId} lessonId={lessonId} />
+        {studyHelperOn && <StudyHelper courseId={courseId} lessonId={lessonId} />}
         <Curriculum
           courseId={courseId}
           tree={tree}

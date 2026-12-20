@@ -302,10 +302,16 @@ export const PrizeFields = ({
   value,
   onChange,
   idPrefix = "prize",
+  allowCash = true,
 }: {
   value: PrizeDraft;
   onChange: (next: PrizeDraft) => void;
   idPrefix?: string;
+  /**
+   * Offer cash prizes. Off hides the Cash choice for new prizes; a prize that is
+   * already cash keeps it, so editing never silently changes its kind.
+   */
+  allowCash?: boolean;
 }) => {
   const t = useTranslations("competitionPrize");
   const amount = usePrizeAmount();
@@ -327,7 +333,9 @@ export const PrizeFields = ({
         >
           <ToggleGroupItem value="none">{t("kindNone")}</ToggleGroupItem>
           <ToggleGroupItem value="token">{t("kindToken")}</ToggleGroupItem>
-          <ToggleGroupItem value="cash">{t("kindCash")}</ToggleGroupItem>
+          {(allowCash || value.kind === "cash") && (
+            <ToggleGroupItem value="cash">{t("kindCash")}</ToggleGroupItem>
+          )}
         </ToggleGroup>
       </Row>
 

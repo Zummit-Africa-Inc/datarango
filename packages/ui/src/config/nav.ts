@@ -51,6 +51,11 @@ export interface NavItem {
    * `ORG_PERMISSIONS`), or in the admin app a staff permission.
    */
   permission?: string;
+  /**
+   * Feature flag that must be on for the signed-in person to see the item
+   * (`FLAGS` in `@datarango/api`). Hidden while the flags load.
+   */
+  flag?: string;
   disabled?: boolean;
   /** Extra words the command palette matches on. */
   keywords?: string[];
@@ -163,6 +168,7 @@ export const CREATOR_NAV: NavGroup[] = [
         label: "Proctoring",
         href: "/proctoring",
         icon: ShieldCheck,
+        flag: "proctoring.exams",
         keywords: ["appeals", "violations", "review"],
       },
       {
@@ -175,6 +181,7 @@ export const CREATOR_NAV: NavGroup[] = [
         label: "Discussions",
         href: "/discussions",
         icon: MessagesSquare,
+        flag: "forum.course-discussions",
         keywords: ["forum", "threads", "moderation"],
       },
       {
@@ -231,12 +238,14 @@ export const ORG_NAV: NavGroup[] = [
             label: "Proctoring",
             href: "/proctoring",
             permission: "org.grading.grade",
+            flag: "proctoring.exams",
             keywords: ["appeals", "violations"],
           },
           {
             label: "Discussions",
             href: "/discussions",
             permission: "org.courses.manage",
+            flag: "forum.course-discussions",
             keywords: ["forum", "moderation"],
           },
         ],
@@ -494,11 +503,17 @@ export const ADMIN_NAV: NavGroup[] = [
  * @param nav - A nav tree.
  * @param can - Permission check; items without a `permission` always pass.
  * @returns The filtered tree.
- * @example filterNav(ORG_NAV, (p) => hasPermission(membership, p))
+ * @example filterNav(ORG_NAV, (p) => hasPermission(membership, p), isFlagOn)
  */
-export const filterNav = (nav: NavGroup[], can: (permission: string) => boolean): NavGroup[] => {
+export const filterNav = (
+  nav: NavGroup[],
+  can: (permission: string) => boolean,
+  /** Whether a feature flag is on; items with a `flag` are dropped when it is not. */
+  flagOn: (flag: string) => boolean = () => true,
+): NavGroup[] => {
   const keep = (item: NavItem): NavItem | null => {
     if (item.permission && !can(item.permission)) return null;
+    if (item.flag && !flagOn(item.flag)) return null;
     if (!item.children) return item;
     const children = item.children.map(keep).filter((c): c is NavItem => c !== null);
     return children.length ? { ...item, children } : null;
