@@ -8,6 +8,7 @@ import { ImageField } from "@datarango/media";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   EmptyState,
   Input,
   Label,
@@ -262,6 +263,18 @@ export const AudiencePanel = () => {
   const remove = useRemoveFollower();
   const block = useBlock();
   const { data: favorites } = useCourseFavorites();
+  // Removing and blocking are held to confirm before they're sent.
+  const [confirming, setConfirming] = useState<{
+    kind: "remove" | "block";
+    person: PersonRow;
+  } | null>(null);
+  const confirmPending = confirming?.kind === "block" ? block.isPending : remove.isPending;
+  const confirmAction = () => {
+    if (!confirming) return;
+    const done = { onSuccess: () => setConfirming(null) };
+    if (confirming.kind === "block") block.mutate({ userId: confirming.person.userId }, done);
+    else remove.mutate({ userId: confirming.person.userId }, done);
+  };
 
   const people = current.data?.people ?? [];
   const total = current.data?.total ?? 0;
@@ -308,8 +321,8 @@ export const AudiencePanel = () => {
             columns={personColumns(tab, {
               follow: (p) => follow.mutate({ creatorId: p.userId }),
               unfollow: (p) => unfollow.mutate({ creatorId: p.userId }),
-              remove: (p) => remove.mutate({ userId: p.userId }),
-              block: (p) => block.mutate({ userId: p.userId }),
+              remove: (p) => setConfirming({ kind: "remove", person: p }),
+              block: (p) => setConfirming({ kind: "block", person: p }),
             })}
             data={people}
             total={total}
@@ -319,6 +332,23 @@ export const AudiencePanel = () => {
             showPageSizeChange={false}
           />
         )}
+        <ConfirmDestructive
+          open={!!confirming}
+          onOpenChange={(open) => !open && setConfirming(null)}
+          title={
+            confirming?.kind === "block"
+              ? `Block ${confirming.person.displayName}?`
+              : `Remove ${confirming?.person.displayName ?? ""} from your followers?`
+          }
+          description={
+            confirming?.kind === "block"
+              ? "They stop following you and can't follow you, comment or review. You can unblock them later."
+              : "They stop following you and won't hear about your new courses. They can follow you again."
+          }
+          confirmLabel={confirming?.kind === "block" ? "Hold to block" : "Hold to remove"}
+          pending={confirmPending}
+          onConfirm={confirmAction}
+        />
       </Panel>
 
       <Panel title="Favorited courses" hint="How many learners saved each of your courses.">

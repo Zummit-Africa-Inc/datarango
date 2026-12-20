@@ -9,6 +9,7 @@ import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   Input,
   Label,
   ListToolbar,
@@ -764,25 +765,20 @@ const CancelCard = () => {
       <h2 className="text-foreground text-sm font-medium">{t("title")}</h2>
       <p className="text-muted-foreground mt-1 text-xs">{t("body")}</p>
 
-      {confirming ? (
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Button
-            disabled={cancel.isPending}
-            onClick={() => cancel.mutate(undefined, { onSuccess: () => setConfirming(false) })}
-            size="sm"
-            variant="destructive"
-          >
-            {cancel.isPending ? t("cancelling") : t("confirm")}
+      <ConfirmDestructive
+        open={confirming}
+        onOpenChange={setConfirming}
+        trigger={
+          <Button className="mt-3" size="sm" variant="outline">
+            {t("title")}
           </Button>
-          <Button onClick={() => setConfirming(false)} size="sm" variant="ghost">
-            {t("keep")}
-          </Button>
-        </div>
-      ) : (
-        <Button className="mt-3" onClick={() => setConfirming(true)} size="sm" variant="outline">
-          {t("title")}
-        </Button>
-      )}
+        }
+        title={t("title")}
+        description={t("body")}
+        confirmLabel={t("hold")}
+        pending={cancel.isPending}
+        onConfirm={() => cancel.mutate(undefined, { onSuccess: () => setConfirming(false) })}
+      />
     </div>
   );
 };

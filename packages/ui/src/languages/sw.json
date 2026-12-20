@@ -2949,7 +2949,9 @@
         "empty": "Hakuna ruhusa. Mwanachama mwenye jukumu hili anaweza kuingia lakini haoni kitu kingine.",
         "inUse": "Hamisha wanachama wake kwenye jukumu jingine kwanza",
         "delete": "Futa jukumu",
-        "edit": "Hariri jukumu"
+        "edit": "Hariri jukumu",
+        "deleteTitle": "Futa jukumu la {name}?",
+        "deleteBody": "Hakuna aliye nalo, kwa hivyo ufikiaji wa mtu yeyote haubadiliki. Hili haliwezi kutenduliwa."
       },
       "newSubtitle": "Chagua hasa kile ambacho wanachama wenye jukumu hili wanaweza kufanya.",
       "all": "Majukumu yote",
@@ -3005,7 +3007,8 @@
         "title": "Simamisha {name}?",
         "body": "Atapoteza ufikiaji wa shirika hili na kozi zake ndani ya dakika moja, lakini atabaki kuwa mwanachama: jukumu, nafasi na maendeleo yake vinahifadhiwa. Mrejeshe ili kumrudishia kila kitu.",
         "confirm": "Simamisha",
-        "pending": "Inasimamisha…"
+        "pending": "Inasimamisha…",
+        "hold": "Shikilia ili kusimamisha"
       },
       "restore": {
         "title": "Rejesha {name}?",
@@ -3017,7 +3020,8 @@
         "title": "Ondoa {name}?",
         "body": "Ataondolewa kwenye shirika hili na kupoteza ufikiaji mara moja, na nafasi yake itaachwa wazi. Historia yake binafsi ya kujifunza inabaki kuwa yake. Unaweza kumwalika tena baadaye.",
         "confirm": "Ondoa",
-        "pending": "Inaondoa…"
+        "pending": "Inaondoa…",
+        "hold": "Shikilia ili kuondoa"
       }
     },
     "permissions": {
@@ -3188,7 +3192,10 @@
         "copyHost": "Nakili seva",
         "value": "Thamani",
         "copyValue": "Nakili thamani",
-        "notVisible": "{error} — bado hatuoni rekodi."
+        "notVisible": "{error} — bado hatuoni rekodi.",
+        "removeTitle": "Ondoa {domain}?",
+        "removeBody": "Kuingia kutoka kikoa hiki hakuhusishwi tena na shirika hili, kwa hivyo kuingia mara moja kunakoma kwa anwani hizo hadi utakapokidai na kukithibitisha tena.",
+        "removeHold": "Shikilia ili kuondoa"
       },
       "connection": {
         "title": "Kuingia kwa mara moja",
@@ -3209,7 +3216,12 @@
         "defaultRoleHint": "Linatumika mtu anapoingia kupitia IdP wako kwa mara ya kwanza.",
         "save": "Hifadhi muunganisho",
         "saveChanges": "Hifadhi mabadiliko",
-        "remove": "Ondoa muunganisho"
+        "remove": "Ondoa muunganisho",
+        "disableTitle": "Zima kuingia mara moja?",
+        "disableBody": "Watu hawapelekwi tena kwa mtoa utambulisho wako na wanaingia kwa nenosiri. Muunganisho unahifadhiwa, kwa hivyo unaweza kuuwasha tena.",
+        "disableHold": "Shikilia ili kuzima",
+        "removeTitle": "Ondoa muunganisho wa kuingia mara moja?",
+        "removeBody": "Muunganisho na siri yake ya mteja iliyohifadhiwa vinafutwa, na watu wanaingia kwa nenosiri. Hili haliwezi kutenduliwa."
       }
     },
     "toasts": {
@@ -3299,7 +3311,10 @@
         "actions": "Vitendo",
         "resend": "Tuma tena",
         "revoke": "Batilisha",
-        "resendHint": "Kutuma tena kunatengeneza kiungo kipya chenye muda mpya wa kuisha; kiungo cha zamani kinaacha kufanya kazi."
+        "resendHint": "Kutuma tena kunatengeneza kiungo kipya chenye muda mpya wa kuisha; kiungo cha zamani kinaacha kufanya kazi.",
+        "revokeTitle": "Batilisha mwaliko wa {email}?",
+        "revokeBody": "Kiungo kilicho kwenye barua pepe yao kinaacha kufanya kazi mara moja. Unaweza kuwaalika tena baadaye.",
+        "revokeHold": "Shikilia ili kubatilisha"
       }
     },
     "member": {
@@ -3432,7 +3447,10 @@
         "columns": {
           "target": "Imeambatishwa kwa",
           "attached": "Imeambatishwa"
-        }
+        },
+        "detachTitle": "Tenganisha sera hii na {name}?",
+        "detachBody": "Ufikiaji wao unarudi kwa kile ambacho majukumu yao na sera nyingine zinawapa. Unaweza kuiunganisha tena baadaye.",
+        "detachHold": "Shikilia ili kutenganisha"
       }
     },
     "progressStatus": {
@@ -3722,7 +3740,8 @@
         "body": "Ushiriki unasimama na ubao wa matokeo unakuwa wa mwisho. Shindano lililofungwa haliwezi kufunguliwa tena.",
         "keep": "Liache wazi",
         "closing": "Inafunga…",
-        "confirm": "Funga shindano"
+        "confirm": "Funga shindano",
+        "hold": "Shikilia ili kufunga shindano"
       }
     },
     "newCompetition": {
@@ -3889,7 +3908,10 @@
         "notSet": "Haujawekwa",
         "replace": "Badilisha",
         "add": "Ongeza ufunguo",
-        "remove": "Ondoa ufunguo wa {provider}"
+        "remove": "Ondoa ufunguo wa {provider}",
+        "removeTitle": "Ondoa ufunguo wako wa {provider}?",
+        "removeBody": "Ufunguo uliohifadhiwa unafutwa na hauwezi kurejeshwa. Ili kutumia akaunti yako ya mtoa huduma tena, ongeza ufunguo tena.",
+        "removeConfirm": "Ondoa ufunguo"
       },
       "form": {
         "apiKey": "Ufunguo wa API",
@@ -4072,7 +4094,8 @@
         "body": "Kughairi kunasimamisha usasishaji unaofuata. Kipindi hiki tayari kimelipwa, kwa hivyo wanachama wanabaki na nafasi na ufikiaji wao hadi kiishe — kughairi hakukufanyi upoteze kitu ulichonunua.",
         "cancelling": "Inaghairi…",
         "confirm": "Ndiyo, ghairi mwishoni mwa kipindi",
-        "keep": "Uache uendelee"
+        "keep": "Uache uendelee",
+        "hold": "Shikilia ili kughairi mwisho wa kipindi"
       }
     },
     "settings": {

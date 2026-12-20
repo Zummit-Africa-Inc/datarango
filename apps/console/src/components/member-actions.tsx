@@ -6,6 +6,7 @@ import { useState } from "react";
 import { usePermission, useUser } from "@datarango/auth";
 import {
   Button,
+  ConfirmDestructive,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -74,7 +75,33 @@ export const MemberActionDialog = ({
   const remove = useDeactivateMember(orgId);
   const mutation = action === "suspend" ? suspend : action === "restore" ? restore : remove;
   const t = useTranslations(`console.memberAction.${action}`);
+  const ta = useTranslations("console.memberAction");
   const tc = useTranslations("console.common");
+  const confirm = () =>
+    mutation.mutate(
+      { targetUserId: member.userId },
+      {
+        onSuccess: () => {
+          onClose();
+          onDone?.();
+        },
+      },
+    );
+
+  // Suspending and removing take access away: they are held to confirm.
+  if (action !== "restore") {
+    return (
+      <ConfirmDestructive
+        open
+        onOpenChange={(open) => !open && onClose()}
+        title={t("title", { name: memberLabel(member) })}
+        description={t("body")}
+        confirmLabel={action === "suspend" ? ta("suspend.hold") : ta("delete.hold")}
+        pending={mutation.isPending}
+        onConfirm={confirm}
+      />
+    );
+  }
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -87,21 +114,7 @@ export const MemberActionDialog = ({
           <Button variant="ghost" onClick={onClose}>
             {tc("cancel")}
           </Button>
-          <Button
-            variant={action === "restore" ? "default" : "destructive"}
-            disabled={mutation.isPending}
-            onClick={() =>
-              mutation.mutate(
-                { targetUserId: member.userId },
-                {
-                  onSuccess: () => {
-                    onClose();
-                    onDone?.();
-                  },
-                },
-              )
-            }
-          >
+          <Button disabled={mutation.isPending} onClick={confirm}>
             {mutation.isPending ? t("pending") : t("confirm")}
           </Button>
         </DialogFooter>

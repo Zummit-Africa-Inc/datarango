@@ -30,6 +30,7 @@ import {
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
   DropdownMenu,
   DropdownMenuContent,
@@ -427,6 +428,7 @@ const InviteTable = ({
   const [state, setState] = useState<string[]>([]);
   const resend = useResendInvite(orgId);
   const revoke = useRevokeInvite(orgId);
+  const [revoking, setRevoking] = useState<PendingInvite | null>(null);
 
   const rows = useMemo(
     () =>
@@ -494,7 +496,7 @@ const InviteTable = ({
                 icon: XCircle,
                 variant: "destructive",
                 hidden: revoke.isPending,
-                onClick: () => revoke.mutate({ inviteId: invite.id }),
+                onClick: () => setRevoking(invite),
               },
             ]
           : undefined,
@@ -532,6 +534,18 @@ const InviteTable = ({
       />
       <DataTable columns={columns} data={paged.rows} {...paged.table} />
       <p className="text-muted-foreground text-xs">{t("resendHint")}</p>
+      <ConfirmDestructive
+        open={!!revoking}
+        onOpenChange={(open) => !open && setRevoking(null)}
+        title={t("revokeTitle", { email: revoking?.email ?? "" })}
+        description={t("revokeBody")}
+        confirmLabel={t("revokeHold")}
+        pending={revoke.isPending}
+        onConfirm={() =>
+          revoking &&
+          revoke.mutate({ inviteId: revoking.id }, { onSuccess: () => setRevoking(null) })
+        }
+      />
     </div>
   );
 };

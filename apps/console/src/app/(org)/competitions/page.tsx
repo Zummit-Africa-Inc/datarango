@@ -10,13 +10,8 @@ import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -326,25 +321,14 @@ const CloseDialog = ({ competition, onDone }: { competition: Competition; onDone
   const t = useTranslations("console.competitions.closeDialog");
   const close = useCloseCompetition(competition.id);
   return (
-    <Dialog open onOpenChange={(o) => !o && onDone()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("title", { title: competition.title })}</DialogTitle>
-          <DialogDescription>{t("body")}</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onDone}>
-            {t("keep")}
-          </Button>
-          <Button
-            variant="destructive"
-            disabled={close.isPending}
-            onClick={() => close.mutate(undefined, { onSuccess: onDone })}
-          >
-            {close.isPending ? t("closing") : t("confirm")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmDestructive
+      open
+      onOpenChange={(o) => !o && onDone()}
+      title={t("title", { title: competition.title })}
+      description={t("body")}
+      confirmLabel={t("hold")}
+      pending={close.isPending}
+      onConfirm={() => close.mutate(undefined, { onSuccess: onDone })}
+    />
   );
 };
