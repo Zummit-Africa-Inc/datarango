@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import { usePathname } from "next/navigation";
 
+import { useFlagCheck } from "@datarango/api";
 import {
   createAuthClient,
   hasPermissionSomewhere,
@@ -85,11 +86,13 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
     });
   }, [orgs, activeOrg?.id, activeOrg?.primaryColor, activeOrg?.secondaryColor]);
 
+  const flagOn = useFlagCheck();
   const nav = useMemo(
     // "Somewhere": a policy granting e.g. course management on a few courses
     // still shows Courses; the server lists only the courses it covers.
-    () => filterNav(ORG_NAV, (permission) => hasPermissionSomewhere(membership, permission)),
-    [membership],
+    () =>
+      filterNav(ORG_NAV, (permission) => hasPermissionSomewhere(membership, permission), flagOn),
+    [membership, flagOn],
   );
 
   if (status !== "authenticated" || isLoading || !orgs) {

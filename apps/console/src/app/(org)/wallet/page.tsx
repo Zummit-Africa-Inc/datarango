@@ -1,5 +1,6 @@
 "use client";
 
+import { FLAGS, useFlag } from "@datarango/api";
 import { useFormatter, useTranslations } from "next-intl";
 import { Coins, Trophy } from "lucide-react";
 import { useMemo } from "react";
@@ -43,7 +44,8 @@ export default function OrgWalletPage() {
   // Picking the member needs the member list too.
   const canReward = usePermission("org.rewards.manage");
   const canSeeMembers = usePermission("org.members.view");
-  const canGive = canReward && canSeeMembers;
+  const giftsOn = useFlag(FLAGS.orgTokenGifts);
+  const canGive = canReward && canSeeMembers && giftsOn;
   const { data, isLoading } = useOrgStatement();
   const { data: purchaseData } = useOrgTokenPurchases(canView);
   const { data: packs, isLoading: packsLoading } = useTokenPacks();

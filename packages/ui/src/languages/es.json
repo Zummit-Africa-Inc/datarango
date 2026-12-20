@@ -5384,5 +5384,9 @@
     "confirm": "Confirmar suscripción",
     "confirming": "Confirmando…",
     "home": "Volver a Datarango"
+  },
+  "featureOff": {
+    "title": "Aún no disponible",
+    "hint": "Esta función todavía no está activada para tu cuenta. Puede que llegue pronto."
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { FLAGS, useFlag } from "@datarango/api";
 import { useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -483,6 +484,7 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
   const [endsAt, setEndsAt] = useState(toLocalInput(competition.endsAt));
   const [maxPerDay, setMaxPerDay] = useState(competition.maxSubmissionsPerDay);
   const [prize, setPrize] = useState(() => prizeDraftFrom(competition.prize));
+  const cashPrizes = useFlag(FLAGS.cashPrizes);
   const prizeLocked = competition.status !== "draft";
   const [grading, setGrading] = useState<CompetitionGrading>(
     competition.grading ?? DEFAULT_GRADING,
@@ -585,7 +587,12 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
               <p className="text-muted-foreground text-sm">{t("prizeLocked")}</p>
             ) : (
               <>
-                <PrizeFields value={prize} onChange={setPrize} idPrefix="e-prize" />
+                <PrizeFields
+                  value={prize}
+                  onChange={setPrize}
+                  idPrefix="e-prize"
+                  allowCash={cashPrizes}
+                />
                 <OrgWalletHint prize={prize} />
               </>
             )}

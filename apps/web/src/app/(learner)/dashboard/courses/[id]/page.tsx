@@ -1,5 +1,6 @@
 "use client";
 
+import { FLAGS, useFlag } from "@datarango/api";
 import { useFormatter, useTranslations } from "next-intl";
 import {
   BookOpen,
@@ -60,6 +61,7 @@ export default function CourseDetailPage() {
   const format = useFormatter();
   const courseId = useParams().id as string;
   const initialTab = useSearchParams().get("tab") ?? "overview";
+  const discussionsOn = useFlag(FLAGS.courseDiscussions);
   const [tab, setTab] = useState(initialTab);
   const { data: tree, isLoading } = useCourseTree(courseId);
   const { data: enrollments } = useMyEnrollments();
@@ -143,7 +145,7 @@ export default function CourseDetailPage() {
               { value: "overview", label: t("tabs.overview") },
               { value: "curriculum", label: t("tabs.curriculum") },
               { value: "resources", label: t("tabs.resources") },
-              { value: "discussion", label: t("tabs.discussion") },
+              ...(discussionsOn ? [{ value: "discussion", label: t("tabs.discussion") }] : []),
             ]}
           />
           <TabPanel selected={tab} value="overview" className="pt-5" animated={false}>
@@ -161,9 +163,11 @@ export default function CourseDetailPage() {
           <TabPanel selected={tab} value="resources" className="pt-5" animated={false}>
             <Resources />
           </TabPanel>
-          <TabPanel selected={tab} value="discussion" className="pt-5" animated={false}>
-            <Discussions courseId={courseId} />
-          </TabPanel>
+          {discussionsOn && (
+            <TabPanel selected={tab} value="discussion" className="pt-5" animated={false}>
+              <Discussions courseId={courseId} />
+            </TabPanel>
+          )}
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">

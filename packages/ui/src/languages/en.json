@@ -5892,5 +5892,9 @@
     "confirm": "Confirm subscription",
     "confirming": "Confirming…",
     "home": "Back to Datarango"
+  },
+  "featureOff": {
+    "title": "Not available yet",
+    "hint": "This feature hasn't been turned on for your account. It may come to you soon."
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { FLAGS, useFlag } from "@datarango/api";
 import { useFormatter, useTranslations } from "next-intl";
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
@@ -101,6 +102,7 @@ export default function NewCompetitionPage() {
   const [endsAt, setEndsAt] = useState("");
   const [maxPerDay, setMaxPerDay] = useState(5);
   const [prize, setPrize] = useState(emptyPrizeDraft);
+  const cashPrizes = useFlag(FLAGS.cashPrizes);
   const [grading, setGrading] = useState<CompetitionGrading>(DEFAULT_GRADING);
   const [created, setCreated] = useState<Competition | null>(null);
   const [answerKey, setAnswerKey] = useState<AnswerKeyValue>(EMPTY_ANSWER_KEY);
@@ -322,7 +324,12 @@ export default function NewCompetitionPage() {
             </Field>
           </FormSection>
           <FormSection title={t("rewards")} description={t("rewardsHint")} cols={1}>
-            <PrizeFields value={prize} onChange={setPrize} idPrefix="c-prize" />
+            <PrizeFields
+              value={prize}
+              onChange={setPrize}
+              idPrefix="c-prize"
+              allowCash={cashPrizes}
+            />
             <CreatorWalletHint prize={prize} />
           </FormSection>
           <FormSection title={t("grading")} description={t("gradingHint")} cols={1}>
