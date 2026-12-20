@@ -2969,7 +2969,9 @@
         "empty": "Sin permisos. Un miembro con este rol puede iniciar sesión y no ve nada más.",
         "inUse": "Primero pasa a sus miembros a otro rol",
         "delete": "Eliminar rol",
-        "edit": "Editar rol"
+        "edit": "Editar rol",
+        "deleteTitle": "¿Eliminar el rol {name}?",
+        "deleteBody": "Nadie lo tiene, así que el acceso de nadie cambia. Esto no se puede deshacer."
       },
       "newSubtitle": "Elige exactamente lo que pueden hacer los miembros con este rol.",
       "all": "Todos los roles",
@@ -3025,7 +3027,8 @@
         "title": "¿Suspender a {name}?",
         "body": "Pierde el acceso a esta organización y a sus cursos en menos de un minuto, pero sigue siendo miembro: se conservan su rol, su licencia y su progreso. Restablécelo para devolverle todo.",
         "confirm": "Suspender",
-        "pending": "Suspendiendo…"
+        "pending": "Suspendiendo…",
+        "hold": "Mantén pulsado para suspender"
       },
       "restore": {
         "title": "¿Restablecer a {name}?",
@@ -3037,7 +3040,8 @@
         "title": "¿Quitar a {name}?",
         "body": "Se quita de esta organización, pierde el acceso de inmediato y su licencia queda libre. Su propio historial de aprendizaje sigue siendo suyo. Puedes volver a invitarlo más adelante.",
         "confirm": "Quitar",
-        "pending": "Quitando…"
+        "pending": "Quitando…",
+        "hold": "Mantén pulsado para quitar"
       }
     },
     "permissions": {
@@ -3208,7 +3212,10 @@
         "copyHost": "Copiar host",
         "value": "Valor",
         "copyValue": "Copiar valor",
-        "notVisible": "{error}: todavía no vemos el registro."
+        "notVisible": "{error}: todavía no vemos el registro.",
+        "removeTitle": "¿Quitar {domain}?",
+        "removeBody": "Los inicios de sesión de este dominio ya no se asocian a esta organización, así que el inicio de sesión único se detiene para esas direcciones hasta que lo reclames y verifiques de nuevo.",
+        "removeHold": "Mantén pulsado para quitar"
       },
       "connection": {
         "title": "Inicio de sesión único",
@@ -3229,7 +3236,12 @@
         "defaultRoleHint": "Se aplica cuando alguien inicia sesión por primera vez a través de tu IdP.",
         "save": "Guardar conexión",
         "saveChanges": "Guardar cambios",
-        "remove": "Quitar conexión"
+        "remove": "Quitar conexión",
+        "disableTitle": "¿Desactivar el inicio de sesión único?",
+        "disableBody": "Las personas ya no se envían a tu proveedor de identidad e inician sesión con contraseña. La conexión se conserva, así que puedes volver a activarla.",
+        "disableHold": "Mantén pulsado para desactivar",
+        "removeTitle": "¿Eliminar la conexión de inicio de sesión único?",
+        "removeBody": "Se eliminan la conexión y su secreto de cliente guardado, y las personas inician sesión con contraseña. Esto no se puede deshacer."
       }
     },
     "toasts": {
@@ -3319,7 +3331,10 @@
         "actions": "Acciones",
         "resend": "Reenviar",
         "revoke": "Revocar",
-        "resendHint": "Reenviar genera un enlace nuevo con un nuevo vencimiento; el enlace anterior deja de funcionar."
+        "resendHint": "Reenviar genera un enlace nuevo con un nuevo vencimiento; el enlace anterior deja de funcionar.",
+        "revokeTitle": "¿Revocar la invitación de {email}?",
+        "revokeBody": "El enlace de su correo deja de funcionar al instante. Puedes volver a invitarle más adelante.",
+        "revokeHold": "Mantén pulsado para revocar"
       }
     },
     "member": {
@@ -3452,7 +3467,10 @@
         "columns": {
           "target": "Vinculada a",
           "attached": "Vinculada"
-        }
+        },
+        "detachTitle": "¿Desvincular esta política de {name}?",
+        "detachBody": "Su acceso vuelve a ser el que le dan sus roles y otras políticas. Puedes vincularla de nuevo más adelante.",
+        "detachHold": "Mantén pulsado para desvincular"
       }
     },
     "progressStatus": {
@@ -3742,7 +3760,8 @@
         "body": "Las participaciones se detienen y la tabla de posiciones queda definitiva. Una competencia cerrada no se puede reabrir.",
         "keep": "Mantenerla abierta",
         "closing": "Cerrando…",
-        "confirm": "Cerrar competencia"
+        "confirm": "Cerrar competencia",
+        "hold": "Mantén pulsado para cerrar la competición"
       }
     },
     "newCompetition": {
@@ -3909,7 +3928,10 @@
         "notSet": "Sin definir",
         "replace": "Reemplazar",
         "add": "Agregar clave",
-        "remove": "Quitar la clave de {provider}"
+        "remove": "Quitar la clave de {provider}",
+        "removeTitle": "¿Quitar tu clave de {provider}?",
+        "removeBody": "La clave guardada se elimina y no se puede recuperar. Para volver a usar tu propia cuenta del proveedor, añade la clave de nuevo.",
+        "removeConfirm": "Quitar clave"
       },
       "form": {
         "apiKey": "Clave de API",
@@ -4092,7 +4114,8 @@
         "body": "Cancelar detiene la próxima renovación. Este período ya está pago, así que los miembros conservan sus licencias y su acceso hasta que termine: cancelar nunca te hace perder algo que compraste.",
         "cancelling": "Cancelando…",
         "confirm": "Sí, cancelar al final del período",
-        "keep": "Mantenerla"
+        "keep": "Mantenerla",
+        "hold": "Mantén pulsado para cancelar al final del periodo"
       }
     },
     "settings": {

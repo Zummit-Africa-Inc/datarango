@@ -3182,7 +3182,9 @@
         "empty": "No permissions. A member with this role can sign in and see nothing else.",
         "inUse": "Move its members to another role first",
         "delete": "Delete role",
-        "edit": "Edit role"
+        "edit": "Edit role",
+        "deleteTitle": "Delete the {name} role?",
+        "deleteBody": "Nobody holds it, so nobody's access changes. This can't be undone."
       },
       "newSubtitle": "Choose exactly what members with this role can do.",
       "all": "All roles",
@@ -3238,7 +3240,8 @@
         "title": "Suspend {name}?",
         "body": "They lose access to this organization and its courses within a minute, but stay a member: their role, seat and progress are kept. Restore them to give everything back.",
         "confirm": "Suspend",
-        "pending": "Suspending…"
+        "pending": "Suspending…",
+        "hold": "Hold to suspend"
       },
       "restore": {
         "title": "Restore {name}?",
@@ -3250,7 +3253,8 @@
         "title": "Remove {name}?",
         "body": "They're removed from this organization and lose access straight away, and their seat is freed. Their own learning history stays theirs. You can invite them again later.",
         "confirm": "Remove",
-        "pending": "Removing…"
+        "pending": "Removing…",
+        "hold": "Hold to remove"
       }
     },
     "permissions": {
@@ -3421,7 +3425,10 @@
         "copyHost": "Copy host",
         "value": "Value",
         "copyValue": "Copy value",
-        "notVisible": "{error} — the record isn't visible to us yet."
+        "notVisible": "{error} — the record isn't visible to us yet.",
+        "removeTitle": "Remove {domain}?",
+        "removeBody": "Sign-ins from this domain are no longer matched to this organization, so single sign-on stops for those addresses until you claim and verify it again.",
+        "removeHold": "Hold to remove"
       },
       "connection": {
         "title": "Single sign-on",
@@ -3442,7 +3449,12 @@
         "defaultRoleHint": "Applied when somebody signs in through your IdP for the first time.",
         "save": "Save connection",
         "saveChanges": "Save changes",
-        "remove": "Remove connection"
+        "remove": "Remove connection",
+        "disableTitle": "Turn off single sign-on?",
+        "disableBody": "People are no longer sent to your identity provider and sign in with a password instead. The connection is kept, so you can turn it back on.",
+        "disableHold": "Hold to turn off",
+        "removeTitle": "Remove the single sign-on connection?",
+        "removeBody": "The connection and its stored client secret are deleted, and people sign in with a password instead. This can't be undone."
       }
     },
     "toasts": {
@@ -3529,7 +3541,10 @@
         "actions": "Actions",
         "resend": "Resend",
         "revoke": "Revoke",
-        "resendHint": "Resending issues a fresh link with a new expiry; the old link stops working."
+        "resendHint": "Resending issues a fresh link with a new expiry; the old link stops working.",
+        "revokeTitle": "Revoke the invitation for {email}?",
+        "revokeBody": "The link in their email stops working straight away. You can invite them again later.",
+        "revokeHold": "Hold to revoke"
       }
     },
     "member": {
@@ -3669,7 +3684,10 @@
         "columns": {
           "target": "Attached to",
           "attached": "Attached"
-        }
+        },
+        "detachTitle": "Detach this policy from {name}?",
+        "detachBody": "Their access goes back to what their roles and other policies give them. You can attach it again later.",
+        "detachHold": "Hold to detach"
       }
     },
     "progressStatus": {
@@ -3965,7 +3983,8 @@
         "body": "Entries stop and the leaderboard becomes final. A closed competition can't reopen.",
         "keep": "Keep it open",
         "closing": "Closing…",
-        "confirm": "Close competition"
+        "confirm": "Close competition",
+        "hold": "Hold to close competition"
       },
       "openNeedsApproval": "Open (prize money not approved yet)"
     },
@@ -4214,7 +4233,10 @@
         "notSet": "Not set",
         "replace": "Replace",
         "add": "Add key",
-        "remove": "Remove {provider} key"
+        "remove": "Remove {provider} key",
+        "removeTitle": "Remove your {provider} key?",
+        "removeBody": "The stored key is deleted and can't be recovered. To use your own provider account again, add the key again.",
+        "removeConfirm": "Remove key"
       },
       "form": {
         "apiKey": "API key",
@@ -4397,7 +4419,8 @@
         "body": "Canceling stops the next renewal. This period is already paid for, so members keep their seats and their access until it ends — canceling is never a way to lose something you have bought.",
         "cancelling": "Canceling…",
         "confirm": "Yes, cancel at period end",
-        "keep": "Keep it"
+        "keep": "Keep it",
+        "hold": "Hold to cancel at period end"
       }
     },
     "settings": {

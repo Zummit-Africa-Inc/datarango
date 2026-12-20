@@ -9,6 +9,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
   DifficultySelect,
   asDifficulty,
@@ -448,30 +449,16 @@ const DeleteDatasetDialog = ({ dataset, onDone }: { dataset: Dataset; onDone: ()
   const router = useRouter();
   const remove = useDeleteDataset(dataset.id);
   return (
-    <Dialog open onOpenChange={(o) => !o && onDone()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Delete {dataset.title}?</DialogTitle>
-          <DialogDescription>
-            Every version and file is removed for good. No competition uses it.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
-          </DialogClose>
-          <Button
-            variant="destructive"
-            disabled={remove.isPending}
-            onClick={() =>
-              remove.mutate(undefined, { onSuccess: () => router.replace("/datasets") })
-            }
-          >
-            Delete
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmDestructive
+      open
+      onOpenChange={(o) => !o && onDone()}
+      mode="type"
+      phrase={dataset.title}
+      title={`Delete ${dataset.title}?`}
+      description="Every version and file is removed for good. No competition uses it."
+      pending={remove.isPending}
+      onConfirm={() => remove.mutate(undefined, { onSuccess: () => router.replace("/datasets") })}
+    />
   );
 };
 

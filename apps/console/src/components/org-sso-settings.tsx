@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { AlertTriangle, Check, CheckCircle2, Copy, Globe, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { Badge, Button, Input, Label, Switch } from "@datarango/ui";
+import { Badge, Button, ConfirmDestructive, Input, Label, Switch } from "@datarango/ui";
 
 import {
   useAddOrgDomain,
@@ -138,15 +138,23 @@ const DomainRow = ({ orgId, domain }: { orgId: string; domain: OrgDomain }) => {
             {verify.isPending ? t("checking") : t("check")}
           </Button>
         )}
-        <Button
-          size="sm"
-          variant="ghost"
-          disabled={remove.isPending}
-          onClick={() => remove.mutate({ domainId: domain.id })}
-          aria-label={t("remove", { domain: domain.domain })}
-        >
-          <Trash2 className="size-3.5" />
-        </Button>
+        <ConfirmDestructive
+          trigger={
+            <Button
+              size="sm"
+              variant="ghost"
+              disabled={remove.isPending}
+              aria-label={t("remove", { domain: domain.domain })}
+            >
+              <Trash2 className="size-3.5" />
+            </Button>
+          }
+          title={t("removeTitle", { domain: domain.domain })}
+          description={t("removeBody")}
+          confirmLabel={t("removeHold")}
+          pending={remove.isPending}
+          onConfirm={() => remove.mutate({ domainId: domain.id })}
+        />
       </div>
 
       {/* Shown after verification too, not just before: when SSO stops working
@@ -211,6 +219,7 @@ export const SsoSection = ({
   const upsert = useUpsertOrgSso(orgId);
   const setEnabled = useSetOrgSsoEnabled(orgId);
   const remove = useDeleteOrgSso(orgId);
+  const [confirming, setConfirming] = useState<"disable" | "remove" | null>(null);
 
   const [authority, setAuthority] = useState("");
   const [clientId, setClientId] = useState("");
@@ -270,7 +279,10 @@ export const SsoSection = ({
               id="sso-enabled"
               checked={sso.enabled}
               disabled={setEnabled.isPending}
-              onCheckedChange={(enabled) => setEnabled.mutate({ enabled })}
+              // Turning it on is immediate; turning it off is held to confirm.
+              onCheckedChange={(enabled) =>
+                enabled ? setEnabled.mutate({ enabled }) : setConfirming("disable")
+              }
             />
           </div>
         )}
@@ -343,7 +355,7 @@ export const SsoSection = ({
           <Button
             variant="ghost"
             disabled={remove.isPending}
-            onClick={() => remove.mutate()}
+            onClick={() => setConfirming("remove")}
             className="text-danger"
           >
             <Trash2 className="size-3.5" />
@@ -351,6 +363,28 @@ export const SsoSection = ({
           </Button>
         )}
       </div>
+
+      <ConfirmDestructive
+        open={confirming === "disable"}
+        onOpenChange={(open) => !open && setConfirming(null)}
+        title={t("disableTitle")}
+        description={t("disableBody")}
+        confirmLabel={t("disableHold")}
+        pending={setEnabled.isPending}
+        onConfirm={() =>
+          setEnabled.mutate({ enabled: false }, { onSuccess: () => setConfirming(null) })
+        }
+      />
+      <ConfirmDestructive
+        open={confirming === "remove"}
+        onOpenChange={(open) => !open && setConfirming(null)}
+        title={t("removeTitle")}
+        description={t("removeBody")}
+        mode="type"
+        confirmLabel={t("remove")}
+        pending={remove.isPending}
+        onConfirm={() => remove.mutate(undefined, { onSuccess: () => setConfirming(null) })}
+      />
     </section>
   );
 };

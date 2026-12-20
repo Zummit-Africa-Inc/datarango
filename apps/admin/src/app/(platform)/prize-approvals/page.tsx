@@ -7,13 +7,8 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   PageLayout,
   PrizeSummary,
   Skeleton,
@@ -192,34 +187,24 @@ const RejectDialog = ({
 }) => {
   const [note, setNote] = useState("");
   return (
-    <Dialog open onOpenChange={(o) => !o && onCancel()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Don&apos;t approve the prize for {competition.title}?</DialogTitle>
-          <DialogDescription>
-            The organizer sees your reason. They can change the prize, which sends it back here.
-          </DialogDescription>
-        </DialogHeader>
-        <Textarea
-          autoFocus
-          rows={4}
-          placeholder="Why the prize money isn't approved"
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-        />
-        <DialogFooter>
-          <Button variant="ghost" onClick={onCancel}>
-            Cancel
-          </Button>
-          <Button
-            variant="destructive"
-            disabled={pending || note.trim().length === 0}
-            onClick={() => onConfirm(note.trim())}
-          >
-            Don&apos;t approve
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmDestructive
+      open
+      onOpenChange={(o) => !o && onCancel()}
+      title={`Don't approve the prize for ${competition.title}?`}
+      description="The organizer sees your reason. They can change the prize, which sends it back here."
+      confirmLabel="Hold to not approve"
+      confirmDisabled={note.trim().length === 0}
+      pending={pending}
+      onConfirm={() => onConfirm(note.trim())}
+    >
+      <Textarea
+        autoFocus
+        rows={4}
+        aria-label="Reason"
+        placeholder="Why the prize money isn't approved"
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+      />
+    </ConfirmDestructive>
   );
 };

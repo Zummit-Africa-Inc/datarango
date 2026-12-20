@@ -15,6 +15,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  HoldToConfirmButton,
   Input,
   PageLayout,
   Select,
@@ -390,18 +391,19 @@ const ReviewDialog = ({
                   Dismiss flag
                 </Button>
               ) : (
-                <Button
-                  variant="destructive"
-                  disabled={!note.trim() || !(tokens > 0) || clawback.isPending}
-                  onClick={() =>
+                <HoldToConfirmButton
+                  disabled={!note.trim() || !(tokens > 0)}
+                  pending={clawback.isPending}
+                  onConfirm={() =>
                     clawback.mutate(
                       { userId: flag.userId, amount: tokens, reason: note.trim(), flagId: flag.id },
                       { onSuccess: onClose },
                     )
                   }
                 >
-                  Take back {tokens > 0 ? Math.min(tokens, wallet?.balance ?? 0) : ""} tokens
-                </Button>
+                  Hold to take back {tokens > 0 ? Math.min(tokens, wallet?.balance ?? 0) : ""}{" "}
+                  tokens
+                </HoldToConfirmButton>
               )}
             </>
           )}

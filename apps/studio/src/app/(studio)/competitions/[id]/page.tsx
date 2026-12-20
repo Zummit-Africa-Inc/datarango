@@ -23,6 +23,7 @@ import {
   Badge,
   CompetitionGradesPanel,
   Button,
+  ConfirmDestructive,
   createColumns,
   DataTable,
   Dialog,
@@ -316,6 +317,8 @@ export default function CompetitionDetailPage() {
           title={t("deleteTitle", { title: competition.title })}
           body={isDraft ? t("deleteBody") : t("deleteOpenBody")}
           confirmLabel={t("delete")}
+          mode="type"
+          phrase={competition.title}
           pending={remove.isPending}
           onCancel={() => setConfirm(null)}
           onConfirm={() =>
@@ -595,10 +598,13 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
   );
 };
 
+/** Deleting types the competition's title; closing (also final) is held. */
 const ConfirmDialog = ({
   title,
   body,
   confirmLabel,
+  mode,
+  phrase,
   pending,
   onCancel,
   onConfirm,
@@ -606,30 +612,24 @@ const ConfirmDialog = ({
   title: string;
   body: string;
   confirmLabel: string;
+  mode: "type" | "hold";
+  phrase?: string;
   pending: boolean;
   onCancel: () => void;
   onConfirm: () => void;
-}) => {
-  const t = useTranslations("console.competitionDetail");
-  return (
-    <Dialog open onOpenChange={(o) => !o && onCancel()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{body}</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onCancel}>
-            {t("cancel")}
-          </Button>
-          <Button variant="destructive" disabled={pending} onClick={onConfirm}>
-            {confirmLabel}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-};
+}) => (
+  <ConfirmDestructive
+    open
+    onOpenChange={(o) => !o && onCancel()}
+    title={title}
+    description={body}
+    mode={mode}
+    phrase={phrase}
+    confirmLabel={confirmLabel}
+    pending={pending}
+    onConfirm={onConfirm}
+  />
+);
 
 const CloseConfirm = ({
   competition,
@@ -644,7 +644,8 @@ const CloseConfirm = ({
     <ConfirmDialog
       title={t("title", { title: competition.title })}
       body={t("body")}
-      confirmLabel={t("confirm")}
+      confirmLabel={t("hold")}
+      mode="hold"
       pending={close.isPending}
       onCancel={onDone}
       onConfirm={() => close.mutate(undefined, { onSuccess: onDone })}

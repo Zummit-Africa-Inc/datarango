@@ -9,12 +9,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
+  ConfirmDestructive,
   PageLayout,
   PropertyList,
   Skeleton,
@@ -160,35 +155,20 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
       </section>
 
       {confirming && (
-        <Dialog open onOpenChange={(open) => !open && setConfirming(false)}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Suspend {org.name}?</DialogTitle>
-              <DialogDescription>
-                Members whose sign-in is managed by {org.name} are blocked until it&apos;s restored.
-                Owners and admins can still sign in to sort out billing. A later billing event (a
-                payment, say) can lift the suspension.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button variant="ghost" onClick={() => setConfirming(false)}>
-                Cancel
-              </Button>
-              <Button
-                variant="destructive"
-                disabled={setSuspended.isPending}
-                onClick={() =>
-                  setSuspended.mutate(
-                    { orgId, suspended: true },
-                    { onSuccess: () => setConfirming(false) },
-                  )
-                }
-              >
-                Suspend
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        <ConfirmDestructive
+          open
+          onOpenChange={(open) => !open && setConfirming(false)}
+          title={`Suspend ${org.name}?`}
+          description={`Members whose sign-in is managed by ${org.name} are blocked until it's restored. Owners and admins can still sign in to sort out billing. A later billing event (a payment, say) can lift the suspension.`}
+          confirmLabel="Hold to suspend"
+          pending={setSuspended.isPending}
+          onConfirm={() =>
+            setSuspended.mutate(
+              { orgId, suspended: true },
+              { onSuccess: () => setConfirming(false) },
+            )
+          }
+        />
       )}
     </div>
   );

@@ -7,6 +7,7 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
   Dialog,
   DialogContent,
@@ -380,41 +381,30 @@ const DeleteFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void 
   const [reason, setReason] = useState("");
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-xl">
-        <DialogHeader>
-          <DialogTitle>Delete {flag.name}?</DialogTitle>
-          <DialogDescription className="font-mono">{flag.key}</DialogDescription>
-        </DialogHeader>
-        <p className="text-sm">
-          {flag.enabled
-            ? `This flag is on (${flagReach(flag).toLowerCase()}). Deleting it turns the feature off for everyone straight away, wherever the code still checks this key.`
-            : "This flag is off, so nobody loses anything. Code that still checks this key keeps reading it as off."}{" "}
-          Its changes stay in the history below.
-        </p>
-        <Field label="Reason" htmlFor="delete-flag-reason" hint="Kept in the flag's changes.">
-          <Input
-            id="delete-flag-reason"
-            value={reason}
-            onChange={(e) => setReason(e.target.value)}
-          />
-        </Field>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button
-            variant="danger"
-            disabled={reason.trim().length < 3 || remove.isPending}
-            onClick={() =>
-              remove.mutate({ key: flag.key, reason: reason.trim() }, { onSuccess: onClose })
-            }
-          >
-            Delete flag
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmDestructive
+      open
+      onOpenChange={(open) => !open && onClose()}
+      mode="type"
+      phrase={flag.name}
+      title={`Delete ${flag.name}?`}
+      description={<span className="font-mono">{flag.key}</span>}
+      confirmLabel="Delete flag"
+      confirmDisabled={reason.trim().length < 3}
+      pending={remove.isPending}
+      onConfirm={() =>
+        remove.mutate({ key: flag.key, reason: reason.trim() }, { onSuccess: onClose })
+      }
+    >
+      <p className="text-sm">
+        {flag.enabled
+          ? `This flag is on (${flagReach(flag).toLowerCase()}). Deleting it turns the feature off for everyone straight away, wherever the code still checks this key.`
+          : "This flag is off, so nobody loses anything. Code that still checks this key keeps reading it as off."}{" "}
+        Its changes stay in the history below.
+      </p>
+      <Field label="Reason" htmlFor="delete-flag-reason" hint="Kept in the flag's changes.">
+        <Input id="delete-flag-reason" value={reason} onChange={(e) => setReason(e.target.value)} />
+      </Field>
+    </ConfirmDestructive>
   );
 };
 

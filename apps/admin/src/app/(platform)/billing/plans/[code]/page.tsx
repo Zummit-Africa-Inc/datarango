@@ -6,7 +6,15 @@ import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
-import { Badge, Button, Input, PageLayout, PropertyList, Skeleton } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  ConfirmDestructive,
+  Input,
+  PageLayout,
+  PropertyList,
+  Skeleton,
+} from "@datarango/ui";
 
 import { Field, FormActions, FormSection } from "@/components/form";
 import { Notice, formatDate } from "@/components/people-ui";
@@ -188,18 +196,41 @@ const Manage = ({ plan }: { plan: PriceBookPlan }) => {
           />
         </Field>
         <div className="flex items-end">
-          <Button
-            variant={plan.enabled ? "destructive" : "secondary"}
-            disabled={saleReason.trim().length < 3 || setEnabled.isPending}
-            onClick={() =>
-              setEnabled.mutate(
-                { code: plan.code, enabled: !plan.enabled, reason: saleReason.trim() },
-                { onSuccess: () => setSaleReason("") },
-              )
-            }
-          >
-            {plan.enabled ? "Take off sale" : "Put on sale"}
-          </Button>
+          {plan.enabled ? (
+            <ConfirmDestructive
+              title={`Take ${plan.name} off sale?`}
+              description="New customers can't choose it until it's put back on sale. Nobody already on it is affected."
+              confirmLabel="Hold to take off sale"
+              pending={setEnabled.isPending}
+              onConfirm={() =>
+                setEnabled.mutate(
+                  { code: plan.code, enabled: false, reason: saleReason.trim() },
+                  { onSuccess: () => setSaleReason("") },
+                )
+              }
+              trigger={
+                <Button
+                  variant="destructive"
+                  disabled={saleReason.trim().length < 3 || setEnabled.isPending}
+                >
+                  Take off sale
+                </Button>
+              }
+            />
+          ) : (
+            <Button
+              variant="secondary"
+              disabled={saleReason.trim().length < 3 || setEnabled.isPending}
+              onClick={() =>
+                setEnabled.mutate(
+                  { code: plan.code, enabled: true, reason: saleReason.trim() },
+                  { onSuccess: () => setSaleReason("") },
+                )
+              }
+            >
+              Put on sale
+            </Button>
+          )}
         </div>
       </FormSection>
     </>

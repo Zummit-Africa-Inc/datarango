@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import {
   Button,
+  ConfirmDestructive,
   Dialog,
   DialogClose,
   DialogContent,
@@ -34,28 +35,15 @@ export const CloseDialog = ({
 }) => {
   const close = useCloseCompetition();
   return (
-    <Dialog open onOpenChange={(o) => !o && onDone()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Close {competition.title}?</DialogTitle>
-          <DialogDescription>
-            Entries stop and the leaderboard becomes final. A closed competition can&apos;t reopen.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="ghost">Keep it open</Button>
-          </DialogClose>
-          <Button
-            variant="destructive"
-            disabled={close.isPending}
-            onClick={() => close.mutate({ competitionId: competition.id }, { onSuccess: onDone })}
-          >
-            {close.isPending ? "Closing…" : "Close competition"}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmDestructive
+      open
+      onOpenChange={(o) => !o && onDone()}
+      title={`Close ${competition.title}?`}
+      description="Entries stop and the leaderboard becomes final. A closed competition can't reopen."
+      confirmLabel="Hold to close"
+      pending={close.isPending}
+      onConfirm={() => close.mutate({ competitionId: competition.id }, { onSuccess: onDone })}
+    />
   );
 };
 

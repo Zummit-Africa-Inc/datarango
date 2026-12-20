@@ -3,16 +3,7 @@
 import { Link2, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 
-import {
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  Skeleton,
-} from "@datarango/ui";
+import { Button, ConfirmDestructive, Skeleton } from "@datarango/ui";
 
 import { formatRelative } from "@/components/people-ui";
 import { useSignOutEverywhere, useStaffMe } from "@/hooks/people";
@@ -88,29 +79,15 @@ export default function SignInSettingsPage() {
       </section>
 
       {confirming && (
-        <Dialog open onOpenChange={(open) => !open && setConfirming(false)}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Sign out everywhere?</DialogTitle>
-              <DialogDescription>
-                Your other sessions stop within ten minutes. You&apos;ll be signed out here now and
-                can sign straight back in with Trustaige.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button variant="ghost" onClick={() => setConfirming(false)}>
-                Cancel
-              </Button>
-              <Button
-                variant="destructive"
-                disabled={signOutEverywhere.isPending}
-                onClick={() => signOutEverywhere.mutate({}, { onSuccess: () => void signOut() })}
-              >
-                Sign out everywhere
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        <ConfirmDestructive
+          open
+          onOpenChange={(open) => !open && setConfirming(false)}
+          title="Sign out everywhere?"
+          description="Your other sessions stop within ten minutes. You'll be signed out here now and can sign straight back in with Trustaige."
+          confirmLabel="Hold to sign out everywhere"
+          pending={signOutEverywhere.isPending}
+          onConfirm={() => signOutEverywhere.mutate({}, { onSuccess: () => void signOut() })}
+        />
       )}
     </div>
   );

@@ -9,13 +9,8 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   PageLayout,
   PropertyList,
   Skeleton,
@@ -129,34 +124,17 @@ const UserDetail = ({ userId }: { userId: string }) => {
       </section>
 
       {confirming && (
-        <Dialog open onOpenChange={(open) => !open && setConfirming(false)}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Suspend {user.displayName}?</DialogTitle>
-              <DialogDescription>
-                They are signed out and can&apos;t sign in until restored. Their courses, progress
-                and memberships are kept.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button variant="ghost" onClick={() => setConfirming(false)}>
-                Cancel
-              </Button>
-              <Button
-                variant="destructive"
-                disabled={setActive.isPending}
-                onClick={() =>
-                  setActive.mutate(
-                    { userId, active: false },
-                    { onSuccess: () => setConfirming(false) },
-                  )
-                }
-              >
-                Suspend
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        <ConfirmDestructive
+          open
+          onOpenChange={(open) => !open && setConfirming(false)}
+          title={`Suspend ${user.displayName}?`}
+          description="They are signed out and can't sign in until restored. Their courses, progress and memberships are kept."
+          confirmLabel="Hold to suspend"
+          pending={setActive.isPending}
+          onConfirm={() =>
+            setActive.mutate({ userId, active: false }, { onSuccess: () => setConfirming(false) })
+          }
+        />
       )}
     </div>
   );

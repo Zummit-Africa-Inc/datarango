@@ -11,6 +11,7 @@ import {
   Badge,
   CompetitionGradesPanel,
   Button,
+  ConfirmDestructive,
   createColumns,
   DataTable,
   Dialog,
@@ -299,32 +300,22 @@ export default function CompetitionDetailPage() {
         <CloseDialog competition={competition} onDone={() => setDialog(null)} />
       )}
       {dialog === "delete" && (
-        <Dialog open onOpenChange={(o) => !o && setDialog(null)}>
-          <DialogContent className="sm:max-w-md">
-            <DialogHeader>
-              <DialogTitle>Delete {competition.title}?</DialogTitle>
-              <DialogDescription>
-                {isDraft
-                  ? "The draft is removed for good. Nobody has seen it yet, so nothing else changes."
-                  : "It's removed for good. Nobody has submitted yet; everyone who joined is notified."}
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button variant="ghost">Cancel</Button>
-              </DialogClose>
-              <Button
-                variant="destructive"
-                disabled={remove.isPending}
-                onClick={() =>
-                  remove.mutate(undefined, { onSuccess: () => router.replace("/competitions") })
-                }
-              >
-                {remove.isPending ? "Deleting…" : "Delete"}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        <ConfirmDestructive
+          open
+          onOpenChange={(o) => !o && setDialog(null)}
+          mode="type"
+          phrase={competition.title}
+          title={`Delete ${competition.title}?`}
+          description={
+            isDraft
+              ? "The draft is removed for good. Nobody has seen it yet, so nothing else changes."
+              : "It's removed for good. Nobody has submitted yet; everyone who joined is notified."
+          }
+          pending={remove.isPending}
+          onConfirm={() =>
+            remove.mutate(undefined, { onSuccess: () => router.replace("/competitions") })
+          }
+        />
       )}
     </PageLayout>
   );

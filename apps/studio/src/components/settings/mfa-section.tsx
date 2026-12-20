@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { ApiError, getApi } from "@datarango/api";
 import { useUser } from "@datarango/auth";
-import { Button, OtpInput, QrCode } from "@datarango/ui";
+import { Button, ConfirmDestructive, OtpInput, QrCode } from "@datarango/ui";
 
 interface Enrollment {
   secret: string;
@@ -140,21 +140,26 @@ export const MfaSection = () => {
         </div>
       )}
 
-      {stage === "disable" && (
-        <div className="space-y-3 border-t pt-4">
-          <p className="text-sm font-medium">Enter a code to turn off two-factor authentication</p>
+      <ConfirmDestructive
+        open={stage === "disable"}
+        onOpenChange={(open) => {
+          if (open) return;
+          setStage("idle");
+          setOtp("");
+          setError(null);
+        }}
+        title="Turn off two-factor authentication?"
+        description="Signing in will only need your password. Enter a code from your authenticator app, then hold to turn it off."
+        confirmLabel="Hold to disable 2FA"
+        confirmDisabled={otp.length !== 6}
+        pending={busy}
+        onConfirm={disable}
+      >
+        <div className="space-y-2">
           <OtpInput length={6} value={otp} onChange={setOtp} />
           {error && <p className="text-danger text-sm">{error}</p>}
-          <div className="flex gap-2">
-            <Button variant="destructive" onClick={disable} disabled={busy || otp.length !== 6}>
-              {busy ? "Disabling…" : "Disable 2FA"}
-            </Button>
-            <Button variant="ghost" onClick={() => setStage("idle")}>
-              Cancel
-            </Button>
-          </div>
         </div>
-      )}
+      </ConfirmDestructive>
     </section>
   );
 };
