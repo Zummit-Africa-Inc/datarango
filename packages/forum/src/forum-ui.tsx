@@ -6,6 +6,7 @@ import { useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   Dialog,
   DialogClose,
   DialogContent,
@@ -250,13 +251,18 @@ export const reasonOk = (reason: string, required: boolean) => {
   return required ? length >= REASON_MIN && length <= REASON_MAX : length <= REASON_MAX;
 };
 
-/** Confirm a moderation step, with a reason box when one is required. */
+/**
+ * Confirm a moderation step, with a reason box when one is required. A
+ * destructive step (hide, remove, lock, suspend, ban, delete) is confirmed by
+ * holding the button, like every destructive action on the platform.
+ */
 export const ReasonDialog = ({
   open,
   onOpenChange,
   title,
   description,
   confirmLabel,
+  holdLabel,
   reasonRequired,
   destructive,
   pending,
@@ -268,6 +274,8 @@ export const ReasonDialog = ({
   title: string;
   description: string;
   confirmLabel: string;
+  /** The hold button's text when `destructive`, e.g. "Hold to ban". */
+  holdLabel?: string;
   reasonRequired: boolean;
   destructive?: boolean;
   pending?: boolean;
@@ -276,6 +284,29 @@ export const ReasonDialog = ({
 }) => {
   const t = useTranslations("forum");
   const [reason, setReason] = useState("");
+  const setOpen = (next: boolean) => {
+    if (!next) setReason("");
+    onOpenChange(next);
+  };
+
+  if (destructive) {
+    return (
+      <ConfirmDestructive
+        open={open}
+        onOpenChange={setOpen}
+        title={title}
+        description={description}
+        confirmLabel={holdLabel ?? confirmLabel}
+        confirmDisabled={!reasonOk(reason, reasonRequired)}
+        pending={pending}
+        onConfirm={() => onConfirm(reason.trim())}
+      >
+        {children}
+        <ReasonField value={reason} onChange={setReason} required={reasonRequired} />
+      </ConfirmDestructive>
+    );
+  }
+
   return (
     <Dialog
       open={open}
@@ -298,7 +329,6 @@ export const ReasonDialog = ({
             <Button variant="outline">{t("cancel")}</Button>
           </DialogClose>
           <Button
-            variant={destructive ? "destructive" : "default"}
             disabled={pending || !reasonOk(reason, reasonRequired)}
             onClick={() => onConfirm(reason.trim())}
           >

@@ -15,7 +15,15 @@ import {
 } from "lucide-react";
 
 import { ProctoringPermissionChecklist } from "./shared/proctoring-permission-checklist";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  ConfirmDestructive,
+} from "@datarango/ui";
 import type { ProctoringPermissionError } from "../hooks/use-proctoring-permissions";
 import { ProctoringVideoPreview } from "./shared/proctoring-video-preview";
 import { ProctoringStatusBar } from "./shared/proctoring-status-bar";
@@ -264,9 +272,13 @@ export function ProctoringLearnerFlow({
             <p className="text-muted-foreground text-xs">{t("session.eyebrow")}</p>
             <h1 className="truncate text-xl font-semibold">{examTitle}</h1>
           </div>
-          <Button variant="danger" onClick={() => void endSession()}>
-            {t("session.end")}
-          </Button>
+          <ConfirmDestructive
+            trigger={<Button variant="danger">{t("session.end")}</Button>}
+            title={t("session.endTitle")}
+            description={t("session.endBody")}
+            confirmLabel={t("session.holdToEnd")}
+            onConfirm={() => void endSession()}
+          />
         </header>
 
         <ProctoringStatusBar

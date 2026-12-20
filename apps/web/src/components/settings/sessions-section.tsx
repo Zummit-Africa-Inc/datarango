@@ -3,19 +3,11 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-import {
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@datarango/ui";
+import { Button, ConfirmDestructive } from "@datarango/ui";
 
 import { useSignOutOtherDevices } from "@/hooks/account";
 
-/** "Log out of all devices", keeping the one you're on. */
+/** "Log out of all devices", keeping the one you're on. Held to confirm. */
 export const SessionsSection = () => {
   const t = useTranslations("settings");
   const signOut = useSignOutOtherDevices();
@@ -33,28 +25,15 @@ export const SessionsSection = () => {
         </Button>
       </div>
 
-      {confirming && (
-        <Dialog open onOpenChange={(open) => !open && setConfirming(false)}>
-          <DialogContent className="sm:max-w-md">
-            <DialogHeader>
-              <DialogTitle>{t("sessions.confirmTitle")}</DialogTitle>
-              <DialogDescription>{t("sessions.confirmBody")}</DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button variant="ghost" onClick={() => setConfirming(false)}>
-                {t("cancel")}
-              </Button>
-              <Button
-                variant="destructive"
-                disabled={signOut.isPending}
-                onClick={() => signOut.mutate(undefined, { onSuccess: () => setConfirming(false) })}
-              >
-                {signOut.isPending ? t("sessions.submitting") : t("sessions.submit")}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      )}
+      <ConfirmDestructive
+        open={confirming}
+        onOpenChange={setConfirming}
+        title={t("sessions.confirmTitle")}
+        description={t("sessions.confirmBody")}
+        confirmLabel={t("sessions.holdToSubmit")}
+        pending={signOut.isPending}
+        onConfirm={() => signOut.mutate(undefined, { onSuccess: () => setConfirming(false) })}
+      />
     </section>
   );
 };

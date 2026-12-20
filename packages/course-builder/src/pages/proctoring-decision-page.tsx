@@ -8,6 +8,7 @@ import { ArrowLeft } from "lucide-react";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   DataTable,
   Label,
   PageLayout,
@@ -50,6 +51,7 @@ export function ProctoringDecisionPage({
   const decide = useDecide(scope, sessionId);
   const [outcome, setOutcome] = useState<ProctoringOutcome | null>(null);
   const [rationale, setRationale] = useState("");
+  const [confirmingInvalidate, setConfirmingInvalidate] = useState(false);
 
   const timelineColumns = useMemo(
     () =>
@@ -217,7 +219,8 @@ export function ProctoringDecisionPage({
           className="border-border bg-card space-y-4 rounded-xs border p-4"
           onSubmit={(e) => {
             e.preventDefault();
-            if (outcome) decide.mutate({ outcome, rationale: rationale.trim() });
+            if (outcome === "invalidated") setConfirmingInvalidate(true);
+            else if (outcome) decide.mutate({ outcome, rationale: rationale.trim() });
           }}
         >
           <p className="text-sm font-medium">
@@ -260,6 +263,21 @@ export function ProctoringDecisionPage({
           </Button>
         </form>
       )}
+      {/* Voiding a result is destructive, so it is held to confirm; outside the form. */}
+      <ConfirmDestructive
+        open={confirmingInvalidate}
+        onOpenChange={setConfirmingInvalidate}
+        title={t("invalidateTitle")}
+        description={t("outcomeHint.invalidated")}
+        confirmLabel={t("holdToInvalidate")}
+        pending={decide.isPending}
+        onConfirm={() =>
+          decide.mutate(
+            { outcome: "invalidated", rationale: rationale.trim() },
+            { onSuccess: () => setConfirmingInvalidate(false) },
+          )
+        }
+      />
     </PageLayout>
   );
 }

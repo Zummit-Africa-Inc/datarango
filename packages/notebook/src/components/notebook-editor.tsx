@@ -23,7 +23,7 @@ import {
   Type,
 } from "lucide-react";
 
-import { Badge, Button, Markdown, cn } from "@datarango/ui";
+import { Badge, Button, ConfirmDestructive, Markdown, cn } from "@datarango/ui";
 
 import { readNotebook, saveNotebook } from "../contents";
 import { type KernelClient } from "../kernel";
@@ -139,6 +139,10 @@ export const NotebookEditor = ({
   const [selected, setSelected] = useState<string | null>(null);
   const [editingMarkdown, setEditingMarkdown] = useState<string | null>(null);
   const [saveState, setSaveState] = useState<SaveState>("saved");
+  // Restarting loses the kernel's state and deleting a cell loses its code: both held to confirm.
+  const [confirming, setConfirming] = useState<
+    { kind: "restart" } | { kind: "deleteCell"; id: string } | null
+  >(null);
 
   const base = useRef<NotebookDocument | null>(null);
   const cellsRef = useRef<EditorCell[]>([]);
@@ -436,7 +440,12 @@ export const NotebookEditor = ({
         >
           <Square /> {t("interrupt")}
         </Button>
-        <Button size="sm" variant="ghost" disabled={!kernel} onClick={() => void restart()}>
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={!kernel}
+          onClick={() => setConfirming({ kind: "restart" })}
+        >
           <RotateCcw /> {t("restart")}
         </Button>
         <span className="bg-border mx-1 h-5 w-px" />
@@ -467,11 +476,38 @@ export const NotebookEditor = ({
             onChange={(source) => update(cell.id, (c) => ({ ...c, source }))}
             onRun={(advance) => runCell(cell.id, advance)}
             onMove={(delta) => move(cell.id, delta)}
-            onDelete={() => remove(cell.id)}
+            onDelete={() =>
+              // An empty cell has nothing to lose; one with code or text is confirmed.
+              cell.source.trim()
+                ? setConfirming({ kind: "deleteCell", id: cell.id })
+                : remove(cell.id)
+            }
             onSetType={(type) => setType(cell.id, type)}
           />
         ))}
       </div>
+
+      <ConfirmDestructive
+        open={confirming?.kind === "restart"}
+        onOpenChange={(open) => !open && setConfirming(null)}
+        title={t("restartTitle")}
+        description={t("restartBody")}
+        confirmLabel={t("holdToRestart")}
+        onConfirm={() => {
+          setConfirming(null);
+          void restart();
+        }}
+      />
+      <ConfirmDestructive
+        open={confirming?.kind === "deleteCell"}
+        onOpenChange={(open) => !open && setConfirming(null)}
+        title={t("deleteCellTitle")}
+        description={t("deleteCellBody")}
+        onConfirm={() => {
+          if (confirming?.kind === "deleteCell") remove(confirming.id);
+          setConfirming(null);
+        }}
+      />
 
       <div className="flex justify-center gap-2 pt-1">
         <Button size="sm" variant="outline" onClick={() => insertAfter(null, "code")}>

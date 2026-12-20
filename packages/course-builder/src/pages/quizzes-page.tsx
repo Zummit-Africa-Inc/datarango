@@ -7,15 +7,8 @@ import { ExternalLink, Trash2 } from "lucide-react";
 
 import {
   Badge,
-  Button,
+  ConfirmDestructive,
   DataTable,
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   PageLayout,
   Skeleton,
   createColumns,
@@ -142,25 +135,16 @@ const DeleteQuizDialog = ({ quiz, onDone }: { quiz: Quiz; onDone: () => void }) 
   const t = useTranslations("courseBuilder.quizzes.deleteDialog");
   const remove = useDeleteQuiz();
   return (
-    <Dialog open onOpenChange={(o) => !o && onDone()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("title", { title: quiz.title })}</DialogTitle>
-          <DialogDescription>{t("description")}</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="ghost">{t("cancel")}</Button>
-          </DialogClose>
-          <Button
-            variant="destructive"
-            disabled={remove.isPending}
-            onClick={() => remove.mutate({ quizId: quiz.id }, { onSuccess: onDone })}
-          >
-            {remove.isPending ? t("deleting") : t("confirm")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmDestructive
+      open
+      onOpenChange={(o) => !o && onDone()}
+      title={t("title", { title: quiz.title })}
+      description={t("description")}
+      mode="type"
+      phrase={quiz.title}
+      confirmLabel={t("confirm")}
+      pending={remove.isPending}
+      onConfirm={() => remove.mutate({ quizId: quiz.id }, { onSuccess: onDone })}
+    />
   );
 };

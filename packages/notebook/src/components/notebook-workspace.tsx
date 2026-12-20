@@ -6,6 +6,7 @@ import { Check, FileText, Loader2, Pencil, RefreshCw, Trash2, X } from "lucide-r
 
 import {
   Button,
+  ConfirmDestructive,
   Input,
   Sheet,
   SheetContent,
@@ -325,48 +326,43 @@ const FileRow = ({
           </span>
         </span>
       </button>
-      {mode === "confirm-delete" ? (
-        <>
-          <Button
-            size="xs"
-            variant="destructive"
-            disabled={busy}
-            onClick={() => void act(onDelete)}
-          >
-            {t("delete")}
-          </Button>
-          <Button
-            size="icon-xs"
-            variant="ghost"
-            aria-label={t("cancel")}
-            onClick={() => setMode("view")}
-          >
-            <X />
-          </Button>
-        </>
-      ) : (
-        <div className="hidden gap-0.5 group-hover:flex">
-          <Button
-            size="icon-xs"
-            variant="ghost"
-            aria-label={t("rename")}
-            title={t("rename")}
-            onClick={() => setMode("rename")}
-          >
-            <Pencil />
-          </Button>
-          <Button
-            size="icon-xs"
-            variant="ghost"
-            aria-label={t("delete")}
-            title={t("delete")}
-            onClick={() => setMode("confirm-delete")}
-          >
-            <Trash2 />
-          </Button>
-        </div>
-      )}
-      {error && <p className="text-destructive text-[11px]">{error}</p>}
+      <div className="hidden gap-0.5 group-hover:flex">
+        <Button
+          size="icon-xs"
+          variant="ghost"
+          aria-label={t("rename")}
+          title={t("rename")}
+          onClick={() => setMode("rename")}
+        >
+          <Pencil />
+        </Button>
+        <Button
+          size="icon-xs"
+          variant="ghost"
+          aria-label={t("delete")}
+          title={t("delete")}
+          onClick={() => setMode("confirm-delete")}
+        >
+          <Trash2 />
+        </Button>
+      </div>
+      <ConfirmDestructive
+        open={mode === "confirm-delete"}
+        onOpenChange={(open) => {
+          if (open) return;
+          setMode("view");
+          setError(null);
+        }}
+        title={t("deleteFileTitle", { name: file.name })}
+        description={t("deleteFileBody")}
+        mode="type"
+        phrase={file.name}
+        confirmLabel={t("delete")}
+        pending={busy}
+        onConfirm={() => void act(onDelete)}
+      >
+        {error && <p className="text-destructive text-sm">{error}</p>}
+      </ConfirmDestructive>
     </li>
   );
 };

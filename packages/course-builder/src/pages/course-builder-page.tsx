@@ -20,6 +20,7 @@ import {
   Button,
   CatalogueCover,
   CatalogueThumbnail,
+  ConfirmDestructive,
   EmptyState,
   Input,
   Loader,
@@ -563,6 +564,7 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
   const courseId = tree.course.id;
   const submit = useSubmitForReview(courseId);
   const withdraw = useWithdrawFromReview(courseId);
+  const [confirmingWithdraw, setConfirmingWithdraw] = useState(false);
   const orgId = tree.course.orgId;
   const publishToOrg = usePublishOrgCourse(courseId, orgId ?? "");
   const setVisibility = useSetOrgCourseVisibility(courseId, orgId ?? "");
@@ -688,9 +690,24 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
       {status === "review" ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-foreground-muted text-sm">{t("inReview")}</p>
-          <Button variant="outline" disabled={withdraw.isPending} onClick={() => withdraw.mutate()}>
+          <Button
+            variant="outline"
+            disabled={withdraw.isPending}
+            onClick={() => setConfirmingWithdraw(true)}
+          >
             {withdraw.isPending ? t("withdrawing") : t("withdraw")}
           </Button>
+          <ConfirmDestructive
+            open={confirmingWithdraw}
+            onOpenChange={setConfirmingWithdraw}
+            title={t("withdrawTitle")}
+            description={t("withdrawBody")}
+            confirmLabel={t("holdToWithdraw")}
+            pending={withdraw.isPending}
+            onConfirm={() =>
+              withdraw.mutate(undefined, { onSuccess: () => setConfirmingWithdraw(false) })
+            }
+          />
         </div>
       ) : status === "draft" && orgId && !isPublic ? (
         <Button
