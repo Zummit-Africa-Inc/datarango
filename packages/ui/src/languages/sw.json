@@ -969,6 +969,7 @@
     "prefs": {
       "title": "Tunachokutumia",
       "body": "Barua pepe za usalama wa akaunti (uthibitishaji wa kuingia, kuweka upya nenosiri) hutumwa kila mara.",
+      "pushNote": "Arifa za push huenda kwenye vivinjari na simu ulizoziwasha, na hufuata za ndani ya programu: ukizima ndani ya programu, push nazo husimama.",
       "switch": "{category} kupitia {channel}",
       "general": {
         "label": "Kozi na vyeti",
@@ -984,7 +985,8 @@
       },
       "channel": {
         "email": "Barua pepe",
-        "inApp": "Ndani ya programu"
+        "inApp": "Ndani ya programu",
+        "push": "Push"
       },
       "newsletter": {
         "label": "Jarida la Datarango",

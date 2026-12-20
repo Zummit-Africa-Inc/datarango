@@ -969,6 +969,7 @@
     "prefs": {
       "title": "Lo que te enviamos",
       "body": "Los correos de seguridad de la cuenta (verificación de inicio de sesión, restablecimiento de contraseña) se envían siempre.",
+      "pushNote": "Las notificaciones push llegan a los navegadores y teléfonos donde las activaste y siguen a las de la app: si desactivas «En la app», también se detienen.",
       "switch": "{category} por {channel}",
       "general": {
         "label": "Cursos y certificados",
@@ -984,7 +985,8 @@
       },
       "channel": {
         "email": "Correo",
-        "inApp": "En la app"
+        "inApp": "En la app",
+        "push": "Push"
       },
       "newsletter": {
         "label": "Boletín de Datarango",

@@ -1042,6 +1042,7 @@
     "prefs": {
       "title": "Was wir dir senden",
       "body": "E-Mails zur Kontosicherheit (Anmeldebestätigung, Passwortzurücksetzungen) werden immer gesendet.",
+      "pushNote": "Push geht an die Browser und Telefone, auf denen du es aktiviert hast, und folgt In-App: Schaltest du In-App aus, endet auch Push.",
       "switch": "{category} per {channel}",
       "general": {
         "label": "Kurse und Zertifikate",
@@ -1057,7 +1058,8 @@
       },
       "channel": {
         "email": "E-Mail",
-        "inApp": "In-App"
+        "inApp": "In-App",
+        "push": "Push"
       },
       "newsletter": {
         "label": "Datarango-Newsletter",

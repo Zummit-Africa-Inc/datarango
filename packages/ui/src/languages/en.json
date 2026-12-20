@@ -1042,6 +1042,7 @@
     "prefs": {
       "title": "What we send you",
       "body": "Account security emails (sign-in verification, password resets) are always sent.",
+      "pushNote": "Push goes to the browsers and phones where you've turned it on, and follows in-app: switch in-app off and push stops too.",
       "switch": "{category} by {channel}",
       "general": {
         "label": "Courses and certificates",
@@ -1057,7 +1058,8 @@
       },
       "channel": {
         "email": "Email",
-        "inApp": "In-app"
+        "inApp": "In-app",
+        "push": "Push"
       },
       "newsletter": {
         "label": "Datarango newsletter",

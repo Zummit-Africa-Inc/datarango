@@ -10,13 +10,24 @@ self.addEventListener("push", (event) => {
   }
   const title = data.title || "Datarango";
   event.waitUntil(
-    self.registration.showNotification(title, {
-      body: data.body || "",
-      icon: "/favicon.ico",
-      tag: data.id || undefined,
-      // Urgent ones stay until dismissed.
-      requireInteraction: data.priority === "urgent",
-      data: { href: data.href || "/dashboard/notifications" },
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+      // Every inbox entry is pushed. While a dashboard page is in view it
+      // already toasts new entries (useNotificationToasts in the learner
+      // shell), so a system banner on top would say the same thing twice.
+      // Browsers allow a silent push while a page of ours is visible.
+      const toasting = windows.some(
+        (w) => w.visibilityState === "visible" && new URL(w.url).pathname.startsWith("/dashboard"),
+      );
+      if (toasting) return undefined;
+      return self.registration.showNotification(title, {
+        body: data.body || "",
+        icon: "/favicon.ico",
+        // The inbox entry's id, so a repeat about the same entry replaces it.
+        tag: data.id || undefined,
+        // Urgent ones stay until dismissed.
+        requireInteraction: data.priority === "urgent",
+        data: { href: data.href || "/dashboard/notifications" },
+      });
     }),
   );
 });

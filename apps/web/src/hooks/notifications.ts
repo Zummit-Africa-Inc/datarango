@@ -78,8 +78,11 @@ export const useMarkAllRead = () => {
 
 // ── Preferences ────────────────────────────────────────────────────────────
 
-/** Channels a preference addresses. Push arrives with web push. */
-export type PreferenceChannel = "email" | "inApp";
+/**
+ * Channels a preference addresses. `push` is one switch per category for every
+ * device — browsers and phones alike; each device turns push on for itself.
+ */
+export type PreferenceChannel = "email" | "inApp" | "push";
 
 export interface NotificationPreference {
   category: string;

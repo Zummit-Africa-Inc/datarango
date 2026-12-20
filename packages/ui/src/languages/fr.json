@@ -969,6 +969,7 @@
     "prefs": {
       "title": "Ce que nous vous envoyons",
       "body": "Les e-mails de sécurité du compte (vérification de connexion, réinitialisations de mot de passe) sont toujours envoyés.",
+      "pushNote": "Les notifications push vont aux navigateurs et téléphones où vous les avez activées, et suivent l'application : désactivez « Dans l'application » et le push s'arrête aussi.",
       "switch": "{category} par {channel}",
       "general": {
         "label": "Cours et certificats",
@@ -984,7 +985,8 @@
       },
       "channel": {
         "email": "E-mail",
-        "inApp": "Dans l'application"
+        "inApp": "Dans l'application",
+        "push": "Push"
       },
       "newsletter": {
         "label": "Newsletter Datarango",
