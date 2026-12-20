@@ -1,23 +1,28 @@
-import { AlertOctagon, Eye, PencilLine, RotateCcw, Trash2 } from "lucide-react";
+import { AlertOctagon, Eye, PencilLine, RotateCcw, Trash2, Undo2 } from "lucide-react";
 
 import { createColumns, DateCell, StatusCell } from "@datarango/ui";
-import { PlatformOrg } from "@/hooks/operations";
+import { orgState, PlatformOrg } from "@/hooks/operations";
 
 interface CreateOrganizationColumnProps {
   /** orgs:organizations:create — edit an organization. */
   canManage: boolean;
   /** orgs:organizations:manage — suspend and restore. */
   canSuspend: boolean;
+  /** orgs:organizations:delete — schedule or cancel a deletion. */
+  canDelete: boolean;
   onView: (org: PlatformOrg) => void;
   onEdit: (org: PlatformOrg) => void;
   onSuspend: (org: PlatformOrg) => void;
   onRestore: (org: PlatformOrg) => void;
   onDelete: (org: PlatformOrg) => void;
+  onCancelDeletion: (org: PlatformOrg) => void;
 }
 
 export function createOrganizationColumns({
   canManage,
   canSuspend,
+  canDelete,
+  onCancelDeletion,
   onDelete,
   onEdit,
   onRestore,
@@ -57,38 +62,68 @@ export function createOrganizationColumns({
         id: "status",
         header: "Status",
         cell: ({ row }) => {
-          const status = row.original.suspendedAt ? "suspended" : "active";
-          return <StatusCell status={status} config={{ active: "success", suspended: "amber" }} />;
+          const state = orgState(row.original);
+          return (
+            <div className="flex flex-col gap-0.5">
+              <StatusCell
+                status={state}
+                config={{
+                  active: "success",
+                  suspended: "amber",
+                  deleting: "danger",
+                  deleted: "neutral",
+                }}
+              />
+              {state === "deleting" && (
+                <span className="text-muted-foreground text-xs">
+                  Deletes {new Date(row.original.deletionScheduledFor ?? "").toLocaleDateString()}
+                </span>
+              )}
+            </div>
+          );
         },
       },
     ],
     actions: (org) => {
-      const status = org.suspendedAt ? "suspended" : "active";
+      const state = orgState(org);
 
       return [
         { label: "View", icon: Eye, onClick: onView },
-        { label: "Edit", icon: PencilLine, onClick: onEdit, variant: "info", hidden: !canManage },
+        {
+          label: "Edit",
+          icon: PencilLine,
+          onClick: onEdit,
+          variant: "info",
+          hidden: !canManage || state === "deleted",
+        },
         {
           label: "Suspend",
           icon: AlertOctagon,
           onClick: onSuspend,
           variant: "warning",
-          hidden: status === "suspended" || !canSuspend,
+          hidden: state !== "active" || !canSuspend,
         },
         {
           label: "Restore",
           icon: RotateCcw,
           onClick: onRestore,
           variant: "success",
-          hidden: status === "active" || !canSuspend,
+          // A pending deletion keeps the org suspended; cancel the deletion instead.
+          hidden: state !== "suspended" || !canSuspend,
+        },
+        {
+          label: "Cancel deletion",
+          icon: Undo2,
+          onClick: onCancelDeletion,
+          variant: "success",
+          hidden: state !== "deleting" || !canDelete,
         },
         {
           label: "Delete",
           icon: Trash2,
           onClick: onDelete,
           variant: "destructive",
-          // Organization deletion has no backend yet; shown once it does.
-          hidden: true,
+          hidden: (state !== "active" && state !== "suspended") || !canDelete,
         },
       ];
     },

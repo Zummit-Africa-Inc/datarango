@@ -18,6 +18,7 @@ export type StaffPermission =
   | "orgs:organizations:view"
   | "orgs:organizations:create"
   | "orgs:organizations:manage"
+  | "orgs:organizations:delete"
   | "learning:courses:view"
   | "learning:courses:manage"
   | "learning:discussions:view"
