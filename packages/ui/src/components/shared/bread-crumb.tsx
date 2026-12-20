@@ -60,7 +60,7 @@ const BreadcrumbItemComponent = ({
     <Link
       href={item.href}
       className={cn(
-        "text-foreground-subtle hover:text-foreground-muted text-sm font-medium transition-colors",
+        "text-foreground-muted hover:text-foreground text-sm font-medium transition-colors",
         className,
       )}
     >
@@ -96,7 +96,7 @@ const CollapsedItems = ({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="text-foreground-subtle hover:text-foreground text-sm font-medium transition-colors"
+        className="text-foreground-muted hover:text-foreground text-sm font-medium transition-colors"
         aria-label={t("showMoreBreadcrumbs")}
       >
         {collapsedLabel}

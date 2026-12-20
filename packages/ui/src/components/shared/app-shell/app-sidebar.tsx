@@ -103,7 +103,7 @@ const LeafLink = ({
         {!collapsed && (
           <>
             <span className="truncate">{item.label}</span>
-            <span className="text-foreground-subtle ml-auto text-[0.6875rem]">{t("soon")}</span>
+            <span className="text-foreground-muted ml-auto text-[0.6875rem]">{t("soon")}</span>
           </>
         )}
       </span>
@@ -183,7 +183,7 @@ const ParentItem = ({
           className="min-w-48"
           onPointerLeave={() => setFlyout(false)}
         >
-          <DropdownMenuLabel className="text-foreground-subtle text-xs font-medium tracking-[0.06em] uppercase">
+          <DropdownMenuLabel className="text-foreground-muted text-xs font-medium tracking-[0.06em] uppercase">
             {item.label}
           </DropdownMenuLabel>
           {item.children!.map((child) => (
@@ -293,10 +293,11 @@ export const AppSidebar = ({
     <button
       type="button"
       onClick={palette.open}
-      aria-label={t("search")}
+      aria-label={collapsed ? t("search") : undefined}
+      aria-keyshortcuts="/"
       className={cn(
         itemClass,
-        "border-border bg-surface text-foreground-subtle hover:border-border-strong hover:text-foreground-muted border",
+        "border-border bg-surface text-foreground-muted hover:border-border-strong hover:text-foreground border",
         collapsed && "justify-center px-0",
       )}
     >
@@ -304,7 +305,10 @@ export const AppSidebar = ({
       {!collapsed && (
         <>
           <span className="font-normal">{t("search")}</span>
-          <kbd className="border-border text-foreground-subtle ml-auto rounded-xs border px-1.5 font-mono text-[0.6875rem]">
+          <kbd
+            aria-hidden="true"
+            className="border-border text-foreground-muted ml-auto rounded-xs border px-1.5 font-mono text-[0.6875rem]"
+          >
             /
           </kbd>
         </>
@@ -397,7 +401,7 @@ export const AppSidebar = ({
         {nav.map((group, gi) => (
           <div key={group.label ?? gi} className="space-y-0.5">
             {group.label && !collapsed && (
-              <p className="text-foreground-subtle px-3 pb-1 text-xs font-medium tracking-[0.06em] uppercase">
+              <p className="text-foreground-muted px-3 pb-1 text-xs font-medium tracking-[0.06em] uppercase">
                 {group.label}
               </p>
             )}

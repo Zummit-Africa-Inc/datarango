@@ -395,6 +395,7 @@
     "system": "System"
   },
   "common": {
+    "rowActions": "Row actions",
     "close": "Close",
     "more": "{count} more",
     "noResults": "No results",

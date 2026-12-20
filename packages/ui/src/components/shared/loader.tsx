@@ -29,9 +29,9 @@ export const Loader = ({ className }: Props) => {
     >
       <div className="text-center">
         <Logo />
-        <h6 className="text-foreground text-xl">
+        <p className="font-display text-foreground text-xl" role="status">
           {t("verbLine", { verb: verbs[verb % verbs.length] ?? "" })}
-        </h6>
+        </p>
       </div>
     </div>
   );

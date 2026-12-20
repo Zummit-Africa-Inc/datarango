@@ -117,7 +117,7 @@ export const PricingFaq = () => {
           </h2>
           <p className="text-foreground-muted mt-4">
             {t("faqLede")}{" "}
-            <Link className="text-primary underline-offset-4 hover:underline" href="/contact">
+            <Link className="text-primary underline underline-offset-4" href="/contact">
               {t("talkToUs")}
             </Link>
           </p>

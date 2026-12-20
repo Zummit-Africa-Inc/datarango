@@ -57,15 +57,16 @@ export const TopBar = ({
         aria-label={t("openNavigation")}
         className="text-foreground-muted hover:bg-muted hover:text-foreground focus-visible:ring-ring -ml-1 inline-flex size-10 items-center justify-center rounded-sm outline-none focus-visible:ring-2 lg:hidden"
       >
-        <Menu className="size-5" />
+        <Menu aria-hidden="true" className="size-5" />
       </button>
 
       <div className="min-w-0 flex-1">
         {isOverview && greeting ? (
           <div className="min-w-0">
-            <p className="font-display text-foreground truncate text-lg leading-tight font-semibold">
+            {/* The overview has no page heading of its own; the greeting is it. */}
+            <h1 className="font-display text-foreground truncate text-lg leading-tight font-semibold">
               {greeting.title}
-            </p>
+            </h1>
             {greeting.subtitle && (
               <p className="text-foreground-muted truncate text-xs">{greeting.subtitle}</p>
             )}
@@ -78,13 +79,15 @@ export const TopBar = ({
       <button
         type="button"
         onClick={palette.open}
-        aria-label={t("search")}
         aria-keyshortcuts="Control+K Meta+K /"
-        className="border-border bg-surface text-foreground-subtle hover:border-border-strong hover:text-foreground-muted focus-visible:ring-ring hidden h-10 w-72 items-center gap-2 rounded-md border px-3 text-sm outline-none focus-visible:ring-2 md:flex"
+        className="border-border bg-surface text-foreground-muted hover:border-border-strong hover:text-foreground focus-visible:ring-ring hidden h-10 w-72 items-center gap-2 rounded-md border px-3 text-sm outline-none focus-visible:ring-2 md:flex"
       >
         <Search aria-hidden="true" className="size-4" />
         <span className="truncate">{searchPlaceholder ?? t("searchPlaceholder")}</span>
-        <kbd className="border-border ml-auto shrink-0 rounded-xs border px-1.5 font-mono text-[0.6875rem] whitespace-nowrap">
+        <kbd
+          aria-hidden="true"
+          className="border-border ml-auto shrink-0 rounded-xs border px-1.5 font-mono text-[0.6875rem] whitespace-nowrap"
+        >
           {shortcut}
         </kbd>
       </button>

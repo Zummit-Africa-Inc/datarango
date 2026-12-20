@@ -173,7 +173,7 @@ export const CommandPaletteProvider = ({
                     {Icon ? <Icon /> : <span className="size-4" aria-hidden="true" />}
                     <span>{item.label}</span>
                     {item.parent && (
-                      <span className="text-foreground-subtle ml-auto text-xs">{item.parent}</span>
+                      <span className="text-foreground-muted ml-auto text-xs">{item.parent}</span>
                     )}
                   </CommandItem>
                 );

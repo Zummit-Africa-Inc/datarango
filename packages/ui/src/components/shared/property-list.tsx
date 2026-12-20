@@ -32,7 +32,7 @@ export const PropertyList = ({
             <dd
               className={cn(
                 "flex min-h-10 min-w-0 items-center",
-                empty ? "text-foreground-subtle" : "text-foreground",
+                empty ? "text-foreground-muted" : "text-foreground",
               )}
             >
               {empty ? t("empty") : value}

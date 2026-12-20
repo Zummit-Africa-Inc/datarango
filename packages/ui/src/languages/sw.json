@@ -355,6 +355,7 @@
     "system": "Mfumo"
   },
   "common": {
+    "rowActions": "Vitendo vya safu",
     "close": "Funga",
     "more": "{count} zaidi",
     "noResults": "Hakuna matokeo",

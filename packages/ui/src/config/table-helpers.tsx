@@ -2,6 +2,7 @@ import type { ColumnDef, Row, RowData } from "@tanstack/react-table";
 import { MoreVertical, type LucideIcon } from "lucide-react";
 import { format, formatDistanceToNow } from "date-fns";
 import { Fragment } from "react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 import { ColumnsWithRowClick, DataTableFeatures } from "../components/shared";
@@ -54,6 +55,7 @@ export const RowActions = <T extends object>({
   row: T;
   items: TableActionItem<T>[];
 }) => {
+  const t = useTranslations("common");
   const visible = items.filter((item) => !resolve(item.hidden, row));
   if (visible.length === 0) return null;
 
@@ -61,8 +63,8 @@ export const RowActions = <T extends object>({
     <div className="flex justify-end">
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="ghost" size="icon-sm">
-            <MoreVertical className="size-4" />
+          <Button variant="ghost" size="icon-sm" aria-label={t("rowActions")}>
+            <MoreVertical aria-hidden="true" className="size-4" />
           </Button>
         </PopoverTrigger>
         <PopoverContent align="end" className="w-44 gap-0.5 p-1">
@@ -101,6 +103,12 @@ export const RowActions = <T extends object>({
   );
 };
 
+/** Names the actions column for screen readers; it has no visible heading. */
+const ActionsHeader = () => {
+  const t = useTranslations("common");
+  return <span className="sr-only">{t("rowActions")}</span>;
+};
+
 export function createColumns<T extends object>({
   columns,
   actions,
@@ -137,7 +145,7 @@ export function createColumns<T extends object>({
   if (actions) {
     result.push({
       id: actionColumnId,
-      header: actionColumnHeader,
+      header: actionColumnHeader === "" ? () => <ActionsHeader /> : actionColumnHeader,
       enableSorting: false,
       cell: ({ row }) => <RowActions row={row.original} items={actions(row.original)} />,
     });

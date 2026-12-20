@@ -355,6 +355,7 @@
     "system": "النظام"
   },
   "common": {
+    "rowActions": "إجراءات الصف",
     "close": "إغلاق",
     "more": "{count} أخرى",
     "noResults": "لا توجد نتائج",
