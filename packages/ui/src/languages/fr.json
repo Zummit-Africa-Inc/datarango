@@ -1033,7 +1033,9 @@
       "scheduled": "Votre compte sera supprimé le {date}.",
       "scheduledByStaff": "Le support Datarango a programmé la suppression de votre compte le {date}.",
       "cancel": "Annuler la suppression",
-      "cancelling": "Annulation…"
+      "cancelling": "Annulation…",
+      "typePhrase": "SUPPRIMER",
+      "typeLabel": "Tapez <strong>{phrase}</strong> pour confirmer"
     }
   },
   "notifications": {

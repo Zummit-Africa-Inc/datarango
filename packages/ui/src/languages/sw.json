@@ -1033,7 +1033,9 @@
       "scheduled": "Akaunti yako itafutwa tarehe {date}.",
       "scheduledByStaff": "Huduma kwa wateja wa Datarango imepanga akaunti yako ifutwe tarehe {date}.",
       "cancel": "Sitisha ufutaji",
-      "cancelling": "Inasitisha…"
+      "cancelling": "Inasitisha…",
+      "typePhrase": "FUTA",
+      "typeLabel": "Andika <strong>{phrase}</strong> ili kuthibitisha"
     }
   },
   "notifications": {

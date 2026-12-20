@@ -1033,7 +1033,9 @@
       "scheduled": "سيُحذف حسابك في {date}.",
       "scheduledByStaff": "جدول فريق دعم Datarango حذف حسابك في {date}.",
       "cancel": "إلغاء الحذف",
-      "cancelling": "جارٍ الإلغاء…"
+      "cancelling": "جارٍ الإلغاء…",
+      "typePhrase": "حذف",
+      "typeLabel": "اكتب <strong>{phrase}</strong> للتأكيد"
     }
   },
   "notifications": {

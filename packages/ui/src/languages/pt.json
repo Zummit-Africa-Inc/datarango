@@ -1033,7 +1033,9 @@
       "scheduled": "Sua conta será excluída em {date}.",
       "scheduledByStaff": "O suporte da Datarango agendou a exclusão da sua conta para {date}.",
       "cancel": "Cancelar exclusão",
-      "cancelling": "Cancelando…"
+      "cancelling": "Cancelando…",
+      "typePhrase": "EXCLUIR",
+      "typeLabel": "Digite <strong>{phrase}</strong> para confirmar"
     }
   },
   "notifications": {

@@ -1107,7 +1107,9 @@
       "scheduled": "Your account will be deleted on {date}.",
       "scheduledByStaff": "Datarango support scheduled your account for deletion on {date}.",
       "cancel": "Cancel deletion",
-      "cancelling": "Cancelling…"
+      "cancelling": "Cancelling…",
+      "typePhrase": "DELETE",
+      "typeLabel": "Type <strong>{phrase}</strong> to confirm"
     }
   },
   "notifications": {

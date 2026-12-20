@@ -1107,7 +1107,9 @@
       "scheduled": "Dein Konto wird am {date} gelöscht.",
       "scheduledByStaff": "Der Datarango-Support hat die Löschung deines Kontos für den {date} geplant.",
       "cancel": "Löschung abbrechen",
-      "cancelling": "Wird abgebrochen…"
+      "cancelling": "Wird abgebrochen…",
+      "typePhrase": "LÖSCHEN",
+      "typeLabel": "Geben Sie <strong>{phrase}</strong> ein, um zu bestätigen"
     }
   },
   "notifications": {

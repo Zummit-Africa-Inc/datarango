@@ -126,12 +126,17 @@ const ConfirmDeletion = ({
   const sendCode = useSendDeletionCode();
   const [secret, setSecret] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [typed, setTyped] = useState("");
 
   const byPassword = confirmation === "password";
-  const ready = secret.trim().length > 0 && !request.isPending;
+  // The word is shown in the reader's language; any letter case is accepted.
+  const phrase = t("typePhrase");
+  const typedMatches = typed.trim().toLocaleLowerCase() === phrase.toLocaleLowerCase();
+  const ready = secret.trim().length > 0 && typedMatches && !request.isPending;
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!typedMatches) return;
     request.mutate(byPassword ? { password: secret } : { code: secret.trim() }, {
       onSuccess: onClose,
     });
@@ -183,6 +188,23 @@ const ConfirmDeletion = ({
               />
             </div>
           )}
+
+          <div className="space-y-1.5">
+            <Label htmlFor="delete-type-confirm">
+              {t.rich("typeLabel", {
+                phrase,
+                strong: (chunks) => <strong className="text-foreground font-mono">{chunks}</strong>,
+              })}
+            </Label>
+            <Input
+              id="delete-type-confirm"
+              autoComplete="off"
+              spellCheck={false}
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              aria-invalid={typed.length > 0 && !typedMatches}
+            />
+          </div>
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={onClose}>
