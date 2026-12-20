@@ -17,14 +17,17 @@ import {
  * What can be switched off, limited to what the platform actually sends: a
  * toggle for a category nothing produces would be a control that does
  * nothing. The server accepts more (grading, marketing) for when they exist.
+ *
+ * Push announces an inbox entry, so it follows in-app: with in-app off for a
+ * category there is nothing to push, and the push switch is disabled.
  */
 const ROWS: {
   category: "general" | "discussions" | "gamification";
   channels: PreferenceChannel[];
 }[] = [
-  { category: "general", channels: ["email", "inApp"] },
-  { category: "discussions", channels: ["inApp"] },
-  { category: "gamification", channels: ["inApp"] },
+  { category: "general", channels: ["email", "inApp", "push"] },
+  { category: "discussions", channels: ["inApp", "push"] },
+  { category: "gamification", channels: ["inApp", "push"] },
 ];
 
 export const NotificationPreferences = () => {
@@ -52,6 +55,7 @@ export const NotificationPreferences = () => {
       <div className="border-border border-b px-4 py-3">
         <p className="text-foreground font-medium">{t("prefs.title")}</p>
         <p className="text-muted-foreground mt-0.5 text-sm">{t("prefs.body")}</p>
+        <p className="text-muted-foreground mt-0.5 text-sm">{t("prefs.pushNote")}</p>
       </div>
       {ROWS.map((row) => (
         <div
@@ -71,7 +75,9 @@ export const NotificationPreferences = () => {
                     channel: t(`prefs.channel.${channel}`),
                   })}
                   checked={enabled(row.category, channel)}
-                  disabled={save.isPending}
+                  disabled={
+                    save.isPending || (channel === "push" && !enabled(row.category, "inApp"))
+                  }
                   onCheckedChange={(value) => toggle(row.category, channel, value)}
                 />
                 {t(`prefs.channel.${channel}`)}
