@@ -240,7 +240,9 @@
     "cancel": "Abbrechen",
     "pending": "Wird zurückgezogen…",
     "confirm": "Zurückziehen",
-    "confirmForce": "Zwangsweise zurückziehen"
+    "confirmForce": "Zwangsweise zurückziehen",
+    "holdConfirm": "Gedrückt halten zum Zurückziehen",
+    "holdConfirmForce": "Gedrückt halten zum erzwungenen Zurückziehen"
   },
   "signIn": {
     "email": "E-Mail",
@@ -621,7 +623,8 @@
       "hide": {
         "label": "Ausblenden",
         "title": "Dies ausblenden?",
-        "description": "Nur moderierende Personen und die Autorin bzw. der Autor sehen es. Die Autorin bzw. der Autor erfährt den Grund."
+        "description": "Nur moderierende Personen und die Autorin bzw. der Autor sehen es. Die Autorin bzw. der Autor erfährt den Grund.",
+        "hold": "Gedrückt halten zum Ausblenden"
       },
       "unhide": {
         "label": "Wieder einblenden",
@@ -631,7 +634,8 @@
       "remove": {
         "label": "Entfernen",
         "title": "Dies entfernen?",
-        "description": "Der Text wird für alle außer moderierenden Personen entfernt. Die Autorin bzw. der Autor erfährt den Grund."
+        "description": "Der Text wird für alle außer moderierenden Personen entfernt. Die Autorin bzw. der Autor erfährt den Grund.",
+        "hold": "Gedrückt halten zum Entfernen"
       },
       "restore": {
         "label": "Wiederherstellen",
@@ -651,7 +655,8 @@
       "lock": {
         "label": "Sperren",
         "title": "Diesen Thread sperren?",
-        "description": "Niemand kann antworten, bis er entsperrt wird. Die Autorin bzw. der Autor erfährt den Grund."
+        "description": "Niemand kann antworten, bis er entsperrt wird. Die Autorin bzw. der Autor erfährt den Grund.",
+        "hold": "Gedrückt halten zum Sperren"
       },
       "unlock": {
         "label": "Entsperren",
@@ -746,7 +751,9 @@
         "ban": "schloss aus",
         "lift": "hob eine Einschränkung auf für"
       }
-    }
+    },
+    "holdToSuspend": "Gedrückt halten zum Suspendieren",
+    "holdToBan": "Gedrückt halten zum Bannen"
   },
   "notebook": {
     "openFailed": "Das Notebook konnte nicht geöffnet werden",
@@ -800,7 +807,14 @@
     "rename": "Umbenennen",
     "cellOutput": "Zellenausgabe",
     "saveFailed": "Deine letzten Änderungen konnten nicht gespeichert werden, daher wurde das Notebook nicht verändert. Versuche es erneut.",
-    "createFailed": "Notebook konnte nicht erstellt werden: {error}"
+    "createFailed": "Notebook konnte nicht erstellt werden: {error}",
+    "restartTitle": "Kernel neu starten?",
+    "restartBody": "Alle Variablen und Importe im Speicher gehen verloren. Das Notebook und seine Ausgaben bleiben.",
+    "holdToRestart": "Gedrückt halten zum Neustarten",
+    "deleteCellTitle": "Diese Zelle löschen?",
+    "deleteCellBody": "Ihr Code oder Text und ihre Ausgabe werden aus dem Notebook entfernt.",
+    "deleteFileTitle": "{name} löschen?",
+    "deleteFileBody": "Das Notebook wird endgültig aus deinem Home-Ordner entfernt."
   },
   "auth": {
     "newHere": "Neu bei Datarango?",
@@ -976,7 +990,9 @@
       "disablePrompt": "Gib einen Code ein, um die Zwei-Faktor-Authentifizierung zu deaktivieren",
       "disabling": "Wird deaktiviert…",
       "disableSubmit": "2FA deaktivieren",
-      "badCode": "Dieser Code ist falsch oder abgelaufen."
+      "badCode": "Dieser Code ist falsch oder abgelaufen.",
+      "disableTitle": "Zwei-Faktor-Authentifizierung ausschalten?",
+      "holdToDisable": "Gedrückt halten zum Ausschalten"
     },
     "password": {
       "changeTitle": "Passwort ändern",
@@ -1020,7 +1036,8 @@
       "submit": "Andere abmelden",
       "submitting": "Abmeldung läuft…",
       "confirmTitle": "Auf anderen Geräten abmelden?",
-      "confirmBody": "Jeder andere Browser und jedes andere Gerät muss sich innerhalb von etwa 10 Minuten erneut anmelden. Nutze dies, wenn du dich an einem Ort angemeldet hast, dem du nicht mehr vertraust."
+      "confirmBody": "Jeder andere Browser und jedes andere Gerät muss sich innerhalb von etwa 10 Minuten erneut anmelden. Nutze dies, wenn du dich an einem Ort angemeldet hast, dem du nicht mehr vertraust.",
+      "holdToSubmit": "Gedrückt halten zum Abmelden"
     },
     "prefs": {
       "title": "Was wir dir senden",
@@ -1313,7 +1330,10 @@
       "muteMicrophone": "Mikrofon stummschalten",
       "unmuteMicrophone": "Stummschaltung des Mikrofons aufheben",
       "retryMicrophone": "Mikrofon neu verbinden",
-      "browserOnly": "Dieses Frontend sendet noch keine Medien- oder Sitzungsdaten an einen Server."
+      "browserOnly": "Dieses Frontend sendet noch keine Medien- oder Sitzungsdaten an einen Server.",
+      "endTitle": "Diese Sitzung beenden?",
+      "endBody": "Kamera und Mikrofon werden gestoppt und die Prüfung wird geschlossen. Du kannst nicht in diese Sitzung zurückkehren.",
+      "holdToEnd": "Gedrückt halten zum Beenden"
     },
     "ended": {
       "badge": "Sitzung beendet",
@@ -3034,7 +3054,10 @@
     },
     "expired": "Zeitlimit überschritten, wird in Kürze freigegeben",
     "leftHours": "{hours} Std. {minutes} Min. verbleibend",
-    "leftMinutes": "{minutes} Min. verbleibend"
+    "leftMinutes": "{minutes} Min. verbleibend",
+    "stopTitle": "Notebook stoppen?",
+    "stopBody": "Der Kernel wird beendet und alles in seinem Speicher geht verloren. Deine gespeicherten Dateien bleiben erhalten.",
+    "holdToStop": "Gedrückt halten zum Stoppen"
   },
   "search": {
     "title": "Suche",
@@ -5165,7 +5188,10 @@
         "imported": "Importiertes Quiz",
         "questions": "{count, plural, one {# Frage} other {# Fragen}}",
         "passMark": "Bestehensgrenze (%)"
-      }
+      },
+      "discardTitle": "Änderungen verwerfen?",
+      "discardBody": "Deine ungespeicherten Änderungen an diesem Element gehen verloren.",
+      "holdToDiscard": "Gedrückt halten zum Verwerfen"
     },
     "module": {
       "problems": {
@@ -5232,8 +5258,16 @@
         "recorded": "Schon aufgenommen?",
         "fromLibrary": "Videos oder Audio aus deiner Mediathek hinzufügen",
         "libraryTitle": "Aus deiner Mediathek hinzufügen",
-        "libraryConfirm": "Hinzufügen"
-      }
+        "libraryConfirm": "Hinzufügen",
+        "deleteTitle": "{title} löschen?",
+        "deleteBody": "Das Element und sein Inhalt werden endgültig entfernt.",
+        "deleteConfirm": "Element löschen"
+      },
+      "deleteTitle": "{title} löschen?",
+      "deleteBody": "Das Modul und alle seine Elemente werden endgültig entfernt.",
+      "discardTitle": "Änderungen verwerfen?",
+      "discardBody": "Deine ungespeicherten Änderungen an diesem Modul gehen verloren.",
+      "holdToDiscard": "Gedrückt halten zum Verwerfen"
     },
     "status": {
       "draft": "Entwurf",
@@ -5331,7 +5365,10 @@
         "publishTo": "Für {org} veröffentlichen",
         "submitting": "Wird eingereicht…",
         "submit": "Zur Prüfung einreichen",
-        "fixed": "{status, select, draft {Dieser Kurs ist ein Entwurf.} review {Dieser Kurs wird geprüft.} published {Dieser Kurs ist veröffentlicht.} other {Dieser Kurs ist archiviert.}} Um seine Struktur zu ändern, heb zuerst die Veröffentlichung auf."
+        "fixed": "{status, select, draft {Dieser Kurs ist ein Entwurf.} review {Dieser Kurs wird geprüft.} published {Dieser Kurs ist veröffentlicht.} other {Dieser Kurs ist archiviert.}} Um seine Struktur zu ändern, heb zuerst die Veröffentlichung auf.",
+        "withdrawTitle": "Aus der Prüfung zurückziehen?",
+        "withdrawBody": "Der Kurs wird wieder zum Entwurf und verlässt die Prüfwarteschlange. Erneutes Einreichen startet eine neue Prüfung.",
+        "holdToWithdraw": "Gedrückt halten zum Zurückziehen"
       }
     },
     "question": {
@@ -5383,7 +5420,9 @@
         "delete": "Frage löschen",
         "noKey": "Kein Lösungsschlüssel – jede Einreichung wartet in deiner Bewertungsliste.",
         "matches": "Passt auf <code>{pattern}</code>",
-        "keepOne": "Ein veröffentlichtes Quiz braucht mindestens eine Frage."
+        "keepOne": "Ein veröffentlichtes Quiz braucht mindestens eine Frage.",
+        "deleteTitle": "Frage {number} löschen?",
+        "deleteBody": "Die Frage und ihr Lösungsschlüssel werden aus dem Quiz entfernt."
       }
     },
     "quiz": {
@@ -5622,7 +5661,10 @@
       "remove": "Entfernen",
       "hint": "Lernende sehen das, bevor sie das Quiz bearbeiten. Änderungen gelten nur für künftiges Bestehen – bereits verdiente Tokens bleiben erhalten.",
       "none": "Noch keine Belohnung. Leg eine fest, und Lernende werden beim Bestehen automatisch bezahlt.",
-      "default": "Belohnung"
+      "default": "Belohnung",
+      "removeTitle": "Diese Belohnung entfernen?",
+      "removeBody": "Bestehen bringt ab jetzt keine Token mehr. Bereits verdiente Token bleiben erhalten.",
+      "holdToRemove": "Gedrückt halten zum Entfernen"
     },
     "courses": {
       "title": "Kurse",
@@ -5842,7 +5884,9 @@
         "microphone_off": "Mikrofon ausgeschaltet",
         "heartbeat_missed": "Verbindung unterbrochen",
         "concurrent_session": "Weiteres beaufsichtigtes Quiz geöffnet"
-      }
+      },
+      "invalidateTitle": "Diesen Versuch für ungültig erklären?",
+      "holdToInvalidate": "Gedrückt halten zum Ungültigmachen"
     },
     "quizDrafts": {
       "open": "Mit KI erstellen",

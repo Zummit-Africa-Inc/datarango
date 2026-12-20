@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Coins } from "lucide-react";
 
-import { Button, Input, Label } from "@datarango/ui";
+import { Button, ConfirmDestructive, Input, Label } from "@datarango/ui";
 
 import {
   useDeleteRewardRule,
@@ -46,6 +46,7 @@ export const RewardConfig = ({
 
   const [amount, setAmount] = useState("");
   const [perUser, setPerUser] = useState("1");
+  const [confirmingRemove, setConfirmingRemove] = useState(false);
 
   // The server is the source of truth and the query refetches after a save, so
   // the fields follow it rather than holding a stale draft. Keyed on the rule's
@@ -79,66 +80,82 @@ export const RewardConfig = ({
   }
 
   return (
-    <form className="border-border bg-card rounded-xs border p-3" onSubmit={save}>
-      <div className="mb-2 flex items-center gap-2">
-        <Coins className="text-muted-foreground size-4" strokeWidth={1.5} />
-        <h2 className="font-display text-foreground text-sm font-medium">
-          {label ?? t("default")}
-        </h2>
-        {rule && (
-          <span className="text-muted-foreground text-xs">
-            {t("current", { count: rule.amount })}
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="w-32 space-y-1.5">
-          <Label htmlFor="reward-amount">{t("tokens")}</Label>
-          <Input
-            id="reward-amount"
-            min={1}
-            onChange={(e) => setAmount(e.target.value)}
-            placeholder="—"
-            type="number"
-            value={amount}
-          />
+    <>
+      <form className="border-border bg-card rounded-xs border p-3" onSubmit={save}>
+        <div className="mb-2 flex items-center gap-2">
+          <Coins className="text-muted-foreground size-4" strokeWidth={1.5} />
+          <h2 className="font-display text-foreground text-sm font-medium">
+            {label ?? t("default")}
+          </h2>
+          {rule && (
+            <span className="text-muted-foreground text-xs">
+              {t("current", { count: rule.amount })}
+            </span>
+          )}
         </div>
 
-        <div className="w-32 space-y-1.5">
-          <Label htmlFor="reward-per-user">{t("perUser")}</Label>
-          <Input
-            id="reward-per-user"
-            min={1}
-            onChange={(e) => setPerUser(e.target.value)}
-            type="number"
-            value={perUser}
-          />
-        </div>
+        <div className="flex flex-wrap items-end gap-3">
+          <div className="w-32 space-y-1.5">
+            <Label htmlFor="reward-amount">{t("tokens")}</Label>
+            <Input
+              id="reward-amount"
+              min={1}
+              onChange={(e) => setAmount(e.target.value)}
+              placeholder="—"
+              type="number"
+              value={amount}
+            />
+          </div>
 
-        <Button
-          disabled={!valid || !changed || upsert.isPending}
-          size="sm"
-          type="submit"
-          variant="outline"
-        >
-          {upsert.isPending ? t("saving") : rule ? t("update") : t("set")}
-        </Button>
+          <div className="w-32 space-y-1.5">
+            <Label htmlFor="reward-per-user">{t("perUser")}</Label>
+            <Input
+              id="reward-per-user"
+              min={1}
+              onChange={(e) => setPerUser(e.target.value)}
+              type="number"
+              value={perUser}
+            />
+          </div>
 
-        {rule && (
           <Button
-            disabled={remove.isPending}
-            onClick={() => remove.mutate({ ruleId: rule.id })}
+            disabled={!valid || !changed || upsert.isPending}
             size="sm"
-            type="button"
-            variant="ghost"
+            type="submit"
+            variant="outline"
           >
-            {remove.isPending ? t("removing") : t("remove")}
+            {upsert.isPending ? t("saving") : rule ? t("update") : t("set")}
           </Button>
-        )}
-      </div>
 
-      <p className="text-muted-foreground mt-2 text-xs">{rule ? t("hint") : t("none")}</p>
-    </form>
+          {rule && (
+            <Button
+              disabled={remove.isPending}
+              onClick={() => setConfirmingRemove(true)}
+              size="sm"
+              type="button"
+              variant="ghost"
+            >
+              {remove.isPending ? t("removing") : t("remove")}
+            </Button>
+          )}
+        </div>
+
+        <p className="text-muted-foreground mt-2 text-xs">{rule ? t("hint") : t("none")}</p>
+      </form>
+      {/* Outside the form: a dialog's events bubble through the React tree. */}
+      {rule && (
+        <ConfirmDestructive
+          open={confirmingRemove}
+          onOpenChange={setConfirmingRemove}
+          title={t("removeTitle")}
+          description={t("removeBody")}
+          confirmLabel={t("holdToRemove")}
+          pending={remove.isPending}
+          onConfirm={() =>
+            remove.mutate({ ruleId: rule.id }, { onSuccess: () => setConfirmingRemove(false) })
+          }
+        />
+      )}
+    </>
   );
 };

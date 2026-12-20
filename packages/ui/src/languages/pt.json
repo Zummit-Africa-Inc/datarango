@@ -200,7 +200,9 @@
     "cancel": "Cancelar",
     "pending": "A despublicar…",
     "confirm": "Despublicar",
-    "confirmForce": "Forçar despublicação"
+    "confirmForce": "Forçar despublicação",
+    "holdConfirm": "Mantenha pressionado para despublicar",
+    "holdConfirmForce": "Mantenha pressionado para forçar a despublicação"
   },
   "signIn": {
     "email": "E-mail",
@@ -581,7 +583,8 @@
       "hide": {
         "label": "Ocultar",
         "title": "Ocultar isto?",
-        "description": "Só os moderadores e o autor o vão ver. O autor é informado do motivo."
+        "description": "Só os moderadores e o autor o vão ver. O autor é informado do motivo.",
+        "hold": "Mantenha pressionado para ocultar"
       },
       "unhide": {
         "label": "Mostrar",
@@ -591,7 +594,8 @@
       "remove": {
         "label": "Remover",
         "title": "Remover isto?",
-        "description": "O texto é retirado para todos exceto os moderadores. O autor é informado do motivo."
+        "description": "O texto é retirado para todos exceto os moderadores. O autor é informado do motivo.",
+        "hold": "Mantenha pressionado para remover"
       },
       "restore": {
         "label": "Repor",
@@ -611,7 +615,8 @@
       "lock": {
         "label": "Bloquear",
         "title": "Bloquear este tópico?",
-        "description": "Ninguém pode responder até ser desbloqueado. O autor é informado do motivo."
+        "description": "Ninguém pode responder até ser desbloqueado. O autor é informado do motivo.",
+        "hold": "Mantenha pressionado para trancar"
       },
       "unlock": {
         "label": "Desbloquear",
@@ -706,7 +711,9 @@
         "ban": "baniu",
         "lift": "levantou uma restrição de"
       }
-    }
+    },
+    "holdToSuspend": "Mantenha pressionado para suspender",
+    "holdToBan": "Mantenha pressionado para banir"
   },
   "notebook": {
     "openFailed": "Não foi possível abrir o notebook",
@@ -758,7 +765,14 @@
     "cancel": "Cancelar",
     "delete": "Eliminar",
     "rename": "Mudar o nome",
-    "cellOutput": "Resultado da célula"
+    "cellOutput": "Resultado da célula",
+    "restartTitle": "Reiniciar o kernel?",
+    "restartBody": "Todas as variáveis e importações na memória são perdidas. O notebook e as saídas dele permanecem.",
+    "holdToRestart": "Mantenha pressionado para reiniciar",
+    "deleteCellTitle": "Excluir esta célula?",
+    "deleteCellBody": "O código ou texto e a saída dela são removidos do notebook.",
+    "deleteFileTitle": "Excluir {name}?",
+    "deleteFileBody": "O notebook é removido da sua pasta pessoal para sempre."
   },
   "auth": {
     "newHere": "Novo no Datarango?",
@@ -903,7 +917,9 @@
       "disablePrompt": "Introduza um código para desativar a autenticação de dois fatores",
       "disabling": "A desativar…",
       "disableSubmit": "Desativar 2FA",
-      "badCode": "Esse código está incorreto ou expirou."
+      "badCode": "Esse código está incorreto ou expirou.",
+      "disableTitle": "Desativar a autenticação de dois fatores?",
+      "holdToDisable": "Mantenha pressionado para desativar"
     },
     "password": {
       "changeTitle": "Alterar palavra-passe",
@@ -947,7 +963,8 @@
       "submit": "Terminar as outras",
       "submitting": "A terminar sessão…",
       "confirmTitle": "Terminar sessão noutros dispositivos?",
-      "confirmBody": "Todos os outros navegadores e dispositivos terão de iniciar sessão novamente, dentro de cerca de 10 minutos. Use isto se iniciou sessão num local em que já não confia."
+      "confirmBody": "Todos os outros navegadores e dispositivos terão de iniciar sessão novamente, dentro de cerca de 10 minutos. Use isto se iniciou sessão num local em que já não confia.",
+      "holdToSubmit": "Mantenha pressionado para sair"
     },
     "prefs": {
       "title": "O que lhe enviamos",
@@ -2824,7 +2841,10 @@
     },
     "expired": "excedeu o limite de tempo, será recuperado em breve",
     "leftHours": "faltam {hours} h {minutes} min",
-    "leftMinutes": "faltam {minutes} min"
+    "leftMinutes": "faltam {minutes} min",
+    "stopTitle": "Parar o notebook?",
+    "stopBody": "O kernel é desligado e tudo o que está na memória dele é perdido. Seus arquivos salvos são mantidos.",
+    "holdToStop": "Mantenha pressionado para parar"
   },
   "search": {
     "title": "Pesquisa",
@@ -4657,7 +4677,10 @@
         "imported": "Quiz importado",
         "questions": "{count, plural, one {# pergunta} other {# perguntas}}",
         "passMark": "Nota de aprovação (%)"
-      }
+      },
+      "discardTitle": "Descartar suas alterações?",
+      "discardBody": "As edições não salvas deste item são perdidas.",
+      "holdToDiscard": "Mantenha pressionado para descartar"
     },
     "module": {
       "problems": {
@@ -4724,8 +4747,16 @@
         "recorded": "Já gravou?",
         "fromLibrary": "Adicione vídeos ou áudio da sua biblioteca",
         "libraryTitle": "Adicionar da sua biblioteca",
-        "libraryConfirm": "Adicionar"
-      }
+        "libraryConfirm": "Adicionar",
+        "deleteTitle": "Excluir {title}?",
+        "deleteBody": "O item e o conteúdo dele são removidos para sempre.",
+        "deleteConfirm": "Excluir item"
+      },
+      "deleteTitle": "Excluir {title}?",
+      "deleteBody": "O módulo e todos os itens dele são removidos para sempre.",
+      "discardTitle": "Descartar suas alterações?",
+      "discardBody": "As edições não salvas deste módulo são perdidas.",
+      "holdToDiscard": "Mantenha pressionado para descartar"
     },
     "status": {
       "draft": "Rascunho",
@@ -4823,7 +4854,10 @@
         "publishTo": "Publicar para {org}",
         "submitting": "Enviando…",
         "submit": "Enviar para revisão",
-        "fixed": "{status, select, draft {Este curso é um rascunho.} review {Este curso está em revisão.} published {Este curso está publicado.} other {Este curso está arquivado.}} Para mudar a estrutura, remova a publicação primeiro."
+        "fixed": "{status, select, draft {Este curso é um rascunho.} review {Este curso está em revisão.} published {Este curso está publicado.} other {Este curso está arquivado.}} Para mudar a estrutura, remova a publicação primeiro.",
+        "withdrawTitle": "Retirar da revisão?",
+        "withdrawBody": "O curso volta a ser rascunho e sai da fila de revisão. Enviá-lo de novo inicia uma nova revisão.",
+        "holdToWithdraw": "Mantenha pressionado para retirar"
       }
     },
     "question": {
@@ -4875,7 +4909,9 @@
         "delete": "Excluir pergunta",
         "noKey": "Sem gabarito — todo envio aguarda na sua fila de correção.",
         "matches": "Corresponde a <code>{pattern}</code>",
-        "keepOne": "Um quiz publicado precisa de pelo menos uma pergunta."
+        "keepOne": "Um quiz publicado precisa de pelo menos uma pergunta.",
+        "deleteTitle": "Excluir a pergunta {number}?",
+        "deleteBody": "A pergunta e o gabarito são removidos do quiz."
       }
     },
     "quiz": {
@@ -5114,7 +5150,10 @@
       "remove": "Remover",
       "hint": "Os alunos veem isso antes de fazer o quiz. Mudar afeta só aprovações futuras — tokens já ganhos continuam ganhos.",
       "none": "Ainda sem recompensa. Defina uma e os alunos recebem automaticamente ao passar.",
-      "default": "Recompensa"
+      "default": "Recompensa",
+      "removeTitle": "Remover esta recompensa?",
+      "removeBody": "Ser aprovado deixa de pagar tokens a partir de agora. Os tokens já ganhos continuam ganhos.",
+      "holdToRemove": "Mantenha pressionado para remover"
     },
     "courses": {
       "title": "Cursos",
@@ -5334,7 +5373,9 @@
         "microphone_off": "Microfone desligado",
         "heartbeat_missed": "Conexão perdida",
         "concurrent_session": "Outro quiz supervisionado aberto"
-      }
+      },
+      "invalidateTitle": "Invalidar esta tentativa?",
+      "holdToInvalidate": "Mantenha pressionado para invalidar"
     },
     "quizDrafts": {
       "open": "Gerar com IA",

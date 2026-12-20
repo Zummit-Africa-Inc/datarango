@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { ApiError, getApi } from "@datarango/api";
 import { useUser } from "@datarango/auth";
-import { Button, OtpInput, QrCode } from "@datarango/ui";
+import { Button, ConfirmDestructive, OtpInput, QrCode } from "@datarango/ui";
 
 interface Enrollment {
   secret: string;
@@ -23,7 +23,8 @@ const message = (error: unknown, fallback: string) =>
 
 /**
  * TOTP two-factor setup (BACKEND-HANDOFF §4): enrol → scan/enter the secret →
- * confirm with a code → save one-time recovery codes; or disable with a code.
+ * confirm with a code → save one-time recovery codes; or disable with a code,
+ * held to confirm.
  */
 export const MfaSection = () => {
   const t = useTranslations("settings");
@@ -135,21 +136,24 @@ export const MfaSection = () => {
         </div>
       )}
 
-      {stage === "disable" && (
-        <div className="space-y-3 border-t pt-4">
-          <p className="text-sm font-medium">{t("mfa.disablePrompt")}</p>
-          <OtpInput length={6} value={otp} onChange={setOtp} />
-          {error && <p className="text-danger text-sm">{error}</p>}
-          <div className="flex gap-2">
-            <Button variant="destructive" onClick={disable} disabled={busy || otp.length !== 6}>
-              {busy ? t("mfa.disabling") : t("mfa.disableSubmit")}
-            </Button>
-            <Button variant="ghost" onClick={() => setStage("idle")}>
-              {t("cancel")}
-            </Button>
-          </div>
-        </div>
-      )}
+      <ConfirmDestructive
+        open={stage === "disable"}
+        onOpenChange={(open) => {
+          if (open) return;
+          setStage("idle");
+          setOtp("");
+          setError(null);
+        }}
+        title={t("mfa.disableTitle")}
+        description={t("mfa.disablePrompt")}
+        confirmLabel={t("mfa.holdToDisable")}
+        confirmDisabled={otp.length !== 6}
+        pending={busy}
+        onConfirm={() => void disable()}
+      >
+        <OtpInput length={6} value={otp} onChange={setOtp} />
+        {error && <p className="text-danger text-sm">{error}</p>}
+      </ConfirmDestructive>
     </section>
   );
 };

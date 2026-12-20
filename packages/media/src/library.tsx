@@ -19,6 +19,7 @@ import {
 import {
   Button,
   createColumns,
+  ConfirmDestructive,
   DataTable,
   DateCell,
   Dialog,
@@ -307,38 +308,34 @@ const EditAssetDialog = ({ asset, onClose }: { asset: MediaAsset; onClose: () =>
   );
 };
 
-/** Deleting can't be undone, and a cover or avatar using the image stops showing. */
+/**
+ * Deleting can't be undone, and a cover or avatar using the image stops
+ * showing. A file in use is confirmed by typing its name; any other by
+ * holding the button.
+ */
 const DeleteAssetDialog = ({ asset, onClose }: { asset: MediaAsset; onClose: () => void }) => {
   const t = useTranslations("media.delete");
   const remove = useDeleteAsset();
+  const inUse = asset.isPublic || !!asset.attachedToKind;
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("title", { name: asset.name })}</DialogTitle>
-          <DialogDescription>
-            {asset.isPublic
-              ? t("publicWarning")
-              : asset.attachedToKind
-                ? t("attachedWarning")
-                : t("description")}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            {t("cancel")}
-          </Button>
-          <Button
-            variant="destructive"
-            disabled={remove.isPending}
-            onClick={() => void remove.mutateAsync({ assetId: asset.id }).then(onClose)}
-          >
-            {t("confirm")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmDestructive
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t("title", { name: asset.name })}
+      description={
+        asset.isPublic
+          ? t("publicWarning")
+          : asset.attachedToKind
+            ? t("attachedWarning")
+            : t("description")
+      }
+      mode={inUse ? "type" : "hold"}
+      phrase={inUse ? asset.name : undefined}
+      confirmLabel={inUse ? t("confirm") : undefined}
+      pending={remove.isPending}
+      onConfirm={() => void remove.mutateAsync({ assetId: asset.id }).then(onClose)}
+    />
   );
 };
 

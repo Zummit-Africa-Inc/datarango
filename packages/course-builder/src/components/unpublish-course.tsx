@@ -5,16 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import {
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  UnpublishCourseDialog,
-} from "@datarango/ui";
+import { Button, ConfirmDestructive, UnpublishCourseDialog } from "@datarango/ui";
 
 import {
   useCourseUsage,
@@ -89,7 +80,8 @@ export const TakenDownNotice = ({ course }: { course: Course }) => {
 /**
  * Delete a course nobody has ever enrolled in or bought, draft or published.
  * Hidden otherwise: once anyone has, it's part of their record and can only
- * be unpublished. The server checks again on delete.
+ * be unpublished. The server checks again on delete. Confirmed by typing
+ * the course's title.
  */
 export const DeleteCourseButton = ({ course }: { course: Course }) => {
   const t = useTranslations("courseBuilder.courseActions.delete");
@@ -105,28 +97,17 @@ export const DeleteCourseButton = ({ course }: { course: Course }) => {
         <Trash2 className="size-4" />
         {t("button")}
       </Button>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>{t("title", { title: course.title })}</DialogTitle>
-            <DialogDescription>{t("description")}</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setOpen(false)}>
-              {t("cancel")}
-            </Button>
-            <Button
-              variant="destructive"
-              disabled={remove.isPending}
-              onClick={() =>
-                remove.mutate(undefined, { onSuccess: () => router.replace("/courses") })
-              }
-            >
-              {remove.isPending ? t("deleting") : t("button")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ConfirmDestructive
+        open={open}
+        onOpenChange={setOpen}
+        title={t("title", { title: course.title })}
+        description={t("description")}
+        mode="type"
+        phrase={course.title}
+        confirmLabel={t("button")}
+        pending={remove.isPending}
+        onConfirm={() => remove.mutate(undefined, { onSuccess: () => router.replace("/courses") })}
+      />
     </>
   );
 };

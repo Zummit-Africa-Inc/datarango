@@ -20,6 +20,7 @@ import { useState } from "react";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   Dialog,
   DialogClose,
   DialogContent,
@@ -962,6 +963,15 @@ const ItemMenu = ({
           title={t(`actions.${pending.action}.title`)}
           description={t(`actions.${pending.action}.description`)}
           confirmLabel={t(`actions.${pending.action}.label`)}
+          holdLabel={
+            pending.action === "hide"
+              ? t("actions.hide.hold")
+              : pending.action === "remove"
+                ? t("actions.remove.hold")
+                : pending.action === "lock"
+                  ? t("actions.lock.hold")
+                  : undefined
+          }
           reasonRequired={reasonRequired(pending.action)}
           destructive={NEGATIVE_ACTIONS.has(pending.action)}
           pending={moderate.isPending}
@@ -990,6 +1000,7 @@ const ItemMenu = ({
           }
           description={pending.sanction === "kick" ? t("suspendDescription") : t("banDescription")}
           confirmLabel={pending.sanction === "kick" ? t("suspend") : t("ban")}
+          holdLabel={pending.sanction === "kick" ? t("holdToSuspend") : t("holdToBan")}
           reasonRequired
           destructive
           pending={sanction.isPending}
@@ -1012,6 +1023,7 @@ const ItemMenu = ({
                 {[1, 7, 30].map((d) => (
                   <Button
                     key={d}
+                    type="button"
                     size="sm"
                     variant={days === d ? "soft" : "outline"}
                     aria-pressed={days === d}
@@ -1027,40 +1039,26 @@ const ItemMenu = ({
       )}
 
       {pending?.kind === "delete" && (
-        <Dialog open onOpenChange={(o) => !o && close()}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>
-                {kind === "thread" ? t("deleteThreadTitle") : t("deletePostTitle")}
-              </DialogTitle>
-              <DialogDescription>
-                {kind === "thread" ? t("deleteThreadDescription") : t("deletePostDescription")}
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button variant="outline">{t("cancel")}</Button>
-              </DialogClose>
-              <Button
-                variant="destructive"
-                disabled={remove.isPending}
-                onClick={() =>
-                  remove.mutate(
-                    { type: kind, id },
-                    {
-                      onSuccess: () => {
-                        close();
-                        onDeleted?.();
-                      },
-                    },
-                  )
-                }
-              >
-                {t("delete")}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        <ConfirmDestructive
+          open
+          onOpenChange={(o) => !o && close()}
+          title={kind === "thread" ? t("deleteThreadTitle") : t("deletePostTitle")}
+          description={
+            kind === "thread" ? t("deleteThreadDescription") : t("deletePostDescription")
+          }
+          pending={remove.isPending}
+          onConfirm={() =>
+            remove.mutate(
+              { type: kind, id },
+              {
+                onSuccess: () => {
+                  close();
+                  onDeleted?.();
+                },
+              },
+            )
+          }
+        />
       )}
     </>
   );

@@ -240,7 +240,9 @@
     "cancel": "Cancel",
     "pending": "Unpublishing…",
     "confirm": "Unpublish",
-    "confirmForce": "Force unpublish"
+    "confirmForce": "Force unpublish",
+    "holdConfirm": "Hold to unpublish",
+    "holdConfirmForce": "Hold to force unpublish"
   },
   "signIn": {
     "email": "Email",
@@ -621,7 +623,8 @@
       "hide": {
         "label": "Hide",
         "title": "Hide this?",
-        "description": "Only moderators and the author will see it. The author is told why."
+        "description": "Only moderators and the author will see it. The author is told why.",
+        "hold": "Hold to hide"
       },
       "unhide": {
         "label": "Unhide",
@@ -631,7 +634,8 @@
       "remove": {
         "label": "Remove",
         "title": "Remove this?",
-        "description": "Its text is taken down for everyone but moderators. The author is told why."
+        "description": "Its text is taken down for everyone but moderators. The author is told why.",
+        "hold": "Hold to remove"
       },
       "restore": {
         "label": "Restore",
@@ -651,7 +655,8 @@
       "lock": {
         "label": "Lock",
         "title": "Lock this thread?",
-        "description": "Nobody can reply until it's unlocked. The author is told why."
+        "description": "Nobody can reply until it's unlocked. The author is told why.",
+        "hold": "Hold to lock"
       },
       "unlock": {
         "label": "Unlock",
@@ -746,7 +751,9 @@
         "ban": "banned",
         "lift": "lifted a restriction on"
       }
-    }
+    },
+    "holdToSuspend": "Hold to suspend",
+    "holdToBan": "Hold to ban"
   },
   "notebook": {
     "openFailed": "Could not open the notebook",
@@ -800,7 +807,14 @@
     "rename": "Rename",
     "cellOutput": "Cell output",
     "saveFailed": "Couldn't save your last edits, so the notebook was left where it is. Try again.",
-    "createFailed": "Couldn't create a notebook: {error}"
+    "createFailed": "Couldn't create a notebook: {error}",
+    "restartTitle": "Restart the kernel?",
+    "restartBody": "Every variable and import in memory is lost. The notebook and its outputs stay.",
+    "holdToRestart": "Hold to restart",
+    "deleteCellTitle": "Delete this cell?",
+    "deleteCellBody": "Its code or text and its output are removed from the notebook.",
+    "deleteFileTitle": "Delete {name}?",
+    "deleteFileBody": "The notebook is removed from your home folder for good."
   },
   "auth": {
     "newHere": "New to Datarango?",
@@ -976,7 +990,9 @@
       "disablePrompt": "Enter a code to turn off two-factor authentication",
       "disabling": "Disabling…",
       "disableSubmit": "Disable 2FA",
-      "badCode": "That code is incorrect or has expired."
+      "badCode": "That code is incorrect or has expired.",
+      "disableTitle": "Turn off two-factor authentication?",
+      "holdToDisable": "Hold to turn off"
     },
     "password": {
       "changeTitle": "Change password",
@@ -1020,7 +1036,8 @@
       "submit": "Sign out others",
       "submitting": "Signing out…",
       "confirmTitle": "Sign out of other devices?",
-      "confirmBody": "Every other browser and device will need to sign in again, within about 10 minutes. Use this if you signed in somewhere you no longer trust."
+      "confirmBody": "Every other browser and device will need to sign in again, within about 10 minutes. Use this if you signed in somewhere you no longer trust.",
+      "holdToSubmit": "Hold to sign out"
     },
     "prefs": {
       "title": "What we send you",
@@ -1313,7 +1330,10 @@
       "muteMicrophone": "Mute microphone",
       "unmuteMicrophone": "Unmute microphone",
       "retryMicrophone": "Reconnect microphone",
-      "browserOnly": "This frontend does not yet send media or session data to a server."
+      "browserOnly": "This frontend does not yet send media or session data to a server.",
+      "endTitle": "End this session?",
+      "endBody": "Your camera and microphone stop and the exam closes. You can't go back into this session.",
+      "holdToEnd": "Hold to end"
     },
     "ended": {
       "badge": "Session ended",
@@ -3034,7 +3054,10 @@
     },
     "expired": "past its time limit, reclaimed shortly",
     "leftHours": "{hours}h {minutes}m left",
-    "leftMinutes": "{minutes}m left"
+    "leftMinutes": "{minutes}m left",
+    "stopTitle": "Stop the notebook?",
+    "stopBody": "The kernel shuts down and everything in its memory is lost. Your saved files are kept.",
+    "holdToStop": "Hold to stop"
   },
   "search": {
     "title": "Search",
@@ -5165,7 +5188,10 @@
         "imported": "Imported quiz",
         "questions": "{count, plural, one {# question} other {# questions}}",
         "passMark": "Pass mark (%)"
-      }
+      },
+      "discardTitle": "Discard your changes?",
+      "discardBody": "Your unsaved edits to this item are lost.",
+      "holdToDiscard": "Hold to discard"
     },
     "module": {
       "problems": {
@@ -5232,8 +5258,16 @@
         "recorded": "Already recorded it?",
         "fromLibrary": "Add videos or audio from your library",
         "libraryTitle": "Add from your library",
-        "libraryConfirm": "Add"
-      }
+        "libraryConfirm": "Add",
+        "deleteTitle": "Delete {title}?",
+        "deleteBody": "The item and its content are removed for good.",
+        "deleteConfirm": "Delete item"
+      },
+      "deleteTitle": "Delete {title}?",
+      "deleteBody": "The module and every item in it are removed for good.",
+      "discardTitle": "Discard your changes?",
+      "discardBody": "Your unsaved edits to this module are lost.",
+      "holdToDiscard": "Hold to discard"
     },
     "builder": {
       "steps": {
@@ -5318,7 +5352,10 @@
         "publishTo": "Publish to {org}",
         "submitting": "Submitting…",
         "submit": "Submit for review",
-        "fixed": "{status, select, draft {This course is a draft.} review {This course is in review.} published {This course is published.} other {This course is archived.}} To change its structure, unpublish it first."
+        "fixed": "{status, select, draft {This course is a draft.} review {This course is in review.} published {This course is published.} other {This course is archived.}} To change its structure, unpublish it first.",
+        "withdrawTitle": "Withdraw from review?",
+        "withdrawBody": "The course goes back to draft and leaves the review queue. Submitting it again starts a new review.",
+        "holdToWithdraw": "Hold to withdraw"
       }
     },
     "status": {
@@ -5376,7 +5413,9 @@
         "delete": "Delete question",
         "noKey": "No answer key — every submission waits in your grading queue.",
         "matches": "Matches <code>{pattern}</code>",
-        "keepOne": "A published quiz needs at least one question."
+        "keepOne": "A published quiz needs at least one question.",
+        "deleteTitle": "Delete question {number}?",
+        "deleteBody": "The question and its answer key are removed from the quiz."
       }
     },
     "questionKinds": {
@@ -5622,7 +5661,10 @@
       "remove": "Remove",
       "hint": "Learners see this before they take the quiz. Changing it affects future passes only — tokens already earned stay earned.",
       "none": "No reward yet. Set one and learners are paid automatically when they pass.",
-      "default": "Reward"
+      "default": "Reward",
+      "removeTitle": "Remove this reward?",
+      "removeBody": "Passing stops paying tokens from now on. Tokens already earned stay earned.",
+      "holdToRemove": "Hold to remove"
     },
     "courses": {
       "title": "Courses",
@@ -5842,7 +5884,9 @@
         "microphone_off": "Microphone turned off",
         "heartbeat_missed": "Connection lost",
         "concurrent_session": "Another proctored quiz open"
-      }
+      },
+      "invalidateTitle": "Invalidate this attempt?",
+      "holdToInvalidate": "Hold to invalidate"
     },
     "quizDrafts": {
       "open": "Generate with AI",

@@ -6,7 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, History, Loader2, NotebookPen, Plus, Square } from "lucide-react";
 
 import { NotebookWorkspace, useNewNotebook } from "@datarango/notebook";
-import { Badge, Button, PageLayout, Skeleton } from "@datarango/ui";
+import { Badge, Button, ConfirmDestructive, PageLayout, Skeleton } from "@datarango/ui";
 
 import { AddDatasetButton } from "@/components/notebook/add-dataset-dialog";
 import {
@@ -145,14 +145,27 @@ const NewNotebookButton = ({ creator }: { creator: ReturnType<typeof useNewNoteb
   );
 };
 
+/** Stopping loses everything in the kernel's memory, so it is held to confirm. */
 const StopButton = ({ sessionId }: { sessionId: string }) => {
   const stop = useStopSession(sessionId);
   const t = useTranslations("notebooks");
+  const [confirming, setConfirming] = useState(false);
   return (
-    <Button variant="outline" disabled={stop.isPending} onClick={() => stop.mutate()}>
-      <Square className="size-3.5" />
-      {stop.isPending ? t("stopping") : t("stop")}
-    </Button>
+    <>
+      <Button variant="outline" disabled={stop.isPending} onClick={() => setConfirming(true)}>
+        <Square className="size-3.5" />
+        {stop.isPending ? t("stopping") : t("stop")}
+      </Button>
+      <ConfirmDestructive
+        open={confirming}
+        onOpenChange={setConfirming}
+        title={t("stopTitle")}
+        description={t("stopBody")}
+        confirmLabel={t("holdToStop")}
+        pending={stop.isPending}
+        onConfirm={() => stop.mutate(undefined, { onSuccess: () => setConfirming(false) })}
+      />
+    </>
   );
 };
 

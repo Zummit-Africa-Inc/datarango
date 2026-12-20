@@ -7,7 +7,16 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { useScopedApi } from "@datarango/api";
 
-import { Badge, Button, Checkbox, Input, Label, cn, toast } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  Checkbox,
+  ConfirmDestructive,
+  Input,
+  Label,
+  cn,
+  toast,
+} from "@datarango/ui";
 
 import { BulletField } from "./course-overview-editor";
 import { ExercisePicker } from "./exercise-picker";
@@ -98,6 +107,7 @@ export const ModuleEditor = ({
   const t = useTranslations("courseBuilder.module");
   const update = useUpdateModule(courseId);
   const [draft, setDraft] = useState<Draft>(() => draftOf(module));
+  const [confirming, setConfirming] = useState<"delete" | "discard" | null>(null);
 
   useEffect(() => {
     setDraft(draftOf(module));
@@ -159,12 +169,37 @@ export const ModuleEditor = ({
         )}
         <span className="flex-1" />
         {!frozen && (
-          <Button type="button" variant="ghost" size="sm" onClick={onRemove}>
+          <Button type="button" variant="ghost" size="sm" onClick={() => setConfirming("delete")}>
             <Trash2 className="size-4" />
             {t("delete")}
           </Button>
         )}
       </div>
+
+      <ConfirmDestructive
+        open={confirming === "delete"}
+        onOpenChange={(o) => !o && setConfirming(null)}
+        title={t("deleteTitle", { title: module.title })}
+        description={t("deleteBody")}
+        mode="type"
+        phrase={module.title}
+        confirmLabel={t("delete")}
+        onConfirm={() => {
+          setConfirming(null);
+          onRemove();
+        }}
+      />
+      <ConfirmDestructive
+        open={confirming === "discard"}
+        onOpenChange={(o) => !o && setConfirming(null)}
+        title={t("discardTitle")}
+        description={t("discardBody")}
+        confirmLabel={t("holdToDiscard")}
+        onConfirm={() => {
+          setConfirming(null);
+          setDraft(draftOf(module));
+        }}
+      />
 
       <form onSubmit={save} className="space-y-6">
         <Card>
@@ -325,7 +360,7 @@ export const ModuleEditor = ({
               type="button"
               variant="ghost"
               disabled={!dirty || update.isPending}
-              onClick={() => setDraft(draftOf(module))}
+              onClick={() => setConfirming("discard")}
             >
               {t("discard")}
             </Button>
@@ -398,6 +433,7 @@ const ModuleItems = ({
   const [newKind, setNewKind] = useState<LessonKind>("text");
   const [newTitle, setNewTitle] = useState("");
   const [pendingOrder, setPendingOrder] = useState<string[] | null>(null);
+  const [deleting, setDeleting] = useState<{ id: string; title: string } | null>(null);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [importing, setImporting] = useState(false);
   const queryClient = useQueryClient();
@@ -538,7 +574,7 @@ const ModuleItems = ({
                           variant="ghost"
                           className="opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
                           aria-label={t("delete", { title: lesson.title })}
-                          onClick={() => removeLesson.mutate({ lessonId: lesson.id })}
+                          onClick={() => setDeleting({ id: lesson.id, title: lesson.title })}
                         >
                           <Trash2 className="size-3.5" />
                         </Button>
@@ -631,6 +667,20 @@ const ModuleItems = ({
           />
         </form>
       )}
+      <ConfirmDestructive
+        open={!!deleting}
+        onOpenChange={(o) => !o && setDeleting(null)}
+        title={t("deleteTitle", { title: deleting?.title ?? "" })}
+        description={t("deleteBody")}
+        mode="type"
+        phrase={deleting?.title}
+        confirmLabel={t("deleteConfirm")}
+        pending={removeLesson.isPending}
+        onConfirm={() =>
+          deleting &&
+          removeLesson.mutate({ lessonId: deleting.id }, { onSuccess: () => setDeleting(null) })
+        }
+      />
     </section>
   );
 };

@@ -31,6 +31,7 @@ import {
   SelectValue,
   Switch,
   Textarea,
+  ConfirmDestructive,
   cn,
 } from "@datarango/ui";
 
@@ -211,6 +212,7 @@ export const LessonEditor = ({
   const platformText = usePlatformText();
   const update = useUpdateLesson(courseId);
   const [draft, setDraft] = useState<Draft>(() => draftOf(lesson));
+  const [confirmingDiscard, setConfirmingDiscard] = useState(false);
 
   // A refetch after saving, or another lesson, resets the draft.
   useEffect(() => {
@@ -242,204 +244,218 @@ export const LessonEditor = ({
   const disabled = frozen;
 
   return (
-    <form onSubmit={save} className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_14rem]">
-        <div className="space-y-1.5">
-          <Label htmlFor={`lesson-title-${lesson.id}`}>{t("title")}</Label>
-          <Input
-            id={`lesson-title-${lesson.id}`}
-            value={draft.title}
-            disabled={disabled}
-            onChange={(e) => set("title", e.target.value)}
-          />
-        </div>
-        <div className="space-y-1.5">
-          <Label>{t("kind")}</Label>
-          <Select
-            value={draft.kind}
-            disabled={disabled}
-            onValueChange={(v) => set("kind", v as LessonKind)}
-          >
-            <SelectTrigger className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {LESSON_KINDS.map(({ kind, icon: Icon }) => (
-                <SelectItem key={kind} value={kind}>
-                  <Icon className="size-4" />
-                  {kindText(kind).label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-
-      {draft.kind !== lesson.kind && (
-        <p className="bg-warning-soft text-warning rounded-md px-3 py-2 text-xs">
-          {t("kindChangeWarning")}
-        </p>
-      )}
-
-      {draft.kind === "text" && (
-        <Section title={t("article")}>
-          <MarkdownEditor
-            value={draft.body}
-            onChange={(v) => set("body", v)}
-            editable={!disabled}
-            ariaLabel={t("article")}
-            minHeight="20rem"
-          />
-        </Section>
-      )}
-
-      {(draft.kind === "video" || draft.kind === "audio") && (
-        <MediaFields
-          courseId={courseId}
-          lesson={lesson}
-          kind={draft.kind}
-          draft={draft}
-          set={set}
-          disabled={disabled}
-        />
-      )}
-
-      {draft.kind === "quiz" && <QuizFields draft={draft} set={set} disabled={disabled} />}
-
-      {draft.kind === "notebook" && (
-        <Section title={t("notebook.title")} hint={t("notebook.hint")}>
+    <>
+      <form onSubmit={save} className="space-y-6">
+        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_14rem]">
           <div className="space-y-1.5">
-            <Label htmlFor={`nb-${lesson.id}`}>{t("notebook.templateId")}</Label>
+            <Label htmlFor={`lesson-title-${lesson.id}`}>{t("title")}</Label>
             <Input
-              id={`nb-${lesson.id}`}
-              placeholder="00000000-0000-0000-0000-000000000000"
-              value={draft.notebookTemplateId}
+              id={`lesson-title-${lesson.id}`}
+              value={draft.title}
               disabled={disabled}
-              onChange={(e) => set("notebookTemplateId", e.target.value)}
+              onChange={(e) => set("title", e.target.value)}
             />
           </div>
-        </Section>
-      )}
-
-      {draft.kind === "slides" && (
-        <Section title={t("slides.title")} hint={t("slides.hint")}>
-          <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_10rem]">
-            <div className="space-y-1.5">
-              <Label htmlFor={`slides-${lesson.id}`}>{t("slides.deckLink")}</Label>
-              <Input
-                id={`slides-${lesson.id}`}
-                placeholder="https://docs.google.com/presentation/…"
-                value={draft.slidesUrl}
-                disabled={disabled}
-                onChange={(e) => set("slidesUrl", e.target.value)}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor={`slide-count-${lesson.id}`}>{t("slides.count")}</Label>
-              <Input
-                id={`slide-count-${lesson.id}`}
-                type="number"
-                min={1}
-                value={draft.slideCount}
-                disabled={disabled}
-                onChange={(e) => set("slideCount", e.target.value)}
-              />
-            </div>
-          </div>
-        </Section>
-      )}
-
-      {draft.kind === "external" && (
-        <Section title={t("external.title")} hint={t("external.hint")}>
           <div className="space-y-1.5">
-            <Label htmlFor={`ext-${lesson.id}`}>{t("external.link")}</Label>
-            <Input
-              id={`ext-${lesson.id}`}
-              placeholder="https://…"
-              value={draft.externalUrl}
+            <Label>{t("kind")}</Label>
+            <Select
+              value={draft.kind}
               disabled={disabled}
-              onChange={(e) => set("externalUrl", e.target.value)}
-            />
+              onValueChange={(v) => set("kind", v as LessonKind)}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {LESSON_KINDS.map(({ kind, icon: Icon }) => (
+                  <SelectItem key={kind} value={kind}>
+                    <Icon className="size-4" />
+                    {kindText(kind).label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
-          {URL_RE.test(draft.externalUrl.trim()) && (
-            <a
-              href={draft.externalUrl.trim()}
-              target="_blank"
-              rel="noreferrer"
-              className="text-primary inline-flex items-center gap-1 text-xs underline-offset-2 hover:underline"
-            >
-              {t("external.open")} <ExternalLink className="size-3" />
-            </a>
-          )}
-        </Section>
-      )}
+        </div>
 
-      {draft.kind !== "text" && (
-        <Section
-          title={draft.kind === "quiz" ? t("notes.instructions") : t("notes.title")}
-          hint={t("notes.hint")}
-        >
-          <MarkdownEditor
-            value={draft.body}
-            onChange={(v) => set("body", v)}
-            editable={!disabled}
-            minHeight="8rem"
-            placeholder={t("notes.placeholder")}
-            ariaLabel={t("notes.aria")}
-          />
-        </Section>
-      )}
-
-      <Section title={t("attachments.title")} hint={t("attachments.hint")}>
-        <AttachmentsField
-          value={draft.attachments}
-          onChange={(v) => set("attachments", v)}
-          disabled={disabled}
-        />
-      </Section>
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Toggle
-          label={t("required.label")}
-          hint={t("required.hint")}
-          checked={draft.isRequired}
-          disabled={disabled}
-          onChange={(v) => set("isRequired", v)}
-        />
-        <Toggle
-          label={t("preview.label")}
-          hint={t("preview.hint")}
-          checked={draft.isPreview}
-          disabled={disabled}
-          onChange={(v) => set("isPreview", v)}
-        />
-      </div>
-
-      <div className="border-border flex flex-wrap items-center gap-3 border-t pt-4">
-        <span className="text-foreground-muted inline-flex items-center gap-1.5 text-sm">
-          <Timer className="size-4" />
-          {t("duration", { duration: formatDuration(lesson.durationSeconds) })}
-          <span className="text-foreground-subtle text-xs">{t("durationHint")}</span>
-        </span>
-        <span className="flex-1" />
-        {problemText && <span className="text-destructive text-xs">{problemText}</span>}
-        {!frozen && (
-          <>
-            <Button
-              type="button"
-              variant="ghost"
-              disabled={!dirty || update.isPending}
-              onClick={() => setDraft(draftOf(lesson))}
-            >
-              {t("discard")}
-            </Button>
-            <Button type="submit" disabled={!dirty || !!problem || update.isPending}>
-              {update.isPending ? t("saving") : t("save")}
-            </Button>
-          </>
+        {draft.kind !== lesson.kind && (
+          <p className="bg-warning-soft text-warning rounded-md px-3 py-2 text-xs">
+            {t("kindChangeWarning")}
+          </p>
         )}
-      </div>
-    </form>
+
+        {draft.kind === "text" && (
+          <Section title={t("article")}>
+            <MarkdownEditor
+              value={draft.body}
+              onChange={(v) => set("body", v)}
+              editable={!disabled}
+              ariaLabel={t("article")}
+              minHeight="20rem"
+            />
+          </Section>
+        )}
+
+        {(draft.kind === "video" || draft.kind === "audio") && (
+          <MediaFields
+            courseId={courseId}
+            lesson={lesson}
+            kind={draft.kind}
+            draft={draft}
+            set={set}
+            disabled={disabled}
+          />
+        )}
+
+        {draft.kind === "quiz" && <QuizFields draft={draft} set={set} disabled={disabled} />}
+
+        {draft.kind === "notebook" && (
+          <Section title={t("notebook.title")} hint={t("notebook.hint")}>
+            <div className="space-y-1.5">
+              <Label htmlFor={`nb-${lesson.id}`}>{t("notebook.templateId")}</Label>
+              <Input
+                id={`nb-${lesson.id}`}
+                placeholder="00000000-0000-0000-0000-000000000000"
+                value={draft.notebookTemplateId}
+                disabled={disabled}
+                onChange={(e) => set("notebookTemplateId", e.target.value)}
+              />
+            </div>
+          </Section>
+        )}
+
+        {draft.kind === "slides" && (
+          <Section title={t("slides.title")} hint={t("slides.hint")}>
+            <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_10rem]">
+              <div className="space-y-1.5">
+                <Label htmlFor={`slides-${lesson.id}`}>{t("slides.deckLink")}</Label>
+                <Input
+                  id={`slides-${lesson.id}`}
+                  placeholder="https://docs.google.com/presentation/…"
+                  value={draft.slidesUrl}
+                  disabled={disabled}
+                  onChange={(e) => set("slidesUrl", e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor={`slide-count-${lesson.id}`}>{t("slides.count")}</Label>
+                <Input
+                  id={`slide-count-${lesson.id}`}
+                  type="number"
+                  min={1}
+                  value={draft.slideCount}
+                  disabled={disabled}
+                  onChange={(e) => set("slideCount", e.target.value)}
+                />
+              </div>
+            </div>
+          </Section>
+        )}
+
+        {draft.kind === "external" && (
+          <Section title={t("external.title")} hint={t("external.hint")}>
+            <div className="space-y-1.5">
+              <Label htmlFor={`ext-${lesson.id}`}>{t("external.link")}</Label>
+              <Input
+                id={`ext-${lesson.id}`}
+                placeholder="https://…"
+                value={draft.externalUrl}
+                disabled={disabled}
+                onChange={(e) => set("externalUrl", e.target.value)}
+              />
+            </div>
+            {URL_RE.test(draft.externalUrl.trim()) && (
+              <a
+                href={draft.externalUrl.trim()}
+                target="_blank"
+                rel="noreferrer"
+                className="text-primary inline-flex items-center gap-1 text-xs underline-offset-2 hover:underline"
+              >
+                {t("external.open")} <ExternalLink className="size-3" />
+              </a>
+            )}
+          </Section>
+        )}
+
+        {draft.kind !== "text" && (
+          <Section
+            title={draft.kind === "quiz" ? t("notes.instructions") : t("notes.title")}
+            hint={t("notes.hint")}
+          >
+            <MarkdownEditor
+              value={draft.body}
+              onChange={(v) => set("body", v)}
+              editable={!disabled}
+              minHeight="8rem"
+              placeholder={t("notes.placeholder")}
+              ariaLabel={t("notes.aria")}
+            />
+          </Section>
+        )}
+
+        <Section title={t("attachments.title")} hint={t("attachments.hint")}>
+          <AttachmentsField
+            value={draft.attachments}
+            onChange={(v) => set("attachments", v)}
+            disabled={disabled}
+          />
+        </Section>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Toggle
+            label={t("required.label")}
+            hint={t("required.hint")}
+            checked={draft.isRequired}
+            disabled={disabled}
+            onChange={(v) => set("isRequired", v)}
+          />
+          <Toggle
+            label={t("preview.label")}
+            hint={t("preview.hint")}
+            checked={draft.isPreview}
+            disabled={disabled}
+            onChange={(v) => set("isPreview", v)}
+          />
+        </div>
+
+        <div className="border-border flex flex-wrap items-center gap-3 border-t pt-4">
+          <span className="text-foreground-muted inline-flex items-center gap-1.5 text-sm">
+            <Timer className="size-4" />
+            {t("duration", { duration: formatDuration(lesson.durationSeconds) })}
+            <span className="text-foreground-subtle text-xs">{t("durationHint")}</span>
+          </span>
+          <span className="flex-1" />
+          {problemText && <span className="text-destructive text-xs">{problemText}</span>}
+          {!frozen && (
+            <>
+              <Button
+                type="button"
+                variant="ghost"
+                disabled={!dirty || update.isPending}
+                onClick={() => setConfirmingDiscard(true)}
+              >
+                {t("discard")}
+              </Button>
+              <Button type="submit" disabled={!dirty || !!problem || update.isPending}>
+                {update.isPending ? t("saving") : t("save")}
+              </Button>
+            </>
+          )}
+        </div>
+      </form>
+      {/* Outside the form: a dialog's events bubble through the React tree. */}
+      <ConfirmDestructive
+        open={confirmingDiscard}
+        onOpenChange={setConfirmingDiscard}
+        title={t("discardTitle")}
+        description={t("discardBody")}
+        confirmLabel={t("holdToDiscard")}
+        onConfirm={() => {
+          setConfirmingDiscard(false);
+          setDraft(draftOf(lesson));
+        }}
+      />
+    </>
   );
 };
 

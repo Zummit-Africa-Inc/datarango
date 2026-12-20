@@ -200,7 +200,9 @@
     "cancel": "Ghairi",
     "pending": "Inaondoa…",
     "confirm": "Ondoa kwenye uchapishaji",
-    "confirmForce": "Lazimisha kuondoa"
+    "confirmForce": "Lazimisha kuondoa",
+    "holdConfirm": "Shikilia ili kuondoa uchapishaji",
+    "holdConfirmForce": "Shikilia ili kulazimisha kuondoa uchapishaji"
   },
   "signIn": {
     "email": "Barua pepe",
@@ -581,7 +583,8 @@
       "hide": {
         "label": "Ficha",
         "title": "Ficha hiki?",
-        "description": "Wasimamizi na mwandishi pekee ndio wataona. Mwandishi ataelezwa sababu."
+        "description": "Wasimamizi na mwandishi pekee ndio wataona. Mwandishi ataelezwa sababu.",
+        "hold": "Shikilia ili kuficha"
       },
       "unhide": {
         "label": "Onyesha",
@@ -591,7 +594,8 @@
       "remove": {
         "label": "Ondoa",
         "title": "Ondoa hiki?",
-        "description": "Maandishi yake yanaondolewa kwa kila mtu isipokuwa wasimamizi. Mwandishi ataelezwa sababu."
+        "description": "Maandishi yake yanaondolewa kwa kila mtu isipokuwa wasimamizi. Mwandishi ataelezwa sababu.",
+        "hold": "Shikilia ili kuondoa"
       },
       "restore": {
         "label": "Rejesha",
@@ -611,7 +615,8 @@
       "lock": {
         "label": "Funga",
         "title": "Funga mada hii?",
-        "description": "Hakuna anayeweza kujibu hadi ifunguliwe. Mwandishi ataelezwa sababu."
+        "description": "Hakuna anayeweza kujibu hadi ifunguliwe. Mwandishi ataelezwa sababu.",
+        "hold": "Shikilia ili kufunga"
       },
       "unlock": {
         "label": "Fungua",
@@ -706,7 +711,9 @@
         "ban": "amepiga marufuku",
         "lift": "ameondoa kizuizi cha"
       }
-    }
+    },
+    "holdToSuspend": "Shikilia ili kusimamisha",
+    "holdToBan": "Shikilia ili kupiga marufuku"
   },
   "notebook": {
     "openFailed": "Haikuweza kufungua notebook",
@@ -758,7 +765,14 @@
     "cancel": "Ghairi",
     "delete": "Futa",
     "rename": "Badilisha jina",
-    "cellOutput": "Matokeo ya seli"
+    "cellOutput": "Matokeo ya seli",
+    "restartTitle": "Anzisha upya kernel?",
+    "restartBody": "Kila kigeu na import kwenye kumbukumbu vinapotea. Notebook na matokeo yake vinabaki.",
+    "holdToRestart": "Shikilia ili kuanzisha upya",
+    "deleteCellTitle": "Futa seli hii?",
+    "deleteCellBody": "Msimbo au maandishi yake na matokeo yake vinaondolewa kwenye notebook.",
+    "deleteFileTitle": "Futa {name}?",
+    "deleteFileBody": "Notebook inaondolewa kabisa kwenye folda yako ya nyumbani."
   },
   "auth": {
     "newHere": "Mgeni kwenye Datarango?",
@@ -903,7 +917,9 @@
       "disablePrompt": "Weka msimbo ili kuzima uthibitishaji wa hatua mbili",
       "disabling": "Inazima…",
       "disableSubmit": "Zima 2FA",
-      "badCode": "Msimbo huo si sahihi au muda wake umekwisha."
+      "badCode": "Msimbo huo si sahihi au muda wake umekwisha.",
+      "disableTitle": "Zima uthibitishaji wa hatua mbili?",
+      "holdToDisable": "Shikilia ili kuzima"
     },
     "password": {
       "changeTitle": "Badilisha nenosiri",
@@ -947,7 +963,8 @@
       "submit": "Toa vingine",
       "submitting": "Inatoa…",
       "confirmTitle": "Toka kwenye vifaa vingine?",
-      "confirmBody": "Kila kivinjari na kifaa kingine kitahitaji kuingia tena, ndani ya takriban dakika 10. Tumia hii ikiwa uliingia mahali usipopaamini tena."
+      "confirmBody": "Kila kivinjari na kifaa kingine kitahitaji kuingia tena, ndani ya takriban dakika 10. Tumia hii ikiwa uliingia mahali usipopaamini tena.",
+      "holdToSubmit": "Shikilia ili kutoka"
     },
     "prefs": {
       "title": "Tunachokutumia",
@@ -2824,7 +2841,10 @@
     },
     "expired": "imepita muda wake, itarudishwa hivi karibuni",
     "leftHours": "zimebaki saa {hours} dak {minutes}",
-    "leftMinutes": "zimebaki dak {minutes}"
+    "leftMinutes": "zimebaki dak {minutes}",
+    "stopTitle": "Simamisha notebook?",
+    "stopBody": "Kernel inazimwa na kila kitu kilicho kwenye kumbukumbu yake kinapotea. Faili zako zilizohifadhiwa zinabaki.",
+    "holdToStop": "Shikilia ili kusimamisha"
   },
   "search": {
     "title": "Tafuta",
@@ -4657,7 +4677,10 @@
         "imported": "Jaribio lililoingizwa",
         "questions": "{count, plural, one {swali #} other {maswali #}}",
         "passMark": "Alama ya kufaulu (%)"
-      }
+      },
+      "discardTitle": "Tupa mabadiliko yako?",
+      "discardBody": "Mabadiliko yako ambayo hayajahifadhiwa kwenye kipengele hiki yanapotea.",
+      "holdToDiscard": "Shikilia ili kutupa"
     },
     "module": {
       "problems": {
@@ -4724,8 +4747,16 @@
         "recorded": "Umeshairekodi?",
         "fromLibrary": "Ongeza video au sauti kutoka maktaba yako",
         "libraryTitle": "Ongeza kutoka maktaba yako",
-        "libraryConfirm": "Ongeza"
-      }
+        "libraryConfirm": "Ongeza",
+        "deleteTitle": "Futa {title}?",
+        "deleteBody": "Kipengele na maudhui yake vinaondolewa kabisa.",
+        "deleteConfirm": "Futa kipengele"
+      },
+      "deleteTitle": "Futa {title}?",
+      "deleteBody": "Moduli na kila kipengele chake vinaondolewa kabisa.",
+      "discardTitle": "Tupa mabadiliko yako?",
+      "discardBody": "Mabadiliko yako ambayo hayajahifadhiwa kwenye moduli hii yanapotea.",
+      "holdToDiscard": "Shikilia ili kutupa"
     },
     "status": {
       "draft": "Rasimu",
@@ -4823,7 +4854,10 @@
         "publishTo": "Chapisha kwa {org}",
         "submitting": "Inawasilisha…",
         "submit": "Wasilisha kwa ukaguzi",
-        "fixed": "{status, select, draft {Kozi hii ni rasimu.} review {Kozi hii inakaguliwa.} published {Kozi hii imechapishwa.} other {Kozi hii imehifadhiwa kumbukumbu.}} Ili kubadilisha muundo wake, ondoa uchapishaji kwanza."
+        "fixed": "{status, select, draft {Kozi hii ni rasimu.} review {Kozi hii inakaguliwa.} published {Kozi hii imechapishwa.} other {Kozi hii imehifadhiwa kumbukumbu.}} Ili kubadilisha muundo wake, ondoa uchapishaji kwanza.",
+        "withdrawTitle": "Ondoa kwenye ukaguzi?",
+        "withdrawBody": "Kozi inarudi kuwa rasimu na kutoka kwenye foleni ya ukaguzi. Kuiwasilisha tena kunaanzisha ukaguzi mpya.",
+        "holdToWithdraw": "Shikilia ili kuondoa"
       }
     },
     "question": {
@@ -4875,7 +4909,9 @@
         "delete": "Futa swali",
         "noKey": "Hakuna majibu sahihi — kila jibu husubiri kwenye foleni yako ya kusahihisha.",
         "matches": "Inalingana na <code>{pattern}</code>",
-        "keepOne": "Jaribio lililochapishwa linahitaji angalau swali moja."
+        "keepOne": "Jaribio lililochapishwa linahitaji angalau swali moja.",
+        "deleteTitle": "Futa swali la {number}?",
+        "deleteBody": "Swali na majibu yake sahihi yanaondolewa kwenye jaribio."
       }
     },
     "quiz": {
@@ -5114,7 +5150,10 @@
       "remove": "Ondoa",
       "hint": "Wanafunzi huiona kabla ya kufanya jaribio. Kuibadilisha kunaathiri ufaulu wa baadaye tu — tokeni zilizokwisha kupatikana zinabaki.",
       "none": "Bado hakuna zawadi. Weka moja na wanafunzi hulipwa kiotomatiki wanapofaulu.",
-      "default": "Zawadi"
+      "default": "Zawadi",
+      "removeTitle": "Ondoa zawadi hii?",
+      "removeBody": "Kufaulu hakulipi tokeni tena kuanzia sasa. Tokeni zilizokwisha patikana zinabaki.",
+      "holdToRemove": "Shikilia ili kuondoa"
     },
     "courses": {
       "title": "Kozi",
@@ -5334,7 +5373,9 @@
         "microphone_off": "Kipaza sauti kimezimwa",
         "heartbeat_missed": "Muunganisho ulikatika",
         "concurrent_session": "Jaribio jingine linalosimamiwa limefunguliwa"
-      }
+      },
+      "invalidateTitle": "Batilisha jaribio hili?",
+      "holdToInvalidate": "Shikilia ili kubatilisha"
     },
     "quizDrafts": {
       "open": "Tengeneza kwa AI",

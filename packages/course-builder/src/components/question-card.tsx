@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Check, GripVertical, Pencil, Trash2 } from "lucide-react";
 
-import { Badge, Button } from "@datarango/ui";
+import { Badge, Button, ConfirmDestructive } from "@datarango/ui";
 
 import { QuestionForm, cleanDraft, draftFromQuestion, type QuestionDraft } from "./question-form";
 import type { DragHandleProps } from "./sortable";
@@ -38,6 +38,7 @@ export const QuestionCard = ({
   const remove = useRemoveQuestion(quizId);
 
   const [editing, setEditing] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [draft, setDraft] = useState<QuestionDraft>(() => draftFromQuestion(question));
 
   const startEditing = () => {
@@ -114,13 +115,26 @@ export const QuestionCard = ({
             <Button
               size="sm"
               variant="ghost"
-              onClick={() => remove.mutate({ questionId: question.id })}
+              onClick={() => setConfirmingDelete(true)}
               disabled={!removable || remove.isPending}
               title={removable ? undefined : t("keepOne")}
               aria-label={t("delete")}
             >
               <Trash2 className="size-3.5" />
             </Button>
+            <ConfirmDestructive
+              open={confirmingDelete}
+              onOpenChange={setConfirmingDelete}
+              title={t("deleteTitle", { number: index + 1 })}
+              description={t("deleteBody")}
+              pending={remove.isPending}
+              onConfirm={() =>
+                remove.mutate(
+                  { questionId: question.id },
+                  { onSuccess: () => setConfirmingDelete(false) },
+                )
+              }
+            />
           </>
         )}
       </div>
