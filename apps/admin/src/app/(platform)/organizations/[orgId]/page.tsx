@@ -211,7 +211,13 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
         </div>
       </section>
 
-      {deleting && <DeleteOrgDialog org={org} onClose={() => setDeleting(false)} />}
+      {deleting && (
+        <DeleteOrgDialog
+          org={org}
+          graceDays={data.deletionGraceDays}
+          onClose={() => setDeleting(false)}
+        />
+      )}
 
       {confirming && (
         <ConfirmDestructive

@@ -13,11 +13,35 @@ const REASON_MAX = 500;
 type When = "grace" | "immediate";
 
 /**
+ * The grace option's hint, from the grace period accounts is configured with
+ * (`OrgDeletion:GraceDays`, 0-90). 0 means the next sweep runs it, within
+ * minutes, but it can still be canceled until then. Unknown (an older
+ * accounts) names no number rather than guess one.
+ */
+export const graceHint = (days: number | undefined): string => {
+  const rest = "The organization is suspended meanwhile and you can cancel.";
+  if (days === undefined) return rest;
+  if (days === 0) {
+    return "The grace period is 0 days, so it runs within minutes. The organization is suspended until then and you can cancel before it runs.";
+  }
+  return `${days} ${days === 1 ? "day" : "days"}. ${rest}`;
+};
+
+/**
  * Deleting an organization (orgs:organizations:delete): type its name, say
  * why, and choose between the grace period (suspended meanwhile, can be
  * canceled) and deleting now. Members keep their own accounts.
  */
-export const DeleteOrgDialog = ({ org, onClose }: { org: PlatformOrg; onClose: () => void }) => {
+export const DeleteOrgDialog = ({
+  org,
+  graceDays,
+  onClose,
+}: {
+  org: PlatformOrg;
+  /** From the list or detail payload; undefined if accounts didn't send it. */
+  graceDays?: number;
+  onClose: () => void;
+}) => {
   const request = useRequestOrgDeletion();
   const [reason, setReason] = useState("");
   const [when, setWhen] = useState<When>("grace");
@@ -67,9 +91,7 @@ export const DeleteOrgDialog = ({ org, onClose }: { org: PlatformOrg; onClose: (
           <RadioGroupItem id="org-deletion-grace" value="grace" className="mt-0.5" />
           <span>
             <span className="text-foreground block">After the grace period</span>
-            <span className="text-muted-foreground block text-xs">
-              14 days by default. The organization is suspended meanwhile and you can cancel.
-            </span>
+            <span className="text-muted-foreground block text-xs">{graceHint(graceDays)}</span>
           </span>
         </Label>
         <Label

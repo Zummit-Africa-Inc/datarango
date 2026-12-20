@@ -122,7 +122,13 @@ export default function OrganizationsPage() {
             />
           )}
 
-          {deleting && <DeleteOrgDialog org={deleting} onClose={() => setDeleting(null)} />}
+          {deleting && (
+            <DeleteOrgDialog
+              org={deleting}
+              graceDays={data?.deletionGraceDays}
+              onClose={() => setDeleting(null)}
+            />
+          )}
         </div>
       ) : (
         <Notice
