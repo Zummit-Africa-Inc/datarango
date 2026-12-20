@@ -11,7 +11,13 @@ import { useStaffPermission } from "@datarango/auth";
 import { Button, ConfirmDestructive, DataTable, PageLayout, Skeleton } from "@datarango/ui";
 
 import { Notice, SearchBox, useDebounced } from "@/components/people-ui";
-import { PlatformOrg, usePlatformOrgs, useSetOrgSuspended } from "@/hooks/operations";
+import { DeleteOrgDialog } from "@/components/org-deletion";
+import {
+  PlatformOrg,
+  useCancelOrgDeletion,
+  usePlatformOrgs,
+  useSetOrgSuspended,
+} from "@/hooks/operations";
 
 const PAGE_SIZE = 25;
 
@@ -20,8 +26,11 @@ export default function OrganizationsPage() {
   const canView = useStaffPermission("orgs:organizations:view");
   const canManage = useStaffPermission("orgs:organizations:create");
   const canSuspend = useStaffPermission("orgs:organizations:manage");
+  const canDelete = useStaffPermission("orgs:organizations:delete");
   const setSuspended = useSetOrgSuspended();
+  const cancelDeletion = useCancelOrgDeletion();
   const [suspending, setSuspending] = useState<PlatformOrg | null>(null);
+  const [deleting, setDeleting] = useState<PlatformOrg | null>(null);
   const router = useRouter();
 
   const [input, setInput] = useState("");
@@ -34,8 +43,10 @@ export default function OrganizationsPage() {
   const columns = createOrganizationColumns({
     canManage,
     canSuspend,
-    // Hidden in the columns until organization deletion exists.
-    onDelete: () => undefined,
+    canDelete,
+    // Calling a deletion off gives the org back, so it needs no confirmation.
+    onCancelDeletion: (org) => cancelDeletion.mutate({ orgId: org.id }),
+    onDelete: setDeleting,
     onEdit: (org) => router.push(`/organizations/${org.id}/edit`),
     // Restoring gives access back, so it needs no confirmation.
     onRestore: (org) => setSuspended.mutate({ orgId: org.id, suspended: false }),
@@ -110,6 +121,8 @@ export default function OrganizationsPage() {
               }
             />
           )}
+
+          {deleting && <DeleteOrgDialog org={deleting} onClose={() => setDeleting(null)} />}
         </div>
       ) : (
         <Notice

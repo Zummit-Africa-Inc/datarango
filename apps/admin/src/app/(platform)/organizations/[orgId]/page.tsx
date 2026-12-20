@@ -23,7 +23,14 @@ import { countryName } from "@/components/org-form";
 import { OrgAiCard } from "@/components/org-ai-card";
 import { OrgWalletCard } from "@/components/org-wallet-card";
 import { Notice, formatDate } from "@/components/people-ui";
-import { usePlatformOrg, useSetOrgSuspended, type PlatformOrgMember } from "@/hooks/operations";
+import { DeleteOrgDialog } from "@/components/org-deletion";
+import {
+  orgState,
+  useCancelOrgDeletion,
+  usePlatformOrg,
+  useSetOrgSuspended,
+  type PlatformOrgMember,
+} from "@/hooks/operations";
 
 /** One organisation: its members, its state, and a way to its billing. */
 export default function OrganizationPage() {
@@ -55,9 +62,12 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
   const canEdit = useStaffPermission("orgs:organizations:create");
   const canSeeBilling = useStaffPermission("billing:organization:view");
   const canSeeUsers = useStaffPermission("users:accounts:view");
+  const canDelete = useStaffPermission("orgs:organizations:delete");
   const { data, isLoading, error } = usePlatformOrg(orgId);
   const setSuspended = useSetOrgSuspended();
+  const cancelDeletion = useCancelOrgDeletion();
   const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   if (isLoading) return <Skeleton skeleton="page" />;
   if (!data) {
@@ -65,6 +75,7 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
   }
 
   const { org, members } = data;
+  const state = orgState(org);
   const suspended = !!org.suspendedAt;
 
   return (
@@ -74,7 +85,11 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
           <p className="font-display text-foreground text-xl">{org.name}</p>
           <p className="text-muted-foreground font-mono text-xs">{org.slug}</p>
           <div className="mt-2">
-            {suspended ? (
+            {state === "deleted" ? (
+              <Badge tone="neutral">Deleted</Badge>
+            ) : state === "deleting" ? (
+              <Badge tone="danger">Deletion scheduled</Badge>
+            ) : suspended ? (
               <Badge tone="danger">Suspended</Badge>
             ) : (
               <Badge tone="success">Active</Badge>
@@ -82,7 +97,7 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          {canEdit && (
+          {canEdit && state !== "deleted" && (
             <Button asChild variant="secondary">
               <Link href={`/organizations/${org.id}/edit`}>Edit details</Link>
             </Button>
@@ -92,7 +107,7 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
               <Link href={`/billing/${org.id}`}>Billing</Link>
             </Button>
           )}
-          {canManage && (
+          {canManage && (state === "active" || state === "suspended") && (
             <Button
               variant={suspended ? "secondary" : "destructive"}
               disabled={setSuspended.isPending}
@@ -103,8 +118,50 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
               {suspended ? "Restore organisation" : "Suspend organisation"}
             </Button>
           )}
+          {canDelete && (state === "active" || state === "suspended") && (
+            <Button variant="destructive" onClick={() => setDeleting(true)}>
+              Delete organization
+            </Button>
+          )}
         </div>
       </div>
+
+      {state === "deleting" && (
+        <div
+          role="status"
+          className="border-danger/40 bg-danger-soft flex flex-wrap items-center justify-between gap-3 rounded-xs border p-4"
+        >
+          <div>
+            <p className="text-foreground text-sm font-medium">
+              Deletion scheduled for {formatDate(org.deletionScheduledFor)}
+            </p>
+            <p className="text-muted-foreground text-sm">
+              The organization stays suspended until then. Members keep their own accounts.
+            </p>
+          </div>
+          {canDelete && (
+            <Button
+              variant="secondary"
+              disabled={cancelDeletion.isPending}
+              onClick={() => cancelDeletion.mutate({ orgId: org.id })}
+            >
+              Cancel deletion
+            </Button>
+          )}
+        </div>
+      )}
+
+      {state === "deleted" && (
+        <div role="status" className="border-border bg-card rounded-xs border p-4">
+          <p className="text-foreground text-sm font-medium">
+            Deleted on {formatDate(org.deletedAt)}
+          </p>
+          <p className="text-muted-foreground text-sm">
+            Its memberships ended and its settings were removed. Invoices, payments and the wallet
+            ledger are kept.
+          </p>
+        </div>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="border-border bg-card rounded-xs border p-5">
@@ -153,6 +210,8 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
           <MemberTable members={members} canSeeUsers={canSeeUsers} />
         </div>
       </section>
+
+      {deleting && <DeleteOrgDialog org={org} onClose={() => setDeleting(false)} />}
 
       {confirming && (
         <ConfirmDestructive

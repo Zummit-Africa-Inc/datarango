@@ -74,6 +74,21 @@ export interface PlatformOrg {
   profile: OrgProfile;
   /** Whether members see Datarango's own catalogue as well as the org's courses. */
   allowPlatformCourses: boolean;
+  /** When a scheduled deletion runs; null when none is pending. */
+  deletionScheduledFor?: string | null;
+  /** When the organization was deleted (it stays listed, anonymized). */
+  deletedAt?: string | null;
+}
+
+/** What a deletion request or cancellation returns. */
+export interface OrgDeletionStatus {
+  orgId: string;
+  scheduled: boolean;
+  requestedAt: string | null;
+  scheduledFor: string | null;
+  reason: string | null;
+  deletedAt: string | null;
+  graceDays: number;
 }
 
 export interface PlatformOrgPage {
@@ -141,6 +156,36 @@ export const useSetOrgSuspended = () =>
     (v) => `/staff/orgs/${v.orgId}/suspended`,
     { method: "PUT", invalidates: [ORGS], toast: { success: "Organization updated" } },
   );
+
+/**
+ * Schedules an organization's deletion (orgs:organizations:delete): after the
+ * grace period, or now with `immediate`. The org is suspended meanwhile.
+ */
+export const useRequestOrgDeletion = () =>
+  useApi.mutation<{ orgId: string; reason: string; immediate: boolean }, OrgDeletionStatus>(
+    (v) => `/staff/orgs/${v.orgId}/deletion`,
+    { method: "POST", invalidates: [ORGS], toast: { success: "Deletion scheduled" } },
+  );
+
+/** Calls off a scheduled deletion before it runs. */
+export const useCancelOrgDeletion = () =>
+  useApi.mutation<{ orgId: string }, OrgDeletionStatus>((v) => `/staff/orgs/${v.orgId}/deletion`, {
+    method: "DELETE",
+    invalidates: [ORGS],
+    toast: { success: "Deletion canceled" },
+  });
+
+/** Where an organization stands: active, suspended, deletion scheduled, or deleted. */
+export type OrgState = "active" | "suspended" | "deleting" | "deleted";
+
+export const orgState = (org: PlatformOrg): OrgState =>
+  org.deletedAt
+    ? "deleted"
+    : org.deletionScheduledFor
+      ? "deleting"
+      : org.suspendedAt
+        ? "suspended"
+        : "active";
 
 /**
  * Checks an organization name against every other org while it is typed
