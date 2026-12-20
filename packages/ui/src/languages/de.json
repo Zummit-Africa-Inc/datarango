@@ -6032,5 +6032,15 @@
   "featureOff": {
     "title": "Noch nicht verfügbar",
     "hint": "Diese Funktion ist für Ihr Konto noch nicht aktiviert. Sie kommt vielleicht bald."
+  },
+  "confirmDestructive": {
+    "holdToDelete": "Zum Löschen gedrückt halten",
+    "holdHint": "Halten Sie diese Schaltfläche, oder Leertaste bzw. Eingabe, gedrückt, bis sie sich füllt. Loslassen bricht ab.",
+    "keepHolding": "Weiter gedrückt halten…",
+    "working": "Wird ausgeführt…",
+    "typeWord": "LÖSCHEN",
+    "typeLabel": "Geben Sie <strong>{phrase}</strong> ein, um zu bestätigen",
+    "delete": "Löschen",
+    "cancel": "Abbrechen"
   }
 }

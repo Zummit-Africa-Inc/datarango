@@ -5524,5 +5524,15 @@
   "featureOff": {
     "title": "Bado haipatikani",
     "hint": "Kipengele hiki bado hakijawashwa kwa akaunti yako. Huenda kikakufikia hivi karibuni."
+  },
+  "confirmDestructive": {
+    "holdToDelete": "Shikilia ili kufuta",
+    "holdHint": "Bonyeza na ushikilie kitufe hiki, au shikilia Space au Enter, hadi kijae. Ukiachia kinaghairi.",
+    "keepHolding": "Endelea kushikilia…",
+    "working": "Inaendelea…",
+    "typeWord": "FUTA",
+    "typeLabel": "Andika <strong>{phrase}</strong> ili kuthibitisha",
+    "delete": "Futa",
+    "cancel": "Ghairi"
   }
 }

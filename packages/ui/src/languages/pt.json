@@ -5524,5 +5524,15 @@
   "featureOff": {
     "title": "Ainda não disponível",
     "hint": "Este recurso ainda não foi ativado para a sua conta. Pode chegar em breve."
+  },
+  "confirmDestructive": {
+    "holdToDelete": "Mantenha pressionado para excluir",
+    "holdHint": "Mantenha este botão pressionado, ou segure Espaço ou Enter, até ele encher. Soltar cancela.",
+    "keepHolding": "Continue segurando…",
+    "working": "Processando…",
+    "typeWord": "EXCLUIR",
+    "typeLabel": "Digite <strong>{phrase}</strong> para confirmar",
+    "delete": "Excluir",
+    "cancel": "Cancelar"
   }
 }

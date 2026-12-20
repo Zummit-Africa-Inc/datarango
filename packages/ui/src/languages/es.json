@@ -5524,5 +5524,15 @@
   "featureOff": {
     "title": "Aún no disponible",
     "hint": "Esta función todavía no está activada para tu cuenta. Puede que llegue pronto."
+  },
+  "confirmDestructive": {
+    "holdToDelete": "Mantén pulsado para eliminar",
+    "holdHint": "Mantén pulsado este botón, o mantén Espacio o Intro, hasta que se llene. Si lo sueltas, se cancela.",
+    "keepHolding": "Sigue pulsando…",
+    "working": "Procesando…",
+    "typeWord": "ELIMINAR",
+    "typeLabel": "Escribe <strong>{phrase}</strong> para confirmar",
+    "delete": "Eliminar",
+    "cancel": "Cancelar"
   }
 }

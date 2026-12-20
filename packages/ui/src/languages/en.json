@@ -6032,5 +6032,15 @@
   "featureOff": {
     "title": "Not available yet",
     "hint": "This feature hasn't been turned on for your account. It may come to you soon."
+  },
+  "confirmDestructive": {
+    "holdToDelete": "Hold to delete",
+    "holdHint": "Press and hold this button, or hold Space or Enter, until it fills. Letting go cancels.",
+    "keepHolding": "Keep holding…",
+    "working": "Working…",
+    "typeWord": "DELETE",
+    "typeLabel": "Type <strong>{phrase}</strong> to confirm",
+    "delete": "Delete",
+    "cancel": "Cancel"
   }
 }

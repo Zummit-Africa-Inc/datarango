@@ -51,6 +51,8 @@ import {
   UserAvatar,
   cn,
   type BadgeTone,
+  ConfirmDestructive,
+  HoldToConfirmButton,
 } from "@datarango/ui";
 import {
   BookOpen,
@@ -275,6 +277,27 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
           />
         ))}
       </div>
+    </Section>
+
+    <Section title="Destructive confirmation">
+      <Row>
+        <HoldToConfirmButton onConfirm={() => undefined}>Hold to delete</HoldToConfirmButton>
+        <ConfirmDestructive
+          mode="type"
+          phrase="Lagos Data School"
+          title="Delete Lagos Data School?"
+          description="Its courses, members and billing go with it."
+          trigger={<Button variant="outline">Type to confirm</Button>}
+          onConfirm={() => undefined}
+        />
+        <ConfirmDestructive
+          title="Remove this member?"
+          description="They lose access to the organization right away."
+          trigger={<Button variant="outline">Hold to confirm</Button>}
+          confirmLabel="Hold to remove"
+          onConfirm={() => undefined}
+        />
+      </Row>
     </Section>
 
     <Section title="Cards">
