@@ -17,6 +17,7 @@ import {
   Input,
   PageLayout,
   Skeleton,
+  TabList,
   Switch,
   Textarea,
   createColumns,
@@ -73,6 +74,7 @@ const Flags = () => {
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<FeatureFlag | null>(null);
   const [deleting, setDeleting] = useState<FeatureFlag | null>(null);
+  const [tab, setTab] = useState<"flags" | "changes">("flags");
   const flags = useMemo(() => data?.flags ?? [], [data]);
   const paged = useClientPage(flags);
   const columns = useMemo(
@@ -169,17 +171,42 @@ const Flags = () => {
     [canManage],
   );
 
+  const changes = data?.history ?? [];
+
   return (
     <div className="space-y-6">
-      {canManage && (
-        <div className="flex justify-end">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <TabList
+          activeTab={tab}
+          onTabChange={(v) => setTab(v as "flags" | "changes")}
+          tabs={[
+            { value: "flags", label: `Flags (${flags.length})` },
+            { value: "changes", label: "Changes" },
+          ]}
+        />
+        {canManage && tab === "flags" && (
           <Button size="sm" onClick={() => setCreating(true)}>
             New flag
           </Button>
-        </div>
-      )}
+        )}
+      </div>
 
-      {isLoading ? (
+      {tab === "changes" ? (
+        changes.length === 0 ? (
+          <Notice
+            icon={<Flag className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />}
+            title="No changes yet"
+            body="Every created, changed or deleted flag is listed here with its reason."
+          />
+        ) : (
+          <section className="border-border bg-card overflow-x-auto rounded-xs border p-4">
+            <ChangeHistory
+              subjectLabel="Flag"
+              entries={changes.map((h) => ({ ...h, subject: h.flagKey, by: h.actor }))}
+            />
+          </section>
+        )
+      ) : isLoading ? (
         <Skeleton skeleton="table" rows={5} columns={5} />
       ) : flags.length === 0 ? (
         <Notice
@@ -189,18 +216,6 @@ const Flags = () => {
         />
       ) : (
         <DataTable columns={columns} data={paged.rows} {...paged.table} />
-      )}
-
-      {data && data.history.length > 0 && (
-        <section className="border-border bg-card overflow-x-auto rounded-xs border">
-          <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Changes</h2>
-          <div className="p-4 pt-3">
-            <ChangeHistory
-              subjectLabel="Flag"
-              entries={data.history.map((h) => ({ ...h, subject: h.flagKey, by: h.actor }))}
-            />
-          </div>
-        </section>
       )}
 
       {creating && <CreateFlag onClose={() => setCreating(false)} />}
