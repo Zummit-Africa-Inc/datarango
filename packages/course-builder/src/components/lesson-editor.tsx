@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -33,6 +33,7 @@ import {
   Textarea,
   ConfirmDestructive,
   cn,
+  EmbedConsent,
 } from "@datarango/ui";
 
 import { AttachmentsField } from "./attachments-field";
@@ -257,13 +258,13 @@ export const LessonEditor = ({
             />
           </div>
           <div className="space-y-1.5">
-            <Label>{t("kind")}</Label>
+            <Label htmlFor={`lesson-kind-${lesson.id}`}>{t("kind")}</Label>
             <Select
               value={draft.kind}
               disabled={disabled}
               onValueChange={(v) => set("kind", v as LessonKind)}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full" id={`lesson-kind-${lesson.id}`}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -653,13 +654,15 @@ const MediaFields = ({
                 kind === "video" ? "aspect-video" : "h-40",
               )}
             >
-              <iframe
-                src={embed}
-                title={t("preview")}
-                className="size-full"
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowFullScreen
-              />
+              <EmbedConsent className="size-full rounded-none" provider={text.label}>
+                <iframe
+                  src={embed}
+                  title={t("preview")}
+                  className="size-full"
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+              </EmbedConsent>
             </div>
           )}
           {!embed &&
@@ -738,10 +741,12 @@ const MinutesInput = ({
   onChange: (seconds: number | null) => void;
 }) => {
   const t = useTranslations("courseBuilder.lesson.media");
+  const id = useId();
   return (
     <div className="w-36 space-y-1.5">
-      <Label>{t("minutes")}</Label>
+      <Label htmlFor={id}>{t("minutes")}</Label>
       <Input
+        id={id}
         type="number"
         min={1}
         step={1}
@@ -896,6 +901,7 @@ const MediaUpload = ({
 
 const QuizFields = ({ draft, set, disabled }: { draft: Draft; set: Setter; disabled: boolean }) => {
   const t = useTranslations("courseBuilder.lesson.quiz");
+  const quizSelectId = useId();
   const { data } = useMyQuizzes({ pageSize: 100 });
   const published = (data?.quizzes ?? []).filter((q) => q.status === "published");
   const { data: chosen } = useQuizForAuthoring(draft.quizId);
@@ -911,7 +917,7 @@ const QuizFields = ({ draft, set, disabled }: { draft: Draft; set: Setter; disab
     <Section title={t("title")} hint={t("hint")}>
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_10rem]">
         <div className="space-y-1.5">
-          <Label>{t("title")}</Label>
+          <Label htmlFor={quizSelectId}>{t("title")}</Label>
           <Select
             value={draft.quizId || undefined}
             disabled={disabled}
@@ -920,7 +926,7 @@ const QuizFields = ({ draft, set, disabled }: { draft: Draft; set: Setter; disab
               set("quizQuestionCount", null);
             }}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full" id={quizSelectId}>
               <SelectValue placeholder={published.length ? t("choose") : t("none")} />
             </SelectTrigger>
             <SelectContent>

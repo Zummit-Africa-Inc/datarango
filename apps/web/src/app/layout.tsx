@@ -5,11 +5,13 @@ import { getLocale, getMessages } from "next-intl/server";
 import { fontVariables } from "@datarango/ui/fonts";
 import { localeDirection } from "@datarango/ui/i18n";
 
+import { SITE_URL } from "@/lib/site-url";
 import { Providers } from "@/providers";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Datarango — Learn data by running it",
     template: "%s · Datarango",

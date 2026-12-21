@@ -151,9 +151,9 @@ export const CoursePricing = ({ course }: { course: Course }) => {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="grid gap-4 sm:grid-cols-[12rem_minmax(0,1fr)]">
             <div className="space-y-1.5">
-              <Label>{t("currency")}</Label>
+              <Label htmlFor="course-currency">{t("currency")}</Label>
               <Select value={currency} onValueChange={setCurrency} disabled={published}>
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full" id="course-currency">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

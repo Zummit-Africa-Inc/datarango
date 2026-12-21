@@ -525,9 +525,9 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
               onChange={(e) => setSummary(e.target.value)}
             />
           </Field>
-          <Field label={t("scoring")} span="full">
+          <Field label={t("scoring")} span="full" htmlFor="competition-metric">
             <Select value={metric} onValueChange={(v) => setMetric(v as Metric)}>
-              <SelectTrigger>
+              <SelectTrigger id="competition-metric">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

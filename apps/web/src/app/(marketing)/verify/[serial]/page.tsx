@@ -74,6 +74,8 @@ export const generateMetadata = async ({
           course: certificate.courseTitle,
           date: format.dateTime(new Date(certificate.issuedAt), { dateStyle: "medium" }),
         }),
+        // The page names the holder: reachable by link, but kept out of search results.
+        robots: { index: false, follow: false },
       }
     : {
         title: t("notFoundTitle"),

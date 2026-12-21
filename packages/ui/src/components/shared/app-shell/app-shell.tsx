@@ -11,6 +11,7 @@ import { UserCard, type UserMenuProps } from "./user-menu";
 import type { NavGroup } from "../../../config/nav";
 import { TooltipProvider } from "../../ui/tooltip";
 import { TopBar } from "./top-bar";
+import { SkipLink } from "../skip-link";
 import { useI18n } from "../../../hooks/use-i18n";
 import { useTranslatedNav } from "../../../i18n/nav";
 
@@ -95,6 +96,7 @@ export const AppShell = ({
       <CommandPaletteProvider
         config={{ nav, groups: commands, onSearch, placeholder: searchPlaceholder }}
       >
+        <SkipLink />
         <div className="bg-background flex h-dvh overflow-hidden">
           <AppSidebar {...sidebarProps} collapsed={collapsed} onCollapsedChange={changeCollapsed} />
 

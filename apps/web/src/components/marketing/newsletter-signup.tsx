@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { type FormEvent, useState } from "react";
 
 import { Button, Input, TUNNEL_HEADERS } from "@datarango/ui";
@@ -54,6 +55,7 @@ export const NewsletterSignup = () => {
       <p className="text-on-band-muted mt-1 max-w-xs text-sm">{t("body")}</p>
       <form className="mt-4 flex max-w-sm gap-2" noValidate onSubmit={submit}>
         <Input
+          aria-describedby="newsletter-privacy"
           aria-label={t("label")}
           autoComplete="email"
           className="text-on-band placeholder:text-on-band-muted border-white/15 bg-white/5"
@@ -70,6 +72,15 @@ export const NewsletterSignup = () => {
           {state === "sending" ? t("sending") : t("submit")}
         </Button>
       </form>
+      <p className="text-on-band-muted mt-2 max-w-sm text-xs" id="newsletter-privacy">
+        {t.rich("privacy", {
+          link: (chunks) => (
+            <Link className="text-on-band underline underline-offset-4" href="/privacy-policy">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
       {message && (
         <p
           className={state === "sent" ? "text-on-band mt-2 text-sm" : "text-danger mt-2 text-sm"}

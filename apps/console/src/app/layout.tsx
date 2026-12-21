@@ -14,6 +14,8 @@ export const generateMetadata = async (): Promise<Metadata> => {
   return {
     title: { default: t("title"), template: t("template", { page: "%s" }) },
     description: t("description"),
+    // A signed-in workspace: nothing here belongs in search results.
+    robots: { index: false, follow: false },
   };
 };
 

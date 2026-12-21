@@ -28,7 +28,17 @@ import {
   Volume2,
 } from "lucide-react";
 
-import { Badge, Button, EmptyState, Markdown, Skeleton, SteppedProgress, cn } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  EmbedConsent,
+  EmptyState,
+  Markdown,
+  Skeleton,
+  SteppedProgress,
+  cn,
+  embedProviderName,
+} from "@datarango/ui";
 import { LastAttemptReview, QuizRunner } from "@/components/learning/quiz-runner";
 import { StudyHelper } from "@/components/learning/study-helper";
 import {
@@ -665,14 +675,20 @@ const LinkedMedia = ({ lesson }: { lesson: Lesson }) => {
             isVideo ? "aspect-video" : platform === "spotify" ? "h-58" : "h-44",
           )}
         >
-          <iframe
-            src={embed}
-            title={lesson.title}
-            className="size-full"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            loading="lazy"
-          />
+          <EmbedConsent
+            className="size-full rounded-none"
+            policyHref="/cookie-policy"
+            provider={embedProviderName(platform)}
+          >
+            <iframe
+              src={embed}
+              title={lesson.title}
+              className="size-full"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              loading="lazy"
+            />
+          </EmbedConsent>
         </div>
       ) : isVideo ? (
         <video
@@ -705,13 +721,19 @@ const ResourceLesson = ({ lesson }: { lesson: Lesson }) => {
       {lesson.kind === "slides" &&
         (deck ? (
           <div className="border-border aspect-video overflow-hidden rounded-lg border bg-black">
-            <iframe
-              src={deck}
-              title={lesson.title}
-              className="size-full"
-              allowFullScreen
-              loading="lazy"
-            />
+            <EmbedConsent
+              className="size-full rounded-none"
+              policyHref="/cookie-policy"
+              provider={embedProviderName(deck)}
+            >
+              <iframe
+                src={deck}
+                title={lesson.title}
+                className="size-full"
+                allowFullScreen
+                loading="lazy"
+              />
+            </EmbedConsent>
           </div>
         ) : (
           <EmptyState

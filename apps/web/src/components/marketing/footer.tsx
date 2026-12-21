@@ -1,8 +1,9 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
-import { FacebookIcon, InstagramIcon, TwitterIcon, YouTubeIcon } from "@datarango/ui";
-import { Logo } from "@datarango/ui";
+import { CookieSettingsButton, Logo } from "@datarango/ui";
+
+import { BUSINESS } from "@/content/legal/business";
 
 import { NewsletterSignup } from "./newsletter-signup";
 
@@ -40,6 +41,9 @@ const COLUMNS = [
     links: [
       { href: "/privacy-policy", key: "privacy" },
       { href: "/terms-of-use", key: "terms" },
+      { href: "/cookie-policy", key: "cookies" },
+      { href: "/refund-policy", key: "refunds" },
+      { href: "/accessibility", key: "accessibility" },
     ],
   },
 ] as const;
@@ -48,22 +52,18 @@ const ROWS = [
   {
     href: "https://www.linkedin.com/company/data-rango",
     label: "linkedin",
-    icon: FacebookIcon,
   },
   {
     href: "https://twitter.com/@Datarango",
     label: "twitter",
-    icon: TwitterIcon,
   },
   {
     href: "https://instagram.com/@Zummit-Africa",
     label: "instagram",
-    icon: InstagramIcon,
   },
   {
     href: "https://youtube.com/@zummitafrica3153?si=tkU612kwxduKuqBw",
     label: "youtube",
-    icon: YouTubeIcon,
   },
 ];
 
@@ -87,6 +87,7 @@ export const MarketingFooter = () => {
                 className="text-on-band hover:text-primary link before:bg-primary text-sm font-light"
                 href={row.href}
                 key={row.label}
+                rel="noopener noreferrer"
                 target="_blank"
               >
                 {row.label}
@@ -114,7 +115,13 @@ export const MarketingFooter = () => {
       </div>
       <div className="border-t border-white/5">
         <div className="text-on-band-muted container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs lg:px-8">
-          <span>{t("copyright", { year: new Date().getFullYear() })}</span>
+          <span>
+            {t("copyright", {
+              year: new Date().getFullYear(),
+              name: BUSINESS.legalName || BUSINESS.tradingName,
+            })}
+          </span>
+          <CookieSettingsButton className="hover:text-on-band underline-offset-4 hover:underline" />
           <span>{t("madeFor")}</span>
         </div>
       </div>

@@ -29,6 +29,8 @@ import {
   cn,
   embedUrl,
   slidesEmbedUrl,
+  EmbedConsent,
+  embedProviderName,
 } from "@datarango/ui";
 
 import { useStaffQuiz, type QuestionKind, type StaffQuiz } from "@/hooks/courses";
@@ -183,14 +185,16 @@ const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {
           isVideo ? "aspect-video" : platform === "spotify" ? "h-58" : "h-44",
         )}
       >
-        <iframe
-          src={embed}
-          title={lesson.title}
-          className="size-full"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-          loading="lazy"
-        />
+        <EmbedConsent className="size-full rounded-none" provider={embedProviderName(platform)}>
+          <iframe
+            src={embed}
+            title={lesson.title}
+            className="size-full"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            loading="lazy"
+          />
+        </EmbedConsent>
       </div>
     );
   }
@@ -250,13 +254,15 @@ export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
         <div className="space-y-3 text-sm">
           {deck && (
             <div className="border-border aspect-video overflow-hidden rounded-xs border bg-black">
-              <iframe
-                src={deck}
-                title={lesson.title}
-                className="size-full"
-                allowFullScreen
-                loading="lazy"
-              />
+              <EmbedConsent className="size-full rounded-none" provider={embedProviderName(deck)}>
+                <iframe
+                  src={deck}
+                  title={lesson.title}
+                  className="size-full"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </EmbedConsent>
             </div>
           )}
           <p className="text-muted-foreground">

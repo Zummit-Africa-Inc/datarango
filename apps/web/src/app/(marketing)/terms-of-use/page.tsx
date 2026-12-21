@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { useMessages, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
-import { LegalDocument, legalSections } from "@/components/marketing/legal";
+import { LegalDocument } from "@/components/marketing/legal";
+import { TERMS_OF_USE } from "@/content/legal/terms";
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const t = await getTranslations("terms");
@@ -11,12 +12,5 @@ export const generateMetadata = async (): Promise<Metadata> => {
 
 export default function TermsOfUsePage() {
   const t = useTranslations("terms");
-  return (
-    <LegalDocument
-      title={t("title")}
-      updated={new Date("2026-07-18")}
-      intro={t("intro")}
-      sections={legalSections(useMessages().terms.sections)}
-    />
-  );
+  return <LegalDocument title={t("title")} doc={TERMS_OF_USE} />;
 }
