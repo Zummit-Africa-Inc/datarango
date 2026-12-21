@@ -13,4 +13,4 @@ next-env.d.ts
 
 # dotenv files (only .env.example is committed)
 !.env.example
-config.bat
+.env
