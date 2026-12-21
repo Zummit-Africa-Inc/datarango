@@ -136,7 +136,8 @@
       "label": "Jina kamili",
       "placeholder": "Ada Lovelace",
       "creating": "Inafungua akaunti yako…",
-      "submit": "Fungua akaunti na ujiunge na {org}"
+      "submit": "Fungua akaunti na ujiunge na {org}",
+      "consent": "Kwa kuunda akaunti yako, unakubali <terms>Masharti ya Matumizi</terms> na <privacy>Sera ya Faragha</privacy>."
     },
     "mfa": {
       "title": "Uthibitishaji wa hatua mbili",
@@ -398,7 +399,8 @@
     "importPartial": "Safu mlalo {done} kati ya {total} zimeingizwa. Hizi zimeshindwa:",
     "importRow": "Safu mlalo {row}: {reason}",
     "importFailed": "Uingizaji umeshindwa.",
-    "rowActions": "Vitendo vya safu"
+    "rowActions": "Vitendo vya safu",
+    "skipToContent": "Ruka hadi maudhui makuu"
   },
   "input": {
     "hidePassword": "Ficha nenosiri",
@@ -422,7 +424,8 @@
   },
   "phoneInput": {
     "placeholder": "Namba ya simu",
-    "length": "Namba ya simu lazima iwe na tarakimu {min} hadi {max}."
+    "length": "Namba ya simu lazima iwe na tarakimu {min} hadi {max}.",
+    "dialCode": "Msimbo wa simu wa nchi"
   },
   "checkoutReturn": {
     "checkingTitle": "Inakagua malipo yako…",
@@ -855,6 +858,12 @@
         "subtitle": "Kiungo hiki si sahihi au muda wake umekwisha. Unaweza kuomba kipya kutoka kwenye akaunti yako."
       },
       "toDashboard": "Endelea kwenye dashibodi"
+    },
+    "consent": {
+      "personal": "Nakubali <terms>Masharti ya Matumizi</terms> na <privacy>Sera ya Faragha</privacy>, na nina umri wa miaka 18 au zaidi, au miaka 13 hadi 17 kwa ruhusa ya mzazi au mlezi wangu.",
+      "org": "Nakubali <terms>Masharti ya Matumizi</terms> na <privacy>Sera ya Faragha</privacy> kwa niaba ya shirika hili, na nina mamlaka ya kufanya hivyo.",
+      "required": "Tafadhali kubali Masharti ya Matumizi na Sera ya Faragha ili kuendelea.",
+      "social": "Kwa kuendelea na Google au GitHub, unakubali <terms>Masharti ya Matumizi</terms> na <privacy>Sera ya Faragha</privacy> na unathibitisha kuwa una miaka 18 au zaidi, au miaka 13 hadi 17 kwa ruhusa ya mzazi au mlezi."
     }
   },
   "settings": {
@@ -1181,94 +1190,24 @@
   },
   "legal": {
     "eyebrow": "Kisheria",
-    "updated": "Ilisasishwa mwisho: {date}"
+    "updated": "Ilisasishwa mwisho: {date}",
+    "englishOnly": "Hati hii inapatikana kwa Kiingereza pekee kwa sasa. Toleo la Kiingereza ndilo linalotumika.",
+    "contents": "Kwenye ukurasa huu",
+    "business": {
+      "name": "Inaendeshwa na",
+      "registration": "Nambari ya usajili",
+      "address": "Anwani iliyosajiliwa",
+      "country": "Nchi",
+      "email": "Mawasiliano ya kisheria"
+    }
   },
   "privacy": {
     "title": "Sera ya Faragha",
-    "description": "Jinsi Datarango inavyokusanya, kutumia na kulinda taarifa zako binafsi.",
-    "intro": "Sera hii inaeleza kile Datarango inachokusanya, kwa nini, na chaguo ulizonazo. Kwa ufupi: tunakusanya kile ambacho huduma inahitaji ili ifanye kazi, hatuuzi kamwe, na rekodi yako ya kujifunza ni mali yako.",
-    "sections": {
-      "s1": {
-        "heading": "Taarifa tunazokusanya",
-        "p1": "Taarifa za akaunti: jina lako, anwani ya barua pepe na nenosiri unapojisajili, na kwa hiari namba ya simu na maelezo ya wasifu. Ukiingia kwa Google au GitHub, tunapokea jina na anwani ya barua pepe ambayo watoa huduma hao wanashiriki.",
-        "p2": "Shughuli za kujifunza: kozi unazojiandikisha, maendeleo ya masomo, majaribio na alama za maswali, notebook unazounda, mawasilisho ya mashindano, na tokeni ulizopata au kutumia. Huu ndio msingi wa huduma — ndivyo maendeleo, vyeti na zawadi vinavyofanya kazi.",
-        "p3": "Data ya shirika: ukijiunga na shirika (kampuni au shule), wasimamizi wa shirika hilo wanaweza kuona uanachama wako, jukumu lako, na maendeleo yako katika kozi walizokupangia. Hawawezi kamwe kufungua notebook zako binafsi wala kuona shughuli zako binafsi.",
-        "p4": "Taarifa za malipo: malipo yanashughulikiwa na watoa huduma wetu wa malipo. Tunahifadhi rekodi za miamala yako lakini kamwe si maelezo kamili ya kadi yako."
-      },
-      "s2": {
-        "heading": "Jinsi tunavyotumia taarifa zako",
-        "p1": "Kuendesha jukwaa: kutoa kozi, kuendesha notebook, kupima mashindano, kutoa vyeti, kuweka tokeni za zawadi, na kutengeneza ripoti za maendeleo ambazo mashirika yanategemea.",
-        "p2": "Kuwasiliana nawe: barua pepe za huduma (uthibitishaji, kuweka upya nenosiri, matokeo ya upimaji, ankara) na, kwa idhini yako, habari za huduma. Unaweza kubadilisha mapendeleo ya arifa wakati wowote kwenye mipangilio.",
-        "p3": "Kulinda usalama wa jukwaa: kugundua matumizi mabaya, kutekeleza viwango na sheria za mazingira yaliyotengwa, na kulinda data ya watumiaji wengine."
-      },
-      "s3": {
-        "heading": "Tusichofanya kamwe",
-        "p1": "Hatuuzi taarifa zako binafsi. Hatuzishiriki na wahusika wengine kwa ajili ya matangazo yao. Msimbo na maudhui ya notebook za wanafunzi hayatumiki kwa kitu kingine chochote isipokuwa kuendesha na kupima kazi yako."
-      },
-      "s4": {
-        "heading": "Uhifadhi na ufutaji wa data",
-        "p1": "Unaweza kuomba akaunti yako ifutwe wakati wowote kutoka kwenye mipangilio au kwa kuwasiliana na huduma kwa wateja. Ufutaji huondoa utambulisho kwenye taarifa zako binafsi huku ukihifadhi rekodi za jumla ambazo jukwaa linapaswa kuziweka sawa (kwa mfano, leja za fedha na matokeo ya mashindano), ambazo huhifadhiwa bila uhusiano wowote na utambulisho wako."
-      },
-      "s5": {
-        "heading": "Usalama",
-        "p1": "Data husimbwa inaposafirishwa na ikiwa imehifadhiwa. Ufikiaji wa mifumo ya uzalishaji umezuiliwa, unarekodiwa na kukaguliwa. Msimbo wa wanafunzi huendeshwa katika mazingira yaliyotengwa yasiyoweza kufikia data ya watumiaji wengine."
-      },
-      "s6": {
-        "heading": "Haki zako",
-        "p1": "Kwa mujibu wa Sheria ya Ulinzi wa Data ya Nigeria (NDPA) na, inapohusika, GDPR, unaweza kuomba kupata, kusahihisha au kufuta taarifa zako binafsi, na unaweza kupinga au kuzuia uchakataji fulani. Wasiliana na privacy@datarango.com ili kutumia haki hizi."
-      },
-      "s7": {
-        "heading": "Mawasiliano",
-        "p1": "Maswali kuhusu sera hii au data yako: privacy@datarango.com. Tutasasisha sera hii kadri huduma inavyobadilika na kuonyesha tarehe ya marekebisho ya mwisho hapo juu."
-      }
-    }
+    "description": "Taarifa binafsi ambazo Datarango hukusanya, kwa nini, inazishiriki na nani, na haki zako."
   },
   "terms": {
     "title": "Masharti ya Matumizi",
-    "description": "Masharti yanayoongoza matumizi yako ya Datarango.",
-    "intro": "Masharti haya yanaongoza matumizi yako ya Datarango — jukwaa la kujifunzia, notebook, mashindano, pochi na dashibodi ya shirika. Kwa kufungua akaunti unayakubali.",
-    "sections": {
-      "s1": {
-        "heading": "Akaunti yako",
-        "p1": "Lazima utoe taarifa sahihi unapofungua akaunti na kulinda vitambulisho vyako. Unawajibika kwa shughuli zinazofanyika kwenye akaunti yako. Mtu mmoja, akaunti moja — akaunti zilizofunguliwa ili kujikusanyia tokeni za zawadi zitafungwa."
-      },
-      "s2": {
-        "heading": "Matumizi yanayokubalika",
-        "p1": "Notebook huendesha msimbo halisi, na tunakupa uhuru halisi — ndani ya mipaka. Huruhusiwi kutumia rasilimali za kompyuta kwa kitu kingine isipokuwa kujifunza na mashindano (hakuna uchimbaji wa sarafu, hakuna kushambulia mifumo mingine, hakuna kujaribu kutoka nje ya mazingira yaliyotengwa), huruhusiwi kunakili au kusambaza upya maudhui ya jukwaa, na huruhusiwi kuingilia kazi ya watumiaji wengine."
-      },
-      "s3": {
-        "heading": "Kozi, ununuzi na tokeni",
-        "p1": "Maudhui ya hadhi ya juu yanaweza kupatikana kupitia usajili binafsi, ununuzi wa mara moja wa kozi fulani, au kutumia tokeni. Ununuzi wa mara moja hukupa leseni binafsi isiyohamishika ya kozi hiyo kwa toleo ulilonunua, na inaendelea hata usajili wowote ukiisha. Ufikiaji kwa usajili hudumu muda wote usajili ukiwa hai.",
-        "p2": "Tokeni ni zawadi ya ndani ya jukwaa isiyo na thamani ya fedha; zinapatikana kupitia shughuli za kujifunza na zinaweza kutumika kwa kozi na manufaa mengine, lakini haziwezi kuhamishwa kati ya watumiaji wala kubadilishwa kuwa pesa. Sheria za zawadi zina mipaka dhidi ya matumizi mabaya, na tunaweza kurudisha nyuma tokeni zilizopatikana kwa udanganyifu.",
-        "p3": "Kozi ulizojiandikisha kupitia shirika zinaendelea kupatikana kwako hata akaunti ya shirika hilo ikiisha."
-      },
-      "s4": {
-        "heading": "Mashindano",
-        "p1": "Kila shindano linaweka sheria zake — mipaka ya mawasilisho, sera za timu, matumizi ya data. Kuvunja sheria za shindano (kushiriki suluhisho kwa siri, akaunti nyingi, kuchunguza seti ya majaribio) husababisha kuondolewa kwenye jedwali la viongozi na kunaweza kusababisha akaunti kufungwa."
-      },
-      "s5": {
-        "heading": "Maudhui yako",
-        "p1": "Unabaki kuwa mmiliki wa msimbo, notebook na seti za data unazopakia. Unaipa Datarango leseni inayohitajika kuzihifadhi, kuziendesha, kuzipima na kuzionyesha kama sehemu ya kuendesha huduma. Seti za data unazochapisha hadharani hushirikiwa chini ya leseni unayochagua wakati wa kuchapisha."
-      },
-      "s6": {
-        "heading": "Watayarishi",
-        "p1": "Watayarishi wanaochapisha kozi, maswali au mazoezi wanathibitisha kuwa wanamiliki haki za maudhui yao na wanaipa Datarango leseni ya kuyasambaza kwa wanafunzi waliojiandikisha. Masharti ya malipo na mgao wa mapato kwa watayarishi yameelezwa katika Mkataba wa Mtayarishi tofauti."
-      },
-      "s7": {
-        "heading": "Mashirika",
-        "p1": "Usajili wa mashirika hulipiwa kwa kila nafasi yenye leseni katika kila mzunguko wa malipo. Kila uanachama hai hutumia nafasi moja; wanachama wanaoongezwa katikati ya mzunguko hutozwa kwa uwiano, nafasi zinazoachwa wazi kwa kuondoa mwanachama zinapatikana mara moja, na upunguzaji wa idadi ya nafasi huanza kutumika kwenye usasishaji unaofuata. Wamiliki wa shirika wanawajibika kwa gharama hizi.",
-        "p2": "Ankara zilizopitwa na muda husababisha kusimamishwa kwa vipengele vya shirika baada ya kipindi cha ukumbusho; ufikiaji binafsi wa wanachama kwa kozi ambazo tayari wamejiandikisha haufutwi kamwe."
-      },
-      "s8": {
-        "heading": "Kanusho na dhima",
-        "p1": "Huduma inatolewa kama ilivyo. Tunajitahidi kuhakikisha inapatikana lakini hatuhakikishi ufikiaji usiokatizwa — vipindi vya notebook hasa vina mipaka ya kutotumika na ya muda, na hali isiyohifadhiwa nje ya hifadhi yako ya kudumu inaweza kupotea. Kwa kiwango cha juu kinachoruhusiwa na sheria, dhima ya Datarango ni kiasi ulichotulipa katika miezi kumi na miwili kabla ya dai."
-      },
-      "s9": {
-        "heading": "Mabadiliko na usitishaji",
-        "p1": "Tunaweza kusasisha masharti haya kadri huduma inavyobadilika; mabadiliko makubwa yatatangazwa mapema. Unaweza kufunga akaunti yako wakati wowote. Tunaweza kusimamisha akaunti zinazokiuka masharti haya, kwa taarifa pale inapowezekana.",
-        "p2": "Maswali kuhusu masharti haya: legal@datarango.com."
-      }
-    }
+    "description": "Makubaliano yanayoongoza matumizi yako ya Datarango."
   },
   "home": {
     "proof": {
@@ -1306,7 +1245,7 @@
         "eyebrow": "Ushahidi, si muda wa kutazama",
         "title": "Ujuzi unaoweza kuonyesha, si kusema tu",
         "body": "Kila moduli inaishia kwa zoezi linalopimwa ambalo lazima ufaulu ili kuendelea. Maliza kozi upate cheti ambacho mtu yeyote anaweza kuthibitisha mtandaoni.",
-        "point1": "Hupimwa kiotomatiki kwa sekunde",
+        "point1": "Hupimwa kiotomatiki",
         "point2": "Vyeti vyenye ukurasa wa uthibitisho wa umma",
         "point3": "Mahitaji ya awali yanaelezwa mapema",
         "cta": "Ona kinachopimwa"
@@ -1443,9 +1382,12 @@
       "careers": "Ajira",
       "contact": "Wasiliana nasi",
       "privacy": "Sera ya faragha",
-      "terms": "Masharti ya matumizi"
+      "terms": "Masharti ya matumizi",
+      "cookies": "Sera ya vidakuzi",
+      "refunds": "Sera ya kurejesha pesa",
+      "accessibility": "Ufikivu"
     },
-    "copyright": "© {year} Datarango. Haki zote zimehifadhiwa.",
+    "copyright": "© {year} {name}. Haki zote zimehifadhiwa.",
     "madeFor": "Imetengenezwa kwa wajenzi, kila mahali.",
     "newsletter": {
       "title": "Pata jarida letu",
@@ -1457,32 +1399,41 @@
       "sent": "Angalia kikasha chako: tumetuma kiungo cha kuthibitisha usajili wako.",
       "invalid": "Weka anwani sahihi ya barua pepe.",
       "tooMany": "Majaribio mengi mno. Jaribu tena baada ya dakika chache.",
-      "error": "Hitilafu imetokea. Tafadhali jaribu tena."
+      "error": "Hitilafu imetokea. Tafadhali jaribu tena.",
+      "privacy": "Tunatumia barua pepe yako kutuma jarida pekee. <link>Sera ya faragha</link>"
     }
   },
   "cookies": {
-    "open": "Fungua mapendeleo ya vidakuzi",
-    "title": "Mapendeleo ya vidakuzi",
-    "description": "Chagua vidakuzi vya hiari unavyoruhusu.",
-    "essential": {
-      "label": "Muhimu",
-      "description": "Vinahitajika ili tovuti ifanye kazi kwa usalama."
+    "banner": {
+      "title": "Vidakuzi kwenye Datarango",
+      "body": "Tunatumia vidakuzi ambavyo Datarango inahitaji ili kufanya kazi, kama kukuweka umeingia. Kwa ruhusa yako, pia tunapakia video na slaidi kutoka huduma kama YouTube, ambazo zinaweza kuweka vidakuzi vyao. <link>Sera ya vidakuzi</link>",
+      "customize": "Chagua vidakuzi"
     },
-    "functional": {
-      "label": "Vya utendaji",
-      "description": "Hukumbuka mapendeleo na kuboresha vipengele."
+    "title": "Mipangilio ya vidakuzi",
+    "description": "Chagua vidakuzi vya hiari unavyoruhusu. Unaweza kubadilisha hili wakati wowote kupitia Mipangilio ya vidakuzi chini ya ukurasa. <link>Sera ya vidakuzi</link>",
+    "essential": {
+      "label": "Vya lazima kabisa",
+      "description": "Kuingia, usalama na chaguo zako, kama lugha na mandhari. Huwashwa daima."
+    },
+    "embeds": {
+      "label": "Maudhui yaliyopachikwa",
+      "description": "Video, sauti na slaidi kutoka huduma kama YouTube, Vimeo na Google Slides, ambazo zinaweza kuweka vidakuzi vyao."
     },
     "analytics": {
       "label": "Takwimu",
       "description": "Hutusaidia kuelewa jinsi tovuti inavyotumika."
     },
-    "marketing": {
-      "label": "Masoko",
-      "description": "Hutumika kuonyesha matangazo yanayofaa."
-    },
-    "rejectAll": "Kataa vyote",
+    "rejectAll": "Kataa vya hiari",
     "acceptAll": "Kubali vyote",
-    "save": "Hifadhi"
+    "save": "Hifadhi chaguo",
+    "settings": "Mipangilio ya vidakuzi",
+    "embed": {
+      "title": "Maudhui kutoka {provider}",
+      "body": "Kuyapakia kunaruhusu {provider} kuweka vidakuzi na kujua kwamba ulitembelea ukurasa huu.",
+      "loadOnce": "Pakia mara hii",
+      "alwaysAllow": "Ruhusu maudhui yaliyopachikwa daima",
+      "policy": "Sera ya vidakuzi"
+    }
   },
   "joinBand": {
     "title": "Anza kujifunza kwa kutenda, bure",
@@ -1968,7 +1919,7 @@
   },
   "contact": {
     "eyebrow": "Wasiliana nasi",
-    "lede": "Mauzo, msaada, ushirikiano au vyombo vya habari: chagua njia hapa chini na mtu halisi atakujibu, kwa kawaida ndani ya siku moja ya kazi.",
+    "lede": "Mauzo, msaada, ushirikiano au vyombo vya habari: chagua njia hapa chini na mtu halisi atakujibu. Tunalenga kujibu ndani ya siku moja ya kazi.",
     "title": "Ongea na mtu",
     "demo": "Panga onyesho",
     "channels": {
@@ -2028,7 +1979,7 @@
     },
     "competitions": {
       "title": "Mashindano",
-      "description": "Mashindano ya mtindo wa Kaggle yenye upimaji wa kiotomatiki, ubao wa viongozi wa umma na wa faragha, na matukio ya faragha ya mashirika."
+      "description": "Mashindano ya sayansi ya data yenye upimaji wa kiotomatiki, ubao wa viongozi wa umma na wa faragha, na matukio ya faragha ya mashirika."
     },
     "contact": {
       "title": "Wasiliana nasi",
@@ -2044,11 +1995,11 @@
     },
     "forCreators": {
       "title": "Kwa waundaji",
-      "description": "Chapisha kozi, majaribio na mazoezi ya notebook kwenye Datarango Studio. Weka bei zako, wape wanafunzi zawadi za tokeni, na uwafikie maelfu ya wataalamu wa data."
+      "description": "Chapisha kozi, majaribio na mazoezi ya notebook kwenye Datarango Studio. Weka bei zako na uwape wanafunzi zawadi za tokeni."
     },
     "forTeams": {
       "title": "Kwa timu na shule",
-      "description": "Ingiza shirika lako, kabidhi kozi, fuatilia maendeleo halisi na ulipe tu unachokabidhi — Datarango kwa timu na shule."
+      "description": "Ingiza shirika lako, kabidhi kozi, fuatilia maendeleo halisi na ulipe kiwango kisichobadilika kwa kila nafasi — Datarango kwa timu na shule."
     },
     "pricing": {
       "title": "Bei",
@@ -2589,7 +2540,8 @@
     "redirecting": "Inafungua ukurasa wa malipo…",
     "starting": "Inaanza…",
     "pay": "Lipa {price}",
-    "choose": "Chagua kifurushi"
+    "choose": "Chagua kifurushi",
+    "consent": "Kwa kulipa, unakubali <terms>Masharti ya Matumizi</terms> na <refunds>Sera ya Kurejesha Pesa</refunds>. Tokeni hazina thamani ya pesa taslimu."
   },
   "exercise": {
     "back": "Rudi kwenye kozi",
@@ -5604,5 +5556,20 @@
     "typeLabel": "Andika <strong>{phrase}</strong> ili kuthibitisha",
     "delete": "Futa",
     "cancel": "Ghairi"
+  },
+  "cookiePolicy": {
+    "title": "Sera ya Vidakuzi",
+    "description": "Vidakuzi na teknolojia zinazofanana ambazo Datarango hutumia, na jinsi ya kuvidhibiti."
+  },
+  "refundPolicy": {
+    "title": "Sera ya Kurejesha Pesa",
+    "description": "Lini unaweza kurejeshewa pesa za kozi, usajili, vifurushi vya tokeni na nafasi za shirika, na jinsi ya kuomba."
+  },
+  "accessibility": {
+    "title": "Taarifa ya Ufikivu",
+    "description": "Jinsi tunavyofanya Datarango itumike na kila mtu, mapungufu yanayojulikana, na jinsi ya kuripoti tatizo."
+  },
+  "checkout": {
+    "consent": "Kwa kulipa, unakubali <terms>Masharti ya Matumizi</terms> na <refunds>Sera ya Kurejesha Pesa</refunds>, na unaomba ufikiaji mara moja."
   }
 }

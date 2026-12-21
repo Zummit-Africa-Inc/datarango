@@ -197,6 +197,8 @@ function KanbanColumn<T extends KanbanItemBase>({
             <Popover>
               <PopoverTrigger asChild>
                 <button
+                  aria-label={`${config.title}: ${t("rowActions")}`}
+                  type="button"
                   onPointerDown={(e) => e.stopPropagation()}
                   className="text-foreground-subtle hover:bg-border-strong hover:text-foreground-muted grid size-6 place-items-center rounded-xs"
                 >

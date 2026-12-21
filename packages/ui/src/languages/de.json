@@ -176,7 +176,8 @@
       "label": "Vollständiger Name",
       "placeholder": "Ada Lovelace",
       "creating": "Konto wird erstellt…",
-      "submit": "Konto erstellen und {org} beitreten"
+      "submit": "Konto erstellen und {org} beitreten",
+      "consent": "Mit dem Anlegen deines Kontos stimmst du den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> zu."
     },
     "mfa": {
       "title": "Zwei-Faktor-Authentifizierung",
@@ -438,7 +439,8 @@
     "importPartial": "{done} von {total} Zeilen importiert. Diese sind fehlgeschlagen:",
     "importRow": "Zeile {row}: {reason}",
     "importFailed": "Der Import ist fehlgeschlagen.",
-    "rowActions": "Zeilenaktionen"
+    "rowActions": "Zeilenaktionen",
+    "skipToContent": "Zum Hauptinhalt springen"
   },
   "input": {
     "hidePassword": "Passwort ausblenden",
@@ -462,7 +464,8 @@
   },
   "phoneInput": {
     "placeholder": "Telefonnummer",
-    "length": "Die Telefonnummer muss zwischen {min} und {max} Ziffern lang sein."
+    "length": "Die Telefonnummer muss zwischen {min} und {max} Ziffern lang sein.",
+    "dialCode": "Ländervorwahl"
   },
   "checkoutReturn": {
     "checkingTitle": "Deine Zahlung wird geprüft…",
@@ -897,6 +900,12 @@
         "subtitle": "Dieser Link ist ungültig oder abgelaufen. Du kannst in deinem Konto einen neuen anfordern."
       },
       "toDashboard": "Weiter zum Dashboard"
+    },
+    "consent": {
+      "personal": "Ich stimme den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> zu und bin 18 Jahre oder älter oder 13 bis 17 Jahre alt mit Erlaubnis eines Elternteils oder Vormunds.",
+      "org": "Ich stimme den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> im Namen dieser Organisation zu und bin dazu berechtigt.",
+      "required": "Bitte stimme den Nutzungsbedingungen und der Datenschutzerklärung zu, um fortzufahren.",
+      "social": "Wenn du mit Google oder GitHub fortfährst, stimmst du den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> zu und bestätigst, dass du 18 Jahre oder älter bist oder 13 bis 17 Jahre alt mit Erlaubnis eines Elternteils oder Vormunds."
     }
   },
   "settings": {
@@ -1346,94 +1355,24 @@
   },
   "legal": {
     "eyebrow": "Rechtliches",
-    "updated": "Zuletzt aktualisiert: {date}"
+    "updated": "Zuletzt aktualisiert: {date}",
+    "englishOnly": "Dieses Dokument ist vorerst nur auf Englisch verfügbar. Maßgeblich ist die englische Fassung.",
+    "contents": "Auf dieser Seite",
+    "business": {
+      "name": "Betrieben von",
+      "registration": "Registernummer",
+      "address": "Eingetragene Anschrift",
+      "country": "Land",
+      "email": "Rechtlicher Kontakt"
+    }
   },
   "privacy": {
     "title": "Datenschutzerklärung",
-    "description": "Wie Datarango deine personenbezogenen Daten erhebt, nutzt und schützt.",
-    "intro": "Diese Richtlinie beschreibt, welche Daten Datarango erhebt, warum dies geschieht und welche Wahlmöglichkeiten du hast. Kurz gesagt: Wir erheben nur das, was das Produkt zum Funktionieren benötigt, verkaufen deine Daten niemals und deine Lernhistorie gehört dir.",
-    "sections": {
-      "s1": {
-        "heading": "Daten, die wir erheben",
-        "p1": "Kontoinformationen: deinen Namen, deine E-Mail-Adresse und dein Passwort bei der Registrierung sowie optional eine Telefonnummer und Profildaten. Wenn du dich mit Google oder GitHub anmeldest, erhalten wir den Namen und die E-Mail-Adresse, die diese Anbieter teilen.",
-        "p2": "Lernaktivität: Kurse, in die du eingeschrieben bist, Lektionsfortschritt, Quizversuche und -ergebnisse, von dir erstellte Notebook-Dateien, Wettbewerbseinreichungen sowie verdiente oder eingelöste Tokens. Dies bildet den Kern des Dienstes – darauf basieren Fortschritt, Zertifikate und Prämien.",
-        "p3": "Organisationsdaten: Wenn du einer Organisation (einem Unternehmen oder einer Schule) beitrittst, können die Administratoren dieser Organisation deine Mitgliedschaft, deine Rolle und deinen Fortschritt in den Kursen einsehen, die sie dir zugewiesen haben. Sie können niemals deine persönlichen Notebooks öffnen oder Aktivitäten aus deinem persönlichen Bereich einsehen.",
-        "p4": "Zahlungsinformationen: Zahlungen werden über unsere Zahlungsanbieter abgewickelt. Wir speichern Transaktionsbelege, aber niemals deine vollständigen Kartendaten."
-      },
-      "s2": {
-        "heading": "Wie wir deine Daten verwenden",
-        "p1": "Zum Betrieb der Plattform: Bereitstellung von Kursen, Ausführen von Notebooks, Bewertung von Wettbewerben, Ausstellen von Zertifikaten, Gutschrift von Token-Prämien und Erstellen der Fortschrittsberichte, auf die Organisationen aufbauen.",
-        "p2": "Zur Kommunikation mit dir: transaktionale E-Mails (Verifizierung, Passwortzurücksetzung, Bewertungsergebnisse, Rechnungen) sowie mit deiner Einwilligung Produktaktualisierungen. Du kannst deine Benachrichtigungseinstellungen jederzeit in den Einstellungen ändern.",
-        "p3": "Zur Wahrung der Sicherheit der Plattform: Erkennen von Missbrauch, Durchsetzen von Kontingenten und Sandbox-Regeln sowie Schutz der Daten anderer Nutzender."
-      },
-      "s3": {
-        "heading": "Was wir niemals tun",
-        "p1": "Wir verkaufen deine personenbezogenen Daten nicht. Wir geben sie nicht für Marketingzwecke an Dritte weiter. Code von Lernenden und Notebook-Inhalte werden niemals für andere Zwecke als das Ausführen und Bewerten deiner Arbeit verwendet."
-      },
-      "s4": {
-        "heading": "Datenspeicherung & Löschung",
-        "p1": "Du kannst jederzeit in den Einstellungen oder über den Support die Löschung deines Kontos beantragen. Beim Löschen werden deine personenbezogenen Daten anonymisiert, während aggregierte Datensätze erhalten bleiben, die die Plattform konsistent vorhalten muss (beispielsweise Finanzbücher und Wettbewerbsergebnisse); diese werden ohne jegliche Verbindung zu deiner Identität aufbewahrt."
-      },
-      "s5": {
-        "heading": "Sicherheit",
-        "p1": "Daten werden bei der Übertragung und im Ruhezustand verschlüsselt. Der Zugriff auf Produktionssysteme ist beschränkt, protokolliert und wird geprüft. Code von Lernenden wird in isolierten Sandboxes ausgeführt, die nicht auf die Daten anderer Nutzender zugreifen können."
-      },
-      "s6": {
-        "heading": "Deine Rechte",
-        "p1": "Vorbehaltlich des Nigeria Data Protection Act (NDPA) und – soweit anwendbar – der DSGVO kannst du Auskunft über deine personenbezogenen Daten, deren Berichtigung oder Löschung verlangen sowie bestimmten Verarbeitungen widersprechen oder deren Einschränkung verlangen. Wende dich zur Wahrnehmung dieser Rechte an privacy@datarango.com."
-      },
-      "s7": {
-        "heading": "Kontakt",
-        "p1": "Fragen zu dieser Richtlinie oder deinen Daten: privacy@datarango.com. Wir aktualisieren diese Richtlinie im Zuge der Weiterentwicklung des Produkts und vermerken oben das Datum der letzten Überarbeitung."
-      }
-    }
+    "description": "Welche personenbezogenen Daten Datarango erhebt, warum, an wen sie weitergegeben werden und welche Rechte du hast."
   },
   "terms": {
     "title": "Nutzungsbedingungen",
-    "description": "Die Bedingungen, die deine Nutzung von Datarango regeln.",
-    "intro": "Diese Bedingungen regeln deine Nutzung von Datarango – der Lernplattform, Notebooks, Wettbewerben, Wallet und Organisationskonsole. Durch das Erstellen eines Kontos erklärst du dich mit ihnen einverstanden.",
-    "sections": {
-      "s1": {
-        "heading": "Dein Konto",
-        "p1": "Du musst beim Erstellen eines Kontos wahrheitsgemäße Angaben machen und deine Zugangsdaten sicher verwahren. Du bist für die Aktivitäten unter deinem Konto verantwortlich. Eine Person, ein Konto – Konten, die zum Farmen von Token-Prämien erstellt wurden, werden geschlossen."
-      },
-      "s2": {
-        "heading": "Zulässige Nutzung",
-        "p1": "Notebooks führen echten Code aus, und wir geben dir echte Freiheiten – innerhalb gewisser Grenzen. Du darfst Rechenressourcen nicht für andere Zwecke als Lernen und Wettbewerbsarbeit nutzen (kein Mining, kein Angreifen anderer Systeme, kein Versuch, aus der Sandbox auszubrechen), Plattforminhalte nicht scrapen oder weiterverbreiten und die Arbeit anderer Nutzender nicht beeinträchtigen."
-      },
-      "s3": {
-        "heading": "Kurse, Käufe & Tokens",
-        "p1": "Auf Premium-Inhalte kann über ein Einzelabonnement, den einmaligen Kauf eines bestimmten Kurses oder das Einlösen von Tokens zugegriffen werden. Ein einmaliger Kauf gewährt eine persönliche, nicht übertragbare Lizenz für diesen Kurs in der gekauften Version und bleibt auch bestehen, wenn ein Abonnement endet. Der Zugriff über ein Abonnement besteht so lange, wie das Abonnement aktiv ist.",
-        "p2": "Tokens sind eine plattforminterne Prämie ohne Geldwert; sie können durch Lernaktivitäten verdient und für Kurse sowie Vorteile eingelöst werden, jedoch nicht zwischen Nutzenden übertragen oder in Geld umgetauscht werden. Prämienregeln enthalten Schutzgrenzen gegen Missbrauch, und wir können durch Missbrauch erlangte Gutschriften rückgängig machen.",
-        "p3": "Kurse, in die du über eine Organisation eingeschrieben bist, bleiben für dich zugänglich, selbst wenn das Konto dieser Organisation ausläuft."
-      },
-      "s4": {
-        "heading": "Wettbewerbe",
-        "p1": "Jeder Wettbewerb legt eigene Regeln fest – Einreichungslimits, Teamrichtlinien, Datennutzung. Verstöße gegen Wettbewerbsregeln (privates Teilen von Lösungen, mehrere Konten, Auskundschaften des Testdatensatzes) führen zum Ausschluss von der Bestenliste und können zur Kontoschließung führen."
-      },
-      "s5": {
-        "heading": "Deine Inhalte",
-        "p1": "Du behältst das Eigentum an Code, Notebooks und Datensätzen, die du hochlädst. Du räumst Datarango die Lizenz ein, die erforderlich ist, um sie im Rahmen des Betriebs des Dienstes zu speichern, auszuführen, zu bewerten und anzuzeigen. Datensätze, die du öffentlich veröffentlichst, werden unter der Lizenz geteilt, die du bei der Veröffentlichung wählst."
-      },
-      "s6": {
-        "heading": "Erstellende",
-        "p1": "Erstellende, die Kurse, Quizze oder Übungen veröffentlichen, sichern zu, dass sie die Rechte an ihren Inhalten halten, und räumen Datarango die Lizenz ein, diese an eingeschriebene Lernende zu verteilen. Auszahlungs- und Umsatzbeteiligungsbedingungen für Erstellende sind in der separaten Ersteller-Vereinbarung festgelegt."
-      },
-      "s7": {
-        "heading": "Organisationen",
-        "p1": "Organisationsabonnements werden pro lizenziertem Platz für jeden Abrechnungszeitraum abgerechnet. Jeder Platz wird durch eine aktive Mitgliedschaft belegt; während des Zeitraums hinzugefügte Mitglieder werden anteilig berechnet, durch Entfernen eines Mitglieds frei gewordene Plätze stehen sofort wieder zur Verfügung, und Reduzierungen der lizenzierten Platzzahl werden bei der nächsten Verlängerung wirksam. Eigentümer:innen von Organisationen sind für diese Gebühren verantwortlich.",
-        "p2": "Überfällige Rechnungen führen nach Ablauf der Mahnfrist zur Sperrung von Organisationsfunktionen; der persönliche Zugriff von Mitgliedern auf Kurse, in die sie bereits eingeschrieben sind, wird niemals entzogen."
-      },
-      "s8": {
-        "heading": "Haftungsausschluss & Haftung",
-        "p1": "Der Dienst wird wie besehen („as-is“) bereitgestellt. Wir setzen alles daran, die Verfügbarkeit sicherzustellen, garantieren jedoch keinen unterbrechungsfreien Zugriff – insbesondere Notebook-Sitzungen unterliegen Leerlauf- und Laufzeitbegrenzungen, und nicht gespeicherte Zustände außerhalb deines persistenten Speichers können verloren gehen. Soweit gesetzlich zulässig, ist die Haftung von Datarango auf die Beträge begrenzt, die du in den zwölf Monaten vor einem Anspruch an uns gezahlt hast."
-      },
-      "s9": {
-        "heading": "Änderungen & Kündigung",
-        "p1": "Wir können diese Bedingungen im Zuge der Weiterentwicklung des Produkts aktualisieren; wesentliche Änderungen werden im Voraus angekündigt. Du kannst dein Konto jederzeit schließen. Wir können Konten sperren, die gegen diese Bedingungen verstoßen, soweit praktikabel nach vorheriger Mitteilung.",
-        "p2": "Fragen zu diesen Bedingungen: legal@datarango.com."
-      }
-    }
+    "description": "Die Vereinbarung, die deine Nutzung von Datarango regelt."
   },
   "home": {
     "proof": {
@@ -1471,7 +1410,7 @@
         "eyebrow": "Nachweis statt reiner Zuschauzeit",
         "title": "Fähigkeiten, die du zeigen kannst, nicht nur nennen",
         "body": "Jedes Modul endet mit einer bewerteten Übung, die du bestehen musst, um weiterzukommen. Schließe einen Kurs ab und erhalte ein Zertifikat, das jede:r online überprüfen kann.",
-        "point1": "In Sekunden automatisch bewertet",
+        "point1": "Automatisch bewertet",
         "point2": "Zertifikate mit öffentlicher Prüfsseite",
         "point3": "Voraussetzungen klar vorab genannt",
         "cta": "Ansehen, was bewertet wird"
@@ -1608,9 +1547,12 @@
       "careers": "Karriere",
       "contact": "Kontakt",
       "privacy": "Datenschutzerklärung",
-      "terms": "Nutzungsbedingungen"
+      "terms": "Nutzungsbedingungen",
+      "cookies": "Cookie-Richtlinie",
+      "refunds": "Erstattungsrichtlinie",
+      "accessibility": "Barrierefreiheit"
     },
-    "copyright": "© {year} Datarango. Alle Rechte vorbehalten.",
+    "copyright": "© {year} {name}. Alle Rechte vorbehalten.",
     "madeFor": "Gemacht für Macher:innen, überall.",
     "newsletter": {
       "title": "Newsletter abonnieren",
@@ -1622,32 +1564,41 @@
       "sent": "Sieh in deinem Posteingang nach: Wir haben dir einen Link zur Bestätigung geschickt.",
       "invalid": "Gib eine gültige E-Mail-Adresse ein.",
       "tooMany": "Zu viele Versuche. Bitte versuche es in ein paar Minuten erneut.",
-      "error": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+      "error": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "privacy": "Wir nutzen deine E-Mail-Adresse nur für den Newsletter. <link>Datenschutzerklärung</link>"
     }
   },
   "cookies": {
-    "open": "Cookie-Einstellungen öffnen",
-    "title": "Cookie-Einstellungen",
-    "description": "Wähle aus, welche optionalen Cookies du zulassen möchtest.",
-    "essential": {
-      "label": "Essenziell",
-      "description": "Erforderlich, damit die Website sicher funktioniert."
+    "banner": {
+      "title": "Cookies bei Datarango",
+      "body": "Wir verwenden Cookies, die Datarango zum Funktionieren braucht, etwa um dich angemeldet zu halten. Mit deiner Erlaubnis laden wir außerdem Videos und Folien von Diensten wie YouTube, die eigene Cookies setzen können. <link>Cookie-Richtlinie</link>",
+      "customize": "Cookies auswählen"
     },
-    "functional": {
-      "label": "Funktional",
-      "description": "Merkt sich Einstellungen und verbessert Funktionen."
+    "title": "Cookie-Einstellungen",
+    "description": "Wähle, welche optionalen Cookies du erlaubst. Du kannst das jederzeit über Cookie-Einstellungen unten auf der Seite ändern. <link>Cookie-Richtlinie</link>",
+    "essential": {
+      "label": "Unbedingt erforderlich",
+      "description": "Anmeldung, Sicherheit und deine Einstellungen wie Sprache und Design. Immer aktiv."
+    },
+    "embeds": {
+      "label": "Eingebettete Inhalte",
+      "description": "Videos, Audio und Folien von Diensten wie YouTube, Vimeo und Google Slides, die eigene Cookies setzen können."
     },
     "analytics": {
       "label": "Analyse",
       "description": "Hilft uns zu verstehen, wie die Website genutzt wird."
     },
-    "marketing": {
-      "label": "Marketing",
-      "description": "Wird verwendet, um relevantes Marketing anzuzeigen."
-    },
-    "rejectAll": "Alle ablehnen",
+    "rejectAll": "Optionale ablehnen",
     "acceptAll": "Alle akzeptieren",
-    "save": "Speichern"
+    "save": "Auswahl speichern",
+    "settings": "Cookie-Einstellungen",
+    "embed": {
+      "title": "Inhalt von {provider}",
+      "body": "Beim Laden kann {provider} Cookies setzen und sehen, dass du diese Seite besucht hast.",
+      "loadOnce": "Einmal laden",
+      "alwaysAllow": "Eingebettete Inhalte immer erlauben",
+      "policy": "Cookie-Richtlinie"
+    }
   },
   "joinBand": {
     "title": "Starte kostenlos mit Lernen durch Tun",
@@ -2133,7 +2084,7 @@
   },
   "contact": {
     "eyebrow": "Kontakt",
-    "lede": "Vertrieb, Support, Partnerschaften oder Presse: Wähle unten den passenden Bereich und ein echter Mensch meldet sich bei dir – in der Regel innerhalb eines Werktags.",
+    "lede": "Vertrieb, Support, Partnerschaften oder Presse: Wähle unten den passenden Bereich und ein echter Mensch meldet sich bei dir. Wir versuchen, innerhalb eines Werktags zu antworten.",
     "title": "Sprich mit einem Menschen",
     "demo": "Demo buchen",
     "channels": {
@@ -2193,7 +2144,7 @@
     },
     "competitions": {
       "title": "Wettbewerbe",
-      "description": "Wettbewerbe im Kaggle-Stil mit automatischer Bewertung, öffentlichen und privaten Bestenlisten sowie organisationsinternen Events."
+      "description": "Data-Science-Wettbewerbe mit automatischer Bewertung, öffentlichen und privaten Bestenlisten sowie organisationsinternen Events."
     },
     "contact": {
       "title": "Kontakt",
@@ -2209,11 +2160,11 @@
     },
     "forCreators": {
       "title": "Für Erstellende",
-      "description": "Veröffentliche Kurse, Quizze und Notebook-Übungen in Datarango Studio. Lege eigene Preise fest, belohne Lernende mit Tokens und erreiche Tausende Datenpraktiker:innen."
+      "description": "Veröffentliche Kurse, Quizze und Notebook-Übungen in Datarango Studio. Lege eigene Preise fest und belohne Lernende mit Tokens."
     },
     "forTeams": {
       "title": "Für Teams & Schulen",
-      "description": "Führe deine Organisation ein, weise Kurse zu, verfolge echten Fortschritt und zahle nur für das, was du zuweist – Datarango für Teams und Schulen."
+      "description": "Führe deine Organisation ein, weise Kurse zu, verfolge echten Fortschritt und zahle einen festen Preis pro Platz – Datarango für Teams und Schulen."
     },
     "pricing": {
       "title": "Preise",
@@ -2796,7 +2747,8 @@
     "redirecting": "Zahlungsseite wird geöffnet…",
     "starting": "Wird gestartet…",
     "pay": "{price} zahlen",
-    "choose": "Paket wählen"
+    "choose": "Paket wählen",
+    "consent": "Mit der Zahlung stimmst du den <terms>Nutzungsbedingungen</terms> und der <refunds>Erstattungsrichtlinie</refunds> zu. Tokens haben keinen Geldwert."
   },
   "exercise": {
     "back": "Zurück zum Kurs",
@@ -4795,7 +4747,8 @@
     "redirecting": "Weiter zur Zahlung…",
     "purchased": "Gekauft. Du bist eingeschrieben.",
     "needDetails": "Gib einen Namen, eine gültige E-Mail und ein Land an, um fortzufahren.",
-    "secure": "Du bezahlst auf der sicheren Seite unseres Zahlungsanbieters. Wir sehen deine Karte nie."
+    "secure": "Du bezahlst auf der sicheren Seite unseres Zahlungsanbieters. Wir sehen deine Karte nie.",
+    "consent": "Mit der Zahlung stimmst du den <terms>Nutzungsbedingungen</terms> und der <refunds>Erstattungsrichtlinie</refunds> zu und verlangst sofortigen Zugang."
   },
   "billingDetails": {
     "optional": "(optional)",
@@ -6115,5 +6068,17 @@
     "typeLabel": "Geben Sie <strong>{phrase}</strong> ein, um zu bestätigen",
     "delete": "Löschen",
     "cancel": "Abbrechen"
+  },
+  "cookiePolicy": {
+    "title": "Cookie-Richtlinie",
+    "description": "Die Cookies und ähnlichen Technologien, die Datarango verwendet, und wie du sie steuerst."
+  },
+  "refundPolicy": {
+    "title": "Erstattungsrichtlinie",
+    "description": "Wann du Geld für Kurse, Abonnements, Token-Pakete und Organisationsplätze zurückbekommst und wie du es beantragst."
+  },
+  "accessibility": {
+    "title": "Erklärung zur Barrierefreiheit",
+    "description": "Wie wir Datarango für alle nutzbar machen, bekannte Einschränkungen und wie du ein Problem meldest."
   }
 }

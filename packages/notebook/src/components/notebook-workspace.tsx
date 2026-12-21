@@ -279,6 +279,7 @@ const FileRow = ({
           }}
         >
           <Input
+            aria-label={t("rename")}
             autoFocus
             value={name}
             onChange={(e) => setName(e.target.value)}

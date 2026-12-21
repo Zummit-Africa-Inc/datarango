@@ -176,7 +176,8 @@
       "label": "Full name",
       "placeholder": "Ada Lovelace",
       "creating": "Creating your account…",
-      "submit": "Create account and join {org}"
+      "submit": "Create account and join {org}",
+      "consent": "By creating your account, you agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy>."
     },
     "mfa": {
       "title": "Two-factor authentication",
@@ -438,7 +439,8 @@
     "importPartial": "{done} of {total} rows imported. These failed:",
     "importRow": "Row {row}: {reason}",
     "importFailed": "The import failed.",
-    "rowActions": "Row actions"
+    "rowActions": "Row actions",
+    "skipToContent": "Skip to main content"
   },
   "input": {
     "hidePassword": "Hide password",
@@ -462,7 +464,8 @@
   },
   "phoneInput": {
     "placeholder": "Phone number",
-    "length": "Phone number must be between {min} and {max} digits."
+    "length": "Phone number must be between {min} and {max} digits.",
+    "dialCode": "Country calling code"
   },
   "checkoutReturn": {
     "checkingTitle": "Checking your payment…",
@@ -897,6 +900,12 @@
         "subtitle": "This link is invalid or has expired. You can request a new one from your account."
       },
       "toDashboard": "Continue to dashboard"
+    },
+    "consent": {
+      "personal": "I agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy>, and I am 18 or older, or 13 to 17 with my parent or guardian's permission.",
+      "org": "I agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy> on behalf of this organization, and I am authorized to do so.",
+      "required": "Please agree to the Terms of Use and Privacy Policy to continue.",
+      "social": "By continuing with Google or GitHub, you agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy> and confirm you are 18 or older, or 13 to 17 with a parent or guardian's permission."
     }
   },
   "settings": {
@@ -1346,94 +1355,24 @@
   },
   "legal": {
     "eyebrow": "Legal",
-    "updated": "Last updated: {date}"
+    "updated": "Last updated: {date}",
+    "englishOnly": "This document is available in English only for now. The English version is the one that applies.",
+    "contents": "On this page",
+    "business": {
+      "name": "Operated by",
+      "registration": "Registration number",
+      "address": "Registered address",
+      "country": "Country",
+      "email": "Legal contact"
+    }
   },
   "privacy": {
     "title": "Privacy Policy",
-    "description": "How Datarango collects, uses and protects your personal information.",
-    "intro": "This policy describes what Datarango collects, why, and the choices you have. The short version: we collect what the product needs to work, we never sell it, and your learning record belongs to you.",
-    "sections": {
-      "s1": {
-        "heading": "Information we collect",
-        "p1": "Account information: your name, email address and password when you register, and optionally a phone number and profile details. If you sign in with Google or GitHub, we receive the name and email address those providers share.",
-        "p2": "Learning activity: courses you enroll in, lesson progress, quiz attempts and scores, notebook files you create, competition submissions, and tokens earned or redeemed. This is the core of the service — it is how progress, certificates and rewards work.",
-        "p3": "Organization data: if you join an organization (a company or school), that organization's administrators can see your membership, role, and progress in courses they assigned to you. They can never open your personal notebooks or see activity from your personal context.",
-        "p4": "Payment information: payments are processed by our payment providers. We store records of your transactions but never your full card details."
-      },
-      "s2": {
-        "heading": "How we use your information",
-        "p1": "To operate the platform: delivering courses, running notebooks, scoring competitions, issuing certificates, crediting token rewards, and generating the progress reports organizations rely on.",
-        "p2": "To communicate with you: transactional email (verification, password reset, grading results, invoices) and, with your consent, product updates. You can change notification preferences at any time in settings.",
-        "p3": "To keep the platform safe: detecting abuse, enforcing quotas and sandbox rules, and protecting other users' data."
-      },
-      "s3": {
-        "heading": "What we never do",
-        "p1": "We do not sell your personal information. We do not share it with third parties for their marketing. Learner code and notebook content is never used for anything other than running and grading your work."
-      },
-      "s4": {
-        "heading": "Data retention & deletion",
-        "p1": "You can request deletion of your account at any time from settings or by contacting support. Deletion anonymizes your personal information while preserving aggregate records the platform is required to keep consistent (for example, financial ledgers and competition results), which are retained without any link to your identity."
-      },
-      "s5": {
-        "heading": "Security",
-        "p1": "Data is encrypted in transit and at rest. Access to production systems is restricted, logged and audited. Learner code executes in isolated sandboxes that cannot reach other users' data."
-      },
-      "s6": {
-        "heading": "Your rights",
-        "p1": "Subject to the Nigeria Data Protection Act (NDPA) and, where applicable, the GDPR, you may request access to, correction of, or deletion of your personal information, and you may object to or restrict certain processing. Contact privacy@datarango.com to exercise these rights."
-      },
-      "s7": {
-        "heading": "Contact",
-        "p1": "Questions about this policy or your data: privacy@datarango.com. We will update this policy as the product evolves and note the date of the latest revision above."
-      }
-    }
+    "description": "What personal information Datarango collects, why, who it is shared with, and your rights."
   },
   "terms": {
     "title": "Terms of Use",
-    "description": "The terms that govern your use of Datarango.",
-    "intro": "These terms govern your use of Datarango — the learning platform, notebooks, competitions, wallet and organization console. By creating an account you agree to them.",
-    "sections": {
-      "s1": {
-        "heading": "Your account",
-        "p1": "You must provide accurate information when creating an account and keep your credentials secure. You are responsible for activity under your account. One person, one account — accounts created to farm token rewards will be closed."
-      },
-      "s2": {
-        "heading": "Acceptable use",
-        "p1": "Notebooks run real code, and we give you real freedom — within limits. You may not use compute resources for anything other than learning and competition work (no mining, no attacking other systems, no attempting to escape the sandbox), may not scrape or redistribute platform content, and may not interfere with other users' work."
-      },
-      "s3": {
-        "heading": "Courses, purchases & tokens",
-        "p1": "Premium content may be accessed through an individual subscription, a one-off purchase of a specific course, or redemption of tokens. A one-off purchase grants a personal, non-transferable license to that course for the purchased version and survives the lapse of any subscription. Subscription access lasts for as long as the subscription is active.",
-        "p2": "Tokens are an in-platform reward with no cash value; they can be earned through learning activity and redeemed for courses and perks, but not transferred between users or exchanged for money. Reward rules include anti-abuse limits, and we may reverse credits obtained through abuse.",
-        "p3": "Courses you are enrolled in through an organization remain accessible to you even if that organization's account lapses."
-      },
-      "s4": {
-        "heading": "Competitions",
-        "p1": "Each competition states its own rules — submission limits, team policies, data usage. Breaking competition rules (private sharing of solutions, multiple accounts, probing the test set) leads to removal from the leaderboard and may lead to account closure."
-      },
-      "s5": {
-        "heading": "Your content",
-        "p1": "You retain ownership of code, notebooks and datasets you upload. You grant Datarango the license needed to store, execute, grade and display them as part of operating the service. Datasets you publish publicly are shared under the license you select at publication."
-      },
-      "s6": {
-        "heading": "Creators",
-        "p1": "Creators publishing courses, quizzes or exercises warrant that they hold the rights to their content and grant Datarango the license to distribute it to enrolled learners. Creator payout and revenue-share terms are set out in the separate Creator Agreement."
-      },
-      "s7": {
-        "heading": "Organizations",
-        "p1": "Organization subscriptions are charged per licensed seat for each billing cycle. A seat is consumed by each active membership; members added mid-cycle are charged pro rata, seats freed by removing a member become available immediately, and reductions in the licensed seat count take effect at the next renewal. Organization owners are responsible for these charges.",
-        "p2": "Overdue invoices lead to suspension of organization features after the dunning period; members' personal access to courses they are already enrolled in is never revoked."
-      },
-      "s8": {
-        "heading": "Disclaimers & liability",
-        "p1": "The service is provided as-is. We work hard on availability but do not guarantee uninterrupted access — notebook sessions in particular have idle and duration limits, and unsaved state outside your persistent storage may be lost. To the maximum extent permitted by law, Datarango's liability is limited to the amounts you paid us in the twelve months preceding a claim."
-      },
-      "s9": {
-        "heading": "Changes & termination",
-        "p1": "We may update these terms as the product evolves; material changes will be announced in advance. You may close your account at any time. We may suspend accounts that violate these terms, with notice where practicable.",
-        "p2": "Questions about these terms: legal@datarango.com."
-      }
-    }
+    "description": "The agreement that governs your use of Datarango."
   },
   "home": {
     "proof": {
@@ -1471,7 +1410,7 @@
         "eyebrow": "Proof, not watch time",
         "title": "Skills you can show, not just say",
         "body": "Every module ends with a graded exercise you have to pass to move on. Finish a course and you get a certificate anyone can verify online.",
-        "point1": "Auto-graded in seconds",
+        "point1": "Graded automatically",
         "point2": "Certificates with a public check page",
         "point3": "Prerequisites stated up front",
         "cta": "See what's graded"
@@ -1608,9 +1547,12 @@
       "careers": "Careers",
       "contact": "Contact",
       "privacy": "Privacy policy",
-      "terms": "Terms of use"
+      "terms": "Terms of use",
+      "cookies": "Cookie policy",
+      "refunds": "Refund policy",
+      "accessibility": "Accessibility"
     },
-    "copyright": "© {year} Datarango. All rights reserved.",
+    "copyright": "© {year} {name}. All rights reserved.",
     "madeFor": "Made for builders, everywhere.",
     "newsletter": {
       "title": "Get the newsletter",
@@ -1622,32 +1564,41 @@
       "sent": "Check your inbox for a link to confirm your subscription.",
       "invalid": "Enter a valid email address.",
       "tooMany": "Too many attempts. Please try again in a few minutes.",
-      "error": "Something went wrong. Please try again."
+      "error": "Something went wrong. Please try again.",
+      "privacy": "We use your email only to send the newsletter. <link>Privacy policy</link>"
     }
   },
   "cookies": {
-    "open": "Open cookie preferences",
-    "title": "Cookie preferences",
-    "description": "Choose which optional cookies you want to allow.",
-    "essential": {
-      "label": "Essential",
-      "description": "Required for the site to work securely."
+    "banner": {
+      "title": "Cookies on Datarango",
+      "body": "We use cookies that Datarango needs to work, such as keeping you signed in. With your permission, we also load videos and slides from services like YouTube, which may set their own cookies. <link>Cookie policy</link>",
+      "customize": "Choose cookies"
     },
-    "functional": {
-      "label": "Functional",
-      "description": "Remembers preferences and enhances features."
+    "title": "Cookie settings",
+    "description": "Choose which optional cookies to allow. You can change this at any time from Cookie settings at the bottom of the page. <link>Cookie policy</link>",
+    "essential": {
+      "label": "Strictly necessary",
+      "description": "Sign-in, security and the choices you make, such as language and theme. Always on."
+    },
+    "embeds": {
+      "label": "Embedded content",
+      "description": "Videos, audio and slides from services like YouTube, Vimeo and Google Slides, which may set their own cookies."
     },
     "analytics": {
       "label": "Analytics",
       "description": "Helps us understand how the site is used."
     },
-    "marketing": {
-      "label": "Marketing",
-      "description": "Used to show relevant marketing."
-    },
-    "rejectAll": "Reject all",
+    "rejectAll": "Reject optional",
     "acceptAll": "Accept all",
-    "save": "Save"
+    "save": "Save choices",
+    "settings": "Cookie settings",
+    "embed": {
+      "title": "Content from {provider}",
+      "body": "Loading it lets {provider} set cookies and see that you visited this page.",
+      "loadOnce": "Load this once",
+      "alwaysAllow": "Always allow embedded content",
+      "policy": "Cookie policy"
+    }
   },
   "joinBand": {
     "title": "Start learning by doing, free",
@@ -2133,7 +2084,7 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "lede": "Sales, support, partnerships or press: pick a lane below and a real person gets back to you, usually within one business day.",
+    "lede": "Sales, support, partnerships or press: pick a lane below and a real person gets back to you. We aim to reply within one business day.",
     "title": "Talk to a human",
     "demo": "Book a demo",
     "channels": {
@@ -2193,7 +2144,7 @@
     },
     "competitions": {
       "title": "Competitions",
-      "description": "Kaggle-style competitions with automated scoring, public and private leaderboards, and org-private events."
+      "description": "Data science competitions with automated scoring, public and private leaderboards, and org-private events."
     },
     "contact": {
       "title": "Contact",
@@ -2209,11 +2160,11 @@
     },
     "forCreators": {
       "title": "For Creators",
-      "description": "Publish courses, quizzes and notebook exercises on Datarango Studio. Set your own prices, reward learners with tokens, and reach thousands of data practitioners."
+      "description": "Publish courses, quizzes and notebook exercises on Datarango Studio. Set your own prices and reward learners with tokens."
     },
     "forTeams": {
       "title": "For Teams & Schools",
-      "description": "Onboard your organization, assign courses, track real progress and pay only for what you assign — Datarango for teams and schools."
+      "description": "Onboard your organization, assign courses, track real progress and pay a flat rate per seat — Datarango for teams and schools."
     },
     "pricing": {
       "title": "Pricing",
@@ -2796,7 +2747,8 @@
     "redirecting": "Opening the payment page…",
     "starting": "Starting…",
     "pay": "Pay {price}",
-    "choose": "Choose a pack"
+    "choose": "Choose a pack",
+    "consent": "By paying, you agree to the <terms>Terms of Use</terms> and <refunds>Refund Policy</refunds>. Tokens have no cash value."
   },
   "exercise": {
     "back": "Back to the course",
@@ -4795,7 +4747,8 @@
     "redirecting": "Taking you to payment…",
     "purchased": "Purchased. You're enrolled.",
     "needDetails": "Add a name, a valid email and a country to continue.",
-    "secure": "You pay on our payment provider's secure page. We never see your card."
+    "secure": "You pay on our payment provider's secure page. We never see your card.",
+    "consent": "By paying, you agree to the <terms>Terms of Use</terms> and <refunds>Refund Policy</refunds>, and ask for access straight away."
   },
   "billingDetails": {
     "optional": "(optional)",
@@ -6115,5 +6068,17 @@
     "typeLabel": "Type <strong>{phrase}</strong> to confirm",
     "delete": "Delete",
     "cancel": "Cancel"
+  },
+  "cookiePolicy": {
+    "title": "Cookie Policy",
+    "description": "The cookies and similar technologies Datarango uses, and how to control them."
+  },
+  "refundPolicy": {
+    "title": "Refund Policy",
+    "description": "When you can get a refund for courses, subscriptions, token packs and organization seats, and how to ask."
+  },
+  "accessibility": {
+    "title": "Accessibility Statement",
+    "description": "How we make Datarango usable for everyone, known limitations, and how to report a problem."
   }
 }

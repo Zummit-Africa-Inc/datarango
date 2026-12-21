@@ -79,9 +79,9 @@ export const CreatorsFeatures = () => {
             <span className="bg-violet-tile text-violet-tile-foreground grid size-11 place-items-center rounded-xl">
               <feature.icon className="size-5" strokeWidth={1.75} />
             </span>
-            <h3 className="font-display text-foreground mt-5 text-lg font-semibold">
+            <h2 className="font-display text-foreground mt-5 text-lg font-semibold">
               {t(`${feature.key}.title`)}
-            </h3>
+            </h2>
             <p className="text-foreground-muted mt-2 text-sm leading-relaxed">
               {t(`${feature.key}.body`)}
             </p>

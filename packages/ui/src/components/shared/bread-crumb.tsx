@@ -103,7 +103,7 @@ const CollapsedItems = ({
       </button>
       {isOpen && (
         <>
-          <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
+          <div aria-hidden className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
           <div className="bg-surface absolute top-full left-0 z-20 mt-1 flex min-w-50 flex-col gap-1 rounded-xs border p-2 shadow-md">
             {items.map((item, index) => (
               <div key={`${item.label}-${index}`}>

@@ -146,6 +146,23 @@ export default function CourseCheckoutPage() {
             <Lock className="mt-0.5 size-3.5 shrink-0" />
             {t("secure")}
           </p>
+          <p className="text-foreground-muted text-xs">
+            {t.rich("consent", {
+              terms: (chunks) => (
+                <Link className="text-foreground underline underline-offset-4" href="/terms-of-use">
+                  {chunks}
+                </Link>
+              ),
+              refunds: (chunks) => (
+                <Link
+                  className="text-foreground underline underline-offset-4"
+                  href="/refund-policy"
+                >
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
         </aside>
       </form>
     </PageLayout>

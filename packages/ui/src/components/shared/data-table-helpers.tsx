@@ -214,13 +214,15 @@ export const DataTableHelper = <TData,>({
     <div className="space-y-3">
       {filters?.map((filter) => (
         <div key={filter.key} className="space-y-1.5">
-          <p className="text-xs font-medium">{filter.label}</p>
+          <p className="text-xs font-medium" id={`filter-${filter.key}-label`}>
+            {filter.label}
+          </p>
           {filter.type === "select" ? (
             <Select
               value={getChoiceValues(filter.key)[0] ?? ""}
               onValueChange={(value) => setChoiceValue(filter.key, value, "select")}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger aria-labelledby={`filter-${filter.key}-label`} className="w-full">
                 <SelectValue placeholder={filter.placeholder ?? t("select")} />
               </SelectTrigger>
               <SelectContent>
@@ -248,6 +250,7 @@ export const DataTableHelper = <TData,>({
             </div>
           ) : filter.type === "text" ? (
             <Input
+              aria-labelledby={`filter-${filter.key}-label`}
               value={
                 typeof getValue(filter.key) === "string" ? (getValue(filter.key) as string) : ""
               }
@@ -266,6 +269,7 @@ export const DataTableHelper = <TData,>({
               return (
                 <div className="grid grid-cols-2 gap-2">
                   <Input
+                    aria-label={`${filter.label} ${t("min")}`}
                     type="number"
                     inputMode="decimal"
                     value={value.min ?? ""}
@@ -280,6 +284,7 @@ export const DataTableHelper = <TData,>({
                     }
                   />
                   <Input
+                    aria-label={`${filter.label} ${t("max")}`}
                     type="number"
                     inputMode="decimal"
                     value={value.max ?? ""}
@@ -383,6 +388,7 @@ export const DataTableHelper = <TData,>({
     searchItem &&
     (searchItem.component ?? (
       <Input
+        aria-label={searchItem.placeholder ?? t("search")}
         type="search"
         className={cn("max-w-72", searchItem.className)}
         placeholder={searchItem.placeholder ?? t("search")}
@@ -453,7 +459,7 @@ export const DataTableHelper = <TData,>({
               });
             }}
           >
-            <SelectTrigger className="w-36">
+            <SelectTrigger aria-label={t("sort")} className="w-36">
               <SelectValue placeholder={t("sort")} />
             </SelectTrigger>
             <SelectContent>

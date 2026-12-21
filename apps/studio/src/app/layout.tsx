@@ -14,6 +14,8 @@ export const metadata: Metadata = {
     template: "%s · Datarango Studio",
   },
   description: "Creator studio — courses, quizzes, notebook exercises, analytics.",
+  // A signed-in workspace: nothing here belongs in search results.
+  robots: { index: false, follow: false },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

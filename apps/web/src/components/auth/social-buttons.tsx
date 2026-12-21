@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 
 import { GitHubIcon, GoogleIcon } from "@datarango/ui";
 import { Button } from "@datarango/ui";
@@ -37,6 +38,21 @@ export const SocialButtons = () => {
       <Button className="w-full" onClick={() => start("github")} type="button" variant="outline">
         <GitHubIcon /> {t("continueWith", { provider: "GitHub" })}
       </Button>
+      {/* A new account can start here too, so the terms are stated before the provider. */}
+      <p className="text-muted-foreground pt-1 text-center text-xs leading-relaxed">
+        {t.rich("consent.social", {
+          terms: (chunks) => (
+            <Link className="text-foreground underline underline-offset-4" href="/terms-of-use">
+              {chunks}
+            </Link>
+          ),
+          privacy: (chunks) => (
+            <Link className="text-foreground underline underline-offset-4" href="/privacy-policy">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
     </div>
   );
 };

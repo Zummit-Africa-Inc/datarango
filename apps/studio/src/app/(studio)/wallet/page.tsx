@@ -33,6 +33,7 @@ export default function StudioWalletPage() {
       subtitle={t("subtitle")}
       actions={[
         <BuyTokensDialog
+          legalBaseUrl={process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:4000"}
           key="buy"
           packs={packs?.packs ?? []}
           isLoading={packsLoading}

@@ -19,6 +19,7 @@ import {
 
 import { Blob, DotGrid, Ring, Sparkle, type ShapeAccent } from "./shapes";
 import { ACCENT_CLASSES, type AccentToken } from "../../config/accents";
+import { SkipLink } from "./skip-link";
 import { ThemeToggle } from "./theme";
 import { cn } from "../../lib";
 import { Logo } from "./logo";
@@ -202,7 +203,8 @@ export const AuthSplitLayout = ({
   const content = useAuthAside(audience);
   return (
     <div className="bg-background text-foreground grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-4 lg:p-4">
-      <main className="flex min-h-dvh flex-col px-4 py-6 sm:px-8 lg:min-h-0 lg:px-12">
+      <SkipLink />
+      <main id="main" className="flex min-h-dvh flex-col px-4 py-6 sm:px-8 lg:min-h-0 lg:px-12">
         <header className="flex items-center justify-between">
           <Link aria-label={t("home")} href={homeHref}>
             <Logo />

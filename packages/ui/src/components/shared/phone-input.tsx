@@ -92,7 +92,10 @@ export const PhoneInput = ({
         )}
       >
         <Select onValueChange={handleDialChange} value={dialCode} disabled={disabled}>
-          <SelectTrigger className="w-fit gap-1 border-0 px-1 shadow-none focus:ring-0">
+          <SelectTrigger
+            aria-label={t("dialCode")}
+            className="w-fit gap-1 border-0 px-1 shadow-none focus:ring-0"
+          >
             <SelectValue>
               <span className="text-sm">{dialEntry?.code}</span>
             </SelectValue>
@@ -108,6 +111,9 @@ export const PhoneInput = ({
         <div className="bg-border mx-1 h-4 w-px shrink-0" />
         <input
           className="placeholder:text-muted-foreground h-full flex-1 bg-transparent text-sm outline-none disabled:cursor-not-allowed"
+          aria-invalid={isInvalid || undefined}
+          aria-label={label ?? t("placeholder")}
+          autoComplete="tel-national"
           type="text"
           inputMode="numeric"
           placeholder={t("placeholder")}

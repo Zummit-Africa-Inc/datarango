@@ -136,7 +136,8 @@
       "label": "Nom complet",
       "placeholder": "Ada Lovelace",
       "creating": "Création de votre compte…",
-      "submit": "Créer un compte et rejoindre {org}"
+      "submit": "Créer un compte et rejoindre {org}",
+      "consent": "En créant votre compte, vous acceptez les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>."
     },
     "mfa": {
       "title": "Authentification à deux facteurs",
@@ -398,7 +399,8 @@
     "importPartial": "{done} lignes sur {total} importées. Celles-ci ont échoué :",
     "importRow": "Ligne {row} : {reason}",
     "importFailed": "L'import a échoué.",
-    "rowActions": "Actions de la ligne"
+    "rowActions": "Actions de la ligne",
+    "skipToContent": "Aller au contenu principal"
   },
   "input": {
     "hidePassword": "Masquer le mot de passe",
@@ -422,7 +424,8 @@
   },
   "phoneInput": {
     "placeholder": "Numéro de téléphone",
-    "length": "Le numéro de téléphone doit comporter entre {min} et {max} chiffres."
+    "length": "Le numéro de téléphone doit comporter entre {min} et {max} chiffres.",
+    "dialCode": "Indicatif téléphonique du pays"
   },
   "checkoutReturn": {
     "checkingTitle": "Vérification de votre paiement…",
@@ -855,6 +858,12 @@
         "subtitle": "Ce lien est invalide ou a expiré. Vous pouvez en demander un nouveau depuis votre compte."
       },
       "toDashboard": "Aller au tableau de bord"
+    },
+    "consent": {
+      "personal": "J’accepte les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>, et j’ai 18 ans ou plus, ou entre 13 et 17 ans avec l’autorisation d’un parent ou tuteur.",
+      "org": "J’accepte les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy> au nom de cette organisation, et je suis habilité à le faire.",
+      "required": "Veuillez accepter les Conditions d’utilisation et la Politique de confidentialité pour continuer.",
+      "social": "En continuant avec Google ou GitHub, vous acceptez les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy> et confirmez avoir 18 ans ou plus, ou entre 13 et 17 ans avec l’autorisation d’un parent ou tuteur."
     }
   },
   "settings": {
@@ -1181,94 +1190,24 @@
   },
   "legal": {
     "eyebrow": "Mentions légales",
-    "updated": "Dernière mise à jour : {date}"
+    "updated": "Dernière mise à jour : {date}",
+    "englishOnly": "Ce document est pour l’instant disponible uniquement en anglais. C’est la version anglaise qui s’applique.",
+    "contents": "Sur cette page",
+    "business": {
+      "name": "Exploité par",
+      "registration": "Numéro d’immatriculation",
+      "address": "Adresse du siège",
+      "country": "Pays",
+      "email": "Contact juridique"
+    }
   },
   "privacy": {
     "title": "Politique de confidentialité",
-    "description": "Comment Datarango collecte, utilise et protège vos informations personnelles.",
-    "intro": "Cette politique décrit ce que Datarango collecte, pourquoi, et les choix dont vous disposez. En bref : nous collectons ce dont le produit a besoin pour fonctionner, nous ne le vendons jamais, et votre parcours d'apprentissage vous appartient.",
-    "sections": {
-      "s1": {
-        "heading": "Informations que nous collectons",
-        "p1": "Informations de compte : votre nom, votre adresse e-mail et votre mot de passe lors de l'inscription, et éventuellement un numéro de téléphone et des informations de profil. Si vous vous connectez avec Google ou GitHub, nous recevons le nom et l'adresse e-mail que ces fournisseurs partagent.",
-        "p2": "Activité d'apprentissage : les cours auxquels vous vous inscrivez, votre progression dans les leçons, vos tentatives et scores aux quiz, les notebooks que vous créez, vos soumissions aux compétitions, et les jetons gagnés ou utilisés. C'est le cœur du service — c'est ainsi que fonctionnent la progression, les certificats et les récompenses.",
-        "p3": "Données d'organisation : si vous rejoignez une organisation (une entreprise ou une école), ses administrateurs peuvent voir votre adhésion, votre rôle et votre progression dans les cours qu'ils vous ont attribués. Ils ne peuvent jamais ouvrir vos notebooks personnels ni voir votre activité dans votre contexte personnel.",
-        "p4": "Informations de paiement : les paiements sont traités par nos prestataires de paiement. Nous conservons l'historique de vos transactions, mais jamais les données complètes de votre carte."
-      },
-      "s2": {
-        "heading": "Comment nous utilisons vos informations",
-        "p1": "Pour faire fonctionner la plateforme : diffuser les cours, exécuter les notebooks, évaluer les compétitions, délivrer les certificats, créditer les jetons de récompense et produire les rapports de progression dont les organisations ont besoin.",
-        "p2": "Pour communiquer avec vous : e-mails transactionnels (vérification, réinitialisation du mot de passe, résultats d'évaluation, factures) et, avec votre accord, nouveautés produit. Vous pouvez modifier vos préférences de notification à tout moment dans les paramètres.",
-        "p3": "Pour assurer la sécurité de la plateforme : détecter les abus, appliquer les quotas et les règles du bac à sable, et protéger les données des autres utilisateurs."
-      },
-      "s3": {
-        "heading": "Ce que nous ne faisons jamais",
-        "p1": "Nous ne vendons pas vos informations personnelles. Nous ne les partageons pas avec des tiers pour leur marketing. Le code et le contenu des notebooks des apprenants ne servent à rien d'autre qu'à exécuter et évaluer votre travail."
-      },
-      "s4": {
-        "heading": "Conservation et suppression des données",
-        "p1": "Vous pouvez demander la suppression de votre compte à tout moment depuis les paramètres ou en contactant le support. La suppression anonymise vos informations personnelles tout en préservant les données agrégées que la plateforme doit garder cohérentes (par exemple les registres financiers et les résultats de compétitions), conservées sans aucun lien avec votre identité."
-      },
-      "s5": {
-        "heading": "Sécurité",
-        "p1": "Les données sont chiffrées en transit et au repos. L'accès aux systèmes de production est restreint, journalisé et audité. Le code des apprenants s'exécute dans des bacs à sable isolés qui ne peuvent pas accéder aux données des autres utilisateurs."
-      },
-      "s6": {
-        "heading": "Vos droits",
-        "p1": "Conformément à la loi nigériane sur la protection des données (NDPA) et, le cas échéant, au RGPD, vous pouvez demander l'accès à vos informations personnelles, leur rectification ou leur suppression, et vous opposer à certains traitements ou les limiter. Écrivez à privacy@datarango.com pour exercer ces droits."
-      },
-      "s7": {
-        "heading": "Contact",
-        "p1": "Questions sur cette politique ou sur vos données : privacy@datarango.com. Nous mettrons à jour cette politique au fil de l'évolution du produit et indiquerons ci-dessus la date de la dernière révision."
-      }
-    }
+    "description": "Les informations personnelles que Datarango collecte, pourquoi, avec qui elles sont partagées et vos droits."
   },
   "terms": {
-    "title": "Conditions d'utilisation",
-    "description": "Les conditions qui régissent votre utilisation de Datarango.",
-    "intro": "Ces conditions régissent votre utilisation de Datarango — la plateforme d'apprentissage, les notebooks, les compétitions, le portefeuille et la console d'organisation. En créant un compte, vous les acceptez.",
-    "sections": {
-      "s1": {
-        "heading": "Votre compte",
-        "p1": "Vous devez fournir des informations exactes lors de la création de votre compte et protéger vos identifiants. Vous êtes responsable de l'activité de votre compte. Une personne, un compte — les comptes créés pour accumuler des jetons de récompense seront fermés."
-      },
-      "s2": {
-        "heading": "Utilisation acceptable",
-        "p1": "Les notebooks exécutent du vrai code, et nous vous laissons une vraie liberté — dans certaines limites. Vous ne pouvez pas utiliser les ressources de calcul à d'autres fins que l'apprentissage et les compétitions (pas de minage, pas d'attaque d'autres systèmes, pas de tentative de sortir du bac à sable), ni extraire ou redistribuer le contenu de la plateforme, ni perturber le travail des autres utilisateurs."
-      },
-      "s3": {
-        "heading": "Cours, achats et jetons",
-        "p1": "Le contenu premium est accessible via un abonnement individuel, l'achat ponctuel d'un cours ou l'échange de jetons. Un achat ponctuel accorde une licence personnelle et non transférable sur ce cours, pour la version achetée, et reste valable après la fin de tout abonnement. L'accès par abonnement dure tant que l'abonnement est actif.",
-        "p2": "Les jetons sont une récompense interne à la plateforme sans valeur monétaire ; ils se gagnent par l'apprentissage et s'échangent contre des cours et des avantages, mais ne peuvent être ni transférés entre utilisateurs ni convertis en argent. Les règles de récompense comportent des limites anti-abus, et nous pouvons annuler les crédits obtenus de manière abusive.",
-        "p3": "Les cours auxquels vous êtes inscrit via une organisation restent accessibles même si le compte de cette organisation expire."
-      },
-      "s4": {
-        "heading": "Compétitions",
-        "p1": "Chaque compétition fixe ses propres règles — limites de soumission, politique d'équipe, usage des données. Enfreindre ces règles (partage privé de solutions, comptes multiples, sondage du jeu de test) entraîne le retrait du classement et peut entraîner la fermeture du compte."
-      },
-      "s5": {
-        "heading": "Votre contenu",
-        "p1": "Vous restez propriétaire du code, des notebooks et des jeux de données que vous téléversez. Vous accordez à Datarango la licence nécessaire pour les stocker, les exécuter, les évaluer et les afficher dans le cadre du service. Les jeux de données que vous publiez publiquement sont partagés sous la licence choisie lors de la publication."
-      },
-      "s6": {
-        "heading": "Créateurs",
-        "p1": "Les créateurs qui publient des cours, des quiz ou des exercices garantissent détenir les droits sur leur contenu et accordent à Datarango la licence pour le diffuser aux apprenants inscrits. Les conditions de rémunération et de partage des revenus des créateurs figurent dans l'Accord Créateur distinct."
-      },
-      "s7": {
-        "heading": "Organisations",
-        "p1": "Les abonnements d'organisation sont facturés par siège sous licence pour chaque cycle de facturation. Chaque adhésion active occupe un siège ; les membres ajoutés en cours de cycle sont facturés au prorata, les sièges libérés par le retrait d'un membre sont disponibles immédiatement, et les réductions du nombre de sièges prennent effet au renouvellement suivant. Les propriétaires d'organisation sont responsables de ces frais.",
-        "p2": "Les factures impayées entraînent la suspension des fonctions de l'organisation après la période de relance ; l'accès personnel des membres aux cours auxquels ils sont déjà inscrits n'est jamais retiré."
-      },
-      "s8": {
-        "heading": "Avertissements et responsabilité",
-        "p1": "Le service est fourni en l'état. Nous travaillons dur pour sa disponibilité mais ne garantissons pas un accès ininterrompu — les sessions de notebook ont notamment des limites d'inactivité et de durée, et l'état non enregistré en dehors de votre stockage persistant peut être perdu. Dans toute la mesure permise par la loi, la responsabilité de Datarango est limitée aux montants que vous nous avez versés au cours des douze mois précédant une réclamation."
-      },
-      "s9": {
-        "heading": "Modifications et résiliation",
-        "p1": "Nous pouvons mettre à jour ces conditions au fil de l'évolution du produit ; les changements importants seront annoncés à l'avance. Vous pouvez fermer votre compte à tout moment. Nous pouvons suspendre les comptes qui enfreignent ces conditions, avec préavis lorsque c'est possible.",
-        "p2": "Questions sur ces conditions : legal@datarango.com."
-      }
-    }
+    "title": "Conditions d’utilisation",
+    "description": "Le contrat qui régit votre utilisation de Datarango."
   },
   "home": {
     "proof": {
@@ -1306,7 +1245,7 @@
         "eyebrow": "Des preuves, pas du temps de visionnage",
         "title": "Des compétences à montrer, pas seulement à dire",
         "body": "Chaque module se termine par un exercice noté à réussir pour avancer. Terminez un cours et obtenez un certificat vérifiable en ligne par n'importe qui.",
-        "point1": "Noté automatiquement en quelques secondes",
+        "point1": "Noté automatiquement",
         "point2": "Des certificats avec une page de vérification publique",
         "point3": "Des prérequis annoncés dès le départ",
         "cta": "Voir ce qui est noté"
@@ -1443,9 +1382,12 @@
       "careers": "Carrières",
       "contact": "Contact",
       "privacy": "Politique de confidentialité",
-      "terms": "Conditions d'utilisation"
+      "terms": "Conditions d'utilisation",
+      "cookies": "Politique relative aux cookies",
+      "refunds": "Politique de remboursement",
+      "accessibility": "Accessibilité"
     },
-    "copyright": "© {year} Datarango. Tous droits réservés.",
+    "copyright": "© {year} {name}. Tous droits réservés.",
     "madeFor": "Conçu pour celles et ceux qui construisent, partout.",
     "newsletter": {
       "title": "Recevez la newsletter",
@@ -1457,32 +1399,41 @@
       "sent": "Consultez votre boîte de réception : un lien vous permet de confirmer votre abonnement.",
       "invalid": "Saisissez une adresse e-mail valide.",
       "tooMany": "Trop de tentatives. Réessayez dans quelques minutes.",
-      "error": "Un problème est survenu. Veuillez réessayer."
+      "error": "Un problème est survenu. Veuillez réessayer.",
+      "privacy": "Nous utilisons votre e-mail uniquement pour envoyer la newsletter. <link>Politique de confidentialité</link>"
     }
   },
   "cookies": {
-    "open": "Ouvrir les préférences de cookies",
-    "title": "Préférences de cookies",
-    "description": "Choisissez les cookies facultatifs que vous acceptez.",
-    "essential": {
-      "label": "Essentiels",
-      "description": "Nécessaires au fonctionnement sécurisé du site."
+    "banner": {
+      "title": "Cookies sur Datarango",
+      "body": "Nous utilisons les cookies nécessaires au fonctionnement de Datarango, par exemple pour rester connecté. Avec votre accord, nous chargeons aussi des vidéos et des présentations de services comme YouTube, qui peuvent déposer leurs propres cookies. <link>Politique relative aux cookies</link>",
+      "customize": "Choisir les cookies"
     },
-    "functional": {
-      "label": "Fonctionnels",
-      "description": "Mémorisent vos préférences et améliorent les fonctionnalités."
+    "title": "Paramètres des cookies",
+    "description": "Choisissez les cookies facultatifs à autoriser. Vous pouvez modifier ce choix à tout moment via Paramètres des cookies en bas de page. <link>Politique relative aux cookies</link>",
+    "essential": {
+      "label": "Strictement nécessaires",
+      "description": "Connexion, sécurité et vos choix, comme la langue et le thème. Toujours actifs."
+    },
+    "embeds": {
+      "label": "Contenu intégré",
+      "description": "Vidéos, audio et présentations de services comme YouTube, Vimeo et Google Slides, qui peuvent déposer leurs propres cookies."
     },
     "analytics": {
-      "label": "Mesure d'audience",
-      "description": "Nous aident à comprendre comment le site est utilisé."
+      "label": "Mesure d’audience",
+      "description": "Nous aide à comprendre comment le site est utilisé."
     },
-    "marketing": {
-      "label": "Marketing",
-      "description": "Servent à afficher du marketing pertinent."
-    },
-    "rejectAll": "Tout refuser",
+    "rejectAll": "Refuser les facultatifs",
     "acceptAll": "Tout accepter",
-    "save": "Enregistrer"
+    "save": "Enregistrer mes choix",
+    "settings": "Paramètres des cookies",
+    "embed": {
+      "title": "Contenu de {provider}",
+      "body": "Le charger permet à {provider} de déposer des cookies et de savoir que vous avez visité cette page.",
+      "loadOnce": "Charger cette fois",
+      "alwaysAllow": "Toujours autoriser le contenu intégré",
+      "policy": "Politique relative aux cookies"
+    }
   },
   "joinBand": {
     "title": "Apprenez en pratiquant, gratuitement",
@@ -1968,7 +1919,7 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "lede": "Ventes, support, partenariats ou presse : choisissez votre sujet ci-dessous et une vraie personne vous répond, généralement sous un jour ouvré.",
+    "lede": "Ventes, support, partenariats ou presse : choisissez votre sujet ci-dessous et une vraie personne vous répond. Nous visons une réponse sous un jour ouvré.",
     "title": "Parlez à un humain",
     "demo": "Réserver une démo",
     "channels": {
@@ -2028,7 +1979,7 @@
     },
     "competitions": {
       "title": "Compétitions",
-      "description": "Des compétitions façon Kaggle avec évaluation automatique, classements public et privé, et événements privés pour les organisations."
+      "description": "Des compétitions de science des données avec évaluation automatique, classements public et privé, et événements privés pour les organisations."
     },
     "contact": {
       "title": "Contact",
@@ -2044,11 +1995,11 @@
     },
     "forCreators": {
       "title": "Pour les créateurs",
-      "description": "Publiez des cours, des quiz et des exercices en notebook sur Datarango Studio. Fixez vos prix, récompensez les apprenants avec des jetons et touchez des milliers de praticiens de la data."
+      "description": "Publiez des cours, des quiz et des exercices en notebook sur Datarango Studio. Fixez vos prix et récompensez les apprenants avec des jetons."
     },
     "forTeams": {
       "title": "Pour les équipes et les écoles",
-      "description": "Intégrez votre organisation, attribuez des cours, suivez une vraie progression et ne payez que ce que vous attribuez — Datarango pour les équipes et les écoles."
+      "description": "Intégrez votre organisation, attribuez des cours, suivez une vraie progression et payez un tarif fixe par siège — Datarango pour les équipes et les écoles."
     },
     "pricing": {
       "title": "Tarifs",
@@ -2589,7 +2540,8 @@
     "redirecting": "Ouverture de la page de paiement…",
     "starting": "Démarrage…",
     "pay": "Payer {price}",
-    "choose": "Choisissez un pack"
+    "choose": "Choisissez un pack",
+    "consent": "En payant, vous acceptez les <terms>Conditions d’utilisation</terms> et la <refunds>Politique de remboursement</refunds>. Les jetons n’ont aucune valeur monétaire."
   },
   "exercise": {
     "back": "Retour au cours",
@@ -5604,5 +5556,20 @@
     "typeLabel": "Tapez <strong>{phrase}</strong> pour confirmer",
     "delete": "Supprimer",
     "cancel": "Annuler"
+  },
+  "cookiePolicy": {
+    "title": "Politique relative aux cookies",
+    "description": "Les cookies et technologies similaires utilisés par Datarango, et comment les contrôler."
+  },
+  "refundPolicy": {
+    "title": "Politique de remboursement",
+    "description": "Quand obtenir un remboursement pour des cours, abonnements, packs de jetons et sièges d’organisation, et comment le demander."
+  },
+  "accessibility": {
+    "title": "Déclaration d’accessibilité",
+    "description": "Comment nous rendons Datarango utilisable par tous, les limites connues et comment signaler un problème."
+  },
+  "checkout": {
+    "consent": "En payant, vous acceptez les <terms>Conditions d’utilisation</terms> et la <refunds>Politique de remboursement</refunds>, et demandez un accès immédiat."
   }
 }

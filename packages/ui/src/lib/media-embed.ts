@@ -40,7 +40,8 @@ export const embedUrl = (platform: string, url: string): string | null => {
     }
     case "vimeo": {
       const id = u.pathname.split("/").find((part) => /^\d+$/.test(part));
-      return id ? `https://player.vimeo.com/video/${id}` : null;
+      // dnt: Vimeo's "do not track", so the player sets no tracking cookies.
+      return id ? `https://player.vimeo.com/video/${id}?dnt=1` : null;
     }
     case "loom": {
       const id = u.pathname.split("/").pop();

@@ -68,6 +68,7 @@ export const BuyTokensDialog = ({
   onBuy,
   description,
   variant = "default",
+  legalBaseUrl = "",
 }: {
   packs: TokenPack[];
   isLoading: boolean;
@@ -75,6 +76,8 @@ export const BuyTokensDialog = ({
   /** Overrides the default copy, e.g. to say the tokens go to the organization. */
   description?: string;
   variant?: "default" | "outline";
+  /** The public site, where the terms and refund policy live; leave out in the web app (same origin). */
+  legalBaseUrl?: string;
 }) => {
   const t = useTranslations("buyTokens");
   const format = useFormatter();
@@ -160,6 +163,27 @@ export const BuyTokensDialog = ({
               })}
             </div>
           )}
+
+          <p className="text-foreground-muted text-xs">
+            {t.rich("consent", {
+              terms: (chunks) => (
+                <a
+                  className="text-foreground underline underline-offset-4"
+                  href={`${legalBaseUrl}/terms-of-use`}
+                >
+                  {chunks}
+                </a>
+              ),
+              refunds: (chunks) => (
+                <a
+                  className="text-foreground underline underline-offset-4"
+                  href={`${legalBaseUrl}/refund-policy`}
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
 
           <DialogFooter>
             <DialogClose asChild>

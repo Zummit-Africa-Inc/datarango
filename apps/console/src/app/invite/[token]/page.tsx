@@ -66,6 +66,7 @@ const Invite = () => {
   const welcome = params.get("welcome");
   return (
     <InviteAccept
+      legalBaseUrl={WEB_URL}
       token={token}
       apiUrl={API_URL}
       preview={preview.data}

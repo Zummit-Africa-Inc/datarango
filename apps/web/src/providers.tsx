@@ -10,7 +10,7 @@ import {
   useSessionStore,
   type SessionPayload,
 } from "@datarango/auth";
-import { ThemeProvider, Toaster } from "@datarango/ui";
+import { CookieConsent, ThemeProvider, Toaster } from "@datarango/ui";
 
 const auth = createAuthClient();
 
@@ -36,6 +36,7 @@ export const Providers = ({ children }: { children: ReactNode }) => {
       <ApiProvider orgId={activeOrgId}>
         <SessionProvider loadSession={loadSession}>
           {children}
+          <CookieConsent />
           <Toaster />
         </SessionProvider>
       </ApiProvider>

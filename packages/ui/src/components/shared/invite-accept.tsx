@@ -70,6 +70,8 @@ export interface InviteAcceptProps {
   /** After an MFA round trip: join straight away, with this policy answer. */
   autoAccept: { acceptPolicy: boolean } | null;
   homeHref: string;
+  /** The public site, where the terms and privacy policy live; leave out in the web app (same origin). */
+  legalBaseUrl?: string;
   homeLabel: string;
   /** What happens after joining. */
   done: { label: string; description: string; onClick: (joined: AcceptedInvite) => void };
@@ -384,6 +386,30 @@ export const InviteAccept = (props: InviteAcceptProps) => {
           <Button className="w-full" disabled={busy || !name.trim()} type="submit">
             {busy ? t("name.creating") : t("name.submit", { org: invite.orgName })}
           </Button>
+          <p className="text-foreground-muted text-xs leading-relaxed">
+            {t.rich("name.consent", {
+              terms: (chunks) => (
+                <a
+                  className="text-foreground underline underline-offset-4"
+                  href={`${props.legalBaseUrl ?? ""}/terms-of-use`}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {chunks}
+                </a>
+              ),
+              privacy: (chunks) => (
+                <a
+                  className="text-foreground underline underline-offset-4"
+                  href={`${props.legalBaseUrl ?? ""}/privacy-policy`}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
         </form>
       </Panel>
     );
@@ -591,6 +617,7 @@ const Done = ({
           <p className="text-foreground text-sm font-medium">{t("done.passwordTitle")}</p>
           <p className="text-foreground-muted mt-1 text-xs">{t("done.passwordBody")}</p>
           <Input
+            aria-label={t("done.passwordTitle")}
             autoComplete="new-password"
             className="mt-3"
             minLength={8}

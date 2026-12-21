@@ -9,6 +9,7 @@ import { Button, Input, Label, TUNNEL_HEADERS } from "@datarango/ui";
 
 import { AuthCard, AuthDivider } from "@/components/auth/auth-card";
 import { SocialButtons } from "@/components/auth/social-buttons";
+import { LEGAL_VERSION } from "@/content/legal/business";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
@@ -24,6 +25,43 @@ const SignInPrompt = ({ returnTo }: { returnTo: string | null }) => {
         {t("signIn")}
       </Link>
     </p>
+  );
+};
+
+/**
+ * The sign-up agreement: terms, privacy policy and the age rule (13+, with a
+ * parent's or guardian's permission under 18), or, for an organization, the
+ * authority to agree for it. Required by the browser; the version agreed to is
+ * sent with the account.
+ */
+const ConsentCheckbox = ({ org = false }: { org?: boolean }) => {
+  const t = useTranslations("auth.consent");
+  const link = (href: string) => (chunks: React.ReactNode) => (
+    <Link
+      className="text-foreground underline underline-offset-4"
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      {chunks}
+    </Link>
+  );
+  return (
+    <div className="flex items-start gap-2.5">
+      <input
+        className="accent-primary mt-0.5 size-4 shrink-0"
+        id="accept-terms"
+        name="acceptTerms"
+        required
+        type="checkbox"
+      />
+      <label className="text-muted-foreground text-sm leading-snug" htmlFor="accept-terms">
+        {t.rich(org ? "org" : "personal", {
+          terms: link("/terms-of-use"),
+          privacy: link("/privacy-policy"),
+        })}
+      </label>
+    </div>
   );
 };
 
@@ -45,6 +83,11 @@ const Page = () => {
     setError(null);
 
     const form = new FormData(event.currentTarget);
+    if (!form.get("acceptTerms")) {
+      setError(t("consent.required"));
+      setSubmitting(false);
+      return;
+    }
     const email = form.get("email");
     const password = form.get("password");
 
@@ -52,7 +95,12 @@ const Page = () => {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
-      body: JSON.stringify({ email, displayName: form.get("name"), password }),
+      body: JSON.stringify({
+        email,
+        displayName: form.get("name"),
+        password,
+        acceptedTerms: LEGAL_VERSION,
+      }),
     }).catch(() => null);
 
     if (!res?.ok) {
@@ -132,6 +180,7 @@ const Page = () => {
               type="password"
             />
           </div>
+          <ConsentCheckbox org />
           {error && (
             <p role="alert" className="text-danger text-sm">
               {error}
@@ -150,7 +199,6 @@ const Page = () => {
             {t("signIn")}
           </Link>
         </p>
-        <SignInPrompt returnTo={returnTo} />
       </AuthCard>
     );
   }
@@ -189,11 +237,17 @@ const Page = () => {
             autoComplete="new-password"
             id="password"
             name="password"
+            minLength={8}
             required
             type="password"
           />
         </div>
-        {error && <p className="text-danger text-sm">{error}</p>}
+        <ConsentCheckbox />
+        {error && (
+          <p role="alert" className="text-danger text-sm">
+            {error}
+          </p>
+        )}
         <Button className="w-full" disabled={submitting} type="submit">
           {submitting ? t("signup.submitting") : t("signup.submit")}
         </Button>
