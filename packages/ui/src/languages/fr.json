@@ -864,6 +864,10 @@
       "org": "J’accepte les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy> au nom de cette organisation, et je suis habilité à le faire.",
       "required": "Veuillez accepter les Conditions d’utilisation et la Politique de confidentialité pour continuer.",
       "social": "En continuant avec Google ou GitHub, vous acceptez les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy> et confirmez avoir 18 ans ou plus, ou entre 13 et 17 ans avec l’autorisation d’un parent ou tuteur."
+    },
+    "turnstile": {
+      "failed": "Nous n'avons pas pu confirmer que vous n'êtes pas un robot. Terminez la vérification et réessayez.",
+      "unavailable": "La vérification de sécurité ne s'est pas chargée. Actualisez la page et réessayez."
     }
   },
   "settings": {

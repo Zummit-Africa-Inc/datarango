@@ -906,6 +906,10 @@
       "org": "Ich stimme den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> im Namen dieser Organisation zu und bin dazu berechtigt.",
       "required": "Bitte stimme den Nutzungsbedingungen und der Datenschutzerklärung zu, um fortzufahren.",
       "social": "Wenn du mit Google oder GitHub fortfährst, stimmst du den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> zu und bestätigst, dass du 18 Jahre oder älter bist oder 13 bis 17 Jahre alt mit Erlaubnis eines Elternteils oder Vormunds."
+    },
+    "turnstile": {
+      "failed": "Wir konnten nicht bestätigen, dass du kein Bot bist. Schließe die Prüfung ab und versuche es erneut.",
+      "unavailable": "Die Sicherheitsprüfung wurde nicht geladen. Lade die Seite neu und versuche es erneut."
     }
   },
   "settings": {

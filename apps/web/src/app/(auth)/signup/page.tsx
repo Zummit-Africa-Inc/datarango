@@ -9,7 +9,10 @@ import { Button, Input, Label, TUNNEL_HEADERS } from "@datarango/ui";
 
 import { AuthCard, AuthDivider } from "@/components/auth/auth-card";
 import { SocialButtons } from "@/components/auth/social-buttons";
+import { TurnstileField } from "@/components/auth/turnstile-field";
 import { LEGAL_VERSION } from "@/content/legal/business";
+import { useTurnstile } from "@/hooks/turnstile";
+import { TURNSTILE_FAILED } from "@/lib/turnstile";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
@@ -76,6 +79,7 @@ const Page = () => {
   const invitedEmail = searchParams.get("email") ?? undefined;
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const turnstile = useTurnstile("signup");
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -91,21 +95,26 @@ const Page = () => {
     const email = form.get("email");
     const password = form.get("password");
 
-    const res = await fetch(`${API_URL}/auth/register`, {
+    const res = await fetch("/api/guarded/register", {
       method: "POST",
-      credentials: "include",
-      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email,
         displayName: form.get("name"),
         password,
         acceptedTerms: LEGAL_VERSION,
+        turnstileToken: turnstile.token,
       }),
     }).catch(() => null);
 
     if (!res?.ok) {
       const problem = res ? await res.json().catch(() => null) : null;
-      setError(problem?.title ?? t("genericError"));
+      setError(
+        problem?.type === TURNSTILE_FAILED
+          ? t("turnstile.failed")
+          : (problem?.title ?? t("genericError")),
+      );
+      turnstile.reset();
       setSubmitting(false);
       return;
     }
@@ -181,12 +190,13 @@ const Page = () => {
             />
           </div>
           <ConsentCheckbox org />
+          <TurnstileField turnstile={turnstile} />
           {error && (
             <p role="alert" className="text-danger text-sm">
               {error}
             </p>
           )}
-          <Button className="w-full" disabled={submitting} type="submit">
+          <Button className="w-full" disabled={submitting || !turnstile.ready} type="submit">
             {submitting ? t("signup.submitting") : t("org.submit")}
           </Button>
         </form>
@@ -243,12 +253,13 @@ const Page = () => {
           />
         </div>
         <ConsentCheckbox />
+        <TurnstileField turnstile={turnstile} />
         {error && (
           <p role="alert" className="text-danger text-sm">
             {error}
           </p>
         )}
-        <Button className="w-full" disabled={submitting} type="submit">
+        <Button className="w-full" disabled={submitting || !turnstile.ready} type="submit">
           {submitting ? t("signup.submitting") : t("signup.submit")}
         </Button>
       </form>

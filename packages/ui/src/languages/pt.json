@@ -864,6 +864,10 @@
       "org": "Aceito os <terms>Termos de Utilização</terms> e a <privacy>Política de Privacidade</privacy> em nome desta organização e tenho autorização para o fazer.",
       "required": "Aceite os Termos de Utilização e a Política de Privacidade para continuar.",
       "social": "Ao continuar com o Google ou o GitHub, aceita os <terms>Termos de Utilização</terms> e a <privacy>Política de Privacidade</privacy> e confirma que tem 18 anos ou mais, ou entre 13 e 17 anos com autorização de um pai, mãe ou tutor."
+    },
+    "turnstile": {
+      "failed": "Não conseguimos confirmar que você não é um robô. Conclua a verificação e tente novamente.",
+      "unavailable": "A verificação de segurança não carregou. Atualize a página e tente novamente."
     }
   },
   "settings": {

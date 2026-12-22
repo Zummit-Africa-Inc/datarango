@@ -906,6 +906,10 @@
       "org": "I agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy> on behalf of this organization, and I am authorized to do so.",
       "required": "Please agree to the Terms of Use and Privacy Policy to continue.",
       "social": "By continuing with Google or GitHub, you agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy> and confirm you are 18 or older, or 13 to 17 with a parent or guardian's permission."
+    },
+    "turnstile": {
+      "failed": "We couldn't confirm you're not a bot. Please complete the check and try again.",
+      "unavailable": "The security check didn't load. Refresh the page and try again."
     }
   },
   "settings": {
