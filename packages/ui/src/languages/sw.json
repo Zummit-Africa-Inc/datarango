@@ -864,6 +864,10 @@
       "org": "Nakubali <terms>Masharti ya Matumizi</terms> na <privacy>Sera ya Faragha</privacy> kwa niaba ya shirika hili, na nina mamlaka ya kufanya hivyo.",
       "required": "Tafadhali kubali Masharti ya Matumizi na Sera ya Faragha ili kuendelea.",
       "social": "Kwa kuendelea na Google au GitHub, unakubali <terms>Masharti ya Matumizi</terms> na <privacy>Sera ya Faragha</privacy> na unathibitisha kuwa una miaka 18 au zaidi, au miaka 13 hadi 17 kwa ruhusa ya mzazi au mlezi."
+    },
+    "turnstile": {
+      "failed": "Hatukuweza kuthibitisha kwamba wewe si roboti. Kamilisha ukaguzi na ujaribu tena.",
+      "unavailable": "Ukaguzi wa usalama haukupakia. Onyesha upya ukurasa na ujaribu tena."
     }
   },
   "settings": {

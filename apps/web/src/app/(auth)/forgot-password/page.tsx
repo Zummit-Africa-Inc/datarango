@@ -4,27 +4,38 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import React, { useState } from "react";
 
-import { Button, Input, Label, TUNNEL_HEADERS } from "@datarango/ui";
+import { Button, Input, Label } from "@datarango/ui";
 
 import { AuthCard } from "@/components/auth/auth-card";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+import { TurnstileField } from "@/components/auth/turnstile-field";
+import { useTurnstile } from "@/hooks/turnstile";
+import { TURNSTILE_FAILED } from "@/lib/turnstile";
 
 const Page = () => {
   const t = useTranslations("auth");
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const turnstile = useTurnstile("forgot-password");
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitting(true);
+    setError(null);
     const email = new FormData(event.currentTarget).get("email");
     // Always 202 — the response never reveals whether the address is registered.
-    await fetch(`${API_URL}/auth/password/forgot`, {
+    const res = await fetch("/api/guarded/forgot-password", {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
-      body: JSON.stringify({ email }),
-    }).catch(() => undefined);
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, turnstileToken: turnstile.token }),
+    }).catch(() => null);
+    const problem = res && !res.ok ? await res.json().catch(() => null) : null;
+    if (problem?.type === TURNSTILE_FAILED) {
+      setError(t("turnstile.failed"));
+      turnstile.reset();
+      setSubmitting(false);
+      return;
+    }
     setSent(true);
     setSubmitting(false);
   };
@@ -53,7 +64,13 @@ const Page = () => {
             type="email"
           />
         </div>
-        <Button className="w-full" disabled={submitting} type="submit">
+        <TurnstileField turnstile={turnstile} />
+        {error && (
+          <p role="alert" className="text-danger text-sm">
+            {error}
+          </p>
+        )}
+        <Button className="w-full" disabled={submitting || !turnstile.ready} type="submit">
           {submitting ? t("forgot.sending") : t("forgot.submit")}
         </Button>
       </form>
