@@ -17,8 +17,7 @@ const UPSTREAM: Record<string, { path: string; action: TurnstileAction }> = {
 };
 
 const clientIp = (request: NextRequest) =>
-  request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-  request.headers.get("x-real-ip");
+  request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip");
 
 export const POST = async (
   request: NextRequest,
