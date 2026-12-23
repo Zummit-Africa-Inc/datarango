@@ -2066,6 +2066,7 @@
       "practice": "Quiz d'entraînement",
       "lesson": "Leçon quiz",
       "exercise": "Exercice de module",
+      "courseTest": "Test de fin de cours",
       "marking": "En cours de correction",
       "testing": "Tests en cours"
     },
@@ -2328,6 +2329,7 @@
       "startWith": "Commencer par",
       "review": "Revoir le cours",
       "takeExercise": "Faire l'exercice",
+      "takeTest": "Passer le test",
       "continue": "Continuer à apprendre",
       "start": "Commencer à apprendre",
       "viewCertificate": "Voir le certificat"
@@ -2361,6 +2363,7 @@
   "quiz": {
     "loading": "Chargement du quiz…",
     "unavailable": "Ce quiz n'est pas disponible. Il n'est peut-être pas encore publié.",
+    "unavailableStandalone": "Ce quiz n'est pas disponible seul. Il fait peut-être partie d'un cours, ou n'est pas encore publié.",
     "passAt": "Réussite à {percent}",
     "noAttemptsLeft": "Plus aucune tentative",
     "attemptsLeft": "{count, plural, one {# tentative restante} other {# tentatives restantes}}",
@@ -2391,6 +2394,9 @@
       "counts": "Ceci compte pour votre cours.",
       "progressUpdated": "Votre progression dans le cours a été mise à jour.",
       "notEnrolled": "Noté, mais aucun cours n'a été mis à jour — vous n'êtes peut-être pas inscrit.",
+      "courseComplete": "Vous avez terminé le cours. Votre certificat est prêt.",
+      "viewCertificate": "Voir le certificat",
+      "backToCourse": "Retour au cours",
       "fromLibrary": "Passé depuis la bibliothèque, cela ne modifie aucune progression de cours.",
       "perQuestion": "Par question",
       "question": "Question {n}",
@@ -2486,6 +2492,9 @@
     "passed": "Réussi",
     "exercise": "Exercice",
     "exerciseTitle": "Exercice de fin de module",
+    "test": "Test",
+    "testTitle": "Test de fin de cours",
+    "testLocked": "S'ouvre après tous les modules",
     "toGo": "{count, plural, one {encore # leçon} other {encore # leçons}}",
     "takeIt": "Le faire"
   },
@@ -2504,6 +2513,7 @@
     "prerequisites": "Avant de commencer",
     "audience": "Pour qui",
     "inside": "Au programme",
+    "finalTest": "Test de fin de cours",
     "kinds": {
       "video": "<n>{count, number}</n> {count, plural, one {vidéo} other {vidéos}}",
       "text": "<n>{count, number}</n> {count, plural, one {lecture} other {lectures}}",
@@ -2568,6 +2578,28 @@
     "rule": "Un module n'est terminé que lorsque toutes les leçons sont faites <em>et</em> que cet exercice est réussi.",
     "remaining": "{count, plural, one {Encore # leçon dans ce module.} other {Encore # leçons dans ce module.}}",
     "goTo": "Aller à {lesson}"
+  },
+  "courseTest": {
+    "back": "Retour au cours",
+    "title": "Test de fin de cours",
+    "loading": "Chargement…",
+    "notFound": "Test introuvable",
+    "notFoundHint": "Ce cours n'a pas de test de fin de cours.",
+    "enroll": "Inscrivez-vous pour passer ce test.",
+    "pageTitle": "{course} : test de fin de cours",
+    "subtitle": "Réussissez-le pour terminer le cours et obtenir votre certificat.",
+    "passed": "Réussi",
+    "modulesDone": "{done}/{total} modules terminés",
+    "overview": "Présentation du cours",
+    "passedTitle": "Vous avez réussi le test",
+    "passedBody": "Le cours est terminé et votre certificat est prêt.",
+    "closedTitle": "Ce test est fermé",
+    "closedBody": "Vous avez terminé ce cours, son test n'accepte donc plus de tentatives.",
+    "lockedTitle": "Terminez d'abord tous les modules",
+    "lockedBody": "Le test de fin de cours s'ouvre une fois tous les modules terminés.",
+    "remaining": "{count, plural, one {Encore # module.} other {Encore # modules.}}",
+    "continue": "Poursuivre le cours",
+    "viewCertificate": "Voir le certificat"
   },
   "wallet": {
     "title": "Portefeuille",
@@ -4439,6 +4471,7 @@
   },
   "courseBuilder": {
     "toasts": {
+      "quizPlacementInUse": "Un cours utilise ce quiz, il ne peut donc pas être réservé à la bibliothèque de quiz. Retirez-le d'abord du cours.",
       "quizCreated": "Quiz créé",
       "quizPublished": "Quiz publié",
       "quizDeleted": "Quiz supprimé",
@@ -4760,6 +4793,17 @@
         "cardPreview": "Aperçu de la carte"
       },
       "curriculum": {
+        "finalTest": {
+          "title": "Test de fin de cours",
+          "optional": "(facultatif)",
+          "hint": "Les apprenants le passent après avoir terminé tous les modules et doivent le réussir pour terminer le cours.",
+          "none": "Aucun test défini",
+          "set": "Test défini",
+          "choose": "Choisir un quiz",
+          "change": "Modifier",
+          "remove": "Retirer",
+          "pickerDescription": "Les apprenants doivent réussir ce quiz, après avoir terminé tous les modules, pour terminer le cours et obtenir le certificat. Seuls les quiz publiés peuvent être utilisés."
+        },
         "missingExercise": "Chaque module a besoin d'un exercice de fin de module avant de pouvoir soumettre. Manquant pour <strong>{modules}</strong>.",
         "empty": "Aucun module pour l'instant",
         "emptyHint": "Ajoutez votre premier module à droite pour commencer à structurer le cours.",
@@ -4785,6 +4829,10 @@
         "header": "En-tête de la page du cours"
       },
       "review": {
+        "finalTest": {
+          "set": "Se termine par un test de fin de cours",
+          "none": "Pas de test de fin de cours (facultatif)"
+        },
         "yourOrg": "votre organisation",
         "checks": {
           "summary": "Titre et résumé en une ligne",
@@ -4952,10 +5000,16 @@
       "entry": "{label} {number}",
       "removeEntry": "Retirer {label} {number}"
     },
+    "placement": {
+      "label": "Où peut-il être passé ?",
+      "both": "Bibliothèque et cours",
+      "standalone": "Bibliothèque de quiz uniquement",
+      "course": "Cours uniquement"
+    },
     "createQuiz": {
       "new": "Nouveau quiz",
       "title": "Créer un quiz",
-      "description": "Les paramètres restent modifiables jusqu'à la publication. La publication rend le quiz visible aux apprenants et le fige.",
+      "description": "Les paramètres restent modifiables jusqu'à la publication. Une fois publié, le quiz est accessible aux apprenants dans la bibliothèque de quiz, dans vos cours, ou les deux.",
       "quizTitle": "Titre",
       "titlePlaceholder": "Test des bases de pandas",
       "quizDescription": "Description",
@@ -4971,6 +5025,7 @@
       "create": "Créer le quiz"
     },
     "exercise": {
+      "libraryOnly": "Les quiz réservés à la bibliothèque de quiz ne sont pas listés.",
       "change": "Changer l'exercice de {module}",
       "set": "Définir l'exercice de {module}",
       "isSet": "Exercice défini",
@@ -5024,6 +5079,7 @@
     },
     "quizzes": {
       "columns": {
+        "placement": "Disponible dans",
         "quiz": "Quiz",
         "rules": "Règles",
         "status": "Statut",
@@ -5036,7 +5092,7 @@
       "open": "Ouvrir",
       "delete": "Supprimer",
       "title": "Quiz",
-      "subtitle": "Des quiz autonomes à joindre à une leçon ou à définir comme exercice de module.",
+      "subtitle": "Des quiz pour la bibliothèque de quiz, pour vos cours, ou les deux.",
       "empty": "Aucun quiz pour l'instant",
       "emptyHint": "Chaque module a besoin d'un exercice de fin de module avant que son cours puisse être publié, et cet exercice est un quiz — c'est donc souvent la première étape.",
       "deleteDialog": {

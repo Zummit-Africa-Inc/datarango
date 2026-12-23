@@ -29,6 +29,7 @@ import {
   Bullets,
   Eyebrow,
   Field,
+  FinalTestRow,
   LessonContent,
   LessonExtras,
   Missing,
@@ -396,6 +397,7 @@ const CurriculumSection = ({ tree }: { tree: ReviewCourseTree }) => {
           />
         ))
       )}
+      <FinalTestRow quizId={tree.course.finalTestId} />
     </div>
   );
 };

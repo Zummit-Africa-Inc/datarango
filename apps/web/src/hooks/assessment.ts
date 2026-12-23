@@ -18,7 +18,20 @@ export type QuestionKind = "mcq" | "multiSelect" | "shortAnswer" | "codeSnippet"
  * course-bound contexts advance progress, and passing a quiz standalone
  * deliberately does not complete that same quiz inside a course.
  */
-export type AttemptContext = "standalone" | "lesson" | "moduleExercise";
+export type AttemptContext = "standalone" | "lesson" | "moduleExercise" | "courseTest";
+
+/**
+ * Where in a course a quiz is being read from. A quiz placed only in courses
+ * answers not found without one, so every in-course read has to say where it
+ * is: the lesson, the module whose exercise it is, or the course whose
+ * end-of-course test it is.
+ */
+export interface QuizReadContext {
+  context: Exclude<AttemptContext, "standalone">;
+  courseId: string;
+  lessonId?: string;
+  moduleId?: string;
+}
 
 export interface QuizOption {
   id: string;
@@ -131,9 +144,12 @@ export interface AttemptResult {
 
 export interface SubmitQuizInput {
   context: AttemptContext;
+  /** Every course context carries these two; `courseTest` carries nothing else. */
   courseId?: string;
   courseVersionId?: string;
+  /** `lesson` only. */
   lessonId?: string;
+  /** `moduleExercise` only. */
   moduleId?: string;
   /** Question id → selected option ids, or a single-element array of text. */
   responses: Record<string, string[]>;
@@ -198,6 +214,10 @@ export interface QuizAttempt {
   quizId: string;
   contextKind: AttemptContext;
   courseId: string | null;
+  /** Set for a `lesson` attempt. */
+  lessonId?: string | null;
+  /** Set for a `moduleExercise` attempt. */
+  moduleId?: string | null;
   startedAt: string;
   submittedAt: string | null;
   scorePercent: number;
@@ -304,14 +324,39 @@ export const useDiscoverQuizzes = (options: {
     },
   );
 
-export const useQuiz = (quizId: string) =>
-  useApi.query<QuizTakeView>(quizKey(quizId), `/learning/assessment/quizzes/${quizId}`, {
-    orgScoped: false,
-    enabled: !!quizId,
-    // Attempts-used is part of this payload, so it must not be served stale
-    // after a submission.
-    staleTime: 0,
-  });
+/**
+ * The take view. `use` says where in a course it is being read from; leave it
+ * out only for a library (standalone) read. It is part of the cache key because
+ * the same quiz can be readable in a course and not found on its own.
+ */
+export const useQuiz = (quizId: string, use?: QuizReadContext) =>
+  useApi.query<QuizTakeView>(
+    use
+      ? [
+          ...quizKey(quizId),
+          use.context,
+          use.courseId,
+          use.lessonId ?? "none",
+          use.moduleId ?? "none",
+        ]
+      : quizKey(quizId),
+    `/learning/assessment/quizzes/${quizId}`,
+    {
+      orgScoped: false,
+      enabled: !!quizId,
+      params: use
+        ? {
+            context: use.context,
+            courseId: use.courseId,
+            lessonId: use.lessonId,
+            moduleId: use.moduleId,
+          }
+        : undefined,
+      // Attempts-used is part of this payload, so it must not be served stale
+      // after a submission.
+      staleTime: 0,
+    },
+  );
 
 export const useSubmitQuiz = (quizId: string) =>
   useApi.mutation<SubmitQuizInput, AttemptResult>(`/learning/assessment/quizzes/${quizId}/submit`, {

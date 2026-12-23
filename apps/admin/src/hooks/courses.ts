@@ -59,6 +59,8 @@ export interface StaffCourseDetail {
   prerequisites: string[];
   targetAudience: string | null;
   difficulty?: string;
+  /** The optional end-of-course test (a quiz id). Missing from older replies. */
+  finalTestId?: string | null;
   /** Every module and lesson in full, as the creator saved them. */
   modules: ReviewModule[];
 }

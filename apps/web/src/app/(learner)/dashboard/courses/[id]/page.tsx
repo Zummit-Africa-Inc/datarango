@@ -234,9 +234,11 @@ const StudyCard = ({
                 ? t("review")
                 : resume.kind === "exercise"
                   ? t("takeExercise")
-                  : percent > 0
-                    ? t("continue")
-                    : t("start")}
+                  : resume.kind === "test"
+                    ? t("takeTest")
+                    : percent > 0
+                      ? t("continue")
+                      : t("start")}
             </Link>
           </Button>
         )}

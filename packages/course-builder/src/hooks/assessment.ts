@@ -23,6 +23,15 @@ import { useApi } from "@datarango/api";
 
 export type QuestionKind = "mcq" | "multiSelect" | "shortAnswer" | "codeSnippet" | "notebook";
 export type QuizStatus = "draft" | "published";
+/**
+ * Where a quiz can be taken: the learner quiz library only, inside courses
+ * only, or both. A course-only quiz is hidden from the library and search.
+ */
+export type QuizPlacement = "standalone" | "course" | "both";
+
+/** True when a quiz may be attached to a course (as a lesson, exercise or final test). */
+export const usableInCourse = (quiz: { placement?: QuizPlacement }) =>
+  (quiz.placement ?? "both") !== "standalone";
 
 export interface QuizOption {
   id: string;
@@ -41,6 +50,7 @@ export interface Quiz {
   maxAttempts: number;
   timeLimitSeconds: number | null;
   difficulty?: Difficulty;
+  placement: QuizPlacement;
   createdAt: string;
   updatedAt: string;
 }
@@ -83,6 +93,7 @@ export interface QuizAuthoringView {
   maxAttempts: number;
   timeLimitSeconds: number | null;
   difficulty?: Difficulty;
+  placement: QuizPlacement;
   pointsAvailable: number;
   /** Attempts already recorded against this quiz, by anyone. */
   attemptsRecorded: number;
@@ -220,6 +231,8 @@ export interface CreateQuizInput {
   maxAttempts: number;
   timeLimitSeconds: number | null;
   difficulty?: Difficulty;
+  /** Omitted means "both". */
+  placement?: QuizPlacement;
 }
 
 export const useCreateQuiz = () => {
@@ -243,13 +256,23 @@ export interface UpdateQuizInput {
   timeLimitSeconds?: number;
   clearTimeLimit?: boolean;
   difficulty?: Difficulty;
+  /** "standalone" is refused (`assessment.quiz_in_use`) while a course uses the quiz. */
+  placement?: QuizPlacement;
 }
 
-export const useUpdateQuiz = (quizId: string) =>
-  useApi.mutation<UpdateQuizInput, Quiz>(`/learning/assessment/quizzes/${quizId}`, {
+export const useUpdateQuiz = (quizId: string) => {
+  const t = useTranslations("courseBuilder.toasts");
+  return useApi.mutation<UpdateQuizInput, Quiz>(`/learning/assessment/quizzes/${quizId}`, {
     method: "PATCH",
     invalidates: [QUIZZES, quizKey(quizId)],
+    toast: { error: false },
+    onError: (error) => {
+      toast.error(
+        error.problem.type === "assessment.quiz_in_use" ? t("quizPlacementInUse") : error.message,
+      );
+    },
   });
+};
 
 /**
  * Publishing is what makes a quiz visible to learners, and it freezes the quiz

@@ -20,10 +20,12 @@ import {
   type Difficulty,
 } from "@datarango/ui";
 
-import { useCreateQuiz } from "../hooks/assessment";
+import { useCreateQuiz, type QuizPlacement } from "../hooks/assessment";
+import { QuizPlacementSelect } from "./quiz-placement";
 
 export const CreateQuizDialog = () => {
   const t = useTranslations("courseBuilder.createQuiz");
+  const tPlacement = useTranslations("courseBuilder.placement");
   const router = useRouter();
   const create = useCreateQuiz();
 
@@ -34,6 +36,7 @@ export const CreateQuizDialog = () => {
   const [maxAttempts, setMaxAttempts] = useState("0");
   const [minutes, setMinutes] = useState("");
   const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
+  const [placement, setPlacement] = useState<QuizPlacement>("both");
 
   const thresholdValue = Number(threshold);
   const attemptsValue = Number(maxAttempts);
@@ -52,6 +55,7 @@ export const CreateQuizDialog = () => {
     setMaxAttempts("0");
     setMinutes("");
     setDifficulty("beginner");
+    setPlacement("both");
   };
 
   const submit = (e: React.FormEvent) => {
@@ -68,6 +72,7 @@ export const CreateQuizDialog = () => {
         // Blank means untimed, which is a real choice rather than a missing value.
         timeLimitSeconds: minutes.trim() && parsedMinutes > 0 ? parsedMinutes * 60 : null,
         difficulty,
+        placement,
       },
       {
         onSuccess: (quiz) => {
@@ -120,9 +125,23 @@ export const CreateQuizDialog = () => {
               />
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="quiz-difficulty">{t("difficulty")}</Label>
-              <DifficultySelect id="quiz-difficulty" value={difficulty} onChange={setDifficulty} />
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="quiz-difficulty">{t("difficulty")}</Label>
+                <DifficultySelect
+                  id="quiz-difficulty"
+                  value={difficulty}
+                  onChange={setDifficulty}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="quiz-placement">{tPlacement("label")}</Label>
+                <QuizPlacementSelect
+                  id="quiz-placement"
+                  value={placement}
+                  onChange={setPlacement}
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-3 gap-3">

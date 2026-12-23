@@ -3,6 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -22,15 +23,17 @@ import {
   type AttemptResult,
   type AttemptStatus,
   type QuizQuestion,
+  type QuizReadContext,
   type QuizTakeView,
   type TestReport,
 } from "@/hooks/assessment";
 
 /**
- * The shared quiz runner — one component for all three attempt contexts
+ * The shared quiz runner — one component for every attempt context
  * (standalone from the library, a quiz lesson, a module's end-of-module
- * exercise). The context only changes what the submission carries and what the
- * result screen can honestly claim afterwards.
+ * exercise, a course's end-of-course test). The context only changes what the
+ * read and the submission carry and what the result screen can honestly claim
+ * afterwards.
  *
  * Answers autosave to localStorage as they're entered: a half-finished attempt
  * survives a reload or an accidental navigation, which matters most on a timed
@@ -52,6 +55,19 @@ type Answers = Record<string, string[]>;
 const draftKey = (quizId: string, context: AttemptContext, scopeId?: string) =>
   `dr:quiz-draft:${quizId}:${context}:${scopeId ?? "none"}`;
 
+/**
+ * Where in the course the quiz is read from. A quiz placed only in courses is
+ * not found without it, so every course-bound read sends it; a library read
+ * sends nothing.
+ */
+const readContext = (
+  context: AttemptContext,
+  courseId?: string,
+  lessonId?: string,
+  moduleId?: string,
+): QuizReadContext | undefined =>
+  context === "standalone" || !courseId ? undefined : { context, courseId, lessonId, moduleId };
+
 export const QuizRunner = ({
   quizId,
   context,
@@ -63,7 +79,10 @@ export const QuizRunner = ({
 }: QuizRunnerProps) => {
   const t = useTranslations("quiz");
   const format = useFormatter();
-  const { data: quiz, isLoading } = useQuiz(quizId);
+  const { data: quiz, isLoading } = useQuiz(
+    quizId,
+    readContext(context, courseId, lessonId, moduleId),
+  );
   const submit = useSubmitQuiz(quizId);
   const proctoring = quiz?.proctoring?.enabled ? quiz.proctoring : undefined;
   const proctor = useQuizProctor(proctoring, { quizId, courseId });
@@ -73,7 +92,11 @@ export const QuizRunner = ({
   // The learner chose to try again instead of looking at their last attempt.
   const [retaking, setRetaking] = useState(false);
   const last = useLastAttempt(quizId, context, courseId);
-  const storageKey = draftKey(quizId, context, lessonId ?? moduleId);
+  const storageKey = draftKey(
+    quizId,
+    context,
+    lessonId ?? moduleId ?? (context === "courseTest" ? courseId : undefined),
+  );
 
   // Restore a draft on mount. Guarded because a malformed or foreign value in
   // localStorage must not take the runner down.
@@ -153,7 +176,8 @@ export const QuizRunner = ({
   if (!quiz) {
     return (
       <p className="text-muted-foreground border-border bg-card rounded-xs border px-4 py-8 text-center text-sm">
-        {t("unavailable")}
+        {/* A quiz placed only in courses is not found from the library. */}
+        {context === "standalone" ? t("unavailableStandalone") : t("unavailable")}
       </p>
     );
   }
@@ -175,6 +199,7 @@ export const QuizRunner = ({
         quiz={quiz}
         result={result}
         context={context}
+        courseId={courseId}
         onRetry={canRetry(result) ? retry : undefined}
       />
     );
@@ -189,6 +214,7 @@ export const QuizRunner = ({
         quiz={quiz}
         result={last}
         context={context}
+        courseId={courseId}
         alwaysDetail
         heading={t("result.lastAttempt")}
         onRetry={canRetry(last) ? retry : undefined}
@@ -367,6 +393,7 @@ export const QuizResult = ({
   quiz,
   result: submitted,
   context,
+  courseId,
   alwaysDetail = false,
   heading,
   onRetry,
@@ -374,6 +401,8 @@ export const QuizResult = ({
   quiz: QuizTakeView;
   result: AttemptResult;
   context: AttemptContext;
+  /** The course a passed end-of-course test links back to. */
+  courseId?: string;
   /** Read the full attempt even without notebook questions (a past attempt's review). */
   alwaysDetail?: boolean;
   /** A line above the verdict, e.g. "Your last attempt". */
@@ -506,11 +535,16 @@ export const QuizResult = ({
               {/* Say plainly whether this counted, rather than leaving it implied. */}
               {passed && context !== "standalone" && (
                 <p className="text-success mt-2 text-sm">
-                  {detail
-                    ? t("counts")
-                    : submitted.courseProgressAdvanced
-                      ? t("progressUpdated")
-                      : t("notEnrolled")}
+                  {/* Passing the end-of-course test is what completes the course. */}
+                  {context === "courseTest"
+                    ? detail || submitted.courseProgressAdvanced
+                      ? t("courseComplete")
+                      : t("notEnrolled")
+                    : detail
+                      ? t("counts")
+                      : submitted.courseProgressAdvanced
+                        ? t("progressUpdated")
+                        : t("notEnrolled")}
                 </p>
               )}
               {passed && context === "standalone" && (
@@ -544,6 +578,17 @@ export const QuizResult = ({
           {t("tryAgain")}
         </Button>
       )}
+
+      {context === "courseTest" && courseId && passed && !testing && !reviewing && !invalidated && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button asChild>
+            <Link href="/dashboard/certificates">{t("viewCertificate")}</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href={`/dashboard/courses/${courseId}`}>{t("backToCourse")}</Link>
+          </Button>
+        </div>
+      )}
     </div>
   );
 };
@@ -570,8 +615,8 @@ const toResult = (detail: AttemptDetail, attemptsUsed: number): AttemptResult =>
 
 /**
  * The learner's most recent submitted attempt at this quiz in this place
- * (this course's lesson or exercise, or the library), or null if they have
- * none yet.
+ * (this course's lesson, exercise or end-of-course test, or the library), or
+ * null if they have none yet.
  */
 const useLastAttempt = (
   quizId: string,
@@ -599,13 +644,17 @@ export const LastAttemptReview = ({
   quizId,
   context,
   courseId,
+  lessonId,
+  moduleId,
 }: {
   quizId: string;
   context: AttemptContext;
   courseId?: string;
+  lessonId?: string;
+  moduleId?: string;
 }) => {
   const t = useTranslations("quiz.result");
-  const { data: quiz } = useQuiz(quizId);
+  const { data: quiz } = useQuiz(quizId, readContext(context, courseId, lessonId, moduleId));
   const last = useLastAttempt(quizId, context, courseId);
   if (!quiz || !last) return null;
   return (
@@ -613,6 +662,7 @@ export const LastAttemptReview = ({
       quiz={quiz}
       result={last}
       context={context}
+      courseId={courseId}
       alwaysDetail
       heading={t("lastAttempt")}
     />

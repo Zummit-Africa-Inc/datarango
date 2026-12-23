@@ -195,7 +195,7 @@ const CourseDetail = ({ courseId }: { courseId: string }) => {
         <h2 className="text-foreground mb-3 text-sm font-medium">
           Outline · {data.modules.length} modules, {lessonCount} lessons
         </h2>
-        <CourseOutline modules={data.modules} />
+        <CourseOutline modules={data.modules} finalTestId={data.finalTestId} />
       </section>
     </div>
   );

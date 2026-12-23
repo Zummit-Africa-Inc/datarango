@@ -1,12 +1,12 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { CheckCircle2, Circle, FileQuestion, Lock } from "lucide-react";
+import { CheckCircle2, Circle, FileQuestion, Lock, Trophy } from "lucide-react";
 import { useMemo } from "react";
 import Link from "next/link";
 
 import { Badge, Button, cn } from "@datarango/ui";
-import { CourseTree, ModuleProgress, ProgressSnapshot } from "@/hooks/learning";
+import { CourseTree, ModuleProgress, ProgressSnapshot, finalTestIdOf } from "@/hooks/learning";
 
 /** Lessons left in a module. Zero when progress hasn't loaded — the exercise link is harmless. */
 const lessonsRemaining = (progress: ModuleProgress | undefined) =>
@@ -35,6 +35,10 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
     () => new Set((progress?.modules ?? []).flatMap((m) => m.completedLessonIds)),
     [progress],
   );
+  const finalTestId = finalTestIdOf(tree, progress);
+  const testPassed = isEnrolled && !!progress?.finalTestPassed;
+  // Passed implies open: a finished course keeps the row reachable for review.
+  const testOpen = isEnrolled && (!!progress?.modulesCompleted || testPassed);
   return (
     <div>
       <div className="mb-3 flex items-baseline justify-between">
@@ -172,6 +176,41 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
               </div>
             );
           })}
+          {/* The last gate, after every module: passing it is what completes
+              the course, so it sits in the list where the learner will reach
+              it and says when it opens rather than appearing from nowhere. */}
+          {finalTestId && (
+            <div className="border-border bg-card text-foreground-muted flex items-center gap-3 rounded-lg border px-4 py-3 text-sm">
+              {testPassed ? (
+                <CheckCircle2 className="text-success size-4 shrink-0" aria-label={t("passed")} />
+              ) : isEnrolled ? (
+                <Circle className="text-foreground-muted size-4 shrink-0" />
+              ) : (
+                <span className="size-4 shrink-0" />
+              )}
+              <Badge variant="outline" className="w-16 justify-center">
+                {t("test")}
+              </Badge>
+              <span className="text-foreground flex min-w-0 flex-1 items-center gap-1.5 truncate font-medium">
+                <Trophy className="text-foreground-muted size-3.5 shrink-0" />
+                {t("testTitle")}
+              </span>
+              {!isEnrolled ? (
+                <Lock className="size-3.5 shrink-0" aria-label={t("enroll")} />
+              ) : testOpen ? (
+                <Button asChild size="sm" variant="ghost">
+                  <Link href={`/dashboard/courses/${courseId}/test`}>
+                    {testPassed ? t("review") : t("takeIt")}
+                  </Link>
+                </Button>
+              ) : (
+                <span className="flex shrink-0 items-center gap-1.5 text-xs">
+                  <Lock className="size-3.5 shrink-0" />
+                  {t("testLocked")}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>

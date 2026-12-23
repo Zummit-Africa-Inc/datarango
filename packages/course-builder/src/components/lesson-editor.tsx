@@ -40,7 +40,7 @@ import { AttachmentsField } from "./attachments-field";
 import { MarkdownEditor } from "./markdown-editor";
 import { QuizImport } from "./quiz-import";
 import { UploadProgress } from "./upload-progress";
-import { useMyQuizzes, useQuizForAuthoring } from "../hooks/assessment";
+import { usableInCourse, useMyQuizzes, useQuizForAuthoring } from "../hooks/assessment";
 import {
   courseTreeKey,
   useUpdateLesson,
@@ -903,7 +903,10 @@ const QuizFields = ({ draft, set, disabled }: { draft: Draft; set: Setter; disab
   const t = useTranslations("courseBuilder.lesson.quiz");
   const quizSelectId = useId();
   const { data } = useMyQuizzes({ pageSize: 100 });
-  const published = (data?.quizzes ?? []).filter((q) => q.status === "published");
+  // Published, and allowed inside a course: a library-only quiz is not offered.
+  const published = (data?.quizzes ?? []).filter(
+    (q) => q.status === "published" && usableInCourse(q),
+  );
   const { data: chosen } = useQuizForAuthoring(draft.quizId);
 
   // Keep the question count in step with the chosen quiz.

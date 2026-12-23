@@ -496,13 +496,29 @@ const RecentBadges = () => {
   );
 };
 
+/**
+ * Where an attempt's quiz can be opened again. A course attempt goes back into
+ * its course: a quiz placed only in courses is not found from the library.
+ */
+const attemptHref = (attempt: QuizAttempt): string => {
+  if (attempt.contextKind === "standalone" || !attempt.courseId) {
+    return `/dashboard/quizzes/${attempt.quizId}`;
+  }
+  const course = `/dashboard/courses/${attempt.courseId}`;
+  if (attempt.contextKind === "courseTest") return `${course}/test`;
+  if (attempt.contextKind === "moduleExercise") {
+    return attempt.moduleId ? `${course}/modules/${attempt.moduleId}/exercise` : course;
+  }
+  return attempt.lessonId ? `${course}/lessons/${attempt.lessonId}` : course;
+};
+
 const AttemptRow = ({ attempt }: { attempt: QuizAttempt }) => {
   const t = useTranslations("learnerHome");
   const format = useFormatter();
   return (
     <li className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
       <Link
-        href={`/dashboard/quizzes/${attempt.quizId}`}
+        href={attemptHref(attempt)}
         className="text-foreground min-w-0 flex-1 truncate hover:underline"
       >
         {/* Attempts carry a quiz id, not a title; the context is the useful thing to show anyway. */}
@@ -510,7 +526,9 @@ const AttemptRow = ({ attempt }: { attempt: QuizAttempt }) => {
           ? t("attempt.practice")
           : attempt.contextKind === "lesson"
             ? t("attempt.lesson")
-            : t("attempt.exercise")}
+            : attempt.contextKind === "courseTest"
+              ? t("attempt.courseTest")
+              : t("attempt.exercise")}
       </Link>
       <span className="text-foreground-muted shrink-0 text-xs">
         {format.dateTime(new Date(attempt.startedAt), { day: "numeric", month: "short" })}

@@ -17,6 +17,7 @@ import {
 
 import { ExportButton } from "../components/export-button";
 import { CreateQuizDialog } from "../components/create-quiz-dialog";
+import { QuizPlacementBadge } from "../components/quiz-placement";
 import { useDeleteQuiz, useMyQuizzes, type Quiz } from "../hooks/assessment";
 
 const PAGE_SIZE = 20;
@@ -58,6 +59,11 @@ export function QuizzesPage() {
                 })}
               </span>
             ),
+          },
+          {
+            id: "placement",
+            header: t("columns.placement"),
+            cell: ({ row }) => <QuizPlacementBadge value={row.original.placement} />,
           },
           {
             id: "status",

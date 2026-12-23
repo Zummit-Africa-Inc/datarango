@@ -43,6 +43,8 @@ export interface Course {
   difficulty?: string;
   /** Serialised `Price[]` (minor units); parse with `parsePrices`. "[]" = free. */
   pricesJson: string;
+  /** The course's end-of-course test (a quiz id), if it has one. Learners read the version's. */
+  finalTestId?: string | null;
 }
 
 export interface CourseList {
@@ -90,9 +92,22 @@ export interface CourseTreeModule {
 
 export interface CourseTree {
   course: Course;
-  version: { id: string; moduleCount: number } | null;
+  version: { id: string; moduleCount: number; finalTestId?: string | null } | null;
   modules: CourseTreeModule[];
 }
+
+/**
+ * The end-of-course test's quiz id, or null when the course has none. An
+ * enrolled learner's progress is the authority (it follows the version they are
+ * enrolled in); otherwise the published version's, else the course's.
+ */
+export const finalTestIdOf = (
+  tree: CourseTree | undefined,
+  progress?: { finalTestId: string | null },
+): string | null =>
+  progress
+    ? (progress.finalTestId ?? null)
+    : (tree?.version?.finalTestId ?? tree?.course.finalTestId ?? null);
 
 export interface Enrollment {
   id: string;
@@ -125,9 +140,15 @@ export interface ProgressSnapshot {
   courseId: string;
   courseVersionId: string;
   modules: ModuleProgress[];
+  /** True only once the end-of-course test, if there is one, is passed too. */
   completed: boolean;
   completedAt: string | null;
+  /** Counts the end-of-course test as one step. */
   percentComplete: number;
+  finalTestId: string | null;
+  finalTestPassed: boolean;
+  /** Every module is complete, which is what opens the end-of-course test. */
+  modulesCompleted: boolean;
 }
 
 export interface Certificate {

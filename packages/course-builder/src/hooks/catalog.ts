@@ -81,6 +81,11 @@ export interface Course {
   prerequisites: string[];
   targetAudience: string | null;
   difficulty?: Difficulty;
+  /**
+   * The optional end-of-course test: a quiz learners must pass, after every
+   * module, to complete the course. Null when the course has none.
+   */
+  finalTestId?: string | null;
 }
 
 export interface CourseVersion {
@@ -103,6 +108,8 @@ export interface CourseVersion {
   prerequisites: string[];
   targetAudience: string | null;
   difficulty?: Difficulty;
+  /** The end-of-course test frozen at publish time. */
+  finalTestId?: string | null;
 }
 
 export interface Lesson {
@@ -327,6 +334,9 @@ export const useCreateCourse = () => {
   });
 };
 
+/** What `finalTestId` is set to in order to remove the end-of-course test. */
+export const NO_FINAL_TEST = "00000000-0000-0000-0000-000000000000";
+
 export const useUpdateCourse = (courseId: string) => {
   const t = useTranslations("courseBuilder.toasts");
   return useApi.mutation<
@@ -337,6 +347,8 @@ export const useUpdateCourse = (courseId: string) => {
       imageUrl?: string;
       /** Empty list makes the course free; refused once published. */
       prices?: Price[];
+      /** A quiz id sets the end-of-course test; `NO_FINAL_TEST` removes it. */
+      finalTestId?: string;
     },
     Course
   >(`/learning/catalog/courses/${courseId}`, {
