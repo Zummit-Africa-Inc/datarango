@@ -357,7 +357,7 @@ export const SignInForm = ({
           )}
           {errorLine}
         </form>
-        {footer && <div className="text-muted-foreground mt-8 text-center text-sm">{footer}</div>}
+        {footer && <div className="text-muted-foreground mt-5 text-center text-sm">{footer}</div>}
       </div>
     );
   }
@@ -369,7 +369,7 @@ export const SignInForm = ({
       {social && (
         <>
           {social}
-          <div className="before:bg-border relative my-6 flex items-center justify-center before:absolute before:top-1/2 before:left-0 before:h-px before:w-full">
+          <div className="before:bg-border relative my-4 flex items-center justify-center before:absolute before:top-1/2 before:left-0 before:h-px before:w-full">
             <span className="bg-background text-muted-foreground relative px-3 text-xs">
               {t("or")}
             </span>
@@ -409,7 +409,7 @@ export const SignInForm = ({
           {busy ? t("signingIn") : t("submit")}
         </Button>
       </form>
-      {footer && <div className="text-muted-foreground mt-8 text-center text-sm">{footer}</div>}
+      {footer && <div className="text-muted-foreground mt-5 text-center text-sm">{footer}</div>}
     </div>
   );
 };

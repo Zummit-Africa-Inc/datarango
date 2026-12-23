@@ -211,7 +211,7 @@ export const AuthSplitLayout = ({
           </Link>
           <ThemeToggle />
         </header>
-        <div className="flex flex-1 items-center justify-center py-10">
+        <div className="flex flex-1 items-center justify-center py-6">
           <div className="w-full max-w-sm">{children}</div>
         </div>
         {footer && <footer className="text-muted-foreground text-center text-xs">{footer}</footer>}
@@ -230,10 +230,10 @@ export interface AuthHeadingProps {
 
 /** Title block used at the top of every auth form. */
 export const AuthHeading = ({ title, subtitle, badge }: AuthHeadingProps) => (
-  <div className="mb-8">
-    {badge && <div className="mb-4">{badge}</div>}
-    <h1 className="font-display text-3xl font-semibold tracking-tight">{title}</h1>
-    {subtitle && <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{subtitle}</p>}
+  <div className="mb-5">
+    {badge && <div className="mb-3">{badge}</div>}
+    <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+    {subtitle && <p className="text-muted-foreground mt-1.5 text-sm leading-snug">{subtitle}</p>}
   </div>
 );
 

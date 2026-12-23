@@ -32,14 +32,29 @@ export const SocialButtons = () => {
 
   return (
     <div className="space-y-2">
-      <Button className="w-full" onClick={() => start("google")} type="button" variant="outline">
-        <GoogleIcon /> {t("continueWith", { provider: "Google" })}
-      </Button>
-      <Button className="w-full" onClick={() => start("github")} type="button" variant="outline">
-        <GitHubIcon /> {t("continueWith", { provider: "GitHub" })}
-      </Button>
+      {/* Side by side, so the label is the provider alone; the full phrase is the accessible name. */}
+      <div className="grid grid-cols-2 gap-2">
+        <Button
+          aria-label={t("continueWith", { provider: "Google" })}
+          className="w-full"
+          onClick={() => start("google")}
+          type="button"
+          variant="outline"
+        >
+          <GoogleIcon /> Google
+        </Button>
+        <Button
+          aria-label={t("continueWith", { provider: "GitHub" })}
+          className="w-full"
+          onClick={() => start("github")}
+          type="button"
+          variant="outline"
+        >
+          <GitHubIcon /> GitHub
+        </Button>
+      </div>
       {/* A new account can start here too, so the terms are stated before the provider. */}
-      <p className="text-muted-foreground pt-1 text-center text-xs leading-relaxed">
+      <p className="text-muted-foreground text-center text-xs leading-snug">
         {t.rich("consent.social", {
           terms: (chunks) => (
             <Link className="text-foreground underline underline-offset-4" href="/terms-of-use">
