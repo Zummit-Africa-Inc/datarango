@@ -30,6 +30,7 @@ import {
 import { QuestionCard } from "../components/question-card";
 import { ProctoringConfig } from "../components/proctoring-config";
 import { QuizAttempts } from "../components/quiz-attempts";
+import { QuizPlacementSelect, asQuizPlacement } from "../components/quiz-placement";
 import { RewardConfig } from "../components/reward-config";
 import { SortableItem, SortableList } from "../components/sortable";
 import {
@@ -38,6 +39,7 @@ import {
   useQuizForAuthoring,
   useReorderQuestions,
   useUpdateQuiz,
+  type QuizPlacement,
 } from "../hooks/assessment";
 
 export function QuizPage() {
@@ -176,6 +178,7 @@ export function QuizPage() {
             maxAttempts={quiz.maxAttempts}
             timeLimitSeconds={quiz.timeLimitSeconds}
             difficulty={asDifficulty(quiz.difficulty)}
+            placement={asQuizPlacement(quiz.placement)}
             pending={updateQuiz.isPending}
             onSave={(next) => updateQuiz.mutate(next)}
           />
@@ -278,6 +281,7 @@ const QuizSettings = ({
   maxAttempts,
   timeLimitSeconds,
   difficulty,
+  placement,
   pending,
   onSave,
 }: {
@@ -285,6 +289,7 @@ const QuizSettings = ({
   maxAttempts: number;
   timeLimitSeconds: number | null;
   difficulty: Difficulty;
+  placement: QuizPlacement;
   pending: boolean;
   onSave: (next: {
     passThresholdPercent?: number;
@@ -292,10 +297,13 @@ const QuizSettings = ({
     timeLimitSeconds?: number;
     clearTimeLimit?: boolean;
     difficulty?: Difficulty;
+    placement?: QuizPlacement;
   }) => void;
 }) => {
   const t = useTranslations("courseBuilder.quiz.rules");
+  const tPlacement = useTranslations("courseBuilder.placement");
   const [level, setLevel] = useState<Difficulty>(difficulty);
+  const [where, setWhere] = useState<QuizPlacement>(placement);
   const [threshold, setThreshold] = useState(String(passThresholdPercent));
   const [attempts, setAttempts] = useState(String(maxAttempts));
   const [minutes, setMinutes] = useState(
@@ -316,7 +324,8 @@ const QuizSettings = ({
     thresholdValue !== passThresholdPercent ||
     attemptsValue !== maxAttempts ||
     (minutes.trim() ? minutesValue * 60 : null) !== timeLimitSeconds ||
-    level !== difficulty;
+    level !== difficulty ||
+    where !== placement;
 
   const save = (e: React.FormEvent) => {
     e.preventDefault();
@@ -326,6 +335,8 @@ const QuizSettings = ({
       passThresholdPercent: thresholdValue,
       maxAttempts: attemptsValue,
       difficulty: level,
+      // Only when changed: the server refuses library-only while a course uses the quiz.
+      ...(where !== placement ? { placement: where } : {}),
       // Untimed is a value, not an absent one, so it has to be said explicitly —
       // an omitted field means "leave alone" on this endpoint.
       ...(wantsUntimed ? { clearTimeLimit: true } : { timeLimitSeconds: minutesValue * 60 }),
@@ -370,6 +381,10 @@ const QuizSettings = ({
         <div className="w-40 space-y-1.5">
           <Label htmlFor="settings-difficulty">{t("difficulty")}</Label>
           <DifficultySelect id="settings-difficulty" value={level} onChange={setLevel} />
+        </div>
+        <div className="w-56 space-y-1.5">
+          <Label htmlFor="settings-placement">{tPlacement("label")}</Label>
+          <QuizPlacementSelect id="settings-placement" value={where} onChange={setWhere} />
         </div>
         <Button type="submit" size="sm" variant="outline" disabled={!valid || !changed || pending}>
           {pending ? t("saving") : t("save")}

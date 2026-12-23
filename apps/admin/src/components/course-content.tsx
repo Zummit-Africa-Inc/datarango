@@ -553,18 +553,73 @@ const ExerciseDialog = ({
   </Dialog>
 );
 
+/**
+ * The course's optional end-of-course test, as a row that opens the quiz in
+ * the same modal a module exercise uses. Renders nothing when there is none.
+ */
+export const FinalTestRow = ({ quizId }: { quizId?: string | null }) => {
+  const [open, setOpen] = useState(false);
+  if (!quizId) return null;
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="border-border hover:bg-muted/40 flex w-full items-center gap-3 rounded-xs border px-4 py-3 text-left text-sm"
+      >
+        <span className="min-w-0 flex-1">
+          <span className="text-foreground block font-medium">End-of-course test</span>
+          <span className="text-muted-foreground block text-xs">
+            Learners pass this, after every module, to complete the course.
+          </span>
+        </span>
+        <span className="text-primary text-xs">View</span>
+      </button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className={MODAL} showCloseButton>
+          <div className="space-y-5">
+            <DialogHeader>
+              <DialogTitle className="font-display text-foreground pr-8 text-xl">
+                End-of-course test
+              </DialogTitle>
+              <DialogDescription>
+                Learners pass this, after every module, to complete the course.
+              </DialogDescription>
+            </DialogHeader>
+            {open && <QuizDetail quizId={quizId} />}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};
+
 /* --------------------------------- outline ---------------------------------- */
 
 /**
  * Modules as an accordion with one open at a time; each lesson and exercise
  * opens in a modal, so a long course stays a short page.
  */
-export const CourseOutline = ({ modules }: { modules: ReviewModule[] }) => {
+export const CourseOutline = ({
+  modules,
+  finalTestId,
+}: {
+  modules: ReviewModule[];
+  finalTestId?: string | null;
+}) => {
   const [open, setOpen] = useState<string | null>(modules[0]?.id ?? null);
   const [lesson, setLesson] = useState<{ lesson: ReviewLesson; module: string } | null>(null);
   const [exercise, setExercise] = useState<ReviewModule | null>(null);
 
-  if (modules.length === 0) return <p className="text-muted-foreground text-sm">No modules yet.</p>;
+  if (modules.length === 0) {
+    return (
+      <div className="space-y-3">
+        <p className="text-muted-foreground text-sm">No modules yet.</p>
+        <FinalTestRow quizId={finalTestId} />
+      </div>
+    );
+  }
 
   return (
     <>
@@ -588,6 +643,11 @@ export const CourseOutline = ({ modules }: { modules: ReviewModule[] }) => {
         onClose={() => setLesson(null)}
       />
       <ExerciseDialog module={exercise} onClose={() => setExercise(null)} />
+      {finalTestId && (
+        <div className="mt-3">
+          <FinalTestRow quizId={finalTestId} />
+        </div>
+      )}
     </>
   );
 };

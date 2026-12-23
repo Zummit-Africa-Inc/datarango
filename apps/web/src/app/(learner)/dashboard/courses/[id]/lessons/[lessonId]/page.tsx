@@ -556,6 +556,7 @@ const LessonBody = ({
           quizId={lesson.quizId ?? lesson.body.trim()}
           context="lesson"
           courseId={courseId}
+          lessonId={lesson.id}
         />
       </div>
     );

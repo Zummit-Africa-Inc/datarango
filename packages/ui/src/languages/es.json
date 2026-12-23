@@ -2066,6 +2066,7 @@
       "practice": "Cuestionario de práctica",
       "lesson": "Lección de cuestionario",
       "exercise": "Ejercicio de módulo",
+      "courseTest": "Examen final del curso",
       "marking": "En corrección",
       "testing": "Ejecutando pruebas"
     },
@@ -2328,6 +2329,7 @@
       "startWith": "Empieza con",
       "review": "Repasar el curso",
       "takeExercise": "Hacer el ejercicio",
+      "takeTest": "Hacer el examen",
       "continue": "Seguir aprendiendo",
       "start": "Empezar a aprender",
       "viewCertificate": "Ver certificado"
@@ -2361,6 +2363,7 @@
   "quiz": {
     "loading": "Cargando cuestionario…",
     "unavailable": "Este cuestionario no está disponible. Puede que aún no esté publicado.",
+    "unavailableStandalone": "Este cuestionario no está disponible por separado. Puede que forme parte de un curso o que aún no esté publicado.",
     "passAt": "Se aprueba con {percent}",
     "noAttemptsLeft": "Sin intentos restantes",
     "attemptsLeft": "{count, plural, one {Queda # intento} other {Quedan # intentos}}",
@@ -2391,6 +2394,9 @@
       "counts": "Esto cuenta para tu curso.",
       "progressUpdated": "Tu progreso en el curso se actualizó.",
       "notEnrolled": "Calificado, pero no actualizó ningún curso; puede que no estés inscrito.",
+      "courseComplete": "Completaste el curso. Tu certificado está listo.",
+      "viewCertificate": "Ver certificado",
+      "backToCourse": "Volver al curso",
       "fromLibrary": "Hecho desde la biblioteca, así que no cambia el progreso de ningún curso.",
       "perQuestion": "Por pregunta",
       "question": "Pregunta {n}",
@@ -2486,6 +2492,9 @@
     "passed": "Aprobado",
     "exercise": "Ejercicio",
     "exerciseTitle": "Ejercicio de fin de módulo",
+    "test": "Examen",
+    "testTitle": "Examen final del curso",
+    "testLocked": "Se abre tras todos los módulos",
     "toGo": "{count, plural, one {falta # lección} other {faltan # lecciones}}",
     "takeIt": "Hacerlo"
   },
@@ -2504,6 +2513,7 @@
     "prerequisites": "Antes de empezar",
     "audience": "Para quién es",
     "inside": "Qué incluye",
+    "finalTest": "Examen final del curso",
     "kinds": {
       "video": "<n>{count, number}</n> {count, plural, one {video} other {videos}}",
       "text": "<n>{count, number}</n> {count, plural, one {lectura} other {lecturas}}",
@@ -2568,6 +2578,28 @@
     "rule": "Un módulo se completa solo cuando todas las lecciones están hechas <em>y</em> este ejercicio está aprobado.",
     "remaining": "{count, plural, one {Falta # lección en este módulo.} other {Faltan # lecciones en este módulo.}}",
     "goTo": "Ir a {lesson}"
+  },
+  "courseTest": {
+    "back": "Volver al curso",
+    "title": "Examen final",
+    "loading": "Cargando…",
+    "notFound": "No se encontró el examen",
+    "notFoundHint": "Este curso no tiene examen final.",
+    "enroll": "Inscríbete para hacer este examen.",
+    "pageTitle": "{course}: examen final",
+    "subtitle": "Apruébalo para completar el curso y obtener tu certificado.",
+    "passed": "Aprobado",
+    "modulesDone": "{done}/{total} módulos hechos",
+    "overview": "Resumen del curso",
+    "passedTitle": "Aprobaste el examen",
+    "passedBody": "El curso está completo y tu certificado está listo.",
+    "closedTitle": "Este examen está cerrado",
+    "closedBody": "Completaste este curso, así que su examen ya no admite intentos.",
+    "lockedTitle": "Primero termina todos los módulos",
+    "lockedBody": "El examen final se abre cuando todos los módulos están completos.",
+    "remaining": "{count, plural, one {Falta # módulo.} other {Faltan # módulos.}}",
+    "continue": "Seguir con el curso",
+    "viewCertificate": "Ver certificado"
   },
   "wallet": {
     "title": "Billetera",
@@ -4439,6 +4471,7 @@
   },
   "courseBuilder": {
     "toasts": {
+      "quizPlacementInUse": "Un curso usa este cuestionario, así que no puede estar solo en la biblioteca de cuestionarios. Quítalo primero del curso.",
       "quizCreated": "Cuestionario creado",
       "quizPublished": "Cuestionario publicado",
       "quizDeleted": "Cuestionario eliminado",
@@ -4760,6 +4793,17 @@
         "cardPreview": "Vista previa de la tarjeta"
       },
       "curriculum": {
+        "finalTest": {
+          "title": "Prueba de fin de curso",
+          "optional": "(opcional)",
+          "hint": "Los estudiantes la hacen al terminar todos los módulos y deben aprobarla para completar el curso.",
+          "none": "Sin prueba asignada",
+          "set": "Prueba asignada",
+          "choose": "Elegir un cuestionario",
+          "change": "Cambiar",
+          "remove": "Quitar",
+          "pickerDescription": "Los estudiantes deben aprobar este cuestionario, tras completar todos los módulos, para terminar el curso y obtener el certificado. Solo se pueden usar cuestionarios publicados."
+        },
         "missingExercise": "Cada módulo necesita un ejercicio de fin de módulo antes de poder enviarlo. Falta en <strong>{modules}</strong>.",
         "empty": "Aún no hay módulos",
         "emptyHint": "Añade tu primer módulo a la derecha para empezar a organizar el curso.",
@@ -4785,6 +4829,10 @@
         "header": "Cabecera de la página del curso"
       },
       "review": {
+        "finalTest": {
+          "set": "Termina con una prueba de fin de curso",
+          "none": "Sin prueba de fin de curso (opcional)"
+        },
         "yourOrg": "tu organización",
         "checks": {
           "summary": "Título y resumen en una línea",
@@ -4952,10 +5000,16 @@
       "entry": "{label} {number}",
       "removeEntry": "Quitar {label} {number}"
     },
+    "placement": {
+      "label": "¿Dónde se puede hacer?",
+      "both": "Biblioteca y cursos",
+      "standalone": "Solo biblioteca de cuestionarios",
+      "course": "Solo cursos"
+    },
     "createQuiz": {
       "new": "Nuevo cuestionario",
       "title": "Crear un cuestionario",
-      "description": "Los ajustes se pueden editar hasta que lo publiques. Al publicarlo, el cuestionario se hace visible para los estudiantes y queda bloqueado.",
+      "description": "Los ajustes se pueden editar hasta que lo publiques. Al publicarlo, los estudiantes pueden hacerlo en la biblioteca de cuestionarios, en tus cursos o en ambos.",
       "quizTitle": "Título",
       "titlePlaceholder": "Repaso de fundamentos de pandas",
       "quizDescription": "Descripción",
@@ -4971,6 +5025,7 @@
       "create": "Crear cuestionario"
     },
     "exercise": {
+      "libraryOnly": "Los cuestionarios que son solo de la biblioteca de cuestionarios no aparecen aquí.",
       "change": "Cambiar el ejercicio de {module}",
       "set": "Asignar el ejercicio de {module}",
       "isSet": "Ejercicio asignado",
@@ -5024,6 +5079,7 @@
     },
     "quizzes": {
       "columns": {
+        "placement": "Disponible en",
         "quiz": "Cuestionario",
         "rules": "Reglas",
         "status": "Estado",
@@ -5036,7 +5092,7 @@
       "open": "Abrir",
       "delete": "Eliminar",
       "title": "Cuestionarios",
-      "subtitle": "Cuestionarios independientes que puedes añadir a una lección o asignar como ejercicio de módulo.",
+      "subtitle": "Cuestionarios para la biblioteca de cuestionarios, para tus cursos o para ambos.",
       "empty": "Aún no hay cuestionarios",
       "emptyHint": "Cada módulo necesita un ejercicio de fin de módulo para que su curso se pueda publicar, y ese ejercicio es un cuestionario, así que este suele ser el primer paso.",
       "deleteDialog": {

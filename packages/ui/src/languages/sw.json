@@ -2066,6 +2066,7 @@
       "practice": "Jaribio la mazoezi",
       "lesson": "Somo la jaribio",
       "exercise": "Zoezi la moduli",
+      "courseTest": "Mtihani wa mwisho wa kozi",
       "marking": "Linasahihishwa",
       "testing": "Majaribio yanaendeshwa"
     },
@@ -2328,6 +2329,7 @@
       "startWith": "Anza na",
       "review": "Rudia kozi",
       "takeExercise": "Fanya zoezi",
+      "takeTest": "Fanya mtihani",
       "continue": "Endelea kujifunza",
       "start": "Anza kujifunza",
       "viewCertificate": "Ona cheti"
@@ -2361,6 +2363,7 @@
   "quiz": {
     "loading": "Jaribio linapakiwa…",
     "unavailable": "Jaribio hili halipatikani. Huenda bado halijachapishwa.",
+    "unavailableStandalone": "Jaribio hili halipatikani peke yake. Huenda ni sehemu ya kozi, au bado halijachapishwa.",
     "passAt": "Kufaulu ni {percent}",
     "noAttemptsLeft": "Hakuna majaribio yaliyobaki",
     "attemptsLeft": "{count, plural, one {Imebaki nafasi #} other {Zimebaki nafasi #}}",
@@ -2391,6 +2394,9 @@
       "counts": "Hili linahesabiwa kwenye kozi yako.",
       "progressUpdated": "Maendeleo yako ya kozi yamesasishwa.",
       "notEnrolled": "Limepewa alama, lakini halijasasisha kozi — huenda hujajiandikisha.",
+      "courseComplete": "Umemaliza kozi. Cheti chako kiko tayari.",
+      "viewCertificate": "Ona cheti",
+      "backToCourse": "Rudi kwenye kozi",
       "fromLibrary": "Limefanywa kutoka maktaba, kwa hiyo halibadilishi maendeleo ya kozi yoyote.",
       "perQuestion": "Kwa kila swali",
       "question": "Swali {n}",
@@ -2486,6 +2492,9 @@
     "passed": "Umefaulu",
     "exercise": "Zoezi",
     "exerciseTitle": "Zoezi la mwisho wa moduli",
+    "test": "Mtihani",
+    "testTitle": "Mtihani wa mwisho wa kozi",
+    "testLocked": "Hufunguka baada ya moduli zote",
     "toGo": "{count, plural, one {limebaki somo #} other {yamebaki masomo #}}",
     "takeIt": "Lifanye"
   },
@@ -2504,6 +2513,7 @@
     "prerequisites": "Kabla hujaanza",
     "audience": "Ni kwa ajili ya nani",
     "inside": "Kilichomo",
+    "finalTest": "Mtihani wa mwisho wa kozi",
     "kinds": {
       "video": "{count, plural, one {video} other {video}} <n>{count, number}</n>",
       "text": "{count, plural, one {somo la kusoma} other {masomo ya kusoma}} <n>{count, number}</n>",
@@ -2568,6 +2578,28 @@
     "rule": "Moduli hukamilika tu kila somo likiwa limekamilika <em>na</em> zoezi hili likiwa limefaulu.",
     "remaining": "{count, plural, one {Limebaki somo # kwenye moduli hii.} other {Yamebaki masomo # kwenye moduli hii.}}",
     "goTo": "Nenda kwenye {lesson}"
+  },
+  "courseTest": {
+    "back": "Rudi kwenye kozi",
+    "title": "Mtihani wa mwisho wa kozi",
+    "loading": "Inapakia…",
+    "notFound": "Mtihani haujapatikana",
+    "notFoundHint": "Kozi hii haina mtihani wa mwisho.",
+    "enroll": "Jiandikishe ili kufanya mtihani huu.",
+    "pageTitle": "{course}: mtihani wa mwisho wa kozi",
+    "subtitle": "Ufaulu ili kukamilisha kozi na kupata cheti chako.",
+    "passed": "Umefaulu",
+    "modulesDone": "Moduli {done}/{total} zimekamilika",
+    "overview": "Muhtasari wa kozi",
+    "passedTitle": "Umefaulu mtihani",
+    "passedBody": "Kozi imekamilika na cheti chako kiko tayari.",
+    "closedTitle": "Mtihani huu umefungwa",
+    "closedBody": "Umemaliza kozi hii, kwa hiyo mtihani wake haupokei tena majaribio.",
+    "lockedTitle": "Maliza moduli zote kwanza",
+    "lockedBody": "Mtihani wa mwisho wa kozi hufunguka kila moduli ikiwa imekamilika.",
+    "remaining": "{count, plural, one {Imebaki moduli #.} other {Zimebaki moduli #.}}",
+    "continue": "Endelea na kozi",
+    "viewCertificate": "Ona cheti"
   },
   "wallet": {
     "title": "Pochi",
@@ -4439,6 +4471,7 @@
   },
   "courseBuilder": {
     "toasts": {
+      "quizPlacementInUse": "Kozi inatumia jaribio hili, kwa hiyo haliwezi kuwa la maktaba ya majaribio pekee. Liondoe kwenye kozi kwanza.",
       "quizCreated": "Jaribio limeundwa",
       "quizPublished": "Jaribio limechapishwa",
       "quizDeleted": "Jaribio limefutwa",
@@ -4760,6 +4793,17 @@
         "cardPreview": "Onyesho la kadi"
       },
       "curriculum": {
+        "finalTest": {
+          "title": "Jaribio la mwisho wa kozi",
+          "optional": "(si lazima)",
+          "hint": "Wanafunzi hulifanya baada ya kumaliza kila moduli, na lazima walifaulu ili kukamilisha kozi.",
+          "none": "Hakuna jaribio lililowekwa",
+          "set": "Jaribio limewekwa",
+          "choose": "Chagua jaribio",
+          "change": "Badilisha",
+          "remove": "Ondoa",
+          "pickerDescription": "Wanafunzi lazima wafaulu jaribio hili, baada ya kukamilisha kila moduli, ili kumaliza kozi na kupata cheti. Ni majaribio yaliyochapishwa pekee yanayoweza kutumika."
+        },
         "missingExercise": "Kila moduli inahitaji zoezi la mwisho wa moduli kabla ya kuwasilisha. Linakosekana kwenye <strong>{modules}</strong>.",
         "empty": "Bado hakuna moduli",
         "emptyHint": "Ongeza moduli yako ya kwanza upande wa kulia ili kuanza kupanga kozi.",
@@ -4785,6 +4829,10 @@
         "header": "Kichwa cha ukurasa wa kozi"
       },
       "review": {
+        "finalTest": {
+          "set": "Inaisha na jaribio la mwisho wa kozi",
+          "none": "Hakuna jaribio la mwisho wa kozi (si lazima)"
+        },
         "yourOrg": "shirika lako",
         "checks": {
           "summary": "Kichwa na muhtasari wa mstari mmoja",
@@ -4952,10 +5000,16 @@
       "entry": "{label} {number}",
       "removeEntry": "Ondoa {label} {number}"
     },
+    "placement": {
+      "label": "Linaweza kufanywa wapi?",
+      "both": "Maktaba na kozi",
+      "standalone": "Maktaba ya majaribio pekee",
+      "course": "Kozi pekee"
+    },
     "createQuiz": {
       "new": "Jaribio jipya",
       "title": "Unda jaribio",
-      "description": "Mipangilio inaweza kuhaririwa hadi uchapishe. Kuchapisha hufanya jaribio lionekane kwa wanafunzi na hulifunga.",
+      "description": "Mipangilio inaweza kuhaririwa hadi uchapishe. Baada ya kuchapisha, wanafunzi wanaweza kufanya jaribio kwenye maktaba ya majaribio, kwenye kozi zako, au vyote viwili.",
       "quizTitle": "Kichwa",
       "titlePlaceholder": "Ukaguzi wa misingi ya pandas",
       "quizDescription": "Maelezo",
@@ -4971,6 +5025,7 @@
       "create": "Unda jaribio"
     },
     "exercise": {
+      "libraryOnly": "Majaribio yaliyowekwa kuwa ya maktaba ya majaribio pekee hayaorodheshwi hapa.",
       "change": "Badilisha zoezi la {module}",
       "set": "Weka zoezi la {module}",
       "isSet": "Zoezi limewekwa",
@@ -5024,6 +5079,7 @@
     },
     "quizzes": {
       "columns": {
+        "placement": "Linapatikana katika",
         "quiz": "Jaribio",
         "rules": "Masharti",
         "status": "Hali",
@@ -5036,7 +5092,7 @@
       "open": "Fungua",
       "delete": "Futa",
       "title": "Majaribio",
-      "subtitle": "Majaribio yanayojitegemea ambayo unaweza kuambatisha kwenye somo au kuweka kama zoezi la moduli.",
+      "subtitle": "Majaribio ya maktaba ya majaribio, ya kozi zako, au vyote viwili.",
       "empty": "Bado hakuna majaribio",
       "emptyHint": "Kila moduli inahitaji zoezi la mwisho wa moduli kabla kozi yake haijachapishwa, na zoezi hilo ni jaribio — kwa hiyo kwa kawaida hapa ndipo pa kuanzia.",
       "deleteDialog": {

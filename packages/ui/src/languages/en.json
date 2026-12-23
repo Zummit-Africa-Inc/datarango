@@ -2231,6 +2231,7 @@
       "practice": "Practice quiz",
       "lesson": "Quiz lesson",
       "exercise": "Module exercise",
+      "courseTest": "End-of-course test",
       "marking": "Being marked",
       "testing": "Running tests"
     },
@@ -2513,6 +2514,7 @@
       "startWith": "Start with",
       "review": "Review course",
       "takeExercise": "Take the exercise",
+      "takeTest": "Take the test",
       "continue": "Continue learning",
       "start": "Start learning",
       "viewCertificate": "View certificate"
@@ -2546,6 +2548,7 @@
   "quiz": {
     "loading": "Loading quiz…",
     "unavailable": "This quiz isn't available. It may not be published yet.",
+    "unavailableStandalone": "This quiz isn't available on its own. It may be part of a course, or not published yet.",
     "passAt": "Pass at {percent}",
     "noAttemptsLeft": "No attempts left",
     "attemptsLeft": "{count, plural, one {# attempt left} other {# attempts left}}",
@@ -2576,6 +2579,9 @@
       "counts": "This counts toward your course.",
       "progressUpdated": "Your course progress has been updated.",
       "notEnrolled": "Scored, but it didn't update a course — you may not be enrolled.",
+      "courseComplete": "You've completed the course. Your certificate is ready.",
+      "viewCertificate": "View certificate",
+      "backToCourse": "Back to the course",
       "fromLibrary": "Taken from the library, so this doesn't change any course progress.",
       "perQuestion": "Per question",
       "question": "Question {n}",
@@ -2693,6 +2699,9 @@
     "passed": "Passed",
     "exercise": "Exercise",
     "exerciseTitle": "End-of-module exercise",
+    "test": "Test",
+    "testTitle": "End-of-course test",
+    "testLocked": "Opens after every module",
     "toGo": "{count, plural, one {# lesson to go} other {# lessons to go}}",
     "takeIt": "Take it"
   },
@@ -2711,6 +2720,7 @@
     "prerequisites": "Before you start",
     "audience": "Who it's for",
     "inside": "What's inside",
+    "finalTest": "End-of-course test",
     "kinds": {
       "video": "<n>{count, number}</n> {count, plural, one {video} other {videos}}",
       "text": "<n>{count, number}</n> {count, plural, one {reading} other {readings}}",
@@ -2775,6 +2785,28 @@
     "rule": "A module completes only when every lesson is done <em>and</em> this exercise is passed.",
     "remaining": "{count, plural, one {# lesson to go in this module.} other {# lessons to go in this module.}}",
     "goTo": "Go to {lesson}"
+  },
+  "courseTest": {
+    "back": "Back to the course",
+    "title": "End-of-course test",
+    "loading": "Loading…",
+    "notFound": "Test not found",
+    "notFoundHint": "This course has no end-of-course test.",
+    "enroll": "Enroll to take this test.",
+    "pageTitle": "{course}: end-of-course test",
+    "subtitle": "Pass this to complete the course and earn your certificate.",
+    "passed": "Passed",
+    "modulesDone": "{done}/{total} modules done",
+    "overview": "Course overview",
+    "passedTitle": "You've passed the test",
+    "passedBody": "The course is complete and your certificate is ready.",
+    "closedTitle": "This test is closed",
+    "closedBody": "You've completed this course, so its test no longer takes attempts.",
+    "lockedTitle": "Finish every module first",
+    "lockedBody": "The end-of-course test opens once every module is complete.",
+    "remaining": "{count, plural, one {# module to go.} other {# modules to go.}}",
+    "continue": "Continue the course",
+    "viewCertificate": "View certificate"
   },
   "wallet": {
     "title": "Wallet",
@@ -4951,6 +4983,7 @@
   },
   "courseBuilder": {
     "toasts": {
+      "quizPlacementInUse": "A course uses this quiz, so it can't be quiz library only. Remove it from the course first.",
       "quizCreated": "Quiz created",
       "quizPublished": "Quiz published",
       "quizDeleted": "Quiz deleted",
@@ -5259,6 +5292,17 @@
         "cardPreview": "Card preview"
       },
       "curriculum": {
+        "finalTest": {
+          "title": "End-of-course test",
+          "optional": "(optional)",
+          "hint": "Learners take it after finishing every module and must pass it to complete the course.",
+          "none": "No test set",
+          "set": "Test set",
+          "choose": "Choose a quiz",
+          "change": "Change",
+          "remove": "Remove",
+          "pickerDescription": "Learners must pass this quiz, after completing every module, to finish the course and get the certificate. Only published quizzes can be used."
+        },
         "missingExercise": "Every module needs an end-of-module exercise before you can submit. Missing on <strong>{modules}</strong>.",
         "empty": "No modules yet",
         "emptyHint": "Add your first module on the right to start laying out the course.",
@@ -5284,6 +5328,10 @@
         "header": "Course page header"
       },
       "review": {
+        "finalTest": {
+          "set": "Ends with an end-of-course test",
+          "none": "No end-of-course test (optional)"
+        },
         "yourOrg": "your organization",
         "checks": {
           "summary": "Title and one-line summary",
@@ -5464,10 +5512,16 @@
       "entry": "{label} {number}",
       "removeEntry": "Remove {label} {number}"
     },
+    "placement": {
+      "label": "Where can it be taken?",
+      "both": "Library and courses",
+      "standalone": "Quiz library only",
+      "course": "Courses only"
+    },
     "createQuiz": {
       "new": "New quiz",
       "title": "Create a quiz",
-      "description": "Settings stay editable until you publish. Publishing makes the quiz visible to learners and freezes it.",
+      "description": "Settings stay editable until you publish. Publishing opens the quiz to learners in the quiz library, in your courses, or both.",
       "quizTitle": "Title",
       "titlePlaceholder": "Pandas fundamentals check",
       "quizDescription": "Description",
@@ -5483,6 +5537,7 @@
       "create": "Create quiz"
     },
     "exercise": {
+      "libraryOnly": "Quizzes set to quiz library only are not listed.",
       "change": "Change exercise for {module}",
       "set": "Set exercise for {module}",
       "isSet": "Exercise set",
@@ -5536,6 +5591,7 @@
     },
     "quizzes": {
       "columns": {
+        "placement": "Available in",
         "quiz": "Quiz",
         "rules": "Rules",
         "status": "Status",
@@ -5548,7 +5604,7 @@
       "open": "Open",
       "delete": "Delete",
       "title": "Quizzes",
-      "subtitle": "Standalone quizzes you can attach to a lesson or set as a module exercise.",
+      "subtitle": "Quizzes for the quiz library, for your courses, or both.",
       "empty": "No quizzes yet",
       "emptyHint": "Every module needs an end-of-module exercise before its course can be published, and that exercise is a quiz — so this is usually the first stop.",
       "deleteDialog": {

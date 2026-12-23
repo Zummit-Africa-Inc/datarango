@@ -60,6 +60,8 @@ export const QuizImport = ({
         passThresholdPercent: passScore,
         maxAttempts: 0,
         timeLimitSeconds: null,
+        // Built inside a lesson, for that lesson: kept out of the quiz library.
+        placement: "course",
       });
       for (const [i, question] of parsed.questions.entries()) {
         setStatus(t("adding", { number: i + 1, total: parsed.questions.length }));

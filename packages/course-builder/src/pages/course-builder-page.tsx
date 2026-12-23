@@ -8,6 +8,7 @@ import {
   GripVertical,
   ImageUp,
   Lock,
+  Minus,
   Plus,
 } from "lucide-react";
 import Link from "next/link";
@@ -37,6 +38,7 @@ import { CourseCover } from "../components/course-cover";
 import { CourseOverviewEditor } from "../components/course-overview-editor";
 import { CoursePricing } from "../components/course-pricing";
 import { CourseStatusBadge } from "../components/course-status-badge";
+import { ExercisePicker } from "../components/exercise-picker";
 import { InlineEdit } from "../components/inline-edit";
 import { ModuleEditor } from "../components/module-editor";
 import { SortableItem, SortableList } from "../components/sortable";
@@ -45,7 +47,9 @@ import {
   TakenDownNotice,
   UnpublishCourseButton,
 } from "../components/unpublish-course";
+import { useQuizForAuthoring } from "../hooks/assessment";
 import {
+  NO_FINAL_TEST,
   useAddModule,
   useCourseTree,
   useRemoveModule,
@@ -474,8 +478,66 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
             )}
           </div>
           <p className="text-foreground-muted mt-2 px-1 text-xs">{t("reorderHint")}</p>
+          <FinalTestCard tree={tree} frozen={frozen} />
         </aside>
       </div>
+    </div>
+  );
+};
+
+/**
+ * The optional end-of-course test: one published quiz learners must pass, after
+ * every module, to complete the course. Fixed once published, like the modules.
+ */
+const FinalTestCard = ({ tree, frozen }: { tree: CourseTree; frozen: boolean }) => {
+  const t = useTranslations("courseBuilder.builder.curriculum.finalTest");
+  const update = useUpdateCourse(tree.course.id);
+  const finalTestId = tree.course.finalTestId ?? null;
+  const { data: quiz } = useQuizForAuthoring(finalTestId ?? "");
+
+  return (
+    <div className="border-border bg-card mt-4 space-y-3 rounded-lg border p-4">
+      <div>
+        <p className="text-foreground text-sm font-semibold">
+          {t("title")} <span className="text-foreground-muted font-normal">{t("optional")}</span>
+        </p>
+        <p className="text-foreground-muted mt-1 text-xs">{t("hint")}</p>
+      </div>
+      <p
+        className={cn(
+          "truncate text-sm",
+          finalTestId ? "text-foreground font-medium" : "text-foreground-muted",
+        )}
+      >
+        {finalTestId ? (quiz?.title ?? t("set")) : t("none")}
+      </p>
+      {!frozen && (
+        <div className="flex flex-wrap gap-2">
+          <ExercisePicker
+            exerciseId={finalTestId}
+            pending={update.isPending}
+            onSelect={(quizId) => update.mutate({ finalTestId: quizId })}
+            title={t("title")}
+            description={t("pickerDescription")}
+            trigger={
+              <Button type="button" size="sm" variant="outline">
+                {finalTestId ? t("change") : t("choose")}
+              </Button>
+            }
+          />
+          {finalTestId && (
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              disabled={update.isPending}
+              onClick={() => update.mutate({ finalTestId: NO_FINAL_TEST })}
+            >
+              {t("remove")}
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   );
 };
@@ -688,6 +750,26 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
             )}
           </li>
         ))}
+        {/* For information only: the test is optional, so there is nothing to fix. */}
+        <li className="flex items-center gap-3 px-4 py-3">
+          <span
+            className={cn(
+              "grid size-6 shrink-0 place-items-center rounded-full",
+              tree.course.finalTestId
+                ? "bg-success-soft text-success"
+                : "bg-muted text-foreground-subtle",
+            )}
+          >
+            {tree.course.finalTestId ? (
+              <Check className="size-3.5" />
+            ) : (
+              <Minus className="size-3.5" />
+            )}
+          </span>
+          <span className="text-foreground min-w-0 flex-1 text-sm">
+            {tree.course.finalTestId ? t("finalTest.set") : t("finalTest.none")}
+          </span>
+        </li>
       </ul>
 
       {status === "review" ? (

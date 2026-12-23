@@ -104,6 +104,8 @@ export interface ReviewCourseTree {
     targetAudience?: string | null;
     pricesJson?: string;
     updatedAt?: string;
+    /** The optional end-of-course test (a quiz id). */
+    finalTestId?: string | null;
   };
   version: { id: string; moduleCount: number } | null;
   modules: ReviewModule[];

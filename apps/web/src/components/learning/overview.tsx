@@ -16,7 +16,12 @@ import {
 import { useMemo } from "react";
 
 import { DifficultyBadge, Markdown } from "@datarango/ui";
-import type { CourseTree, LessonKind, ProgressSnapshot } from "@/hooks/learning";
+import {
+  finalTestIdOf,
+  type CourseTree,
+  type LessonKind,
+  type ProgressSnapshot,
+} from "@/hooks/learning";
 
 const KIND_ICON: Record<LessonKind, typeof FileText> = {
   video: Clapperboard,
@@ -49,13 +54,16 @@ const KIND_ORDER: LessonKind[] = [
 /** Where "continue" should take a learner, in course order. */
 export type ResumeTarget =
   | { kind: "lesson"; id: string; title: string; href: string }
-  | { kind: "exercise"; moduleId: string; title: string; href: string };
+  | { kind: "exercise"; moduleId: string; title: string; href: string }
+  | { kind: "test"; title: string; href: string };
 
 /**
  * The next piece of unfinished work: the first lesson not yet done, or — once
  * a module's lessons are all done — that module's exercise if it isn't passed.
  * Modules are walked in order, so an exercise blocking module 1 comes before
- * lessons in module 2, which is the order completion actually needs.
+ * lessons in module 2, which is the order completion actually needs. With
+ * every module complete, a course that has an end-of-course test still owes it,
+ * so that is where it goes next.
  *
  * A finished course has nothing left, so it resumes at the first lesson for
  * review. Falling back to the first lesson while an exercise is still owed was
@@ -65,8 +73,10 @@ export const useResumeTarget = (
   courseId: string,
   tree: CourseTree | undefined,
   progress: ProgressSnapshot | undefined,
-) =>
-  useMemo<ResumeTarget | undefined>(() => {
+) => {
+  const t = useTranslations("overview");
+  const testTitle = t("finalTest");
+  return useMemo<ResumeTarget | undefined>(() => {
     const first = tree?.modules.flatMap((mod) => mod.lessons)[0];
     const asLesson = (lesson: { id: string; title: string }): ResumeTarget => ({
       kind: "lesson",
@@ -91,8 +101,12 @@ export const useResumeTarget = (
         };
       }
     }
+    if (finalTestIdOf(tree, progress) && !progress.finalTestPassed) {
+      return { kind: "test", title: testTitle, href: `/dashboard/courses/${courseId}/test` };
+    }
     return asLesson(first);
-  }, [courseId, tree, progress]);
+  }, [courseId, tree, progress, testTitle]);
+};
 
 interface Props {
   tree: NoInfer<CourseTree>;

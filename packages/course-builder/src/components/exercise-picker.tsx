@@ -17,7 +17,7 @@ import {
   DialogTrigger,
 } from "@datarango/ui";
 
-import { useMyQuizzes } from "../hooks/assessment";
+import { usableInCourse, useMyQuizzes } from "../hooks/assessment";
 
 /**
  * Sets a module's end-of-module exercise.
@@ -29,18 +29,29 @@ import { useMyQuizzes } from "../hooks/assessment";
  * Only **published** quizzes are offered. A draft is invisible to learners
  * (RLS admits non-owners to published rows only), so attaching one would produce
  * a module nobody could ever complete — the failure would surface much later, to
- * the learner rather than the author.
+ * the learner rather than the author. A quiz set to the quiz library only is
+ * left out too: the server refuses it inside a course.
+ *
+ * The same list picks a course's end-of-course test, which passes its own
+ * `trigger`, `title` and `description` in place of the module wording.
  */
 export const ExercisePicker = ({
-  moduleTitle,
+  moduleTitle = "",
   exerciseId,
   onSelect,
   pending,
+  trigger,
+  title,
+  description,
 }: {
-  moduleTitle: string;
+  moduleTitle?: string;
   exerciseId: string | null;
   onSelect: (quizId: string) => void;
   pending: boolean;
+  /** Replaces the status badge that opens the picker. */
+  trigger?: React.ReactNode;
+  title?: string;
+  description?: React.ReactNode;
 }) => {
   const t = useTranslations("courseBuilder.exercise");
   const [open, setOpen] = useState(false);
@@ -50,7 +61,9 @@ export const ExercisePicker = ({
   const PAGE_SIZE = 100;
   const { data, isLoading } = useMyQuizzes({ pageSize: PAGE_SIZE });
 
-  const publishable = (data?.quizzes ?? []).filter((q) => q.status === "published");
+  const published = (data?.quizzes ?? []).filter((q) => q.status === "published");
+  const publishable = published.filter(usableInCourse);
+  const libraryOnly = published.length - publishable.length;
   const drafts = (data?.quizzes ?? []).filter((q) => q.status === "draft");
   const current = (data?.quizzes ?? []).find((q) => q.id === exerciseId);
   const unlisted = Math.max(0, (data?.total ?? 0) - (data?.quizzes.length ?? 0));
@@ -63,32 +76,35 @@ export const ExercisePicker = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button
-          type="button"
-          className="focus-visible:ring-ring rounded-xs focus-visible:ring-2 focus-visible:outline-none"
-          aria-label={
-            exerciseId ? t("change", { module: moduleTitle }) : t("set", { module: moduleTitle })
-          }
-        >
-          {exerciseId ? (
-            <Badge variant="success">{t("isSet")}</Badge>
-          ) : (
-            <Badge variant="outline" className="gap-1">
-              <AlertTriangle className="size-3" />
-              {t("none")}
-            </Badge>
-          )}
-        </button>
+        {trigger ?? (
+          <button
+            type="button"
+            className="focus-visible:ring-ring rounded-xs focus-visible:ring-2 focus-visible:outline-none"
+            aria-label={
+              exerciseId ? t("change", { module: moduleTitle }) : t("set", { module: moduleTitle })
+            }
+          >
+            {exerciseId ? (
+              <Badge variant="success">{t("isSet")}</Badge>
+            ) : (
+              <Badge variant="outline" className="gap-1">
+                <AlertTriangle className="size-3" />
+                {t("none")}
+              </Badge>
+            )}
+          </button>
+        )}
       </DialogTrigger>
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("title")}</DialogTitle>
+          <DialogTitle>{title ?? t("title")}</DialogTitle>
           <DialogDescription>
-            {t.rich("description", {
-              module: moduleTitle,
-              em: (chunks) => <em>{chunks}</em>,
-            })}
+            {description ??
+              t.rich("description", {
+                module: moduleTitle,
+                em: (chunks) => <em>{chunks}</em>,
+              })}
           </DialogDescription>
         </DialogHeader>
 
@@ -144,6 +160,8 @@ export const ExercisePicker = ({
             })}
           </p>
         )}
+
+        {libraryOnly > 0 && <p className="text-muted-foreground text-xs">{t("libraryOnly")}</p>}
 
         {unlisted > 0 && (
           // Said rather than hidden: a picker that silently shows the first
