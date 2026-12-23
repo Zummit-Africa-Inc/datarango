@@ -66,6 +66,8 @@ export const useTurnstile = (action: TurnstileAction) => {
           sitekey: TURNSTILE_SITE_KEY,
           action,
           size: "flexible",
+          // Takes no room unless Cloudflare needs the visitor to do something.
+          appearance: "interaction-only",
           callback: (value: string) => {
             setToken(value);
             setFailed(false);

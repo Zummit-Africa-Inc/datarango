@@ -19,7 +19,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 const SignInPrompt = ({ returnTo }: { returnTo: string | null }) => {
   const t = useTranslations("auth");
   return (
-    <p className="text-muted-foreground mt-6 text-center text-sm">
+    <p className="text-muted-foreground mt-4 text-center text-sm">
       {t("haveAccount")}{" "}
       <Link
         className="link before:bg-band text-foreground"
@@ -144,7 +144,7 @@ const Page = () => {
   if (intent === "org") {
     return (
       <AuthCard cell="org" title={t("org.title")} subtitle={t("org.subtitle")}>
-        <form className="space-y-4" onSubmit={handleSubmit}>
+        <form className="space-y-3" onSubmit={handleSubmit}>
           <div className="space-y-1.5">
             <Label htmlFor="org-name">{t("org.name")}</Label>
             <Input
@@ -200,7 +200,7 @@ const Page = () => {
             {submitting ? t("signup.submitting") : t("org.submit")}
           </Button>
         </form>
-        <p className="text-muted-foreground mt-6 text-center text-sm">
+        <p className="text-muted-foreground mt-4 text-center text-sm">
           {t("haveAccount")}{" "}
           <Link
             className="link before:bg-band text-foreground"
@@ -217,7 +217,7 @@ const Page = () => {
     <AuthCard cell="signup" title={t("signup.title")} subtitle={t("signup.subtitle")}>
       <SocialButtons />
       <AuthDivider />
-      <form className="space-y-4" onSubmit={handleSubmit}>
+      <form className="space-y-3" onSubmit={handleSubmit}>
         <div className="space-y-1.5">
           <Label htmlFor="name">{t("fullName")}</Label>
           <Input
