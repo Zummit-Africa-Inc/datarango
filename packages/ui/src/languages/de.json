@@ -86,7 +86,7 @@
     "favorites": "Favoriten",
     "certificates": "Zertifikate",
     "practice": "Üben",
-    "notebooks": "Notebooks",
+    "notebooks": "Notizbücher",
     "quizzes": "Quizze",
     "datasets": "Datensätze",
     "explore": "Entdecken",
@@ -97,7 +97,7 @@
     "badges": "Abzeichen",
     "notifications": "Benachrichtigungen",
     "settings": "Einstellungen",
-    "dashboard": "Dashboard",
+    "dashboard": "Übersicht",
     "content": "Inhalte",
     "courses": "Kurse",
     "mediaLibrary": "Medienbibliothek",
@@ -140,7 +140,7 @@
     "back": "Zurück",
     "roles": {
       "owner": "Eigentümer:in",
-      "admin": "Admin",
+      "admin": "Administrator",
       "member": "Mitglied",
       "learner": "Lernende:r",
       "instructor": "Dozent:in",
@@ -6140,5 +6140,22 @@
   "accessibility": {
     "title": "Erklärung zur Barrierefreiheit",
     "description": "Wie wir Datarango für alle nutzbar machen, bekannte Einschränkungen und wie du ein Problem meldest."
+  },
+  "errorPage": {
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "hint": "Diese Seite gibt es nicht oder sie wurde verschoben."
+    },
+    "error": {
+      "title": "Etwas ist schiefgelaufen",
+      "hint": "Diese Seite konnte nicht angezeigt werden. Versuche es erneut oder komm etwas später wieder.",
+      "retry": "Erneut versuchen"
+    },
+    "home": "Zurück zur Startseite"
+  },
+  "admin": {
+    "priceOverride": {
+      "reasonMin": "Mindestens {min} Zeichen."
+    }
   }
 }

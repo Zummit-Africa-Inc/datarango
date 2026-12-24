@@ -388,7 +388,6 @@
     padding: 0;
     scrollbar-width: none;
     font-family: var(--font-sans);
-    user-select: none;
   }
 
   html {

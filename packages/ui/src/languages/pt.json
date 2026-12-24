@@ -1,5 +1,45 @@
 {
-  "studio": {},
+  "studio": {
+    "competitions": {
+      "title": "Competições",
+      "subtitle": "As suas próprias competições, abertas a todos na Datarango.",
+      "new": "Nova competição",
+      "newSubtitle": "Aberta a todos os alunos da Datarango. Começa como rascunho, por isso ninguém a vê até a abrir.",
+      "newSubtitleShort": "Aberta a todos os alunos da Datarango.",
+      "empty": "Ainda não há competições",
+      "emptyHint": "Organize uma competição sobre um conjunto de dados publicado. Os prémios em tokens saem da sua carteira; os prémios em dinheiro precisam da aprovação da Datarango.",
+      "competition": "Competição",
+      "status": "Estado",
+      "ends": "Termina",
+      "prize": "Prémio",
+      "prizePending": "Prémio em dinheiro a aguardar aprovação",
+      "prizeRejected": "Prémio em dinheiro não aprovado",
+      "needsKey": "Falta a chave de respostas",
+      "noEntriesHint": "As participações aparecem aqui à medida que os alunos entram e submetem.",
+      "wallet": {
+        "covered": "A sua carteira tem {balance} tokens. O bolo de prémios é retirado dela quando a competição abre.",
+        "short": "A sua carteira tem {balance} tokens, menos do que os {pool} tokens do bolo de prémios. Tem de cobrir o bolo antes de a competição poder abrir.",
+        "toWallet": "Carteira"
+      }
+    },
+    "wallet": {
+      "title": "Carteira",
+      "subtitle": "Os seus tokens. Pagam os prémios em tokens das suas competições.",
+      "balance": "Saldo",
+      "balanceHint": "Disponível para novas competições e cursos",
+      "held": "Retido para prémios",
+      "heldHint": "Retirado quando as suas competições abriram, pago aos vencedores no fim",
+      "statement": "Extrato",
+      "empty": "Ainda sem tokens",
+      "emptyHint": "Compre um pacote para financiar os prémios em tokens das suas competições.",
+      "paystackReturn": {
+        "doneTitle": "{count, plural, one {# token adicionado} other {# tokens adicionados}}",
+        "doneTitleBare": "Tokens adicionados",
+        "doneBody": "Estão na sua carteira, prontos para os prémios das competições.",
+        "toWallet": "Ir para a carteira"
+      }
+    }
+  },
   "shell": {
     "search": "Pesquisar",
     "searchPlaceholder": "Pesquisar…",
@@ -769,6 +809,8 @@
     "delete": "Eliminar",
     "rename": "Mudar o nome",
     "cellOutput": "Resultado da célula",
+    "saveFailed": "Não foi possível guardar as suas últimas edições, por isso o notebook ficou onde está. Tente novamente.",
+    "createFailed": "Não foi possível criar um notebook: {error}",
     "restartTitle": "Reiniciar o kernel?",
     "restartBody": "Todas as variáveis e importações na memória são perdidas. O notebook e as saídas dele permanecem.",
     "holdToRestart": "Mantenha pressionado para reiniciar",
@@ -890,9 +932,40 @@
       "body": "Sistema segue a definição clara ou escura do seu dispositivo."
     },
     "billing": {
-      "title": "A faturação ainda não está ativa",
-      "body": "Tudo na plataforma é gratuito enquanto a faturação está a ser construída. Não há plano, nem cartão guardado, nem nada para cancelar.",
+      "detailsTitle": "Dados de faturação",
+      "detailsBody": "O checkout começa com estes dados, e são eles que aparecem nos seus recibos.",
+      "save": "Guardar dados",
+      "saving": "A guardar…",
+      "saved": "Dados de faturação guardados",
+      "purchasesTitle": "Compras",
+      "noPurchases": "Ainda não comprou nenhum curso com dinheiro.",
+      "aCourse": "Um curso",
+      "receipt": "Recibo",
+      "status": {
+        "pending": "Pendente",
+        "paid": "Pago",
+        "granted": "Pago",
+        "declined": "Recusado"
+      },
       "payout": {
+        "title": "Pagamento de prémios",
+        "body": "Se ganhar dinheiro numa competição, enviamo-lo para esta conta por transferência bancária. Só a equipa de pagamentos da Datarango vê estes dados.",
+        "optional": "(opcional)",
+        "fields": {
+          "accountName": "Nome do titular da conta",
+          "accountNumber": "Número da conta",
+          "bankName": "Nome do banco",
+          "bankCountry": "País do banco",
+          "swiftCode": "Código SWIFT/BIC",
+          "iban": "IBAN",
+          "routingNumber": "Routing number ou sort code",
+          "currency": "Moeda da conta (ex.: USD)",
+          "bankAddress": "Morada do banco"
+        },
+        "wireHint": "Para um banco fora da Nigéria, indique o código SWIFT/BIC e o IBAN ou o routing number que o seu banco usa para transferências internacionais.",
+        "save": "Guardar dados bancários",
+        "saving": "A guardar…",
+        "saved": "Dados bancários guardados",
         "pickBank": "Escolha seu banco",
         "otherBank": "Outro banco (digite)",
         "swiftInvalid": "Um código SWIFT/BIC tem 8 ou 11 letras e números, como GTBINGLA.",
@@ -1017,6 +1090,7 @@
       "unreadDot": "Por ler",
       "markRead": "Marcar como lida",
       "mostRecent": "{count, plural, one {A mostrar a sua notificação mais recente.} other {A mostrar as suas # mais recentes.}} As mais antigas não aparecem aqui.",
+      "competitionDeleted": "A competição {title} foi eliminada por quem a organizava.",
       "coursePublished": "O seu curso {title} foi publicado.",
       "courseRejected": "O seu curso {title} precisa de alterações.",
       "courseRejectedReason": "O seu curso {title} precisa de alterações: {reason}",
@@ -1130,6 +1204,11 @@
       "title": "Certificado emitido",
       "body": "O seu certificado de {course} está pronto."
     },
+    "competitionDeleted": {
+      "title": "Uma competição em que entrou foi eliminada",
+      "body": "{title} foi eliminada por quem a organizava antes de alguém submeter.",
+      "bodyUntitled": "Quem a organizava eliminou-a antes de alguém submeter."
+    },
     "courseRejected": {
       "title": "O seu curso precisa de alterações"
     },
@@ -1190,6 +1269,92 @@
       "on": "Este dispositivo recebe notificações push. Os outros dispositivos são configurados à parte.",
       "enableFailed": "Não foi possível ativar as notificações push neste navegador.",
       "disableFailed": "Não foi possível desativar as notificações push. Tente novamente."
+    }
+  },
+  "proctoring": {
+    "optional": "Opcional",
+    "permissionStatus": {
+      "granted": "Pronto",
+      "denied": "Permissão recusada",
+      "prompt": "Não verificado",
+      "unavailable": "Indisponível"
+    },
+    "devices": {
+      "camera": "Câmara",
+      "microphone": "Microfone",
+      "screen": "Partilha de ecrã"
+    },
+    "errors": {
+      "unsupported": "Este navegador não suporta uma funcionalidade multimédia necessária.",
+      "insecureContext": "A câmara, o microfone e a partilha de ecrã precisam de uma ligação segura (HTTPS).",
+      "permissionDenied": "A permissão não foi concedida. Verifique as permissões deste site no navegador e tente novamente.",
+      "deviceNotFound": "Não foi possível encontrar uma câmara ou um microfone necessário.",
+      "requestFailed": "Não foi possível concluir a verificação dos dispositivos. Verifique os seus dispositivos e tente novamente.",
+      "fullscreenUnsupported": "Este navegador não consegue entrar em ecrã inteiro, o que este exame exige.",
+      "fullscreenFailed": "Não foi possível iniciar o ecrã inteiro. Use o botão abaixo para tentar novamente.",
+      "fullscreenExitFailed": "A sessão terminou, mas o navegador não conseguiu sair do ecrã inteiro."
+    },
+    "videoPreview": "Pré-visualização da câmara",
+    "cameraPaused": "A câmara está em pausa",
+    "status": {
+      "active": "Supervisão ativa",
+      "attentionNeeded": "Requer atenção",
+      "cameraOn": "Câmara ligada",
+      "cameraOff": "Câmara desligada",
+      "cameraOptional": "Câmara opcional",
+      "microphoneOn": "Microfone ligado",
+      "microphoneOff": "Microfone desligado",
+      "microphoneOptional": "Microfone opcional",
+      "fullscreen": "Ecrã inteiro",
+      "windowed": "Em janela"
+    },
+    "preflight": {
+      "badge": "Antes de começar",
+      "title": "Prepare-se para o seu exame",
+      "description": "Verifique os requisitos de {examTitle}. O navegador pede autorização antes de aceder aos seus dispositivos.",
+      "requirementsTitle": "Verificação de dispositivos e navegador",
+      "shareScreen": "Escolher um ecrã para partilhar",
+      "sharingScreen": "Escolha um ecrã…",
+      "checking": "A verificar os dispositivos…",
+      "checkDevices": "Permitir os dispositivos necessários",
+      "fullscreenNotice": "O exame passa a ecrã inteiro quando começar. Pode sair a qualquer momento, mas a sessão mostrará um aviso.",
+      "starting": "A iniciar…",
+      "start": "Iniciar exame",
+      "cameraOptional": "Este exame não exige câmara.",
+      "privacyTitle": "O seu controlo e a sua privacidade",
+      "privacyDescription": "O acesso à câmara, ao microfone e ao ecrã é pedido pelo seu navegador e fica visível enquanto está em uso. Pode parar a sessão a qualquer momento.",
+      "browserLimit": "Uma página de navegador não consegue ver de forma fiável outras aplicações abertas nem dispositivos ligados ao seu computador."
+    },
+    "session": {
+      "eyebrow": "Exame supervisionado",
+      "end": "Terminar sessão",
+      "tabHidden": "O separador deste exame não está visível. Volte a ele para continuar.",
+      "windowBlurred": "Esta janela do navegador deixou de estar em foco. Volte à janela do exame.",
+      "fullscreenExited": "Saiu do ecrã inteiro. Volte ao ecrã inteiro para continuar.",
+      "cameraDisabled": "A câmara, que é obrigatória, está desligada. Volte a ligá-la para continuar.",
+      "microphoneDisabled": "O microfone, que é obrigatório, está desligado. Volte a ligá-lo para continuar.",
+      "screenShareStopped": "A partilha de ecrã parou. Partilhe novamente o ecrã para continuar.",
+      "returnToFullscreen": "Voltar ao ecrã inteiro",
+      "examArea": "Conteúdo do exame",
+      "examPlaceholder": "O conteúdo do seu exame aparece aqui.",
+      "screenSharing": "A partilha de ecrã está ativa",
+      "stopScreenShare": "Parar a partilha",
+      "pauseCamera": "Pausar a câmara",
+      "resumeCamera": "Retomar a câmara",
+      "retryCamera": "Voltar a ligar a câmara",
+      "muteMicrophone": "Silenciar o microfone",
+      "unmuteMicrophone": "Reativar o microfone",
+      "retryMicrophone": "Voltar a ligar o microfone",
+      "browserOnly": "Esta interface ainda não envia multimédia nem dados da sessão para um servidor.",
+      "endTitle": "Terminar esta sessão?",
+      "endBody": "A câmara e o microfone param e o exame fecha. Não pode voltar a entrar nesta sessão.",
+      "holdToEnd": "Mantenha pressionado para terminar"
+    },
+    "ended": {
+      "badge": "Sessão terminada",
+      "title": "A sua sessão de supervisão terminou",
+      "description": "A câmara e o microfone foram parados.",
+      "restart": "Voltar à verificação de dispositivos"
     }
   },
   "legal": {
@@ -2208,7 +2373,27 @@
           "expired": "A ligação de envio expirou. Tente novamente.",
           "refused": "O armazenamento recusou o envio (HTTP {status}).",
           "unreachable": "O envio não conseguiu chegar ao armazenamento."
-        }
+        },
+        "codeRequired": "Anexe o notebook ou o script que gerou estas previsões.",
+        "codeTooBig": "Os ficheiros de código são .py, .ipynb, .r ou .sql, até 2 MB.",
+        "codeChooseRequired": "Anexar o seu código (obrigatório)",
+        "codeChooseOptional": "Anexar o seu código (opcional)",
+        "codeHintRequired": "A legibilidade conta para a sua nota. .py, .ipynb, .r ou .sql.",
+        "codeHintOptional": "Quem organiza pode lê-lo ao atribuir as notas. .py, .ipynb, .r ou .sql."
+      },
+      "grade": {
+        "title": "A sua nota",
+        "place": "{place, selectordinal, other {#.º}} lugar",
+        "metric": "Pontuação",
+        "speed": "Rapidez",
+        "readability": "Legibilidade",
+        "cashOwed": "Ganhou {amount}. A Datarango vai entrar em contacto para lhe pagar.",
+        "cashPaid": "Ganhou {amount}. Já foi pago.",
+        "tokensWon": "Ganhou {amount}. Já estão na sua carteira.",
+        "payoutAccountNeeded": "Adicione os seus dados bancários para lhe enviarmos o prémio.",
+        "payoutAccountSet": "Vamos enviá-lo para a conta bancária indicada nas suas definições.",
+        "payoutAccountAdd": "Adicionar dados bancários",
+        "payoutAccountEdit": "Verificar dados bancários"
       }
     },
     "list": {
@@ -2241,7 +2426,6 @@
     "courseDoneNote": "Concluiu este curso. Veja, ouça e leia o que quiser; os quizzes e exercícios estão fechados.",
     "studyProgress": "Progresso",
     "percentComplete": "{percent}% concluído",
-    "position": "{module} · Aula {n} de {total}",
     "curriculum": {
       "title": "Programa",
       "count": "{done}/{total}",
@@ -2283,6 +2467,7 @@
       "resources": "Recursos",
       "transcript": "Transcrição"
     },
+    "position": "{module} · Aula {n} de {total}",
     "helper": {
       "title": "Assistente de estudo",
       "on": "Ligado",
@@ -2405,7 +2590,29 @@
       "points": "{points}/{total}",
       "markerNote": "Nota do corretor:",
       "didNotFinish": "O seu código não chegou ao fim",
-      "testsPassed": "{passed} de {count, plural, one {# teste aprovado} other {# testes aprovados}}"
+      "testsPassed": "{passed} de {count, plural, one {# teste aprovado} other {# testes aprovados}}",
+      "lastAttempt": "A sua última tentativa",
+      "tryAgain": "Tentar novamente"
+    },
+    "proctor": {
+      "title": "{title} é supervisionado",
+      "intro": "Enquanto faz este questionário, o seu navegador verifica o seguinte e regista o que detetar para o criador do questionário:",
+      "checks": {
+        "fullscreen": "O questionário mantém-se em ecrã inteiro. Sair dele fica registado após uma breve tolerância.",
+        "tabSwitch": "Mudar para outro separador ou janela fica registado.",
+        "copyPaste": "Copiar e colar estão desativados, e cada tentativa fica registada.",
+        "extraDisplay": "A ligação de um segundo ecrã fica registada.",
+        "camera": "A câmara fica ligada. Vê-se a si próprio o tempo todo.",
+        "microphone": "O microfone fica ligado."
+      },
+      "privacy": "Nada é gravado nem transmitido: o vídeo e o som ficam no seu dispositivo. O criador vê apenas a lista de registos, e nada é penalizado automaticamente.",
+      "unsupported": "Este questionário precisa de um navegador de computador que consiga entrar em ecrã inteiro. Abra-o num computador para o fazer.",
+      "allowMedia": "Permitir câmara e microfone",
+      "mediaDenied": "O seu navegador bloqueou o acesso. Permita-o na barra de endereço e tente novamente.",
+      "start": "Iniciar questionário",
+      "active": "Supervisionado",
+      "reports": "{count, plural, =0 {Nada registado} one {# registo} other {# registos}}",
+      "returnFullscreen": "Voltar ao ecrã inteiro (tolerância de {seconds} s)"
     },
     "proctoringResult": {
       "title": "Supervisão",
@@ -2607,7 +2814,6 @@
     "balance": "O seu saldo",
     "balanceEmpty": "Ganhe-os com questionários, ou compre um pacote",
     "tokensUnit": "{count, plural, one {# token} other {# tokens}}",
-    "tokensWord": "{count, plural, one {token} other {tokens}}",
     "earned": "Ganhos no total",
     "entries": "{count, plural, one {# movimento} other {# movimentos}}",
     "staked": "Em jogo em competições",
@@ -2624,6 +2830,9 @@
       "redemptionRelease": "Reembolsado",
       "adjustment": "Ajuste",
       "purchase": "Comprado",
+      "prizeHold": "Bolo de prémios retido",
+      "prizePayout": "Prémio",
+      "prizeRefund": "Bolo de prémios devolvido",
       "clawback": "Retirado",
       "orgGift": "Presente da organização"
     },
@@ -2636,6 +2845,7 @@
     },
     "open": "Abrir",
     "refunded": "Reembolsado na totalidade",
+    "tokensWord": "{count, plural, one {token} other {tokens}}",
     "columns": {
       "entry": "Lançamento",
       "date": "Data",
@@ -2678,7 +2888,8 @@
     "retry": "Tentar novamente",
     "pdf": "PDF",
     "copied": "Copiado",
-    "copy": "Copiar ligação"
+    "copy": "Copiar ligação",
+    "notFound": "Não encontrámos esse certificado entre os seus."
   },
   "leaderboard": {
     "title": "Classificação",
@@ -2777,7 +2988,9 @@
     },
     "download": "Transferir",
     "history": "Histórico de versões",
-    "draft": "rascunho"
+    "draft": "rascunho",
+    "openLink": "Abrir ligação",
+    "link": "Ligação · {host}"
   },
   "notebooks": {
     "datasets": {
@@ -3266,14 +3479,11 @@
       "domainRemoved": "Domínio removido",
       "ssoSaved": "Ligação SSO guardada",
       "ssoRemoved": "Ligação SSO removida",
+      "competitionSaved": "Competição guardada",
+      "competitionDeleted": "Competição eliminada",
+      "resultsPublished": "Resultados publicados",
+      "visibilityChanged": "Visibilidade atualizada",
       "submittedForReview": "Enviado para revisão"
-    },
-    "roleNames": {
-      "owner": "Proprietário",
-      "admin": "Administrador",
-      "manager": "Gestor",
-      "instructor": "Formador",
-      "member": "Membro"
     },
     "members": {
       "title": "Membros",
@@ -3372,6 +3582,13 @@
       "pick": "Escolha uma função",
       "custom": "{role} (personalizada)",
       "learningOnly": "Só aprendizagem — sem permissões na organização."
+    },
+    "roleNames": {
+      "owner": "Proprietário",
+      "admin": "Administrador",
+      "manager": "Gestor",
+      "instructor": "Formador",
+      "member": "Membro"
     },
     "statementSummary": {
       "everything": "tudo",
@@ -3708,6 +3925,12 @@
       "unpublish": "Despublicar",
       "edit": "Editar",
       "visibility": {
+        "public": "Público",
+        "private": "Só a organização",
+        "makePublic": "Tornar público",
+        "makePrivate": "Manter na organização",
+        "makePublicHint": "Fica disponível para todos após uma revisão da Datarango",
+        "makePrivateHint": "Só os membros da sua organização (e as pessoas a quem for atribuído) o podem ver",
         "pending": "Público após a revisão"
       },
       "submitForReview": "Enviar para revisão"
@@ -3753,6 +3976,86 @@
         "closing": "A encerrar…",
         "confirm": "Encerrar competição",
         "hold": "Mantenha pressionado para encerrar a competição"
+      },
+      "openNeedsApproval": "Abrir (prémio em dinheiro ainda não aprovado)"
+    },
+    "competitionDetail": {
+      "back": "Todas as competições",
+      "loading": "A carregar a competição…",
+      "notFound": "Competição não encontrada",
+      "notFoundHint": "Pode ter sido eliminada, ou é privada de uma organização a que não pertence.",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "details": "Detalhes",
+      "scoring": "Pontuação",
+      "starts": "Começa",
+      "ends": "Termina",
+      "onOpen": "Ao abrir",
+      "startsHint": "Deixe vazio para começar quando a abrir.",
+      "dailyCap": "Submissões por dia",
+      "dailyCapValue": "{count, plural, one {# por pessoa} other {# por pessoa}}",
+      "reward": "Recompensa",
+      "rewardValue": "{total} tokens repartidos pelos {places} primeiros",
+      "noReward": "Sem recompensa",
+      "rewardTotal": "Total de tokens",
+      "rewardPlaces": "Lugares que o repartem",
+      "answerKey": "Chave de respostas",
+      "answerKeyReady": "Carregada",
+      "answerKeyMissing": "Não carregada",
+      "noAnswerKey": "Ainda sem chave de respostas",
+      "noAnswerKeyHint": "As submissões só podem ser avaliadas depois de a chave de respostas ser carregada.",
+      "publicShare": "Classificação ao vivo",
+      "publicShareValue": "Avaliada em {percent}% da chave de respostas; o resto decide a classificação final",
+      "leaderboard": "Classificação",
+      "leaderboardEmpty": "Ainda sem submissões avaliadas.",
+      "entries": "Participações",
+      "bestIsHighest": "A melhor pontuação é a mais alta.",
+      "bestIsLowest": "A melhor pontuação é a mais baixa.",
+      "participants": "Participantes",
+      "scored": "Avaliadas",
+      "pending": "A aguardar avaliação",
+      "failed": "Não foi possível avaliar",
+      "participant": "Participante",
+      "submissions": "Submissões",
+      "state": "Estado",
+      "bestScore": "Melhor pontuação",
+      "lastSubmitted": "Última submissão",
+      "joined": "Entrada",
+      "noSubmissions": "Ainda nada submetido",
+      "scoredCount": "{count} avaliadas",
+      "pendingCount": "{count} a aguardar",
+      "failedCount": "{count} falhadas",
+      "noEntries": "Ainda ninguém entrou",
+      "noEntriesHint": "As participações aparecem aqui à medida que os membros entram e submetem.",
+      "editTitle": "Editar competição",
+      "editBody": "Pode alterar uma competição até ela abrir.",
+      "timelineInvalid": "O fim tem de ser depois do início.",
+      "cancel": "Cancelar",
+      "save": "Guardar alterações",
+      "saving": "A guardar…",
+      "deleteTitle": "Eliminar {title}?",
+      "deleteBody": "O rascunho é removido definitivamente. Ainda ninguém o viu, por isso nada mais muda.",
+      "deleteOpenBody": "É removida definitivamente. Ainda ninguém submeteu, e todos os que entraram recebem uma notificação.",
+      "prizeLocked": "O prémio não pode ser alterado depois de a competição abrir.",
+      "grading": "Atribuição de notas",
+      "prizeApproval": {
+        "blocksOpen": "O prémio em dinheiro precisa primeiro da aprovação de um administrador da plataforma.",
+        "notNeeded": "Não precisa de aprovação",
+        "pending": "Prémio em dinheiro a aguardar aprovação",
+        "approved": "Prémio em dinheiro aprovado",
+        "rejected": "Prémio em dinheiro não aprovado",
+        "notNeededHint": "",
+        "pendingHint": "A Datarango revê todas as competições com prémios em dinheiro antes de poderem abrir. A decisão aparece aqui.",
+        "approvedHint": "Pode abrir a competição assim que tiver uma chave de respostas e uma data de fim futura.",
+        "rejectedHint": "Altere o prémio para o enviar de novo para revisão."
+      },
+      "visibility": {
+        "title": "Visibilidade",
+        "public": "Pública na Datarango",
+        "private": "Só a organização",
+        "makePublic": "Tornar pública",
+        "makePrivate": "Manter na organização",
+        "hint": "As competições da organização são privadas dos seus membros, a menos que as torne públicas. Uma competição pública precisa de um conjunto de dados público."
       }
     },
     "newCompetition": {
@@ -3799,6 +4102,8 @@
       "perPerson": "Participações por pessoa por dia",
       "rewards": "Recompensas",
       "rewardsHint": "Registadas agora e pagas quando as recompensas em tokens forem lançadas. Deixe 0 para nenhuma.",
+      "grading": "Atribuição de notas",
+      "gradingHint": "Como se decide a classificação final.",
       "totalTokens": "Total de tokens",
       "places": "Lugares premiados",
       "reviewHint": "Guardada como rascunho. Abre-a na lista.",
@@ -4272,7 +4577,56 @@
       "template": "{page} · Consola Datarango",
       "description": "Painel da organização — membros, atribuições, progresso, faturação."
     },
+    "answerKey": {
+      "file": "Ficheiro de respostas (CSV)",
+      "fileHint": "Uma linha por exemplo de teste: o respetivo id e o valor verdadeiro. As participações são avaliadas com base nele; ninguém o pode descarregar.",
+      "idColumn": "Coluna do id",
+      "targetColumn": "Coluna da resposta",
+      "dialogTitle": "Chave de respostas de {title}",
+      "dialogHint": "Carregue as respostas com que as participações são avaliadas. A competição pode abrir assim que isto estiver feito.",
+      "replaceHint": "Substituir a chave de respostas volta a avaliar todas as participações com a nova.",
+      "save": "Guardar chave de respostas",
+      "uploading": "A carregar…",
+      "cancel": "Cancelar",
+      "saved": "Chave de respostas guardada",
+      "upload": "Carregar chave de respostas",
+      "replace": "Substituir chave de respostas",
+      "failedAfterCreate": "A competição foi criada, mas a chave de respostas não foi carregada: {reason}. Carregue-a a partir da página da competição.",
+      "needed": "Falta a chave de respostas",
+      "section": "Chave de respostas",
+      "sectionHint": "As participações são avaliadas automaticamente com base neste ficheiro."
+    },
+    "orgWallet": {
+      "covered": "A carteira da sua organização tem {balance} tokens. O bolo de prémios é retirado dela quando a competição abre.",
+      "short": "A carteira da sua organização tem {balance} tokens, menos do que os {pool} tokens do bolo de prémios. Tem de cobrir o bolo antes de a competição poder abrir. Compre tokens na página Carteira de tokens."
+    },
     "wallet": {
+      "title": "Carteira de tokens",
+      "subtitle": "Tokens que a sua organização usa para os prémios das competições.",
+      "cantView": "Não pode ver a carteira de tokens",
+      "needs": "Isto requer a permissão <p></p>.",
+      "balance": "Saldo",
+      "balanceHint": "Disponível para novas competições",
+      "committed": "Retido para prémios",
+      "committedHint": "Retirado quando as competições abriram, pago aos vencedores no fim",
+      "statement": "Extrato",
+      "purchases": "Compras de tokens",
+      "pack": "{tokens} tokens",
+      "empty": "Ainda sem tokens",
+      "emptyHint": "Compre um pacote para financiar os prémios em tokens das suas competições.",
+      "emptyHintNoBuy": "Alguém com acesso à faturação pode comprar tokens para a organização.",
+      "buyDescription": "Pago pela sua organização. Os tokens entram na carteira da organização assim que o pagamento for confirmado.",
+      "status": {
+        "pending": "Pendente",
+        "paid": "Pago",
+        "declined": "Recusado"
+      },
+      "paystackReturn": {
+        "doneTitle": "{count, plural, one {# token adicionado} other {# tokens adicionados}}",
+        "doneTitleBare": "Tokens adicionados",
+        "doneBody": "Estão na carteira da sua organização, prontos para os prémios das competições.",
+        "toWallet": "Ir para a carteira"
+      },
       "columns": {
         "pack": "Pacote",
         "date": "Data",
@@ -4311,6 +4665,164 @@
         "trend": "Como foi a atividade dos membros nas últimas 8 semanas?"
       }
     }
+  },
+  "difficulty": {
+    "label": "Dificuldade",
+    "beginner": "Principiante",
+    "intermediate": "Intermédio",
+    "advanced": "Avançado"
+  },
+  "competitionPrize": {
+    "tokens": "{formatted} {count, plural, one {token} other {tokens}}",
+    "tokensUnit": "tokens",
+    "short": "{total} · top {places}",
+    "noPrize": "Sem prémio",
+    "cashTotal": "{total} em prémios",
+    "tokenTotal": "{total} em prémios",
+    "place": "{place, selectordinal, other {#.º}}",
+    "placeAmount": "{place, selectordinal, other {#.º}}: {amount}",
+    "placePercent": "Quota do {place}.º lugar",
+    "placeAmountLabel": "Valor do {place}.º lugar ({unit})",
+    "kind": "Prémio",
+    "kindNone": "Nenhum",
+    "kindToken": "Tokens",
+    "kindCash": "Prémio em dinheiro",
+    "currency": "Moeda",
+    "cashHint": "Os vencedores ficam registados quando a competição é finalizada; a equipa da Datarango trata do pagamento.",
+    "allocation": "Como é repartido",
+    "allocationSplit": "Repartir um bolo",
+    "allocationManual": "Valor por lugar",
+    "places": "Lugares premiados",
+    "pool": "Bolo de prémios ({unit})",
+    "defaultSplitNote": "Repartição predefinida. Altere qualquer quota para definir a sua.",
+    "customSplit": "A sua repartição",
+    "resetSplit": "Usar a repartição predefinida",
+    "manualNote": "Indique quanto recebe cada lugar.",
+    "splitSum": "As quotas somam {sum}%",
+    "total": "Total",
+    "problem": {
+      "places": "Premeie entre 1 e {max} lugares.",
+      "total": "Indique um bolo de prémios acima de zero.",
+      "amounts": "Cada lugar premiado precisa de um valor acima de zero.",
+      "splitSum": "Cada lugar precisa de uma quota acima de zero, e as quotas têm de somar 100%.",
+      "order": "Um lugar inferior não pode receber mais do que um superior.",
+      "tooSmall": "O bolo é demasiado pequeno para dar alguma coisa a cada lugar premiado."
+    },
+    "grading": {
+      "mode": "Atribuição de notas",
+      "automatic": "Automática",
+      "manual": "Manual",
+      "modeHint": {
+        "automatic": "As participações recebem nota pela métrica, pela rapidez com que foram submetidas após o início e pela legibilidade do código.",
+        "manual": "Atribui uma nota à participação final de cada participante depois de a competição encerrar."
+      },
+      "weight": {
+        "metric": "Pontuação",
+        "speed": "Rapidez",
+        "readability": "Legibilidade"
+      },
+      "weightHint": {
+        "metric": "A métrica de avaliação no conjunto de teste oculto.",
+        "speed": "Quanto mais cedo após o início for a submissão, mais pontos vale.",
+        "readability": "Uma revisão por IA do código anexado à participação."
+      },
+      "sum": "Os pesos somam {sum}% (têm de somar 100%)",
+      "reset": "Usar 70 / 15 / 15",
+      "manualSummary": "Notas atribuídas manualmente por quem organiza",
+      "automaticSummary": "Automática: {metric}% pontuação, {speed}% rapidez, {readability}% legibilidade"
+    }
+  },
+  "competitionGrades": {
+    "rank": "Lugar",
+    "entrant": "Participante",
+    "score": "Pontuação",
+    "metricPoints": "Pts de pontuação",
+    "speedPoints": "Pts de rapidez",
+    "readability": "Legibilidade",
+    "manualGrade": "A sua nota (0–100) e observação",
+    "grade": "Nota",
+    "code": "Código",
+    "noCode": "Sem código",
+    "pendingReview": "Em revisão…",
+    "empty": "Ainda sem participações avaliadas.",
+    "publish": "Publicar resultados",
+    "publishBlocked": "{count, plural, one {Falta dar nota a # participante} other {Falta dar nota a # participantes}}",
+    "gradeFor": "Nota de {name}",
+    "noteFor": "Observação para {name}",
+    "notePlaceholder": "Observação para o participante (opcional)",
+    "save": "Guardar nota",
+    "stage": {
+      "running": "A decorrer",
+      "scoring": "A avaliar",
+      "reviewing": "A rever o código",
+      "grading": "A aguardar as suas notas",
+      "publishing": "A publicar",
+      "final": "Final"
+    },
+    "stageHint": {
+      "running": "A atribuição de notas começa quando a competição encerrar.",
+      "scoring": "A aguardar a avaliação das participações enviadas antes do encerramento.",
+      "reviewing": "A legibilidade do código de cada participação está a ser revista. Os resultados ficam finais quando todas as revisões estiverem concluídas.",
+      "grading": "Dê uma nota de 0 a 100 a cada participante e depois publique. Os participantes não veem nada até o fazer.",
+      "publishing": "As suas notas estão publicadas; a classificação final está a ser gerada.",
+      "final": "Esta é a classificação final."
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Confirme a quem é faturado e depois pague na página do prestador de pagamentos.",
+    "back": "Voltar ao curso",
+    "notForSale": "Este curso não pode ser comprado com dinheiro",
+    "notForSaleBody": "Pode ser gratuito, só para tokens, ou já não estar à venda. Volte ao curso para ver como o obter.",
+    "billingTitle": "Dados de faturação",
+    "billingBody": "Aparecem no seu recibo e ficam guardados para a próxima compra.",
+    "summary": "Resumo da encomenda",
+    "total": "Total",
+    "pay": "Pagar {price}",
+    "paying": "A iniciar o pagamento…",
+    "redirecting": "A encaminhar para o pagamento…",
+    "purchased": "Comprado. Está inscrito.",
+    "needDetails": "Indique um nome, um e-mail válido e um país para continuar.",
+    "secure": "Paga na página segura do nosso prestador de pagamentos. Nunca vemos o seu cartão.",
+    "consent": "Ao pagar, aceita os <terms>Termos de Utilização</terms> e a <refunds>Política de Reembolso</refunds>, e pede acesso imediato."
+  },
+  "billingDetails": {
+    "optional": "(opcional)",
+    "fields": {
+      "fullName": "Nome completo",
+      "email": "E-mail de faturação",
+      "country": "País",
+      "addressLine": "Morada",
+      "city": "Cidade",
+      "postalCode": "Código postal",
+      "company": "Empresa",
+      "taxId": "Número de contribuinte"
+    }
+  },
+  "receipt": {
+    "title": "Recibo",
+    "numbered": "Recibo {number}",
+    "back": "Faturação",
+    "print": "Imprimir",
+    "notFound": "Não encontrámos esse recibo entre as suas compras.",
+    "billedTo": "Faturado a",
+    "from": "De",
+    "noDetails": "Não foram indicados dados de faturação para esta compra.",
+    "taxId": "Número de contribuinte: {taxId}",
+    "course": "Curso",
+    "total": "Total pago"
+  },
+  "certificateView": {
+    "label": "Certificado de {course}",
+    "seal": "DATARANGO · APRENDIZAGEM VERIFICADA ·",
+    "eyebrow": "Certificado de curso",
+    "issuedTo": "Emitido a",
+    "statement": "O titular deste certificado concluiu todas as aulas e todos os exercícios de fim de módulo de {course} na Datarango.",
+    "issuer": "Datarango",
+    "issuerRole": "Plataforma emissora",
+    "issued": "Emitido em {date}",
+    "id": "ID {serial}",
+    "qr": "Código QR: leia-o para verificar este certificado"
   },
   "floatingLoader": {
     "title": "{files, plural, one {Enviando # arquivo} other {Enviando # arquivos}}",
@@ -4750,19 +5262,6 @@
       "discardBody": "As edições não salvas deste módulo são perdidas.",
       "holdToDiscard": "Mantenha pressionado para descartar"
     },
-    "status": {
-      "draft": "Rascunho",
-      "review": "Em revisão",
-      "published": "Publicado",
-      "archived": "Arquivado"
-    },
-    "questionKinds": {
-      "mcq": "Escolha única",
-      "multiSelect": "Múltipla escolha",
-      "shortAnswer": "Resposta curta",
-      "codeSnippet": "Trecho de código",
-      "notebook": "Exercício de notebook"
-    },
     "builder": {
       "steps": {
         "overview": "Apresentação",
@@ -4869,6 +5368,12 @@
         "holdToWithdraw": "Mantenha pressionado para retirar"
       }
     },
+    "status": {
+      "draft": "Rascunho",
+      "review": "Em revisão",
+      "published": "Publicado",
+      "archived": "Arquivado"
+    },
     "question": {
       "type": "Tipo",
       "points": "Pontos",
@@ -4922,6 +5427,13 @@
         "deleteTitle": "Excluir a pergunta {number}?",
         "deleteBody": "A pergunta e o gabarito são removidos do quiz."
       }
+    },
+    "questionKinds": {
+      "mcq": "Escolha única",
+      "multiSelect": "Múltipla escolha",
+      "shortAnswer": "Resposta curta",
+      "codeSnippet": "Trecho de código",
+      "notebook": "Exercício de notebook"
     },
     "quiz": {
       "title": "Quiz",
@@ -5629,7 +6141,21 @@
     "title": "Declaração de Acessibilidade",
     "description": "Como tornamos a Datarango utilizável por todos, limitações conhecidas e como comunicar um problema."
   },
-  "checkout": {
-    "consent": "Ao pagar, aceita os <terms>Termos de Utilização</terms> e a <refunds>Política de Reembolso</refunds>, e pede acesso imediato."
+  "errorPage": {
+    "notFound": {
+      "title": "Página não encontrada",
+      "hint": "Esta página não existe ou foi movida."
+    },
+    "error": {
+      "title": "Algo correu mal",
+      "hint": "Não foi possível mostrar esta página. Tente novamente ou volte daqui a pouco.",
+      "retry": "Tentar novamente"
+    },
+    "home": "Voltar ao início"
+  },
+  "admin": {
+    "priceOverride": {
+      "reasonMin": "Pelo menos {min} caracteres."
+    }
   }
 }

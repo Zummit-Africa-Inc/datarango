@@ -6140,5 +6140,22 @@
   "accessibility": {
     "title": "Accessibility Statement",
     "description": "How we make Datarango usable for everyone, known limitations, and how to report a problem."
+  },
+  "errorPage": {
+    "notFound": {
+      "title": "Page not found",
+      "hint": "This page doesn't exist, or it has moved."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "hint": "This page couldn't be shown. Try again, or come back in a little while.",
+      "retry": "Try again"
+    },
+    "home": "Back to home"
+  },
+  "admin": {
+    "priceOverride": {
+      "reasonMin": "At least {min} characters."
+    }
   }
 }

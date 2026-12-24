@@ -3,12 +3,14 @@
 import { ArrowLeft, ExternalLink, Send } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
+  cn,
   ConfirmDestructive,
   createColumns,
   DataTable,
@@ -276,6 +278,9 @@ const SubscribeForm = ({ orgId }: { orgId: string }) => {
   );
 };
 
+/** The shortest reason the billing service accepts for setting or removing an override. */
+const OVERRIDE_REASON_MIN = 10;
+
 const PriceOverrideForm = ({
   orgId,
   currency,
@@ -290,6 +295,9 @@ const PriceOverrideForm = ({
   const [amount, setAmount] = useState("");
   const [reason, setReason] = useState("");
   const [endsAt, setEndsAt] = useState("");
+  const [reasonTouched, setReasonTouched] = useState(false);
+  const t = useTranslations("admin.priceOverride");
+  const reasonValid = reason.trim().length >= OVERRIDE_REASON_MIN;
   const minor = Math.round(Number.parseFloat(amount) * 100);
   const busy = set.isPending || remove.isPending;
 
@@ -323,7 +331,23 @@ const PriceOverrideForm = ({
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="override-reason">Reason</Label>
-          <Input id="override-reason" value={reason} onChange={(e) => setReason(e.target.value)} />
+          <Input
+            id="override-reason"
+            value={reason}
+            aria-describedby="override-reason-hint"
+            aria-invalid={reasonTouched && !reasonValid}
+            onChange={(e) => setReason(e.target.value)}
+            onBlur={() => setReasonTouched(true)}
+          />
+          <p
+            id="override-reason-hint"
+            className={cn(
+              "text-xs",
+              reasonTouched && !reasonValid ? "text-destructive" : "text-muted-foreground",
+            )}
+          >
+            {t("reasonMin", { min: OVERRIDE_REASON_MIN })}
+          </p>
         </div>
       </div>
       <div className="flex flex-wrap justify-end gap-2">
@@ -335,14 +359,14 @@ const PriceOverrideForm = ({
             pending={remove.isPending}
             onConfirm={() => remove.mutate({ orgId, reason: reason.trim() })}
             trigger={
-              <Button variant="destructive" disabled={busy || reason.trim().length < 3}>
+              <Button variant="destructive" disabled={busy || !reasonValid}>
                 Remove negotiated price
               </Button>
             }
           />
         )}
         <Button
-          disabled={busy || !(minor > 0) || reason.trim().length < 3}
+          disabled={busy || !(minor > 0) || !reasonValid}
           onClick={() =>
             set.mutate({
               orgId,
