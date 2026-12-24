@@ -6140,5 +6140,17 @@
   "accessibility": {
     "title": "Déclaration d’accessibilité",
     "description": "Comment nous rendons Datarango utilisable par tous, les limites connues et comment signaler un problème."
+  },
+  "errorPage": {
+    "notFound": {
+      "title": "Page introuvable",
+      "hint": "Cette page n'existe pas ou a été déplacée."
+    },
+    "error": {
+      "title": "Une erreur s'est produite",
+      "hint": "Cette page n'a pas pu s'afficher. Réessayez ou revenez un peu plus tard.",
+      "retry": "Réessayer"
+    },
+    "home": "Retour à l'accueil"
   }
 }

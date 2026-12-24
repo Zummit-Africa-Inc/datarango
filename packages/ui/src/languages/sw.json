@@ -6140,5 +6140,17 @@
   "accessibility": {
     "title": "Taarifa ya Ufikivu",
     "description": "Jinsi tunavyofanya Datarango itumike na kila mtu, mapungufu yanayojulikana, na jinsi ya kuripoti tatizo."
+  },
+  "errorPage": {
+    "notFound": {
+      "title": "Ukurasa haujapatikana",
+      "hint": "Ukurasa huu haupo, au umehamishwa."
+    },
+    "error": {
+      "title": "Hitilafu imetokea",
+      "hint": "Ukurasa huu haukuweza kuonyeshwa. Jaribu tena, au rudi baada ya muda mfupi.",
+      "retry": "Jaribu tena"
+    },
+    "home": "Rudi mwanzo"
   }
 }

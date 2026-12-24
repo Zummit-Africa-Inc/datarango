@@ -6140,5 +6140,17 @@
   "accessibility": {
     "title": "Erklärung zur Barrierefreiheit",
     "description": "Wie wir Datarango für alle nutzbar machen, bekannte Einschränkungen und wie du ein Problem meldest."
+  },
+  "errorPage": {
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "hint": "Diese Seite gibt es nicht oder sie wurde verschoben."
+    },
+    "error": {
+      "title": "Etwas ist schiefgelaufen",
+      "hint": "Diese Seite konnte nicht angezeigt werden. Versuche es erneut oder komm etwas später wieder.",
+      "retry": "Erneut versuchen"
+    },
+    "home": "Zurück zur Startseite"
   }
 }
