@@ -291,7 +291,9 @@
       "missing_flow_state": "Diese Anmeldung ist abgelaufen. Bitte melde dich erneut an.",
       "invalid_flow_state": "Diese Anmeldung ist abgelaufen. Bitte melde dich erneut an.",
       "state_mismatch": "Diese Anmeldung konnte nicht verifiziert werden. Bitte melde dich erneut an.",
-      "token_exchange_failed": "Deine Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut."
+      "token_exchange_failed": "Deine Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
+
+      "external_email_unverified": "Die E-Mail-Adresse dieses Kontos wurde beim Anbieter nicht bestätigt. Bestätige sie dort oder melde dich auf andere Weise an."
     },
     "continueWith": "Weiter mit {provider}"
   },

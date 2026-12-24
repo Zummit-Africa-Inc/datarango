@@ -291,7 +291,9 @@
       "missing_flow_state": "Esse início de sessão expirou. Inicie sessão novamente.",
       "invalid_flow_state": "Esse início de sessão expirou. Inicie sessão novamente.",
       "state_mismatch": "Não foi possível verificar esse início de sessão. Inicie sessão novamente.",
-      "token_exchange_failed": "Não foi possível concluir o seu início de sessão. Tente novamente."
+      "token_exchange_failed": "Não foi possível concluir o seu início de sessão. Tente novamente.",
+
+      "external_email_unverified": "O endereço de e-mail dessa conta não foi verificado junto do fornecedor. Verifique-o lá ou inicie sessão de outra forma."
     },
     "continueWith": "Continuar com {provider}"
   },

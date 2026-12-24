@@ -37,6 +37,8 @@ export const SIGN_IN_ERROR_CODES = [
   "invalid_flow_state",
   "state_mismatch",
   "token_exchange_failed",
+  // From social sign-in; accounts sends it as `identity.external_email_unverified`.
+  "external_email_unverified",
 ] as const;
 
 const isSignInErrorCode = (code: string): code is (typeof SIGN_IN_ERROR_CODES)[number] =>
@@ -140,8 +142,10 @@ export const SignInForm = ({
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (errorParam)
-      setError(isSignInErrorCode(errorParam) ? t(`errors.${errorParam}`) : t("errors.unknown"));
+    if (!errorParam) return;
+    // Accounts' own codes arrive namespaced (`identity.…`); the keys are not.
+    const code = errorParam.replace(/^identity\./, "");
+    setError(isSignInErrorCode(code) ? t(`errors.${code}`) : t("errors.unknown"));
   }, [errorParam, t]);
 
   const discover = async (address: string, signal?: AbortSignal): Promise<string | null> => {

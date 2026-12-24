@@ -291,7 +291,9 @@
       "missing_flow_state": "Cette connexion a expiré. Veuillez vous reconnecter.",
       "invalid_flow_state": "Cette connexion a expiré. Veuillez vous reconnecter.",
       "state_mismatch": "Impossible de vérifier cette connexion. Veuillez vous reconnecter.",
-      "token_exchange_failed": "Impossible de finaliser votre connexion. Veuillez réessayer."
+      "token_exchange_failed": "Impossible de finaliser votre connexion. Veuillez réessayer.",
+
+      "external_email_unverified": "L'adresse e-mail de ce compte n'a pas été vérifiée auprès du fournisseur. Vérifiez-la là-bas ou connectez-vous autrement."
     },
     "continueWith": "Continuer avec {provider}"
   },
