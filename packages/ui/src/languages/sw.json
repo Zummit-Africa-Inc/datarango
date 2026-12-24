@@ -1,5 +1,45 @@
 {
-  "studio": {},
+  "studio": {
+    "competitions": {
+      "title": "Mashindano",
+      "subtitle": "Mashindano yako mwenyewe, yaliyo wazi kwa kila mtu kwenye Datarango.",
+      "new": "Shindano jipya",
+      "newSubtitle": "Liko wazi kwa kila mwanafunzi kwenye Datarango. Linaanza kama rasimu, kwa hivyo hakuna anayeliona hadi ulifungue.",
+      "newSubtitleShort": "Liko wazi kwa kila mwanafunzi kwenye Datarango.",
+      "empty": "Bado hakuna mashindano",
+      "emptyHint": "Endesha shindano kwa seti ya data iliyochapishwa. Zawadi za tokeni hutoka kwenye pochi yako; zawadi za pesa zinahitaji idhini ya Datarango.",
+      "competition": "Shindano",
+      "status": "Hali",
+      "ends": "Linaisha",
+      "prize": "Zawadi",
+      "prizePending": "Zawadi ya pesa inasubiri idhini",
+      "prizeRejected": "Zawadi ya pesa haijaidhinishwa",
+      "needsKey": "Linahitaji majibu sahihi",
+      "noEntriesHint": "Washiriki wataonekana hapa wanafunzi wanapojiunga na kuwasilisha.",
+      "wallet": {
+        "covered": "Pochi yako ina tokeni {balance}. Mfuko wa zawadi hutolewa humo shindano linapofunguliwa.",
+        "short": "Pochi yako ina tokeni {balance}, pungufu ya mfuko wa zawadi wa tokeni {pool}. Lazima iweze kugharimia mfuko huo kabla shindano halijafunguliwa.",
+        "toWallet": "Pochi"
+      }
+    },
+    "wallet": {
+      "title": "Pochi",
+      "subtitle": "Tokeni zako. Ndizo zinazolipa zawadi za tokeni za mashindano yako.",
+      "balance": "Salio",
+      "balanceHint": "Linapatikana kwa mashindano na kozi mpya",
+      "held": "Zimeshikiliwa kwa zawadi",
+      "heldHint": "Zilitolewa mashindano yako yalipofunguliwa, na hulipwa kwa washindi mwishoni",
+      "statement": "Taarifa",
+      "empty": "Bado hakuna tokeni",
+      "emptyHint": "Nunua kifurushi ili kugharimia zawadi za tokeni za mashindano yako.",
+      "paystackReturn": {
+        "doneTitle": "{count, plural, one {Tokeni # imeongezwa} other {Tokeni # zimeongezwa}}",
+        "doneTitleBare": "Tokeni zimeongezwa",
+        "doneBody": "Ziko kwenye pochi yako, tayari kwa zawadi za mashindano.",
+        "toWallet": "Nenda kwenye pochi"
+      }
+    }
+  },
   "shell": {
     "search": "Tafuta",
     "searchPlaceholder": "Tafuta…",
@@ -769,6 +809,8 @@
     "delete": "Futa",
     "rename": "Badilisha jina",
     "cellOutput": "Matokeo ya seli",
+    "saveFailed": "Mabadiliko yako ya mwisho hayakuweza kuhifadhiwa, kwa hivyo notebook imeachwa ilipo. Jaribu tena.",
+    "createFailed": "Haikuweza kuunda notebook: {error}",
     "restartTitle": "Anzisha upya kernel?",
     "restartBody": "Kila kigeu na import kwenye kumbukumbu vinapotea. Notebook na matokeo yake vinabaki.",
     "holdToRestart": "Shikilia ili kuanzisha upya",
@@ -890,9 +932,40 @@
       "body": "Mfumo hufuata mpangilio wa mwanga au giza wa kifaa chako."
     },
     "billing": {
-      "title": "Malipo bado hayajaanza",
-      "body": "Kila kitu kwenye jukwaa ni bure wakati mfumo wa malipo unajengwa. Hakuna mpango, hakuna kadi iliyohifadhiwa na hakuna cha kughairi.",
+      "detailsTitle": "Taarifa za malipo",
+      "detailsBody": "Malipo huanza na taarifa hizi, nazo huonekana kwenye risiti zako.",
+      "save": "Hifadhi taarifa",
+      "saving": "Inahifadhi…",
+      "saved": "Taarifa za malipo zimehifadhiwa",
+      "purchasesTitle": "Manunuzi",
+      "noPurchases": "Bado hujanunua kozi kwa pesa.",
+      "aCourse": "Kozi",
+      "receipt": "Risiti",
+      "status": {
+        "pending": "Inasubiri",
+        "paid": "Imelipwa",
+        "granted": "Imelipwa",
+        "declined": "Imekataliwa"
+      },
       "payout": {
+        "title": "Malipo ya zawadi",
+        "body": "Ukishinda pesa katika shindano, tunazituma kwenye akaunti hii kwa uhamisho wa benki. Ni timu ya malipo ya Datarango pekee inayoona taarifa hizi.",
+        "optional": "(si lazima)",
+        "fields": {
+          "accountName": "Jina la mwenye akaunti",
+          "accountNumber": "Nambari ya akaunti",
+          "bankName": "Jina la benki",
+          "bankCountry": "Nchi ya benki",
+          "swiftCode": "Msimbo wa SWIFT/BIC",
+          "iban": "IBAN",
+          "routingNumber": "Nambari ya routing au sort code",
+          "currency": "Sarafu ya akaunti (mf. USD)",
+          "bankAddress": "Anwani ya benki"
+        },
+        "wireHint": "Kwa benki iliyo nje ya Nigeria, ongeza msimbo wa SWIFT/BIC pamoja na IBAN au nambari ya routing ambayo benki yako hutumia kwa uhamisho wa kimataifa.",
+        "save": "Hifadhi taarifa za benki",
+        "saving": "Inahifadhi…",
+        "saved": "Taarifa za benki zimehifadhiwa",
         "pickBank": "Chagua benki yako",
         "otherBank": "Benki nyingine (iandike)",
         "swiftInvalid": "Msimbo wa SWIFT/BIC una herufi na tarakimu 8 au 11, kama GTBINGLA.",
@@ -1017,6 +1090,7 @@
       "unreadDot": "Haijasomwa",
       "markRead": "Weka kama imesomwa",
       "mostRecent": "{count, plural, one {Inaonyesha arifa yako ya karibuni.} other {Inaonyesha arifa zako # za karibuni.}} Arifa za zamani haziorodheshwi hapa.",
+      "competitionDeleted": "Shindano {title} limefutwa na mwandaaji wake.",
       "coursePublished": "Kozi yako {title} imechapishwa.",
       "courseRejected": "Kozi yako {title} inahitaji mabadiliko.",
       "courseRejectedReason": "Kozi yako {title} inahitaji mabadiliko: {reason}",
@@ -1130,6 +1204,11 @@
       "title": "Cheti kimetolewa",
       "body": "Cheti chako cha {course} kiko tayari."
     },
+    "competitionDeleted": {
+      "title": "Shindano ulilojiunga nalo limefutwa",
+      "body": "{title} limefutwa na mwandaaji wake kabla mtu yeyote hajawasilisha.",
+      "bodyUntitled": "Mwandaaji wake amelifuta kabla mtu yeyote hajawasilisha."
+    },
     "courseRejected": {
       "title": "Kozi yako inahitaji mabadiliko"
     },
@@ -1190,6 +1269,92 @@
       "on": "Kifaa hiki kinapata arifa za push. Vifaa vingine vinawekwa kando.",
       "enableFailed": "Imeshindikana kuwasha arifa za push kwenye kivinjari hiki.",
       "disableFailed": "Imeshindikana kuzima arifa za push. Jaribu tena."
+    }
+  },
+  "proctoring": {
+    "optional": "Si lazima",
+    "permissionStatus": {
+      "granted": "Tayari",
+      "denied": "Ruhusa imekataliwa",
+      "prompt": "Haijakaguliwa",
+      "unavailable": "Haipatikani"
+    },
+    "devices": {
+      "camera": "Kamera",
+      "microphone": "Kipaza sauti",
+      "screen": "Kushiriki skrini"
+    },
+    "errors": {
+      "unsupported": "Kivinjari hiki hakitumii kipengele cha midia kinachohitajika.",
+      "insecureContext": "Kamera, kipaza sauti na kushiriki skrini vinahitaji muunganisho salama (HTTPS).",
+      "permissionDenied": "Ruhusa haikutolewa. Angalia ruhusa za kivinjari kwa tovuti hii kisha ujaribu tena.",
+      "deviceNotFound": "Kamera au kipaza sauti kinachohitajika hakikupatikana.",
+      "requestFailed": "Ukaguzi wa vifaa haukuweza kukamilika. Angalia vifaa vyako kisha ujaribu tena.",
+      "fullscreenUnsupported": "Kivinjari hiki hakiwezi kuingia kwenye skrini nzima, ambayo mtihani huu unaihitaji.",
+      "fullscreenFailed": "Skrini nzima haikuweza kuanzishwa. Tumia kitufe kilicho hapa chini kujaribu tena.",
+      "fullscreenExitFailed": "Kipindi kimeisha, lakini kivinjari hakikuweza kutoka kwenye skrini nzima."
+    },
+    "videoPreview": "Onyesho la kamera",
+    "cameraPaused": "Kamera imesimamishwa kwa muda",
+    "status": {
+      "active": "Usimamizi unaendelea",
+      "attentionNeeded": "Inahitaji uangalifu wako",
+      "cameraOn": "Kamera imewashwa",
+      "cameraOff": "Kamera imezimwa",
+      "cameraOptional": "Kamera si lazima",
+      "microphoneOn": "Kipaza sauti kimewashwa",
+      "microphoneOff": "Kipaza sauti kimezimwa",
+      "microphoneOptional": "Kipaza sauti si lazima",
+      "fullscreen": "Skrini nzima",
+      "windowed": "Dirisha la kawaida"
+    },
+    "preflight": {
+      "badge": "Kabla hujaanza",
+      "title": "Jiandae kwa mtihani wako",
+      "description": "Kagua mahitaji ya {examTitle}. Kivinjari chako kitakuomba ruhusa kabla ya kufikia vifaa vyako.",
+      "requirementsTitle": "Ukaguzi wa vifaa na kivinjari",
+      "shareScreen": "Chagua skrini ya kushiriki",
+      "sharingScreen": "Chagua skrini…",
+      "checking": "Inakagua vifaa…",
+      "checkDevices": "Ruhusu vifaa vinavyohitajika",
+      "fullscreenNotice": "Mtihani utaingia kwenye skrini nzima ukianza. Unaweza kutoka wakati wowote, lakini kipindi kitaonyesha onyo.",
+      "starting": "Inaanza…",
+      "start": "Anza mtihani",
+      "cameraOptional": "Kamera haihitajiki kwa mtihani huu.",
+      "privacyTitle": "Udhibiti na faragha yako",
+      "privacyDescription": "Ufikiaji wa kamera, kipaza sauti na skrini huombwa na kivinjari chako, na huonekana wazi vinapotumika. Unaweza kusimamisha kipindi wakati wowote.",
+      "browserLimit": "Ukurasa wa kivinjari hauwezi kuona kwa uhakika programu nyingine zilizofunguliwa wala vifaa vilivyounganishwa kwenye kompyuta yako."
+    },
+    "session": {
+      "eyebrow": "Mtihani unaosimamiwa",
+      "end": "Maliza kipindi",
+      "tabHidden": "Kichupo cha mtihani huu hakionekani. Rudi kwake ili kuendelea.",
+      "windowBlurred": "Dirisha hili la kivinjari halitumiki tena. Rudi kwenye dirisha la mtihani.",
+      "fullscreenExited": "Umetoka kwenye skrini nzima. Rudi kwenye skrini nzima ili kuendelea.",
+      "cameraDisabled": "Kamera yako inayohitajika imezimwa. Iwashe tena ili kuendelea.",
+      "microphoneDisabled": "Kipaza sauti chako kinachohitajika kimezimwa. Kiwashe tena ili kuendelea.",
+      "screenShareStopped": "Kushiriki skrini kumesimama. Shiriki skrini yako tena ili kuendelea.",
+      "returnToFullscreen": "Rudi kwenye skrini nzima",
+      "examArea": "Maudhui ya mtihani",
+      "examPlaceholder": "Maudhui ya mtihani wako yataonekana hapa.",
+      "screenSharing": "Skrini inashirikiwa",
+      "stopScreenShare": "Acha kushiriki",
+      "pauseCamera": "Simamisha kamera kwa muda",
+      "resumeCamera": "Endeleza kamera",
+      "retryCamera": "Unganisha kamera tena",
+      "muteMicrophone": "Zima kipaza sauti",
+      "unmuteMicrophone": "Washa kipaza sauti",
+      "retryMicrophone": "Unganisha kipaza sauti tena",
+      "browserOnly": "Kiolesura hiki bado hakitumi midia wala data ya kipindi kwenye seva.",
+      "endTitle": "Umalize kipindi hiki?",
+      "endBody": "Kamera na kipaza sauti chako vinasimama na mtihani unafungwa. Huwezi kurudi kwenye kipindi hiki.",
+      "holdToEnd": "Shikilia ili kumaliza"
+    },
+    "ended": {
+      "badge": "Kipindi kimeisha",
+      "title": "Kipindi chako cha usimamizi kimeisha",
+      "description": "Kamera na kipaza sauti chako vimesimamishwa.",
+      "restart": "Rudi kwenye ukaguzi wa vifaa"
     }
   },
   "legal": {
@@ -2208,7 +2373,27 @@
           "expired": "Kiungo cha kupakia kimeisha muda. Jaribu tena.",
           "refused": "Hifadhi imekataa upakiaji (HTTP {status}).",
           "unreachable": "Upakiaji haukuweza kufikia hifadhi."
-        }
+        },
+        "codeRequired": "Ambatisha notebook au skripti iliyotoa utabiri huu.",
+        "codeTooBig": "Faili za msimbo ni .py, .ipynb, .r au .sql, hadi MB 2.",
+        "codeChooseRequired": "Ambatisha msimbo wako (lazima)",
+        "codeChooseOptional": "Ambatisha msimbo wako (si lazima)",
+        "codeHintRequired": "Usomekaji wake unahesabiwa kwenye daraja lako. .py, .ipynb, .r au .sql.",
+        "codeHintOptional": "Mwandaaji anaweza kuusoma anaposahihisha. .py, .ipynb, .r au .sql."
+      },
+      "grade": {
+        "title": "Daraja lako",
+        "place": "{place, selectordinal, other {Nafasi ya #}}",
+        "metric": "Alama",
+        "speed": "Kasi",
+        "readability": "Usomekaji",
+        "cashOwed": "Umeshinda {amount}. Datarango itawasiliana nawe ili kukulipa.",
+        "cashPaid": "Umeshinda {amount}. Zimeshalipwa.",
+        "tokensWon": "Umeshinda {amount}. Ziko kwenye pochi yako.",
+        "payoutAccountNeeded": "Ongeza taarifa zako za benki ili tukutumie zawadi yako.",
+        "payoutAccountSet": "Tutaituma kwenye akaunti ya benki iliyo kwenye mipangilio yako.",
+        "payoutAccountAdd": "Ongeza taarifa za benki",
+        "payoutAccountEdit": "Kagua taarifa za benki"
       }
     },
     "list": {
@@ -2241,7 +2426,6 @@
     "courseDoneNote": "Umemaliza kozi hii. Tazama, sikiliza na usome upendavyo; majaribio na mazoezi yamefungwa.",
     "studyProgress": "Maendeleo ya masomo",
     "percentComplete": "{percent}% imekamilika",
-    "position": "{module} · Somo {n} kati ya {total}",
     "curriculum": {
       "title": "Mtaala",
       "count": "{done}/{total}",
@@ -2283,6 +2467,7 @@
       "resources": "Rasilimali",
       "transcript": "Nakala ya maandishi"
     },
+    "position": "{module} · Somo {n} kati ya {total}",
     "helper": {
       "title": "Msaidizi wa masomo",
       "on": "Imewashwa",
@@ -2405,7 +2590,29 @@
       "points": "{points}/{total}",
       "markerNote": "Maoni ya msahihishaji:",
       "didNotFinish": "Msimbo wako haukufika mwisho",
-      "testsPassed": "{passed} kati ya {count, plural, one {jaribio #} other {majaribio #}} yamefaulu"
+      "testsPassed": "{passed} kati ya {count, plural, one {jaribio #} other {majaribio #}} yamefaulu",
+      "lastAttempt": "Jaribio lako la mwisho",
+      "tryAgain": "Jaribu tena"
+    },
+    "proctor": {
+      "title": "{title} linasimamiwa",
+      "intro": "Unapofanya jaribio hili, kivinjari chako hukagua mambo yafuatayo na kumrekodia muundaji wa jaribio chochote kinachoonekana:",
+      "checks": {
+        "fullscreen": "Jaribio hubaki kwenye skrini nzima. Ukitoka, hurekodiwa baada ya muda mfupi wa neema.",
+        "tabSwitch": "Kuhamia kichupo au dirisha jingine hurekodiwa.",
+        "copyPaste": "Kunakili na kubandika kumezimwa, na kila jaribio la kufanya hivyo hurekodiwa.",
+        "extraDisplay": "Skrini ya pili ikiunganishwa, hurekodiwa.",
+        "camera": "Kamera yako hubaki imewashwa. Utajiona muda wote.",
+        "microphone": "Kipaza sauti chako hubaki kimewashwa."
+      },
+      "privacy": "Hakuna kinachorekodiwa wala kurushwa: video na sauti hubaki kwenye kifaa chako. Muundaji huona orodha ya kumbukumbu pekee, na hakuna alama inayopunguzwa kiotomatiki.",
+      "unsupported": "Jaribio hili linahitaji kivinjari cha kompyuta kinachoweza kuingia kwenye skrini nzima. Lifungue kwenye kompyuta ili kulifanya.",
+      "allowMedia": "Ruhusu kamera na kipaza sauti",
+      "mediaDenied": "Kivinjari chako kimezuia ufikiaji. Uruhusu kwenye upau wa anwani, kisha ujaribu tena.",
+      "start": "Anza jaribio",
+      "active": "Linasimamiwa",
+      "reports": "{count, plural, =0 {Hakuna kilichorekodiwa} one {Jambo # limerekodiwa} other {Mambo # yamerekodiwa}}",
+      "returnFullscreen": "Rudi kwenye skrini nzima (sekunde {seconds} za neema)"
     },
     "proctoringResult": {
       "title": "Usimamizi",
@@ -2607,7 +2814,6 @@
     "balance": "Salio lako",
     "balanceEmpty": "Zipate kupitia majaribio, au nunua kifurushi",
     "tokensUnit": "{count, plural, one {tokeni #} other {tokeni #}}",
-    "tokensWord": "{count, plural, one {tokeni} other {tokeni}}",
     "earned": "Zilizopatikana jumla",
     "entries": "{count, plural, one {ingizo # la leja} other {maingizo # ya leja}}",
     "staked": "Zilizowekwa kwenye mashindano",
@@ -2624,6 +2830,9 @@
       "redemptionRelease": "Zimerudishwa",
       "adjustment": "Marekebisho",
       "purchase": "Zilizonunuliwa",
+      "prizeHold": "Mfuko wa zawadi umeshikiliwa",
+      "prizePayout": "Zawadi",
+      "prizeRefund": "Mfuko wa zawadi umerudishwa",
       "clawback": "Imerudishwa",
       "orgGift": "Zawadi kutoka shirika"
     },
@@ -2636,6 +2845,7 @@
     },
     "open": "Fungua",
     "refunded": "Zimerudishwa zote",
+    "tokensWord": "{count, plural, one {tokeni} other {tokeni}}",
     "columns": {
       "entry": "Kipengee",
       "date": "Tarehe",
@@ -2678,7 +2888,8 @@
     "retry": "Jaribu tena",
     "pdf": "PDF",
     "copied": "Imenakiliwa",
-    "copy": "Nakili kiungo"
+    "copy": "Nakili kiungo",
+    "notFound": "Hatukupata cheti hicho miongoni mwa vyeti vyako."
   },
   "leaderboard": {
     "title": "Ubao wa viongozi",
@@ -2777,7 +2988,9 @@
     },
     "download": "Pakua",
     "history": "Historia ya matoleo",
-    "draft": "rasimu"
+    "draft": "rasimu",
+    "openLink": "Fungua kiungo",
+    "link": "Kiungo · {host}"
   },
   "notebooks": {
     "datasets": {
@@ -3266,14 +3479,11 @@
       "domainRemoved": "Kikoa kimeondolewa",
       "ssoSaved": "Muunganisho wa SSO umehifadhiwa",
       "ssoRemoved": "Muunganisho wa SSO umeondolewa",
+      "competitionSaved": "Shindano limehifadhiwa",
+      "competitionDeleted": "Shindano limefutwa",
+      "resultsPublished": "Matokeo yamechapishwa",
+      "visibilityChanged": "Mwonekano umesasishwa",
       "submittedForReview": "Imewasilishwa kwa ukaguzi"
-    },
-    "roleNames": {
-      "owner": "Mmiliki",
-      "admin": "Msimamizi",
-      "manager": "Meneja",
-      "instructor": "Mkufunzi",
-      "member": "Mwanachama"
     },
     "members": {
       "title": "Wanachama",
@@ -3372,6 +3582,13 @@
       "pick": "Chagua jukumu",
       "custom": "{role} (maalum)",
       "learningOnly": "Kujifunza pekee — hana ruhusa za shirika."
+    },
+    "roleNames": {
+      "owner": "Mmiliki",
+      "admin": "Msimamizi",
+      "manager": "Meneja",
+      "instructor": "Mkufunzi",
+      "member": "Mwanachama"
     },
     "statementSummary": {
       "everything": "kila kitu",
@@ -3708,6 +3925,12 @@
       "unpublish": "Ondoa uchapishaji",
       "edit": "Hariri",
       "visibility": {
+        "public": "Ya umma",
+        "private": "Shirika pekee",
+        "makePublic": "Ifanye ya umma",
+        "makePrivate": "Ibaki ndani ya shirika",
+        "makePublicHint": "Iorodheshe kwa kila mtu baada ya ukaguzi wa Datarango",
+        "makePrivateHint": "Ni wanachama wa shirika lako pekee (na waliokabidhiwa) wanaoweza kuiona",
         "pending": "Hadharani baada ya ukaguzi"
       },
       "submitForReview": "Wasilisha kwa ukaguzi"
@@ -3753,6 +3976,86 @@
         "closing": "Inafunga…",
         "confirm": "Funga shindano",
         "hold": "Shikilia ili kufunga shindano"
+      },
+      "openNeedsApproval": "Fungua (zawadi ya pesa bado haijaidhinishwa)"
+    },
+    "competitionDetail": {
+      "back": "Mashindano yote",
+      "loading": "Inapakia shindano…",
+      "notFound": "Shindano halijapatikana",
+      "notFoundHint": "Huenda limefutwa, au ni la faragha kwa shirika ambalo wewe si mwanachama wake.",
+      "edit": "Hariri",
+      "delete": "Futa",
+      "details": "Maelezo",
+      "scoring": "Upimaji",
+      "starts": "Linaanza",
+      "ends": "Linaisha",
+      "onOpen": "Likifunguliwa",
+      "startsHint": "Acha wazi ili lianze unapolifungua.",
+      "dailyCap": "Mawasilisho kwa siku",
+      "dailyCapValue": "{count, plural, one {# kwa kila mtu} other {# kwa kila mtu}}",
+      "reward": "Zawadi",
+      "rewardValue": "Tokeni {total} kwa nafasi {places} za juu",
+      "noReward": "Hakuna zawadi",
+      "rewardTotal": "Jumla ya tokeni",
+      "rewardPlaces": "Nafasi zinazogawana zawadi",
+      "answerKey": "Majibu sahihi",
+      "answerKeyReady": "Yamepakiwa",
+      "answerKeyMissing": "Hayajapakiwa",
+      "noAnswerKey": "Bado hakuna majibu sahihi",
+      "noAnswerKeyHint": "Mawasilisho hayawezi kupimwa hadi majibu sahihi yapakiwe.",
+      "publicShare": "Ubao hai wa viongozi",
+      "publicShareValue": "Hupimwa kwa {percent}% ya majibu sahihi; sehemu iliyobaki huamua mpangilio wa mwisho",
+      "leaderboard": "Ubao wa viongozi",
+      "leaderboardEmpty": "Bado hakuna mawasilisho yaliyopimwa.",
+      "entries": "Ushiriki",
+      "bestIsHighest": "Alama bora ni ya juu zaidi.",
+      "bestIsLowest": "Alama bora ni ya chini zaidi.",
+      "participants": "Washiriki",
+      "scored": "Yamepimwa",
+      "pending": "Yanasubiri kupimwa",
+      "failed": "Hayakuweza kupimwa",
+      "participant": "Mshiriki",
+      "submissions": "Mawasilisho",
+      "state": "Hali",
+      "bestScore": "Alama bora",
+      "lastSubmitted": "Wasilisho la mwisho",
+      "joined": "Alijiunga",
+      "noSubmissions": "Bado hakuna kilichowasilishwa",
+      "scoredCount": "{count} yamepimwa",
+      "pendingCount": "{count} yanasubiri",
+      "failedCount": "{count} yameshindwa",
+      "noEntries": "Bado hakuna aliyejiunga",
+      "noEntriesHint": "Washiriki wataonekana hapa wanachama wanapojiunga na kuwasilisha.",
+      "editTitle": "Hariri shindano",
+      "editBody": "Unaweza kubadilisha shindano hadi litakapofunguliwa.",
+      "timelineInvalid": "Mwisho lazima uwe baada ya mwanzo.",
+      "cancel": "Ghairi",
+      "save": "Hifadhi mabadiliko",
+      "saving": "Inahifadhi…",
+      "deleteTitle": "Futa {title}?",
+      "deleteBody": "Rasimu inaondolewa kabisa. Hakuna aliyeiona bado, kwa hivyo hakuna kingine kinachobadilika.",
+      "deleteOpenBody": "Linaondolewa kabisa. Hakuna aliyewasilisha bado, na kila aliyejiunga atapata arifa.",
+      "prizeLocked": "Zawadi haiwezi kubadilishwa shindano likishafunguliwa.",
+      "grading": "Usahihishaji",
+      "prizeApproval": {
+        "blocksOpen": "Zawadi ya pesa inahitaji kwanza idhini ya msimamizi wa jukwaa.",
+        "notNeeded": "Hakuna idhini inayohitajika",
+        "pending": "Zawadi ya pesa inasubiri idhini",
+        "approved": "Zawadi ya pesa imeidhinishwa",
+        "rejected": "Zawadi ya pesa haijaidhinishwa",
+        "notNeededHint": "",
+        "pendingHint": "Datarango hukagua kila shindano linalolipa zawadi ya pesa kabla halijafunguliwa. Utaona uamuzi hapa.",
+        "approvedHint": "Unaweza kufungua shindano likishakuwa na majibu sahihi na tarehe ya mwisho ya siku za usoni.",
+        "rejectedHint": "Badilisha zawadi ili kulirudisha kwa ukaguzi."
+      },
+      "visibility": {
+        "title": "Mwonekano",
+        "public": "La umma kwenye Datarango",
+        "private": "Shirika pekee",
+        "makePublic": "Lifanye la umma",
+        "makePrivate": "Libaki ndani ya shirika",
+        "hint": "Mashindano ya shirika ni ya faragha kwa wanachama wako isipokuwa uyafanye ya umma. Shindano la umma linahitaji seti ya data ya umma."
       }
     },
     "newCompetition": {
@@ -3799,6 +4102,8 @@
       "perPerson": "Ushiriki kwa mtu kwa siku",
       "rewards": "Zawadi",
       "rewardsHint": "Zinarekodiwa sasa na kulipwa zawadi za tokeni zitakapozinduliwa. Acha 0 kwa kutokuwa na zawadi.",
+      "grading": "Usahihishaji",
+      "gradingHint": "Jinsi msimamo wa mwisho unavyoamuliwa.",
       "totalTokens": "Jumla ya tokeni",
       "places": "Nafasi zinazopata zawadi",
       "reviewHint": "Linahifadhiwa kama rasimu. Unalifungua kutoka kwenye orodha.",
@@ -4272,7 +4577,56 @@
       "template": "{page} · Konsoli ya Datarango",
       "description": "Dashibodi ya shirika — wanachama, ugawaji, maendeleo, malipo."
     },
+    "answerKey": {
+      "file": "Faili ya majibu (CSV)",
+      "fileHint": "Safu moja kwa kila mfano wa majaribio: kitambulisho chake na thamani ya kweli. Mawasilisho hupimwa dhidi yake; hakuna anayeweza kuipakua.",
+      "idColumn": "Safu wima ya kitambulisho",
+      "targetColumn": "Safu wima ya majibu",
+      "dialogTitle": "Majibu sahihi ya {title}",
+      "dialogHint": "Pakia majibu ambayo mawasilisho hupimwa dhidi yake. Shindano linaweza kufunguliwa haya yakishawekwa.",
+      "replaceHint": "Kubadilisha majibu sahihi kunapima upya kila wasilisho dhidi ya mapya.",
+      "save": "Hifadhi majibu sahihi",
+      "uploading": "Inapakia…",
+      "cancel": "Ghairi",
+      "saved": "Majibu sahihi yamehifadhiwa",
+      "upload": "Pakia majibu sahihi",
+      "replace": "Badilisha majibu sahihi",
+      "failedAfterCreate": "Shindano limeundwa, lakini majibu sahihi hayakupakiwa: {reason}. Yapakie kutoka kwenye ukurasa wa shindano.",
+      "needed": "Linahitaji majibu sahihi",
+      "section": "Majibu sahihi",
+      "sectionHint": "Mawasilisho hupimwa kiotomatiki dhidi ya faili hii."
+    },
+    "orgWallet": {
+      "covered": "Pochi ya shirika lako ina tokeni {balance}. Mfuko wa zawadi hutolewa humo shindano linapofunguliwa.",
+      "short": "Pochi ya shirika lako ina tokeni {balance}, pungufu ya mfuko wa zawadi wa tokeni {pool}. Lazima iweze kugharimia mfuko huo kabla shindano halijafunguliwa. Nunua tokeni kwenye ukurasa wa Pochi ya Tokeni."
+    },
     "wallet": {
+      "title": "Pochi ya Tokeni",
+      "subtitle": "Tokeni ambazo shirika lako hutumia kwa zawadi za mashindano.",
+      "cantView": "Huwezi kuona pochi ya tokeni",
+      "needs": "Hili linahitaji ruhusa ya <p></p>.",
+      "balance": "Salio",
+      "balanceHint": "Linapatikana kwa mashindano mapya",
+      "committed": "Zimeshikiliwa kwa zawadi",
+      "committedHint": "Zilitolewa mashindano yalipofunguliwa, na hulipwa kwa washindi mwishoni",
+      "statement": "Taarifa",
+      "purchases": "Manunuzi ya tokeni",
+      "pack": "Tokeni {tokens}",
+      "empty": "Bado hakuna tokeni",
+      "emptyHint": "Nunua kifurushi ili kugharimia zawadi za tokeni za mashindano yako.",
+      "emptyHintNoBuy": "Mtu mwenye ufikiaji wa malipo anaweza kulinunulia shirika tokeni.",
+      "buyDescription": "Zinalipiwa na shirika lako. Tokeni huingia kwenye pochi ya shirika malipo yakishathibitishwa.",
+      "status": {
+        "pending": "Inasubiri",
+        "paid": "Imelipwa",
+        "declined": "Imekataliwa"
+      },
+      "paystackReturn": {
+        "doneTitle": "{count, plural, one {Tokeni # imeongezwa} other {Tokeni # zimeongezwa}}",
+        "doneTitleBare": "Tokeni zimeongezwa",
+        "doneBody": "Ziko kwenye pochi ya shirika lako, tayari kwa zawadi za mashindano.",
+        "toWallet": "Nenda kwenye pochi"
+      },
       "columns": {
         "pack": "Kifurushi",
         "date": "Tarehe",
@@ -4311,6 +4665,164 @@
         "trend": "Wanachama walikuwa na shughuli kiasi gani katika wiki 8 zilizopita?"
       }
     }
+  },
+  "difficulty": {
+    "label": "Ugumu",
+    "beginner": "Wanaoanza",
+    "intermediate": "Kiwango cha kati",
+    "advanced": "Kiwango cha juu"
+  },
+  "competitionPrize": {
+    "tokens": "{count, plural, one {tokeni} other {tokeni}} {formatted}",
+    "tokensUnit": "tokeni",
+    "short": "{total} · nafasi {places} za juu",
+    "noPrize": "Hakuna zawadi",
+    "cashTotal": "Jumla ya zawadi: {total}",
+    "tokenTotal": "Jumla ya zawadi: {total}",
+    "place": "{place, selectordinal, other {Nafasi ya #}}",
+    "placeAmount": "{place, selectordinal, other {Nafasi ya #}}: {amount}",
+    "placePercent": "Fungu la nafasi ya {place}",
+    "placeAmountLabel": "Kiasi cha nafasi ya {place} ({unit})",
+    "kind": "Zawadi",
+    "kindNone": "Hakuna",
+    "kindToken": "Tokeni",
+    "kindCash": "Zawadi ya pesa",
+    "currency": "Sarafu",
+    "cashHint": "Washindi hurekodiwa shindano linapokamilishwa; wafanyakazi wa Datarango huwalipa.",
+    "allocation": "Jinsi inavyogawanywa",
+    "allocationSplit": "Gawa mfuko",
+    "allocationManual": "Kiasi kwa kila nafasi",
+    "places": "Nafasi zinazolipwa",
+    "pool": "Mfuko wa zawadi ({unit})",
+    "defaultSplitNote": "Mgawanyo wa kawaida. Badilisha fungu lolote ili kuweka wako.",
+    "customSplit": "Mgawanyo wako",
+    "resetSplit": "Tumia mgawanyo wa kawaida",
+    "manualNote": "Weka kiasi ambacho kila nafasi inapata.",
+    "splitSum": "Mafungu yanafikia jumla ya {sum}%",
+    "total": "Jumla",
+    "problem": {
+      "places": "Lipa nafasi kati ya 1 na {max}.",
+      "total": "Weka mfuko wa zawadi ulio zaidi ya sifuri.",
+      "amounts": "Kila nafasi inayolipwa inahitaji kiasi kilicho zaidi ya sifuri.",
+      "splitSum": "Kila nafasi inahitaji fungu lililo zaidi ya sifuri, na mafungu lazima yafikie jumla ya 100%.",
+      "order": "Nafasi ya chini haiwezi kupata zaidi ya nafasi ya juu.",
+      "tooSmall": "Mfuko ni mdogo mno kuipa kila nafasi inayolipwa chochote."
+    },
+    "grading": {
+      "mode": "Usahihishaji",
+      "automatic": "Kiotomatiki",
+      "manual": "Kwa mkono",
+      "modeHint": {
+        "automatic": "Mawasilisho hupewa daraja kulingana na kipimo, yaliwasilishwa mapema kiasi gani baada ya kuanza, na jinsi msimbo wake unavyosomeka.",
+        "manual": "Unaweka daraja kwa wasilisho la mwisho la kila mshiriki baada ya shindano kufungwa."
+      },
+      "weight": {
+        "metric": "Alama",
+        "speed": "Kasi",
+        "readability": "Usomekaji"
+      },
+      "weightHint": {
+        "metric": "Kipimo cha tathmini kwenye seti ya majaribio iliyofichwa.",
+        "speed": "Mawasilisho ya mapema baada ya kuanza hupata alama za juu zaidi.",
+        "readability": "Ukaguzi wa AI wa msimbo ulioambatishwa kwenye wasilisho."
+      },
+      "sum": "Uzito unafikia jumla ya {sum}% (lazima iwe 100%)",
+      "reset": "Tumia 70 / 15 / 15",
+      "manualSummary": "Usahihishaji wa mkono unaofanywa na mwandaaji",
+      "automaticSummary": "Kiotomatiki: alama {metric}%, kasi {speed}%, usomekaji {readability}%"
+    }
+  },
+  "competitionGrades": {
+    "rank": "Nafasi",
+    "entrant": "Mshiriki",
+    "score": "Alama",
+    "metricPoints": "Pointi za alama",
+    "speedPoints": "Pointi za kasi",
+    "readability": "Usomekaji",
+    "manualGrade": "Daraja lako (0–100) na maelezo",
+    "grade": "Daraja",
+    "code": "Msimbo",
+    "noCode": "Hakuna msimbo",
+    "pendingReview": "Inakaguliwa…",
+    "empty": "Bado hakuna mawasilisho yaliyopimwa.",
+    "publish": "Chapisha matokeo",
+    "publishBlocked": "{count, plural, one {Mshiriki # bado hajapewa daraja} other {Washiriki # bado hawajapewa daraja}}",
+    "gradeFor": "Daraja la {name}",
+    "noteFor": "Maelezo kwa {name}",
+    "notePlaceholder": "Maelezo kwa mshiriki (si lazima)",
+    "save": "Hifadhi daraja",
+    "stage": {
+      "running": "Linaendelea",
+      "scoring": "Upimaji",
+      "reviewing": "Msimbo unakaguliwa",
+      "grading": "Linasubiri madaraja yako",
+      "publishing": "Inachapisha",
+      "final": "Ya mwisho"
+    },
+    "stageHint": {
+      "running": "Usahihishaji huanza shindano linapofungwa.",
+      "scoring": "Inasubiri mawasilisho yaliyotumwa kabla ya kufungwa yapimwe.",
+      "reviewing": "Msimbo wa kila wasilisho unakaguliwa kwa usomekaji. Matokeo huwa ya mwisho kila ukaguzi ukikamilika.",
+      "grading": "Mpe kila mshiriki daraja kuanzia 0 hadi 100, kisha uchapishe. Washiriki hawaonyeshwi chochote hadi ufanye hivyo.",
+      "publishing": "Madaraja yako yamechapishwa; msimamo wa mwisho unaandaliwa.",
+      "final": "Huu ndio msimamo wa mwisho."
+    }
+  },
+  "checkout": {
+    "title": "Malipo",
+    "subtitle": "Kagua anayetozwa, kisha ulipe kwenye ukurasa wa mtoa huduma ya malipo.",
+    "back": "Rudi kwenye kozi",
+    "notForSale": "Kozi hii haiwezi kununuliwa kwa pesa",
+    "notForSaleBody": "Huenda ni ya bure, ya tokeni pekee, au haiuzwi tena. Rudi kwenye kozi uone jinsi ya kuipata.",
+    "billingTitle": "Taarifa za malipo",
+    "billingBody": "Hizi huonekana kwenye risiti yako na huhifadhiwa kwa ununuzi wako ujao.",
+    "summary": "Muhtasari wa oda",
+    "total": "Jumla",
+    "pay": "Lipa {price}",
+    "paying": "Malipo yanaanza…",
+    "redirecting": "Tunakupeleka kwenye malipo…",
+    "purchased": "Imenunuliwa. Umejiandikisha.",
+    "needDetails": "Weka jina, barua pepe sahihi na nchi ili kuendelea.",
+    "secure": "Unalipa kwenye ukurasa salama wa mtoa huduma wetu wa malipo. Hatuioni kadi yako kamwe.",
+    "consent": "Kwa kulipa, unakubali <terms>Masharti ya Matumizi</terms> na <refunds>Sera ya Kurejesha Pesa</refunds>, na unaomba ufikiaji mara moja."
+  },
+  "billingDetails": {
+    "optional": "(si lazima)",
+    "fields": {
+      "fullName": "Jina kamili",
+      "email": "Barua pepe ya malipo",
+      "country": "Nchi",
+      "addressLine": "Anwani",
+      "city": "Mji",
+      "postalCode": "Msimbo wa posta",
+      "company": "Kampuni",
+      "taxId": "Nambari ya mlipakodi"
+    }
+  },
+  "receipt": {
+    "title": "Risiti",
+    "numbered": "Risiti {number}",
+    "back": "Malipo",
+    "print": "Chapa",
+    "notFound": "Hatukupata risiti hiyo miongoni mwa manunuzi yako.",
+    "billedTo": "Imetozwa kwa",
+    "from": "Kutoka kwa",
+    "noDetails": "Hakuna taarifa za malipo zilizotolewa kwa ununuzi huu.",
+    "taxId": "Nambari ya mlipakodi: {taxId}",
+    "course": "Kozi",
+    "total": "Jumla iliyolipwa"
+  },
+  "certificateView": {
+    "label": "Cheti cha {course}",
+    "seal": "DATARANGO · MAFUNZO YALIYOTHIBITISHWA ·",
+    "eyebrow": "Cheti cha kozi",
+    "issuedTo": "Kimetolewa kwa",
+    "statement": "Mwenye cheti hiki amekamilisha kila somo na kila zoezi la mwisho wa moduli katika {course} kwenye Datarango.",
+    "issuer": "Datarango",
+    "issuerRole": "Jukwaa lililotoa cheti",
+    "issued": "Kimetolewa {date}",
+    "id": "Nambari {serial}",
+    "qr": "Msimbo wa QR: skani ili kuthibitisha cheti hiki"
   },
   "floatingLoader": {
     "title": "{files, plural, one {Inapakia faili #} other {Inapakia faili #}}",
@@ -4750,19 +5262,6 @@
       "discardBody": "Mabadiliko yako ambayo hayajahifadhiwa kwenye moduli hii yanapotea.",
       "holdToDiscard": "Shikilia ili kutupa"
     },
-    "status": {
-      "draft": "Rasimu",
-      "review": "Inakaguliwa",
-      "published": "Imechapishwa",
-      "archived": "Imehifadhiwa kumbukumbu"
-    },
-    "questionKinds": {
-      "mcq": "Chaguo moja",
-      "multiSelect": "Chaguo nyingi",
-      "shortAnswer": "Jibu fupi",
-      "codeSnippet": "Kipande cha msimbo",
-      "notebook": "Zoezi la notebook"
-    },
     "builder": {
       "steps": {
         "overview": "Muhtasari",
@@ -4869,6 +5368,12 @@
         "holdToWithdraw": "Shikilia ili kuondoa"
       }
     },
+    "status": {
+      "draft": "Rasimu",
+      "review": "Inakaguliwa",
+      "published": "Imechapishwa",
+      "archived": "Imehifadhiwa kumbukumbu"
+    },
     "question": {
       "type": "Aina",
       "points": "Pointi",
@@ -4922,6 +5427,13 @@
         "deleteTitle": "Futa swali la {number}?",
         "deleteBody": "Swali na majibu yake sahihi yanaondolewa kwenye jaribio."
       }
+    },
+    "questionKinds": {
+      "mcq": "Chaguo moja",
+      "multiSelect": "Chaguo nyingi",
+      "shortAnswer": "Jibu fupi",
+      "codeSnippet": "Kipande cha msimbo",
+      "notebook": "Zoezi la notebook"
     },
     "quiz": {
       "title": "Jaribio",
@@ -5628,8 +6140,5 @@
   "accessibility": {
     "title": "Taarifa ya Ufikivu",
     "description": "Jinsi tunavyofanya Datarango itumike na kila mtu, mapungufu yanayojulikana, na jinsi ya kuripoti tatizo."
-  },
-  "checkout": {
-    "consent": "Kwa kulipa, unakubali <terms>Masharti ya Matumizi</terms> na <refunds>Sera ya Kurejesha Pesa</refunds>, na unaomba ufikiaji mara moja."
   }
 }
