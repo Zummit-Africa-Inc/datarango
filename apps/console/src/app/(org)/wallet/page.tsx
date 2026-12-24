@@ -15,6 +15,7 @@ import {
   Statistics,
   WalletStatement,
   createColumns,
+  useAppOrigin,
   useFormatMoney,
   type Column,
 } from "@datarango/ui";
@@ -50,6 +51,7 @@ export default function OrgWalletPage() {
   const { data: purchaseData } = useOrgTokenPurchases(canView);
   const { data: packs, isLoading: packsLoading } = useTokenPacks();
   const buy = useBuyOrgTokens();
+  const webUrl = useAppOrigin("web");
 
   if (!canView) {
     return (
@@ -78,7 +80,7 @@ export default function OrgWalletPage() {
         ...(canBuy
           ? [
               <BuyTokensDialog
-                legalBaseUrl={process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:4000"}
+                legalBaseUrl={webUrl}
                 key="buy"
                 packs={packs?.packs ?? []}
                 isLoading={packsLoading}

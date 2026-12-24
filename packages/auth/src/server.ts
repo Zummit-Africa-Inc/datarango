@@ -28,7 +28,12 @@ export interface AuthHandlerConfig {
    */
   tokenIssuer?: string;
   clientId: string;
-  /** This app's public origin — used for the redirect URI and returnTo resolution. */
+  /**
+   * This app's public origin where it has one fixed address. A request that
+   * arrives on another host (the same build served from a hosted domain, a
+   * preview, a custom domain) is answered on that host instead: see
+   * `requestOrigin`.
+   */
   appUrl: string;
   /** OAuth scopes (default: "openid profile email offline_access"). */
   scope?: string;
@@ -51,6 +56,54 @@ interface RouteContext {
 }
 
 type Handler = (request: NextRequest, context: RouteContext) => Promise<NextResponse>;
+
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "0.0.0.0"]);
+
+const first = (value: string | null) => value?.split(",")[0]?.trim() || null;
+
+/**
+ * The origin the browser used to reach this app, for the redirect URI and the
+ * redirects after sign-in.
+ *
+ * `appUrl` alone is wrong whenever one build is served from more than one
+ * address: with it left at the `localhost` default, signing in on a hosted app
+ * sent the browser back to `http://localhost:400x/api/auth/callback`. So the
+ * host comes from the request (`X-Forwarded-Host` behind a proxy, else
+ * `Host`), and `appUrl` is used only when the request is for that same host or
+ * names none.
+ *
+ * Taking the host from the request is safe here because nothing is trusted on
+ * its strength: accounts redirects only to a redirect URI registered for the
+ * client, so an invented host fails at /connect/authorize, and the cookies set
+ * on the way are scoped to the host the browser really is on.
+ */
+export const requestOrigin = (
+  headers: Pick<Headers, "get">,
+  appUrl: string,
+  fallbackProtocol = "http:",
+): string => {
+  const configured = appUrl.replace(/\/+$/, "");
+  const host = first(headers.get("x-forwarded-host")) ?? first(headers.get("host"));
+  if (!host || !/^[a-z0-9.\-[\]:]+$/i.test(host)) return configured;
+
+  try {
+    if (new URL(configured).host.toLowerCase() === host.toLowerCase()) return configured;
+  } catch {
+    // An unusable appUrl: go by the request.
+  }
+
+  const hostname = host.replace(/:\d+$/, "").toLowerCase();
+  const forwarded = first(headers.get("x-forwarded-proto"));
+  const protocol =
+    forwarded === "https" || forwarded === "http"
+      ? forwarded
+      : LOCAL_HOSTS.has(hostname)
+        ? "http"
+        : fallbackProtocol === "http:" && !host.includes(":")
+          ? "https"
+          : fallbackProtocol.replace(/:$/, "");
+  return `${protocol}://${host.toLowerCase()}`;
+};
 
 /**
  * BFF route-handler factory (FRONTEND-HANDOFF §2): authorization code + PKCE
@@ -76,17 +129,26 @@ export const createAuthHandlers = ({
 }: AuthHandlerConfig): { GET: Handler; POST: Handler } => {
   const names = authCookieNames(clientId);
   const marker = sessionCookie ?? names.session;
-  const redirectUri = `${appUrl}/api/auth/callback`;
-  const secure = appUrl.startsWith("https");
-  const base = { httpOnly: true, secure, sameSite: "lax" as const };
-  const flowCookie = { ...base, path: "/api/auth", maxAge: 600 };
-  const refreshCookie = { ...base, path: "/api/auth", maxAge: refreshMaxAge };
-  const markerCookie = {
-    ...base,
-    path: "/",
-    maxAge: refreshMaxAge,
-    ...(cookieDomain ? { domain: cookieDomain } : {}),
+
+  // Everything that depends on where the app is being served from, worked out
+  // per request: the same build answers on localhost and on hosted domains.
+  const siteOf = (request: NextRequest) => {
+    const origin = requestOrigin(request.headers, appUrl, request.nextUrl.protocol);
+    const base = { httpOnly: true, secure: origin.startsWith("https"), sameSite: "lax" as const };
+    return {
+      origin,
+      redirectUri: `${origin}/api/auth/callback`,
+      flowCookie: { ...base, path: "/api/auth", maxAge: 600 },
+      refreshCookie: { ...base, path: "/api/auth", maxAge: refreshMaxAge },
+      markerCookie: {
+        ...base,
+        path: "/",
+        maxAge: refreshMaxAge,
+        ...(cookieDomain ? { domain: cookieDomain } : {}),
+      },
+    };
   };
+  type Site = ReturnType<typeof siteOf>;
 
   // Server-to-server, so `tokenIssuer`. Every other use of the issuer below
   // builds a URL the browser follows, and those stay on the public origin.
@@ -100,14 +162,15 @@ export const createAuthHandlers = ({
     return (await res.json()) as TokenResponse;
   };
 
-  const clearSession = (response: NextResponse): NextResponse => {
-    response.cookies.set(names.refresh, "", { ...refreshCookie, maxAge: 0 });
-    response.cookies.set(marker, "", { ...markerCookie, maxAge: 0 });
+  const clearSession = (response: NextResponse, site: Site): NextResponse => {
+    response.cookies.set(names.refresh, "", { ...site.refreshCookie, maxAge: 0 });
+    response.cookies.set(marker, "", { ...site.markerCookie, maxAge: 0 });
     return response;
   };
 
   const signin = async (request: NextRequest): Promise<NextResponse> => {
     const returnTo = request.nextUrl.searchParams.get("returnTo") ?? "/";
+    const { redirectUri, flowCookie } = siteOf(request);
     const { verifier, challenge } = await createPkcePair();
     const state = randomState();
 
@@ -132,8 +195,12 @@ export const createAuthHandlers = ({
     const verifier = request.cookies.get(names.pkce)?.value;
     const stored = request.cookies.get(names.state)?.value;
 
+    // The same origin /signin sent as the redirect URI: the browser came back
+    // to it, and the token exchange has to repeat it exactly.
+    const { origin, redirectUri, flowCookie, refreshCookie, markerCookie } = siteOf(request);
+
     const fail = (reason: string) =>
-      NextResponse.redirect(new URL(`/signin?error=${reason}`, appUrl));
+      NextResponse.redirect(new URL(`/signin?error=${reason}`, origin));
 
     if (!code || !state || !verifier || !stored) return fail("missing_flow_state");
 
@@ -160,7 +227,7 @@ export const createAuthHandlers = ({
       candidate.startsWith("/") && !candidate.startsWith("//") && !candidate.startsWith("/\\")
         ? candidate
         : "/";
-    const response = NextResponse.redirect(new URL(returnTo, appUrl));
+    const response = NextResponse.redirect(new URL(returnTo, origin));
     response.cookies.set(names.refresh, tokens.refresh_token, refreshCookie);
     response.cookies.set(marker, "1", markerCookie);
     response.cookies.set(names.pkce, "", { ...flowCookie, maxAge: 0 });
@@ -169,12 +236,16 @@ export const createAuthHandlers = ({
   };
 
   const refresh = async (request: NextRequest): Promise<NextResponse> => {
+    const site = siteOf(request);
+    const { refreshCookie, markerCookie } = site;
     const token = request.cookies.get(names.refresh)?.value;
-    if (!token) return clearSession(NextResponse.json({ error: "no_session" }, { status: 401 }));
+    if (!token) {
+      return clearSession(NextResponse.json({ error: "no_session" }, { status: 401 }), site);
+    }
 
     const tokens = await exchangeToken({ grant_type: "refresh_token", refresh_token: token });
     if (!tokens) {
-      return clearSession(NextResponse.json({ error: "refresh_failed" }, { status: 401 }));
+      return clearSession(NextResponse.json({ error: "refresh_failed" }, { status: 401 }), site);
     }
 
     const response = NextResponse.json({
@@ -187,8 +258,10 @@ export const createAuthHandlers = ({
     return response;
   };
 
-  const signout = async (): Promise<NextResponse> => {
-    const response = clearSession(NextResponse.json({ ok: true }));
+  const signout = async (request: NextRequest): Promise<NextResponse> => {
+    const site = siteOf(request);
+    const { refreshCookie, markerCookie } = site;
+    const response = clearSession(NextResponse.json({ ok: true }), site);
     // The shared names from before cookies were split per app.
     for (const legacy of LEGACY_AUTH_COOKIES) {
       const scope = legacy === "dr_session" ? markerCookie : refreshCookie;
@@ -207,7 +280,7 @@ export const createAuthHandlers = ({
       case "POST refresh":
         return refresh(request);
       case "POST signout":
-        return signout();
+        return signout(request);
       default:
         return NextResponse.json({ error: "not_found" }, { status: 404 });
     }
