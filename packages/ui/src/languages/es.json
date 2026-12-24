@@ -291,7 +291,9 @@
       "missing_flow_state": "Ese inicio de sesión ha caducado. Vuelve a iniciar sesión.",
       "invalid_flow_state": "Ese inicio de sesión ha caducado. Vuelve a iniciar sesión.",
       "state_mismatch": "No pudimos verificar ese inicio de sesión. Vuelve a iniciar sesión.",
-      "token_exchange_failed": "No pudimos terminar de iniciar tu sesión. Inténtalo de nuevo."
+      "token_exchange_failed": "No pudimos terminar de iniciar tu sesión. Inténtalo de nuevo.",
+
+      "external_email_unverified": "El correo electrónico de esa cuenta no está verificado con el proveedor. Verifícalo allí o inicia sesión de otra forma."
     },
     "continueWith": "Continuar con {provider}"
   },

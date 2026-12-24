@@ -291,7 +291,9 @@
       "missing_flow_state": "Muda wa kuingia huko umekwisha. Tafadhali ingia tena.",
       "invalid_flow_state": "Muda wa kuingia huko umekwisha. Tafadhali ingia tena.",
       "state_mismatch": "Hatukuweza kuthibitisha kuingia huko. Tafadhali ingia tena.",
-      "token_exchange_failed": "Hatukuweza kukamilisha kukuingiza. Tafadhali jaribu tena."
+      "token_exchange_failed": "Hatukuweza kukamilisha kukuingiza. Tafadhali jaribu tena.",
+
+      "external_email_unverified": "Anwani ya barua pepe ya akaunti hiyo haijathibitishwa kwa mtoa huduma. Ithibitishe huko, au ingia kwa njia nyingine."
     },
     "continueWith": "Endelea na {provider}"
   },

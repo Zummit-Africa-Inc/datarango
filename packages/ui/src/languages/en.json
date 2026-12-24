@@ -291,7 +291,9 @@
       "missing_flow_state": "That sign-in expired. Please sign in again.",
       "invalid_flow_state": "That sign-in expired. Please sign in again.",
       "state_mismatch": "We couldn't verify that sign-in. Please sign in again.",
-      "token_exchange_failed": "We couldn't finish signing you in. Please try again."
+      "token_exchange_failed": "We couldn't finish signing you in. Please try again.",
+
+      "external_email_unverified": "That account's email address hasn't been verified with the provider. Verify it there, or sign in another way."
     },
     "continueWith": "Continue with {provider}"
   },
