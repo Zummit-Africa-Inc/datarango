@@ -101,7 +101,7 @@ const AuthAside = ({ content }: { content: AuthAsideContent }) => {
       {content.photo ? (
         <img
           alt={content.photo.alt}
-          className="relative m-10 mb-0 aspect-[4/3] w-[calc(100%-5rem)] rounded-xl object-cover"
+          className="relative m-10 mb-0 aspect-4/3 w-[calc(100%-5rem)] rounded-xl object-cover"
           src={content.photo.src}
         />
       ) : (
