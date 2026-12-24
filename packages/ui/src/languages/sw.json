@@ -6152,5 +6152,10 @@
       "retry": "Jaribu tena"
     },
     "home": "Rudi mwanzo"
+  },
+  "admin": {
+    "priceOverride": {
+      "reasonMin": "Angalau herufi {min}."
+    }
   }
 }

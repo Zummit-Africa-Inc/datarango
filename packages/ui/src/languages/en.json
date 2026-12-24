@@ -6152,5 +6152,10 @@
       "retry": "Try again"
     },
     "home": "Back to home"
+  },
+  "admin": {
+    "priceOverride": {
+      "reasonMin": "At least {min} characters."
+    }
   }
 }

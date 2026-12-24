@@ -6152,5 +6152,10 @@
       "retry": "Réessayer"
     },
     "home": "Retour à l'accueil"
+  },
+  "admin": {
+    "priceOverride": {
+      "reasonMin": "Au moins {min} caractères."
+    }
   }
 }
