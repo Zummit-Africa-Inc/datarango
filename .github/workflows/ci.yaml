@@ -40,6 +40,12 @@ jobs:
       - name: Typecheck
         run: pnpm -r typecheck
 
+      # Unit tests (vitest), in every package that has a `test` script. They
+      # existed for months without CI running them, and the language-file
+      # parity test spent that time red.
+      - name: Test
+        run: pnpm test
+
       # Build catches what the other three cannot: a route that fails to
       # prerender, a server component importing something client-only, a bad
       # import path that tsc resolves and the bundler does not.
