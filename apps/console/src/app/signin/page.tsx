@@ -4,10 +4,9 @@ import { Suspense } from "react";
 
 import { useTranslations } from "next-intl";
 
-import { AuthSplitLayout, Loader, SignInForm } from "@datarango/ui";
+import { AuthSplitLayout, Loader, SignInForm, useAppOrigin } from "@datarango/ui";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
-const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:4000";
 
 /**
  * Organization sign-in. Asks for the work email first, so people whose
@@ -19,6 +18,8 @@ const EMAIL_EXAMPLE = "you@company.com";
 
 const Page = () => {
   const t = useTranslations("console.signin");
+  // Sign-up and password reset live on web: the web app on this deployment.
+  const WEB_URL = useAppOrigin("web");
   return (
     <AuthSplitLayout
       audience="org"

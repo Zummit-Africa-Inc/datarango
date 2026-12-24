@@ -12,11 +12,11 @@ import {
   Loader,
   type AcceptedInvite,
   type InvitePreview,
+  useAppOrigin,
 } from "@datarango/ui";
 
 const auth = createAuthClient();
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
-const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:4000";
 
 /**
  * Accepting an invitation to a staff role (manager, instructor, admin or a
@@ -25,6 +25,7 @@ const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:4000";
  */
 export default function ConsoleInvitePage() {
   const t = useTranslations("console.signin");
+  const WEB_URL = useAppOrigin("web");
   return (
     <AuthSplitLayout
       audience="org"
@@ -48,6 +49,7 @@ const Invite = () => {
   const params = useSearchParams();
   const status = useAuthStatus();
   const user = useUser();
+  const WEB_URL = useAppOrigin("web");
 
   const preview = useApi.query<InvitePreview>(
     ["invite-preview", token, user?.id ?? "guest"],

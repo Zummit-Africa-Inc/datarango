@@ -3,7 +3,14 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { Coins, Trophy } from "lucide-react";
 
-import { BuyTokensDialog, PageLayout, Skeleton, Statistics, WalletStatement } from "@datarango/ui";
+import {
+  BuyTokensDialog,
+  PageLayout,
+  Skeleton,
+  Statistics,
+  WalletStatement,
+  useAppOrigin,
+} from "@datarango/ui";
 
 import {
   useBuyTokens,
@@ -21,6 +28,7 @@ export default function StudioWalletPage() {
   const { data, isLoading } = useWalletStatement();
   const { data: packs, isLoading: packsLoading } = useTokenPacks();
   const buy = useBuyTokens();
+  const webUrl = useAppOrigin("web");
   const entries = data?.entries ?? [];
   const held = entries.filter((e) => e.kind === "prizeHold").reduce((s, e) => s - e.amount, 0);
   const returned = entries
@@ -33,7 +41,7 @@ export default function StudioWalletPage() {
       subtitle={t("subtitle")}
       actions={[
         <BuyTokensDialog
-          legalBaseUrl={process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:4000"}
+          legalBaseUrl={webUrl}
           key="buy"
           packs={packs?.packs ?? []}
           isLoading={packsLoading}
