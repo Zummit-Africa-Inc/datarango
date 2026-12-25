@@ -167,7 +167,7 @@ export interface PurchaseResult {
   /**
    * Set when the buyer pays on the provider's page (Paystack for NGN). Send
    * them there; nothing is charged or granted until they come back to
-   * `/dashboard/checkout/paystack` or Paystack's webhook lands.
+   * `/checkout/paystack` or Paystack's webhook lands.
    */
   checkoutUrl?: string | null;
 }
