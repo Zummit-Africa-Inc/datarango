@@ -4341,7 +4341,9 @@
         "unpaid": "{count, plural, one {# unbezahlte Rechnung} other {# unbezahlte Rechnungen}}",
         "ends": "Endet am {date}",
         "renews": "Verlängert sich am {date}",
-        "startsWhenPaid": "Plätze starten, sobald die erste Rechnung bezahlt ist"
+        "startsWhenPaid": "Plätze starten, sobald die erste Rechnung bezahlt ist",
+        "customPricing": "Individueller Preis",
+        "customUntil": "Vereinbart bis {date}"
       },
       "planDetails": {
         "title": "Aktueller Tarif",
@@ -4349,7 +4351,8 @@
         "price": "Preis",
         "period": "Aktueller Zeitraum",
         "billed": "Abgerechnet",
-        "interval": "{interval, select, yearly {Jährlich} other {Monatlich}}"
+        "interval": "{interval, select, yearly {Jährlich} other {Monatlich}}",
+        "custom": "Individueller Preis, vereinbart bis {date}"
       },
       "banner": {
         "cancelled": "Gekündigt – aktiv bis {date}",
@@ -4390,7 +4393,14 @@
         "needs": "Zum Ändern von Plätzen wird <code></code> benötigt.",
         "queued": "Vorgemerkt: Reduzierung auf <strong>{count, number}</strong> Plätze am {date} – {amount} bei Verlängerung.",
         "afterFirstPayment": "Du kannst die Plätze ändern, sobald die erste Rechnung bezahlt ist.",
-        "salesNote": "Dein Tarif deckt so viele Plätze nicht ab. <link>Sprich mit dem Vertrieb</link> über einen größeren."
+        "salesNote": "Dein Tarif deckt so viele Plätze nicht ab. <link>Sprich mit dem Vertrieb</link> über einen größeren.",
+        "range": "Dieser Tarif umfasst {min, number} bis {max, number} Plätze.",
+        "atLeast": "Dieser Tarif braucht mindestens {min, number} Plätze.",
+        "atLimit": "Du hast alle {max, number} Plätze, die dieser Tarif erlaubt. <link>Sprich mit dem Vertrieb</link> über einen größeren.",
+        "aboveMaximum": "Dieser Tarif endet bei {max, number} Plätzen. <link>Sprich mit dem Vertrieb</link> über einen größeren.",
+        "preview": "{count, plural, one {# Platz} other {# Plätze}} jetzt hinzuzufügen erhöht deine nächste Rechnung um <strong>{amount}</strong>: In diesem Zeitraum verbleiben {remaining, number} von {total, number} Tagen.",
+        "previewNoCharge": "{count, plural, one {# Platz} other {# Plätze}} jetzt hinzuzufügen erhöht deine nächste Rechnung für diesen Zeitraum nicht.",
+        "previewLoading": "Betrag wird berechnet…"
       },
       "invoices": {
         "none": "Noch keine Rechnungen",

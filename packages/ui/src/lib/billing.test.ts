@@ -4,6 +4,7 @@ import {
   SUBSCRIPTION_STATUSES,
   billingErrorKey,
   isSelfServePlan,
+  seatRangeProblem,
   subscriptionStatusTone,
 } from "./billing";
 import en from "../languages/en.json";
@@ -77,5 +78,23 @@ describe("billingErrorKey", () => {
     ]) {
       expect(messages[billingErrorKey(code)!]).toBeTruthy();
     }
+  });
+});
+
+describe("seat range", () => {
+  it("accepts every count a Teams plan can hold", () => {
+    for (const seats of [2, 3, 24, 25]) expect(seatRangeProblem(seats, 2, 25)).toBeNull();
+  });
+
+  it("names the side a count falls outside on", () => {
+    expect(seatRangeProblem(1, 2, 25)).toBe("belowMinimum");
+    expect(seatRangeProblem(0, 2, 25)).toBe("belowMinimum");
+    expect(seatRangeProblem(26, 2, 25)).toBe("aboveMaximum");
+  });
+
+  it("has no ceiling when the plan sends none", () => {
+    expect(seatRangeProblem(5000, 26, null)).toBeNull();
+    expect(seatRangeProblem(5000, 1, undefined)).toBeNull();
+    expect(seatRangeProblem(25, 26, null)).toBe("belowMinimum");
   });
 });

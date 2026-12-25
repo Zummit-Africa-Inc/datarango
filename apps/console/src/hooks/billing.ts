@@ -33,6 +33,20 @@ export interface Plan {
   interval: BillingInterval;
   /** Enterprise is sold by sales, never from the plan picker. */
   tier: PlanTier;
+  /** Per-seat plans: the seat counts the plan can hold (Teams: 2 to 25). */
+  minSeats?: number | null;
+  /** `null` for no ceiling. */
+  maxSeats?: number | null;
+}
+
+/**
+ * A price sales negotiated for this org. The console shows the rate and when
+ * it ends; the reason and the standard price are never sent.
+ */
+export interface CustomPricing {
+  unitAmountMinor: number;
+  currency: string;
+  endsAt: string;
 }
 
 export interface Subscription {
@@ -71,10 +85,26 @@ export interface SeatLedger {
   /** Bought and not in use — what a joiner can take at no extra cost. */
   available: number;
   pendingLicensed: number | null;
+  /** The plan's seat range. Absent from a service that predates it. */
+  minSeats?: number;
+  /** `null` for no ceiling. */
+  maxSeats?: number | null;
   renewsOn: string;
   renewalAmountMinor: number;
   currency: string;
   holdings: SeatHolding[];
+}
+
+/** What changing to `seats` would do, from the service, before it is done. */
+export interface SeatChangePreview {
+  seats: number;
+  licensed: number;
+  /** What the change adds to the next invoice. Zero for a reduction. */
+  prorationMinor: number;
+  currency: string;
+  daysRemaining: number;
+  daysInPeriod: number;
+  effectiveOn: string;
 }
 
 export interface Invoice {
@@ -109,7 +139,7 @@ export const usePlans = (audience: PlanAudience = "business") =>
   });
 
 export const useSubscription = (orgId: string | null) =>
-  useApi.query<{ subscription: Subscription | null }>(
+  useApi.query<{ subscription: Subscription | null; customPricing?: CustomPricing | null }>(
     [...BILLING, "subscription"],
     "/economy/billing",
     { enabled: !!orgId },
@@ -119,6 +149,17 @@ export const useSeatLedger = (orgId: string | null, enabled = true) =>
   useApi.query<{ seats: SeatLedger | null }>([...BILLING, "seats"], "/economy/billing/seats", {
     enabled: !!orgId && enabled,
   });
+
+/**
+ * The charge for changing to `seats`, asked of the service so the page never
+ * redoes proration arithmetic. `null` asks nothing.
+ */
+export const useSeatPreview = (seats: number | null) =>
+  useApi.query<{ preview: SeatChangePreview }>(
+    [...BILLING, "seats", "preview", seats ?? 0],
+    "/economy/billing/seats/preview",
+    { enabled: seats != null, params: { seats: seats ?? 0 } },
+  );
 
 export const useInvoices = (orgId: string | null, enabled = true) =>
   useApi.query<{ invoices: Invoice[] }>([...BILLING, "invoices"], "/economy/billing/invoices", {

@@ -4341,7 +4341,9 @@
         "unpaid": "{count, plural, one {# unpaid invoice} other {# unpaid invoices}}",
         "ends": "Ends {date}",
         "renews": "Renews {date}",
-        "startsWhenPaid": "Seats start once the first invoice is paid"
+        "startsWhenPaid": "Seats start once the first invoice is paid",
+        "customPricing": "Custom pricing",
+        "customUntil": "Agreed until {date}"
       },
       "planDetails": {
         "title": "Current plan",
@@ -4349,7 +4351,8 @@
         "price": "Price",
         "period": "This period",
         "billed": "Billed",
-        "interval": "{interval, select, yearly {Yearly} other {Monthly}}"
+        "interval": "{interval, select, yearly {Yearly} other {Monthly}}",
+        "custom": "Custom pricing, agreed until {date}"
       },
       "banner": {
         "cancelled": "Canceled — active until {date}",
@@ -4390,7 +4393,14 @@
         "needs": "Changing seats needs <code></code>.",
         "queued": "Queued: dropping to <strong>{count, number}</strong> seats on {date} — {amount} at renewal.",
         "afterFirstPayment": "You can change seats once the first invoice is paid.",
-        "salesNote": "Your plan doesn't cover that many seats. <link>Talk to sales</link> about a larger one."
+        "salesNote": "Your plan doesn't cover that many seats. <link>Talk to sales</link> about a larger one.",
+        "range": "This plan covers {min, number} to {max, number} seats.",
+        "atLeast": "This plan needs at least {min, number} seats.",
+        "atLimit": "You have all {max, number} seats this plan allows. <link>Talk to sales</link> about a larger one.",
+        "aboveMaximum": "This plan stops at {max, number} seats. <link>Talk to sales</link> about a larger one.",
+        "preview": "Adding {count, plural, one {# seat} other {# seats}} now adds <strong>{amount}</strong> to your next invoice: {remaining, number} of {total, number} days are left in this period.",
+        "previewNoCharge": "Adding {count, plural, one {# seat} other {# seats}} now adds nothing to your next invoice for this period.",
+        "previewLoading": "Working out the charge…"
       },
       "invoices": {
         "none": "No invoices yet",

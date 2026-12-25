@@ -4341,7 +4341,9 @@
         "unpaid": "{count, plural, one {# facture impayée} other {# factures impayées}}",
         "ends": "Prend fin le {date}",
         "renews": "Renouvellement le {date}",
-        "startsWhenPaid": "Les places sont activées dès que la première facture est payée"
+        "startsWhenPaid": "Les places sont activées dès que la première facture est payée",
+        "customPricing": "Tarif personnalisé",
+        "customUntil": "Convenu jusqu'au {date}"
       },
       "planDetails": {
         "title": "Formule actuelle",
@@ -4349,7 +4351,8 @@
         "price": "Prix",
         "period": "Période en cours",
         "billed": "Facturation",
-        "interval": "{interval, select, yearly {Annuelle} other {Mensuelle}}"
+        "interval": "{interval, select, yearly {Annuelle} other {Mensuelle}}",
+        "custom": "Tarif personnalisé, convenu jusqu'au {date}"
       },
       "banner": {
         "cancelled": "Annulé — actif jusqu'au {date}",
@@ -4390,7 +4393,14 @@
         "needs": "Modifier les places nécessite <code></code>.",
         "queued": "Prévu : passage à <strong>{count, number}</strong> places le {date} — {amount} au renouvellement.",
         "afterFirstPayment": "Vous pourrez modifier les places une fois la première facture payée.",
-        "salesNote": "Votre formule ne couvre pas autant de places. <link>Contactez l'équipe commerciale</link> pour une formule plus grande."
+        "salesNote": "Votre formule ne couvre pas autant de places. <link>Contactez l'équipe commerciale</link> pour une formule plus grande.",
+        "range": "Cette formule couvre de {min, number} à {max, number} places.",
+        "atLeast": "Cette formule exige au moins {min, number} places.",
+        "atLimit": "Vous avez les {max, number} places que cette formule autorise. <link>Contactez l'équipe commerciale</link> pour une formule plus grande.",
+        "aboveMaximum": "Cette formule s'arrête à {max, number} places. <link>Contactez l'équipe commerciale</link> pour une formule plus grande.",
+        "preview": "Ajouter {count, plural, one {# place} other {# places}} maintenant ajoute <strong>{amount}</strong> à votre prochaine facture : il reste {remaining, number} jours sur {total, number} dans cette période.",
+        "previewNoCharge": "Ajouter {count, plural, one {# place} other {# places}} maintenant n'ajoute rien à votre prochaine facture pour cette période.",
+        "previewLoading": "Calcul du montant…"
       },
       "invoices": {
         "none": "Aucune facture pour l'instant",
