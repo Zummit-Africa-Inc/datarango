@@ -6181,7 +6181,16 @@
   },
   "admin": {
     "priceOverride": {
-      "reasonMin": "Au moins {min} caractères."
+      "reasonMin": "Au moins {min} caractères.",
+      "compareTitle": "Standard et négocié, côte à côte",
+      "perSeat": "Par place",
+      "periodTotal": "{seats, number} places, {interval, select, yearly {par an} other {par mois}}",
+      "standard": "Standard",
+      "negotiated": "Négocié",
+      "difference": "Différence",
+      "warnHalfOff": "Ce prix est inférieur de plus de 50 % au prix standard.",
+      "warnFloor": "Ce prix est inférieur au prix plancher entreprise.",
+      "savedWithWarnings": "Enregistré. Vérifiez que c'est bien ce qui a été convenu :"
     }
   }
 }

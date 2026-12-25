@@ -76,3 +76,38 @@ const ERROR_KEYS: Record<string, BillingErrorKey> = {
  */
 export const billingErrorKey = (code: string | null | undefined): BillingErrorKey | null =>
   (code && Object.hasOwn(ERROR_KEYS, code) ? ERROR_KEYS[code] : null) ?? null;
+
+/** A negotiated per-seat price set against the standard one, in minor units. */
+export interface PriceComparison {
+  standardTotalMinor: number;
+  negotiatedTotalMinor: number;
+  /** Negotiated minus standard, per seat. Negative when the negotiated price is lower. */
+  differencePerSeatMinor: number;
+  differenceTotalMinor: number;
+  /** The difference as a whole percentage of the standard price; `null` when there is no standard price. */
+  percent: number | null;
+  /** The economy service's own rule for its "more than half off" warning. */
+  moreThanHalfOff: boolean;
+}
+
+/**
+ * What a negotiated price changes, for the staff override form. Totals are
+ * seats × the per-seat price for one billing period: a negotiated price is not
+ * subject to a seat band or its minimum.
+ */
+export const comparePrices = (
+  standardUnitMinor: number,
+  negotiatedUnitMinor: number,
+  seats: number,
+): PriceComparison => {
+  const differencePerSeatMinor = negotiatedUnitMinor - standardUnitMinor;
+  return {
+    standardTotalMinor: standardUnitMinor * seats,
+    negotiatedTotalMinor: negotiatedUnitMinor * seats,
+    differencePerSeatMinor,
+    differenceTotalMinor: differencePerSeatMinor * seats,
+    percent:
+      standardUnitMinor > 0 ? Math.round((differencePerSeatMinor / standardUnitMinor) * 100) : null,
+    moreThanHalfOff: standardUnitMinor > 0 && negotiatedUnitMinor * 2 < standardUnitMinor,
+  };
+};

@@ -6181,7 +6181,16 @@
   },
   "admin": {
     "priceOverride": {
-      "reasonMin": "{min} أحرف على الأقل."
+      "reasonMin": "{min} أحرف على الأقل.",
+      "compareTitle": "السعر القياسي والمتفق عليه جنبًا إلى جنب",
+      "perSeat": "لكل مقعد",
+      "periodTotal": "{seats, number} مقعد، {interval, select, yearly {سنويًا} other {شهريًا}}",
+      "standard": "القياسي",
+      "negotiated": "المتفق عليه",
+      "difference": "الفرق",
+      "warnHalfOff": "هذا السعر أقل من السعر القياسي بأكثر من 50%.",
+      "warnFloor": "هذا السعر أقل من الحد الأدنى لسعر المؤسسات.",
+      "savedWithWarnings": "تم الحفظ. تأكد من أنه ما تم الاتفاق عليه:"
     }
   }
 }

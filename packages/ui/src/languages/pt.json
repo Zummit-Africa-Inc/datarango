@@ -6181,7 +6181,16 @@
   },
   "admin": {
     "priceOverride": {
-      "reasonMin": "Pelo menos {min} caracteres."
+      "reasonMin": "Pelo menos {min} caracteres.",
+      "compareTitle": "Padrão e negociado, lado a lado",
+      "perSeat": "Por lugar",
+      "periodTotal": "{seats, number} lugares, {interval, select, yearly {por ano} other {por mês}}",
+      "standard": "Padrão",
+      "negotiated": "Negociado",
+      "difference": "Diferença",
+      "warnHalfOff": "Este preço está mais de 50% abaixo do preço padrão.",
+      "warnFloor": "Este preço está abaixo do preço mínimo empresarial.",
+      "savedWithWarnings": "Guardado. Confirme que é o que foi acordado:"
     }
   }
 }
