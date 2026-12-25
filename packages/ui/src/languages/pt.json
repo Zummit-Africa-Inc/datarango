@@ -292,7 +292,6 @@
       "invalid_flow_state": "Esse início de sessão expirou. Inicie sessão novamente.",
       "state_mismatch": "Não foi possível verificar esse início de sessão. Inicie sessão novamente.",
       "token_exchange_failed": "Não foi possível concluir o seu início de sessão. Tente novamente.",
-
       "external_email_unverified": "O endereço de e-mail dessa conta não foi verificado junto do fornecedor. Verifique-o lá ou inicie sessão de outra forma."
     },
     "continueWith": "Continuar com {provider}"
@@ -5058,13 +5057,13 @@
       "notes": {
         "instructions": "Instruções",
         "title": "Notas para os alunos",
-        "hint": "Opcional. Exibido com o item.",
+        "hint": "Opcional. Exibido com a aula.",
         "placeholder": "Adicionar notas…",
         "aria": "Notas"
       },
       "attachments": {
         "title": "Anexos",
-        "hint": "Materiais, conjuntos de dados ou links que acompanham este item."
+        "hint": "Materiais, conjuntos de dados ou links que acompanham esta aula."
       },
       "required": {
         "label": "Obrigatório",
@@ -5078,9 +5077,9 @@
       "durationHint": "(calculado ao salvar)",
       "discard": "Descartar",
       "saving": "Salvando…",
-      "save": "Salvar item",
+      "save": "Salvar aula",
       "problems": {
-        "title": "Dê um título ao item.",
+        "title": "Dê um título à aula.",
         "deckUrl": "O link da apresentação precisa começar com https://",
         "externalUrl": "O link precisa começar com https://",
         "templateId": "Isso não é um ID de modelo.",
@@ -5187,7 +5186,7 @@
         "choose": "Escolher arquivo",
         "audioLimits": "MP3, M4A, AAC ou OGG até 500 MB; WAV até 1 GB.",
         "videoLimits": "MP4, MOV, WebM ou MKV, até {size}.",
-        "saveAfter": "Salve o item depois de escolher para que a duração seja registrada.",
+        "saveAfter": "Salve a aula depois de escolher para que a duração seja registrada.",
         "pickAudio": "Escolher áudio",
         "pickVideo": "Escolher um vídeo"
       },
@@ -5201,7 +5200,7 @@
         "passMark": "Nota de aprovação (%)"
       },
       "discardTitle": "Descartar suas alterações?",
-      "discardBody": "As edições não salvas deste item são perdidas.",
+      "discardBody": "As edições não salvas desta aula são perdidas.",
       "holdToDiscard": "Mantenha pressionado para descartar"
     },
     "module": {
@@ -5213,7 +5212,7 @@
         "reward": "A recompensa vai de 0 a 10.000 tokens."
       },
       "number": "Módulo {number}",
-      "itemCount": "{count, plural, one {# item} other {# itens}}",
+      "itemCount": "{count, plural, one {# aula} other {# aulas}}",
       "requiresCount": "Requer {count}",
       "delete": "Excluir módulo",
       "title": "Título",
@@ -5233,10 +5232,10 @@
       "unlockNow": "Abrir imediatamente",
       "preview": "Prévia gratuita",
       "previewHint": "Qualquer pessoa pode abrir este módulo na página do curso.",
-      "requireAll": "Concluir todos os itens obrigatórios",
+      "requireAll": "Concluir todas as aulas obrigatórias",
       "requireAllHint": "Desligado: passar no exercício basta para concluir o módulo.",
       "exerciseAndReward": "Exercício e recompensa",
-      "exercise": "Exercício de fim de módulo",
+      "exercise": "Exercício de fim de módulo (opcional)",
       "exerciseSet": "Exercício definido",
       "noExercise": "Sem exercício",
       "passMark": "Nota de aprovação (%)",
@@ -5250,32 +5249,32 @@
       "save": "Salvar módulo",
       "items": {
         "untitled": "Sem título",
-        "addedFromLibrary": "{count, plural, one {Item adicionado da sua biblioteca} other {# itens adicionados da sua biblioteca}}",
+        "addedFromLibrary": "{count, plural, one {Aula adicionada da sua biblioteca} other {# aulas adicionadas da sua biblioteca}}",
         "libraryFailed": "Não foi possível adicionar da biblioteca.",
         "addedThenStopped": "{count} adicionado(s), depois parou: {reason}",
-        "title": "Itens",
-        "hint": "Arraste para reordenar. O formulário de cada item muda conforme o tipo.",
-        "empty": "Nenhum item ainda.",
+        "title": "Aulas",
+        "hint": "Arraste para reordenar. O formulário de cada aula muda conforme o tipo.",
+        "empty": "Nenhuma aula ainda.",
         "reorder": "Mover {title}",
         "optional": "opcional",
         "preview": "prévia",
         "delete": "Excluir {title}",
         "collapse": "Recolher",
         "edit": "Editar",
-        "add": "Adicionar um item",
+        "add": "Adicionar uma aula",
         "newTitle": "Título ({kind})",
-        "newTitleAria": "Título do novo item",
-        "addButton": "Adicionar item",
+        "newTitleAria": "Título da nova aula",
+        "addButton": "Adicionar aula",
         "recorded": "Já gravou?",
         "fromLibrary": "Adicione vídeos ou áudio da sua biblioteca",
         "libraryTitle": "Adicionar da sua biblioteca",
         "libraryConfirm": "Adicionar",
         "deleteTitle": "Excluir {title}?",
-        "deleteBody": "O item e o conteúdo dele são removidos para sempre.",
-        "deleteConfirm": "Excluir item"
+        "deleteBody": "A aula e o conteúdo dela são removidos para sempre.",
+        "deleteConfirm": "Excluir aula"
       },
       "deleteTitle": "Excluir {title}?",
-      "deleteBody": "O módulo e todos os itens dele são removidos para sempre.",
+      "deleteBody": "O módulo e todas as aulas dele são removidos para sempre.",
       "discardTitle": "Descartar suas alterações?",
       "discardBody": "As edições não salvas deste módulo são perdidas.",
       "holdToDiscard": "Mantenha pressionado para descartar"
@@ -5295,7 +5294,7 @@
       "back": "Voltar",
       "stepsAria": "Etapas do editor de curso",
       "frozenTitle": "Publicado, então a estrutura está fixa",
-      "frozenBody": "Módulos, itens e o título de um curso publicado não podem mudar. Para mudá-los, remova a publicação primeiro: isso é possível quando ninguém estiver no meio do curso. A descrição e o preço continuam editáveis.",
+      "frozenBody": "Módulos, aulas e o título de um curso publicado não podem mudar. Para mudá-los, remova a publicação primeiro: isso é possível quando ninguém estiver no meio do curso. A descrição e o preço continuam editáveis.",
       "orgDeletedTitle": "Esta organização foi excluída",
       "orgDeletedBody": "Este curso pertencia a uma organização que foi excluída. Ele continua arquivado: não pode ser publicado, enviado para revisão nem tornado público novamente.",
       "overview": {
@@ -5321,12 +5320,11 @@
           "remove": "Remover",
           "pickerDescription": "Os alunos precisam ser aprovados neste quiz, depois de concluir todos os módulos, para concluir o curso e receber o certificado. Somente quizzes publicados podem ser usados."
         },
-        "missingExercise": "Todo módulo precisa de um exercício de fim de módulo antes do envio. Falta em <strong>{modules}</strong>.",
         "empty": "Nenhum módulo ainda",
         "emptyHint": "Adicione seu primeiro módulo à direita para começar a montar o curso.",
         "modules": "Módulos",
         "reorder": "Mover {title}",
-        "itemCount": "{count, plural, one {# item} other {# itens}}",
+        "itemCount": "{count, plural, one {# aula} other {# aulas}}",
         "newModule": "Título do novo módulo",
         "addModule": "Adicionar módulo",
         "reorderHint": "Arraste para reordenar. Um módulo só pode exigir módulos acima dele."
@@ -5624,7 +5622,7 @@
       "title": "Quizzes",
       "subtitle": "Quizzes para a biblioteca de quizzes, para os seus cursos ou para ambos.",
       "empty": "Nenhum quiz ainda",
-      "emptyHint": "Todo módulo precisa de um exercício de fim de módulo antes que o curso possa ser publicado, e esse exercício é um quiz — então este costuma ser o primeiro passo.",
+      "emptyHint": "Um quiz pode ser o exercício de fim de módulo ou o teste de fim de curso. Ambos são opcionais.",
       "deleteDialog": {
         "title": "Excluir {title}?",
         "description": "O quiz e suas perguntas são removidos de vez. Um quiz não pode ser excluído depois que um curso o usa ou que alguém o envia.",
@@ -5643,7 +5641,7 @@
       "delete": {
         "button": "Excluir curso",
         "title": "Excluir {title}?",
-        "description": "O curso, seus módulos e itens são removidos de vez. Ninguém se inscreveu nem o comprou, então nenhum aluno perde nada.",
+        "description": "O curso, seus módulos e aulas são removidos de vez. Ninguém se inscreveu nem o comprou, então nenhum aluno perde nada.",
         "cancel": "Cancelar",
         "deleting": "Excluindo…"
       }

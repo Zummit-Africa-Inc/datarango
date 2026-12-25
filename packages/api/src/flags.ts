@@ -5,10 +5,11 @@ import { useCallback } from "react";
 import { useApi } from "./use-api";
 
 /**
- * The feature flags the apps check, by name. Staff create the flags with these
- * keys in admin → Feature Flags; a key the server doesn't know is simply off.
- * Use these constants rather than string literals so a typo can't silently
- * hide a feature for everyone.
+ * The feature flags the apps check, by name. These are built in: part of the
+ * product and on for everyone by default. The accounts service seeds them and
+ * treats one with no row as on, so only staff turning one off in admin →
+ * Feature Flags hides its feature. Use these constants rather than string
+ * literals so a typo can't silently hide a feature for everyone.
  */
 export const FLAGS = {
   /** The AI helper on the lesson page (learners still opt in to AI themselves). */
@@ -33,6 +34,15 @@ export const FLAGS = {
 
 export type FlagKey = (typeof FLAGS)[keyof typeof FLAGS];
 
+const BUILT_IN: ReadonlySet<string> = new Set(Object.values(FLAGS));
+
+/**
+ * Whether a flag is on given what the server said. Until it has answered (or
+ * if it can't be reached) a built-in flag counts as on and any other as off.
+ */
+const isOn = (flags: string[] | undefined, key: string) =>
+  flags ? flags.includes(key) : BUILT_IN.has(key);
+
 /**
  * Feature flags on for the signed-in person, from `GET /flags`. Staff manage
  * them in the admin app; a flag is on for its targeted organisations and a
@@ -47,13 +57,12 @@ export const useFeatureFlags = (enabled = true) =>
   });
 
 /**
- * Whether one flag is on. False while loading and on error, so a feature
- * behind a flag stays hidden unless the flag says otherwise.
+ * Whether one flag is on. A built-in flag is on while loading and on error,
+ * so its feature shows unless the server says staff turned it off.
  *
  * @example const gpu = useFlag(FLAGS.cashPrizes);
  */
-export const useFlag = (key: FlagKey | (string & {})) =>
-  useFeatureFlags().data?.flags.includes(key) ?? false;
+export const useFlag = (key: FlagKey | (string & {})) => isOn(useFeatureFlags().data?.flags, key);
 
 /**
  * Whether one flag is on, and whether that is known yet. For a whole page
@@ -62,11 +71,11 @@ export const useFlag = (key: FlagKey | (string & {})) =>
  */
 export const useFlagState = (key: FlagKey | (string & {})) => {
   const { data, isLoading } = useFeatureFlags();
-  return { on: data?.flags.includes(key) ?? false, loading: isLoading };
+  return { on: isOn(data?.flags, key), loading: isLoading };
 };
 
 /** A predicate over the flags on for the signed-in person, for filtering lists such as nav. */
 export const useFlagCheck = () => {
   const { data } = useFeatureFlags();
-  return useCallback((key: string) => data?.flags.includes(key) ?? false, [data]);
+  return useCallback((key: string) => isOn(data?.flags, key), [data]);
 };

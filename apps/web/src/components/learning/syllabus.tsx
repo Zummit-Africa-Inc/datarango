@@ -126,52 +126,49 @@ export const Syllabus = ({ courseId, isEnrolled, lessonCount, progress, tree }: 
                       </li>
                     );
                   })}
-                  {/* This row used to be a dead label. The exercise is the only
-                      thing standing between a finished set of lessons and a
-                      completed module, so it needs the same affordance the
-                      lessons have — and it says why when it isn't takeable yet
-                      rather than looking like an oversight. */}
-                  <li
-                    className={cn(
-                      "text-foreground-muted flex items-center gap-3 py-1.5 text-sm",
-                      !module.exerciseId && "opacity-60",
-                    )}
-                  >
-                    {isEnrolled && moduleProgress?.exercisePassed ? (
-                      <CheckCircle2
-                        className="text-success size-3.5 shrink-0"
-                        aria-label={t("passed")}
-                      />
-                    ) : isEnrolled ? (
-                      <Circle className="text-foreground-muted size-3.5 shrink-0" />
-                    ) : (
-                      <span className="size-3.5 shrink-0" />
-                    )}
-                    <Badge variant="outline" className="w-16 justify-center">
-                      {t("exercise")}
-                    </Badge>
-                    <span className="flex min-w-0 flex-1 items-center gap-1.5 truncate">
-                      <FileQuestion className="size-3.5 shrink-0" />
-                      {t("exerciseTitle")}
-                    </span>
-                    {isEnrolled && module.exerciseId ? (
-                      lessonsRemaining(moduleProgress) > 0 ? (
-                        <span className="shrink-0 text-xs">
-                          {t("toGo", { count: lessonsRemaining(moduleProgress) })}
-                        </span>
+                  {/* The end-of-module exercise is optional. When a module has
+                      one it gets the same affordance the lessons have, and says
+                      why when it isn't takeable yet. */}
+                  {module.exerciseId && (
+                    <li className="text-foreground-muted flex items-center gap-3 py-1.5 text-sm">
+                      {isEnrolled && moduleProgress?.exercisePassed ? (
+                        <CheckCircle2
+                          className="text-success size-3.5 shrink-0"
+                          aria-label={t("passed")}
+                        />
+                      ) : isEnrolled ? (
+                        <Circle className="text-foreground-muted size-3.5 shrink-0" />
                       ) : (
-                        <Button asChild size="sm" variant="ghost">
-                          <Link
-                            href={`/dashboard/courses/${courseId}/modules/${module.id}/exercise`}
-                          >
-                            {moduleProgress?.exercisePassed ? t("review") : t("takeIt")}
-                          </Link>
-                        </Button>
-                      )
-                    ) : (
-                      !isEnrolled && <Lock className="size-3.5 shrink-0" aria-label={t("enroll")} />
-                    )}
-                  </li>
+                        <span className="size-3.5 shrink-0" />
+                      )}
+                      <Badge variant="outline" className="w-16 justify-center">
+                        {t("exercise")}
+                      </Badge>
+                      <span className="flex min-w-0 flex-1 items-center gap-1.5 truncate">
+                        <FileQuestion className="size-3.5 shrink-0" />
+                        {t("exerciseTitle")}
+                      </span>
+                      {isEnrolled && module.exerciseId ? (
+                        lessonsRemaining(moduleProgress) > 0 ? (
+                          <span className="shrink-0 text-xs">
+                            {t("toGo", { count: lessonsRemaining(moduleProgress) })}
+                          </span>
+                        ) : (
+                          <Button asChild size="sm" variant="ghost">
+                            <Link
+                              href={`/dashboard/courses/${courseId}/modules/${module.id}/exercise`}
+                            >
+                              {moduleProgress?.exercisePassed ? t("review") : t("takeIt")}
+                            </Link>
+                          </Button>
+                        )
+                      ) : (
+                        !isEnrolled && (
+                          <Lock className="size-3.5 shrink-0" aria-label={t("enroll")} />
+                        )
+                      )}
+                    </li>
+                  )}
                 </ul>
               </div>
             );

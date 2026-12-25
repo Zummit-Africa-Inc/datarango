@@ -340,7 +340,6 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
     modules.findIndex((m) => m.id === params.module),
   );
   const selected = modules[selectedIndex];
-  const missingExercise = modules.filter((m) => !m.exerciseId);
   const totalSeconds = modules.reduce((sum, m) => sum + (m.durationSeconds ?? 0), 0);
 
   const reorder = (idsInOrder: string[]) => {
@@ -368,21 +367,6 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
 
   return (
     <div className="space-y-6">
-      {modules.length > 0 && missingExercise.length > 0 && (
-        <div
-          role="status"
-          className="bg-warning-soft text-warning flex gap-2 rounded-lg px-4 py-3 text-sm"
-        >
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <p>
-            {t.rich("missingExercise", {
-              modules: missingExercise.map((m) => m.title).join(", "),
-              strong: (chunks) => <strong>{chunks}</strong>,
-            })}
-          </p>
-        </div>
-      )}
-
       <div className="grid gap-6 lg:grid-cols-4">
         <div className="min-w-0 lg:col-span-3">
           {selected ? (
@@ -448,7 +432,6 @@ const CurriculumStep = ({ tree, frozen }: { tree: CourseTree; frozen: boolean })
                             {t("itemCount", { count: module.lessons.length })} ·{" "}
                             {formatDuration(module.durationSeconds)}
                             {module.prerequisiteModuleIds.length > 0 && <Lock className="size-3" />}
-                            {!module.exerciseId && <CircleAlert className="text-warning size-3" />}
                           </span>
                         </button>
                       </div>
@@ -666,7 +649,7 @@ const ReviewStep = ({ tree, onGo }: { tree: CourseTree; onGo: (step: StepId) => 
     {
       label: t("checks.exercises"),
       ok: tree.modules.length > 0 && tree.modules.every((m) => m.exerciseId),
-      required: true,
+      required: false,
       step: "curriculum",
     },
     { label: t("checks.cover"), ok: !!tree.course.imageUrl, required: false, step: "media" },

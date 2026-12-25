@@ -292,7 +292,6 @@
       "invalid_flow_state": "That sign-in expired. Please sign in again.",
       "state_mismatch": "We couldn't verify that sign-in. Please sign in again.",
       "token_exchange_failed": "We couldn't finish signing you in. Please try again.",
-
       "external_email_unverified": "That account's email address hasn't been verified with the provider. Verify it there, or sign in another way."
     },
     "continueWith": "Continue with {provider}"
@@ -5058,13 +5057,13 @@
       "notes": {
         "instructions": "Instructions",
         "title": "Notes for learners",
-        "hint": "Optional. Shown with the item.",
+        "hint": "Optional. Shown with the lesson.",
         "placeholder": "Add notes…",
         "aria": "Notes"
       },
       "attachments": {
         "title": "Attachments",
-        "hint": "Handouts, datasets or links that go with this item."
+        "hint": "Handouts, datasets or links that go with this lesson."
       },
       "required": {
         "label": "Required",
@@ -5078,9 +5077,9 @@
       "durationHint": "(computed when saved)",
       "discard": "Discard",
       "saving": "Saving…",
-      "save": "Save item",
+      "save": "Save lesson",
       "problems": {
-        "title": "Give the item a title.",
+        "title": "Give the lesson a title.",
         "deckUrl": "The deck link needs to start with https://",
         "externalUrl": "The link needs to start with https://",
         "templateId": "That isn't a template ID.",
@@ -5187,7 +5186,7 @@
         "choose": "Choose file",
         "audioLimits": "MP3, M4A, AAC or OGG up to 500 MB; WAV up to 1 GB.",
         "videoLimits": "MP4, MOV, WebM or MKV, up to {size}.",
-        "saveAfter": "Save the item after choosing so its length is recorded.",
+        "saveAfter": "Save the lesson after choosing so its length is recorded.",
         "pickAudio": "Choose audio",
         "pickVideo": "Choose a video"
       },
@@ -5201,7 +5200,7 @@
         "passMark": "Pass mark (%)"
       },
       "discardTitle": "Discard your changes?",
-      "discardBody": "Your unsaved edits to this item are lost.",
+      "discardBody": "Your unsaved edits to this lesson are lost.",
       "holdToDiscard": "Hold to discard"
     },
     "module": {
@@ -5213,7 +5212,7 @@
         "reward": "Reward is 0 to 10,000 tokens."
       },
       "number": "Module {number}",
-      "itemCount": "{count, plural, one {# item} other {# items}}",
+      "itemCount": "{count, plural, one {# lesson} other {# lessons}}",
       "requiresCount": "Requires {count}",
       "delete": "Delete module",
       "title": "Title",
@@ -5233,10 +5232,10 @@
       "unlockNow": "Open straight away",
       "preview": "Free preview",
       "previewHint": "Anyone can open this module from the course page.",
-      "requireAll": "Finish every required item",
+      "requireAll": "Finish every required lesson",
       "requireAllHint": "Off: passing the exercise alone completes the module.",
       "exerciseAndReward": "Exercise and reward",
-      "exercise": "End-of-module exercise",
+      "exercise": "End-of-module exercise (optional)",
       "exerciseSet": "Exercise set",
       "noExercise": "No exercise",
       "passMark": "Pass mark (%)",
@@ -5250,32 +5249,32 @@
       "save": "Save module",
       "items": {
         "untitled": "Untitled",
-        "addedFromLibrary": "{count, plural, one {Item added from your library} other {# items added from your library}}",
+        "addedFromLibrary": "{count, plural, one {Lesson added from your library} other {# lessons added from your library}}",
         "libraryFailed": "Couldn't add from the library.",
         "addedThenStopped": "Added {count}, then stopped: {reason}",
-        "title": "Items",
-        "hint": "Drag to reorder. Each item's form changes with its kind.",
-        "empty": "No items yet.",
+        "title": "Lessons",
+        "hint": "Drag to reorder. Each lesson's form changes with its kind.",
+        "empty": "No lessons yet.",
         "reorder": "Reorder {title}",
         "optional": "optional",
         "preview": "preview",
         "delete": "Delete {title}",
         "collapse": "Collapse",
         "edit": "Edit",
-        "add": "Add an item",
+        "add": "Add a lesson",
         "newTitle": "{kind} title",
-        "newTitleAria": "New item title",
-        "addButton": "Add item",
+        "newTitleAria": "New lesson title",
+        "addButton": "Add lesson",
         "recorded": "Already recorded it?",
         "fromLibrary": "Add videos or audio from your library",
         "libraryTitle": "Add from your library",
         "libraryConfirm": "Add",
         "deleteTitle": "Delete {title}?",
-        "deleteBody": "The item and its content are removed for good.",
-        "deleteConfirm": "Delete item"
+        "deleteBody": "The lesson and its content are removed for good.",
+        "deleteConfirm": "Delete lesson"
       },
       "deleteTitle": "Delete {title}?",
-      "deleteBody": "The module and every item in it are removed for good.",
+      "deleteBody": "The module and every lesson in it are removed for good.",
       "discardTitle": "Discard your changes?",
       "discardBody": "Your unsaved edits to this module are lost.",
       "holdToDiscard": "Hold to discard"
@@ -5295,7 +5294,7 @@
       "back": "Back",
       "stepsAria": "Builder steps",
       "frozenTitle": "Published, so the structure is fixed",
-      "frozenBody": "Modules, items and the title can't change on a published course. To change them, unpublish it first: that's possible once nobody is part-way through. The description and the price stay editable.",
+      "frozenBody": "Modules, lessons and the title can't change on a published course. To change them, unpublish it first: that's possible once nobody is part-way through. The description and the price stay editable.",
       "orgDeletedTitle": "This organization was deleted",
       "orgDeletedBody": "This course belonged to an organization that has been deleted. It stays archived: it can't be published, submitted for review or made public again.",
       "overview": {
@@ -5321,12 +5320,11 @@
           "remove": "Remove",
           "pickerDescription": "Learners must pass this quiz, after completing every module, to finish the course and get the certificate. Only published quizzes can be used."
         },
-        "missingExercise": "Every module needs an end-of-module exercise before you can submit. Missing on <strong>{modules}</strong>.",
         "empty": "No modules yet",
         "emptyHint": "Add your first module on the right to start laying out the course.",
         "modules": "Modules",
         "reorder": "Reorder {title}",
-        "itemCount": "{count, plural, one {# item} other {# items}}",
+        "itemCount": "{count, plural, one {# lesson} other {# lessons}}",
         "newModule": "New module title",
         "addModule": "Add module",
         "reorderHint": "Drag to reorder. A module can only require modules above it."
@@ -5624,7 +5622,7 @@
       "title": "Quizzes",
       "subtitle": "Quizzes for the quiz library, for your courses, or both.",
       "empty": "No quizzes yet",
-      "emptyHint": "Every module needs an end-of-module exercise before its course can be published, and that exercise is a quiz — so this is usually the first stop.",
+      "emptyHint": "A quiz can be a module's end-of-module exercise or a course's end-of-course test. Both are optional.",
       "deleteDialog": {
         "title": "Delete {title}?",
         "description": "The quiz and its questions are removed for good. A quiz can't be deleted once a course uses it or somebody has submitted it.",
@@ -5643,7 +5641,7 @@
       "delete": {
         "button": "Delete course",
         "title": "Delete {title}?",
-        "description": "The course, its modules and items are removed for good. Nobody has enrolled in or bought it, so no learner loses anything.",
+        "description": "The course, its modules and lessons are removed for good. Nobody has enrolled in or bought it, so no learner loses anything.",
         "cancel": "Cancel",
         "deleting": "Deleting…"
       }

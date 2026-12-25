@@ -539,7 +539,7 @@ const ExerciseDialog = ({
             </DialogTitle>
             <DialogDescription>
               Learners pass this to finish the module
-              {module.requireAllRequiredItems === false ? "" : ", after every required item"}.
+              {module.requireAllRequiredItems === false ? "" : ", after every required lesson"}.
             </DialogDescription>
           </DialogHeader>
           <QuizDetail
@@ -690,7 +690,8 @@ const ModuleItem = ({
         <span className="min-w-0 flex-1">
           <span className="text-foreground block truncate font-medium">{module.title}</span>
           <span className="text-muted-foreground block truncate text-xs">
-            {plural(module.lessons.length, "item")} · {formatDuration(module.durationSeconds ?? 0)}
+            {plural(module.lessons.length, "lesson")} ·{" "}
+            {formatDuration(module.durationSeconds ?? 0)}
             {module.summary ? ` · ${module.summary}` : ""}
           </span>
         </span>
@@ -705,7 +706,7 @@ const ModuleItem = ({
           </Badge>
         )}
         {!module.exerciseId && (
-          <Badge tone="danger" appearance="soft">
+          <Badge tone="neutral" appearance="soft">
             No exercise
           </Badge>
         )}
@@ -746,7 +747,7 @@ const ModuleItem = ({
               value={
                 module.requireAllRequiredItems === false
                   ? "The exercise is passed"
-                  : "Every required item is done"
+                  : "Every required lesson is done"
               }
             />
             <Setting
@@ -769,7 +770,7 @@ const ModuleItem = ({
           </dl>
 
           <div>
-            <Eyebrow>Items</Eyebrow>
+            <Eyebrow>Lessons</Eyebrow>
             <ul className="border-border divide-border mt-2 divide-y rounded-xs border">
               {module.lessons.map((lesson) => {
                 const { icon: Icon, label } = kindOf(lesson.kind);
@@ -825,7 +826,7 @@ const ModuleItem = ({
               )}
               {module.lessons.length === 0 && !module.exerciseId && (
                 <li className="px-3 py-2.5">
-                  <Missing>No items</Missing>
+                  <Missing>No lessons</Missing>
                 </li>
               )}
             </ul>
