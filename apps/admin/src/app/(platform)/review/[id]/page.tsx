@@ -381,7 +381,7 @@ const CurriculumSection = ({ tree }: { tree: ReviewCourseTree }) => {
     <div className="space-y-4">
       <SectionHeading
         title="Curriculum"
-        hint={`${tree.modules.length} module${tree.modules.length === 1 ? "" : "s"} · ${items} item${items === 1 ? "" : "s"} · ${formatDuration(total)}`}
+        hint={`${tree.modules.length} module${tree.modules.length === 1 ? "" : "s"} · ${items} lesson${items === 1 ? "" : "s"} · ${formatDuration(total)}`}
       />
       {tree.modules.length === 0 ? (
         <Missing>No modules</Missing>
@@ -434,7 +434,7 @@ const ModuleReview = ({
         <span className="min-w-0 flex-1">
           <span className="text-foreground block truncate font-medium">{module.title}</span>
           <span className="text-muted-foreground block truncate text-xs">
-            {module.lessons.length} item{module.lessons.length === 1 ? "" : "s"} ·{" "}
+            {module.lessons.length} lesson{module.lessons.length === 1 ? "" : "s"} ·{" "}
             {formatDuration(module.durationSeconds ?? 0)}
             {module.summary ? ` · ${module.summary}` : ""}
           </span>
@@ -449,7 +449,7 @@ const ModuleReview = ({
             Exercise set
           </Badge>
         ) : (
-          <Badge tone="danger" appearance="soft">
+          <Badge tone="neutral" appearance="soft">
             No exercise
           </Badge>
         )}
@@ -487,7 +487,7 @@ const ModuleReview = ({
               value={
                 module.requireAllRequiredItems === false
                   ? "The exercise is passed"
-                  : "Every required item is done"
+                  : "Every required lesson is done"
               }
             />
             <Setting
@@ -511,9 +511,9 @@ const ModuleReview = ({
           </dl>
 
           <div>
-            <Eyebrow>Items</Eyebrow>
+            <Eyebrow>Lessons</Eyebrow>
             {module.lessons.length === 0 ? (
-              <Missing>No items</Missing>
+              <Missing>No lessons</Missing>
             ) : (
               <ul className="border-border divide-border mt-2 divide-y rounded-xs border">
                 {module.lessons.map((lesson) => (
@@ -678,8 +678,7 @@ const blockersOf = (tree: ReviewCourseTree) => {
   if (!tree.course.learningOutcomes?.length) list.push("No learning outcomes are listed.");
   if (tree.modules.length === 0) list.push("There are no modules.");
   tree.modules.forEach((m, i) => {
-    if (m.lessons.length === 0) list.push(`Module ${i + 1} (${m.title}) has no items.`);
-    if (!m.exerciseId) list.push(`Module ${i + 1} (${m.title}) has no exercise.`);
+    if (m.lessons.length === 0) list.push(`Module ${i + 1} (${m.title}) has no lessons.`);
     m.lessons.forEach((l) => {
       const missing = missingContent(l);
       if (missing) list.push(`${l.title}: ${missing.toLowerCase()}.`);

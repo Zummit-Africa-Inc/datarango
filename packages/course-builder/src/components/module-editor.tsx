@@ -313,7 +313,7 @@ export const ModuleEditor = ({
               <Label>{t("exercise")}</Label>
               <div className="pt-1">
                 {frozen ? (
-                  <Badge tone={module.exerciseId ? "success" : "warning"} appearance="soft">
+                  <Badge tone={module.exerciseId ? "success" : "neutral"} appearance="soft">
                     {module.exerciseId ? t("exerciseSet") : t("noExercise")}
                   </Badge>
                 ) : (

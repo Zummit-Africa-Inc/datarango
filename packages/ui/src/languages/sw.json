@@ -292,7 +292,6 @@
       "invalid_flow_state": "Muda wa kuingia huko umekwisha. Tafadhali ingia tena.",
       "state_mismatch": "Hatukuweza kuthibitisha kuingia huko. Tafadhali ingia tena.",
       "token_exchange_failed": "Hatukuweza kukamilisha kukuingiza. Tafadhali jaribu tena.",
-
       "external_email_unverified": "Anwani ya barua pepe ya akaunti hiyo haijathibitishwa kwa mtoa huduma. Ithibitishe huko, au ingia kwa njia nyingine."
     },
     "continueWith": "Endelea na {provider}"
@@ -5058,13 +5057,13 @@
       "notes": {
         "instructions": "Maelekezo",
         "title": "Maelezo kwa wanafunzi",
-        "hint": "Si lazima. Huonyeshwa pamoja na kipengele.",
+        "hint": "Si lazima. Huonyeshwa pamoja na somo.",
         "placeholder": "Ongeza maelezo…",
         "aria": "Maelezo"
       },
       "attachments": {
         "title": "Viambatisho",
-        "hint": "Nyaraka, seti za data au viungo vinavyoambatana na kipengele hiki."
+        "hint": "Nyaraka, seti za data au viungo vinavyoambatana na somo hili."
       },
       "required": {
         "label": "Lazima",
@@ -5078,9 +5077,9 @@
       "durationHint": "(hukokotolewa ukihifadhi)",
       "discard": "Tupa mabadiliko",
       "saving": "Inahifadhi…",
-      "save": "Hifadhi kipengele",
+      "save": "Hifadhi somo",
       "problems": {
-        "title": "Kipe kipengele kichwa.",
+        "title": "Lipe somo kichwa.",
         "deckUrl": "Kiungo cha slaidi lazima kianze na https://",
         "externalUrl": "Kiungo lazima kianze na https://",
         "templateId": "Hicho si kitambulisho cha kiolezo.",
@@ -5187,7 +5186,7 @@
         "choose": "Chagua faili",
         "audioLimits": "MP3, M4A, AAC au OGG hadi MB 500; WAV hadi GB 1.",
         "videoLimits": "MP4, MOV, WebM au MKV, hadi {size}.",
-        "saveAfter": "Hifadhi kipengele baada ya kuchagua ili urefu wake urekodiwe.",
+        "saveAfter": "Hifadhi somo baada ya kuchagua ili urefu wake urekodiwe.",
         "pickAudio": "Chagua sauti",
         "pickVideo": "Chagua video"
       },
@@ -5201,7 +5200,7 @@
         "passMark": "Alama ya kufaulu (%)"
       },
       "discardTitle": "Tupa mabadiliko yako?",
-      "discardBody": "Mabadiliko yako ambayo hayajahifadhiwa kwenye kipengele hiki yanapotea.",
+      "discardBody": "Mabadiliko yako ambayo hayajahifadhiwa kwenye somo hili yanapotea.",
       "holdToDiscard": "Shikilia ili kutupa"
     },
     "module": {
@@ -5213,7 +5212,7 @@
         "reward": "Zawadi ni tokeni 0 hadi 10,000."
       },
       "number": "Moduli {number}",
-      "itemCount": "{count, plural, one {kipengele #} other {vipengele #}}",
+      "itemCount": "{count, plural, one {somo #} other {masomo #}}",
       "requiresCount": "Inahitaji {count}",
       "delete": "Futa moduli",
       "title": "Kichwa",
@@ -5233,10 +5232,10 @@
       "unlockNow": "Fungua mara moja",
       "preview": "Onyesho la bure",
       "previewHint": "Mtu yeyote anaweza kufungua moduli hii kutoka ukurasa wa kozi.",
-      "requireAll": "Maliza kila kipengele cha lazima",
+      "requireAll": "Maliza kila somo la lazima",
       "requireAllHint": "Imezimwa: kufaulu zoezi pekee kunakamilisha moduli.",
       "exerciseAndReward": "Zoezi na zawadi",
-      "exercise": "Zoezi la mwisho wa moduli",
+      "exercise": "Zoezi la mwisho wa moduli (si lazima)",
       "exerciseSet": "Zoezi limewekwa",
       "noExercise": "Hakuna zoezi",
       "passMark": "Alama ya kufaulu (%)",
@@ -5250,32 +5249,32 @@
       "save": "Hifadhi moduli",
       "items": {
         "untitled": "Bila kichwa",
-        "addedFromLibrary": "{count, plural, one {Kipengele kimeongezwa kutoka maktaba yako} other {Vipengele # vimeongezwa kutoka maktaba yako}}",
+        "addedFromLibrary": "{count, plural, one {Somo limeongezwa kutoka maktaba yako} other {Masomo # yameongezwa kutoka maktaba yako}}",
         "libraryFailed": "Imeshindwa kuongeza kutoka maktaba.",
         "addedThenStopped": "Imeongeza {count}, kisha ikasimama: {reason}",
-        "title": "Vipengele",
-        "hint": "Buruta ili kupanga upya. Fomu ya kila kipengele hubadilika kulingana na aina yake.",
-        "empty": "Bado hakuna vipengele.",
+        "title": "Masomo",
+        "hint": "Buruta ili kupanga upya. Fomu ya kila somo hubadilika kulingana na aina yake.",
+        "empty": "Bado hakuna masomo.",
         "reorder": "Hamisha {title}",
         "optional": "si lazima",
         "preview": "onyesho",
         "delete": "Futa {title}",
         "collapse": "Kunja",
         "edit": "Hariri",
-        "add": "Ongeza kipengele",
+        "add": "Ongeza somo",
         "newTitle": "Kichwa ({kind})",
-        "newTitleAria": "Kichwa cha kipengele kipya",
-        "addButton": "Ongeza kipengele",
+        "newTitleAria": "Kichwa cha somo jipya",
+        "addButton": "Ongeza somo",
         "recorded": "Umeshairekodi?",
         "fromLibrary": "Ongeza video au sauti kutoka maktaba yako",
         "libraryTitle": "Ongeza kutoka maktaba yako",
         "libraryConfirm": "Ongeza",
         "deleteTitle": "Futa {title}?",
-        "deleteBody": "Kipengele na maudhui yake vinaondolewa kabisa.",
-        "deleteConfirm": "Futa kipengele"
+        "deleteBody": "Somo na maudhui yake vinaondolewa kabisa.",
+        "deleteConfirm": "Futa somo"
       },
       "deleteTitle": "Futa {title}?",
-      "deleteBody": "Moduli na kila kipengele chake vinaondolewa kabisa.",
+      "deleteBody": "Moduli na kila somo lake vinaondolewa kabisa.",
       "discardTitle": "Tupa mabadiliko yako?",
       "discardBody": "Mabadiliko yako ambayo hayajahifadhiwa kwenye moduli hii yanapotea.",
       "holdToDiscard": "Shikilia ili kutupa"
@@ -5295,7 +5294,7 @@
       "back": "Rudi",
       "stepsAria": "Hatua za kihariri cha kozi",
       "frozenTitle": "Imechapishwa, kwa hiyo muundo umefungwa",
-      "frozenBody": "Moduli, vipengele na kichwa cha kozi iliyochapishwa haviwezi kubadilika. Ili kuvibadilisha, ondoa uchapishaji kwanza: hilo linawezekana pale ambapo hakuna aliye katikati ya kozi. Maelezo na bei bado vinaharirika.",
+      "frozenBody": "Moduli, masomo na kichwa cha kozi iliyochapishwa haviwezi kubadilika. Ili kuvibadilisha, ondoa uchapishaji kwanza: hilo linawezekana pale ambapo hakuna aliye katikati ya kozi. Maelezo na bei bado vinaharirika.",
       "orgDeletedTitle": "Shirika hili limefutwa",
       "orgDeletedBody": "Kozi hii ilikuwa ya shirika ambalo limefutwa. Inabaki kwenye kumbukumbu: haiwezi kuchapishwa, kutumwa kwa ukaguzi wala kuwekwa wazi kwa umma tena.",
       "overview": {
@@ -5321,12 +5320,11 @@
           "remove": "Ondoa",
           "pickerDescription": "Wanafunzi lazima wafaulu jaribio hili, baada ya kukamilisha kila moduli, ili kumaliza kozi na kupata cheti. Ni majaribio yaliyochapishwa pekee yanayoweza kutumika."
         },
-        "missingExercise": "Kila moduli inahitaji zoezi la mwisho wa moduli kabla ya kuwasilisha. Linakosekana kwenye <strong>{modules}</strong>.",
         "empty": "Bado hakuna moduli",
         "emptyHint": "Ongeza moduli yako ya kwanza upande wa kulia ili kuanza kupanga kozi.",
         "modules": "Moduli",
         "reorder": "Hamisha {title}",
-        "itemCount": "{count, plural, one {kipengele #} other {vipengele #}}",
+        "itemCount": "{count, plural, one {somo #} other {masomo #}}",
         "newModule": "Kichwa cha moduli mpya",
         "addModule": "Ongeza moduli",
         "reorderHint": "Buruta ili kupanga upya. Moduli inaweza kuhitaji moduli zilizo juu yake tu."
@@ -5624,7 +5622,7 @@
       "title": "Majaribio",
       "subtitle": "Majaribio ya maktaba ya majaribio, ya kozi zako, au vyote viwili.",
       "empty": "Bado hakuna majaribio",
-      "emptyHint": "Kila moduli inahitaji zoezi la mwisho wa moduli kabla kozi yake haijachapishwa, na zoezi hilo ni jaribio — kwa hiyo kwa kawaida hapa ndipo pa kuanzia.",
+      "emptyHint": "Jaribio linaweza kuwa zoezi la mwisho wa moduli au mtihani wa mwisho wa kozi. Vyote viwili si vya lazima.",
       "deleteDialog": {
         "title": "Futa {title}?",
         "description": "Jaribio na maswali yake huondolewa kabisa. Jaribio haliwezi kufutwa likishatumiwa na kozi au mtu akishaliwasilisha.",
@@ -5643,7 +5641,7 @@
       "delete": {
         "button": "Futa kozi",
         "title": "Futa {title}?",
-        "description": "Kozi, moduli zake na vipengele huondolewa kabisa. Hakuna aliyejiandikisha wala kuinunua, kwa hiyo hakuna mwanafunzi anayepoteza chochote.",
+        "description": "Kozi, moduli zake na masomo huondolewa kabisa. Hakuna aliyejiandikisha wala kuinunua, kwa hiyo hakuna mwanafunzi anayepoteza chochote.",
         "cancel": "Ghairi",
         "deleting": "Inafuta…"
       }

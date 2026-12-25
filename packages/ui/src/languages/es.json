@@ -292,7 +292,6 @@
       "invalid_flow_state": "Ese inicio de sesión ha caducado. Vuelve a iniciar sesión.",
       "state_mismatch": "No pudimos verificar ese inicio de sesión. Vuelve a iniciar sesión.",
       "token_exchange_failed": "No pudimos terminar de iniciar tu sesión. Inténtalo de nuevo.",
-
       "external_email_unverified": "El correo electrónico de esa cuenta no está verificado con el proveedor. Verifícalo allí o inicia sesión de otra forma."
     },
     "continueWith": "Continuar con {provider}"
@@ -5058,13 +5057,13 @@
       "notes": {
         "instructions": "Instrucciones",
         "title": "Notas para los estudiantes",
-        "hint": "Opcional. Se muestra con el elemento.",
+        "hint": "Opcional. Se muestra con la lección.",
         "placeholder": "Añadir notas…",
         "aria": "Notas"
       },
       "attachments": {
         "title": "Adjuntos",
-        "hint": "Material, conjuntos de datos o enlaces que acompañan a este elemento."
+        "hint": "Material, conjuntos de datos o enlaces que acompañan a esta lección."
       },
       "required": {
         "label": "Obligatorio",
@@ -5078,9 +5077,9 @@
       "durationHint": "(se calcula al guardar)",
       "discard": "Descartar",
       "saving": "Guardando…",
-      "save": "Guardar elemento",
+      "save": "Guardar lección",
       "problems": {
-        "title": "Ponle un título al elemento.",
+        "title": "Ponle un título a la lección.",
         "deckUrl": "El enlace de la presentación debe empezar por https://",
         "externalUrl": "El enlace debe empezar por https://",
         "templateId": "Eso no es un ID de plantilla.",
@@ -5187,7 +5186,7 @@
         "choose": "Elegir archivo",
         "audioLimits": "MP3, M4A, AAC u OGG hasta 500 MB; WAV hasta 1 GB.",
         "videoLimits": "MP4, MOV, WebM o MKV, hasta {size}.",
-        "saveAfter": "Guarda el elemento después de elegirlo para que se registre su duración.",
+        "saveAfter": "Guarda la lección después de elegir para que se registre su duración.",
         "pickAudio": "Elegir audio",
         "pickVideo": "Elegir un vídeo"
       },
@@ -5201,7 +5200,7 @@
         "passMark": "Nota de aprobado (%)"
       },
       "discardTitle": "¿Descartar tus cambios?",
-      "discardBody": "Se pierden las ediciones sin guardar de este elemento.",
+      "discardBody": "Se pierden las ediciones sin guardar de esta lección.",
       "holdToDiscard": "Mantén pulsado para descartar"
     },
     "module": {
@@ -5213,7 +5212,7 @@
         "reward": "La recompensa va de 0 a 10.000 tokens."
       },
       "number": "Módulo {number}",
-      "itemCount": "{count, plural, one {# elemento} other {# elementos}}",
+      "itemCount": "{count, plural, one {# lección} other {# lecciones}}",
       "requiresCount": "Requiere {count}",
       "delete": "Eliminar módulo",
       "title": "Título",
@@ -5233,10 +5232,10 @@
       "unlockNow": "Abrir de inmediato",
       "preview": "Vista previa gratuita",
       "previewHint": "Cualquiera puede abrir este módulo desde la página del curso.",
-      "requireAll": "Terminar todos los elementos obligatorios",
+      "requireAll": "Terminar todas las lecciones obligatorias",
       "requireAllHint": "Desactivado: aprobar el ejercicio basta para completar el módulo.",
       "exerciseAndReward": "Ejercicio y recompensa",
-      "exercise": "Ejercicio de fin de módulo",
+      "exercise": "Ejercicio de fin de módulo (opcional)",
       "exerciseSet": "Ejercicio asignado",
       "noExercise": "Sin ejercicio",
       "passMark": "Nota de aprobado (%)",
@@ -5250,32 +5249,32 @@
       "save": "Guardar módulo",
       "items": {
         "untitled": "Sin título",
-        "addedFromLibrary": "{count, plural, one {Elemento añadido desde tu biblioteca} other {# elementos añadidos desde tu biblioteca}}",
+        "addedFromLibrary": "{count, plural, one {Lección añadida desde tu biblioteca} other {# lecciones añadidas desde tu biblioteca}}",
         "libraryFailed": "No se pudo añadir desde la biblioteca.",
         "addedThenStopped": "Se añadieron {count} y luego se detuvo: {reason}",
-        "title": "Elementos",
-        "hint": "Arrastra para reordenar. El formulario de cada elemento cambia según su tipo.",
-        "empty": "Aún no hay elementos.",
+        "title": "Lecciones",
+        "hint": "Arrastra para reordenar. El formulario de cada lección cambia según su tipo.",
+        "empty": "Aún no hay lecciones.",
         "reorder": "Mover {title}",
         "optional": "opcional",
         "preview": "vista previa",
         "delete": "Eliminar {title}",
         "collapse": "Contraer",
         "edit": "Editar",
-        "add": "Añadir un elemento",
+        "add": "Añadir una lección",
         "newTitle": "Título ({kind})",
-        "newTitleAria": "Título del nuevo elemento",
-        "addButton": "Añadir elemento",
+        "newTitleAria": "Título de la nueva lección",
+        "addButton": "Añadir lección",
         "recorded": "¿Ya lo grabaste?",
         "fromLibrary": "Añade vídeos o audio desde tu biblioteca",
         "libraryTitle": "Añadir desde tu biblioteca",
         "libraryConfirm": "Añadir",
         "deleteTitle": "¿Eliminar {title}?",
-        "deleteBody": "El elemento y su contenido se eliminan para siempre.",
-        "deleteConfirm": "Eliminar elemento"
+        "deleteBody": "La lección y su contenido se eliminan para siempre.",
+        "deleteConfirm": "Eliminar lección"
       },
       "deleteTitle": "¿Eliminar {title}?",
-      "deleteBody": "El módulo y todos sus elementos se eliminan para siempre.",
+      "deleteBody": "El módulo y todas sus lecciones se eliminan para siempre.",
       "discardTitle": "¿Descartar tus cambios?",
       "discardBody": "Se pierden las ediciones sin guardar de este módulo.",
       "holdToDiscard": "Mantén pulsado para descartar"
@@ -5295,7 +5294,7 @@
       "back": "Atrás",
       "stepsAria": "Pasos del editor de cursos",
       "frozenTitle": "Publicado, así que la estructura es fija",
-      "frozenBody": "Los módulos, los elementos y el título de un curso publicado no pueden cambiar. Para cambiarlos, despublícalo primero: se puede cuando nadie esté a mitad del curso. La descripción y el precio siguen siendo editables.",
+      "frozenBody": "Los módulos, las lecciones y el título de un curso publicado no pueden cambiar. Para cambiarlos, despublícalo primero: se puede cuando nadie esté a mitad del curso. La descripción y el precio siguen siendo editables.",
       "orgDeletedTitle": "Esta organización se eliminó",
       "orgDeletedBody": "Este curso pertenecía a una organización que se eliminó. Sigue archivado: no se puede volver a publicar, enviar a revisión ni hacer público.",
       "overview": {
@@ -5321,12 +5320,11 @@
           "remove": "Quitar",
           "pickerDescription": "Los estudiantes deben aprobar este cuestionario, tras completar todos los módulos, para terminar el curso y obtener el certificado. Solo se pueden usar cuestionarios publicados."
         },
-        "missingExercise": "Cada módulo necesita un ejercicio de fin de módulo antes de poder enviarlo. Falta en <strong>{modules}</strong>.",
         "empty": "Aún no hay módulos",
         "emptyHint": "Añade tu primer módulo a la derecha para empezar a organizar el curso.",
         "modules": "Módulos",
         "reorder": "Mover {title}",
-        "itemCount": "{count, plural, one {# elemento} other {# elementos}}",
+        "itemCount": "{count, plural, one {# lección} other {# lecciones}}",
         "newModule": "Título del nuevo módulo",
         "addModule": "Añadir módulo",
         "reorderHint": "Arrastra para reordenar. Un módulo solo puede requerir módulos que estén por encima."
@@ -5624,7 +5622,7 @@
       "title": "Cuestionarios",
       "subtitle": "Cuestionarios para la biblioteca de cuestionarios, para tus cursos o para ambos.",
       "empty": "Aún no hay cuestionarios",
-      "emptyHint": "Cada módulo necesita un ejercicio de fin de módulo para que su curso se pueda publicar, y ese ejercicio es un cuestionario, así que este suele ser el primer paso.",
+      "emptyHint": "Un cuestionario puede ser el ejercicio de fin de módulo o la prueba de fin de curso. Ambos son opcionales.",
       "deleteDialog": {
         "title": "¿Eliminar {title}?",
         "description": "El cuestionario y sus preguntas se eliminan para siempre. No se puede eliminar un cuestionario que usa un curso o que alguien ya ha enviado.",
@@ -5643,7 +5641,7 @@
       "delete": {
         "button": "Eliminar curso",
         "title": "¿Eliminar {title}?",
-        "description": "El curso, sus módulos y elementos se eliminan para siempre. Nadie se ha inscrito ni lo ha comprado, así que ningún estudiante pierde nada.",
+        "description": "El curso, sus módulos y lecciones se eliminan para siempre. Nadie se ha inscrito ni lo ha comprado, así que ningún estudiante pierde nada.",
         "cancel": "Cancelar",
         "deleting": "Eliminando…"
       }
