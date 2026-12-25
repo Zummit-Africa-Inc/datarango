@@ -185,3 +185,53 @@ export const useClawback = () =>
     invalidates: [FLAGS, USER_WALLET],
     toast: { success: "Tokens taken back" },
   });
+
+// ── A creator's share of token sales ────────────────────────────────────────
+
+export interface CreatorShareChange {
+  id: string;
+  creatorId: string;
+  /** Null: put back on the platform default. */
+  sharePercent: number | null;
+  reason: string;
+  actorId: string;
+  at: string;
+}
+
+/**
+ * What a creator is paid for the bought tokens spent on their courses. Free
+ * tokens never earn. A share applies to sales made after it is set.
+ */
+export interface CreatorShare {
+  creatorId: string;
+  sharePercent: number;
+  /** True when the creator has no share of their own. */
+  isDefault: boolean;
+  defaultPercent: number;
+  /** The highest share that pays out no more than a token sells for. */
+  maxPercent: number;
+  currency: string;
+  /** What one bought token is worth, in minor units, before the share. */
+  minorPerToken: number;
+  payoutMinorPerToken: number;
+  history: CreatorShareChange[];
+}
+
+const SHARE = ["staff-creator-share"];
+
+export const useCreatorShare = (creatorId: string | null) =>
+  useApi.query<CreatorShare>([...SHARE, creatorId ?? ""], `/staff/creators/${creatorId}/share`, {
+    orgScoped: false,
+    enabled: !!creatorId,
+  });
+
+/** Needs rewards:rules:manage. `sharePercent` null restores the platform default. */
+export const useSetCreatorShare = () =>
+  useApi.mutation<{ creatorId: string; sharePercent: number | null; reason: string }, CreatorShare>(
+    (v) => `/staff/creators/${v.creatorId}/share`,
+    {
+      method: "PUT",
+      invalidates: [SHARE],
+      toast: { success: "Creator share updated" },
+    },
+  );

@@ -25,6 +25,7 @@ import {
   type Column,
 } from "@datarango/ui";
 
+import { CreatorShareDialog } from "@/components/creator-share-dialog";
 import { ExportButton } from "@/components/export-button";
 import {
   Notice,
@@ -360,7 +361,9 @@ const Directory = () => {
     [accountData],
   );
   const total = data?.total ?? 0;
-  const columns = useCreatorColumns(canSeeAccounts, accounts);
+  const canSeeShare = useStaffPermission("rewards:rules:view");
+  const [sharing, setSharing] = useState<{ creatorId: string; name: string } | null>(null);
+  const columns = useCreatorColumns(canSeeAccounts, accounts, canSeeShare ? setSharing : undefined);
 
   return (
     <div className="space-y-4">
@@ -405,11 +408,23 @@ const Directory = () => {
           showPageSizeChange={false}
         />
       )}
+
+      {sharing && (
+        <CreatorShareDialog
+          creatorId={sharing.creatorId}
+          name={sharing.name}
+          onClose={() => setSharing(null)}
+        />
+      )}
     </div>
   );
 };
 
-const useCreatorColumns = (canSeeAccounts: boolean, accounts: Map<string, PlatformUser>) => {
+const useCreatorColumns = (
+  canSeeAccounts: boolean,
+  accounts: Map<string, PlatformUser>,
+  onShare?: (creator: { creatorId: string; name: string }) => void,
+) => {
   const router = useRouter();
   return useMemo(
     () =>
@@ -503,12 +518,39 @@ const useCreatorColumns = (canSeeAccounts: boolean, accounts: Map<string, Platfo
               </span>
             ),
           },
+          ...(onShare
+            ? [
+                {
+                  id: "share",
+                  header: "Token sales",
+                  cell: ({ row: { original: creator } }) => (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={(e) => {
+                        // The row itself opens the creator's account.
+                        e.stopPropagation();
+                        onShare({
+                          creatorId: creator.creatorId,
+                          name:
+                            creator.displayName ||
+                            accounts.get(creator.creatorId)?.displayName ||
+                            "this creator",
+                        });
+                      }}
+                    >
+                      Share
+                    </Button>
+                  ),
+                } satisfies Column<PlatformCreator>,
+              ]
+            : []),
         ] satisfies Column<PlatformCreator>[],
         // Their account page needs users:accounts:view.
         onRowClick: canSeeAccounts
           ? (row) => router.push(`/users/${row.original.creatorId}`)
           : undefined,
       }),
-    [canSeeAccounts, accounts, router],
+    [canSeeAccounts, accounts, router, onShare],
   );
 };
