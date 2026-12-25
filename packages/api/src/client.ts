@@ -21,6 +21,14 @@ export class ApiError extends Error {
     return this.problem.status;
   }
 
+  /**
+   * The service's error code (`billing.no_provider`), which the gateway sends as
+   * the problem's `type`. Branch on this, never on the message.
+   */
+  get code(): string {
+    return this.problem.type;
+  }
+
   /** Field-level validation errors for form surfaces (RFC 7807 `errors`). */
   get fieldErrors(): Record<string, string[]> {
     return this.problem.errors ?? {};

@@ -4329,7 +4329,8 @@
           "active": "Aktiv",
           "pastDue": "Zahlung überfällig",
           "suspended": "Gesperrt",
-          "cancelled": "Gekündigt"
+          "cancelled": "Gekündigt",
+          "incomplete": "Wartet auf erste Zahlung"
         },
         "seats": "Plätze",
         "inUse": "{used, number} <muted>von {licensed, number} in Nutzung</muted>",
@@ -4340,7 +4341,8 @@
         "nextRenewal": "Nächste Verlängerung",
         "unpaid": "{count, plural, one {# unbezahlte Rechnung} other {# unbezahlte Rechnungen}}",
         "ends": "Endet am {date}",
-        "renews": "Verlängert sich am {date}"
+        "renews": "Verlängert sich am {date}",
+        "startsWhenPaid": "Plätze starten, sobald die erste Rechnung bezahlt ist"
       },
       "planDetails": {
         "title": "Aktueller Tarif",
@@ -4358,7 +4360,12 @@
         "suspendedBody": "Wir haben es über zwei Wochen viermal versucht und konnten nicht einziehen, daher wurde der Platzzugriff gestoppt. Das Bezahlen der offenen Rechnung stellt ihn sofort wieder her – niemand muss erneut eingeladen werden, und bereits begonnene Kurse deiner Mitglieder bleiben ihnen erhalten.",
         "failedBody": "<strong>Deine Mitglieder arbeiten weiter.</strong> Nichts wurde abgeschaltet – wir versuchen es in den nächsten zwei Wochen automatisch erneut, und eine Zahlung jetzt beendet die Wiederholungsversuche.",
         "retrying": "Wird erneut versucht…",
-        "retry": "{amount} erneut versuchen"
+        "retry": "{amount} erneut versuchen",
+        "incomplete": "Wir warten auf deine erste Zahlung",
+        "incompleteBody": "<strong>Noch ist nichts freigeschaltet.</strong> Dein Tarif startet, sobald die erste Rechnung bezahlt ist, und deine Mitglieder erhalten in diesem Moment ihre Plätze.",
+        "incompleteNeeds": "Zum Bezahlen der Rechnung wird <code></code> benötigt.",
+        "pay": "{amount} zahlen",
+        "paying": "Zahlung wird geöffnet…"
       },
       "free": {
         "title": "Diese Organisation nutzt den kostenlosen Tarif",
@@ -4366,7 +4373,9 @@
         "needs": "Zum Starten eines Abonnements wird <code></code> benötigt.",
         "seats": "Plätze",
         "starting": "Wird gestartet…",
-        "choose": "Tarif wählen"
+        "choose": "Tarif wählen",
+        "salesOnly": "Dieser Tarif wird mit unserem Vertrieb eingerichtet.",
+        "talkToSales": "Vertrieb kontaktieren"
       },
       "seats": {
         "title": "Plätze ändern",
@@ -4380,7 +4389,9 @@
         "reducing": "Die Reduzierung wird am {date} wirksam. Deine vorhandenen Plätze sind bis dahin bezahlt, sodass niemand vorzeitig einen verliert.",
         "rules": "Hinzufügen wird sofort wirksam und anteilig berechnet; Reduzieren greift bei der Verlängerung am {date}.",
         "needs": "Zum Ändern von Plätzen wird <code></code> benötigt.",
-        "queued": "Vorgemerkt: Reduzierung auf <strong>{count, number}</strong> Plätze am {date} – {amount} bei Verlängerung."
+        "queued": "Vorgemerkt: Reduzierung auf <strong>{count, number}</strong> Plätze am {date} – {amount} bei Verlängerung.",
+        "afterFirstPayment": "Du kannst die Plätze ändern, sobald die erste Rechnung bezahlt ist.",
+        "salesNote": "Dein Tarif deckt so viele Plätze nicht ab. <link>Sprich mit dem Vertrieb</link> über einen größeren."
       },
       "invoices": {
         "none": "Noch keine Rechnungen",
@@ -4414,6 +4425,11 @@
         "confirm": "Ja, zum Ende des Zeitraums kündigen",
         "keep": "Behalten",
         "hold": "Zum Kündigen zum Periodenende gedrückt halten"
+      },
+      "errors": {
+        "noProvider": "In dieser Währung können wir noch keine Zahlungen annehmen.",
+        "talkToSales": "Das richtet unser Vertrieb ein. Melde dich dort, und wir kümmern uns darum.",
+        "paymentUnconfirmed": "Eine frühere Zahlung für diese Rechnung wird noch bestätigt. Versuch es in ein paar Minuten erneut."
       }
     },
     "settings": {

@@ -4329,7 +4329,8 @@
           "active": "Ativa",
           "pastDue": "Pagamento em atraso",
           "suspended": "Suspensa",
-          "cancelled": "Cancelada"
+          "cancelled": "Cancelada",
+          "incomplete": "A aguardar o primeiro pagamento"
         },
         "seats": "Lugares",
         "inUse": "{used, number} <muted>de {licensed, number} em uso</muted>",
@@ -4340,7 +4341,8 @@
         "nextRenewal": "Próxima renovação",
         "unpaid": "{count, plural, one {# fatura por pagar} other {# faturas por pagar}}",
         "ends": "Termina a {date}",
-        "renews": "Renova a {date}"
+        "renews": "Renova a {date}",
+        "startsWhenPaid": "Os lugares ficam ativos assim que a primeira fatura for paga"
       },
       "planDetails": {
         "title": "Plano atual",
@@ -4358,7 +4360,12 @@
         "suspendedBody": "Tentámos quatro vezes ao longo de duas semanas e não conseguimos cobrar, por isso o acesso aos lugares parou. Pagar a fatura pendente repõe-no de imediato — ninguém precisa de ser convidado de novo, e os cursos que os seus membros já começaram continuam a ser deles.",
         "failedBody": "<strong>Os seus membros continuam a trabalhar.</strong> Nada foi desligado — vamos tentar de novo automaticamente nas próximas duas semanas, e pagar agora termina as novas tentativas.",
         "retrying": "A tentar de novo…",
-        "retry": "Tentar de novo {amount}"
+        "retry": "Tentar de novo {amount}",
+        "incomplete": "A aguardar o seu primeiro pagamento",
+        "incompleteBody": "<strong>Ainda nada está ativo.</strong> O seu plano começa assim que a primeira fatura for paga, e os membros recebem os seus lugares nesse momento.",
+        "incompleteNeeds": "Pagar a fatura requer <code></code>.",
+        "pay": "Pagar {amount}",
+        "paying": "A abrir o pagamento…"
       },
       "free": {
         "title": "Esta organização está no plano gratuito",
@@ -4366,7 +4373,9 @@
         "needs": "Iniciar uma subscrição requer <code></code>.",
         "seats": "Lugares",
         "starting": "A iniciar…",
-        "choose": "Escolher plano"
+        "choose": "Escolher plano",
+        "salesOnly": "Este plano é configurado com a nossa equipa comercial.",
+        "talkToSales": "Falar com a equipa comercial"
       },
       "seats": {
         "title": "Alterar lugares",
@@ -4380,7 +4389,9 @@
         "reducing": "A redução tem efeito a {date}. Os lugares que tem estão pagos até lá, por isso ninguém perde o seu antes.",
         "rules": "Acrescentar tem efeito imediato e é proporcional; reduzir aplica-se na renovação, a {date}.",
         "needs": "Alterar lugares requer <code></code>.",
-        "queued": "Agendado: descer para <strong>{count, number}</strong> lugares a {date} — {amount} na renovação."
+        "queued": "Agendado: descer para <strong>{count, number}</strong> lugares a {date} — {amount} na renovação.",
+        "afterFirstPayment": "Pode alterar os lugares depois de a primeira fatura ser paga.",
+        "salesNote": "O seu plano não cobre tantos lugares. <link>Fale com a equipa comercial</link> sobre um plano maior."
       },
       "invoices": {
         "none": "Ainda não há faturas",
@@ -4414,6 +4425,11 @@
         "confirm": "Sim, cancelar no fim do período",
         "keep": "Manter",
         "hold": "Mantenha pressionado para cancelar no fim do período"
+      },
+      "errors": {
+        "noProvider": "Ainda não podemos aceitar pagamentos nesta moeda.",
+        "talkToSales": "Isto é configurado pela nossa equipa comercial. Fale connosco e tratamos de tudo.",
+        "paymentUnconfirmed": "Um pagamento anterior desta fatura ainda está a ser confirmado. Tente de novo dentro de alguns minutos."
       }
     },
     "settings": {

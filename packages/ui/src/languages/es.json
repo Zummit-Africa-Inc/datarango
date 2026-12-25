@@ -4329,7 +4329,8 @@
           "active": "Activa",
           "pastDue": "Pago atrasado",
           "suspended": "Suspendida",
-          "cancelled": "Cancelada"
+          "cancelled": "Cancelada",
+          "incomplete": "Esperando el primer pago"
         },
         "seats": "Licencias",
         "inUse": "{used, number} <muted>de {licensed, number} en uso</muted>",
@@ -4340,7 +4341,8 @@
         "nextRenewal": "Próxima renovación",
         "unpaid": "{count, plural, one {# factura impaga} other {# facturas impagas}}",
         "ends": "Termina el {date}",
-        "renews": "Se renueva el {date}"
+        "renews": "Se renueva el {date}",
+        "startsWhenPaid": "Las licencias se activan cuando se paga la primera factura"
       },
       "planDetails": {
         "title": "Plan actual",
@@ -4358,7 +4360,12 @@
         "suspendedBody": "Lo intentamos cuatro veces durante dos semanas y no pudimos cobrar, así que se detuvo el acceso de las licencias. Pagar la factura pendiente lo restablece de inmediato: nadie tiene que volver a ser invitado y los cursos que tus miembros ya empezaron siguen siendo suyos.",
         "failedBody": "<strong>Tus miembros siguen trabajando.</strong> No se desactivó nada: volveremos a intentarlo automáticamente durante las próximas dos semanas, y pagar ahora detiene los reintentos.",
         "retrying": "Reintentando…",
-        "retry": "Reintentar {amount}"
+        "retry": "Reintentar {amount}",
+        "incomplete": "Esperando tu primer pago",
+        "incompleteBody": "<strong>Todavía no hay nada activado.</strong> Tu plan empieza en cuanto se paga la primera factura, y los miembros reciben sus licencias en ese momento.",
+        "incompleteNeeds": "Para pagar la factura se necesita <code></code>.",
+        "pay": "Pagar {amount}",
+        "paying": "Abriendo el pago…"
       },
       "free": {
         "title": "Esta organización está en el plan gratuito",
@@ -4366,7 +4373,9 @@
         "needs": "Para iniciar una suscripción se necesita <code></code>.",
         "seats": "Licencias",
         "starting": "Iniciando…",
-        "choose": "Elegir plan"
+        "choose": "Elegir plan",
+        "salesOnly": "Este plan se configura con nuestro equipo de ventas.",
+        "talkToSales": "Hablar con ventas"
       },
       "seats": {
         "title": "Cambiar licencias",
@@ -4380,7 +4389,9 @@
         "reducing": "La reducción tiene efecto el {date}. Las licencias que tienes están pagas hasta entonces, así que nadie pierde la suya antes.",
         "rules": "Agregar tiene efecto inmediato y se prorratea; reducir se aplica en la renovación, el {date}.",
         "needs": "Para cambiar licencias se necesita <code></code>.",
-        "queued": "Programado: bajar a <strong>{count, number}</strong> licencias el {date} — {amount} en la renovación."
+        "queued": "Programado: bajar a <strong>{count, number}</strong> licencias el {date} — {amount} en la renovación.",
+        "afterFirstPayment": "Podrás cambiar las licencias cuando se pague la primera factura.",
+        "salesNote": "Tu plan no cubre tantas licencias. <link>Habla con ventas</link> sobre uno más grande."
       },
       "invoices": {
         "none": "Todavía no hay facturas",
@@ -4414,6 +4425,11 @@
         "confirm": "Sí, cancelar al final del período",
         "keep": "Mantenerla",
         "hold": "Mantén pulsado para cancelar al final del periodo"
+      },
+      "errors": {
+        "noProvider": "Todavía no podemos aceptar pagos en esta moneda.",
+        "talkToSales": "Esto lo configura nuestro equipo de ventas. Habla con ventas y lo organizamos.",
+        "paymentUnconfirmed": "Un pago anterior de esta factura aún se está confirmando. Inténtalo de nuevo en unos minutos."
       }
     },
     "settings": {
