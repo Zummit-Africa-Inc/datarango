@@ -1,4 +1,4 @@
-import { TURNSTILE_HOSTS, type TurnstileAction } from "./turnstile";
+import { TURNSTILE_ENABLED, TURNSTILE_HOSTS, type TurnstileAction } from "./turnstile";
 
 const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
@@ -20,6 +20,8 @@ export const verifyTurnstile = async (
   action: TurnstileAction,
   remoteIp: string | null,
 ): Promise<TurnstileVerdict> => {
+  if (!TURNSTILE_ENABLED) return { ok: true };
+
   // Trimmed: a pasted secret with a trailing space or newline is refused by Cloudflare.
   const secret = process.env.TURNSTILE_KEY?.trim();
   if (!secret) {
