@@ -18,6 +18,7 @@ import {
   Skeleton,
   DataTable,
   createColumns,
+  subscriptionStatusTone,
   type Column,
 } from "@datarango/ui";
 
@@ -35,13 +36,6 @@ import {
 import { usePlatformUsers } from "@/hooks/people";
 
 const PAGE_SIZE = 25;
-
-const STATUS_TONE: Record<SubscriptionStatus, "success" | "warning" | "danger" | "neutral"> = {
-  active: "success",
-  pastDue: "warning",
-  suspended: "danger",
-  cancelled: "neutral",
-};
 
 /** Every subscription on Datarango, organisations' and individuals'. */
 export default function BillingPage() {
@@ -135,7 +129,9 @@ const Subscriptions = () => {
           header: "Status",
           cell: ({ row: { original: sub } }) => (
             <div className="flex flex-wrap gap-1">
-              <Badge tone={STATUS_TONE[sub.status]}>{SUBSCRIPTION_STATUS_LABEL[sub.status]}</Badge>
+              <Badge tone={subscriptionStatusTone(sub.status)}>
+                {SUBSCRIPTION_STATUS_LABEL[sub.status]}
+              </Badge>
               {sub.cancelAtPeriodEnd && <Badge tone="warning">Cancelling</Badge>}
             </div>
           ),

@@ -1,0 +1,62 @@
+/**
+ * Subscription states and billing error codes, as the economy service sends
+ * them. Shared by the console (the customer's view) and admin (staff's).
+ */
+
+/**
+ * `incomplete` is a self-serve subscription whose first payment has not
+ * cleared: nothing is granted until it does. Paying the first invoice makes it
+ * `active`; never paying ends in `suspended`. `pastDue` is different: that
+ * customer has paid before and keeps access while a failed renewal is retried.
+ */
+export const SUBSCRIPTION_STATUSES = [
+  "active",
+  "incomplete",
+  "pastDue",
+  "suspended",
+  "cancelled",
+] as const;
+
+export type SubscriptionStatus = (typeof SUBSCRIPTION_STATUSES)[number];
+
+export type SubscriptionStatusTone = "success" | "warning" | "danger" | "neutral";
+
+const STATUS_TONE: Record<SubscriptionStatus, SubscriptionStatusTone> = {
+  active: "success",
+  // Waiting on the customer, not a failure: nothing has been declined.
+  incomplete: "warning",
+  pastDue: "warning",
+  suspended: "danger",
+  cancelled: "neutral",
+};
+
+/** Badge tone for a status. A status this build doesn't know reads as neutral. */
+export const subscriptionStatusTone = (status: string): SubscriptionStatusTone =>
+  STATUS_TONE[status as SubscriptionStatus] ?? "neutral";
+
+/** Plan tiers, as `tier` on a plan or a subscription. */
+export type PlanTier = "free" | "individual" | "student" | "teams" | "enterprise" | "legacy";
+
+/**
+ * Whether a plan can be bought from the plan picker. Enterprise is an annual
+ * contract set up by sales: subscribing to it self-serve is refused with
+ * `billing.talk_to_sales`, so the picker offers a way to reach sales instead.
+ */
+export const isSelfServePlan = (plan: { tier?: string | null }): boolean =>
+  plan.tier !== "enterprise";
+
+/** Billing error codes that have their own translated message. */
+export type BillingErrorKey = "noProvider" | "talkToSales" | "paymentUnconfirmed";
+
+const ERROR_KEYS: Record<string, BillingErrorKey> = {
+  "billing.no_provider": "noProvider",
+  "billing.talk_to_sales": "talkToSales",
+  "billing.payment_unconfirmed": "paymentUnconfirmed",
+};
+
+/**
+ * The message key for a billing error code (`ApiError.code`), or `null` when
+ * the code has no message of its own and the service's text should be shown.
+ */
+export const billingErrorKey = (code: string | null | undefined): BillingErrorKey | null =>
+  (code && Object.hasOwn(ERROR_KEYS, code) ? ERROR_KEYS[code] : null) ?? null;

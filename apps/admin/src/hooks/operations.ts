@@ -8,6 +8,7 @@ import {
   orgNameKey,
   orgNameStatus,
   useDebounce,
+  type SubscriptionStatus,
   type OrgNameCheck,
 } from "@datarango/ui";
 
@@ -515,10 +516,15 @@ export const useRepriceBand = () =>
 
 // ── Subscriptions (economy) ──────────────────────────────────────────────────
 
-export type SubscriptionStatus = "active" | "pastDue" | "suspended" | "cancelled";
+export type { SubscriptionStatus };
 
+/**
+ * In the order the list filter offers them. `incomplete` is a self-serve
+ * subscription whose first payment has not cleared: it grants nothing yet.
+ */
 export const SUBSCRIPTION_STATUS_LABEL: Record<SubscriptionStatus, string> = {
   active: "Active",
+  incomplete: "Awaiting first payment",
   pastDue: "Past due",
   suspended: "Suspended",
   cancelled: "Cancelled",

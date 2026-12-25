@@ -166,6 +166,23 @@ describe("createClient: error mapping", () => {
     expect(error.problem).toEqual(problem);
   });
 
+  it("exposes the service's error code, sent as the problem's type", async () => {
+    const { api } = setup([
+      json(
+        {
+          type: "billing.payment_unconfirmed",
+          title: "A payment for this invoice is still being confirmed. Try again shortly.",
+          status: 400,
+        },
+        400,
+      ),
+    ]);
+
+    const error = await rejection(api.post("/economy/billing/invoices/1/pay"));
+
+    expect(error.code).toBe("billing.payment_unconfirmed");
+  });
+
   it("uses the problem's title when it has no detail, and no field errors", async () => {
     const { api } = setup([json({ type: "about:blank", title: "Forbidden", status: 403 }, 403)]);
 

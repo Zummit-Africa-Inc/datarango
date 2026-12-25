@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  SUBSCRIPTION_STATUSES,
+  billingErrorKey,
+  isSelfServePlan,
+  subscriptionStatusTone,
+} from "./billing";
+import en from "../languages/en.json";
+
+describe("subscription statuses", () => {
+  it("lists every status the economy service sends, incomplete included", () => {
+    expect([...SUBSCRIPTION_STATUSES].sort()).toEqual(
+      ["active", "cancelled", "incomplete", "pastDue", "suspended"].sort(),
+    );
+  });
+
+  it("only shows an active subscription as healthy", () => {
+    expect(subscriptionStatusTone("active")).toBe("success");
+    for (const status of SUBSCRIPTION_STATUSES.filter((s) => s !== "active")) {
+      expect(subscriptionStatusTone(status)).not.toBe("success");
+    }
+  });
+
+  it("shows a subscription waiting for its first payment as a warning, not an error", () => {
+    expect(subscriptionStatusTone("incomplete")).toBe("warning");
+    expect(subscriptionStatusTone("suspended")).toBe("danger");
+  });
+
+  it("shows a status it doesn't know as neutral", () => {
+    expect(subscriptionStatusTone("somethingNew")).toBe("neutral");
+  });
+
+  it("has a console label for every status", () => {
+    expect(Object.keys(en.console.billing.summary.status).sort()).toEqual(
+      [...SUBSCRIPTION_STATUSES].sort(),
+    );
+  });
+});
+
+describe("isSelfServePlan", () => {
+  it("keeps Enterprise out of the self-serve plan picker", () => {
+    expect(isSelfServePlan({ tier: "enterprise" })).toBe(false);
+  });
+
+  it("lets every other tier be bought, and a plan with no tier", () => {
+    for (const tier of ["free", "individual", "student", "teams", "legacy"]) {
+      expect(isSelfServePlan({ tier })).toBe(true);
+    }
+    expect(isSelfServePlan({})).toBe(true);
+    expect(isSelfServePlan({ tier: null })).toBe(true);
+  });
+});
+
+describe("billingErrorKey", () => {
+  it("maps the billing codes that have their own message", () => {
+    expect(billingErrorKey("billing.no_provider")).toBe("noProvider");
+    expect(billingErrorKey("billing.talk_to_sales")).toBe("talkToSales");
+    expect(billingErrorKey("billing.payment_unconfirmed")).toBe("paymentUnconfirmed");
+  });
+
+  it("returns null for any other code, so the service's message is shown", () => {
+    expect(billingErrorKey("billing.declined")).toBeNull();
+    expect(billingErrorKey("about:blank")).toBeNull();
+    expect(billingErrorKey("toString")).toBeNull();
+    expect(billingErrorKey("")).toBeNull();
+    expect(billingErrorKey(undefined)).toBeNull();
+    expect(billingErrorKey(null)).toBeNull();
+  });
+
+  it("has an English message for every key it can return", () => {
+    const messages = en.console.billing.errors;
+    for (const code of [
+      "billing.no_provider",
+      "billing.talk_to_sales",
+      "billing.payment_unconfirmed",
+    ]) {
+      expect(messages[billingErrorKey(code)!]).toBeTruthy();
+    }
+  });
+});

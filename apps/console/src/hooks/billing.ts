@@ -1,8 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useApi } from "@datarango/api";
-import { toast } from "@datarango/ui";
+import { useApi, type ApiError } from "@datarango/api";
+import { billingErrorKey, toast, type PlanTier, type SubscriptionStatus } from "@datarango/ui";
 
 /**
  * The org's subscription, seats and invoices.
@@ -14,7 +14,7 @@ import { toast } from "@datarango/ui";
  * `orgScoped` exists for, and it is left at its default (true) on purpose.
  */
 
-export type SubscriptionStatus = "active" | "pastDue" | "suspended" | "cancelled";
+export type { PlanTier, SubscriptionStatus };
 export type PlanKind = "free" | "flat" | "perSeat";
 export type PlanAudience = "business" | "consumer";
 export type BillingInterval = "monthly" | "yearly";
@@ -31,6 +31,8 @@ export interface Plan {
   /** Minor units — kobo for NGN, cents for USD. Never a decimal. */
   unitAmountMinor: number;
   interval: BillingInterval;
+  /** Enterprise is sold by sales, never from the plan picker. */
+  tier: PlanTier;
 }
 
 export interface Subscription {
@@ -41,11 +43,13 @@ export interface Subscription {
   currency: string;
   unitAmountMinor: number;
   interval: BillingInterval;
+  tier: PlanTier;
   status: SubscriptionStatus;
   /**
    * Whether the subscription currently entitles anybody to anything. Sent by
    * the server rather than derived here, because which statuses grant access is
-   * a domain rule (`pastDue` does) and two copies of it would drift.
+   * a domain rule (`pastDue` does, `incomplete` does not) and two copies of it
+   * would drift.
    */
   grantsAccess: boolean;
   licensedSeats: number;
@@ -135,20 +139,41 @@ const toCheckout = (url: string | null | undefined) => {
 };
 
 /**
+ * Shows a failed billing request. The codes with their own translated message
+ * (no provider for the currency, a plan only sales can set up, an earlier
+ * charge still unconfirmed) use it; anything else shows the service's text.
+ */
+const useBillingErrorToast = () => {
+  const t = useTranslations("console.billing.errors");
+  return (error: ApiError) => {
+    const key = billingErrorKey(error.code);
+    toast.error(key ? t(key) : error.message);
+  };
+};
+
+/**
  * Starts a subscription. With no card on file the first invoice is paid on
  * Paystack's page, which keeps the card for renewals: the browser goes there.
+ *
+ * The subscription that comes back is `incomplete` until that invoice is paid,
+ * so "started" is only said when nothing was left to pay.
  */
 export const useSubscribe = () => {
   const t = useTranslations("console.toasts");
+  const onError = useBillingErrorToast();
   return useApi.mutation<
     { planCode: string; seats: number },
     { subscription: Subscription; checkoutUrl?: string | null; checkoutError?: string | null }
   >("/economy/billing", {
     invalidates: [BILLING],
+    toast: { error: false },
+    onError,
     onSuccess: (r) => {
       if (toCheckout(r.checkoutUrl)) return;
       if (r.checkoutError) toast.error(r.checkoutError);
-      else toast.success(t("subscriptionStarted"));
+      // Still waiting for its first payment: the billing page says so and
+      // offers the invoice, so there is nothing to announce yet.
+      else if (r.subscription.status !== "incomplete") toast.success(t("subscriptionStarted"));
     },
   });
 };
@@ -161,20 +186,26 @@ export const useSubscribe = () => {
  * things (one applies now, one queues for renewal), so a guessed local state
  * would show the wrong one half the time.
  */
-export const useSetSeats = () =>
-  useApi.mutation<{ seats: number }, { seats: SeatLedger }>("/economy/billing/seats", {
+export const useSetSeats = () => {
+  const onError = useBillingErrorToast();
+  return useApi.mutation<{ seats: number }, { seats: SeatLedger }>("/economy/billing/seats", {
     method: "PUT",
     invalidates: [BILLING],
+    toast: { error: false },
+    onError,
   });
+};
 
-/** What a customer presses after fixing their card. */
 /** Pays an invoice: on the saved card, or on Paystack's page when there isn't one. */
 export const usePayInvoice = () => {
   const t = useTranslations("console.toasts");
+  const onError = useBillingErrorToast();
   return useApi.mutation<{ invoiceId: string }, { invoice: Invoice; checkoutUrl?: string | null }>(
     (v) => `/economy/billing/invoices/${v.invoiceId}/pay`,
     {
       invalidates: [BILLING],
+      toast: { error: false },
+      onError,
       onSuccess: (r) => {
         if (!toCheckout(r.checkoutUrl)) toast.success(t("paymentDone"));
       },
@@ -201,11 +232,13 @@ export const usePaymentMethod = (orgId: string | null, enabled = true) =>
   );
 
 /** Opens Paystack's page for a small charge that saves a new card; refunded once saved. */
-export const useChangeCard = () =>
-  useApi.mutation<Record<string, never>, { checkoutUrl: string; amountMinor: number }>(
+export const useChangeCard = () => {
+  const onError = useBillingErrorToast();
+  return useApi.mutation<Record<string, never>, { checkoutUrl: string; amountMinor: number }>(
     "/economy/billing/payment-method",
-    { onSuccess: (r) => toCheckout(r.checkoutUrl) },
+    { toast: { error: false }, onError, onSuccess: (r) => toCheckout(r.checkoutUrl) },
   );
+};
 
 export const useConfirmCardChange = () =>
   useApi.mutation<

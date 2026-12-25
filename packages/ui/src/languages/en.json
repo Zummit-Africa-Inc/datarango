@@ -4329,7 +4329,8 @@
           "active": "Active",
           "pastDue": "Payment overdue",
           "suspended": "Suspended",
-          "cancelled": "Canceled"
+          "cancelled": "Canceled",
+          "incomplete": "Waiting for first payment"
         },
         "seats": "Seats",
         "inUse": "{used, number} <muted>of {licensed, number} in use</muted>",
@@ -4340,7 +4341,8 @@
         "nextRenewal": "Next renewal",
         "unpaid": "{count, plural, one {# unpaid invoice} other {# unpaid invoices}}",
         "ends": "Ends {date}",
-        "renews": "Renews {date}"
+        "renews": "Renews {date}",
+        "startsWhenPaid": "Seats start once the first invoice is paid"
       },
       "planDetails": {
         "title": "Current plan",
@@ -4358,7 +4360,12 @@
         "suspendedBody": "We tried four times over two weeks and couldn't collect, so seat access has stopped. Paying the outstanding invoice reinstates it immediately — nobody has to be re-invited, and courses your members already started stay theirs.",
         "failedBody": "<strong>Your members keep working.</strong> Nothing has been switched off — we'll retry automatically over the next two weeks, and paying now stops the retries.",
         "retrying": "Retrying…",
-        "retry": "Retry {amount}"
+        "retry": "Retry {amount}",
+        "incomplete": "Waiting for your first payment",
+        "incompleteBody": "<strong>Nothing is switched on yet.</strong> Your plan starts as soon as the first invoice is paid, and members get their seats at that moment.",
+        "incompleteNeeds": "Paying the invoice needs <code></code>.",
+        "pay": "Pay {amount}",
+        "paying": "Opening payment…"
       },
       "free": {
         "title": "This organization is on the free tier",
@@ -4366,7 +4373,9 @@
         "needs": "Starting a subscription needs <code></code>.",
         "seats": "Seats",
         "starting": "Starting…",
-        "choose": "Choose plan"
+        "choose": "Choose plan",
+        "salesOnly": "This plan is set up with our sales team.",
+        "talkToSales": "Talk to sales"
       },
       "seats": {
         "title": "Change seats",
@@ -4380,7 +4389,9 @@
         "reducing": "Reducing takes effect on {date}. The seats you have are paid for until then, so nobody loses one early.",
         "rules": "Adding takes effect immediately and is prorated; reducing applies at renewal on {date}.",
         "needs": "Changing seats needs <code></code>.",
-        "queued": "Queued: dropping to <strong>{count, number}</strong> seats on {date} — {amount} at renewal."
+        "queued": "Queued: dropping to <strong>{count, number}</strong> seats on {date} — {amount} at renewal.",
+        "afterFirstPayment": "You can change seats once the first invoice is paid.",
+        "salesNote": "Your plan doesn't cover that many seats. <link>Talk to sales</link> about a larger one."
       },
       "invoices": {
         "none": "No invoices yet",
@@ -4414,6 +4425,11 @@
         "confirm": "Yes, cancel at period end",
         "keep": "Keep it",
         "hold": "Hold to cancel at period end"
+      },
+      "errors": {
+        "noProvider": "We can't take payment in this currency yet.",
+        "talkToSales": "This is set up by our sales team. Talk to sales and we'll arrange it.",
+        "paymentUnconfirmed": "An earlier payment for this invoice is still being confirmed. Try again in a few minutes."
       }
     },
     "settings": {

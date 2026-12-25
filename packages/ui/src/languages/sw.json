@@ -4329,7 +4329,8 @@
           "active": "Hai",
           "pastDue": "Malipo yamechelewa",
           "suspended": "Umesimamishwa",
-          "cancelled": "Umeghairiwa"
+          "cancelled": "Umeghairiwa",
+          "incomplete": "Unasubiri malipo ya kwanza"
         },
         "seats": "Nafasi",
         "inUse": "{used, number} <muted>kati ya {licensed, number} zinatumika</muted>",
@@ -4340,7 +4341,8 @@
         "nextRenewal": "Usasishaji unaofuata",
         "unpaid": "{count, plural, one {Ankara # haijalipwa} other {Ankara # hazijalipwa}}",
         "ends": "Unaisha {date}",
-        "renews": "Unasasishwa {date}"
+        "renews": "Unasasishwa {date}",
+        "startsWhenPaid": "Nafasi zinaanza mara ankara ya kwanza inapolipwa"
       },
       "planDetails": {
         "title": "Mpango wa sasa",
@@ -4358,7 +4360,12 @@
         "suspendedBody": "Tulijaribu mara nne kwa wiki mbili na hatukuweza kutoza, kwa hivyo ufikiaji wa nafasi umesimama. Kulipa ankara inayodaiwa kunaurejesha mara moja — hakuna anayehitaji kualikwa tena, na kozi ambazo wanachama wako wameshaanza zinabaki kuwa zao.",
         "failedBody": "<strong>Wanachama wako bado wanafanya kazi.</strong> Hakuna kilichozimwa — tutajaribu tena kiotomatiki katika wiki mbili zijazo, na kulipa sasa kunasimamisha majaribio hayo.",
         "retrying": "Inajaribu tena…",
-        "retry": "Jaribu tena {amount}"
+        "retry": "Jaribu tena {amount}",
+        "incomplete": "Tunasubiri malipo yako ya kwanza",
+        "incompleteBody": "<strong>Hakuna kilichowashwa bado.</strong> Mpango wako unaanza mara tu ankara ya kwanza inapolipwa, na wanachama wanapata nafasi zao wakati huo.",
+        "incompleteNeeds": "Kulipa ankara kunahitaji <code></code>.",
+        "pay": "Lipa {amount}",
+        "paying": "Inafungua malipo…"
       },
       "free": {
         "title": "Shirika hili liko kwenye mpango wa bure",
@@ -4366,7 +4373,9 @@
         "needs": "Kuanzisha usajili kunahitaji <code></code>.",
         "seats": "Nafasi",
         "starting": "Inaanzisha…",
-        "choose": "Chagua mpango"
+        "choose": "Chagua mpango",
+        "salesOnly": "Mpango huu huandaliwa pamoja na timu yetu ya mauzo.",
+        "talkToSales": "Wasiliana na timu ya mauzo"
       },
       "seats": {
         "title": "Badilisha nafasi",
@@ -4380,7 +4389,9 @@
         "reducing": "Upunguzaji unaanza {date}. Nafasi ulizonazo zimelipwa hadi wakati huo, kwa hivyo hakuna anayepoteza yake mapema.",
         "rules": "Kuongeza kunaanza mara moja na kunatozwa kwa uwiano; kupunguza kunatumika wakati wa usasishaji, {date}.",
         "needs": "Kubadilisha nafasi kunahitaji <code></code>.",
-        "queued": "Imepangwa: kushuka hadi nafasi <strong>{count, number}</strong> tarehe {date} — {amount} wakati wa usasishaji."
+        "queued": "Imepangwa: kushuka hadi nafasi <strong>{count, number}</strong> tarehe {date} — {amount} wakati wa usasishaji.",
+        "afterFirstPayment": "Unaweza kubadilisha nafasi baada ya ankara ya kwanza kulipwa.",
+        "salesNote": "Mpango wako haujumuishi nafasi nyingi hivyo. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi."
       },
       "invoices": {
         "none": "Bado hakuna ankara",
@@ -4414,6 +4425,11 @@
         "confirm": "Ndiyo, ghairi mwishoni mwa kipindi",
         "keep": "Uache uendelee",
         "hold": "Shikilia ili kughairi mwisho wa kipindi"
+      },
+      "errors": {
+        "noProvider": "Bado hatuwezi kupokea malipo kwa sarafu hii.",
+        "talkToSales": "Hili huandaliwa na timu yetu ya mauzo. Wasiliana nao nasi tutalishughulikia.",
+        "paymentUnconfirmed": "Malipo ya awali ya ankara hii bado yanathibitishwa. Jaribu tena baada ya dakika chache."
       }
     },
     "settings": {

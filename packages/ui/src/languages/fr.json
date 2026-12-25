@@ -4329,7 +4329,8 @@
           "active": "Actif",
           "pastDue": "Paiement en retard",
           "suspended": "Suspendu",
-          "cancelled": "Annulé"
+          "cancelled": "Annulé",
+          "incomplete": "En attente du premier paiement"
         },
         "seats": "Places",
         "inUse": "{used, number} <muted>sur {licensed, number} utilisées</muted>",
@@ -4340,7 +4341,8 @@
         "nextRenewal": "Prochain renouvellement",
         "unpaid": "{count, plural, one {# facture impayée} other {# factures impayées}}",
         "ends": "Prend fin le {date}",
-        "renews": "Renouvellement le {date}"
+        "renews": "Renouvellement le {date}",
+        "startsWhenPaid": "Les places sont activées dès que la première facture est payée"
       },
       "planDetails": {
         "title": "Formule actuelle",
@@ -4358,7 +4360,12 @@
         "suspendedBody": "Nous avons essayé quatre fois en deux semaines sans parvenir à encaisser : l'accès aux places est donc coupé. Payer la facture en attente le rétablit immédiatement — personne n'a besoin d'être réinvité, et les cours que vos membres ont commencés restent les leurs.",
         "failedBody": "<strong>Vos membres continuent de travailler.</strong> Rien n'a été coupé — nous réessaierons automatiquement au cours des deux prochaines semaines, et payer maintenant arrête les nouvelles tentatives.",
         "retrying": "Nouvelle tentative…",
-        "retry": "Réessayer {amount}"
+        "retry": "Réessayer {amount}",
+        "incomplete": "En attente de votre premier paiement",
+        "incompleteBody": "<strong>Rien n'est encore activé.</strong> Votre formule démarre dès que la première facture est payée, et vos membres reçoivent leurs places à ce moment-là.",
+        "incompleteNeeds": "Payer la facture nécessite <code></code>.",
+        "pay": "Payer {amount}",
+        "paying": "Ouverture du paiement…"
       },
       "free": {
         "title": "Cette organisation est sur l'offre gratuite",
@@ -4366,7 +4373,9 @@
         "needs": "Démarrer un abonnement nécessite <code></code>.",
         "seats": "Places",
         "starting": "Démarrage…",
-        "choose": "Choisir cette formule"
+        "choose": "Choisir cette formule",
+        "salesOnly": "Cette formule est mise en place avec notre équipe commerciale.",
+        "talkToSales": "Contacter l'équipe commerciale"
       },
       "seats": {
         "title": "Modifier les places",
@@ -4380,7 +4389,9 @@
         "reducing": "La réduction prend effet le {date}. Vos places sont payées jusque-là : personne n'en perd une avant.",
         "rules": "Les ajouts prennent effet immédiatement au prorata ; les réductions s'appliquent au renouvellement, le {date}.",
         "needs": "Modifier les places nécessite <code></code>.",
-        "queued": "Prévu : passage à <strong>{count, number}</strong> places le {date} — {amount} au renouvellement."
+        "queued": "Prévu : passage à <strong>{count, number}</strong> places le {date} — {amount} au renouvellement.",
+        "afterFirstPayment": "Vous pourrez modifier les places une fois la première facture payée.",
+        "salesNote": "Votre formule ne couvre pas autant de places. <link>Contactez l'équipe commerciale</link> pour une formule plus grande."
       },
       "invoices": {
         "none": "Aucune facture pour l'instant",
@@ -4414,6 +4425,11 @@
         "confirm": "Oui, annuler en fin de période",
         "keep": "Le conserver",
         "hold": "Maintenir pour annuler en fin de période"
+      },
+      "errors": {
+        "noProvider": "Nous ne pouvons pas encore accepter de paiement dans cette devise.",
+        "talkToSales": "Ceci est mis en place par notre équipe commerciale. Contactez-la et nous nous en occupons.",
+        "paymentUnconfirmed": "Un paiement précédent pour cette facture est encore en cours de confirmation. Réessayez dans quelques minutes."
       }
     },
     "settings": {
