@@ -24,6 +24,7 @@ import {
   createColumns,
   useClientPage,
   type Column,
+  useTabParam,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
@@ -40,6 +41,8 @@ import {
   type FlagOrg,
 } from "@/hooks/flags";
 import { usePlatformOrgs } from "@/hooks/operations";
+
+const FLAG_TABS = ["flags", "changes"] as const;
 
 const KEY = /^[a-z0-9][a-z0-9._-]{1,79}$/;
 
@@ -75,7 +78,7 @@ const Flags = () => {
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<FeatureFlag | null>(null);
   const [deleting, setDeleting] = useState<FeatureFlag | null>(null);
-  const [tab, setTab] = useState<"flags" | "changes">("flags");
+  const [tab, setTab] = useTabParam(FLAG_TABS, "flags");
   const flags = useMemo(() => data?.flags ?? [], [data]);
   const paged = useClientPage(flags);
   const columns = useMemo(
@@ -179,7 +182,7 @@ const Flags = () => {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <TabList
           activeTab={tab}
-          onTabChange={(v) => setTab(v as "flags" | "changes")}
+          onTabChange={setTab}
           tabs={[
             { value: "flags", label: `Flags (${flags.length})` },
             { value: "changes", label: "Changes" },

@@ -22,11 +22,14 @@ import {
   TabPanel,
   createColumns,
   type Column,
+  useTabParam,
 } from "@datarango/ui";
 import type { CourseForumSummary, DashboardScope, ModerationLogEntry, RecentThread } from "./types";
 import { useForumDashboard, useModerationLog } from "./hooks";
 import { CourseForum } from "./course-forum";
 import { useAgo } from "./forum-ui";
+
+const DASHBOARD_TABS = ["overview", "log"] as const;
 
 const ROLES = ["creator", "organization", "staff"] as const;
 const ACTIONS = [
@@ -58,7 +61,8 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
   const ago = useAgo();
   const [course, setCourse] = useState<{ id: string; title: string } | null>(null);
   const [thread, setThread] = useState<string | null>(null);
-  const [tab, setTab] = useState("overview");
+  // The open tab lives in the URL (?forum=; the page around it may use ?tab=).
+  const [tab, setTab] = useTabParam(DASHBOARD_TABS, "overview", "forum");
   const { data, isLoading, error } = useForumDashboard(scope);
 
   if (course) {

@@ -24,6 +24,7 @@ import {
   formatMoney,
   useClientPage,
   type Column,
+  useTabParam,
 } from "@datarango/ui";
 
 import { ExportButton } from "@/components/export-button";
@@ -37,6 +38,8 @@ import {
   type PrizePayoutRow,
 } from "@/hooks/arena";
 
+const PAYOUT_TABS = ["owed", "paid"] as const satisfies readonly PayoutStatus[];
+
 /**
  * Prize money owed to competition winners. Payment happens outside the
  * platform for now; record it here with its reference once it has gone.
@@ -44,7 +47,8 @@ import {
 export default function PrizePayoutsPage() {
   const canPay = useStaffPermission("arena:prizes:payout");
   const canSeeUsers = useStaffPermission("users:accounts:view");
-  const [status, setStatus] = useState<PayoutStatus>("owed");
+  // The open tab lives in the URL (?status=), so a link or a reload lands on it.
+  const [status, setStatus] = useTabParam(PAYOUT_TABS, "owed", "status");
   const { data, isLoading } = usePrizePayouts(status);
   const [paying, setPaying] = useState<PrizePayoutRow | null>(null);
   const items = useMemo(() => data?.payouts ?? [], [data]);
@@ -178,7 +182,7 @@ export default function PrizePayoutsPage() {
     >
       <TabList
         activeTab={status}
-        onTabChange={(v) => setStatus(v as PayoutStatus)}
+        onTabChange={setStatus}
         tabs={[
           { value: "owed", label: "Owed" },
           { value: "paid", label: "Paid" },

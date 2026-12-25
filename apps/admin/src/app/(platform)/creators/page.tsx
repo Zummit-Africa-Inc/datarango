@@ -23,6 +23,7 @@ import {
   TabList,
   createColumns,
   type Column,
+  useTabParam,
 } from "@datarango/ui";
 
 import { CreatorShareDialog } from "@/components/creator-share-dialog";
@@ -47,6 +48,8 @@ import {
   type PlatformUser,
 } from "@/hooks/people";
 
+const CREATOR_TABS = ["creators", "invitations"] as const;
+
 const PAGE_SIZE = 25;
 
 /**
@@ -59,7 +62,7 @@ export default function CreatorsPage() {
   const canRead = useStaffPermission("creator:courses:view");
   const canSeeInvites = useStaffPermission("users:accounts:view");
   const canInvite = useStaffPermission("users:accounts:manage");
-  const [tab, setTab] = useState<"creators" | "invitations">("creators");
+  const [tab, setTab] = useTabParam(CREATOR_TABS, "creators");
   const [inviting, setInviting] = useState(false);
 
   return (
@@ -80,7 +83,7 @@ export default function CreatorsPage() {
       {canSeeInvites && (
         <TabList
           activeTab={tab}
-          onTabChange={(v) => setTab(v as "creators" | "invitations")}
+          onTabChange={setTab}
           tabs={[
             { value: "creators", label: "Creators" },
             { value: "invitations", label: "Invitations" },

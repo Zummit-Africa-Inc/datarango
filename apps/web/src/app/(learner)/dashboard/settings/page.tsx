@@ -2,9 +2,8 @@
 
 import { FLAGS, useFlag } from "@datarango/api";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
 
-import { PageLayout, TabList, TabPanel, ThemeSelect } from "@datarango/ui";
+import { PageLayout, TabList, TabPanel, ThemeSelect, useTabParam } from "@datarango/ui";
 
 import { NotificationPreferences } from "@/components/settings/notification-preferences";
 import { NotificationInbox } from "@/components/settings/notification-inbox";
@@ -30,16 +29,10 @@ const TABS = [
 export default function SettingsPage() {
   const selfDeletion = useFlag(FLAGS.accountSelfDeletion);
   const t = useTranslations("settings");
-  const [activeTab, setActiveTab] = useState<string>("profile");
+  // ?tab=notifications is where every email's unsubscribe link lands; the
+  // open tab stays in the URL, so a reload lands on it too.
+  const [activeTab, setActiveTab] = useTabParam(TABS, "profile");
   const tabs = TABS.map((value) => ({ value, label: t(`tabs.${value}`) }));
-
-  // ?tab=notifications is where every email's unsubscribe link lands. Read
-  // after mount rather than with useSearchParams, which would need a Suspense
-  // boundary around the whole page for static rendering.
-  useEffect(() => {
-    const tab = new URLSearchParams(window.location.search).get("tab");
-    if (tab && (TABS as readonly string[]).includes(tab)) setActiveTab(tab);
-  }, []);
 
   return (
     <PageLayout title={t("title")} subtitle={t("subtitle")}>

@@ -6,7 +6,7 @@ import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
-import { useTabParam } from "@/hooks/use-tab-param";
+import { useTabParam } from "@datarango/ui";
 import { DomainsAndSso } from "@/components/org-sso-settings";
 import {
   Badge,

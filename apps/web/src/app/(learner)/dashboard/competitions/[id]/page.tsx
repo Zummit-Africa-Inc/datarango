@@ -36,6 +36,7 @@ import {
   usePrizeAmount,
   PrizeShort,
   PrizeSummary,
+  useTabParam,
 } from "@datarango/ui";
 
 import {
@@ -69,6 +70,8 @@ import {
   type MySubmissions,
   type SubmissionStatus,
 } from "@/hooks/arena";
+
+const COMPETITION_TABS = ["leaderboard", "submissions", "rules"] as const;
 
 /** Day, month and time: when a competition opens, closes, or got a submission. */
 const DATE_TIME = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } as const;
@@ -164,7 +167,8 @@ export default function CompetitionDetailPage() {
   const deadlineLabel = useDeadlineLabel();
   const metricLabel = useMetricLabel();
   const competitionId = useParams().id as string;
-  const [tab, setTab] = useState("leaderboard");
+  // The open tab lives in the URL (?tab=), so a link or a reload lands on it.
+  const [tab, setTab] = useTabParam(COMPETITION_TABS, "leaderboard");
   const now = useNow();
   const user = useUser();
 

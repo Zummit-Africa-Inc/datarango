@@ -23,7 +23,7 @@ import {
   cn,
 } from "@datarango/ui";
 
-import { useTabParam } from "@/hooks/use-tab-param";
+import { useTabParam } from "@datarango/ui";
 import { OrgCoursePurchase } from "@/components/org-course-purchase";
 import {
   BackButton,
