@@ -29,8 +29,20 @@ describe("siblingOrigin", () => {
     ["web", "https://admin.datarango.com", "https://datarango.com"],
     ["console", "https://datarango.com/for-teams", "https://console.datarango.com"],
     ["console", "https://www.datarango.com", "https://console.datarango.com"],
-    ["studio", "https://datarango.zummitafrica.com", "https://datarango-studio.zummitafrica.com"],
   ] as const)("follows a subdomain per app: %s from %s", (app, here, expected) => {
+    expect(siblingOrigin(app, here)).toBe(expected);
+  });
+
+  it.each([
+    [
+      "console",
+      "https://datarango.zummitafrica.com/signup",
+      "https://datarango-console.vercel.app",
+    ],
+    ["studio", "https://datarango.zummitafrica.com", "https://datarango-studio.vercel.app"],
+    ["admin", "https://datarango.zummitafrica.com", "https://datarango-admin.vercel.app"],
+    ["web", "https://datarango.zummitafrica.com/pricing", "https://datarango.zummitafrica.com"],
+  ] as const)("leaves a web-only domain for the hosted apps: %s from %s", (app, here, expected) => {
     expect(siblingOrigin(app, here)).toBe(expected);
   });
 

@@ -21,6 +21,15 @@ const PORTS: Record<DatarangoApp, string> = {
 const APPS = Object.keys(PORTS) as DatarangoApp[];
 const SUFFIX = new RegExp(`-(${APPS.join("|")})$`);
 
+/**
+ * Domains that serve the web app only. The other apps have no host under
+ * them, so their links go to the hosted apps named here instead of to a
+ * made-up `datarango-console.zummitafrica.com`.
+ */
+const WEB_ONLY_HOSTS: Record<string, (app: DatarangoApp) => string> = {
+  "datarango.zummitafrica.com": (app) => `datarango-${app}.vercel.app`,
+};
+
 const isLocal = (hostname: string) =>
   hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
 
@@ -36,6 +45,8 @@ const isAddress = (hostname: string) => /^[\d.]+$/.test(hostname) || hostname.st
  * - A subdomain per app: `console.datarango.com` → `studio.datarango.com`, and
  *   web on the bare domain: `console.datarango.com` → `datarango.com`,
  *   `www.datarango.com` → `console.datarango.com`.
+ * - A domain that serves web only (`WEB_ONLY_HOSTS`):
+ *   `datarango.zummitafrica.com` → `datarango-console.vercel.app`.
  *
  * Null when the address gives nothing to go on (a bare IP on an unknown port).
  */
@@ -53,6 +64,13 @@ export const siblingOrigin = (app: DatarangoApp, here: string | URL): string | n
     return target.origin;
   }
   if (isLocal(url.hostname) || isAddress(url.hostname)) return null;
+
+  const elsewhere = WEB_ONLY_HOSTS[url.hostname];
+  if (elsewhere) {
+    if (app === "web") return url.origin;
+    target.hostname = elsewhere(app);
+    return target.origin;
+  }
 
   const [first = "", ...rest] = url.hostname.split(".");
   const parent = rest.join(".");
