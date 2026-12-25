@@ -5,7 +5,23 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+/**
+ * Passkey prompts from the Trustaige frame (TRUSTAIGE.md §13.1): a
+ * cross-origin frame may only ask for a passkey if this page allows its
+ * origin. Nothing else is restricted here.
+ */
+const PERMISSIONS_POLICY = 'publickey-credentials-get=(self "https://id.trustaige.com")';
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "Permissions-Policy", value: PERMISSIONS_POLICY }],
+      },
+    ];
+  },
+
   // Docker only, and set by the Dockerfile. It is not merely unnecessary
   // elsewhere: `next start` prints "does not work with output: standalone" and
   // is only accidentally fine today because .next still holds the ordinary
