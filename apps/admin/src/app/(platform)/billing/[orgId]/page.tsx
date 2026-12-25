@@ -25,6 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
+  subscriptionStatusTone,
   useClientPage,
   type Column,
 } from "@datarango/ui";
@@ -34,6 +35,7 @@ import { ExportButton } from "@/components/export-button";
 import { InvoiceStatusBadge, SendInvoiceDialog } from "@/components/invoice-ui";
 import { Notice, formatDate } from "@/components/people-ui";
 import {
+  SUBSCRIPTION_STATUS_LABEL,
   formatMoney,
   useBillingPlans,
   useOrgBilling,
@@ -46,6 +48,7 @@ import {
   type OrgInvoiceRow,
   type OrgSubscription,
   type PriceOverride,
+  type SubscriptionStatus,
 } from "@/hooks/operations";
 
 /**
@@ -211,7 +214,9 @@ const Subscription = ({ sub }: { sub: OrgSubscription }) => (
   <section className="border-border bg-card rounded-xs border p-5">
     <div className="mb-2 flex flex-wrap items-center gap-2">
       <h2 className="text-foreground text-sm font-medium">{sub.planName}</h2>
-      <Badge tone={sub.grantsAccess ? "success" : "danger"}>{sub.status}</Badge>
+      <Badge tone={subscriptionStatusTone(sub.status)}>
+        {SUBSCRIPTION_STATUS_LABEL[sub.status as SubscriptionStatus] ?? sub.status}
+      </Badge>
       {sub.priceSource === "override" && <Badge tone="primary">Negotiated price</Badge>}
       {sub.cancelAtPeriodEnd && <Badge tone="warning">Cancels at period end</Badge>}
     </div>
