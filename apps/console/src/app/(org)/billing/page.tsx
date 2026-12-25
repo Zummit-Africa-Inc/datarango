@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { AlertTriangle, CreditCard, Minus, Plus, Receipt, Users } from "lucide-react";
+import { AlertTriangle, Clock, CreditCard, Minus, Plus, Receipt, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -22,6 +22,9 @@ import {
   useClientPage,
   type Column,
   formatInvoiceNumber,
+  isSelfServePlan,
+  subscriptionStatusTone,
+  useAppOrigin,
   useFormatMoney,
 } from "@datarango/ui";
 import { ExportButton } from "@/components/export-button";
@@ -133,7 +136,13 @@ export default function BillingPage() {
               animated={false}
             >
               <Summary subscription={subscription} seats={seats} invoices={invoices} />
-              {seats && <SeatControl canManage={canManage} seats={seats} />}
+              {seats && (
+                <SeatControl
+                  canManage={canManage}
+                  seats={seats}
+                  awaitingFirstPayment={subscription.status === "incomplete"}
+                />
+              )}
             </TabPanel>
 
             <TabPanel
@@ -156,6 +165,9 @@ export default function BillingPage() {
     </PageLayout>
   );
 }
+
+/** Where "Talk to sales" goes: the contact page on the public site. */
+const useSalesUrl = () => `${useAppOrigin("web")}/contact`;
 
 /** "per seat / month", "year" and so on, for a plan or the subscription made from one. */
 const usePerPeriod = () => {
@@ -183,6 +195,8 @@ const Summary = ({
   const share = licensed > 0 ? Math.min(100, Math.round((used / licensed) * 100)) : 0;
   const due = invoices.filter((i) => i.status === "open" || i.status === "uncollectible");
   const dueTotal = due.reduce((sum, i) => sum + i.totalMinor, 0);
+  // Bought but not paid for yet: no seat is anybody's until the first invoice clears.
+  const awaitingFirstPayment = subscription.status === "incomplete";
 
   return (
     <div className="grid gap-4 lg:grid-cols-3">
@@ -199,14 +213,12 @@ const Summary = ({
           className="mt-3"
           appearance="soft"
           tone={
-            subscription.status === "active"
-              ? "success"
-              : subscription.status === "pastDue"
-                ? "warning"
-                : "danger"
+            subscription.cancelAtPeriodEnd && !awaitingFirstPayment
+              ? "danger"
+              : subscriptionStatusTone(subscription.status)
           }
         >
-          {subscription.cancelAtPeriodEnd
+          {subscription.cancelAtPeriodEnd && !awaitingFirstPayment
             ? t("endsAtPeriodEnd")
             : t(`status.${subscription.status}`)}
         </Badge>
@@ -237,8 +249,13 @@ const Summary = ({
           />
         </div>
         <p className="text-muted-foreground mt-2 text-xs">
-          {seats ? t("free", { count: seats.available }) : ""}
-          {seats?.pendingLicensed != null &&
+          {awaitingFirstPayment
+            ? t("startsWhenPaid")
+            : seats
+              ? t("free", { count: seats.available })
+              : ""}
+          {!awaitingFirstPayment &&
+            seats?.pendingLicensed != null &&
             ` · ${t("pendingFrom", { count: seats.pendingLicensed, date: formatDate(seats.renewsOn) })}`}
         </p>
       </section>
@@ -311,6 +328,11 @@ const PlanDetails = ({ subscription }: { subscription: Subscription }) => {
  * entire reason the state exists between current and suspended — so the message
  * must say so plainly. Telling somebody their team has lost access when it
  * hasn't produces exactly the panic the grace period was designed to avoid.
+ *
+ * `incomplete` is the opposite case and says the opposite thing: the plan was
+ * chosen but its first invoice is unpaid, so nothing is on yet. It is a step
+ * the customer hasn't finished, not a failure, and the way forward is the same
+ * pay-invoice action the other states use.
  */
 const StatusBanner = ({
   subscription,
@@ -329,6 +351,44 @@ const StatusBanner = ({
 
   if (subscription.status === "active" && !subscription.cancelAtPeriodEnd) {
     return null;
+  }
+
+  // Before the cancellation notice: that one says the period is paid for,
+  // which is exactly what has not happened here.
+  if (subscription.status === "incomplete") {
+    return (
+      <div className="border-warning/40 bg-warning-soft rounded-xs border px-4 py-3 text-sm">
+        <p className="text-foreground flex items-center gap-2 font-medium">
+          <Clock className="text-warning size-4" />
+          {t("incomplete")}
+        </p>
+        <p className="text-muted-foreground mt-1">
+          {t.rich("incompleteBody", {
+            strong: (chunks) => <strong className="text-foreground">{chunks}</strong>,
+          })}
+        </p>
+
+        {unpaid &&
+          (canManage ? (
+            <Button
+              className="mt-3"
+              disabled={pay.isPending}
+              onClick={() => pay.mutate({ invoiceId: unpaid.id })}
+              size="sm"
+            >
+              {pay.isPending
+                ? t("paying")
+                : t("pay", { amount: formatMoney(unpaid.totalMinor, unpaid.currency) })}
+            </Button>
+          ) : (
+            <p className="text-muted-foreground mt-2 text-xs">
+              {t.rich("incompleteNeeds", {
+                code: () => <code className="font-mono">org.billing.manage</code>,
+              })}
+            </p>
+          ))}
+      </div>
+    );
   }
 
   if (subscription.cancelAtPeriodEnd) {
@@ -449,6 +509,9 @@ const PlanCard = ({
   const t = useTranslations("console.billing.free");
   const formatMoney = useFormatMoney();
   const perPeriod = usePerPeriod();
+  const salesUrl = useSalesUrl();
+  // Enterprise is a contract sales set up; subscribing to it here is refused.
+  const selfServe = isSelfServePlan(plan);
   return (
     <div className="border-border bg-card flex flex-col gap-3 rounded-xs border p-4">
       <div>
@@ -459,10 +522,23 @@ const PlanCard = ({
         {formatMoney(plan.unitAmountMinor, plan.currency)}
         <span className="text-muted-foreground ms-1 text-sm">{perPeriod(plan)}</span>
       </p>
-      {seatInput}
-      <Button className="mt-auto" disabled={!valid || pending} onClick={onSubscribe}>
-        {pending ? t("starting") : t("choose")}
-      </Button>
+      {selfServe ? (
+        <>
+          {seatInput}
+          <Button className="mt-auto" disabled={!valid || pending} onClick={onSubscribe}>
+            {pending ? t("starting") : t("choose")}
+          </Button>
+        </>
+      ) : (
+        <>
+          <p className="text-muted-foreground text-sm">{t("salesOnly")}</p>
+          <Button asChild className="mt-auto" variant="outline">
+            <a href={salesUrl} rel="noreferrer" target="_blank">
+              {t("talkToSales")}
+            </a>
+          </Button>
+        </>
+      )}
     </div>
   );
 };
@@ -476,8 +552,18 @@ const PlanCard = ({
  * and still usable, so taking it away early would mean either refunding it or
  * confiscating something bought.
  */
-const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boolean }) => {
+const SeatControl = ({
+  seats,
+  canManage,
+  awaitingFirstPayment,
+}: {
+  seats: SeatLedger;
+  canManage: boolean;
+  /** The first invoice is unpaid, so there is no running period to add seats to. */
+  awaitingFirstPayment: boolean;
+}) => {
   const t = useTranslations("console.billing.seats");
+  const salesUrl = useSalesUrl();
   const tc = useTranslations("console.common");
   const formatDate = useFormatDate();
   const formatMoney = useFormatMoney();
@@ -492,6 +578,9 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
   const valid = Number.isInteger(next) && next >= 0;
   const changed = valid && next !== (seats.pendingLicensed ?? seats.licensed);
   const belowConsumed = valid && next < seats.consumed;
+  // The service refused the last change because the plan stops below it (Teams
+  // ends at 25 seats). It knows the limit; this page does not.
+  const needsSales = setSeats.error?.code === "billing.talk_to_sales";
 
   return (
     <div className="border-border bg-card rounded-xs border p-5">
@@ -503,7 +592,9 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
         </span>
       </div>
 
-      {canManage ? (
+      {awaitingFirstPayment ? (
+        <p className="text-muted-foreground text-xs">{t("afterFirstPayment")}</p>
+      ) : canManage ? (
         <>
           <div className="flex flex-wrap items-end gap-2">
             <Button
@@ -554,6 +645,23 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
               t("rules", { date: formatDate(seats.renewsOn) })
             )}
           </p>
+
+          {needsSales && (
+            <p className="text-muted-foreground mt-2 text-xs">
+              {t.rich("salesNote", {
+                link: (chunks) => (
+                  <a
+                    className="text-foreground underline underline-offset-2"
+                    href={salesUrl}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          )}
         </>
       ) : (
         <p className="text-muted-foreground text-xs">
