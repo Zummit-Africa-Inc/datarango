@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   SUBSCRIPTION_STATUSES,
   billingErrorKey,
+  comparePrices,
   isSelfServePlan,
   seatRangeProblem,
   subscriptionStatusTone,
@@ -96,5 +97,30 @@ describe("seat range", () => {
     expect(seatRangeProblem(5000, 26, null)).toBeNull();
     expect(seatRangeProblem(5000, 1, undefined)).toBeNull();
     expect(seatRangeProblem(25, 26, null)).toBe("belowMinimum");
+  });
+});
+
+describe("price comparison", () => {
+  it("sets a negotiated price against the standard one", () => {
+    expect(comparePrices(900_000, 675_000, 20)).toEqual({
+      standardTotalMinor: 18_000_000,
+      negotiatedTotalMinor: 13_500_000,
+      differencePerSeatMinor: -225_000,
+      differenceTotalMinor: -4_500_000,
+      percent: -25,
+      moreThanHalfOff: false,
+    });
+  });
+
+  it("warns past half off, as the service does, and not at exactly half", () => {
+    expect(comparePrices(1000, 500, 1).moreThanHalfOff).toBe(false);
+    expect(comparePrices(1000, 499, 1).moreThanHalfOff).toBe(true);
+  });
+
+  it("has no percentage without a standard price", () => {
+    const free = comparePrices(0, 500, 3);
+    expect(free.percent).toBeNull();
+    expect(free.moreThanHalfOff).toBe(false);
+    expect(free.differenceTotalMinor).toBe(1500);
   });
 });

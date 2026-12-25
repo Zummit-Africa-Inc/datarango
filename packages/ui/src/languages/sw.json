@@ -6181,7 +6181,16 @@
   },
   "admin": {
     "priceOverride": {
-      "reasonMin": "Angalau herufi {min}."
+      "reasonMin": "Angalau herufi {min}.",
+      "compareTitle": "Bei ya kawaida na iliyokubaliwa, kando kwa kando",
+      "perSeat": "Kwa nafasi",
+      "periodTotal": "Nafasi {seats, number}, {interval, select, yearly {kwa mwaka} other {kwa mwezi}}",
+      "standard": "Ya kawaida",
+      "negotiated": "Iliyokubaliwa",
+      "difference": "Tofauti",
+      "warnHalfOff": "Bei hii iko zaidi ya 50% chini ya bei ya kawaida.",
+      "warnFloor": "Bei hii iko chini ya bei ya chini kabisa ya mashirika.",
+      "savedWithWarnings": "Imehifadhiwa. Hakikisha ndivyo ilivyokubaliwa:"
     }
   }
 }

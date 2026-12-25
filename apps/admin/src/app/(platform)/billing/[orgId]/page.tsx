@@ -11,6 +11,7 @@ import {
   Badge,
   Button,
   cn,
+  comparePrices,
   ConfirmDestructive,
   createColumns,
   DataTable,
@@ -117,7 +118,17 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
       )}
 
       {sub && canPrice && (
-        <PriceOverrideForm orgId={orgId} currency={sub.currency} hasOverride={!!activeOverride} />
+        <PriceOverrideForm
+          orgId={orgId}
+          currency={sub.currency}
+          hasOverride={!!activeOverride}
+          // What the organization would pay per seat without a negotiated
+          // price: the active override remembers it; otherwise it is the
+          // subscription's own rate.
+          standardUnitAmountMinor={activeOverride?.standardUnitAmountMinor ?? sub.unitAmountMinor}
+          seats={sub.licensedSeats}
+          interval={sub.interval}
+        />
       )}
 
       <section className="border-border bg-card overflow-x-auto rounded-xs border">
@@ -286,14 +297,26 @@ const SubscribeForm = ({ orgId }: { orgId: string }) => {
 /** The shortest reason the billing service accepts for setting or removing an override. */
 const OVERRIDE_REASON_MIN = 10;
 
+/** The billing service's warning codes for a saved override (§9.1), and their messages. */
+const OVERRIDE_WARNINGS: Record<string, "warnFloor" | "warnHalfOff"> = {
+  below_enterprise_floor: "warnFloor",
+  more_than_half_off: "warnHalfOff",
+};
+
 const PriceOverrideForm = ({
   orgId,
   currency,
   hasOverride,
+  standardUnitAmountMinor,
+  seats,
+  interval,
 }: {
   orgId: string;
   currency: string;
   hasOverride: boolean;
+  standardUnitAmountMinor: number;
+  seats: number;
+  interval: string;
 }) => {
   const set = useSetPriceOverride();
   const remove = useRemovePriceOverride();
@@ -305,6 +328,14 @@ const PriceOverrideForm = ({
   const reasonValid = reason.trim().length >= OVERRIDE_REASON_MIN;
   const minor = Math.round(Number.parseFloat(amount) * 100);
   const busy = set.isPending || remove.isPending;
+  const comparison = minor > 0 ? comparePrices(standardUnitAmountMinor, minor, seats) : null;
+  // What the service said about the override it just saved. Non-blocking: the
+  // price is in force; these are for staff to check it against the deal.
+  const savedWarnings = (set.data?.warnings ?? [])
+    .map((code) => OVERRIDE_WARNINGS[code])
+    .filter((key) => key !== undefined);
+  const signed = (value: number) =>
+    `${value < 0 ? "−" : value > 0 ? "+" : ""}${formatMoney(Math.abs(value), currency)}`;
 
   return (
     <section className="border-border bg-card space-y-4 rounded-xs border p-5">
@@ -355,6 +386,65 @@ const PriceOverrideForm = ({
           </p>
         </div>
       </div>
+      {comparison && (
+        <div className="border-border rounded-xs border p-4">
+          <h3 className="text-foreground text-xs font-medium">{t("compareTitle")}</h3>
+          <table className="mt-2 w-full text-sm">
+            <thead>
+              <tr className="text-muted-foreground text-xs">
+                <th className="py-1 text-start font-normal" />
+                <th className="py-1 text-end font-normal">{t("standard")}</th>
+                <th className="py-1 text-end font-normal">{t("negotiated")}</th>
+                <th className="py-1 text-end font-normal">{t("difference")}</th>
+              </tr>
+            </thead>
+            <tbody className="mono-data">
+              <tr>
+                <th className="text-muted-foreground py-1 text-start text-xs font-normal">
+                  {t("perSeat")}
+                </th>
+                <td className="py-1 text-end">{formatMoney(standardUnitAmountMinor, currency)}</td>
+                <td className="py-1 text-end">{formatMoney(minor, currency)}</td>
+                <td className="py-1 text-end">
+                  {signed(comparison.differencePerSeatMinor)}
+                  {comparison.percent !== null &&
+                    ` (${comparison.percent > 0 ? "+" : ""}${comparison.percent}%)`}
+                </td>
+              </tr>
+              <tr>
+                <th className="text-muted-foreground py-1 text-start text-xs font-normal">
+                  {t("periodTotal", { seats, interval })}
+                </th>
+                <td className="py-1 text-end">
+                  {formatMoney(comparison.standardTotalMinor, currency)}
+                </td>
+                <td className="py-1 text-end">
+                  {formatMoney(comparison.negotiatedTotalMinor, currency)}
+                </td>
+                <td className="py-1 text-end">{signed(comparison.differenceTotalMinor)}</td>
+              </tr>
+            </tbody>
+          </table>
+          {comparison.moreThanHalfOff && (
+            <p className="text-warning mt-2 text-xs" role="status">
+              {t("warnHalfOff")}
+            </p>
+          )}
+        </div>
+      )}
+      {savedWarnings.length > 0 && (
+        <div
+          className="border-warning/40 bg-warning/10 rounded-xs border p-3 text-sm"
+          role="status"
+        >
+          <p className="text-foreground font-medium">{t("savedWithWarnings")}</p>
+          <ul className="text-muted-foreground mt-1 list-disc ps-5">
+            {savedWarnings.map((key) => (
+              <li key={key}>{t(key)}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="flex flex-wrap justify-end gap-2">
         {hasOverride && (
           <ConfirmDestructive

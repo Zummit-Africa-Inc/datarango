@@ -6181,7 +6181,16 @@
   },
   "admin": {
     "priceOverride": {
-      "reasonMin": "At least {min} characters."
+      "reasonMin": "At least {min} characters.",
+      "compareTitle": "Standard and negotiated, side by side",
+      "perSeat": "Per seat",
+      "periodTotal": "{seats, number} seats, {interval, select, yearly {per year} other {per month}}",
+      "standard": "Standard",
+      "negotiated": "Negotiated",
+      "difference": "Difference",
+      "warnHalfOff": "This is more than 50% below the standard price.",
+      "warnFloor": "This is below the enterprise floor price.",
+      "savedWithWarnings": "Saved. Check this is what was agreed:"
     }
   }
 }
