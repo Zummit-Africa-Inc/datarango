@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2, Clock, RotateCcw } from "lucide-react";
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 
 import {
@@ -13,10 +13,14 @@ import {
   Button,
   ConfirmDestructive,
   DataTable,
+  Loader,
   PageLayout,
   Skeleton,
   TabList,
+  TabPanel,
   createColumns,
+  listParam,
+  useListParams,
   type Column,
 } from "@datarango/ui";
 import { CourseStatusBadge } from "@datarango/course-builder/components/course-status-badge";
@@ -27,15 +31,32 @@ const REVIEW_STATUSES = [
   { label: "Waiting on a Reviewer", value: "review", icon: Clock },
   { label: "Needs Changes", value: "rejected", icon: RotateCcw },
   { label: "Published", value: "published", icon: CheckCircle2 },
-];
+] as const;
+
+type ReviewTab = (typeof REVIEW_STATUSES)[number]["value"];
 
 export default function ReviewStatusPage() {
+  return (
+    <Suspense fallback={<Loader />}>
+      <ReviewStatus />
+    </Suspense>
+  );
+}
+
+const ReviewStatus = () => {
   // One unpaged read rather than three filtered ones: this page is about the
   // handful of courses currently moving through review, and a creator with more
   // than a hundred of those has a different problem.
   const { data, isLoading } = useMyCourses({ pageSize: PAGE_SIZE });
   const courses = useMemo(() => data?.courses ?? [], [data]);
-  const [tab, setTab] = useState("review");
+  // The open tab lives in the URL (?tab=), so a link or a reload lands on it.
+  const { params, set } = useListParams({
+    tab: listParam.oneOf(
+      REVIEW_STATUSES.map((s) => s.value),
+      "review",
+    ),
+  });
+  const tab = params.tab as ReviewTab;
 
   // The creator's own inbox — the only place a rejection reason exists.
   const { items: inboxEntries } = useInbox();
@@ -91,42 +112,52 @@ export default function ReviewStatusPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          <TabList activeTab={tab} onTabChange={setTab} tabs={REVIEW_STATUSES} />
-          <Section
-            title="Waiting on a reviewer"
-            icon={Clock}
-            empty="Nothing submitted right now."
-            courses={inReview}
-            renderAction={(course) => <WithdrawButton course={course} />}
+          <TabList
+            activeTab={tab}
+            onTabChange={(t) => set({ tab: t as ReviewTab })}
+            tabs={[...REVIEW_STATUSES]}
           />
-          <Section
-            title="Needs changes"
-            icon={RotateCcw}
-            empty="No course has come back to you."
-            // A rejected course is a draft again, so it is drafts-with-a-reason
-            // that belong here — not a status of their own.
-            courses={drafts.filter((c) => rejections.has(c.id))}
-            renderDetail={(course) => {
-              const rejection = rejections.get(course.id);
-              return rejection ? (
-                <p className="text-muted-foreground mt-1 text-sm">
-                  <span className="text-foreground font-medium">Reviewer:</span> {rejection.reason}
-                </p>
-              ) : null;
-            }}
-          />
-
-          <Section
-            title="Published"
-            icon={CheckCircle2}
-            empty="Nothing published yet."
-            courses={published}
-          />
+          <TabPanel selected={tab} value="review" animated={false}>
+            <Section
+              title="Waiting on a reviewer"
+              icon={Clock}
+              empty="Nothing submitted right now."
+              courses={inReview}
+              renderAction={(course) => <WithdrawButton course={course} />}
+            />
+          </TabPanel>
+          <TabPanel selected={tab} value="rejected" animated={false}>
+            <Section
+              title="Needs changes"
+              icon={RotateCcw}
+              empty="No course has come back to you."
+              // A rejected course is a draft again, so it is drafts-with-a-reason
+              // that belong here — not a status of their own.
+              courses={drafts.filter((c) => rejections.has(c.id))}
+              renderDetail={(course) => {
+                const rejection = rejections.get(course.id);
+                return rejection ? (
+                  <p className="text-muted-foreground mt-1 text-sm">
+                    <span className="text-foreground font-medium">Reviewer:</span>{" "}
+                    {rejection.reason}
+                  </p>
+                ) : null;
+              }}
+            />
+          </TabPanel>
+          <TabPanel selected={tab} value="published" animated={false}>
+            <Section
+              title="Published"
+              icon={CheckCircle2}
+              empty="Nothing published yet."
+              courses={published}
+            />
+          </TabPanel>
         </div>
       )}
     </PageLayout>
   );
-}
+};
 
 const Section = ({
   title,
