@@ -45,6 +45,22 @@ export type PlanTier = "free" | "individual" | "student" | "teams" | "enterprise
 export const isSelfServePlan = (plan: { tier?: string | null }): boolean =>
   plan.tier !== "enterprise";
 
+/** Why a seat count is outside what a plan can hold, or `null` when it fits. */
+export type SeatRangeProblem = "belowMinimum" | "aboveMaximum";
+
+/**
+ * Whether `seats` fits a plan's seat range, as the economy service sends it on
+ * a plan and on the seat ledger (Teams: 2 to 25). A `max` of `null` means no
+ * ceiling. The service enforces the range; this is for saying so before a
+ * change is sent that would be refused.
+ */
+export const seatRangeProblem = (
+  seats: number,
+  min: number,
+  max: number | null | undefined,
+): SeatRangeProblem | null =>
+  max != null && seats > max ? "aboveMaximum" : seats < min ? "belowMinimum" : null;
+
 /** Billing error codes that have their own translated message. */
 export type BillingErrorKey = "noProvider" | "talkToSales" | "paymentUnconfirmed";
 

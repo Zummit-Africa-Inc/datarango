@@ -23,8 +23,10 @@ import {
   type Column,
   formatInvoiceNumber,
   isSelfServePlan,
+  seatRangeProblem,
   subscriptionStatusTone,
   useAppOrigin,
+  useDebounce,
   useFormatMoney,
 } from "@datarango/ui";
 import { ExportButton } from "@/components/export-button";
@@ -39,9 +41,11 @@ import {
   usePaymentMethod,
   usePlans,
   useSeatLedger,
+  useSeatPreview,
   useSetSeats,
   useSubscribe,
   useSubscription,
+  type CustomPricing,
   type Invoice,
   type Plan,
   type SeatLedger,
@@ -76,6 +80,7 @@ export default function BillingPage() {
   const { data: invoiceData } = useInvoices(activeOrgId, canView);
 
   const subscription = subscriptionData?.subscription ?? null;
+  const customPricing = subscriptionData?.customPricing ?? null;
   const seats = seatData?.seats ?? null;
   const invoices = invoiceData?.invoices ?? [];
 
@@ -135,7 +140,12 @@ export default function BillingPage() {
               innerClassName="mt-5 space-y-4"
               animated={false}
             >
-              <Summary subscription={subscription} seats={seats} invoices={invoices} />
+              <Summary
+                subscription={subscription}
+                customPricing={customPricing}
+                seats={seats}
+                invoices={invoices}
+              />
               {seats && (
                 <SeatControl
                   canManage={canManage}
@@ -155,7 +165,7 @@ export default function BillingPage() {
             </TabPanel>
 
             <TabPanel selected={tab} value="plan" innerClassName="mt-5 space-y-4" animated={false}>
-              <PlanDetails subscription={subscription} />
+              <PlanDetails subscription={subscription} customPricing={customPricing} />
               <PaymentMethods orgId={activeOrgId} canManage={canManage} />
               {canManage && !subscription.cancelAtPeriodEnd && <CancelCard />}
             </TabPanel>
@@ -179,10 +189,12 @@ const usePerPeriod = () => {
 /** The three things people check first: the plan, seat use, and what's due next. */
 const Summary = ({
   subscription,
+  customPricing,
   seats,
   invoices,
 }: {
   subscription: Subscription;
+  customPricing: CustomPricing | null;
   seats: SeatLedger | null;
   invoices: Invoice[];
 }) => {
@@ -206,9 +218,20 @@ const Summary = ({
         </p>
         <p className="font-display text-foreground mt-2 text-xl">{subscription.planName}</p>
         <p className="text-muted-foreground mt-1 text-sm">
-          {formatMoney(subscription.unitAmountMinor, subscription.currency)}{" "}
+          {formatMoney(
+            customPricing?.unitAmountMinor ?? subscription.unitAmountMinor,
+            customPricing?.currency ?? subscription.currency,
+          )}{" "}
           {perPeriod(subscription)}
         </p>
+        {/* A negotiated price: the rate and when it ends, never the standard one. */}
+        {customPricing && (
+          <p className="text-muted-foreground mt-1 text-xs">
+            <span className="text-foreground font-medium">{t("customPricing")}</span>
+            {" · "}
+            {t("customUntil", { date: formatDate(customPricing.endsAt) })}
+          </p>
+        )}
         <Badge
           className="mt-3"
           appearance="soft"
@@ -283,7 +306,13 @@ const Summary = ({
   );
 };
 
-const PlanDetails = ({ subscription }: { subscription: Subscription }) => {
+const PlanDetails = ({
+  subscription,
+  customPricing,
+}: {
+  subscription: Subscription;
+  customPricing: CustomPricing | null;
+}) => {
   const t = useTranslations("console.billing.planDetails");
   const formatDate = useFormatDate();
   const formatMoney = useFormatMoney();
@@ -299,8 +328,16 @@ const PlanDetails = ({ subscription }: { subscription: Subscription }) => {
         <div>
           <dt className="text-muted-foreground text-xs">{t("price")}</dt>
           <dd className="text-foreground mt-0.5">
-            {formatMoney(subscription.unitAmountMinor, subscription.currency)}{" "}
+            {formatMoney(
+              customPricing?.unitAmountMinor ?? subscription.unitAmountMinor,
+              customPricing?.currency ?? subscription.currency,
+            )}{" "}
             {perPeriod(subscription)}
+            {customPricing && (
+              <span className="text-muted-foreground mt-0.5 block text-xs">
+                {t("custom", { date: formatDate(customPricing.endsAt) })}
+              </span>
+            )}
           </dd>
         </div>
         <div>
@@ -441,13 +478,17 @@ const StatusBanner = ({
 
 const NoSubscription = ({ canManage }: { canManage: boolean }) => {
   const t = useTranslations("console.billing.free");
+  const ts = useTranslations("console.billing.seats");
   const { data } = usePlans("business");
   const subscribe = useSubscribe();
   const [seats, setSeats] = useState("5");
 
   const plans = data?.plans ?? [];
   const seatCount = Number(seats);
-  const valid = Number.isInteger(seatCount) && seatCount >= 1;
+  // Each plan has its own seat range (Teams: 2 to 25), sent with the plan.
+  const fits = (plan: Plan) =>
+    Number.isInteger(seatCount) &&
+    seatRangeProblem(seatCount, plan.minSeats ?? 1, plan.maxSeats) === null;
 
   return (
     <>
@@ -472,19 +513,39 @@ const NoSubscription = ({ canManage }: { canManage: boolean }) => {
               plan={plan}
               seatInput={
                 plan.kind === "perSeat" ? (
-                  <div className="w-24 space-y-1.5">
-                    <Label htmlFor={`seats-${plan.code}`}>{t("seats")}</Label>
-                    <Input
-                      id={`seats-${plan.code}`}
-                      min={1}
-                      onChange={(e) => setSeats(e.target.value)}
-                      type="number"
-                      value={seats}
-                    />
+                  <div className="space-y-1.5">
+                    <div className="w-24 space-y-1.5">
+                      <Label htmlFor={`seats-${plan.code}`}>{t("seats")}</Label>
+                      <Input
+                        id={`seats-${plan.code}`}
+                        max={plan.maxSeats ?? undefined}
+                        min={plan.minSeats ?? 1}
+                        onChange={(e) => setSeats(e.target.value)}
+                        type="number"
+                        value={seats}
+                      />
+                    </div>
+                    {plan.maxSeats != null ? (
+                      <p
+                        className={
+                          fits(plan) ? "text-muted-foreground text-xs" : "text-danger text-xs"
+                        }
+                      >
+                        {ts("range", { min: plan.minSeats ?? 1, max: plan.maxSeats })}
+                      </p>
+                    ) : (plan.minSeats ?? 1) > 1 ? (
+                      <p
+                        className={
+                          fits(plan) ? "text-muted-foreground text-xs" : "text-danger text-xs"
+                        }
+                      >
+                        {ts("atLeast", { min: plan.minSeats ?? 1 })}
+                      </p>
+                    ) : null}
                   </div>
                 ) : null
               }
-              valid={plan.kind !== "perSeat" || valid}
+              valid={plan.kind !== "perSeat" || fits(plan)}
             />
           ))}
         </div>
@@ -578,9 +639,34 @@ const SeatControl = ({
   const valid = Number.isInteger(next) && next >= 0;
   const changed = valid && next !== (seats.pendingLicensed ?? seats.licensed);
   const belowConsumed = valid && next < seats.consumed;
-  // The service refused the last change because the plan stops below it (Teams
-  // ends at 25 seats). It knows the limit; this page does not.
-  const needsSales = setSeats.error?.code === "billing.talk_to_sales";
+  // The plan's seat range comes with the ledger (Teams: 2 to 25).
+  const min = seats.minSeats ?? 0;
+  const max = seats.maxSeats ?? null;
+  const rangeProblem = valid ? seatRangeProblem(next, min, max) : null;
+  const atLimit = max != null && seats.licensed >= max;
+  // What adding these seats would put on the next invoice, asked of the service
+  // once the number has settled and only for a change it would accept.
+  const adding =
+    canManage && !awaitingFirstPayment && valid && !rangeProblem && next > seats.licensed;
+  const previewSeats = useDebounce(adding ? next : null, 300);
+  const { data: previewData, isError: previewFailed } = useSeatPreview(
+    adding ? previewSeats : null,
+  );
+  const preview = adding && previewData?.preview.seats === next ? previewData.preview : null;
+  // The service refused the last change because the plan stops below it. Kept
+  // for a service that does not send the range.
+  const needsSales =
+    setSeats.error?.code === "billing.talk_to_sales" && !atLimit && rangeProblem === null;
+  const salesLink = (chunks: React.ReactNode) => (
+    <a
+      className="text-foreground underline underline-offset-2"
+      href={salesUrl}
+      rel="noreferrer"
+      target="_blank"
+    >
+      {chunks}
+    </a>
+  );
 
   return (
     <div className="border-border bg-card rounded-xs border p-5">
@@ -599,8 +685,8 @@ const SeatControl = ({
           <div className="flex flex-wrap items-end gap-2">
             <Button
               aria-label={t("fewer")}
-              disabled={!valid || next <= 0}
-              onClick={() => setValue(String(Math.max(0, next - 1)))}
+              disabled={!valid || next <= min}
+              onClick={() => setValue(String(Math.max(min, next - 1)))}
               size="sm"
               variant="outline"
             >
@@ -610,7 +696,8 @@ const SeatControl = ({
               <Label htmlFor="licensed-seats">{t("licensed")}</Label>
               <Input
                 id="licensed-seats"
-                min={0}
+                max={max ?? undefined}
+                min={min}
                 onChange={(e) => setValue(e.target.value)}
                 type="number"
                 value={value}
@@ -618,7 +705,7 @@ const SeatControl = ({
             </div>
             <Button
               aria-label={t("more")}
-              disabled={!valid}
+              disabled={!valid || (max != null && next >= max)}
               onClick={() => setValue(String(next + 1))}
               size="sm"
               variant="outline"
@@ -626,7 +713,7 @@ const SeatControl = ({
               <Plus className="size-3.5" />
             </Button>
             <Button
-              disabled={!changed || belowConsumed || setSeats.isPending}
+              disabled={!changed || belowConsumed || rangeProblem !== null || setSeats.isPending}
               onClick={() => setSeats.mutate({ seats: next })}
               size="sm"
             >
@@ -637,29 +724,46 @@ const SeatControl = ({
           <p className="text-muted-foreground mt-2 text-xs">
             {belowConsumed ? (
               <span className="text-danger">{t("belowConsumed", { count: seats.consumed })}</span>
+            ) : rangeProblem === "aboveMaximum" ? (
+              <span className="text-danger">
+                {t.rich("aboveMaximum", { max: max ?? 0, link: salesLink })}
+              </span>
+            ) : rangeProblem === "belowMinimum" ? (
+              <span className="text-danger">{t("atLeast", { min })}</span>
             ) : next > seats.licensed ? (
-              t("adding")
+              preview ? (
+                preview.prorationMinor > 0 ? (
+                  t.rich("preview", {
+                    count: next - seats.licensed,
+                    amount: formatMoney(preview.prorationMinor, preview.currency),
+                    remaining: preview.daysRemaining,
+                    total: preview.daysInPeriod,
+                    strong: (chunks) => <strong className="text-foreground">{chunks}</strong>,
+                  })
+                ) : (
+                  t("previewNoCharge", { count: next - seats.licensed })
+                )
+              ) : adding && !previewFailed ? (
+                t("previewLoading")
+              ) : (
+                t("adding")
+              )
             ) : next < seats.licensed ? (
               t("reducing", { date: formatDate(seats.renewsOn) })
+            ) : atLimit ? (
+              t.rich("atLimit", { max: max ?? 0, link: salesLink })
             ) : (
               t("rules", { date: formatDate(seats.renewsOn) })
             )}
           </p>
 
+          {rangeProblem === null && !atLimit && max != null && (
+            <p className="text-muted-foreground mt-1 text-xs">{t("range", { min, max })}</p>
+          )}
+
           {needsSales && (
             <p className="text-muted-foreground mt-2 text-xs">
-              {t.rich("salesNote", {
-                link: (chunks) => (
-                  <a
-                    className="text-foreground underline underline-offset-2"
-                    href={salesUrl}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    {chunks}
-                  </a>
-                ),
-              })}
+              {t.rich("salesNote", { link: salesLink })}
             </p>
           )}
         </>

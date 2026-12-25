@@ -4341,7 +4341,9 @@
         "unpaid": "{count, plural, one {Ankara # haijalipwa} other {Ankara # hazijalipwa}}",
         "ends": "Unaisha {date}",
         "renews": "Unasasishwa {date}",
-        "startsWhenPaid": "Nafasi zinaanza mara ankara ya kwanza inapolipwa"
+        "startsWhenPaid": "Nafasi zinaanza mara ankara ya kwanza inapolipwa",
+        "customPricing": "Bei maalum",
+        "customUntil": "Imekubaliwa hadi {date}"
       },
       "planDetails": {
         "title": "Mpango wa sasa",
@@ -4349,7 +4351,8 @@
         "price": "Bei",
         "period": "Kipindi hiki",
         "billed": "Kutozwa",
-        "interval": "{interval, select, yearly {Kila mwaka} other {Kila mwezi}}"
+        "interval": "{interval, select, yearly {Kila mwaka} other {Kila mwezi}}",
+        "custom": "Bei maalum, imekubaliwa hadi {date}"
       },
       "banner": {
         "cancelled": "Umeghairiwa — hai hadi {date}",
@@ -4390,7 +4393,14 @@
         "needs": "Kubadilisha nafasi kunahitaji <code></code>.",
         "queued": "Imepangwa: kushuka hadi nafasi <strong>{count, number}</strong> tarehe {date} — {amount} wakati wa usasishaji.",
         "afterFirstPayment": "Unaweza kubadilisha nafasi baada ya ankara ya kwanza kulipwa.",
-        "salesNote": "Mpango wako haujumuishi nafasi nyingi hivyo. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi."
+        "salesNote": "Mpango wako haujumuishi nafasi nyingi hivyo. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi.",
+        "range": "Mpango huu unajumuisha nafasi {min, number} hadi {max, number}.",
+        "atLeast": "Mpango huu unahitaji angalau nafasi {min, number}.",
+        "atLimit": "Una nafasi zote {max, number} zinazoruhusiwa na mpango huu. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi.",
+        "aboveMaximum": "Mpango huu unaishia nafasi {max, number}. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi.",
+        "preview": "Kuongeza {count, plural, one {nafasi #} other {nafasi #}} sasa kunaongeza <strong>{amount}</strong> kwenye ankara yako ijayo: zimebaki siku {remaining, number} kati ya {total, number} katika kipindi hiki.",
+        "previewNoCharge": "Kuongeza {count, plural, one {nafasi #} other {nafasi #}} sasa hakuongezi chochote kwenye ankara yako ijayo kwa kipindi hiki.",
+        "previewLoading": "Tunakokotoa gharama…"
       },
       "invoices": {
         "none": "Bado hakuna ankara",

@@ -4341,7 +4341,9 @@
         "unpaid": "{count, plural, zero {# فاتورة غير مدفوعة} one {فاتورة واحدة غير مدفوعة} two {فاتورتان غير مدفوعتين} few {# فواتير غير مدفوعة} many {# فاتورةً غير مدفوعة} other {# فاتورة غير مدفوعة}}",
         "ends": "ينتهي في {date}",
         "renews": "يتجدد في {date}",
-        "startsWhenPaid": "تبدأ المقاعد فور سداد الفاتورة الأولى"
+        "startsWhenPaid": "تبدأ المقاعد فور سداد الفاتورة الأولى",
+        "customPricing": "تسعير خاص",
+        "customUntil": "متفق عليه حتى {date}"
       },
       "planDetails": {
         "title": "الخطة الحالية",
@@ -4349,7 +4351,8 @@
         "price": "السعر",
         "period": "هذه الفترة",
         "billed": "الفوترة",
-        "interval": "{interval, select, yearly {سنويًا} other {شهريًا}}"
+        "interval": "{interval, select, yearly {سنويًا} other {شهريًا}}",
+        "custom": "تسعير خاص، متفق عليه حتى {date}"
       },
       "banner": {
         "cancelled": "ملغى — نشط حتى {date}",
@@ -4390,7 +4393,14 @@
         "needs": "تغيير المقاعد يتطلب <code></code>.",
         "queued": "مُجدول: النزول إلى <strong>{count, number}</strong> مقاعد في {date} — {amount} عند التجديد.",
         "afterFirstPayment": "يمكنك تغيير المقاعد بعد سداد الفاتورة الأولى.",
-        "salesNote": "خطتك لا تغطي هذا العدد من المقاعد. <link>تحدث إلى المبيعات</link> بشأن خطة أكبر."
+        "salesNote": "خطتك لا تغطي هذا العدد من المقاعد. <link>تحدث إلى المبيعات</link> بشأن خطة أكبر.",
+        "range": "تغطي هذه الخطة من {min, number} إلى {max, number} مقعدًا.",
+        "atLeast": "تتطلب هذه الخطة {min, number} مقاعد على الأقل.",
+        "atLimit": "لديك كل المقاعد التي تسمح بها هذه الخطة ({max, number}). <link>تحدث إلى المبيعات</link> بشأن خطة أكبر.",
+        "aboveMaximum": "تتوقف هذه الخطة عند {max, number} مقعدًا. <link>تحدث إلى المبيعات</link> بشأن خطة أكبر.",
+        "preview": "إضافة {count, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}} الآن تضيف <strong>{amount}</strong> إلى فاتورتك القادمة: بقي {remaining, number} من {total, number} يومًا في هذه الفترة.",
+        "previewNoCharge": "إضافة {count, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}} الآن لا تضيف شيئًا إلى فاتورتك القادمة عن هذه الفترة.",
+        "previewLoading": "جارٍ حساب التكلفة…"
       },
       "invoices": {
         "none": "لا توجد فواتير بعد",

@@ -4341,7 +4341,9 @@
         "unpaid": "{count, plural, one {# fatura por pagar} other {# faturas por pagar}}",
         "ends": "Termina a {date}",
         "renews": "Renova a {date}",
-        "startsWhenPaid": "Os lugares ficam ativos assim que a primeira fatura for paga"
+        "startsWhenPaid": "Os lugares ficam ativos assim que a primeira fatura for paga",
+        "customPricing": "Preço personalizado",
+        "customUntil": "Acordado até {date}"
       },
       "planDetails": {
         "title": "Plano atual",
@@ -4349,7 +4351,8 @@
         "price": "Preço",
         "period": "Este período",
         "billed": "Faturação",
-        "interval": "{interval, select, yearly {Anual} other {Mensal}}"
+        "interval": "{interval, select, yearly {Anual} other {Mensal}}",
+        "custom": "Preço personalizado, acordado até {date}"
       },
       "banner": {
         "cancelled": "Cancelada — ativa até {date}",
@@ -4390,7 +4393,14 @@
         "needs": "Alterar lugares requer <code></code>.",
         "queued": "Agendado: descer para <strong>{count, number}</strong> lugares a {date} — {amount} na renovação.",
         "afterFirstPayment": "Pode alterar os lugares depois de a primeira fatura ser paga.",
-        "salesNote": "O seu plano não cobre tantos lugares. <link>Fale com a equipa comercial</link> sobre um plano maior."
+        "salesNote": "O seu plano não cobre tantos lugares. <link>Fale com a equipa comercial</link> sobre um plano maior.",
+        "range": "Este plano cobre de {min, number} a {max, number} lugares.",
+        "atLeast": "Este plano exige pelo menos {min, number} lugares.",
+        "atLimit": "Tem os {max, number} lugares que este plano permite. <link>Fale com a equipa comercial</link> sobre um plano maior.",
+        "aboveMaximum": "Este plano vai até {max, number} lugares. <link>Fale com a equipa comercial</link> sobre um plano maior.",
+        "preview": "Acrescentar {count, plural, one {# lugar} other {# lugares}} agora soma <strong>{amount}</strong> à sua próxima fatura: restam {remaining, number} de {total, number} dias neste período.",
+        "previewNoCharge": "Acrescentar {count, plural, one {# lugar} other {# lugares}} agora não soma nada à sua próxima fatura neste período.",
+        "previewLoading": "A calcular o valor…"
       },
       "invoices": {
         "none": "Ainda não há faturas",

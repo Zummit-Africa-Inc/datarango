@@ -4341,7 +4341,9 @@
         "unpaid": "{count, plural, one {# factura impaga} other {# facturas impagas}}",
         "ends": "Termina el {date}",
         "renews": "Se renueva el {date}",
-        "startsWhenPaid": "Las licencias se activan cuando se paga la primera factura"
+        "startsWhenPaid": "Las licencias se activan cuando se paga la primera factura",
+        "customPricing": "Precio personalizado",
+        "customUntil": "Acordado hasta el {date}"
       },
       "planDetails": {
         "title": "Plan actual",
@@ -4349,7 +4351,8 @@
         "price": "Precio",
         "period": "Este período",
         "billed": "Facturación",
-        "interval": "{interval, select, yearly {Anual} other {Mensual}}"
+        "interval": "{interval, select, yearly {Anual} other {Mensual}}",
+        "custom": "Precio personalizado, acordado hasta el {date}"
       },
       "banner": {
         "cancelled": "Cancelada: activa hasta el {date}",
@@ -4390,7 +4393,14 @@
         "needs": "Para cambiar licencias se necesita <code></code>.",
         "queued": "Programado: bajar a <strong>{count, number}</strong> licencias el {date} — {amount} en la renovación.",
         "afterFirstPayment": "Podrás cambiar las licencias cuando se pague la primera factura.",
-        "salesNote": "Tu plan no cubre tantas licencias. <link>Habla con ventas</link> sobre uno más grande."
+        "salesNote": "Tu plan no cubre tantas licencias. <link>Habla con ventas</link> sobre uno más grande.",
+        "range": "Este plan cubre de {min, number} a {max, number} licencias.",
+        "atLeast": "Este plan necesita al menos {min, number} licencias.",
+        "atLimit": "Tienes las {max, number} licencias que permite este plan. <link>Habla con ventas</link> sobre uno más grande.",
+        "aboveMaximum": "Este plan llega hasta {max, number} licencias. <link>Habla con ventas</link> sobre uno más grande.",
+        "preview": "Agregar {count, plural, one {# licencia} other {# licencias}} ahora suma <strong>{amount}</strong> a tu próxima factura: quedan {remaining, number} de {total, number} días en este período.",
+        "previewNoCharge": "Agregar {count, plural, one {# licencia} other {# licencias}} ahora no suma nada a tu próxima factura en este período.",
+        "previewLoading": "Calculando el cargo…"
       },
       "invoices": {
         "none": "Todavía no hay facturas",
