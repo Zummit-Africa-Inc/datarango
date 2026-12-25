@@ -25,6 +25,7 @@ import {
   createColumns,
   type Column,
   TabList,
+  useTabParam,
 } from "@datarango/ui";
 
 import {
@@ -48,6 +49,8 @@ import {
   type PersonRow,
 } from "@datarango/course-builder/hooks/creator";
 import { useTokenRates } from "@datarango/course-builder/hooks/economy";
+
+const AUDIENCE_TABS = ["followers", "following"] as const;
 
 const Panel = ({
   title,
@@ -253,7 +256,8 @@ const since = (iso: string) =>
 
 /** Followers and following, with follow back, remove and block. */
 export const AudiencePanel = () => {
-  const [tab, setTab] = useState<"followers" | "following">("followers");
+  // The open list lives in the URL (?audience=), so a link or a reload lands on it.
+  const [tab, setTab] = useTabParam(AUDIENCE_TABS, "followers", "audience");
   const [page, setPage] = useState(1);
   const followers = useMyFollowers(page);
   const following = useMyFollowing(page);
@@ -289,7 +293,7 @@ export const AudiencePanel = () => {
         <TabList
           activeTab={tab}
           onTabChange={(next) => {
-            setTab(next as "followers" | "following");
+            setTab(next);
             setPage(1);
           }}
           tabs={[

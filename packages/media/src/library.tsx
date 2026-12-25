@@ -38,6 +38,7 @@ import {
   SelectValue,
   Skeleton,
   TabList,
+  useTabParam,
 } from "@datarango/ui";
 
 import {
@@ -56,6 +57,10 @@ import {
 import { FolderInput } from "./folder-input";
 import { MediaPreview, MediaStatusBadge } from "./preview";
 import { MediaUploadDialog } from "./upload-dialog";
+
+const KIND_TABS = ["all", "video", "image", "file"] as const satisfies readonly (
+  MediaKind | "all"
+)[];
 
 const PAGE_SIZE = 24;
 const ALL = "*";
@@ -78,7 +83,8 @@ export const iconFor = (asset: MediaAsset): LucideIcon =>
 export const MediaLibrary = () => {
   const t = useTranslations("media.library");
   const api = useScopedApi();
-  const [kind, setKind] = useState<MediaKind | "all">("all");
+  // The open kind lives in the URL (?kind=), so a link or a reload lands on it.
+  const [kind, setKind] = useTabParam(KIND_TABS, "all", "kind");
   const [folder, setFolder] = useState(ALL);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -197,7 +203,7 @@ export const MediaLibrary = () => {
         <TabList
           activeTab={kind}
           onTabChange={(next) => {
-            setKind(next as MediaKind | "all");
+            setKind(next);
             setPage(1);
           }}
           tabs={tabs}

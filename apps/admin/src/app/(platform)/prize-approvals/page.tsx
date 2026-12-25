@@ -17,6 +17,7 @@ import {
   createColumns,
   useClientPage,
   type Column,
+  useTabParam,
 } from "@datarango/ui";
 
 import { formatDate } from "@/components/people-ui";
@@ -27,13 +28,20 @@ import {
   type PrizeReviewStatus,
 } from "@/hooks/arena";
 
+const REVIEW_TABS = [
+  "pending",
+  "approved",
+  "rejected",
+] as const satisfies readonly PrizeReviewStatus[];
+
 /**
  * Competitions offering prize money wait here for a platform decision; arena
  * will not open one until it is approved. Any change to the prize sends it back.
  */
 export default function PrizeApprovalsPage() {
   const canApprove = useStaffPermission("arena:prizes:approve");
-  const [status, setStatus] = useState<PrizeReviewStatus>("pending");
+  // The open tab lives in the URL (?status=), so a link or a reload lands on it.
+  const [status, setStatus] = useTabParam(REVIEW_TABS, "pending", "status");
   const { data, isLoading } = usePrizeReviews(status);
   const review = useReviewPrize();
   const [rejecting, setRejecting] = useState<Competition | null>(null);
@@ -133,7 +141,7 @@ export default function PrizeApprovalsPage() {
     >
       <TabList
         activeTab={status}
-        onTabChange={(v) => setStatus(v as PrizeReviewStatus)}
+        onTabChange={setStatus}
         tabs={[
           { value: "pending", label: "Waiting" },
           { value: "approved", label: "Approved" },

@@ -13,6 +13,7 @@ import {
   TabList,
   createColumns,
   type Column,
+  useTabParam,
 } from "@datarango/ui";
 
 import {
@@ -21,6 +22,8 @@ import {
   type ReviewScope,
   type ReviewStatusFilter,
 } from "../hooks/proctoring";
+
+const STATUS_TABS = ["open", "decided", "all"] as const satisfies readonly ReviewStatusFilter[];
 
 const PAGE_SIZE = 20;
 
@@ -32,7 +35,8 @@ export function ProctoringReviewPage({ scope }: { scope: ReviewScope }) {
   const t = useTranslations("courseBuilder.proctoringReview");
   const format = useFormatter();
   const router = useRouter();
-  const [status, setStatus] = useState<ReviewStatusFilter>("open");
+  // The open tab lives in the URL (?status=), so a link or a reload lands on it.
+  const [status, setStatus] = useTabParam(STATUS_TABS, "open", "status");
   const [page, setPage] = useState(1);
   const { data, isLoading } = useReviewQueue(scope, { status, page, pageSize: PAGE_SIZE });
 
@@ -104,7 +108,7 @@ export function ProctoringReviewPage({ scope }: { scope: ReviewScope }) {
       <TabList
         activeTab={status}
         onTabChange={(value) => {
-          setStatus(value as ReviewStatusFilter);
+          setStatus(value);
           setPage(1);
         }}
         tabs={[

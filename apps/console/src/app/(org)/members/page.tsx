@@ -21,7 +21,7 @@ import { ExportButton } from "@/components/export-button";
 import { InviteMemberDialog } from "@/components/invite-member-dialog";
 import { MemberImport } from "@/components/member-import";
 import { useActiveOrg, usePermission } from "@datarango/auth";
-import { useTabParam } from "@/hooks/use-tab-param";
+import { useTabParam } from "@datarango/ui";
 import {
   MemberActionDialog,
   useMemberActionDialog,

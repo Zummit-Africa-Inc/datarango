@@ -11,6 +11,7 @@ import {
   TabList,
   createColumns,
   type Column,
+  useTabParam,
 } from "@datarango/ui";
 
 import {
@@ -21,6 +22,10 @@ import {
 } from "@/hooks/notifications";
 
 const PAGE_SIZE = 50;
+
+const CHANNEL_TABS = ["all", "email", "inApp", "webPush"] as const satisfies readonly (
+  NotificationChannel | "all"
+)[];
 
 const CHANNELS: { value: NotificationChannel | undefined; label: string }[] = [
   { value: undefined, label: "All" },
@@ -38,7 +43,9 @@ export default function DeadLettersPage() {
   const canRead = useStaffPermission("notifications:deliveries:view");
   const canRequeue = useStaffPermission("notifications:deliveries:retry");
 
-  const [channel, setChannel] = useState<NotificationChannel | undefined>();
+  // The open channel lives in the URL (?channel=), so a link or a reload lands on it.
+  const [channelTab, setChannelTab] = useTabParam(CHANNEL_TABS, "all", "channel");
+  const channel = channelTab === "all" ? undefined : channelTab;
   const [page, setPage] = useState(1);
   const [selection, setSelection] = useState<Record<string, true>>({});
 
@@ -73,7 +80,7 @@ export default function DeadLettersPage() {
       <TabList
         activeTab={channel ?? "all"}
         onTabChange={(value) => {
-          setChannel(value === "all" ? undefined : (value as NotificationChannel));
+          setChannelTab(value);
           setPage(1);
           setSelection({});
         }}

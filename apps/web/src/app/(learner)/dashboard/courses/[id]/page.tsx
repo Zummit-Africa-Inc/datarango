@@ -12,7 +12,7 @@ import {
   Play,
   Sparkles,
 } from "lucide-react";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
@@ -35,6 +35,7 @@ import {
   parsePrices,
   pricingFromPrices,
   useFormatMoney,
+  useTabParam,
 } from "@datarango/ui";
 
 import { BuyTokensDialog } from "@/components/buy-tokens-dialog";
@@ -55,14 +56,17 @@ import {
   type ProgressSnapshot,
 } from "@/hooks/learning";
 
+const COURSE_TABS = ["overview", "curriculum", "resources", "discussion"] as const;
+
 /** Course detail (§7.5) and, once enrolled, its home (§7.4 rail). */
 export default function CourseDetailPage() {
   const t = useTranslations("course");
   const format = useFormatter();
   const courseId = useParams().id as string;
-  const initialTab = useSearchParams().get("tab") ?? "overview";
   const discussionsOn = useFlag(FLAGS.courseDiscussions);
-  const [tab, setTab] = useState(initialTab);
+  // The open tab lives in the URL (?tab=), so a link or a reload lands on it.
+  const [openTab, setTab] = useTabParam(COURSE_TABS, "overview");
+  const tab = openTab === "discussion" && !discussionsOn ? "overview" : openTab;
   const { data: tree, isLoading } = useCourseTree(courseId);
   const { data: enrollments } = useMyEnrollments();
   const isEnrolled = (enrollments?.enrollments ?? []).some((e) => e.courseId === courseId);

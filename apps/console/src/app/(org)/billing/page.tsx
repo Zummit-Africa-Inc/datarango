@@ -30,7 +30,7 @@ import {
 import { ExportButton } from "@/components/export-button";
 import { InvoiceBadge } from "@/components/invoice-badge";
 import { useFormatDate } from "@/components/console-ui";
-import { useTabParam } from "@/hooks/use-tab-param";
+import { useTabParam } from "@datarango/ui";
 import {
   useCancelSubscription,
   useChangeCard,

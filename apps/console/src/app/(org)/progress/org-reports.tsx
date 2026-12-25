@@ -2,9 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { BookOpen, CheckCircle2, Clock, GraduationCap, TrendingUp } from "lucide-react";
-import { useState } from "react";
 
-import { Skeleton, Statistics, TabList, WidgetRenderer } from "@datarango/ui";
+import { Skeleton, Statistics, TabList, WidgetRenderer, useTabParam } from "@datarango/ui";
 
 import { delta, usePercent, useReportWidgets } from "@/components/report-widgets";
 import { useCourseTitles } from "@/hooks/course-titles";
@@ -12,6 +11,7 @@ import { useOrgReports, type OrgReportPeriod } from "@/hooks/learning";
 import { memberLabel, type OrgMember } from "@/hooks/orgs";
 
 const RANGES = [4, 12, 26] as const;
+const RANGE_TABS = ["4", "12", "26"] as const;
 
 /**
  * The org-wide charts at the top of Reports: headline figures against the
@@ -25,7 +25,9 @@ export const OrgReportsPanel = ({
   orgId: string;
   members: Map<string, OrgMember>;
 }) => {
-  const [weeks, setWeeks] = useState<(typeof RANGES)[number]>(12);
+  // The chosen range lives in the URL (?weeks=), so a link or a reload keeps it.
+  const [range, setRange] = useTabParam(RANGE_TABS, "12", "weeks");
+  const weeks = Number(range) as (typeof RANGES)[number];
   const { data: reports, isLoading, error } = useOrgReports(orgId, weeks);
   const titles = useCourseTitles(orgId);
   const t = useTranslations("console.orgReports");
@@ -67,7 +69,7 @@ export const OrgReportsPanel = ({
         </p>
         <TabList
           activeTab={String(weeks)}
-          onTabChange={(next) => setWeeks(Number(next) as typeof weeks)}
+          onTabChange={setRange}
           tabs={RANGES.map((range) => ({
             value: String(range),
             label: t("weeks", { count: range }),

@@ -41,6 +41,7 @@ import {
   TabList,
   TabPanel,
   cn,
+  useTabParam,
 } from "@datarango/ui";
 
 import {
@@ -71,6 +72,8 @@ import {
   type ThreadSummary,
   type Viewer,
 } from "./types";
+
+const FORUM_TABS = ["threads", "restrictions", "followers"] as const;
 
 export interface CourseForumProps {
   courseId: string;
@@ -125,7 +128,8 @@ const ForumHome = ({
   const [sort, setSort] = useState<"active" | "new">("active");
   const [page, setPage] = useState(1);
   const [composing, setComposing] = useState(false);
-  const [tab, setTab] = useState("threads");
+  // The open tab lives in the URL (?forum=; the page around it may use ?tab=).
+  const [tab, setTab] = useTabParam(FORUM_TABS, "threads", "forum");
 
   const { data, isLoading, error } = useThreads(courseId, {
     filter: filter === "all" ? undefined : filter,
