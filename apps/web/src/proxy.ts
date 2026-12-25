@@ -8,5 +8,6 @@ export const proxy = createAuthProxy({
 
 export const config = {
   // Not /invite: guests see the invitation there and sign in from it.
-  matcher: ["/dashboard/:path*"],
+  // /checkout is where a learner lands after paying; confirming needs their session.
+  matcher: ["/dashboard/:path*", "/checkout/:path*"],
 };
