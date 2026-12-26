@@ -1,5 +1,8 @@
 "use client";
 
+import { useParams, useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   BookOpen,
   Building2,
@@ -13,11 +16,17 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
 
+import { DetailPage, InfoCard, RecordHeader, RecordMedia, humanize } from "@/components/detail-ui";
+import { OrgOverview, OrgSettings, OrgSignIn, OrgStateBadge } from "@/components/org-overview";
+import { COURSE_STATUS_LABEL, useStaffCourses, type StaffCourse } from "@/hooks/courses";
+import { COURSE_TONE } from "@/components/person/person-tables";
+import { OrgWalletCard } from "@/components/org-wallet-card";
+import { Notice, formatDate } from "@/components/people-ui";
+import { DeleteOrgDialog } from "@/components/org-deletion";
 import { useStaffPermission } from "@datarango/auth";
+import { OrgAiCard } from "@/components/org-ai-card";
+import { countryName } from "@/components/org-form";
 import {
   Badge,
   Button,
@@ -30,16 +39,6 @@ import {
   useClientPage,
   type Column,
 } from "@datarango/ui";
-
-import { DetailPage, InfoCard, RecordHeader, RecordMedia, humanize } from "@/components/detail-ui";
-import { countryName } from "@/components/org-form";
-import { OrgAiCard } from "@/components/org-ai-card";
-import { OrgOverview, OrgSettings, OrgSignIn, OrgStateBadge } from "@/components/org-overview";
-import { OrgWalletCard } from "@/components/org-wallet-card";
-import { Notice, formatDate } from "@/components/people-ui";
-import { DeleteOrgDialog } from "@/components/org-deletion";
-import { COURSE_TONE } from "@/components/person/person-tables";
-import { COURSE_STATUS_LABEL, useStaffCourses, type StaffCourse } from "@/hooks/courses";
 import {
   orgState,
   useCancelOrgDeletion,
