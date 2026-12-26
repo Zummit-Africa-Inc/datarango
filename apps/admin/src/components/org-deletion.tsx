@@ -28,7 +28,7 @@ export const graceHint = (days: number | undefined): string => {
 };
 
 /**
- * Deleting an organization (orgs:organizations:delete): type its name, say
+ * Deleting an organization (orgs:organizations:delete): hold to confirm, say
  * why, and choose between the grace period (suspended meanwhile, can be
  * canceled) and deleting now. Members keep their own accounts.
  */
@@ -52,11 +52,9 @@ export const DeleteOrgDialog = ({
     <ConfirmDestructive
       open
       onOpenChange={(open) => !open && onClose()}
-      mode="type"
-      phrase={org.name}
       title={`Delete ${org.name}?`}
       description="Members keep their own accounts, but lose everything this organization gave them."
-      confirmLabel={when === "immediate" ? "Delete now" : "Schedule deletion"}
+      confirmLabel={when === "immediate" ? "Hold to delete now" : "Hold to schedule deletion"}
       confirmDisabled={!reasonValid}
       pending={request.isPending}
       onConfirm={() =>

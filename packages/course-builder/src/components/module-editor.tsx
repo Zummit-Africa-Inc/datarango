@@ -181,9 +181,6 @@ export const ModuleEditor = ({
         onOpenChange={(o) => !o && setConfirming(null)}
         title={t("deleteTitle", { title: module.title })}
         description={t("deleteBody")}
-        mode="type"
-        phrase={module.title}
-        confirmLabel={t("delete")}
         onConfirm={() => {
           setConfirming(null);
           onRemove();
@@ -672,9 +669,6 @@ const ModuleItems = ({
         onOpenChange={(o) => !o && setDeleting(null)}
         title={t("deleteTitle", { title: deleting?.title ?? "" })}
         description={t("deleteBody")}
-        mode="type"
-        phrase={deleting?.title}
-        confirmLabel={t("deleteConfirm")}
         pending={removeLesson.isPending}
         onConfirm={() =>
           deleting &&

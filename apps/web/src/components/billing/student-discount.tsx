@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   Badge,
   Button,
+  ConfirmDestructive,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -330,29 +331,17 @@ const ExtendDialog = ({ status, onClose }: { status: StudentStatus; onClose: () 
 
 const WithdrawDialog = ({ onClose }: { onClose: () => void }) => {
   const t = useTranslations("settings.student");
-  const tCommon = useTranslations("settings");
   const withdraw = useWithdrawStudent();
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("withdrawTitle")}</DialogTitle>
-          <DialogDescription>{t("withdrawBody")}</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            {tCommon("cancel")}
-          </Button>
-          <Button
-            variant="destructive"
-            disabled={withdraw.isPending}
-            onClick={() => withdraw.mutate(undefined, { onSuccess: onClose })}
-          >
-            {t("withdraw")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmDestructive
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t("withdrawTitle")}
+      description={t("withdrawBody")}
+      confirmLabel={t("withdrawHold")}
+      pending={withdraw.isPending}
+      onConfirm={() => withdraw.mutate(undefined, { onSuccess: onClose })}
+    />
   );
 };

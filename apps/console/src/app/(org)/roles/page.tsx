@@ -291,9 +291,6 @@ const RoleSheet = ({
               }
               title={t("deleteTitle", { name: roleLabel(role.name) })}
               description={t("deleteBody")}
-              mode="type"
-              phrase={roleLabel(role.name)}
-              confirmLabel={t("delete")}
               pending={remove.isPending}
               onConfirm={() => remove.mutate({ roleId: role.id }, { onSuccess: onClose })}
             />

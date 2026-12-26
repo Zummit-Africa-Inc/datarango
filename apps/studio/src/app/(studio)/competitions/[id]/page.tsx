@@ -316,9 +316,6 @@ export default function CompetitionDetailPage() {
         <ConfirmDialog
           title={t("deleteTitle", { title: competition.title })}
           body={isDraft ? t("deleteBody") : t("deleteOpenBody")}
-          confirmLabel={t("delete")}
-          mode="type"
-          phrase={competition.title}
           pending={remove.isPending}
           onCancel={() => setConfirm(null)}
           onConfirm={() =>
@@ -598,22 +595,19 @@ const EditDialog = ({ competition, onDone }: { competition: Competition; onDone:
   );
 };
 
-/** Deleting types the competition's title; closing (also final) is held. */
+/** Deleting and closing are both final, so both are held. */
 const ConfirmDialog = ({
   title,
   body,
   confirmLabel,
-  mode,
-  phrase,
   pending,
   onCancel,
   onConfirm,
 }: {
   title: string;
   body: string;
-  confirmLabel: string;
-  mode: "type" | "hold";
-  phrase?: string;
+  /** Defaults to "Hold to delete". */
+  confirmLabel?: string;
   pending: boolean;
   onCancel: () => void;
   onConfirm: () => void;
@@ -623,8 +617,6 @@ const ConfirmDialog = ({
     onOpenChange={(o) => !o && onCancel()}
     title={title}
     description={body}
-    mode={mode}
-    phrase={phrase}
     confirmLabel={confirmLabel}
     pending={pending}
     onConfirm={onConfirm}
@@ -645,7 +637,6 @@ const CloseConfirm = ({
       title={t("title", { title: competition.title })}
       body={t("body")}
       confirmLabel={t("hold")}
-      mode="hold"
       pending={close.isPending}
       onCancel={onDone}
       onConfirm={() => close.mutate(undefined, { onSuccess: onDone })}

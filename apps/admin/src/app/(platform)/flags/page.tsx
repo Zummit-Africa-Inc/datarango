@@ -387,8 +387,6 @@ const DeleteFlag = ({ flag, onClose }: { flag: FeatureFlag; onClose: () => void 
     <ConfirmDestructive
       open
       onOpenChange={(open) => !open && onClose()}
-      mode="type"
-      phrase={flag.name}
       title={`Delete ${flag.name}?`}
       description={<span className="font-mono">{flag.key}</span>}
       confirmLabel="Delete flag"

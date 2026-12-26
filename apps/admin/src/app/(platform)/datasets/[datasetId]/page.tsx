@@ -452,8 +452,6 @@ const DeleteDatasetDialog = ({ dataset, onDone }: { dataset: Dataset; onDone: ()
     <ConfirmDestructive
       open
       onOpenChange={(o) => !o && onDone()}
-      mode="type"
-      phrase={dataset.title}
       title={`Delete ${dataset.title}?`}
       description="Every version and file is removed for good. No competition uses it."
       pending={remove.isPending}

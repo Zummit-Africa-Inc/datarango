@@ -1190,14 +1190,10 @@
       "resendCode": "Enviar otro código",
       "codeSent": "Enviamos un código a {email}.",
       "code": "Código del correo",
-      "confirm": "Eliminar cuenta",
-      "submitting": "Programando…",
       "scheduled": "Tu cuenta se eliminará el {date}.",
       "scheduledByStaff": "El soporte de Datarango programó la eliminación de tu cuenta para el {date}.",
       "cancel": "Cancelar eliminación",
-      "cancelling": "Cancelando…",
-      "typePhrase": "ELIMINAR",
-      "typeLabel": "Escribe <strong>{phrase}</strong> para confirmar"
+      "cancelling": "Cancelando…"
     },
     "student": {
       "title": "Descuento para estudiantes",
@@ -1230,7 +1226,8 @@
       "withdrawBody": "Un plan de estudiante sigue igual hasta que se renueva y después pasa al precio Individual estándar. Puedes verificarte de nuevo más adelante.",
       "verifiedToast": "Correo de estudiante confirmado",
       "extendedToast": "Fecha de finalización ampliada",
-      "withdrawnToast": "Ya no estás verificado como estudiante"
+      "withdrawnToast": "Ya no estás verificado como estudiante",
+      "withdrawHold": "Mantén pulsado para dejar de estar verificado"
     },
     "plan": {
       "title": "Tu plan",
@@ -1257,7 +1254,8 @@
       "cancel": "Cancelar plan",
       "cancelTitle": "¿Cancelar tu plan?",
       "cancelBody": "Sigue activo hasta el {date} y no se renovará. No se puede deshacer, pero puedes suscribirte de nuevo después.",
-      "cancelled": "Plan cancelado"
+      "cancelled": "Plan cancelado",
+      "cancelHold": "Mantén pulsado para cancelar el plan"
     }
   },
   "notifications": {
@@ -3563,7 +3561,8 @@
         "disableBody": "Las personas ya no se envían a tu proveedor de identidad e inician sesión con contraseña. La conexión se conserva, así que puedes volver a activarla.",
         "disableHold": "Mantén pulsado para desactivar",
         "removeTitle": "¿Eliminar la conexión de inicio de sesión único?",
-        "removeBody": "Se eliminan la conexión y su secreto de cliente guardado, y las personas inician sesión con contraseña. Esto no se puede deshacer."
+        "removeBody": "Se eliminan la conexión y su secreto de cliente guardado, y las personas inician sesión con contraseña. Esto no se puede deshacer.",
+        "removeHold": "Mantén pulsado para quitar"
       }
     },
     "toasts": {
@@ -4345,7 +4344,7 @@
         "remove": "Quitar la clave de {provider}",
         "removeTitle": "¿Quitar tu clave de {provider}?",
         "removeBody": "La clave guardada se elimina y no se puede recuperar. Para volver a usar tu propia cuenta del proveedor, añade la clave de nuevo.",
-        "removeConfirm": "Quitar clave"
+        "removeConfirm": "Mantén pulsado para quitar"
       },
       "form": {
         "apiKey": "Clave de API",
@@ -5093,8 +5092,7 @@
       "description": "El archivo se elimina para siempre.",
       "publicWarning": "Esta imagen se usa como portada, foto o logo. Si la eliminas, también desaparece de ahí.",
       "attachedWarning": "Este archivo está adjunto a una lección. Si lo eliminas, también desaparece de la lección.",
-      "cancel": "Cancelar",
-      "confirm": "Eliminar"
+      "cancel": "Cancelar"
     },
     "limits": {
       "title": "Qué puedes subir y los límites de tamaño",
@@ -5398,8 +5396,7 @@
         "libraryTitle": "Añadir desde tu biblioteca",
         "libraryConfirm": "Añadir",
         "deleteTitle": "¿Eliminar {title}?",
-        "deleteBody": "La lección y su contenido se eliminan para siempre.",
-        "deleteConfirm": "Eliminar lección"
+        "deleteBody": "La lección y su contenido se eliminan para siempre."
       },
       "deleteTitle": "¿Eliminar {title}?",
       "deleteBody": "El módulo y todas sus lecciones se eliminan para siempre.",
@@ -5757,8 +5754,7 @@
         "title": "¿Eliminar {title}?",
         "description": "El cuestionario y sus preguntas se eliminan para siempre. No se puede eliminar un cuestionario que usa un curso o que alguien ya ha enviado.",
         "cancel": "Cancelar",
-        "deleting": "Eliminando…",
-        "confirm": "Eliminar cuestionario"
+        "deleting": "Eliminando…"
       }
     },
     "courseActions": {
@@ -6270,9 +6266,6 @@
     "holdHint": "Mantén pulsado este botón, o mantén Espacio o Intro, hasta que se llene. Si lo sueltas, se cancela.",
     "keepHolding": "Sigue pulsando…",
     "working": "Procesando…",
-    "typeWord": "ELIMINAR",
-    "typeLabel": "Escribe <strong>{phrase}</strong> para confirmar",
-    "delete": "Eliminar",
     "cancel": "Cancelar"
   },
   "cookiePolicy": {

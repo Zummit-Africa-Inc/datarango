@@ -322,7 +322,6 @@ const EditAssetDialog = ({ asset, onClose }: { asset: MediaAsset; onClose: () =>
 const DeleteAssetDialog = ({ asset, onClose }: { asset: MediaAsset; onClose: () => void }) => {
   const t = useTranslations("media.delete");
   const remove = useDeleteAsset();
-  const inUse = asset.isPublic || !!asset.attachedToKind;
 
   return (
     <ConfirmDestructive
@@ -336,9 +335,6 @@ const DeleteAssetDialog = ({ asset, onClose }: { asset: MediaAsset; onClose: () 
             ? t("attachedWarning")
             : t("description")
       }
-      mode={inUse ? "type" : "hold"}
-      phrase={inUse ? asset.name : undefined}
-      confirmLabel={inUse ? t("confirm") : undefined}
       pending={remove.isPending}
       onConfirm={() => void remove.mutateAsync({ assetId: asset.id }).then(onClose)}
     />

@@ -356,9 +356,6 @@ const FileRow = ({
         }}
         title={t("deleteFileTitle", { name: file.name })}
         description={t("deleteFileBody")}
-        mode="type"
-        phrase={file.name}
-        confirmLabel={t("delete")}
         pending={busy}
         onConfirm={() => void act(onDelete)}
       >

@@ -380,8 +380,7 @@ export const SsoSection = ({
         onOpenChange={(open) => !open && setConfirming(null)}
         title={t("removeTitle")}
         description={t("removeBody")}
-        mode="type"
-        confirmLabel={t("remove")}
+        confirmLabel={t("removeHold")}
         pending={remove.isPending}
         onConfirm={() => remove.mutate(undefined, { onSuccess: () => setConfirming(null) })}
       />

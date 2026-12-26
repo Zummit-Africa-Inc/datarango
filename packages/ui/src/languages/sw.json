@@ -1190,14 +1190,10 @@
       "resendCode": "Tuma msimbo mwingine",
       "codeSent": "Tumetuma msimbo kwa {email}.",
       "code": "Msimbo kutoka barua pepe",
-      "confirm": "Futa akaunti",
-      "submitting": "Inapanga…",
       "scheduled": "Akaunti yako itafutwa tarehe {date}.",
       "scheduledByStaff": "Huduma kwa wateja wa Datarango imepanga akaunti yako ifutwe tarehe {date}.",
       "cancel": "Sitisha ufutaji",
-      "cancelling": "Inasitisha…",
-      "typePhrase": "FUTA",
-      "typeLabel": "Andika <strong>{phrase}</strong> ili kuthibitisha"
+      "cancelling": "Inasitisha…"
     },
     "student": {
       "title": "Punguzo la wanafunzi",
@@ -1230,7 +1226,8 @@
       "withdrawBody": "Mpango wa mwanafunzi hubaki ulivyo hadi usasishwe, kisha huhamia bei ya kawaida ya Binafsi. Unaweza kuthibitisha tena baadaye.",
       "verifiedToast": "Barua pepe ya shule imethibitishwa",
       "extendedToast": "Tarehe ya kumaliza imesogezwa",
-      "withdrawnToast": "Hujathibitishwa tena kama mwanafunzi"
+      "withdrawnToast": "Hujathibitishwa tena kama mwanafunzi",
+      "withdrawHold": "Shikilia ili kuacha kuthibitishwa"
     },
     "plan": {
       "title": "Mpango wako",
@@ -1257,7 +1254,8 @@
       "cancel": "Sitisha mpango",
       "cancelTitle": "Usitishe mpango wako?",
       "cancelBody": "Utaendelea kufanya kazi hadi {date} na hautasasishwa. Hatua hii haiwezi kutenduliwa, lakini unaweza kujisajili tena baadaye.",
-      "cancelled": "Mpango umesitishwa"
+      "cancelled": "Mpango umesitishwa",
+      "cancelHold": "Shikilia ili kusitisha mpango"
     }
   },
   "notifications": {
@@ -3563,7 +3561,8 @@
         "disableBody": "Watu hawapelekwi tena kwa mtoa utambulisho wako na wanaingia kwa nenosiri. Muunganisho unahifadhiwa, kwa hivyo unaweza kuuwasha tena.",
         "disableHold": "Shikilia ili kuzima",
         "removeTitle": "Ondoa muunganisho wa kuingia mara moja?",
-        "removeBody": "Muunganisho na siri yake ya mteja iliyohifadhiwa vinafutwa, na watu wanaingia kwa nenosiri. Hili haliwezi kutenduliwa."
+        "removeBody": "Muunganisho na siri yake ya mteja iliyohifadhiwa vinafutwa, na watu wanaingia kwa nenosiri. Hili haliwezi kutenduliwa.",
+        "removeHold": "Shikilia ili kuondoa"
       }
     },
     "toasts": {
@@ -4345,7 +4344,7 @@
         "remove": "Ondoa ufunguo wa {provider}",
         "removeTitle": "Ondoa ufunguo wako wa {provider}?",
         "removeBody": "Ufunguo uliohifadhiwa unafutwa na hauwezi kurejeshwa. Ili kutumia akaunti yako ya mtoa huduma tena, ongeza ufunguo tena.",
-        "removeConfirm": "Ondoa ufunguo"
+        "removeConfirm": "Shikilia ili kuondoa"
       },
       "form": {
         "apiKey": "Ufunguo wa API",
@@ -5093,8 +5092,7 @@
       "description": "Faili itaondolewa kabisa.",
       "publicWarning": "Picha hii inatumika kama jalada, picha ya wasifu au nembo. Ukiifuta itaondoka huko pia.",
       "attachedWarning": "Faili hii imeambatishwa kwenye somo. Ukiifuta itaondoka kwenye somo pia.",
-      "cancel": "Ghairi",
-      "confirm": "Futa"
+      "cancel": "Ghairi"
     },
     "limits": {
       "title": "Unachoweza kupakia, na vikomo vya ukubwa",
@@ -5398,8 +5396,7 @@
         "libraryTitle": "Ongeza kutoka maktaba yako",
         "libraryConfirm": "Ongeza",
         "deleteTitle": "Futa {title}?",
-        "deleteBody": "Somo na maudhui yake vinaondolewa kabisa.",
-        "deleteConfirm": "Futa somo"
+        "deleteBody": "Somo na maudhui yake vinaondolewa kabisa."
       },
       "deleteTitle": "Futa {title}?",
       "deleteBody": "Moduli na kila somo lake vinaondolewa kabisa.",
@@ -5757,8 +5754,7 @@
         "title": "Futa {title}?",
         "description": "Jaribio na maswali yake huondolewa kabisa. Jaribio haliwezi kufutwa likishatumiwa na kozi au mtu akishaliwasilisha.",
         "cancel": "Ghairi",
-        "deleting": "Inafuta…",
-        "confirm": "Futa jaribio"
+        "deleting": "Inafuta…"
       }
     },
     "courseActions": {
@@ -6270,9 +6266,6 @@
     "holdHint": "Bonyeza na ushikilie kitufe hiki, au shikilia Space au Enter, hadi kijae. Ukiachia kinaghairi.",
     "keepHolding": "Endelea kushikilia…",
     "working": "Inaendelea…",
-    "typeWord": "FUTA",
-    "typeLabel": "Andika <strong>{phrase}</strong> ili kuthibitisha",
-    "delete": "Futa",
     "cancel": "Ghairi"
   },
   "cookiePolicy": {

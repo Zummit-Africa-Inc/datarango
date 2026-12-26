@@ -283,11 +283,9 @@ const Gallery = ({ theme }: { theme: "light" | "dark" }) => (
       <Row>
         <HoldToConfirmButton onConfirm={() => undefined}>Hold to delete</HoldToConfirmButton>
         <ConfirmDestructive
-          mode="type"
-          phrase="Lagos Data School"
           title="Delete Lagos Data School?"
           description="Its courses, members and billing go with it."
-          trigger={<Button variant="outline">Type to confirm</Button>}
+          trigger={<Button variant="outline">Delete</Button>}
           onConfirm={() => undefined}
         />
         <ConfirmDestructive

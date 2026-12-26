@@ -283,8 +283,6 @@ const RoleSheet = ({
         {canManage && !role.isSystem && (
           <SheetFooter className="flex-row justify-between">
             <ConfirmDestructive
-              mode="type"
-              phrase={role.name}
               title={`Delete ${role.name}?`}
               description="The role is removed for good. Nobody holds it, so nobody loses access."
               confirmLabel="Delete role"

@@ -530,8 +530,6 @@ const ProviderRow = ({
             }
             title={t("removeTitle", { provider: label })}
             description={t("removeBody")}
-            mode="type"
-            phrase={label}
             confirmLabel={t("removeConfirm")}
             pending={remove.isPending}
             onConfirm={() => remove.mutate({ provider })}

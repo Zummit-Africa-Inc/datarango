@@ -1190,14 +1190,10 @@
       "resendCode": "Neuen Code senden",
       "codeSent": "Wir haben einen Code an {email} gesendet.",
       "code": "Code aus der E-Mail",
-      "confirm": "Konto löschen",
-      "submitting": "Wird geplant…",
       "scheduled": "Dein Konto wird am {date} gelöscht.",
       "scheduledByStaff": "Der Datarango-Support hat die Löschung deines Kontos für den {date} geplant.",
       "cancel": "Löschung abbrechen",
-      "cancelling": "Wird abgebrochen…",
-      "typePhrase": "LÖSCHEN",
-      "typeLabel": "Geben Sie <strong>{phrase}</strong> ein, um zu bestätigen"
+      "cancelling": "Wird abgebrochen…"
     },
     "student": {
       "title": "Studierendenrabatt",
@@ -1230,7 +1226,8 @@
       "withdrawBody": "Ein Studierendentarif bleibt bis zur Verlängerung unverändert und wechselt dann zum normalen Individual-Preis. Du kannst dich später erneut verifizieren.",
       "verifiedToast": "Hochschul-E-Mail bestätigt",
       "extendedToast": "Abschlussdatum verschoben",
-      "withdrawnToast": "Du bist nicht mehr als Studierende/r verifiziert"
+      "withdrawnToast": "Du bist nicht mehr als Studierende/r verifiziert",
+      "withdrawHold": "Zum Beenden gedrückt halten"
     },
     "plan": {
       "title": "Dein Tarif",
@@ -1257,7 +1254,8 @@
       "cancel": "Tarif kündigen",
       "cancelTitle": "Tarif kündigen?",
       "cancelBody": "Er bleibt bis zum {date} aktiv und verlängert sich nicht. Das lässt sich nicht rückgängig machen, aber du kannst danach neu abschließen.",
-      "cancelled": "Tarif gekündigt"
+      "cancelled": "Tarif gekündigt",
+      "cancelHold": "Zum Kündigen gedrückt halten"
     }
   },
   "notifications": {
@@ -3563,7 +3561,8 @@
         "disableBody": "Personen werden nicht mehr zu deinem Identitätsanbieter geleitet und melden sich mit einem Passwort an. Die Verbindung bleibt erhalten, du kannst sie wieder einschalten.",
         "disableHold": "Zum Ausschalten gedrückt halten",
         "removeTitle": "Single-Sign-on-Verbindung entfernen?",
-        "removeBody": "Die Verbindung und ihr gespeichertes Client-Secret werden gelöscht, und Personen melden sich mit einem Passwort an. Das kann nicht rückgängig gemacht werden."
+        "removeBody": "Die Verbindung und ihr gespeichertes Client-Secret werden gelöscht, und Personen melden sich mit einem Passwort an. Das kann nicht rückgängig gemacht werden.",
+        "removeHold": "Gedrückt halten zum Entfernen"
       }
     },
     "toasts": {
@@ -4345,7 +4344,7 @@
         "remove": "{provider}-Schlüssel entfernen",
         "removeTitle": "Deinen {provider}-Schlüssel entfernen?",
         "removeBody": "Der gespeicherte Schlüssel wird gelöscht und kann nicht wiederhergestellt werden. Um dein eigenes Anbieterkonto wieder zu nutzen, füge den Schlüssel erneut hinzu.",
-        "removeConfirm": "Schlüssel entfernen"
+        "removeConfirm": "Gedrückt halten zum Entfernen"
       },
       "form": {
         "apiKey": "API-Schlüssel",
@@ -5093,8 +5092,7 @@
       "description": "Die Datei wird endgültig entfernt.",
       "publicWarning": "Dieses Bild wird als Titelbild, Foto oder Logo verwendet. Beim Löschen verschwindet es auch dort.",
       "attachedWarning": "Diese Datei ist an eine Lektion angehängt. Beim Löschen verschwindet sie auch aus der Lektion.",
-      "cancel": "Abbrechen",
-      "confirm": "Löschen"
+      "cancel": "Abbrechen"
     },
     "limits": {
       "title": "Was du hochladen kannst, und Größenlimits",
@@ -5398,8 +5396,7 @@
         "libraryTitle": "Aus deiner Mediathek hinzufügen",
         "libraryConfirm": "Hinzufügen",
         "deleteTitle": "{title} löschen?",
-        "deleteBody": "Die Lektion und ihr Inhalt werden endgültig entfernt.",
-        "deleteConfirm": "Lektion löschen"
+        "deleteBody": "Die Lektion und ihr Inhalt werden endgültig entfernt."
       },
       "deleteTitle": "{title} löschen?",
       "deleteBody": "Das Modul und alle seine Lektionen werden endgültig entfernt.",
@@ -5757,8 +5754,7 @@
         "title": "{title} löschen?",
         "description": "Das Quiz und seine Fragen werden endgültig entfernt. Ein Quiz kann nicht gelöscht werden, sobald ein Kurs es verwendet oder jemand es eingereicht hat.",
         "cancel": "Abbrechen",
-        "deleting": "Wird gelöscht…",
-        "confirm": "Quiz löschen"
+        "deleting": "Wird gelöscht…"
       }
     },
     "courseActions": {
@@ -6270,9 +6266,6 @@
     "holdHint": "Halten Sie diese Schaltfläche, oder Leertaste bzw. Eingabe, gedrückt, bis sie sich füllt. Loslassen bricht ab.",
     "keepHolding": "Weiter gedrückt halten…",
     "working": "Wird ausgeführt…",
-    "typeWord": "LÖSCHEN",
-    "typeLabel": "Geben Sie <strong>{phrase}</strong> ein, um zu bestätigen",
-    "delete": "Löschen",
     "cancel": "Abbrechen"
   },
   "cookiePolicy": {
