@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Check, Database, Loader2 } from "lucide-react";
+import { Check, Database, Info, Loader2 } from "lucide-react";
 import {
   Button,
   Dialog,
@@ -14,6 +14,7 @@ import {
   Skeleton,
 } from "@datarango/ui";
 
+import { DatasetHelpSheet } from "@/components/notebook/dataset-help-sheet";
 import { useDiscoverDatasets } from "@/hooks/arena";
 import { useMountDataset, type DatasetMount } from "@/hooks/notebook";
 
@@ -76,6 +77,12 @@ const DatasetPicker = ({ sessionId }: { sessionId: string }) => {
           <code className="bg-card mt-2 block overflow-x-auto rounded-xs px-2 py-1 font-mono text-xs">
             {`import os; os.listdir("${mounted.path}")`}
           </code>
+          <DatasetHelpSheet>
+            <Button variant="link" size="sm" className="mt-2">
+              <Info />
+              {t("help.open")}
+            </Button>
+          </DatasetHelpSheet>
           {mounted.linksSkipped > 0 && (
             <p className="text-muted-foreground mt-2">
               {t("linksSkipped", { count: mounted.linksSkipped })}

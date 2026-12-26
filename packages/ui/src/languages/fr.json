@@ -3144,7 +3144,55 @@
       "added": "{title} ajouté (version {version})",
       "where": "Dans {path} : {files, plural, one {# fichier} other {# fichiers}}",
       "linksSkipped": "{count, plural, one {# lien n'a pas été copié} other {# liens n'ont pas été copiés}}. Ouvrez les liens depuis la page du jeu de données.",
-      "slow": "La copie de gros jeux de données peut prendre quelques minutes."
+      "slow": "La copie de gros jeux de données peut prendre quelques minutes.",
+      "help": {
+        "open": "Comment utiliser un jeu de données",
+        "title": "Utiliser un jeu de données dans votre notebook",
+        "description": "Exécutez chaque étape dans sa propre cellule, de haut en bas.",
+        "copy": "Copier",
+        "copied": "Copié",
+        "problemsTitle": "En cas de problème",
+        "steps": {
+          "add": {
+            "title": "Ajouter un jeu de données",
+            "body": "Choisissez Ajouter un jeu de données au-dessus du notebook, puis sélectionnez-en un. Ses fichiers sont copiés dans le dossier <c>datasets/</c>."
+          },
+          "find": {
+            "title": "Trouver le fichier",
+            "body": "Ce code liste tous les fichiers ajoutés, avec leur chemin complet."
+          },
+          "load": {
+            "title": "Le charger dans un tableau",
+            "body": "Remplacez le chemin par l'un de ceux de l'étape précédente. Pour un fichier <c>.json</c>, utilisez plutôt <c>pd.read_json</c>. <c>df</c> est maintenant votre tableau, et <c>df.head()</c> affiche ses cinq premières lignes."
+          },
+          "check": {
+            "title": "Vérifier son contenu",
+            "body": "Voyez le nom des colonnes, leur type, les valeurs manquantes et l'étendue de chaque colonne numérique."
+          },
+          "plot": {
+            "title": "Tracer un premier graphique",
+            "body": "Ce code trace un histogramme de chaque colonne numérique. Ensuite, posez une question sur les données et représentez les colonnes qui pourraient y répondre."
+          }
+        },
+        "problems": {
+          "noOutput": {
+            "title": "La cellule s'est exécutée mais n'affiche rien",
+            "body": "Un notebook n'affiche que le résultat de la dernière ligne d'une cellule. Déplacez cette ligne à la fin ou placez-la dans <c>print()</c>."
+          },
+          "notFound": {
+            "title": "<c>FileNotFoundError</c>",
+            "body": "Le chemin ne correspond à aucun fichier. Relancez l'étape 2 et copiez le chemin exactement."
+          },
+          "notDefined": {
+            "title": "<c>NameError: name 'df' is not defined</c>",
+            "body": "Le noyau a redémarré ou une cellule précédente n'a pas été exécutée. Relancez les cellules depuis le début."
+          },
+          "readOnly": {
+            "title": "Impossible d'écraser un fichier du jeu de données",
+            "body": "Ces fichiers sont en lecture seule. Enregistrez votre propre copie avec <c>df.to_csv(\"my_data.csv\", index=False)</c>."
+          }
+        }
+      }
     },
     "title": "Notebooks",
     "subtitle": "Votre propre noyau Jupyter, pour travailler sur les cours et les jeux de données.",

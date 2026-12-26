@@ -3144,7 +3144,55 @@
       "added": "{title} imeongezwa (toleo {version})",
       "where": "Ndani ya {path}: {files, plural, one {faili #} other {faili #}}",
       "linksSkipped": "{count, plural, one {Kiungo # hakikunakiliwa} other {Viungo # havikunakiliwa}}. Fungua viungo kwenye ukurasa wa seti ya data.",
-      "slow": "Seti kubwa za data zinaweza kuchukua dakika chache kunakiliwa."
+      "slow": "Seti kubwa za data zinaweza kuchukua dakika chache kunakiliwa.",
+      "help": {
+        "open": "Jinsi ya kutumia seti ya data",
+        "title": "Tumia seti ya data kwenye daftari lako",
+        "description": "Endesha kila hatua kwenye seli yake, kuanzia juu hadi chini.",
+        "copy": "Nakili",
+        "copied": "Imenakiliwa",
+        "problemsTitle": "Kitu kisipofanya kazi",
+        "steps": {
+          "add": {
+            "title": "Ongeza seti ya data",
+            "body": "Chagua Ongeza seti ya data juu ya daftari, kisha uchague moja. Faili zake hunakiliwa kwenye folda ya <c>datasets/</c>."
+          },
+          "find": {
+            "title": "Tafuta faili",
+            "body": "Hii huorodhesha kila faili uliyoongeza, pamoja na njia yake kamili."
+          },
+          "load": {
+            "title": "Ipakie kwenye jedwali",
+            "body": "Badilisha njia iliyopo kwa mojawapo ya zile za hatua iliyotangulia. Kwa faili ya <c>.json</c>, tumia <c>pd.read_json</c>. Sasa <c>df</c> ni jedwali lako, na <c>df.head()</c> huonyesha safu mlalo tano za kwanza."
+          },
+          "check": {
+            "title": "Angalia kilichomo",
+            "body": "Ona majina ya safu wima, aina zake, thamani zinazokosekana, na kiwango cha chini na cha juu cha kila safu wima ya nambari."
+          },
+          "plot": {
+            "title": "Chora chati ya kwanza",
+            "body": "Hii huchora histogramu ya kila safu wima ya nambari. Kisha uliza swali kuhusu data na uchore chati ya safu wima zinazoweza kulijibu."
+          }
+        },
+        "problems": {
+          "noOutput": {
+            "title": "Seli iliendeshwa lakini haikuonyesha chochote",
+            "body": "Daftari huonyesha tu matokeo ya mstari wa mwisho wa seli. Hamishia mstari huo mwishoni, au uuweke ndani ya <c>print()</c>."
+          },
+          "notFound": {
+            "title": "<c>FileNotFoundError</c>",
+            "body": "Njia hailingani na faili yoyote. Endesha hatua ya 2 tena na unakili njia kama ilivyo."
+          },
+          "notDefined": {
+            "title": "<c>NameError: name 'df' is not defined</c>",
+            "body": "Kernel imeanza upya au seli ya awali haijaendeshwa. Endesha seli tena kuanzia juu."
+          },
+          "readOnly": {
+            "title": "Huwezi kuhifadhi juu ya faili ya seti ya data",
+            "body": "Faili za seti ya data ni za kusoma tu. Hifadhi nakala yako kwa <c>df.to_csv(\"my_data.csv\", index=False)</c>."
+          }
+        }
+      }
     },
     "title": "Notebook",
     "subtitle": "Kernel yako mwenyewe ya Jupyter, kwa kufanyia kazi maudhui ya kozi na seti za data.",

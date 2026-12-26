@@ -3144,7 +3144,55 @@
       "added": "Added {title} (version {version})",
       "where": "In {path}: {files, plural, one {# file} other {# files}}",
       "linksSkipped": "{count, plural, one {# link wasn't copied} other {# links weren't copied}}. Open links from the dataset page.",
-      "slow": "Large datasets can take a few minutes to copy."
+      "slow": "Large datasets can take a few minutes to copy.",
+      "help": {
+        "open": "How to use a dataset",
+        "title": "Use a dataset in your notebook",
+        "description": "Run each step in its own cell, from top to bottom.",
+        "copy": "Copy",
+        "copied": "Copied",
+        "problemsTitle": "If something goes wrong",
+        "steps": {
+          "add": {
+            "title": "Add a dataset",
+            "body": "Choose Add dataset above the notebook and pick one. Its files are copied into the <c>datasets/</c> folder."
+          },
+          "find": {
+            "title": "Find the file",
+            "body": "This lists every file you've added, with its full path."
+          },
+          "load": {
+            "title": "Load it into a table",
+            "body": "Replace the path with one from the step above. For a file ending in <c>.json</c>, use <c>pd.read_json</c> instead. <c>df</c> is now your table, and <c>df.head()</c> shows its first five rows."
+          },
+          "check": {
+            "title": "Check what's in it",
+            "body": "See the column names, their types, any missing values, and the range of each number column."
+          },
+          "plot": {
+            "title": "Draw a first chart",
+            "body": "This draws a histogram of each number column. From here, ask a question about the data and chart the columns that could answer it."
+          }
+        },
+        "problems": {
+          "noOutput": {
+            "title": "The cell ran but showed nothing",
+            "body": "A notebook only shows the result of a cell's last line. Move that line to the end, or wrap it in <c>print()</c>."
+          },
+          "notFound": {
+            "title": "<c>FileNotFoundError</c>",
+            "body": "The path doesn't match a file. Run step 2 again and copy the path exactly."
+          },
+          "notDefined": {
+            "title": "<c>NameError: name 'df' is not defined</c>",
+            "body": "The kernel has restarted or an earlier cell hasn't run. Run the cells again from the top."
+          },
+          "readOnly": {
+            "title": "You can't save over a dataset file",
+            "body": "Dataset files are read-only. Save your own copy with <c>df.to_csv(\"my_data.csv\", index=False)</c>."
+          }
+        }
+      }
     },
     "title": "Notebooks",
     "subtitle": "A Jupyter kernel of your own, for working through course material and datasets.",

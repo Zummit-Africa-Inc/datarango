@@ -3,12 +3,13 @@
 import { useTranslations } from "next-intl";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AlertTriangle, History, Loader2, NotebookPen, Plus, Square } from "lucide-react";
+import { AlertTriangle, History, Info, Loader2, NotebookPen, Plus, Square } from "lucide-react";
 
 import { NotebookWorkspace, useNewNotebook } from "@datarango/notebook";
 import { Badge, Button, ConfirmDestructive, PageLayout, Skeleton } from "@datarango/ui";
 
 import { AddDatasetButton } from "@/components/notebook/add-dataset-dialog";
+import { DatasetHelpSheet } from "@/components/notebook/dataset-help-sheet";
 import {
   isLive,
   useCurrentSession,
@@ -87,6 +88,16 @@ const Notebooks = () => {
           ? [
               <NewNotebookButton key="new" creator={creator} />,
               <AddDatasetButton key="datasets" sessionId={session.id} />,
+              <DatasetHelpSheet key="dataset-help">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("datasets.help.open")}
+                  title={t("datasets.help.open")}
+                >
+                  <Info />
+                </Button>
+              </DatasetHelpSheet>,
               <Button key="history" variant="outline" onClick={() => setHistoryOpen(true)}>
                 <History className="size-3.5" />
                 {t("history")}

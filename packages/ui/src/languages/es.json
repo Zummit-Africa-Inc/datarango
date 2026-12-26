@@ -3144,7 +3144,55 @@
       "added": "{title} añadido (versión {version})",
       "where": "En {path}: {files, plural, one {# archivo} other {# archivos}}",
       "linksSkipped": "{count, plural, one {# enlace no se copió} other {# enlaces no se copiaron}}. Abre los enlaces desde la página del dataset.",
-      "slow": "Los datasets grandes pueden tardar unos minutos en copiarse."
+      "slow": "Los datasets grandes pueden tardar unos minutos en copiarse.",
+      "help": {
+        "open": "Cómo usar un dataset",
+        "title": "Usar un dataset en tu notebook",
+        "description": "Ejecuta cada paso en su propia celda, de arriba abajo.",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "problemsTitle": "Si algo sale mal",
+        "steps": {
+          "add": {
+            "title": "Añadir un dataset",
+            "body": "Elige Añadir dataset encima del notebook y selecciona uno. Sus archivos se copian en la carpeta <c>datasets/</c>."
+          },
+          "find": {
+            "title": "Encontrar el archivo",
+            "body": "Esto muestra todos los archivos que has añadido, con su ruta completa."
+          },
+          "load": {
+            "title": "Cargarlo en una tabla",
+            "body": "Sustituye la ruta por una de las del paso anterior. Para un archivo <c>.json</c>, usa <c>pd.read_json</c>. <c>df</c> es ahora tu tabla, y <c>df.head()</c> muestra sus cinco primeras filas."
+          },
+          "check": {
+            "title": "Revisar su contenido",
+            "body": "Consulta los nombres de las columnas, sus tipos, los valores que faltan y el rango de cada columna numérica."
+          },
+          "plot": {
+            "title": "Dibujar un primer gráfico",
+            "body": "Esto dibuja un histograma de cada columna numérica. Después, plantea una pregunta sobre los datos y representa las columnas que podrían responderla."
+          }
+        },
+        "problems": {
+          "noOutput": {
+            "title": "La celda se ejecutó pero no mostró nada",
+            "body": "Un notebook solo muestra el resultado de la última línea de la celda. Mueve esa línea al final o ponla dentro de <c>print()</c>."
+          },
+          "notFound": {
+            "title": "<c>FileNotFoundError</c>",
+            "body": "La ruta no coincide con ningún archivo. Ejecuta de nuevo el paso 2 y copia la ruta exactamente."
+          },
+          "notDefined": {
+            "title": "<c>NameError: name 'df' is not defined</c>",
+            "body": "El kernel se ha reiniciado o falta ejecutar una celda anterior. Ejecuta de nuevo las celdas desde el principio."
+          },
+          "readOnly": {
+            "title": "No puedes guardar sobre un archivo del dataset",
+            "body": "Los archivos del dataset son de solo lectura. Guarda tu propia copia con <c>df.to_csv(\"my_data.csv\", index=False)</c>."
+          }
+        }
+      }
     },
     "title": "Notebooks",
     "subtitle": "Un kernel de Jupyter propio, para trabajar con el material de los cursos y los conjuntos de datos.",
