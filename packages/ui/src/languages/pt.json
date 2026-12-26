@@ -4547,6 +4547,7 @@
         "atLeast": "Este plano exige pelo menos {min, number} lugares.",
         "atLimit": "Tem os {max, number} lugares que este plano permite. <link>Fale com a equipa comercial</link> sobre um plano maior.",
         "aboveMaximum": "Este plano vai até {max, number} lugares. <link>Fale com a equipa comercial</link> sobre um plano maior.",
+        "repriced": "Cada lugar passa a custar {amount} por período de faturação a partir de hoje, porque este número atinge uma faixa de preço mais baixa.",
         "preview": "Acrescentar {count, plural, one {# lugar} other {# lugares}} custa <strong>{amount}</strong>, cobrado de imediato: restam {remaining, number} de {total, number} dias neste período.",
         "previewNoCharge": "Acrescentar {count, plural, one {# lugar} other {# lugares}} agora não soma nada à sua próxima fatura neste período.",
         "previewLoading": "A calcular o valor…"

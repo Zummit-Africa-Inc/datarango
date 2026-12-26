@@ -4547,6 +4547,7 @@
         "atLeast": "This plan needs at least {min, number} seats.",
         "atLimit": "You have all {max, number} seats this plan allows. <link>Talk to sales</link> about a larger one.",
         "aboveMaximum": "This plan stops at {max, number} seats. <link>Talk to sales</link> about a larger one.",
+        "repriced": "Every seat moves to {amount} per billing period from today, because this reaches a lower price band.",
         "preview": "Adding {count, plural, one {# seat} other {# seats}} costs <strong>{amount}</strong>, billed right away: {remaining, number} of {total, number} days are left in this period.",
         "previewNoCharge": "Adding {count, plural, one {# seat} other {# seats}} now adds nothing to your next invoice for this period.",
         "previewLoading": "Working out the charge…"

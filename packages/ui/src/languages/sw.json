@@ -4547,6 +4547,7 @@
         "atLeast": "Mpango huu unahitaji angalau nafasi {min, number}.",
         "atLimit": "Una nafasi zote {max, number} zinazoruhusiwa na mpango huu. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi.",
         "aboveMaximum": "Mpango huu unaishia nafasi {max, number}. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi.",
+        "repriced": "Kila nafasi itagharimu {amount} kwa kipindi cha malipo kuanzia leo, kwa sababu idadi hii inafikia kiwango cha bei ya chini.",
         "preview": "Kuongeza {count, plural, one {nafasi #} other {nafasi #}} kunagharimu <strong>{amount}</strong>, inayotozwa mara moja: zimebaki siku {remaining, number} kati ya {total, number} katika kipindi hiki.",
         "previewNoCharge": "Kuongeza {count, plural, one {nafasi #} other {nafasi #}} sasa hakuongezi chochote kwenye ankara yako ijayo kwa kipindi hiki.",
         "previewLoading": "Tunakokotoa gharama…"

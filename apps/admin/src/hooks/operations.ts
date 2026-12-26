@@ -326,10 +326,24 @@ export interface BillingAuditEntry {
   createdAt: string;
 }
 
+/** One change to the seats an organization is licensed for. */
+export interface SeatChange {
+  id: string;
+  /** Negative when seats were taken away. */
+  delta: number;
+  effectiveAt: string;
+  proratedAmountMinor: number;
+  /** A reduction waiting for the renewal. */
+  scheduled: boolean;
+  createdAt: string;
+}
+
 export interface OrgBilling {
   subscription: OrgSubscription | null;
   overrides: PriceOverride[];
   audit: BillingAuditEntry[];
+  /** Missing from a service built before seat changes were recorded. */
+  seatChanges?: SeatChange[];
 }
 
 const BILLING = ["staff-billing"];

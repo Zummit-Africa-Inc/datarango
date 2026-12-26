@@ -4547,6 +4547,7 @@
         "atLeast": "تتطلب هذه الخطة {min, number} مقاعد على الأقل.",
         "atLimit": "لديك كل المقاعد التي تسمح بها هذه الخطة ({max, number}). <link>تحدث إلى المبيعات</link> بشأن خطة أكبر.",
         "aboveMaximum": "تتوقف هذه الخطة عند {max, number} مقعدًا. <link>تحدث إلى المبيعات</link> بشأن خطة أكبر.",
+        "repriced": "يصبح سعر كل مقعد {amount} لكل فترة فوترة ابتداءً من اليوم، لأن هذا العدد يصل إلى شريحة سعرية أقل.",
         "preview": "إضافة {count, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}} تكلّف <strong>{amount}</strong> وتُحتسب فورًا: بقي {remaining, number} من {total, number} يومًا في هذه الفترة.",
         "previewNoCharge": "إضافة {count, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}} الآن لا تضيف شيئًا إلى فاتورتك القادمة عن هذه الفترة.",
         "previewLoading": "جارٍ حساب التكلفة…"

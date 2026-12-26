@@ -4547,6 +4547,7 @@
         "atLeast": "Este plan necesita al menos {min, number} licencias.",
         "atLimit": "Tienes las {max, number} licencias que permite este plan. <link>Habla con ventas</link> sobre uno más grande.",
         "aboveMaximum": "Este plan llega hasta {max, number} licencias. <link>Habla con ventas</link> sobre uno más grande.",
+        "repriced": "Cada plaza pasa a costar {amount} por periodo de facturación desde hoy, porque este número alcanza un tramo de precio más bajo.",
         "preview": "Agregar {count, plural, one {# licencia} other {# licencias}} cuesta <strong>{amount}</strong>, que se cobra de inmediato: quedan {remaining, number} de {total, number} días en este período.",
         "previewNoCharge": "Agregar {count, plural, one {# licencia} other {# licencias}} ahora no suma nada a tu próxima factura en este período.",
         "previewLoading": "Calculando el cargo…"

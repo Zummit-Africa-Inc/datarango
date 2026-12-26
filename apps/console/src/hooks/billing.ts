@@ -119,6 +119,8 @@ export interface SeatChangePreview {
   daysRemaining: number;
   daysInPeriod: number;
   effectiveOn: string;
+  /** Every seat's new rate per period, when the change reaches a cheaper band. */
+  repricedUnitAmountMinor?: number | null;
 }
 
 export interface Invoice {

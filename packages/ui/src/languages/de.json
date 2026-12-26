@@ -4547,6 +4547,7 @@
         "atLeast": "Dieser Tarif braucht mindestens {min, number} Plätze.",
         "atLimit": "Du hast alle {max, number} Plätze, die dieser Tarif erlaubt. <link>Sprich mit dem Vertrieb</link> über einen größeren.",
         "aboveMaximum": "Dieser Tarif endet bei {max, number} Plätzen. <link>Sprich mit dem Vertrieb</link> über einen größeren.",
+        "repriced": "Jeder Platz kostet ab heute {amount} pro Abrechnungszeitraum, weil diese Anzahl eine günstigere Preisstufe erreicht.",
         "preview": "{count, plural, one {# Platz} other {# Plätze}} hinzuzufügen kostet <strong>{amount}</strong> und wird sofort berechnet: In diesem Zeitraum verbleiben {remaining, number} von {total, number} Tagen.",
         "previewNoCharge": "{count, plural, one {# Platz} other {# Plätze}} jetzt hinzuzufügen erhöht deine nächste Rechnung für diesen Zeitraum nicht.",
         "previewLoading": "Betrag wird berechnet…"

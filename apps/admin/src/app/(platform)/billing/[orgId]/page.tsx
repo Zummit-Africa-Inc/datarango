@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Armchair,
   BadgePercent,
   CreditCard,
   ExternalLink,
@@ -66,6 +67,7 @@ import {
   type OrgInvoiceRow,
   type OrgSubscription,
   type PriceOverride,
+  type SeatChange,
   type SubscriptionStatus,
 } from "@/hooks/operations";
 
@@ -200,28 +202,92 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
             label: "History",
             icon: History,
             content: (
-              <InfoCard title="Billing history" icon={History}>
-                {data.audit.length === 0 ? (
-                  <Muted>Nothing recorded yet.</Muted>
-                ) : (
-                  <ChangeHistory
-                    subjectLabel="On"
-                    entries={data.audit.map((a) => ({
-                      id: a.id,
-                      at: a.createdAt,
-                      subject: a.entity,
-                      summary: a.action,
-                      reason: a.reason ?? "",
-                    }))}
-                  />
+              <>
+                {data.seatChanges && (
+                  <InfoCard title="Seat changes" icon={Armchair}>
+                    {data.seatChanges.length === 0 ? (
+                      <Muted>The seats haven&apos;t changed since the plan started.</Muted>
+                    ) : (
+                      <SeatChangeTable changes={data.seatChanges} currency={sub?.currency} />
+                    )}
+                  </InfoCard>
                 )}
-              </InfoCard>
+                <InfoCard title="Billing history" icon={History}>
+                  {data.audit.length === 0 ? (
+                    <Muted>Nothing recorded yet.</Muted>
+                  ) : (
+                    <ChangeHistory
+                      subjectLabel="On"
+                      entries={data.audit.map((a) => ({
+                        id: a.id,
+                        at: a.createdAt,
+                        subject: a.entity,
+                        summary: a.action,
+                        reason: a.reason ?? "",
+                      }))}
+                    />
+                  )}
+                </InfoCard>
+              </>
             ),
           },
         ]}
       />
     </DetailPage>
   );
+};
+
+/** Seats added and taken away, and what each change cost for the rest of its period. */
+const SeatChangeTable = ({ changes, currency }: { changes: SeatChange[]; currency?: string }) => {
+  const paged = useClientPage(changes, 10);
+  const columns = useMemo(
+    () =>
+      createColumns<SeatChange>({
+        columns: [
+          {
+            id: "change",
+            header: "Change",
+            cell: ({ row: { original: c } }) => (
+              <span className="text-sm">
+                {c.delta > 0 ? "Added" : "Removed"} {Math.abs(c.delta)}{" "}
+                {Math.abs(c.delta) === 1 ? "seat" : "seats"}
+              </span>
+            ),
+          },
+          {
+            id: "cost",
+            header: "Cost for the period",
+            cell: ({ row: { original: c } }) =>
+              c.proratedAmountMinor === 0 ? (
+                <span className="text-muted-foreground text-sm">None</span>
+              ) : (
+                <span className="mono-data">
+                  {currency ? formatMoney(c.proratedAmountMinor, currency) : "—"}
+                </span>
+              ),
+          },
+          {
+            id: "effective",
+            header: "Takes effect",
+            cell: ({ row: { original: c } }) => (
+              <span className="text-muted-foreground text-xs">{formatDate(c.effectiveAt)}</span>
+            ),
+          },
+          {
+            id: "status",
+            header: "Status",
+            cell: ({ row: { original: c } }) =>
+              c.scheduled ? (
+                <Badge tone="warning">At renewal</Badge>
+              ) : (
+                <Badge tone="success">Done</Badge>
+              ),
+          },
+        ] satisfies Column<SeatChange>[],
+      }),
+    [currency],
+  );
+  return <DataTable columns={columns} data={paged.rows} {...paged.table} />;
 };
 
 /** Every negotiated price this org has had, the active one marked. */
