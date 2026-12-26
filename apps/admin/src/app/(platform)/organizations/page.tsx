@@ -5,12 +5,13 @@ import { Building2 } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 
-import { Button, ConfirmDestructive, DataTable, PageLayout, Skeleton } from "@datarango/ui";
+import { ExportButton } from "@/components/export-button";
 import { createOrganizationColumns } from "@/config/columns/orgainzation";
+import { useStaffPermission } from "@datarango/auth";
+import { Button, ConfirmDestructive, DataTable, PageLayout, Skeleton } from "@datarango/ui";
+
 import { Notice, SearchBox, useDebounced } from "@/components/people-ui";
 import { DeleteOrgDialog } from "@/components/org-deletion";
-import { ExportButton } from "@/components/export-button";
-import { useStaffPermission } from "@datarango/auth";
 import {
   PlatformOrg,
   useCancelOrgDeletion,
