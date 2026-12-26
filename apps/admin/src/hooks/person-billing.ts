@@ -63,11 +63,23 @@ const shortDate = (iso: string) => new Date(iso).toLocaleDateString();
 
 export type PurchaseKind = "course" | "tokens" | "plan";
 
+/** Part of one payment that went back through the payment provider. */
+export interface PartialRefund {
+  /** The invoice, course purchase or token purchase. */
+  id: string;
+  kind: PurchaseKind;
+  amountMinor: number;
+  currency: string;
+  createdAt: string;
+}
+
 export interface PersonBilling {
   subscription: PersonSubscription | null;
   invoices: PersonInvoice[];
   courses: PersonCoursePurchase[];
   tokens: PersonTokenPurchase[];
+  /** Missing from a service built before partial refunds were recorded. */
+  partialRefunds?: PartialRefund[];
   history: { action: string; kind: string; reason: string; actorId: string; at: string }[];
 }
 
@@ -86,6 +98,8 @@ export interface Purchase {
   detail?: string | null;
   /** Why the payment was refused, from the provider. */
   failure?: string | null;
+  /** What has gone back so far, when it isn't all of it. */
+  returnedMinor?: number;
   canRestore: boolean;
   canRefund: boolean;
 }
@@ -140,7 +154,16 @@ export const purchasesOf = (billing: PersonBilling): Purchase[] =>
       canRestore: p.status !== "refunded",
       canRefund: p.status === "paid",
     })),
-  ].sort((a, b) => b.at.localeCompare(a.at));
+  ]
+    .map((purchase) => ({ ...purchase, returnedMinor: returnedOf(purchase, billing) }))
+    .sort((a, b) => b.at.localeCompare(a.at));
+
+const returnedOf = (purchase: Purchase, { partialRefunds = [] }: PersonBilling) =>
+  purchase.canRefund
+    ? partialRefunds
+        .filter((r) => r.kind === purchase.kind && r.id === purchase.id)
+        .reduce((sum, r) => sum + r.amountMinor, 0)
+    : 0;
 
 const PERSON_BILLING = ["staff-person-billing"];
 /** A refund takes tokens back, so the wallet on the same page moves too. */

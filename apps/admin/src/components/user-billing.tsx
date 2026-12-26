@@ -251,15 +251,17 @@ const PaymentDialog = ({
 
   if (dialog.type === "refund") {
     const { purchase } = dialog;
+    const returned = purchase.returnedMinor ?? 0;
+    const goes = returned > 0 ? "The rest of the payment goes" : "The whole payment goes";
     return (
       <ReasonDialog
-        title={`Refund ${formatMoney(purchase.amountMinor, purchase.currency)} to ${name}?`}
+        title={`Refund ${formatMoney(purchase.amountMinor - returned, purchase.currency)} to ${name}?`}
         description={
           purchase.kind === "plan"
-            ? "The whole payment goes back to their card. If it paid for the current period, their plan ends now."
+            ? `${goes} back to their card. If it paid for the current period, their plan ends now.`
             : purchase.kind === "course"
-              ? "The whole payment goes back to their card and they lose the course."
-              : "The whole payment goes back to their card and the tokens are taken out of their wallet."
+              ? `${goes} back to their card and they lose the course.`
+              : `${goes} back to their card and the tokens are taken out of their wallet.`
         }
         confirmLabel="Hold to refund"
         destructive
@@ -326,7 +328,16 @@ const purchaseColumns = ({
         id: "amount",
         header: "Amount",
         enableSorting: false,
-        cell: ({ row }) => formatMoney(row.original.amountMinor, row.original.currency),
+        cell: ({ row: { original: p } }) => (
+          <div>
+            {formatMoney(p.amountMinor, p.currency)}
+            {!!p.returnedMinor && (
+              <span className="text-muted-foreground block text-xs">
+                {formatMoney(p.returnedMinor, p.currency)} sent back
+              </span>
+            )}
+          </div>
+        ),
       },
       {
         id: "status",
