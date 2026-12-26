@@ -796,6 +796,14 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
             )}
           </p>
 
+          {preview?.repricedUnitAmountMinor != null && (
+            <p className="text-success mt-1 text-xs">
+              {t("repriced", {
+                amount: formatMoney(preview.repricedUnitAmountMinor, preview.currency),
+              })}
+            </p>
+          )}
+
           {rangeProblem === null && !atLimit && max != null && (
             <p className="text-muted-foreground mt-1 text-xs">{t("range", { min, max })}</p>
           )}

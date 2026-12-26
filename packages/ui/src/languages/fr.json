@@ -4547,6 +4547,7 @@
         "atLeast": "Cette formule exige au moins {min, number} places.",
         "atLimit": "Vous avez les {max, number} places que cette formule autorise. <link>Contactez l'équipe commerciale</link> pour une formule plus grande.",
         "aboveMaximum": "Cette formule s'arrête à {max, number} places. <link>Contactez l'équipe commerciale</link> pour une formule plus grande.",
+        "repriced": "Chaque siège passe à {amount} par période de facturation dès aujourd'hui, car ce nombre atteint un palier de prix inférieur.",
         "preview": "Ajouter {count, plural, one {# place} other {# places}} coûte <strong>{amount}</strong>, facturé tout de suite : il reste {remaining, number} jours sur {total, number} dans cette période.",
         "previewNoCharge": "Ajouter {count, plural, one {# place} other {# places}} maintenant n'ajoute rien à votre prochaine facture pour cette période.",
         "previewLoading": "Calcul du montant…"
