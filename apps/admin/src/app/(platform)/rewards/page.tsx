@@ -130,7 +130,10 @@ const Rules = () => {
           header: "Creator",
           cell: ({ row: { original: r } }) =>
             canSeeUsers ? (
-              <Link href={`/users/${r.ownerId}`} className="block min-w-40 text-sm hover:underline">
+              <Link
+                href={`/creators/${r.ownerId}`}
+                className="block min-w-40 text-sm hover:underline"
+              >
                 {ownerName.get(r.ownerId) ?? short(r.ownerId)}
               </Link>
             ) : (

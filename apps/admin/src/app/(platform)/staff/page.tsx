@@ -2,6 +2,7 @@
 
 import { Ban, KeyRound, Link2, Pencil, Phone, RotateCcw, Send, UserCog } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { useListExport } from "@datarango/api";
@@ -9,14 +10,7 @@ import { useStaffPermission, useUser } from "@datarango/auth";
 import {
   Badge,
   Button,
-  ConfirmDestructive,
   DataTable,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   PageLayout,
   Select,
   SelectContent,
@@ -30,25 +24,18 @@ import {
 } from "@datarango/ui";
 
 import { Notice, SearchBox, formatDate, formatRelative } from "@/components/people-ui";
-import { RolePicker } from "@/components/role-picker";
+import { DeactivateStaffDialog, STAFF_STATUS, StaffRolesDialog } from "@/components/staff-access";
 import { StaffDetailsDialog } from "@/components/staff-details";
 import { StaffImport } from "@/components/staff-import";
 import {
   localTime,
   useResendInvite,
   useSetStaffActive,
-  useSetStaffRoles,
   useStaffAccounts,
   useStaffMe,
   type StaffAccount,
   type StaffStatus,
 } from "@/hooks/people";
-
-const STATUS: Record<StaffStatus, { label: string; tone: "success" | "warning" | "danger" }> = {
-  active: { label: "Active", tone: "success" },
-  invited: { label: "Invited", tone: "warning" },
-  deactivated: { label: "Deactivated", tone: "danger" },
-};
 
 /** Staff accounts: separate from users, invited by email, each holding custom roles. */
 export default function StaffPage() {
@@ -76,6 +63,7 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
   const user = useUser();
   const { data: me } = useStaffMe();
   const { data, isLoading, refetch } = useStaffAccounts();
+  const router = useRouter();
   const { exportList, exporting } = useListExport();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StaffStatus | "all">("all");
@@ -155,7 +143,9 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
             cell: ({ row: { original: account } }) => (
               <div>
                 <div className="flex flex-wrap gap-1">
-                  <Badge tone={STATUS[account.status].tone}>{STATUS[account.status].label}</Badge>
+                  <Badge tone={STAFF_STATUS[account.status].tone}>
+                    {STAFF_STATUS[account.status].label}
+                  </Badge>
                   {account.conflicts.length > 0 && (
                     <Badge tone="danger" title="Their roles together break segregation of duties">
                       Conflict
@@ -232,6 +222,7 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
             ),
           },
         ] satisfies Column<StaffAccount>[],
+        onRowClick: (row) => router.push(`/staff/${row.original.id}`),
         // You can't change your own roles or switch yourself off.
         actions: canManage
           ? (account) => {
@@ -265,7 +256,7 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
             }
           : undefined,
       }),
-    [myId, canManage, resend, setActive],
+    [myId, canManage, resend, router, setActive],
   );
 
   const counts = useMemo(() => {
@@ -326,7 +317,9 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
         <DataTable columns={columns} data={paged.rows} {...paged.table} />
       )}
 
-      {editingRoles && <RolesDialog account={editingRoles} onClose={() => setEditingRoles(null)} />}
+      {editingRoles && (
+        <StaffRolesDialog account={editingRoles} onClose={() => setEditingRoles(null)} />
+      )}
       {editingDetails && (
         <StaffDetailsDialog
           account={editingDetails}
@@ -335,49 +328,8 @@ const StaffList = ({ canManage }: { canManage: boolean }) => {
         />
       )}
       {deactivating && (
-        <ConfirmDestructive
-          open
-          onOpenChange={(open) => !open && setDeactivating(null)}
-          title={`Deactivate ${deactivating.displayName}?`}
-          description="They can't sign in, and any open admin session ends within ten minutes. Their roles are kept, so reactivating restores the same access. They're emailed either way."
-          confirmLabel="Hold to deactivate"
-          pending={setActive.isPending}
-          onConfirm={() =>
-            setActive.mutate(
-              { accountId: deactivating.id, active: false },
-              { onSuccess: () => setDeactivating(null) },
-            )
-          }
-        />
+        <DeactivateStaffDialog account={deactivating} onClose={() => setDeactivating(null)} />
       )}
     </div>
-  );
-};
-
-const RolesDialog = ({ account, onClose }: { account: StaffAccount; onClose: () => void }) => {
-  const save = useSetStaffRoles();
-  const [roleIds, setRoleIds] = useState(account.roles.map((r) => r.id));
-
-  return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-150">
-        <DialogHeader>
-          <DialogTitle>Roles for {account.displayName}</DialogTitle>
-          <DialogDescription>{account.email}</DialogDescription>
-        </DialogHeader>
-        <RolePicker selected={roleIds} onChange={setRoleIds} />
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button
-            disabled={save.isPending}
-            onClick={() => save.mutate({ accountId: account.id, roleIds }, { onSuccess: onClose })}
-          >
-            Save
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
   );
 };

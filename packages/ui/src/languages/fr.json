@@ -4196,7 +4196,12 @@
         "makePublic": "Rendre publique",
         "makePrivate": "Réserver à l'organisation",
         "hint": "Les compétitions d'organisation sont réservées à vos membres, sauf si vous les rendez publiques. Une compétition publique nécessite un jeu de données public."
-      }
+      },
+      "created": "Créée",
+      "opened": "Ouverte",
+      "closed": "Clôturée",
+      "resultsPublished": "Résultats publiés",
+      "notYet": "Pas encore"
     },
     "newCompetition": {
       "title": "Nouvelle compétition",

@@ -330,7 +330,7 @@ export const ADMIN_NAV: NavGroup[] = [
         children: [
           {
             label: "Learners",
-            href: "/users",
+            href: "/learners",
             icon: GraduationCap,
             keywords: ["users", "students", "accounts"],
             permission: "users:accounts:view",

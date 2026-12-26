@@ -1,6 +1,18 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import {
+  BookOpen,
+  Building2,
+  CreditCard,
+  KeyRound,
+  LayoutDashboard,
+  MailPlus,
+  Pencil,
+  Settings,
+  Shield,
+  Users,
+  Wallet,
+} from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -10,7 +22,7 @@ import {
   Badge,
   Button,
   ConfirmDestructive,
-  PageLayout,
+  DetailTabs,
   PropertyList,
   Skeleton,
   DataTable,
@@ -19,41 +31,41 @@ import {
   type Column,
 } from "@datarango/ui";
 
+import { DetailPage, InfoCard, RecordHeader, RecordMedia, humanize } from "@/components/detail-ui";
 import { countryName } from "@/components/org-form";
 import { OrgAiCard } from "@/components/org-ai-card";
+import { OrgOverview, OrgSettings, OrgSignIn, OrgStateBadge } from "@/components/org-overview";
 import { OrgWalletCard } from "@/components/org-wallet-card";
 import { Notice, formatDate } from "@/components/people-ui";
 import { DeleteOrgDialog } from "@/components/org-deletion";
+import { COURSE_TONE } from "@/components/person/person-tables";
+import { COURSE_STATUS_LABEL, useStaffCourses, type StaffCourse } from "@/hooks/courses";
 import {
   orgState,
   useCancelOrgDeletion,
   usePlatformOrg,
   useSetOrgSuspended,
+  type PlatformOrgDetail,
   type PlatformOrgMember,
 } from "@/hooks/operations";
 
-/** One organisation: its members, its state, and a way to its billing. */
+/** One organization: who it is, its people, what it set up, and its state. */
 export default function OrganizationPage() {
   const { orgId } = useParams<{ orgId: string }>();
   const canView = useStaffPermission("orgs:organizations:view");
+  const { data } = usePlatformOrg(orgId, canView);
 
   return (
-    <PageLayout title="Organization" subtitle="Members and status.">
-      <Link
-        href="/organizations"
-        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
-      >
-        <ArrowLeft className="size-4" /> All organisations
-      </Link>
+    <DetailPage parent={{ label: "Organizations", href: "/organizations" }} name={data?.org.name}>
       {canView ? (
         <OrgDetail orgId={orgId} />
       ) : (
         <Notice
-          title="You can't see organisations"
+          title="You can't see organizations"
           body="This needs the orgs:organizations:view permission."
         />
       )}
-    </PageLayout>
+    </DetailPage>
   );
 }
 
@@ -63,6 +75,9 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
   const canSeeBilling = useStaffPermission("billing:organization:view");
   const canSeeUsers = useStaffPermission("users:accounts:view");
   const canDelete = useStaffPermission("orgs:organizations:delete");
+  const canSeeCourses = useStaffPermission("learning:courses:view");
+  const canSeeWallet = useStaffPermission("wallet:organizations:view");
+  const canSeeAi = useStaffPermission("ai:organizations:view");
   const { data, isLoading, error } = usePlatformOrg(orgId);
   const setSuspended = useSetOrgSuspended();
   const cancelDeletion = useCancelOrgDeletion();
@@ -78,53 +93,38 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
   const state = orgState(org);
   const suspended = !!org.suspendedAt;
 
+  const open = state === "active" || state === "suspended";
+  const canModerate = (canManage || canDelete) && open;
+
   return (
     <div className="space-y-6">
-      <div className="border-border bg-card flex flex-wrap items-start justify-between gap-4 rounded-xs border p-5">
-        <div>
-          <p className="font-display text-foreground text-xl">{org.name}</p>
-          <p className="text-muted-foreground font-mono text-xs">{org.slug}</p>
-          <div className="mt-2">
-            {state === "deleted" ? (
-              <Badge tone="neutral">Deleted</Badge>
-            ) : state === "deleting" ? (
-              <Badge tone="danger">Deletion scheduled</Badge>
-            ) : suspended ? (
-              <Badge tone="danger">Suspended</Badge>
-            ) : (
-              <Badge tone="success">Active</Badge>
+      <RecordHeader
+        media={<RecordMedia src={data.settings?.logoUrl} icon={Building2} />}
+        title={org.name}
+        subtitle={
+          [org.profile.industry, countryName(org.profile.country)].filter(Boolean).join(", ") ||
+          undefined
+        }
+        badges={<OrgStateBadge org={org} />}
+        actions={
+          <>
+            {canEdit && state !== "deleted" && (
+              <Button asChild size="sm" variant="outline">
+                <Link href={`/organizations/${org.id}/edit`}>
+                  <Pencil /> Edit details
+                </Link>
+              </Button>
             )}
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {canEdit && state !== "deleted" && (
-            <Button asChild variant="secondary">
-              <Link href={`/organizations/${org.id}/edit`}>Edit details</Link>
-            </Button>
-          )}
-          {canSeeBilling && (
-            <Button asChild variant="secondary">
-              <Link href={`/billing/${org.id}`}>Billing</Link>
-            </Button>
-          )}
-          {canManage && (state === "active" || state === "suspended") && (
-            <Button
-              variant={suspended ? "secondary" : "destructive"}
-              disabled={setSuspended.isPending}
-              onClick={() =>
-                suspended ? setSuspended.mutate({ orgId, suspended: false }) : setConfirming(true)
-              }
-            >
-              {suspended ? "Restore organisation" : "Suspend organisation"}
-            </Button>
-          )}
-          {canDelete && (state === "active" || state === "suspended") && (
-            <Button variant="destructive" onClick={() => setDeleting(true)}>
-              Delete organization
-            </Button>
-          )}
-        </div>
-      </div>
+            {canSeeBilling && (
+              <Button asChild size="sm" variant="outline">
+                <Link href={`/billing/${org.id}`}>
+                  <CreditCard /> Billing
+                </Link>
+              </Button>
+            )}
+          </>
+        }
+      />
 
       {state === "deleting" && (
         <div
@@ -163,53 +163,122 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="border-border bg-card rounded-xs border p-5">
-          <h2 className="text-foreground mb-2 text-sm font-medium">Account</h2>
-          <PropertyList
-            items={[
-              { label: "Created", value: formatDate(org.createdAt) },
-              { label: "Active members", value: String(org.memberCount) },
-              { label: "Suspended", value: suspended ? formatDate(org.suspendedAt) : "No" },
-              {
-                label: "Datarango courses",
-                value: org.allowPlatformCourses ? "Can be assigned" : "Own courses only",
-              },
-              { label: "Org id", value: <span className="font-mono text-xs">{org.id}</span> },
-            ]}
-          />
-        </section>
-        <section className="border-border bg-card rounded-xs border p-5">
-          <h2 className="text-foreground mb-2 text-sm font-medium">Details</h2>
-          <PropertyList
-            items={[
-              { label: "Website", value: org.profile.website ?? "—" },
-              { label: "Industry", value: org.profile.industry ?? "—" },
-              { label: "Size", value: org.profile.size ? `${org.profile.size} people` : "—" },
-              { label: "Country", value: countryName(org.profile.country) ?? "—" },
-              { label: "Billing email", value: org.profile.billingEmail ?? "—" },
-              { label: "Phone", value: org.profile.phone ?? "—" },
-              { label: "Tax ID", value: org.profile.taxId ?? "—" },
-              { label: "Address", value: org.profile.address ?? "—" },
-            ]}
-          />
-          {org.profile.notes && (
-            <p className="bg-background-subtle text-muted-foreground mt-3 rounded-xs p-3 text-sm whitespace-pre-line">
-              {org.profile.notes}
-            </p>
-          )}
-        </section>
-      </div>
-
-      <OrgWalletCard orgId={org.id} />
-      <OrgAiCard orgId={org.id} />
-
-      <section className="border-border bg-card overflow-x-auto rounded-xs border">
-        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Members</h2>
-        <div className="p-4 pt-3">
-          <MemberTable members={members} canSeeUsers={canSeeUsers} />
-        </div>
-      </section>
+      <DetailTabs
+        tabs={[
+          {
+            value: "overview",
+            label: "Overview",
+            icon: LayoutDashboard,
+            content: <OrgOverview org={org} pendingInvites={data.invites?.length} />,
+          },
+          {
+            value: "members",
+            label: "Members",
+            icon: Users,
+            count: org.memberCount,
+            content: (
+              <InfoCard title="Members" icon={Users}>
+                <MemberTable members={members} canSeeUsers={canSeeUsers} />
+              </InfoCard>
+            ),
+          },
+          {
+            value: "invites",
+            label: "Invites",
+            icon: MailPlus,
+            count: data.invites?.length,
+            hidden: !data.invites,
+            content: (
+              <InfoCard title="Waiting to be accepted" icon={MailPlus}>
+                <InviteTable invites={data.invites ?? []} />
+              </InfoCard>
+            ),
+          },
+          {
+            value: "courses",
+            label: "Courses",
+            icon: BookOpen,
+            hidden: !canSeeCourses,
+            content: <OrgCourses orgId={org.id} />,
+          },
+          {
+            value: "wallet",
+            label: "Wallet and AI",
+            icon: Wallet,
+            hidden: !canSeeWallet && !canSeeAi,
+            content: (
+              <>
+                <OrgWalletCard orgId={org.id} />
+                <OrgAiCard orgId={org.id} />
+              </>
+            ),
+          },
+          {
+            value: "settings",
+            label: "Settings",
+            icon: Settings,
+            hidden: !data.settings,
+            content: data.settings && <OrgSettings settings={data.settings} />,
+          },
+          {
+            value: "sign-in",
+            label: "Sign-in",
+            icon: KeyRound,
+            hidden: !data.domains,
+            content: <OrgSignIn detail={data} />,
+          },
+          {
+            value: "moderation",
+            label: "Moderation",
+            icon: Shield,
+            alert: state === "suspended" || state === "deleting",
+            content: (
+              <InfoCard title="Access" icon={Shield}>
+                <PropertyList
+                  items={[
+                    { label: "Status", value: <OrgStateBadge org={org} /> },
+                    {
+                      label: "Suspended",
+                      value: org.suspendedAt ? formatDate(org.suspendedAt) : "No",
+                    },
+                    {
+                      label: "Deletion",
+                      value: org.deletedAt
+                        ? `Deleted ${formatDate(org.deletedAt)}`
+                        : org.deletionScheduledFor
+                          ? `Due ${formatDate(org.deletionScheduledFor)}`
+                          : "Not scheduled",
+                    },
+                  ]}
+                />
+                {canModerate && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {canManage && (
+                      <Button
+                        size="sm"
+                        variant={suspended ? "secondary" : "destructive"}
+                        disabled={setSuspended.isPending}
+                        onClick={() =>
+                          suspended
+                            ? setSuspended.mutate({ orgId, suspended: false })
+                            : setConfirming(true)
+                        }
+                      >
+                        {suspended ? "Restore organization" : "Suspend organization"}
+                      </Button>
+                    )}
+                    {canDelete && (
+                      <Button size="sm" variant="destructive" onClick={() => setDeleting(true)}>
+                        Delete organization
+                      </Button>
+                    )}
+                  </div>
+                )}
+              </InfoCard>
+            ),
+          },
+        ]}
+      />
 
       {deleting && (
         <DeleteOrgDialog
@@ -290,9 +359,139 @@ const MemberTable = ({
           },
         ] satisfies Column<PlatformOrgMember>[],
         // Their account page needs users:accounts:view.
-        onRowClick: canSeeUsers ? (row) => router.push(`/users/${row.original.userId}`) : undefined,
+        onRowClick: canSeeUsers
+          ? ({ original: m }) =>
+              router.push(
+                `/${!m.deactivatedAt && (m.role === "owner" || m.role === "admin") ? "org-admins" : "learners"}/${m.userId}`,
+              )
+          : undefined,
       }),
     [canSeeUsers, router],
   );
   return <DataTable columns={columns} data={paged.rows} {...paged.table} />;
+};
+
+type Invite = NonNullable<PlatformOrgDetail["invites"]>[number];
+
+const InviteTable = ({ invites }: { invites: Invite[] }) => {
+  const paged = useClientPage(invites);
+  const columns = useMemo(
+    () =>
+      createColumns<Invite>({
+        columns: [
+          {
+            id: "email",
+            header: "Email",
+            cell: ({ row }) => <span className="text-foreground">{row.original.email}</span>,
+          },
+          {
+            id: "role",
+            header: "Joins as",
+            cell: ({ row }) => <span className="text-sm">{humanize(row.original.role)}</span>,
+          },
+          {
+            id: "sent",
+            header: "Sent",
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs">
+                {formatDate(row.original.createdAt)}
+              </span>
+            ),
+          },
+          {
+            id: "expires",
+            header: "Expires",
+            cell: ({ row }) =>
+              new Date(row.original.expiresAt) < new Date() ? (
+                <Badge tone="neutral">Expired</Badge>
+              ) : (
+                <span className="text-muted-foreground text-xs">
+                  {formatDate(row.original.expiresAt)}
+                </span>
+              ),
+          },
+        ] satisfies Column<Invite>[],
+      }),
+    [],
+  );
+  return (
+    <DataTable
+      columns={columns}
+      data={paged.rows}
+      {...paged.table}
+      empty={{ title: "No invites waiting." }}
+    />
+  );
+};
+
+const COURSE_PAGE_SIZE = 10;
+
+/** The courses the organization made for its own members. */
+const OrgCourses = ({ orgId }: { orgId: string }) => {
+  const router = useRouter();
+  const [page, setPage] = useState(1);
+  const { data, isLoading } = useStaffCourses({ orgId, page, pageSize: COURSE_PAGE_SIZE });
+  const columns = useMemo(
+    () =>
+      createColumns<StaffCourse>({
+        columns: [
+          {
+            id: "title",
+            header: "Course",
+            cell: ({ row }) => (
+              <span className="text-foreground block min-w-48 font-medium whitespace-normal">
+                {row.original.title}
+              </span>
+            ),
+          },
+          {
+            id: "status",
+            header: "Status",
+            cell: ({ row }) => (
+              <Badge tone={COURSE_TONE[row.original.status]}>
+                {COURSE_STATUS_LABEL[row.original.status]}
+              </Badge>
+            ),
+          },
+          {
+            id: "created",
+            header: "Created",
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs">
+                {formatDate(row.original.createdAt)}
+              </span>
+            ),
+          },
+          {
+            id: "updated",
+            header: "Last changed",
+            cell: ({ row }) => (
+              <span className="text-muted-foreground text-xs">
+                {formatDate(row.original.updatedAt)}
+              </span>
+            ),
+          },
+        ] satisfies Column<StaffCourse>[],
+        onRowClick: (row) => router.push(`/courses/${row.original.id}`),
+      }),
+    [router],
+  );
+  return (
+    <InfoCard title="Their own courses" icon={BookOpen}>
+      {isLoading ? (
+        <Skeleton skeleton="table" rows={4} columns={4} />
+      ) : (
+        <DataTable
+          columns={columns}
+          data={data?.items ?? []}
+          total={data?.total ?? 0}
+          page={page}
+          pageSize={COURSE_PAGE_SIZE}
+          onPageChange={setPage}
+          showPageSizeChange={false}
+          empty={{ title: data ? "They haven't made a course." : "Their courses didn't load." }}
+        />
+      )}
+    </InfoCard>
+  );
 };

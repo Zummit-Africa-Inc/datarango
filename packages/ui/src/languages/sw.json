@@ -4196,7 +4196,12 @@
         "makePublic": "Lifanye la umma",
         "makePrivate": "Libaki ndani ya shirika",
         "hint": "Mashindano ya shirika ni ya faragha kwa wanachama wako isipokuwa uyafanye ya umma. Shindano la umma linahitaji seti ya data ya umma."
-      }
+      },
+      "created": "Imeundwa",
+      "opened": "Imefunguliwa",
+      "closed": "Imefungwa",
+      "resultsPublished": "Matokeo yamechapishwa",
+      "notYet": "Bado"
     },
     "newCompetition": {
       "title": "Shindano jipya",

@@ -137,7 +137,7 @@ const QueueTable = ({
             cell: ({ row: { original: item } }) =>
               linkCreator ? (
                 <Link
-                  href={`/users/${item.creatorId}`}
+                  href={`/creators/${item.creatorId}`}
                   className="text-foreground text-sm hover:underline"
                 >
                   View creator

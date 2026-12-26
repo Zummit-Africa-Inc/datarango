@@ -8,7 +8,6 @@ import {
   Badge,
   Button,
   DataTable,
-  Input,
   Label,
   RadioGroup,
   RadioGroupItem,
@@ -17,10 +16,8 @@ import {
   type Column,
 } from "@datarango/ui";
 
-import { Field } from "@/components/form";
 import { formatDate } from "@/components/people-ui";
 import { ReasonDialog } from "@/components/reason-dialog";
-import { useLearnerCounts } from "@/hooks/metrics";
 import { formatMoney } from "@/hooks/operations";
 import {
   purchasesOf,
@@ -31,7 +28,6 @@ import {
   type PersonSubscription,
   type Purchase,
 } from "@/hooks/person-billing";
-import { useClawback, useStaffUserWallet } from "@/hooks/rewards";
 
 const PLAN_STATUS: Record<
   PersonSubscription["status"],
@@ -102,6 +98,11 @@ export const UserPayments = ({ userId, name }: { userId: string; name: string })
                   ? ". They opened the payment page but haven't paid."
                   : `. ${plan.cancelAtPeriodEnd ? "Ends" : "Renews"} on ${formatDate(plan.currentPeriodEnd)}.`}
               </p>
+              {plan.currentPeriodStart && plan.status !== "incomplete" && (
+                <p className="text-muted-foreground mt-1">
+                  Current period started {formatDate(plan.currentPeriodStart)}.
+                </p>
+              )}
             </div>
             {canManage && (
               <div className="flex flex-wrap gap-2">
@@ -303,17 +304,23 @@ const purchaseColumns = ({
         id: "what",
         header: "What",
         enableSorting: false,
-        cell: ({ row }) =>
-          row.original.courseId ? (
-            <Link
-              href={`/courses/${row.original.courseId}`}
-              className="text-foreground font-medium hover:underline"
-            >
-              {row.original.name}
-            </Link>
-          ) : (
-            <span className="text-foreground font-medium">{row.original.name}</span>
-          ),
+        cell: ({ row }) => (
+          <div>
+            {row.original.courseId ? (
+              <Link
+                href={`/courses/${row.original.courseId}`}
+                className="text-foreground font-medium hover:underline"
+              >
+                {row.original.name}
+              </Link>
+            ) : (
+              <span className="text-foreground font-medium">{row.original.name}</span>
+            )}
+            {row.original.detail && (
+              <span className="text-muted-foreground block text-xs">{row.original.detail}</span>
+            )}
+          </div>
+        ),
       },
       {
         id: "amount",
@@ -328,7 +335,14 @@ const purchaseColumns = ({
         cell: ({ row }) => {
           const status = PURCHASE_STATUS[row.original.status];
           return (
-            <Badge tone={status?.tone ?? "neutral"}>{status?.label ?? row.original.status}</Badge>
+            <div>
+              <Badge tone={status?.tone ?? "neutral"}>{status?.label ?? row.original.status}</Badge>
+              {row.original.failure && (
+                <span className="text-muted-foreground mt-1 block max-w-56 text-xs whitespace-normal">
+                  {row.original.failure}
+                </span>
+              )}
+            </div>
           );
         },
       },
@@ -338,6 +352,16 @@ const purchaseColumns = ({
         enableSorting: false,
         cell: ({ row }) => (
           <span className="text-muted-foreground">{formatDate(row.original.at)}</span>
+        ),
+      },
+      {
+        id: "paidAt",
+        header: "Paid",
+        enableSorting: false,
+        cell: ({ row }) => (
+          <span className="text-muted-foreground">
+            {row.original.paidAt ? formatDate(row.original.paidAt) : "—"}
+          </span>
         ),
       },
       {
@@ -361,74 +385,3 @@ const purchaseColumns = ({
       },
     ] satisfies Column<Purchase>[],
   });
-
-/** Their enrolments, and their tokens with a way to take some back. */
-export const UserLearning = ({ userId, name }: { userId: string; name: string }) => {
-  const canSeeWallet = useStaffPermission("rewards:flags:view");
-  const canTake = useStaffPermission("rewards:tokens:clawback");
-  const { data: learning } = useLearnerCounts([userId], true);
-  const { data: wallet } = useStaffUserWallet(canSeeWallet ? userId : null);
-  const clawback = useClawback();
-  const [taking, setTaking] = useState(false);
-  const [amount, setAmount] = useState("");
-  const counts = learning?.learners.find((l) => l.userId === userId);
-  const tokens = Number(amount);
-  const balance = wallet?.balance ?? 0;
-  const valid = Number.isInteger(tokens) && tokens > 0 && tokens <= balance;
-
-  return (
-    <section className="border-border bg-card rounded-xs border p-5">
-      <h2 className="text-foreground mb-2 text-sm font-medium">Learning and tokens</h2>
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <p className="text-muted-foreground">
-          {counts
-            ? `${counts.enrolments} courses, ${counts.completed} completed. Last active ${formatDate(counts.lastActivityAt)}.`
-            : "Not enrolled in any course."}
-          {wallet && ` ${balance.toLocaleString()} tokens in their wallet.`}
-        </p>
-        {canTake && wallet && balance > 0 && (
-          <Button size="sm" variant="outline" onClick={() => setTaking(true)}>
-            Take back tokens
-          </Button>
-        )}
-      </div>
-      {taking && (
-        <ReasonDialog
-          title={`Take tokens back from ${name}?`}
-          description="For tokens they shouldn't have been given. This doesn't refund any money."
-          confirmLabel="Hold to take back"
-          destructive
-          disabled={!valid}
-          pending={clawback.isPending}
-          onConfirm={(reason) =>
-            clawback.mutate(
-              { userId, amount: tokens, reason },
-              {
-                onSuccess: () => {
-                  setTaking(false);
-                  setAmount("");
-                },
-              },
-            )
-          }
-          onClose={() => setTaking(false)}
-        >
-          <Field
-            label="Tokens"
-            htmlFor="take-tokens"
-            hint={`They have ${balance.toLocaleString()}.`}
-          >
-            <Input
-              id="take-tokens"
-              type="number"
-              min={1}
-              max={balance}
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-            />
-          </Field>
-        </ReasonDialog>
-      )}
-    </section>
-  );
-};

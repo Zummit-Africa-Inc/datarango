@@ -1,7 +1,16 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Ban, Pencil, RotateCcw, Trash2, Users } from "lucide-react";
+import {
+  Ban,
+  BookOpen,
+  Pencil,
+  RotateCcw,
+  ShieldCheck,
+  Trash2,
+  UserRound,
+  Users,
+} from "lucide-react";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
 import Link from "next/link";
@@ -11,6 +20,7 @@ import {
   Badge,
   Button,
   DataTable,
+  DetailTabs,
   PageLayout,
   PropertyList,
   Skeleton,
@@ -130,39 +140,57 @@ export default function MemberPage() {
         />
       )}
 
-      <FormSection title={t("membership")}>
-        <PropertyList
-          className="sm:col-span-2"
-          items={[
-            { label: t("name"), value: member.displayName },
-            { label: t("email"), value: member.email },
-            { label: t("role"), value: roleLabel(member.role) },
-            {
-              label: t("status"),
-              value: (
-                <Badge appearance="soft" tone={STATUS_TONE[status]}>
-                  {tm(`statuses.${status}`)}
-                </Badge>
-              ),
-            },
-            { label: t("joined"), value: formatDate(member.joinedAt) },
-            {
-              label: t("acceptedPolicy"),
-              value: member.policyAcceptedAt ? formatDate(member.policyAcceptedAt) : null,
-            },
-            ...(member.removedAt
-              ? [{ label: tm("statuses.removed"), value: formatDate(member.removedAt) }]
-              : []),
-          ]}
-        />
-      </FormSection>
-
-      {member.active && (
-        <>
-          <AssignedCourses orgId={activeOrgId} userId={member.userId} />
-          <Access orgId={activeOrgId} userId={member.userId} />
-        </>
-      )}
+      <DetailTabs
+        tabs={[
+          {
+            value: "membership",
+            label: t("membership"),
+            icon: UserRound,
+            content: (
+              <FormSection title={t("membership")}>
+                <PropertyList
+                  className="sm:col-span-2"
+                  items={[
+                    { label: t("name"), value: member.displayName },
+                    { label: t("email"), value: member.email },
+                    { label: t("role"), value: roleLabel(member.role) },
+                    {
+                      label: t("status"),
+                      value: (
+                        <Badge appearance="soft" tone={STATUS_TONE[status]}>
+                          {tm(`statuses.${status}`)}
+                        </Badge>
+                      ),
+                    },
+                    { label: t("joined"), value: formatDate(member.joinedAt) },
+                    {
+                      label: t("acceptedPolicy"),
+                      value: member.policyAcceptedAt ? formatDate(member.policyAcceptedAt) : null,
+                    },
+                    ...(member.removedAt
+                      ? [{ label: tm("statuses.removed"), value: formatDate(member.removedAt) }]
+                      : []),
+                  ]}
+                />
+              </FormSection>
+            ),
+          },
+          {
+            value: "courses",
+            label: t("assigned"),
+            icon: BookOpen,
+            hidden: !member.active,
+            content: <AssignedCourses orgId={activeOrgId} userId={member.userId} />,
+          },
+          {
+            value: "access",
+            label: t("access"),
+            icon: ShieldCheck,
+            hidden: !member.active,
+            content: <Access orgId={activeOrgId} userId={member.userId} />,
+          },
+        ]}
+      />
 
       {pending && (
         <MemberActionDialog

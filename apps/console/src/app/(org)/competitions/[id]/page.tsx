@@ -11,6 +11,7 @@ import {
   Coins,
   FileKey2,
   Gauge,
+  LayoutDashboard,
   Lock,
   Scale,
   Trophy,
@@ -27,6 +28,7 @@ import {
   ConfirmDestructive,
   createColumns,
   DataTable,
+  DetailTabs,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -245,83 +247,134 @@ export default function CompetitionDetailPage() {
         <Notice title={t("noAnswerKey")} body={t("noAnswerKeyHint")} />
       )}
 
-      <FormSection title={t("details")} cols={1}>
-        <PropertyList
-          items={[
-            {
-              label: t("scoring"),
-              icon: Gauge,
-              value: `${tm(competition.metric)} · ${
-                HIGHER_IS_BETTER[competition.metric] ? tl("higher") : tl("lower")
-              }`,
-            },
-            {
-              label: t("starts"),
-              icon: CalendarClock,
-              value: competition.startsAt ? formatDate(competition.startsAt) : t("onOpen"),
-            },
-            {
-              label: t("ends"),
-              icon: Clock,
-              value: competition.endsAt ? formatDate(competition.endsAt) : undefined,
-            },
-            {
-              label: t("dailyCap"),
-              icon: Users,
-              value: t("dailyCapValue", { count: competition.maxSubmissionsPerDay }),
-            },
-            { label: td("label"), value: <DifficultyBadge value={competition.difficulty} /> },
-            { label: t("reward"), icon: Coins, value: <PrizeSummary prize={competition.prize} /> },
-            ...(competition.orgId
-              ? [
-                  {
-                    label: t("visibility.title"),
-                    icon: competition.isPublic ? Trophy : Lock,
-                    value: <VisibilitySwitch competition={competition} canChange={manageable} />,
-                  },
-                ]
-              : []),
-            {
-              label: tn("grading"),
-              icon: Scale,
-              value: <GradingSummary grading={competition.grading} />,
-            },
-            {
-              label: t("answerKey"),
-              icon: FileKey2,
-              value: competition.hasSolution ? t("answerKeyReady") : t("answerKeyMissing"),
-            },
-            ...(competition.publicSharePercent != null
-              ? [
-                  {
-                    label: t("publicShare"),
-                    icon: Trophy,
-                    value: t("publicShareValue", { percent: competition.publicSharePercent }),
-                  },
-                ]
-              : []),
-          ]}
-        />
-      </FormSection>
-
-      {!isDraft && yours && (
-        <EntriesSection
-          competition={competition}
-          entries={entries?.entries ?? []}
-          loading={entriesLoading}
-          totals={entries}
-        />
-      )}
-
-      {!isDraft && (
-        <FormSection title={t("leaderboard")} cols={1}>
-          <LeaderboardTable entries={board?.entries ?? []} empty={t("leaderboardEmpty")} />
-        </FormSection>
-      )}
-
-      {yours && competition.status === "closed" && (
-        <GradingSection competitionId={competition.id} canManage={manageable} />
-      )}
+      <DetailTabs
+        tabs={[
+          {
+            value: "details",
+            label: t("details"),
+            icon: LayoutDashboard,
+            content: (
+              <FormSection title={t("details")} cols={1}>
+                <PropertyList
+                  items={[
+                    {
+                      label: t("scoring"),
+                      icon: Gauge,
+                      value: `${tm(competition.metric)} · ${
+                        HIGHER_IS_BETTER[competition.metric] ? tl("higher") : tl("lower")
+                      }`,
+                    },
+                    {
+                      label: t("starts"),
+                      icon: CalendarClock,
+                      value: competition.startsAt ? formatDate(competition.startsAt) : t("onOpen"),
+                    },
+                    {
+                      label: t("ends"),
+                      icon: Clock,
+                      value: competition.endsAt ? formatDate(competition.endsAt) : undefined,
+                    },
+                    {
+                      label: t("dailyCap"),
+                      icon: Users,
+                      value: t("dailyCapValue", { count: competition.maxSubmissionsPerDay }),
+                    },
+                    {
+                      label: td("label"),
+                      value: <DifficultyBadge value={competition.difficulty} />,
+                    },
+                    {
+                      label: t("reward"),
+                      icon: Coins,
+                      value: <PrizeSummary prize={competition.prize} />,
+                    },
+                    ...(competition.orgId
+                      ? [
+                          {
+                            label: t("visibility.title"),
+                            icon: competition.isPublic ? Trophy : Lock,
+                            value: (
+                              <VisibilitySwitch competition={competition} canChange={manageable} />
+                            ),
+                          },
+                        ]
+                      : []),
+                    {
+                      label: tn("grading"),
+                      icon: Scale,
+                      value: <GradingSummary grading={competition.grading} />,
+                    },
+                    {
+                      label: t("answerKey"),
+                      icon: FileKey2,
+                      value: competition.hasSolution ? t("answerKeyReady") : t("answerKeyMissing"),
+                    },
+                    ...(competition.publicSharePercent != null
+                      ? [
+                          {
+                            label: t("publicShare"),
+                            icon: Trophy,
+                            value: t("publicShareValue", {
+                              percent: competition.publicSharePercent,
+                            }),
+                          },
+                        ]
+                      : []),
+                    { label: t("created"), value: formatDate(competition.createdAt) },
+                    {
+                      label: t("opened"),
+                      value: competition.openedAt ? formatDate(competition.openedAt) : t("notYet"),
+                    },
+                    {
+                      label: t("closed"),
+                      value: competition.closedAt ? formatDate(competition.closedAt) : t("notYet"),
+                    },
+                    {
+                      label: t("resultsPublished"),
+                      value: competition.resultsPublishedAt
+                        ? formatDate(competition.resultsPublishedAt)
+                        : t("notYet"),
+                    },
+                  ]}
+                />
+              </FormSection>
+            ),
+          },
+          {
+            value: "entries",
+            label: t("entries"),
+            icon: Users,
+            count: entries?.participantCount,
+            hidden: isDraft || !yours,
+            content: (
+              <EntriesSection
+                competition={competition}
+                entries={entries?.entries ?? []}
+                loading={entriesLoading}
+                totals={entries}
+              />
+            ),
+          },
+          {
+            value: "leaderboard",
+            label: t("leaderboard"),
+            icon: Trophy,
+            hidden: isDraft,
+            content: (
+              <FormSection title={t("leaderboard")} cols={1}>
+                <LeaderboardTable entries={board?.entries ?? []} empty={t("leaderboardEmpty")} />
+              </FormSection>
+            ),
+          },
+          {
+            value: "grading",
+            label: t("grading"),
+            icon: Scale,
+            hidden: !yours || competition.status !== "closed",
+            content: <GradingSection competitionId={competition.id} canManage={manageable} />,
+          },
+        ]}
+      />
 
       {editing && <EditDialog competition={competition} onDone={() => setEditing(false)} />}
       {keyOpen && <AnswerKeyDialog competition={competition} onDone={() => setKeyOpen(false)} />}

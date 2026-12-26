@@ -13,6 +13,11 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const PERMISSIONS_POLICY = 'publickey-credentials-get=(self "https://id.trustaige.com")';
 
 const nextConfig: NextConfig = {
+  // The learner list used to be /users; /users/{id} still finds the person.
+  async redirects() {
+    return [{ source: "/users", destination: "/learners", permanent: false }];
+  },
+
   async headers() {
     return [
       {

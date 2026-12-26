@@ -82,7 +82,7 @@ export default function OverviewPage() {
     stats.push(
       <Stat
         key="users"
-        href="/users"
+        href="/learners"
         label="Users"
         loading={accounts.isLoading}
         value={a?.users.total}
@@ -92,7 +92,7 @@ export default function OverviewPage() {
       />,
       <Stat
         key="active"
-        href="/users"
+        href="/learners"
         label="Signed in, last 30 days"
         loading={accounts.isLoading}
         value={a?.users.activeLast30Days}

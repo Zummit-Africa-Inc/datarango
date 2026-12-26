@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Trash2, UserRound, UsersRound } from "lucide-react";
+import { FileText, Trash2, UserRound, UsersRound } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -10,6 +10,7 @@ import {
   Button,
   ConfirmDestructive,
   DataTable,
+  DetailTabs,
   PageLayout,
   Select,
   SelectContent,
@@ -76,23 +77,36 @@ export default function PolicyPage() {
       ) : !policy ? (
         <Notice title={t("notFound")} body={t("notFoundHint")} />
       ) : (
-        <div className="space-y-6">
-          <Attachments orgId={activeOrgId} policy={policy} canManage={canManage} />
-          {canManage ? (
-            <PolicyEditor
-              key={policy.updatedAt ?? policy.createdAt}
-              orgId={activeOrgId}
-              catalog={catalog.permissions}
-              existing={policy}
-            />
-          ) : (
-            <FormSection title={t("document")} cols={1}>
-              <pre className="bg-muted overflow-x-auto rounded-xs p-4 font-mono text-xs">
-                {JSON.stringify({ statements: policy.statements }, null, 2)}
-              </pre>
-            </FormSection>
-          )}
-        </div>
+        <DetailTabs
+          tabs={[
+            {
+              value: "attached",
+              label: t("attachments.title"),
+              icon: UsersRound,
+              count: policy.attachments.length,
+              content: <Attachments orgId={activeOrgId} policy={policy} canManage={canManage} />,
+            },
+            {
+              value: "document",
+              label: t("document"),
+              icon: FileText,
+              content: canManage ? (
+                <PolicyEditor
+                  key={policy.updatedAt ?? policy.createdAt}
+                  orgId={activeOrgId}
+                  catalog={catalog.permissions}
+                  existing={policy}
+                />
+              ) : (
+                <FormSection title={t("document")} cols={1}>
+                  <pre className="bg-muted overflow-x-auto rounded-xs p-4 font-mono text-xs">
+                    {JSON.stringify({ statements: policy.statements }, null, 2)}
+                  </pre>
+                </FormSection>
+              ),
+            },
+          ]}
+        />
       )}
 
       {policy && (

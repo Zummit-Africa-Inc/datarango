@@ -32,6 +32,14 @@ export const withTabParam = (href: string, tab: string, fallback: string, key = 
   return url.toString();
 };
 
+/** Opens a tab from outside its tab list, e.g. a card that links to the full version. */
+export const openTab = (tab: string, key = "tab") => {
+  const url = new URL(window.location.href);
+  url.searchParams.set(key, tab);
+  window.history.replaceState(window.history.state, "", url.toString());
+  window.dispatchEvent(new Event(CHANGE));
+};
+
 /**
  * A tab kept in the URL (`?tab=invoices`), so a refresh, a shared link or the
  * back button lands on the same tab. The default tab leaves the URL clean.
