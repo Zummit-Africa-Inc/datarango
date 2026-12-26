@@ -88,6 +88,14 @@ describe("createClient: org scoping", () => {
     expect(sent().headers).not.toHaveProperty("X-Org-Id");
   });
 
+  it("leaves the organization out of a personal request", async () => {
+    const { api, sent } = setup([json({}), json({})], { getOrgId: () => "org-7" });
+    await api.get("/economy/billing", { personal: true });
+    await api.post("/economy/billing", {}, { personal: true });
+    expect(sent(0).headers).not.toHaveProperty("X-Org-Id");
+    expect(sent(1).headers).not.toHaveProperty("X-Org-Id");
+  });
+
   it("follows an organization switch between requests", async () => {
     let org: string | null = "org-1";
     const { api, sent } = setup([json([]), json([]), json([])], { getOrgId: () => org });

@@ -9,6 +9,8 @@ import { Badge, Button, Skeleton, toast, useFormatMoney } from "@datarango/ui";
 
 import { BillingDetailsForm, billingComplete } from "@/components/billing/billing-details-form";
 import { PayoutAccountForm } from "@/components/billing/payout-account-form";
+import { PersonalPlan } from "@/components/billing/personal-plan";
+import { StudentDiscount } from "@/components/billing/student-discount";
 import {
   EMPTY_BILLING,
   useBillingDetails,
@@ -20,11 +22,13 @@ import {
 import { useCourseTree } from "@/hooks/learning";
 
 /**
- * Settings › Billing: the details checkout starts with, and every course
+ * Settings › Billing: your plan, the student discount, the details checkout starts with, and every course
  * bought with cash, each with a receipt.
  */
 export const BillingSettings = () => (
   <div className="space-y-6">
+    <PersonalPlan />
+    <StudentDiscount />
     <SavedDetails />
     <Purchases />
     <PayoutAccountForm />
