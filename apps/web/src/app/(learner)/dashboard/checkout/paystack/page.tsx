@@ -56,7 +56,7 @@ const CourseReturn = ({ reference }: { reference: string | null }) => {
   const { state, result, error, check } = useSettle(reference, confirm.mutate, (r) =>
     r.purchase.status === "granted" || r.purchase.status === "paid"
       ? "done"
-      : r.purchase.status === "declined"
+      : r.purchase.status === "declined" || r.purchase.status === "refunded"
         ? "declined"
         : "processing",
   );
@@ -90,7 +90,7 @@ const TokenReturn = ({ reference }: { reference: string }) => {
   const { state, result, error, check } = useSettle(reference, confirm.mutate, (r) =>
     r.purchase.status === "paid"
       ? "done"
-      : r.purchase.status === "declined"
+      : r.purchase.status === "declined" || r.purchase.status === "refunded"
         ? "declined"
         : "processing",
   );

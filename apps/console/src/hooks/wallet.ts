@@ -20,7 +20,7 @@ export interface OrgTokenPurchase {
   tokens: number;
   currency: string;
   amountMinor: number;
-  status: "pending" | "paid" | "declined";
+  status: "pending" | "paid" | "declined" | "refunded";
   failureMessage: string | null;
   createdAt: string;
   completedAt: string | null;

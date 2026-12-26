@@ -1,5 +1,6 @@
 "use client";
 
+import { FLAGS, useFlag } from "@datarango/api";
 import { useEffect, useState } from "react";
 import { Ban, Heart, UserMinus, UserPlus, Users, X } from "lucide-react";
 
@@ -448,6 +449,7 @@ export const EconomySettingsForm = () => {
   const { data, isLoading } = useEconomySettings();
   const { data: rates } = useTokenRates();
   const save = useSaveEconomySettings();
+  const sellsForTokens = useFlag(FLAGS.creatorTokenPricing);
   const [quiz, setQuiz] = useState("");
   const [exercise, setExercise] = useState("");
   const [maxAwards, setMaxAwards] = useState("1");
@@ -555,12 +557,23 @@ export const EconomySettingsForm = () => {
       <Panel title="How payment works">
         <ul className="text-foreground-muted space-y-3 text-sm">
           <li>
-            A paid course has one cash price. Its token price is worked out for you
-            {rate?.NGN ? ` at ₦${rate.NGN / 100}` : ""}
-            {rate?.USD ? ` or $${(rate.USD / 100).toFixed(2)}` : ""} per token, rounded up.
+            A paid course has one cash price.
+            {sellsForTokens && (
+              <>
+                {" "}
+                Its token price is worked out for you
+                {rate?.NGN ? ` at ₦${rate.NGN / 100}` : ""}
+                {rate?.USD ? ` or $${(rate.USD / 100).toFixed(2)}` : ""} per token, rounded up.
+              </>
+            )}
           </li>
-          <li>Learners and organizations can pay either way, and both unlock the course.</li>
-          <li>Earnings on your dashboard are gross. Your revenue share is applied at payout.</li>
+          {sellsForTokens && (
+            <li>Learners and organizations can pay either way, and both unlock the course.</li>
+          )}
+          <li>
+            Sales on your dashboard are the full price. Your share of them is on the Earnings page,
+            where you withdraw it.
+          </li>
         </ul>
       </Panel>
     </form>

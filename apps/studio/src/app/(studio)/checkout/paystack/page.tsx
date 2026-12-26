@@ -51,7 +51,7 @@ const PaystackReturn = () => {
           setState(
             purchase.status === "paid"
               ? "done"
-              : purchase.status === "declined"
+              : purchase.status === "declined" || purchase.status === "refunded"
                 ? "declined"
                 : "processing",
           );

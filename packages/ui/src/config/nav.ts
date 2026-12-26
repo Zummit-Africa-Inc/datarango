@@ -172,6 +172,12 @@ export const CREATOR_NAV: NavGroup[] = [
         keywords: ["appeals", "violations", "review"],
       },
       {
+        label: "Earnings",
+        href: "/earnings",
+        icon: Banknote,
+        keywords: ["withdraw", "payout", "bank", "money", "sales"],
+      },
+      {
         label: "Wallet",
         href: "/wallet",
         icon: Coins,
@@ -449,6 +455,13 @@ export const ADMIN_NAV: NavGroup[] = [
             icon: Wallet,
             keywords: ["payments"],
             permission: "billing:organization:view",
+          },
+          {
+            label: "Creator Payouts",
+            href: "/creator-payouts",
+            icon: Banknote,
+            keywords: ["withdrawals", "earnings", "bank", "transfer", "pay"],
+            permission: "creator:payouts:pay",
           },
           {
             label: "Reward Rules",

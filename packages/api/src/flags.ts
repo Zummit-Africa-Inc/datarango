@@ -6,9 +6,9 @@ import { useApi } from "./use-api";
 
 /**
  * The feature flags the apps check, by name. These are built in: part of the
- * product and on for everyone by default. The accounts service seeds them and
- * treats one with no row as on, so only staff turning one off in admin →
- * Feature Flags hides its feature. Use these constants rather than string
+ * product and on for everyone by default, except those in `OFF_BY_DEFAULT`. The
+ * accounts service seeds them and treats one with no row as its default, so
+ * only staff changing one in admin → Feature Flags changes its feature. Use these constants rather than string
  * literals so a typo can't silently hide a feature for everyone.
  */
 export const FLAGS = {
@@ -30,17 +30,24 @@ export const FLAGS = {
   webPush: "notifications.web-push",
   /** Organization admins giving tokens to members. */
   orgTokenGifts: "wallet.org-token-gifts",
+  /** Creators selling their own courses for tokens. Datarango's courses always can. */
+  creatorTokenPricing: "courses.creator-token-pricing",
 } as const;
 
 export type FlagKey = (typeof FLAGS)[keyof typeof FLAGS];
 
-const BUILT_IN: ReadonlySet<string> = new Set(Object.values(FLAGS));
+/** Built in, but waiting for staff to turn them on. */
+const OFF_BY_DEFAULT: ReadonlySet<string> = new Set([FLAGS.creatorTokenPricing]);
+
+const BUILT_IN: ReadonlySet<string> = new Set(
+  Object.values(FLAGS).filter((key) => !OFF_BY_DEFAULT.has(key)),
+);
 
 /**
  * Whether a flag is on given what the server said. Until it has answered (or
- * if it can't be reached) a built-in flag counts as on and any other as off.
+ * if it can't be reached) a built-in flag counts as its default and any other as off.
  */
-const isOn = (flags: string[] | undefined, key: string) =>
+export const isOn = (flags: string[] | undefined, key: string) =>
   flags ? flags.includes(key) : BUILT_IN.has(key);
 
 /**

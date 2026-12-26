@@ -38,6 +38,56 @@
         "doneBody": "Ziko kwenye pochi yako, tayari kwa zawadi za mashindano.",
         "toWallet": "Nenda kwenye pochi"
       }
+    },
+    "earnings": {
+      "title": "Mapato",
+      "subtitle": "Sehemu yako ya mauzo ya kozi, na kuituma benki yako.",
+      "available": "Tayari kutoa",
+      "availableHint": "Zote hutolewa kwa mkupuo mmoja",
+      "held": "{amount} bado ndani ya siku {days} za kurejesha pesa",
+      "requested": "Inalipwa",
+      "requestedHint": "Imeombwa, bado haijafika benki yako",
+      "owedBack": "{amount} zilirejeshwa kwa wanunuzi baada ya wewe kuzitoa. Zitakatwa kwenye mapato yako yajayo.",
+      "paidOut": "{amount} zimelipwa hadi sasa",
+      "withdraw": "Toa pesa",
+      "withdrawTitle": "Toa {amount}?",
+      "withdrawBody": "Zitatumwa {bank}, akaunti inayoishia na {ending}. Timu yetu hulipa kwa uhamisho wa benki, na utaona hapa ikikamilika.",
+      "confirm": "Toa pesa",
+      "cancel": "Sio sasa",
+      "cancelRequest": "Ghairi ombi",
+      "minimum": "Kiasi cha chini cha kutoa ni {amount}.",
+      "needAccount": "Ongeza kwanza taarifa zako za benki hapa chini.",
+      "open": "Tayari una ombi la kutoa pesa linalosubiri.",
+      "accountTitle": "Mahali pa kutuma pesa zako",
+      "accountBody": "Kubadilisha hapa hakuathiri ombi ulilokwisha tuma.",
+      "accountFor": "Akaunti ya {currency}",
+      "accountName": "Jina la akaunti",
+      "accountNumber": "Nambari ya akaunti",
+      "bank": "Benki",
+      "pickBank": "Chagua benki yako",
+      "country": "Nchi ya benki",
+      "swift": "SWIFT/BIC",
+      "swiftHint": "Inahitajika kwa benki zilizo nje ya Nigeria.",
+      "save": "Hifadhi taarifa za benki",
+      "saved": "Taarifa za benki zimehifadhiwa",
+      "history": "Pesa zilizotolewa",
+      "historyEmpty": "Bado hujatoa pesa yoyote.",
+      "date": "Tarehe",
+      "amount": "Kiasi",
+      "status": "Hali",
+      "ending": "Akaunti inayoishia na {ending}",
+      "requestedToast": "Ombi la kutoa pesa limetumwa",
+      "cancelledToast": "Ombi limeghairiwa",
+      "how": "Unapata {percent}% ya bei ya kuuza kozi. Tokeni huhesabiwa tu ikiwa mwanafunzi alizinunua.",
+      "refundNote": "Mauzo yaliyorejeshwa hukatwa.",
+      "states": {
+        "requested": "Imeombwa",
+        "sending": "Inatumwa",
+        "paid": "Imelipwa",
+        "rejected": "Imekataliwa",
+        "cancelled": "Imeghairiwa",
+        "failed": "Imeshindikana"
+      }
     }
   },
   "shell": {
@@ -134,7 +184,8 @@
     "proctoring": "Usimamizi",
     "arena": "Uwanja",
     "economy": "Uchumi",
-    "askAi": "Uliza AI"
+    "askAi": "Uliza AI",
+    "earnings": "Mapato"
   },
   "invite": {
     "back": "Rudi",
@@ -946,7 +997,8 @@
         "pending": "Inasubiri",
         "paid": "Imelipwa",
         "granted": "Imelipwa",
-        "declined": "Imekataliwa"
+        "declined": "Imekataliwa",
+        "refunded": "Imerejeshwa"
       },
       "payout": {
         "title": "Malipo ya zawadi",
@@ -1825,7 +1877,7 @@
       },
       "tokens": {
         "title": "Weka zawadi za tokeni",
-        "body": "Amua kila zoezi litoe tokeni ngapi. Wanafunzi wanaweza kutumia tokeni kwenye kozi zako."
+        "body": "Amua kila zoezi litoe tokeni ngapi."
       },
       "competitions": {
         "title": "Andaa mashindano",
@@ -1865,7 +1917,7 @@
       "lede": "Zawadi za tokeni unazoweka kwa mazoezi hutoka kwenye hazina ya jukwaa: hazikugharimu chochote na huwahamasisha wanafunzi kumaliza kozi yako.",
       "price": {
         "title": "Wewe unaweka bei",
-        "body": "Weka bei ya kozi yako kwa naira. Wanafunzi hulipa kwa pesa, au kwa tokeni walizopata kwenye jukwaa."
+        "body": "Weka bei ya kozi yako kwa naira. Wanafunzi hulipa kwa kadi au uhamisho wa benki."
       },
       "share": {
         "title": "Mgawanyo wa mapato ulio wazi",
@@ -2835,7 +2887,8 @@
       "prizePayout": "Zawadi",
       "prizeRefund": "Mfuko wa zawadi umerudishwa",
       "clawback": "Imerudishwa",
-      "orgGift": "Zawadi kutoka shirika"
+      "orgGift": "Zawadi kutoka shirika",
+      "purchaseRefund": "Ununuzi umerejeshwa"
     },
     "unlockFailed": "Ufunguaji haukukamilika",
     "unlocked": "Kozi imefunguliwa",
@@ -2852,7 +2905,8 @@
       "date": "Tarehe",
       "amount": "Kiasi",
       "balance": "Salio"
-    }
+    },
+    "split": "{paid} zilizonunuliwa, {free} za bure"
   },
   "achievements": {
     "title": "Mafanikio",
@@ -4646,7 +4700,8 @@
       "status": {
         "pending": "Inasubiri",
         "paid": "Imelipwa",
-        "declined": "Imekataliwa"
+        "declined": "Imekataliwa",
+        "refunded": "Imerejeshwa"
       },
       "paystackReturn": {
         "doneTitle": "{count, plural, one {Tokeni # imeongezwa} other {Tokeni # zimeongezwa}}",
@@ -5613,7 +5668,9 @@
       "publishedNote": "Kozi hii imechapishwa, kwa hiyo bure au ya kulipia haibadiliki. Bado unaweza kubadilisha bei kwa wanunuzi wa baadaye; walioshainunua wanaibakiza.",
       "saving": "Inahifadhi…",
       "save": "Hifadhi bei",
-      "onSale": "Inauzwa"
+      "onSale": "Inauzwa",
+      "paidCashHint": "Wanafunzi na mashirika hununua kwa kadi au uhamisho wa benki.",
+      "tokensOff": "Kozi hii pia ina bei ya tokeni. Kwa sasa watayarishi hawawezi kuuza kwa tokeni, kwa hiyo wanafunzi wanaweza kulipa kwa pesa tu."
     },
     "quizzes": {
       "columns": {

@@ -38,6 +38,56 @@
         "doneBody": "Ils sont dans votre portefeuille, prêts à servir de prix pour vos compétitions.",
         "toWallet": "Aller au portefeuille"
       }
+    },
+    "earnings": {
+      "title": "Revenus",
+      "subtitle": "Votre part des ventes de cours, et son envoi vers votre banque.",
+      "available": "Prêt à retirer",
+      "availableHint": "Tout part en un seul retrait",
+      "held": "{amount} encore dans le délai de remboursement de {days} jours",
+      "requested": "En cours de paiement",
+      "requestedHint": "Demandé, pas encore sur votre compte",
+      "owedBack": "{amount} ont été remboursés à des acheteurs après votre retrait. Ce montant sera déduit de vos prochains revenus.",
+      "paidOut": "{amount} versés à ce jour",
+      "withdraw": "Retirer",
+      "withdrawTitle": "Retirer {amount} ?",
+      "withdrawBody": "L'argent ira chez {bank}, compte se terminant par {ending}. Notre équipe paie les retraits par virement, et vous verrez ici quand c'est fait.",
+      "confirm": "Retirer",
+      "cancel": "Pas maintenant",
+      "cancelRequest": "Annuler la demande",
+      "minimum": "Le retrait minimum est de {amount}.",
+      "needAccount": "Ajoutez d'abord vos coordonnées bancaires ci-dessous.",
+      "open": "Vous avez déjà un retrait en attente.",
+      "accountTitle": "Où envoyer votre argent",
+      "accountBody": "Une modification ne change pas un retrait déjà demandé.",
+      "accountFor": "Compte pour {currency}",
+      "accountName": "Nom du titulaire",
+      "accountNumber": "Numéro de compte",
+      "bank": "Banque",
+      "pickBank": "Choisissez votre banque",
+      "country": "Pays de la banque",
+      "swift": "SWIFT/BIC",
+      "swiftHint": "Requis pour les banques hors du Nigeria.",
+      "save": "Enregistrer",
+      "saved": "Coordonnées bancaires enregistrées",
+      "history": "Retraits",
+      "historyEmpty": "Vous n'avez encore rien retiré.",
+      "date": "Date",
+      "amount": "Montant",
+      "status": "Statut",
+      "ending": "Compte se terminant par {ending}",
+      "requestedToast": "Retrait demandé",
+      "cancelledToast": "Retrait annulé",
+      "how": "Vous gagnez {percent} % du prix de vente d'un cours. Les jetons ne comptent que si l'apprenant les a achetés.",
+      "refundNote": "Les ventes remboursées sont déduites.",
+      "states": {
+        "requested": "Demandé",
+        "sending": "Envoi en cours",
+        "paid": "Payé",
+        "rejected": "Refusé",
+        "cancelled": "Annulé",
+        "failed": "Échoué"
+      }
     }
   },
   "shell": {
@@ -134,7 +184,8 @@
     "proctoring": "Surveillance",
     "arena": "Arène",
     "economy": "Économie",
-    "askAi": "Demander à l'IA"
+    "askAi": "Demander à l'IA",
+    "earnings": "Revenus"
   },
   "invite": {
     "back": "Retour",
@@ -946,7 +997,8 @@
         "pending": "En attente",
         "paid": "Payé",
         "granted": "Payé",
-        "declined": "Refusé"
+        "declined": "Refusé",
+        "refunded": "Remboursé"
       },
       "payout": {
         "title": "Versement des prix",
@@ -1825,7 +1877,7 @@
       },
       "tokens": {
         "title": "Fixez les récompenses en jetons",
-        "body": "Décidez combien de jetons rapporte chaque exercice. Les apprenants peuvent dépenser des jetons sur vos cours."
+        "body": "Décidez combien de jetons rapporte chaque exercice."
       },
       "competitions": {
         "title": "Organisez des compétitions",
@@ -1865,7 +1917,7 @@
       "lede": "Les récompenses en jetons que vous fixez pour les exercices proviennent de la réserve de la plateforme : elles ne vous coûtent rien et encouragent les apprenants à terminer votre cours.",
       "price": {
         "title": "Vous fixez le prix",
-        "body": "Fixez le prix de votre cours en naira. Les apprenants paient en argent, ou avec des jetons gagnés sur la plateforme."
+        "body": "Fixez le prix de votre cours en naira. Les apprenants paient par carte ou virement."
       },
       "share": {
         "title": "Un partage des revenus transparent",
@@ -2835,7 +2887,8 @@
       "prizePayout": "Prix",
       "prizeRefund": "Cagnotte restituée",
       "clawback": "Repris",
-      "orgGift": "Don de l'organisation"
+      "orgGift": "Don de l'organisation",
+      "purchaseRefund": "Achat remboursé"
     },
     "unlockFailed": "Le déblocage n'a pas abouti",
     "unlocked": "Cours débloqué",
@@ -2852,7 +2905,8 @@
       "date": "Date",
       "amount": "Montant",
       "balance": "Solde"
-    }
+    },
+    "split": "{paid} achetés, {free} gratuits"
   },
   "achievements": {
     "title": "Réussites",
@@ -4646,7 +4700,8 @@
       "status": {
         "pending": "En attente",
         "paid": "Payé",
-        "declined": "Refusé"
+        "declined": "Refusé",
+        "refunded": "Remboursé"
       },
       "paystackReturn": {
         "doneTitle": "{count, plural, one {# jeton ajouté} other {# jetons ajoutés}}",
@@ -5613,7 +5668,9 @@
       "publishedNote": "Ce cours est publié, donc gratuit ou payant est figé. Vous pouvez encore changer le prix pour les futurs acheteurs ; ceux qui l'ont déjà acheté le gardent.",
       "saving": "Enregistrement…",
       "save": "Enregistrer le prix",
-      "onSale": "En vente"
+      "onSale": "En vente",
+      "paidCashHint": "Les apprenants et les organisations l'achètent par carte ou virement.",
+      "tokensOff": "Ce cours a aussi un prix en jetons. Les créateurs ne peuvent pas vendre en jetons pour le moment : les apprenants ne peuvent payer qu'en argent."
     },
     "quizzes": {
       "columns": {

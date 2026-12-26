@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { BadgeCheck, Coins, CreditCard, Gift, Wallet } from "lucide-react";
 
+import { FLAGS, useApiPathScope, useFeatureFlags } from "@datarango/api";
 import {
   Button,
   Input,
@@ -43,6 +44,10 @@ const MODES: { mode: PaymentMode; icon: typeof Gift }[] = [
  * out from it at the platform rate, so the creator only names one number. The
  * creator also picks whether learners pay with cash, tokens or either.
  *
+ * Creators see the token options only while staff have creator token pricing
+ * on (admin → Feature Flags). Datarango's own courses, edited in admin, always
+ * have them. The server applies the same rule.
+ *
  * The cash price goes on the course (what catalogue cards show, and what
  * makes enrolment need a purchase) and on the wallet's price row (what a
  * checkout charges and what tokens unlock it for). A published course keeps
@@ -56,6 +61,10 @@ export const CoursePricing = ({ course }: { course: Course }) => {
   const upsert = useUpsertCoursePrice(course.id);
   const updateCourse = useUpdateCourse(course.id);
   const published = course.status === "published";
+  // Under a path scope this is admin editing a platform course.
+  const platform = useApiPathScope() !== "";
+  const { data: flags } = useFeatureFlags(!platform);
+  const tokensAllowed = platform || !!flags?.flags.includes(FLAGS.creatorTokenPricing);
 
   const price = priceData?.price ?? null;
   const listed = parsePrices(course.pricesJson)?.[0] ?? null;
@@ -65,7 +74,8 @@ export const CoursePricing = ({ course }: { course: Course }) => {
   const [currency, setCurrency] = useState("NGN");
   const [amount, setAmount] = useState("");
   const serverMode: PaymentMode = price?.paymentMode ?? "both";
-  const [mode, setMode] = useState<PaymentMode>(serverMode);
+  const [chosenMode, setMode] = useState<PaymentMode>(serverMode);
+  const mode: PaymentMode = tokensAllowed ? chosenMode : "cash";
 
   useEffect(() => {
     if (isLoading) return;
@@ -88,7 +98,8 @@ export const CoursePricing = ({ course }: { course: Course }) => {
     (paid &&
       (minor !== (price?.amountMinor ?? listed?.amountMinor ?? 0) ||
         currency !== (price?.currency ?? listed?.currency ?? currency) ||
-        mode !== serverMode));
+        // A price that takes both already sells for cash: nothing to save.
+        (tokensAllowed ? mode !== serverMode : price?.enabled && serverMode === "tokens")));
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,14 +133,20 @@ export const CoursePricing = ({ course }: { course: Course }) => {
         <Choice
           icon={CreditCard}
           title={t("paid")}
-          hint={t("paidHint")}
+          hint={t(tokensAllowed ? "paidHint" : "paidCashHint")}
           active={paid}
           disabled={published && !serverPaid}
           onClick={() => setPaid(true)}
         />
       </div>
 
-      {paid && (
+      {paid && !tokensAllowed && !!flags && price?.enabled && serverMode !== "cash" && (
+        <p className="border-border bg-muted/30 text-foreground-muted rounded-lg border p-3 text-sm">
+          {t("tokensOff")}
+        </p>
+      )}
+
+      {paid && tokensAllowed && (
         <div className="space-y-2">
           <Label>{t("payWith")}</Label>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -206,7 +223,7 @@ export const CoursePricing = ({ course }: { course: Course }) => {
                 </span>
               )}
             </div>
-            {ratePerToken && (
+            {ratePerToken && tokensAllowed && (
               <p className="text-foreground-muted text-xs">
                 {t("rate", {
                   value: `${symbol}${(ratePerToken / 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}`,

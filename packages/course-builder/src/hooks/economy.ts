@@ -163,7 +163,7 @@ export const useBuyTokens = () =>
 export interface StudioTokenPurchase {
   id: string;
   tokens: number;
-  status: "pending" | "paid" | "declined";
+  status: "pending" | "paid" | "declined" | "refunded";
   failureMessage: string | null;
 }
 

@@ -27,6 +27,7 @@ export const useStaffAttention = (): { items: AttentionItem[]; total: number } =
   const canReview = useStaffPermission("creator:courses:approve");
   const canApprovePrizes = useStaffPermission("arena:prizes:approve");
   const canPay = useStaffPermission("arena:prizes:payout");
+  const canPayCreators = useStaffPermission("creator:payouts:pay");
   const canSeeDeliveries = useStaffPermission("notifications:deliveries:view");
 
   const review = useApi.query<unknown[]>(["staff-attention", "review"], "/learning/review/queue", {
@@ -44,6 +45,16 @@ export const useStaffAttention = (): { items: AttentionItem[]; total: number } =
     ["staff-attention", "payouts"],
     "/staff/arena/prize-payouts?status=owed",
     { orgScoped: false, enabled: canPay, refetchInterval: POLL },
+  );
+  const creatorPayouts = useApi.query<{ total: number }>(
+    ["staff-attention", "creator-payouts"],
+    "/staff/creator-payouts",
+    {
+      orgScoped: false,
+      enabled: canPayCreators,
+      refetchInterval: POLL,
+      params: { status: "open", page: 1, pageSize: 1 },
+    },
   );
   const dead = useApi.query<{ total: number }>(
     ["staff-attention", "dead"],
@@ -77,6 +88,13 @@ export const useStaffAttention = (): { items: AttentionItem[]; total: number } =
       label: "Prize money owed",
       description: "Winners waiting to be paid.",
       count: payouts.data?.payouts.length ?? 0,
+      more: false,
+    },
+    canPayCreators && {
+      href: "/creator-payouts",
+      label: "Creators waiting to be paid",
+      description: "Withdrawals creators asked for.",
+      count: creatorPayouts.data?.total ?? 0,
       more: false,
     },
     canSeeDeliveries && {

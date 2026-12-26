@@ -38,6 +38,56 @@
         "doneBody": "Sie sind in deiner Wallet, bereit für Wettbewerbspreise.",
         "toWallet": "Zur Wallet"
       }
+    },
+    "earnings": {
+      "title": "Einnahmen",
+      "subtitle": "Dein Anteil an den Kursverkäufen und die Auszahlung auf dein Bankkonto.",
+      "available": "Auszahlbar",
+      "availableHint": "Alles wird in einer Auszahlung überwiesen",
+      "held": "{amount} noch in der Erstattungsfrist von {days} Tagen",
+      "requested": "In Auszahlung",
+      "requestedHint": "Angefordert, noch nicht auf deinem Konto",
+      "owedBack": "{amount} wurden nach deiner Auszahlung an Käufer erstattet. Der Betrag wird von deinen nächsten Einnahmen abgezogen.",
+      "paidOut": "Bisher {amount} ausgezahlt",
+      "withdraw": "Auszahlen",
+      "withdrawTitle": "{amount} auszahlen?",
+      "withdrawBody": "Das Geld geht an {bank}, Konto mit Endziffern {ending}. Unser Team zahlt per Banküberweisung aus. Hier siehst du, wenn es erledigt ist.",
+      "confirm": "Auszahlen",
+      "cancel": "Nicht jetzt",
+      "cancelRequest": "Anfrage stornieren",
+      "minimum": "Der Mindestbetrag für eine Auszahlung ist {amount}.",
+      "needAccount": "Gib zuerst unten deine Bankdaten ein.",
+      "open": "Du hast bereits eine offene Auszahlung.",
+      "accountTitle": "Wohin dein Geld gehen soll",
+      "accountBody": "Eine Änderung wirkt sich nicht auf bereits angeforderte Auszahlungen aus.",
+      "accountFor": "Konto für {currency}",
+      "accountName": "Kontoinhaber",
+      "accountNumber": "Kontonummer",
+      "bank": "Bank",
+      "pickBank": "Bank auswählen",
+      "country": "Land der Bank",
+      "swift": "SWIFT/BIC",
+      "swiftHint": "Erforderlich für Banken außerhalb Nigerias.",
+      "save": "Bankdaten speichern",
+      "saved": "Bankdaten gespeichert",
+      "history": "Auszahlungen",
+      "historyEmpty": "Du hast noch nichts ausgezahlt.",
+      "date": "Datum",
+      "amount": "Betrag",
+      "status": "Status",
+      "ending": "Konto mit Endziffern {ending}",
+      "requestedToast": "Auszahlung angefordert",
+      "cancelledToast": "Auszahlung storniert",
+      "how": "Du erhältst {percent} % des Verkaufspreises eines Kurses. Tokens zählen nur, wenn die Lernenden sie gekauft haben.",
+      "refundNote": "Erstattete Verkäufe werden abgezogen.",
+      "states": {
+        "requested": "Angefordert",
+        "sending": "Wird gesendet",
+        "paid": "Ausgezahlt",
+        "rejected": "Abgelehnt",
+        "cancelled": "Storniert",
+        "failed": "Fehlgeschlagen"
+      }
     }
   },
   "shell": {
@@ -134,7 +184,8 @@
     "proctoring": "Prüfungsaufsicht",
     "arena": "Arena",
     "economy": "Wirtschaft",
-    "askAi": "KI fragen"
+    "askAi": "KI fragen",
+    "earnings": "Einnahmen"
   },
   "invite": {
     "back": "Zurück",
@@ -946,7 +997,8 @@
         "pending": "Ausstehend",
         "paid": "Bezahlt",
         "granted": "Bezahlt",
-        "declined": "Abgelehnt"
+        "declined": "Abgelehnt",
+        "refunded": "Erstattet"
       },
       "payout": {
         "title": "Preisauszahlungen",
@@ -1825,7 +1877,7 @@
       },
       "tokens": {
         "title": "Token-Prämien festlegen",
-        "body": "Entscheide, wie viele Tokens jede Übung vergibt. Lernende können Tokens für deine Kurse ausgeben."
+        "body": "Entscheide, wie viele Tokens jede Übung vergibt."
       },
       "competitions": {
         "title": "Wettbewerbe ausrichten",
@@ -1865,7 +1917,7 @@
       "lede": "Token-Prämien, die du für Übungen festlegst, stammen aus dem Plattform-Pool: Sie kosten dich nichts und motivieren Lernende, deinen Kurs abzuschließen.",
       "price": {
         "title": "Du legst den Preis fest",
-        "body": "Lege den Preis deines Kurses in Naira fest. Lernende zahlen mit Geld oder mit Tokens, die sie auf der Plattform verdient haben."
+        "body": "Lege den Preis deines Kurses in Naira fest. Lernende zahlen per Karte oder Banküberweisung."
       },
       "share": {
         "title": "Transparente Umsatzbeteiligung",
@@ -2835,7 +2887,8 @@
       "prizePayout": "Preis",
       "prizeRefund": "Preispool zurückgebucht",
       "clawback": "Zurückgebucht",
-      "orgGift": "Geschenk der Organisation"
+      "orgGift": "Geschenk der Organisation",
+      "purchaseRefund": "Kauf erstattet"
     },
     "unlockFailed": "Freischaltung nicht abgeschlossen",
     "unlocked": "Kurs freigeschaltet",
@@ -2852,7 +2905,8 @@
       "date": "Datum",
       "amount": "Betrag",
       "balance": "Saldo"
-    }
+    },
+    "split": "{paid} gekauft, {free} kostenlos"
   },
   "achievements": {
     "title": "Erfolge",
@@ -4646,7 +4700,8 @@
       "status": {
         "pending": "Ausstehend",
         "paid": "Bezahlt",
-        "declined": "Abgelehnt"
+        "declined": "Abgelehnt",
+        "refunded": "Erstattet"
       },
       "paystackReturn": {
         "doneTitle": "{count, plural, one {# Token} other {# Tokens}} hinzugefügt",
@@ -5613,7 +5668,9 @@
       "publishedNote": "Dieser Kurs ist veröffentlicht, daher steht fest, ob er kostenlos oder kostenpflichtig ist. Den Preis für künftige Käufe kannst du weiter ändern; wer ihn schon gekauft hat, behält ihn.",
       "saving": "Wird gespeichert…",
       "save": "Preis speichern",
-      "onSale": "Im Verkauf"
+      "onSale": "Im Verkauf",
+      "paidCashHint": "Lernende und Organisationen kaufen ihn per Karte oder Banküberweisung.",
+      "tokensOff": "Dieser Kurs hat auch einen Token-Preis. Kursersteller können derzeit nicht gegen Tokens verkaufen, daher ist nur Zahlung mit Geld möglich."
     },
     "quizzes": {
       "columns": {

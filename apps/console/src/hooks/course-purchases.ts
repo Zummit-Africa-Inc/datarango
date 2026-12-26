@@ -26,7 +26,7 @@ export interface CoursePurchase {
   buyerOrgId: string | null;
   currency: string;
   amountMinor: number;
-  status: "pending" | "paid" | "granted" | "declined";
+  status: "pending" | "paid" | "granted" | "declined" | "refunded";
   failureMessage: string | null;
   createdAt: string;
 }

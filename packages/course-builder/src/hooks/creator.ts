@@ -72,6 +72,91 @@ export const useCreatorEarnings = (days: StatsWindow) =>
     params: { days },
   });
 
+// ── Withdrawing earnings ───────────────────────────────────────────────────
+
+/** What the creator has in one currency, net of refunds, in minor units. */
+export interface EarningsBalance {
+  currency: string;
+  heldMinor: number;
+  availableMinor: number;
+  requestedMinor: number;
+  paidOutMinor: number;
+  owedBackMinor: number;
+  minimumMinor: number;
+}
+
+export interface EarningsAccount {
+  currency: string;
+  accountName: string;
+  accountNumber: string;
+  bankName: string;
+  bankCode: string | null;
+  bankCountry: string;
+  swiftCode: string | null;
+  updatedAt: string;
+}
+
+export type WithdrawalStatus =
+  "requested" | "sending" | "paid" | "rejected" | "cancelled" | "failed";
+
+export interface Withdrawal {
+  id: string;
+  currency: string;
+  amountMinor: number;
+  status: WithdrawalStatus;
+  bankName: string;
+  accountEnding: string;
+  reference: string | null;
+  note: string | null;
+  requestedAt: string;
+  completedAt: string | null;
+}
+
+export interface CreatorPayouts {
+  balances: EarningsBalance[];
+  accounts: EarningsAccount[];
+  payouts: Withdrawal[];
+  sharePercent: number;
+  holdDays: number;
+}
+
+const PAYOUTS = ["creator-payouts"];
+
+export const useCreatorPayouts = () =>
+  useApi.query<CreatorPayouts>(PAYOUTS, "/economy/creator/payouts", { orgScoped: false });
+
+/** Nigerian banks to pick from. Empty when transfers aren't set up: the bank is typed instead. */
+export const usePayoutBanks = (enabled: boolean) =>
+  useApi.query<{ banks: { name: string; code: string }[] }>(
+    ["creator-payout-banks"],
+    "/economy/creator/payouts/banks",
+    { orgScoped: false, enabled, staleTime: 60 * 60_000 },
+  );
+
+export const useSaveEarningsAccount = () => {
+  const t = useTranslations("studio.earnings");
+  return useApi.mutation<Omit<EarningsAccount, "updatedAt">, { account: EarningsAccount }>(
+    "/economy/creator/payouts/account",
+    { method: "PUT", invalidates: [PAYOUTS], toast: { success: t("saved") } },
+  );
+};
+
+export const useRequestWithdrawal = () => {
+  const t = useTranslations("studio.earnings");
+  return useApi.mutation<{ currency: string }, { payout: Withdrawal }>("/economy/creator/payouts", {
+    invalidates: [PAYOUTS],
+    toast: { success: t("requestedToast") },
+  });
+};
+
+export const useCancelWithdrawal = () => {
+  const t = useTranslations("studio.earnings");
+  return useApi.mutation<{ payoutId: string }, { payout: Withdrawal }>(
+    (v) => `/economy/creator/payouts/${v.payoutId}/cancel`,
+    { invalidates: [PAYOUTS], toast: { success: t("cancelledToast") } },
+  );
+};
+
 // ── Public profile ─────────────────────────────────────────────────────────
 
 export interface CreatorProfile {
