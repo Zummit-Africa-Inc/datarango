@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   ReceiptText,
   Send,
+  Undo2,
 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -212,6 +213,28 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
                     )}
                   </InfoCard>
                 )}
+                {!!data.partialRefunds?.length && (
+                  <InfoCard title="Partial refunds" icon={Undo2}>
+                    <ul className="divide-border divide-y text-sm">
+                      {data.partialRefunds.map((r) => (
+                        <li
+                          key={`${r.id}-${r.createdAt}`}
+                          className="flex justify-between gap-3 py-2"
+                        >
+                          <span>
+                            {REFUNDED_KIND[r.kind]}
+                            <span className="text-muted-foreground block text-xs">
+                              {formatDate(r.createdAt)}
+                            </span>
+                          </span>
+                          <span className="mono-data">
+                            {formatMoney(r.amountMinor, r.currency)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </InfoCard>
+                )}
                 <InfoCard title="Billing history" icon={History}>
                   {data.audit.length === 0 ? (
                     <Muted>Nothing recorded yet.</Muted>
@@ -236,6 +259,8 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
     </DetailPage>
   );
 };
+
+const REFUNDED_KIND = { plan: "Invoice", course: "Course", tokens: "Token pack" };
 
 /** Seats added and taken away, and what each change cost for the rest of its period. */
 const SeatChangeTable = ({ changes, currency }: { changes: SeatChange[]; currency?: string }) => {

@@ -12,6 +12,8 @@ import {
   type OrgNameCheck,
 } from "@datarango/ui";
 
+import type { PartialRefund } from "@/hooks/person-billing";
+
 /**
  * Organisations, billing and the audit log for the admin app. Each service
  * checks the staff permission on every call; the pages check the same ones
@@ -344,6 +346,8 @@ export interface OrgBilling {
   audit: BillingAuditEntry[];
   /** Missing from a service built before seat changes were recorded. */
   seatChanges?: SeatChange[];
+  /** Payments partly sent back. Missing from an older service. */
+  partialRefunds?: PartialRefund[];
 }
 
 const BILLING = ["staff-billing"];
