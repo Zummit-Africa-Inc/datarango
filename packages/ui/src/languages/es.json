@@ -1795,7 +1795,7 @@
       },
       "q5": {
         "question": "¿Cómo funciona la facturación para organizaciones?",
-        "answer": "Una suscripción mensual por puesto. Contratas un número de puestos y cada miembro activo ocupa uno. Los miembros con puesto tienen acceso ilimitado al catálogo, así que asignar un curso sirve para dirigir y seguir su aprendizaje — nunca aumenta la factura. Las personas añadidas a mitad de ciclo se prorratean; quitar a alguien libera su puesto de inmediato, y una reducción de puestos se aplica en la siguiente renovación."
+        "answer": "Una suscripción por licencia. En Teams pagas por las personas inscritas, no por el límite del plan: 20 miembros, 20 licencias. Los miembros con licencia tienen acceso ilimitado al catálogo, así que asignar un curso sirve para orientar y seguir su aprendizaje; nunca aumenta la factura. A quien se agrega a mitad del período se le cobran de inmediato los días restantes y luego se suma a todos en la siguiente factura. Quitar a alguien libera su licencia al momento y reduce tu próxima renovación."
       },
       "q6": {
         "question": "¿Qué pasa si nuestra organización deja de pagar?",
@@ -4511,7 +4511,7 @@
       },
       "free": {
         "title": "Esta organización está en el plan gratuito",
-        "body": "Los miembros pueden unirse y aprender libremente. Un plan de pago otorga licencias: cada membresía activa ocupa una, y quien se une toma una libre siempre que la organización tenga capacidad.",
+        "body": "Los miembros pueden unirse y aprender libremente. Con un plan de pago, toda tu organización tiene acceso completo y pagas por las personas inscritas.",
         "needs": "Para iniciar una suscripción se necesita <code></code>.",
         "seats": "Licencias",
         "starting": "Iniciando…",
@@ -4542,7 +4542,7 @@
         "atLeast": "Este plan necesita al menos {min, number} licencias.",
         "atLimit": "Tienes las {max, number} licencias que permite este plan. <link>Habla con ventas</link> sobre uno más grande.",
         "aboveMaximum": "Este plan llega hasta {max, number} licencias. <link>Habla con ventas</link> sobre uno más grande.",
-        "preview": "Agregar {count, plural, one {# licencia} other {# licencias}} ahora suma <strong>{amount}</strong> a tu próxima factura: quedan {remaining, number} de {total, number} días en este período.",
+        "preview": "Agregar {count, plural, one {# licencia} other {# licencias}} cuesta <strong>{amount}</strong>, que se cobra de inmediato: quedan {remaining, number} de {total, number} días en este período.",
         "previewNoCharge": "Agregar {count, plural, one {# licencia} other {# licencias}} ahora no suma nada a tu próxima factura en este período.",
         "previewLoading": "Calculando el cargo…"
       },
@@ -4593,6 +4593,23 @@
         "give": "Dar plaza",
         "giveTo": "Dar plaza a {name}",
         "more": "{count, plural, one {Y # más} other {Y # más}}"
+      },
+      "people": {
+        "title": "Personas en este plan",
+        "count": "{count, plural, one {# persona} other {# personas}}",
+        "renewal": "Pagas por las personas de tu organización. Tu próxima factura, el {date}, cubre a todos: <strong>{amount}</strong>.",
+        "minimum": "Este plan cobra un mínimo de {min, number} personas.",
+        "adding": "Agregar a alguien ahora cuesta <strong>{amount}</strong> por los días restantes. Lo cobramos de inmediato y tendrá acceso en cuanto esté pagado.",
+        "manage": "Administrar miembros",
+        "full": "Tienes las {max, number} personas que permite este plan. <link>Habla con ventas</link> sobre uno más grande.",
+        "waiting": "{count, plural, one {# persona espera} other {# personas esperan}} el acceso hasta que se pague la factura {invoice}.",
+        "pay": "Pagar {amount}",
+        "forPeople": "{count, plural, one {# persona} other {# personas}}: <strong>{amount}</strong>",
+        "minimumNote": "Pagas por las personas de tu organización, con un mínimo de {min, number}. A quien agregues después se le cobran los días restantes y luego se suma a todos en la siguiente factura.",
+        "tooMany": "Tu organización tiene {count, number} personas y este plan llega a {max, number}. <link>Habla con ventas</link> sobre uno más grande.",
+        "chargeAll": "Pagar {amount} y agregarlas",
+        "chargeNote": "Todavía no tienen el acceso del plan. A los miembros nuevos se les cobra automáticamente en uno o dos minutos.",
+        "overLimit": "Este plan llega a {max, number} personas. <link>Habla con ventas</link> sobre uno más grande."
       }
     },
     "settings": {

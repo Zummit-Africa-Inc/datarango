@@ -1795,7 +1795,7 @@
       },
       "q5": {
         "question": "Comment fonctionne la facturation pour les organisations ?",
-        "answer": "Un abonnement mensuel par siège. Vous achetez un nombre de sièges et chaque membre actif en occupe un. Les membres avec un siège ont un accès illimité au catalogue : attribuer un cours sert à orienter et suivre leur apprentissage — cela n'augmente jamais la facture. Les personnes ajoutées en cours de cycle sont facturées au prorata ; retirer quelqu'un libère son siège immédiatement, et une réduction du nombre de sièges prend effet au prochain renouvellement."
+        "answer": "Un abonnement par place. Avec Teams, vous payez pour les personnes inscrites, pas pour la limite de la formule : 20 membres, 20 places. Les membres ayant une place ont un accès illimité au catalogue : attribuer un cours sert à orienter et suivre leur apprentissage, sans jamais alourdir la facture. Une personne ajoutée en cours de période est facturée tout de suite pour les jours restants, puis rejoint tout le monde sur la facture suivante. Retirer quelqu'un libère sa place aussitôt et réduit votre prochain renouvellement."
       },
       "q6": {
         "question": "Que se passe-t-il si notre organisation arrête de payer ?",
@@ -4511,7 +4511,7 @@
       },
       "free": {
         "title": "Cette organisation est sur l'offre gratuite",
-        "body": "Les membres peuvent rejoindre et apprendre librement. Une formule payante donne droit à des places — une place est occupée par adhésion active, et les nouveaux venus en prennent une libre dès que l'organisation a de la capacité.",
+        "body": "Les membres peuvent rejoindre et apprendre librement. Avec une formule payante, toute votre organisation a un accès complet et vous payez pour les personnes inscrites.",
         "needs": "Démarrer un abonnement nécessite <code></code>.",
         "seats": "Places",
         "starting": "Démarrage…",
@@ -4542,7 +4542,7 @@
         "atLeast": "Cette formule exige au moins {min, number} places.",
         "atLimit": "Vous avez les {max, number} places que cette formule autorise. <link>Contactez l'équipe commerciale</link> pour une formule plus grande.",
         "aboveMaximum": "Cette formule s'arrête à {max, number} places. <link>Contactez l'équipe commerciale</link> pour une formule plus grande.",
-        "preview": "Ajouter {count, plural, one {# place} other {# places}} maintenant ajoute <strong>{amount}</strong> à votre prochaine facture : il reste {remaining, number} jours sur {total, number} dans cette période.",
+        "preview": "Ajouter {count, plural, one {# place} other {# places}} coûte <strong>{amount}</strong>, facturé tout de suite : il reste {remaining, number} jours sur {total, number} dans cette période.",
         "previewNoCharge": "Ajouter {count, plural, one {# place} other {# places}} maintenant n'ajoute rien à votre prochaine facture pour cette période.",
         "previewLoading": "Calcul du montant…"
       },
@@ -4593,6 +4593,23 @@
         "give": "Donner un siège",
         "giveTo": "Donner un siège à {name}",
         "more": "{count, plural, one {Et # autre} other {Et # autres}}"
+      },
+      "people": {
+        "title": "Personnes sur cette formule",
+        "count": "{count, plural, one {# personne} other {# personnes}}",
+        "renewal": "Vous payez pour les personnes de votre organisation. Votre prochaine facture, le {date}, couvre tout le monde : <strong>{amount}</strong>.",
+        "minimum": "Cette formule est facturée pour au moins {min, number} personnes.",
+        "adding": "Ajouter quelqu'un maintenant coûte <strong>{amount}</strong> pour les jours restants. Le montant est débité tout de suite, et l'accès est ouvert dès le paiement.",
+        "manage": "Gérer les membres",
+        "full": "Vous avez les {max, number} personnes que cette formule autorise. <link>Contactez l'équipe commerciale</link> pour une formule plus grande.",
+        "waiting": "{count, plural, one {# personne attend} other {# personnes attendent}} l'accès jusqu'au paiement de la facture {invoice}.",
+        "pay": "Payer {amount}",
+        "forPeople": "{count, plural, one {# personne} other {# personnes}} : <strong>{amount}</strong>",
+        "minimumNote": "Vous payez pour les personnes de votre organisation, avec un minimum de {min, number}. Toute personne ajoutée ensuite est facturée pour les jours restants, puis rejoint tout le monde sur la facture suivante.",
+        "tooMany": "Votre organisation compte {count, number} personnes et cette formule s'arrête à {max, number}. <link>Contactez l'équipe commerciale</link> pour une formule plus grande.",
+        "chargeAll": "Payer {amount} et les ajouter",
+        "chargeNote": "Ces personnes n'ont pas encore l'accès de la formule. Les nouveaux membres sont facturés automatiquement en une ou deux minutes.",
+        "overLimit": "Cette formule s'arrête à {max, number} personnes. <link>Contactez l'équipe commerciale</link> pour une formule plus grande."
       }
     },
     "settings": {

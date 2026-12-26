@@ -1795,7 +1795,7 @@
       },
       "q5": {
         "question": "Wie funktioniert die Abrechnung für Organisationen?",
-        "answer": "Über ein monatliches Abonnement pro Platz. Du lizenzierst eine bestimmte Anzahl an Plätzen und jedes aktive Mitglied belegt einen. Mitglieder mit Platz erhalten unbegrenzten Zugriff auf den Katalog, sodass du ihr Lernen über die Kurszuweisung steuerst und verfolgst – dadurch steigt die Rechnung nie. Das Hinzufügen von Personen während des Zyklus berechnet neue Plätze anteilig; das Entfernen einer Person gibt ihren Platz sofort frei, und eine Reduzierung der Platzzahl wird bei der nächsten Verlängerung wirksam."
+        "answer": "Ein Abo pro Platz. Bei Teams zahlst du für die angemeldeten Personen, nicht für die Obergrenze des Tarifs: 20 Mitglieder, 20 Plätze. Mitglieder mit Platz haben unbegrenzten Zugriff auf den Katalog. Mit einer Kurszuweisung steuerst und verfolgst du ihr Lernen – die Rechnung wird dadurch nie höher. Wer mitten im Zeitraum dazukommt, wird sofort für die verbleibenden Tage berechnet und steht danach mit allen anderen auf der nächsten Rechnung. Entfernst du jemanden, wird der Platz sofort frei und die nächste Verlängerung günstiger."
       },
       "q6": {
         "question": "Was passiert, wenn unsere Organisation nicht mehr bezahlt?",
@@ -4511,7 +4511,7 @@
       },
       "free": {
         "title": "Diese Organisation nutzt den kostenlosen Tarif",
-        "body": "Mitglieder können kostenlos beitreten und lernen. Ein kostenpflichtiger Tarif lizenziert Plätze – ein Platz wird pro aktiver Mitgliedschaft belegt, und Neuankömmlinge erhalten einen freien Platz, solange die Organisation freie Kapazität hat.",
+        "body": "Mitglieder können kostenlos beitreten und lernen. Mit einem kostenpflichtigen Tarif hat deine ganze Organisation vollen Zugriff, und du zahlst für die angemeldeten Personen.",
         "needs": "Zum Starten eines Abonnements wird <code></code> benötigt.",
         "seats": "Plätze",
         "starting": "Wird gestartet…",
@@ -4542,7 +4542,7 @@
         "atLeast": "Dieser Tarif braucht mindestens {min, number} Plätze.",
         "atLimit": "Du hast alle {max, number} Plätze, die dieser Tarif erlaubt. <link>Sprich mit dem Vertrieb</link> über einen größeren.",
         "aboveMaximum": "Dieser Tarif endet bei {max, number} Plätzen. <link>Sprich mit dem Vertrieb</link> über einen größeren.",
-        "preview": "{count, plural, one {# Platz} other {# Plätze}} jetzt hinzuzufügen erhöht deine nächste Rechnung um <strong>{amount}</strong>: In diesem Zeitraum verbleiben {remaining, number} von {total, number} Tagen.",
+        "preview": "{count, plural, one {# Platz} other {# Plätze}} hinzuzufügen kostet <strong>{amount}</strong> und wird sofort berechnet: In diesem Zeitraum verbleiben {remaining, number} von {total, number} Tagen.",
         "previewNoCharge": "{count, plural, one {# Platz} other {# Plätze}} jetzt hinzuzufügen erhöht deine nächste Rechnung für diesen Zeitraum nicht.",
         "previewLoading": "Betrag wird berechnet…"
       },
@@ -4593,6 +4593,23 @@
         "give": "Platz geben",
         "giveTo": "{name} einen Platz geben",
         "more": "{count, plural, one {Und # weiteres} other {Und # weitere}}"
+      },
+      "people": {
+        "title": "Personen in diesem Tarif",
+        "count": "{count, plural, one {# Person} other {# Personen}}",
+        "renewal": "Du zahlst für die Personen in deiner Organisation. Deine nächste Rechnung am {date} umfasst alle: <strong>{amount}</strong>.",
+        "minimum": "Dieser Tarif berechnet mindestens {min, number} Personen.",
+        "adding": "Jetzt jemanden hinzuzufügen kostet <strong>{amount}</strong> für die verbleibenden Tage. Wir buchen sofort ab, und nach der Zahlung gibt es Zugriff.",
+        "manage": "Mitglieder verwalten",
+        "full": "Du hast alle {max, number} Personen, die dieser Tarif erlaubt. <link>Sprich mit dem Vertrieb</link> über einen größeren.",
+        "waiting": "{count, plural, one {# Person wartet} other {# Personen warten}} auf Zugriff, bis Rechnung {invoice} bezahlt ist.",
+        "pay": "{amount} zahlen",
+        "forPeople": "{count, plural, one {# Person} other {# Personen}}: <strong>{amount}</strong>",
+        "minimumNote": "Du zahlst für die Personen in deiner Organisation, mindestens für {min, number}. Wer später dazukommt, wird für die verbleibenden Tage berechnet und steht danach mit allen auf der nächsten Rechnung.",
+        "tooMany": "Deine Organisation hat {count, number} Personen, dieser Tarif reicht bis {max, number}. <link>Sprich mit dem Vertrieb</link> über einen größeren.",
+        "chargeAll": "{amount} zahlen und hinzufügen",
+        "chargeNote": "Sie haben noch keinen Zugriff über den Tarif. Neue Mitglieder werden innerhalb von ein bis zwei Minuten automatisch berechnet.",
+        "overLimit": "Dieser Tarif reicht bis {max, number} Personen. <link>Sprich mit dem Vertrieb</link> über einen größeren."
       }
     },
     "settings": {

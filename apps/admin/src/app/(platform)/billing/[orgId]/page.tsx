@@ -253,7 +253,9 @@ const SubscribeForm = ({ orgId }: { orgId: string }) => {
   const plans = (data?.plans ?? []).filter((p) => p.audience !== "consumer");
   const [planCode, setPlanCode] = useState("");
   const [seats, setSeats] = useState("10");
-  const seatCount = Number.parseInt(seats, 10);
+  // Teams is billed for the people enrolled; the service counts them.
+  const byMember = plans.find((p) => p.code === planCode)?.tier === "teams";
+  const seatCount = byMember ? 0 : Number.parseInt(seats, 10);
 
   return (
     <form
@@ -278,16 +280,25 @@ const SubscribeForm = ({ orgId }: { orgId: string }) => {
           </SelectContent>
         </Select>
       </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="seats">Seats</Label>
-        <Input
-          id="seats"
-          inputMode="numeric"
-          value={seats}
-          onChange={(e) => setSeats(e.target.value.replace(/\D/g, ""))}
-        />
-      </div>
-      <Button type="submit" disabled={!planCode || !(seatCount > 0) || subscribe.isPending}>
+      {byMember ? (
+        <p className="text-muted-foreground text-sm">
+          Billed for the people in the organization, at least 2.
+        </p>
+      ) : (
+        <div className="space-y-1.5">
+          <Label htmlFor="seats">Seats</Label>
+          <Input
+            id="seats"
+            inputMode="numeric"
+            value={seats}
+            onChange={(e) => setSeats(e.target.value.replace(/\D/g, ""))}
+          />
+        </div>
+      )}
+      <Button
+        type="submit"
+        disabled={!planCode || !(byMember || seatCount > 0) || subscribe.isPending}
+      >
         Subscribe
       </Button>
     </form>

@@ -89,6 +89,20 @@ export interface SeatLedger {
   minSeats?: number;
   /** `null` for no ceiling. */
   maxSeats?: number | null;
+  /** Teams: billed for the people enrolled, not a number of seats bought. */
+  billedByMember?: boolean;
+  /** Members billing knows of, with a seat or without. */
+  members?: number;
+  /** What one more member costs for the rest of this period. */
+  nextMemberMinor?: number | null;
+  /** The unpaid invoice that members without a seat are waiting on. */
+  awaiting?: {
+    invoiceId: string;
+    number: number;
+    seats: number;
+    totalMinor: number;
+    currency: string;
+  } | null;
   renewsOn: string;
   renewalAmountMinor: number;
   currency: string;
@@ -99,7 +113,7 @@ export interface SeatLedger {
 export interface SeatChangePreview {
   seats: number;
   licensed: number;
-  /** What the change adds to the next invoice. Zero for a reduction. */
+  /** What the change costs, billed right away. Zero for a reduction. */
   prorationMinor: number;
   currency: string;
   daysRemaining: number;
@@ -111,6 +125,8 @@ export interface Invoice {
   id: string;
   number: number;
   status: InvoiceStatus;
+  /** For people added part-way: unpaid, only they wait. The plan is not overdue. */
+  holdsSeats?: boolean;
   currency: string;
   totalMinor: number;
   periodStart: string;
@@ -139,11 +155,12 @@ export const usePlans = (audience: PlanAudience = "business") =>
   });
 
 export const useSubscription = (orgId: string | null) =>
-  useApi.query<{ subscription: Subscription | null; customPricing?: CustomPricing | null }>(
-    [...BILLING, "subscription"],
-    "/economy/billing",
-    { enabled: !!orgId },
-  );
+  useApi.query<{
+    subscription: Subscription | null;
+    customPricing?: CustomPricing | null;
+    /** People a plan billed by member would be billed for. */
+    members?: number | null;
+  }>([...BILLING, "subscription"], "/economy/billing", { enabled: !!orgId });
 
 export const useSeatLedger = (orgId: string | null, enabled = true) =>
   useApi.query<{ seats: SeatLedger | null }>([...BILLING, "seats"], "/economy/billing/seats", {
