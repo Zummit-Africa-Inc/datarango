@@ -101,7 +101,7 @@ export default function OrganizationsPage() {
               total={total}
               page={page}
               pageSize={PAGE_SIZE}
-              onRowClick={(org) => router.push(`/organizations/${org.id}`)}
+              onRowClick={(row) => router.push(`/organizations/${row.original.id}`)}
             />
           )}
 
