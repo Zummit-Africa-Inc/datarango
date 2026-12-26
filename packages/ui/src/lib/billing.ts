@@ -111,3 +111,31 @@ export const comparePrices = (
     moreThanHalfOff: standardUnitMinor > 0 && negotiatedUnitMinor * 2 < standardUnitMinor,
   };
 };
+
+/** The parts of a plan the student offer is worked out from. */
+interface OfferPlan {
+  code: string;
+  tier: PlanTier;
+  currency: string;
+  interval: "monthly" | "yearly";
+  unitAmountMinor: number;
+}
+
+/**
+ * The student plans on sale, monthly first, each with the Individual price it
+ * is a discount on (same currency and interval), or `null` when none is sold.
+ */
+export const studentOffers = <T extends OfferPlan>(
+  plans: readonly T[],
+): { plan: T; standardMinor: number | null }[] =>
+  plans
+    .filter((p) => p.tier === "student")
+    .sort((a, b) => (a.interval === b.interval ? 0 : a.interval === "monthly" ? -1 : 1))
+    .map((plan) => ({
+      plan,
+      standardMinor:
+        plans.find(
+          (p) =>
+            p.tier === "individual" && p.currency === plan.currency && p.interval === plan.interval,
+        )?.unitAmountMinor ?? null,
+    }));

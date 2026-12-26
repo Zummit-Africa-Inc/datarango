@@ -43,6 +43,12 @@ export interface RequestOptions {
    * the tab unloads. Browsers cap keepalive bodies at 64 KiB in total.
    */
   keepalive?: boolean;
+  /**
+   * Act as the person even while an organization is active: no `X-Org-Id` is
+   * sent. For what a person owns at an endpoint that otherwise answers for the
+   * organization, such as their own subscription.
+   */
+  personal?: boolean;
 }
 
 export interface ClientConfig {
@@ -105,7 +111,7 @@ export const createClient = ({
       };
       const token = getAccessToken?.();
       if (token) headers.Authorization = `Bearer ${token}`;
-      const orgId = getOrgId?.();
+      const orgId = options?.personal ? null : getOrgId?.();
       if (orgId) headers["X-Org-Id"] = orgId;
       if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
 

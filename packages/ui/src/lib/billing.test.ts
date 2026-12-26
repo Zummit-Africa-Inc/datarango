@@ -6,6 +6,7 @@ import {
   comparePrices,
   isSelfServePlan,
   seatRangeProblem,
+  studentOffers,
   subscriptionStatusTone,
 } from "./billing";
 import en from "../languages/en.json";
@@ -122,5 +123,33 @@ describe("price comparison", () => {
     expect(free.percent).toBeNull();
     expect(free.moreThanHalfOff).toBe(false);
     expect(free.differenceTotalMinor).toBe(1500);
+  });
+});
+
+describe("studentOffers", () => {
+  const plan = (
+    code: string,
+    tier: "student" | "individual" | "teams",
+    currency: string,
+    interval: "monthly" | "yearly",
+    unitAmountMinor: number,
+  ) => ({ code, tier, currency, interval, unitAmountMinor });
+
+  it("pairs each student plan with the Individual price in its currency and interval", () => {
+    const offers = studentOffers([
+      plan("s-y", "student", "NGN", "yearly", 3_000_000),
+      plan("i-usd", "individual", "USD", "monthly", 1_200),
+      plan("s-m", "student", "NGN", "monthly", 325_000),
+      plan("i-m", "individual", "NGN", "monthly", 650_000),
+      plan("t", "teams", "NGN", "monthly", 1),
+    ]);
+    expect(offers.map((o) => [o.plan.code, o.standardMinor])).toEqual([
+      ["s-m", 650_000],
+      ["s-y", null],
+    ]);
+  });
+
+  it("offers nothing when no student plan is on sale", () => {
+    expect(studentOffers([plan("i", "individual", "NGN", "monthly", 650_000)])).toEqual([]);
   });
 });

@@ -48,6 +48,8 @@ interface QueryOptions<TData> {
    * true) — org switches must never serve cross-tenant cache (§3).
    */
   orgScoped?: boolean;
+  /** Ask as the person, whatever organization is active; not org-scoped either. */
+  personal?: boolean;
   /**
    * Keep showing the last result while the next one loads (a list whose
    * search, sort or page just changed), so the table and its search box stay
@@ -70,9 +72,13 @@ const useApiQuery = <TData>(key: QueryKey, path: string, options: QueryOptions<T
   const { refetchInterval } = options;
 
   return useQuery<TData, ApiError>({
-    queryKey: scopeKey(key, orgId, options.orgScoped ?? true, via),
+    queryKey: scopeKey(key, orgId, !options.personal && (options.orgScoped ?? true), via),
     queryFn: ({ signal }) =>
-      scopedClient(via, getApi()).get<TData>(path, { params: options.params, signal }),
+      scopedClient(via, getApi()).get<TData>(path, {
+        params: options.params,
+        signal,
+        personal: options.personal,
+      }),
     enabled: options.enabled,
     staleTime: options.staleTime,
     placeholderData: options.keepPrevious ? keepPreviousData : undefined,
@@ -88,6 +94,8 @@ type MutationMethod = "POST" | "PUT" | "PATCH" | "DELETE";
 interface MutationOptions<TVariables, TData> {
   /** HTTP method (default POST). */
   method?: MutationMethod;
+  /** Act as the person, whatever organization is active. */
+  personal?: boolean;
   /** Query keys to invalidate on success — prefix-matched, so unscoped keys hit all org scopes. */
   invalidates?: QueryKey[] | ((data: TData) => QueryKey[]);
   /** success: shown on success (silent by default); error: false silences the default error toast. */
@@ -127,15 +135,16 @@ const useApiMutation = <TVariables = void, TData = unknown>(
       const target = typeof path === "function" ? path(variables) : path;
       const body = variables === undefined ? undefined : variables;
       const api = scopedClient(via, getApi());
+      const request = { personal: options.personal };
       switch (method) {
         case "POST":
-          return api.post<TData>(target, body);
+          return api.post<TData>(target, body, request);
         case "PUT":
-          return api.put<TData>(target, body);
+          return api.put<TData>(target, body, request);
         case "PATCH":
-          return api.patch<TData>(target, body);
+          return api.patch<TData>(target, body, request);
         case "DELETE":
-          return api.delete<TData>(target, body);
+          return api.delete<TData>(target, body, request);
       }
     },
     onMutate: async (variables) => {

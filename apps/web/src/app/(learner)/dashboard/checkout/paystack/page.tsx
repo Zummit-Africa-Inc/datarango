@@ -9,6 +9,7 @@ import { CheckoutReturn, type CheckoutReturnState } from "@datarango/ui";
 
 import { useConfirmCoursePurchase } from "@/hooks/creators";
 import { useConfirmTokenPurchase } from "@/hooks/economy";
+import { useConfirmPersonalInvoice } from "@/hooks/plan";
 
 /** Re-checks a still-processing payment this many times, a few seconds apart. */
 const AUTO_CHECKS = 4;
@@ -24,7 +25,7 @@ const useExits = () => {
 
 /**
  * Where Paystack sends a learner after paying (`callback_url`), for a course
- * (`dr-cp-…`) or a token pack (`dr-tp-…`). Paystack adds `?reference=` (and
+ * (`dr-cp-…`), a token pack (`dr-tp-…`) or their plan (`dr-inv-…`). Paystack adds `?reference=` (and
  * `trxref`); the server verifies it with Paystack before anything is granted,
  * so a hand-typed address can't unlock a course or mint tokens.
  */
@@ -42,6 +43,7 @@ export default function PaystackReturnPage() {
 const PaystackReturn = () => {
   const params = useSearchParams();
   const reference = params.get("reference") ?? params.get("trxref");
+  if (reference?.startsWith("dr-inv-")) return <PlanReturn reference={reference} />;
   return reference?.startsWith("dr-tp-") ? (
     <TokenReturn reference={reference} />
   ) : (
@@ -77,6 +79,27 @@ const CourseReturn = ({ reference }: { reference: string | null }) => {
           : courses
       }
       secondary={state === "done" ? courses : undefined}
+      onRetry={check}
+      retrying={confirm.isPending}
+    />
+  );
+};
+
+/** The first payment of a plan, or a renewal paid by hand. Both keep the card. */
+const PlanReturn = ({ reference }: { reference: string }) => {
+  const confirm = useConfirmPersonalInvoice();
+  const t = useTranslations("paystackReturn");
+  const { state, result, error, check } = useSettle(reference, confirm.mutate, (r) =>
+    r.state === "paid" ? "done" : r.state === "failed" ? "declined" : "processing",
+  );
+
+  return (
+    <CheckoutReturn
+      state={state}
+      doneTitle={t("planTitle")}
+      doneBody={t("planBody")}
+      message={state === "declined" ? result?.message : error}
+      primary={{ href: "/dashboard/settings?tab=billing", label: t("toBilling") }}
       onRetry={check}
       retrying={confirm.isPending}
     />
