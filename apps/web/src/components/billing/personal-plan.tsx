@@ -3,7 +3,14 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { Button, ConfirmDestructive, Skeleton, studentOffers, useFormatMoney } from "@datarango/ui";
+import {
+  Button,
+  ConfirmDestructive,
+  Skeleton,
+  individualOffers,
+  studentOffers,
+  useFormatMoney,
+} from "@datarango/ui";
 
 import {
   useCancelPersonalPlan,
@@ -17,9 +24,9 @@ import {
 import { useStudentStatus } from "@/hooks/student";
 
 /**
- * Your own plan: what you pay and when it renews, or, for a verified student
- * without one, the student plan to buy. Nothing is shown to anybody else: the
- * Individual plan has no purchase screen yet.
+ * Your own plan: what you pay and when it renews, or, without one, the plan
+ * to buy: the student plan for a verified student, Individual for everyone
+ * else.
  */
 export const PersonalPlan = () => {
   const t = useTranslations("settings.plan");
@@ -27,7 +34,8 @@ export const PersonalPlan = () => {
   const student = useStudentStatus();
   const verified = student.data?.status === "active";
 
-  if (subscription.isLoading) return <Skeleton skeleton="list" rows={2} />;
+  // The offer depends on being a student, so wait to know before showing a price.
+  if (subscription.isLoading || student.isLoading) return <Skeleton skeleton="list" rows={2} />;
   const current = subscription.data?.subscription;
 
   // A failed read must not look like "no plan" and offer a second one.
@@ -45,12 +53,14 @@ export const PersonalPlan = () => {
     );
   }
 
-  if (!current && !verified) return null;
-
   return (
     <section className="border-border space-y-4 rounded-xs border p-5">
       <h2 className="text-base">{t("title")}</h2>
-      {current ? <CurrentPlan subscription={current} verified={verified} /> : <StudentOffer />}
+      {current ? (
+        <CurrentPlan subscription={current} verified={verified} />
+      ) : (
+        <PlanOffer verified={verified} />
+      )}
     </section>
   );
 };
@@ -131,22 +141,28 @@ const CurrentPlan = ({
   );
 };
 
-const StudentOffer = () => {
+const PlanOffer = ({ verified }: { verified: boolean }) => {
   const t = useTranslations("settings.plan");
   const formatMoney = useFormatMoney();
   const { data, isLoading } = usePersonalPlans();
   const subscribe = useSubscribePersonal();
-  const offers = studentOffers(data?.plans ?? []);
+  const plans = data?.plans ?? [];
+  const offers = verified
+    ? studentOffers(plans)
+    : individualOffers(plans).map((plan) => ({ plan, standardMinor: null }));
   const currencies = [...new Set(offers.map((o) => o.plan.currency))].sort();
   const [picked, setPicked] = useState<string | null>(null);
   const currency = picked ?? (currencies.includes("NGN") ? "NGN" : currencies[0]);
 
   if (isLoading) return <Skeleton skeleton="list" rows={2} />;
-  if (offers.length === 0) return <p className="text-sm">{t("notOnSale")}</p>;
+  if (offers.length === 0)
+    return <p className="text-sm">{t(verified ? "notOnSale" : "individualNotOnSale")}</p>;
 
   return (
     <div className="space-y-4">
-      <p className="text-muted-foreground max-w-prose text-sm">{t("offerBody")}</p>
+      <p className="text-muted-foreground max-w-prose text-sm">
+        {t(verified ? "offerBody" : "individualBody")}
+      </p>
       {currencies.length > 1 && (
         <div className="flex gap-2" role="group" aria-label={t("currency")}>
           {currencies.map((c) => (
@@ -182,7 +198,7 @@ const StudentOffer = () => {
                 disabled={subscribe.isPending}
                 onClick={() => subscribe.mutate({ planCode: plan.code, seats: 0 })}
               >
-                {t("buy")}
+                {t(verified ? "buy" : "buyIndividual")}
               </Button>
             </li>
           ))}

@@ -121,6 +121,13 @@ interface OfferPlan {
   unitAmountMinor: number;
 }
 
+const monthlyFirst = (a: OfferPlan, b: OfferPlan) =>
+  a.interval === b.interval ? 0 : a.interval === "monthly" ? -1 : 1;
+
+/** The Individual plans on sale, monthly first. */
+export const individualOffers = <T extends OfferPlan>(plans: readonly T[]): T[] =>
+  plans.filter((p) => p.tier === "individual").sort(monthlyFirst);
+
 /**
  * The student plans on sale, monthly first, each with the Individual price it
  * is a discount on (same currency and interval), or `null` when none is sold.
@@ -130,7 +137,7 @@ export const studentOffers = <T extends OfferPlan>(
 ): { plan: T; standardMinor: number | null }[] =>
   plans
     .filter((p) => p.tier === "student")
-    .sort((a, b) => (a.interval === b.interval ? 0 : a.interval === "monthly" ? -1 : 1))
+    .sort(monthlyFirst)
     .map((plan) => ({
       plan,
       standardMinor:
@@ -139,3 +146,49 @@ export const studentOffers = <T extends OfferPlan>(
             p.tier === "individual" && p.currency === plan.currency && p.interval === plan.interval,
         )?.unitAmountMinor ?? null,
     }));
+
+/** A plan in the public price book. A yearly price is for the whole year. */
+export type BookPlan = OfferPlan;
+
+/** An Enterprise seat band. The price is per seat per month; `null` is quoted by sales. */
+export interface BookBand {
+  code: string;
+  currency: string;
+  minSeats: number;
+  maxSeats: number | null;
+  unitAmountMinor: number | null;
+}
+
+/** What a plan costs, as the pricing page shows it. */
+export interface MonthlyPrice {
+  /** Per month; a yearly price divided by twelve, rounded to the minor unit. */
+  perMonthMinor: number;
+  /** The whole year's price when billed yearly. */
+  perYearMinor: number | null;
+}
+
+/** The price of a tier in one currency and interval, or `null` when it isn't sold that way. */
+export const tierPrice = (
+  plans: readonly BookPlan[],
+  tier: PlanTier,
+  currency: string,
+  interval: "monthly" | "yearly",
+): MonthlyPrice | null => {
+  const plan = plans.find(
+    (p) => p.tier === tier && p.currency === currency && p.interval === interval,
+  );
+  if (!plan) return null;
+  return interval === "yearly"
+    ? { perMonthMinor: Math.round(plan.unitAmountMinor / 12), perYearMinor: plan.unitAmountMinor }
+    : { perMonthMinor: plan.unitAmountMinor, perYearMinor: null };
+};
+
+/** A currency's seat bands, smallest first. */
+export const bandsIn = (bands: readonly BookBand[], currency: string): BookBand[] =>
+  bands.filter((b) => b.currency === currency).sort((a, b) => a.minSeats - b.minSeats);
+
+/** The lowest published Enterprise price per seat per month, or `null` when none is published. */
+export const lowestBandPrice = (bands: readonly BookBand[], currency: string): number | null => {
+  const prices = bandsIn(bands, currency).flatMap((b) => b.unitAmountMinor ?? []);
+  return prices.length > 0 ? Math.min(...prices) : null;
+};

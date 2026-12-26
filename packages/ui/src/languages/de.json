@@ -1255,7 +1255,10 @@
       "cancelTitle": "Tarif kündigen?",
       "cancelBody": "Er bleibt bis zum {date} aktiv und verlängert sich nicht. Das lässt sich nicht rückgängig machen, aber du kannst danach neu abschließen.",
       "cancelled": "Tarif gekündigt",
-      "cancelHold": "Zum Kündigen gedrückt halten"
+      "cancelHold": "Zum Kündigen gedrückt halten",
+      "individualBody": "Du nutzt den kostenlosen Tarif. Der Individual-Tarif öffnet alle Premium-Kurse. Er verlängert sich automatisch, bis du kündigst.",
+      "buyIndividual": "Individual-Tarif holen",
+      "individualNotOnSale": "Der Individual-Tarif wird gerade nicht angeboten."
     }
   },
   "notifications": {
@@ -1816,6 +1819,31 @@
       "eyebrow": "Preise",
       "lede": "Ein kostenloser Tarif, der nie abläuft, und danach deine Wahl: alles abonnieren, einen einzelnen Kurs kaufen oder verdiente Tokens ausgeben. Organisationen zahlen einen festen monatlichen Preis pro Platz, und jedes Mitglied mit Platz erhält den gesamten Katalog.",
       "title": "Kostenlos starten. Upgrade ganz nach deinem Bedarf"
+    },
+    "prices": {
+      "billing": "Abrechnungszeitraum",
+      "monthly": "Monatlich",
+      "yearly": "Jährlich",
+      "currency": "Währung",
+      "from": "Ab {price}",
+      "perMonth": "pro Monat",
+      "perSeat": "pro Platz und Monat",
+      "billedYearly": "Jährliche Abrechnung",
+      "yearlyTotal": "{price}, einmal im Jahr abgerechnet",
+      "yearlyTotalSeat": "{price} pro Platz, einmal im Jahr abgerechnet",
+      "inclVat": "inkl. MwSt.",
+      "exclVat": "zzgl. MwSt.",
+      "student": "{price} pro Monat für verifizierte Studierende",
+      "subscribe": "Abonnieren",
+      "currencyNote": "Die Währung, in der du zahlst, wählst du beim Abonnieren.",
+      "bandsTitle": "Enterprise-Preise nach Größe",
+      "bandsLede": "Jahresverträge ab 26 Plätzen. Die Zahl der Plätze bestimmt einen Preis, der für jeden Platz gilt.",
+      "seats": "Plätze",
+      "bandPrice": "Pro Platz und Monat",
+      "seatsRange": "{min, number} bis {max, number}",
+      "seatsUp": "{min, number} und mehr",
+      "talkToSales": "Mit dem Vertrieb sprechen",
+      "bandsNote": "Zzgl. MwSt., jährlich abgerechnet. Ein Vertrag kostet nie weniger als der größte der Stufe darunter."
     }
   },
   "forTeams": {

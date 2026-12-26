@@ -1255,7 +1255,10 @@
       "cancelTitle": "¿Cancelar tu plan?",
       "cancelBody": "Sigue activo hasta el {date} y no se renovará. No se puede deshacer, pero puedes suscribirte de nuevo después.",
       "cancelled": "Plan cancelado",
-      "cancelHold": "Mantén pulsado para cancelar el plan"
+      "cancelHold": "Mantén pulsado para cancelar el plan",
+      "individualBody": "Estás en el plan gratuito. El plan Individual abre todos los cursos premium. Se renueva automáticamente hasta que lo canceles.",
+      "buyIndividual": "Obtener el plan Individual",
+      "individualNotOnSale": "El plan Individual no está a la venta ahora mismo."
     }
   },
   "notifications": {
@@ -1816,6 +1819,31 @@
       "eyebrow": "Precios",
       "lede": "Un plan gratuito que nunca caduca y, después, tú eliges: suscríbete a todo, compra un curso o gasta los tokens que ganaste. Las organizaciones pagan una tarifa mensual fija por puesto, y cada miembro con puesto tiene todo el catálogo.",
       "title": "Empieza gratis. Mejora como prefieras"
+    },
+    "prices": {
+      "billing": "Período de facturación",
+      "monthly": "Mensual",
+      "yearly": "Anual",
+      "currency": "Moneda",
+      "from": "Desde {price}",
+      "perMonth": "al mes",
+      "perSeat": "por puesto, al mes",
+      "billedYearly": "Se factura anualmente",
+      "yearlyTotal": "{price} facturados una vez al año",
+      "yearlyTotalSeat": "{price} por puesto, facturados una vez al año",
+      "inclVat": "IVA incluido",
+      "exclVat": "Sin IVA",
+      "student": "{price} al mes para estudiantes verificados",
+      "subscribe": "Suscribirse",
+      "currencyNote": "Eliges la moneda en la que pagas al suscribirte.",
+      "bandsTitle": "Precios Enterprise según el tamaño",
+      "bandsLede": "Contratos anuales desde 26 puestos. El número de puestos fija una tarifa única que se aplica a todos.",
+      "seats": "Puestos",
+      "bandPrice": "Por puesto, al mes",
+      "seatsRange": "De {min, number} a {max, number}",
+      "seatsUp": "{min, number} o más",
+      "talkToSales": "Habla con ventas",
+      "bandsNote": "Sin IVA, se factura anualmente. Un contrato nunca cuesta menos que el mayor del tramo anterior."
     }
   },
   "forTeams": {

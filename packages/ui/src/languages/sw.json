@@ -1255,7 +1255,10 @@
       "cancelTitle": "Usitishe mpango wako?",
       "cancelBody": "Utaendelea kufanya kazi hadi {date} na hautasasishwa. Hatua hii haiwezi kutenduliwa, lakini unaweza kujisajili tena baadaye.",
       "cancelled": "Mpango umesitishwa",
-      "cancelHold": "Shikilia ili kusitisha mpango"
+      "cancelHold": "Shikilia ili kusitisha mpango",
+      "individualBody": "Uko kwenye mpango wa bure. Mpango wa Binafsi hufungua kozi zote za kulipia. Hujisasisha wenyewe hadi utakapousitisha.",
+      "buyIndividual": "Chukua mpango wa Binafsi",
+      "individualNotOnSale": "Mpango wa Binafsi hauuzwi kwa sasa."
     }
   },
   "notifications": {
@@ -1816,6 +1819,31 @@
       "eyebrow": "Bei",
       "lede": "Kiwango cha bure kisichoisha, kisha chaguo ni lako: jisajili upate kila kitu, nunua kozi moja, au tumia tokeni ulizopata. Mashirika hulipa kiwango kimoja cha kila mwezi kwa kila kiti, na kila mwanachama mwenye kiti hupata katalogi nzima.",
       "title": "Anza bure. Panda kiwango upendavyo"
+    },
+    "prices": {
+      "billing": "Kipindi cha malipo",
+      "monthly": "Kila mwezi",
+      "yearly": "Kila mwaka",
+      "currency": "Sarafu",
+      "from": "Kuanzia {price}",
+      "perMonth": "kwa mwezi",
+      "perSeat": "kwa kiti, kwa mwezi",
+      "billedYearly": "Hulipwa kila mwaka",
+      "yearlyTotal": "{price} hulipwa mara moja kwa mwaka",
+      "yearlyTotalSeat": "{price} kwa kiti, hulipwa mara moja kwa mwaka",
+      "inclVat": "VAT imejumuishwa",
+      "exclVat": "Bila VAT",
+      "student": "{price} kwa mwezi kwa wanafunzi waliothibitishwa",
+      "subscribe": "Jisajili kulipia",
+      "currencyNote": "Unachagua sarafu ya kulipia unapojisajili.",
+      "bandsTitle": "Bei za Enterprise kulingana na ukubwa",
+      "bandsLede": "Mikataba ya mwaka kuanzia viti 26. Idadi ya viti huweka bei moja inayotumika kwa kila kiti.",
+      "seats": "Viti",
+      "bandPrice": "Kwa kiti, kwa mwezi",
+      "seatsRange": "{min, number} hadi {max, number}",
+      "seatsUp": "{min, number} na zaidi",
+      "talkToSales": "Zungumza na timu ya mauzo",
+      "bandsNote": "Bila VAT, hulipwa kila mwaka. Mkataba haugharimu chini ya ule mkubwa zaidi wa kundi lililotangulia."
     }
   },
   "forTeams": {

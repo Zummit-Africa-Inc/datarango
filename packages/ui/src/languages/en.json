@@ -1255,7 +1255,10 @@
       "cancelTitle": "Cancel your plan?",
       "cancelBody": "It stays active until {date} and won't renew. This can't be undone, but you can subscribe again after that.",
       "cancelled": "Plan cancelled",
-      "cancelHold": "Hold to cancel plan"
+      "cancelHold": "Hold to cancel plan",
+      "individualBody": "You're on the free plan. The Individual plan opens every premium course. It renews automatically until you cancel.",
+      "buyIndividual": "Get the Individual plan",
+      "individualNotOnSale": "The Individual plan isn't on sale right now."
     }
   },
   "notifications": {
@@ -1816,6 +1819,31 @@
       "eyebrow": "Pricing",
       "lede": "A free tier that never expires, then your choice: subscribe for everything, buy a single course, or spend tokens you earned. Organizations pay a flat monthly rate per seat, and every seated member gets the whole catalog.",
       "title": "Start free. Upgrade however suits you"
+    },
+    "prices": {
+      "billing": "Billing period",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "currency": "Currency",
+      "from": "From {price}",
+      "perMonth": "per month",
+      "perSeat": "per seat, per month",
+      "billedYearly": "Billed yearly",
+      "yearlyTotal": "{price} billed once a year",
+      "yearlyTotalSeat": "{price} per seat, billed once a year",
+      "inclVat": "VAT included",
+      "exclVat": "Excl. VAT",
+      "student": "{price} a month for verified students",
+      "subscribe": "Subscribe",
+      "currencyNote": "You choose the currency you pay in when you subscribe.",
+      "bandsTitle": "Enterprise prices by size",
+      "bandsLede": "Annual contracts from 26 seats. Your seat count sets one rate, and every seat is billed at it.",
+      "seats": "Seats",
+      "bandPrice": "Per seat, per month",
+      "seatsRange": "{min, number} to {max, number}",
+      "seatsUp": "{min, number} and up",
+      "talkToSales": "Talk to sales",
+      "bandsNote": "Excl. VAT, billed yearly. A contract never costs less than the largest one in the size below."
     }
   },
   "forTeams": {

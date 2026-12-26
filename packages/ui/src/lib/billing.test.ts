@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  SUBSCRIPTION_STATUSES,
+  bandsIn,
   billingErrorKey,
   comparePrices,
+  individualOffers,
   isSelfServePlan,
+  lowestBandPrice,
   seatRangeProblem,
   studentOffers,
+  SUBSCRIPTION_STATUSES,
   subscriptionStatusTone,
+  tierPrice,
 } from "./billing";
 import en from "../languages/en.json";
 
@@ -151,5 +155,72 @@ describe("studentOffers", () => {
 
   it("offers nothing when no student plan is on sale", () => {
     expect(studentOffers([plan("i", "individual", "NGN", "monthly", 650_000)])).toEqual([]);
+  });
+});
+
+describe("price book", () => {
+  const plans = [
+    {
+      code: "i-y",
+      tier: "individual",
+      currency: "NGN",
+      interval: "yearly",
+      unitAmountMinor: 6_000_000,
+    },
+    {
+      code: "i-m",
+      tier: "individual",
+      currency: "NGN",
+      interval: "monthly",
+      unitAmountMinor: 650_000,
+    },
+    {
+      code: "i-u",
+      tier: "individual",
+      currency: "USD",
+      interval: "yearly",
+      unitAmountMinor: 9_600,
+    },
+    {
+      code: "s-m",
+      tier: "student",
+      currency: "NGN",
+      interval: "monthly",
+      unitAmountMinor: 325_000,
+    },
+  ] as const;
+  const band = (minSeats: number, unitAmountMinor: number | null, currency = "USD") => ({
+    code: `B${minSeats}`,
+    currency,
+    minSeats,
+    maxSeats: null,
+    unitAmountMinor,
+  });
+
+  it("lists Individual plans only, monthly first", () => {
+    expect(individualOffers(plans).map((p) => p.code)).toEqual(["i-m", "i-y", "i-u"]);
+  });
+
+  it("shows a yearly price by the month, with the year's total", () => {
+    expect(tierPrice(plans, "individual", "USD", "yearly")).toEqual({
+      perMonthMinor: 800,
+      perYearMinor: 9_600,
+    });
+    expect(tierPrice(plans, "individual", "NGN", "monthly")).toEqual({
+      perMonthMinor: 650_000,
+      perYearMinor: null,
+    });
+  });
+
+  it("has no price for a combination that isn't sold", () => {
+    expect(tierPrice(plans, "individual", "USD", "monthly")).toBeNull();
+    expect(tierPrice(plans, "teams", "NGN", "monthly")).toBeNull();
+  });
+
+  it("orders bands by size and ignores quoted ones for the lowest price", () => {
+    const bands = [band(1001, null), band(51, 1_000), band(26, 1_100), band(26, 1, "NGN")];
+    expect(bandsIn(bands, "USD").map((b) => b.minSeats)).toEqual([26, 51, 1001]);
+    expect(lowestBandPrice(bands, "USD")).toBe(1_000);
+    expect(lowestBandPrice([band(1001, null)], "USD")).toBeNull();
   });
 });
