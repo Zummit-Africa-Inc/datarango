@@ -18,7 +18,7 @@ export type { PlanTier, SubscriptionStatus };
 export type PlanKind = "free" | "flat" | "perSeat";
 export type PlanAudience = "business" | "consumer";
 export type BillingInterval = "monthly" | "yearly";
-export type InvoiceStatus = "open" | "paid" | "uncollectible" | "void" | "noCharge";
+export type InvoiceStatus = "open" | "paid" | "uncollectible" | "void" | "noCharge" | "refunded";
 export type ChargeKind = "base" | "seatProration" | "adjustment";
 
 export interface Plan {
@@ -167,11 +167,14 @@ export const useInvoices = (orgId: string | null, enabled = true) =>
   });
 
 export const useInvoice = (invoiceId: string | null) =>
-  useApi.query<{ invoice: Invoice; lines: InvoiceLine[] }>(
-    [...BILLING, "invoice", invoiceId ?? ""],
-    `/economy/billing/invoices/${invoiceId}`,
-    { enabled: !!invoiceId },
-  );
+  useApi.query<{
+    invoice: Invoice;
+    lines: InvoiceLine[];
+    /** Our account's details, line by line, when this can be paid by transfer. */
+    bankTransfer?: string[] | null;
+  }>([...BILLING, "invoice", invoiceId ?? ""], `/economy/billing/invoices/${invoiceId}`, {
+    enabled: !!invoiceId,
+  });
 
 /** Sends the browser to Paystack's page when the server opened one. */
 const toCheckout = (url: string | null | undefined) => {
@@ -235,6 +238,15 @@ export const useSetSeats = () => {
     toast: { error: false },
     onError,
   });
+};
+
+/** Gives members a seat that is already paid for and free. */
+export const useAssignSeats = () => {
+  const onError = useBillingErrorToast();
+  return useApi.mutation<{ userIds: string[] }, { seats: SeatLedger }>(
+    "/economy/billing/seats/assign",
+    { invalidates: [BILLING], toast: { error: false }, onError },
+  );
 };
 
 /** Pays an invoice: on the saved card, or on Paystack's page when there isn't one. */

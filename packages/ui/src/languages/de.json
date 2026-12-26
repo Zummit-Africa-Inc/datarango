@@ -3349,7 +3349,8 @@
       "paid": "Bezahlt",
       "uncollectible": "Unbezahlt",
       "void": "Storniert",
-      "noCharge": "Keine Berechnung"
+      "noCharge": "Keine Berechnung",
+      "refunded": "Erstattet"
     },
     "coursePurchase": {
       "owned": "Deine Organisation besitzt diesen Kurs.",
@@ -4443,7 +4444,9 @@
       "uncollectible": "Diese Rechnung konnte nicht eingezogen werden",
       "dueOn": "Fällig am {date}",
       "payNow": "Nutze „Zahlen“, um sie jetzt zu begleichen.",
-      "askOwner": "Eine Eigentümerin bzw. ein Eigentümer oder Admin mit org.billing.manage kann sie bezahlen."
+      "askOwner": "Eine Eigentümerin bzw. ein Eigentümer oder Admin mit org.billing.manage kann sie bezahlen.",
+      "transferTitle": "Per Überweisung bezahlen",
+      "transferBody": "Überweise den vollen Betrag auf dieses Konto und gib <strong>{number}</strong> als Verwendungszweck an. Wir markieren die Rechnung als bezahlt, sobald das Geld da ist."
     },
     "billing": {
       "title": "Abrechnung",
@@ -4581,6 +4584,15 @@
         "talkToSales": "Das richtet unser Vertrieb ein. Melde dich dort, und wir kümmern uns darum.",
         "paymentUnconfirmed": "Eine frühere Zahlung für diese Rechnung wird noch bestätigt. Versuch es in ein paar Minuten erneut.",
         "alreadyPaid": "Deine frühere Zahlung ist eingegangen, der Tarif hat also begonnen. Lade die Seite neu, um ihn zu sehen."
+      },
+      "unseated": {
+        "title": "{count, plural, one {# Mitglied hat keinen Platz} other {# Mitglieder haben keinen Platz}}",
+        "notEnough": "{count, plural, one {Ohne Platz gibt es keinen Zugang zum Tarif. Füge oben # Platz hinzu, damit alle dabei sind.} other {Ohne Platz gibt es keinen Zugang zum Tarif. Füge oben # Plätze hinzu, damit alle dabei sind.}}",
+        "enough": "Ohne Platz gibt es keinen Zugang zum Tarif. Du hast {count, plural, one {# freien, bereits bezahlten Platz} other {# freie, bereits bezahlte Plätze}}.",
+        "giveAll": "Allen einen Platz geben",
+        "give": "Platz geben",
+        "giveTo": "{name} einen Platz geben",
+        "more": "{count, plural, one {Und # weiteres} other {Und # weitere}}"
       }
     },
     "settings": {

@@ -3349,7 +3349,8 @@
       "paid": "Imelipwa",
       "uncollectible": "Haijalipwa",
       "void": "Imebatilishwa",
-      "noCharge": "Bila malipo"
+      "noCharge": "Bila malipo",
+      "refunded": "Imerejeshwa"
     },
     "coursePurchase": {
       "owned": "Shirika lako linamiliki kozi hii.",
@@ -4443,7 +4444,9 @@
       "uncollectible": "Ankara hii haikuweza kukusanywa",
       "dueOn": "Inadaiwa {date}",
       "payNow": "Tumia Lipa ili kuilipa sasa.",
-      "askOwner": "Mmiliki au msimamizi mwenye org.billing.manage anaweza kuilipa."
+      "askOwner": "Mmiliki au msimamizi mwenye org.billing.manage anaweza kuilipa.",
+      "transferTitle": "Lipa kwa uhamisho wa benki",
+      "transferBody": "Tuma kiasi chote kwenye akaunti hii na utaje <strong>{number}</strong> kama kumbukumbu. Tutaweka ankara kuwa imelipwa pesa zikifika."
     },
     "billing": {
       "title": "Malipo",
@@ -4581,6 +4584,15 @@
         "talkToSales": "Hili huandaliwa na timu yetu ya mauzo. Wasiliana nao nasi tutalishughulikia.",
         "paymentUnconfirmed": "Malipo ya awali ya ankara hii bado yanathibitishwa. Jaribu tena baada ya dakika chache.",
         "alreadyPaid": "Malipo yako ya awali yamekamilika, kwa hiyo mpango huo umeanza. Onyesha upya ukurasa ili uuone."
+      },
+      "unseated": {
+        "title": "{count, plural, one {Mwanachama # hana nafasi} other {Wanachama # hawana nafasi}}",
+        "notEnough": "{count, plural, one {Bila nafasi hawapati huduma za mpango. Ongeza nafasi # zaidi hapo juu ili kila mtu apate.} other {Bila nafasi hawapati huduma za mpango. Ongeza nafasi # zaidi hapo juu ili kila mtu apate.}}",
+        "enough": "Bila nafasi hawapati huduma za mpango. Una {count, plural, one {nafasi # wazi iliyokwisha kulipiwa} other {nafasi # wazi zilizokwisha kulipiwa}}.",
+        "giveAll": "Mpe kila mtu nafasi",
+        "give": "Mpe nafasi",
+        "giveTo": "Mpe {name} nafasi",
+        "more": "{count, plural, one {Na # zaidi} other {Na # zaidi}}"
       }
     },
     "settings": {

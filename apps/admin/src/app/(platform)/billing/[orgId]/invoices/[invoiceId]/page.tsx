@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Printer, Receipt, Send } from "lucide-react";
+import { ArrowLeft, Landmark, Printer, Receipt, Send } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
@@ -20,7 +20,12 @@ import {
   TableRow,
 } from "@datarango/ui";
 
-import { InvoiceStatusBadge, SendInvoiceDialog } from "@/components/invoice-ui";
+import {
+  InvoiceStatusBadge,
+  isOwed,
+  MarkPaidDialog,
+  SendInvoiceDialog,
+} from "@/components/invoice-ui";
 import { Notice, formatDate } from "@/components/people-ui";
 import { formatMoney, useOrgInvoice, usePlatformOrg } from "@/hooks/operations";
 
@@ -42,6 +47,7 @@ export default function OrgInvoicePage() {
   const { data: org } = usePlatformOrg(orgId, canSeeOrg);
   const { data, isLoading, error } = useOrgInvoice(orgId, invoiceId, canView);
   const [sending, setSending] = useState(false);
+  const [marking, setMarking] = useState(false);
 
   const back = (
     <Link
@@ -92,6 +98,14 @@ export default function OrgInvoicePage() {
           <Printer className="size-4" />
           Print
         </Button>,
+        ...(canSend && isOwed(invoice)
+          ? [
+              <Button key="paid" variant="outline" onClick={() => setMarking(true)}>
+                <Landmark className="size-4" />
+                Mark as paid
+              </Button>,
+            ]
+          : []),
         ...(canSend && invoice.status !== "void"
           ? [
               <Button key="send" onClick={() => setSending(true)}>
@@ -198,6 +212,9 @@ export default function OrgInvoicePage() {
         )}
       </section>
 
+      {marking && (
+        <MarkPaidDialog orgId={orgId} invoice={invoice} onClose={() => setMarking(false)} />
+      )}
       {sending && (
         <SendInvoiceDialog orgId={orgId} invoice={invoice} onClose={() => setSending(false)} />
       )}

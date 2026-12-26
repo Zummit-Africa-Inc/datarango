@@ -3349,7 +3349,8 @@
       "paid": "Payée",
       "uncollectible": "Impayée",
       "void": "Annulée",
-      "noCharge": "Sans frais"
+      "noCharge": "Sans frais",
+      "refunded": "Remboursée"
     },
     "coursePurchase": {
       "owned": "Votre organisation possède ce cours.",
@@ -4443,7 +4444,9 @@
       "uncollectible": "Cette facture n'a pas pu être encaissée",
       "dueOn": "À payer avant le {date}",
       "payNow": "Utilisez Payer pour la régler maintenant.",
-      "askOwner": "Un propriétaire ou un administrateur disposant de org.billing.manage peut la payer."
+      "askOwner": "Un propriétaire ou un administrateur disposant de org.billing.manage peut la payer.",
+      "transferTitle": "Payer par virement bancaire",
+      "transferBody": "Envoyez le montant total sur ce compte en indiquant <strong>{number}</strong> comme référence. Nous marquons la facture comme payée dès réception de l'argent."
     },
     "billing": {
       "title": "Facturation",
@@ -4581,6 +4584,15 @@
         "talkToSales": "Ceci est mis en place par notre équipe commerciale. Contactez-la et nous nous en occupons.",
         "paymentUnconfirmed": "Un paiement précédent pour cette facture est encore en cours de confirmation. Réessayez dans quelques minutes.",
         "alreadyPaid": "Votre paiement précédent a été accepté, cette offre a donc commencé. Actualisez la page pour la voir."
+      },
+      "unseated": {
+        "title": "{count, plural, one {# membre n'a pas de siège} other {# membres n'ont pas de siège}}",
+        "notEnough": "{count, plural, one {Sans siège, pas d'accès à l'offre. Ajoutez # siège ci-dessus pour couvrir tout le monde.} other {Sans siège, pas d'accès à l'offre. Ajoutez # sièges ci-dessus pour couvrir tout le monde.}}",
+        "enough": "Sans siège, pas d'accès à l'offre. Vous avez {count, plural, one {# siège libre déjà payé} other {# sièges libres déjà payés}}.",
+        "giveAll": "Donner un siège à tous",
+        "give": "Donner un siège",
+        "giveTo": "Donner un siège à {name}",
+        "more": "{count, plural, one {Et # autre} other {Et # autres}}"
       }
     },
     "settings": {
