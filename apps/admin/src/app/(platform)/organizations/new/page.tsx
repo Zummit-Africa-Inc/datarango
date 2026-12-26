@@ -25,6 +25,7 @@ import {
 import { Field, FormActions, FormSection } from "@/components/form";
 import { OrgProfileFields } from "@/components/org-form";
 import { Notice } from "@/components/people-ui";
+import { OVERRIDE_REASON_MIN, PriceComparison } from "@/components/price-comparison";
 import {
   EMPTY_PROFILE,
   formatMoney,
@@ -71,6 +72,7 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
   const create = useCreateOrg();
   const subscribe = useSubscribeOrg({ silent: true });
   const { data: planData } = useBillingPlans(canBill);
+  const canNegotiate = useStaffPermission("billing:pricing:override");
 
   const [name, setName] = useState("");
   const [ownerEmail, setOwnerEmail] = useState("");
@@ -81,16 +83,26 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
   const [planCode, setPlanCode] = useState("");
   const [seats, setSeats] = useState("10");
 
+  const [negotiated, setNegotiated] = useState(false);
+  const [amount, setAmount] = useState("");
+  const [reason, setReason] = useState("");
+  const [endsAt, setEndsAt] = useState("");
+
   const plans = (planData?.plans ?? []).filter((p) => p.audience === "business");
   const plan = plans.find((p) => p.code === planCode);
   const seatCount = Number.parseInt(seats, 10);
   const billing = canBill && billNow;
+  // Only a plan sold by the seat has a per-seat price to negotiate.
+  const negotiating = billing && canNegotiate && negotiated && plan?.kind === "perSeat";
+  const negotiatedMinor = Math.round(Number.parseFloat(amount) * 100);
+  const unitMinor = negotiating ? negotiatedMinor : (plan?.unitAmountMinor ?? 0);
 
   const nameStatus = useOrgNameCheck(name);
   const valid =
     orgNameOk(nameStatus) &&
     EMAIL.test(ownerEmail.trim()) &&
-    (!billing || (!!plan && seatCount > 0));
+    (!billing || (!!plan && seatCount > 0)) &&
+    (!negotiating || (negotiatedMinor > 0 && reason.trim().length >= OVERRIDE_REASON_MIN));
   const busy = create.isPending || subscribe.isPending;
 
   const submit = async () => {
@@ -108,7 +120,16 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
     }
 
     try {
-      await subscribe.mutateAsync({ orgId: org.id, planCode: plan.code, seats: seatCount });
+      await subscribe.mutateAsync({
+        orgId: org.id,
+        planCode: plan.code,
+        seats: seatCount,
+        ...(negotiating && {
+          overrideUnitAmountMinor: negotiatedMinor,
+          overrideReason: reason.trim(),
+          overrideEndsAt: endsAt || null,
+        }),
+      });
       toast.success(`${org.name} created and subscribed to ${plan.name}`);
       router.push(`/organizations/${org.id}`);
     } catch {
@@ -167,7 +188,7 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
           title="Subscription"
           description={
             billNow
-              ? "Started as soon as the organisation is created, at the plan's standard price."
+              ? "Started as soon as the organisation is created."
               : "No subscription yet. It can be started later from Billing."
           }
           cols={3}
@@ -205,9 +226,11 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
               </Field>
               <Field label="Estimated charge">
                 <p className="text-foreground flex h-9 items-center text-sm">
-                  {plan && seatCount > 0
-                    ? `${formatMoney(plan.unitAmountMinor * seatCount, plan.currency)} / ${plan.interval}`
-                    : "Choose a plan and seats"}
+                  {plan && seatCount > 0 && unitMinor > 0
+                    ? `${formatMoney(unitMinor * seatCount, plan.currency)} / ${plan.interval}`
+                    : plan && seatCount > 0
+                      ? "Priced when the subscription starts"
+                      : "Choose a plan and seats"}
                 </p>
               </Field>
             </>
@@ -218,6 +241,69 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
           title="Subscription"
           description="Starting a subscription needs billing:organization:manage. Billing staff can start it from Billing once the organisation exists."
         />
+      )}
+
+      {billing && canNegotiate && plan?.kind === "perSeat" && (
+        <FormSection
+          title="Negotiated price"
+          description={
+            negotiated
+              ? "A per-seat price for this organisation, instead of the standard one. The reason goes into the billing history."
+              : "Off: the plan's standard price is charged."
+          }
+          cols={3}
+          action={
+            <Switch
+              aria-label="Use a negotiated price"
+              checked={negotiated}
+              onCheckedChange={setNegotiated}
+            />
+          }
+        >
+          {negotiated && (
+            <>
+              <Field label={`Price per seat (${plan.currency})`} htmlFor="org-price">
+                <Input
+                  id="org-price"
+                  inputMode="decimal"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, ""))}
+                />
+              </Field>
+              <Field label="Ends on (optional)" htmlFor="org-price-ends">
+                <Input
+                  id="org-price-ends"
+                  type="date"
+                  value={endsAt}
+                  onChange={(e) => setEndsAt(e.target.value)}
+                />
+              </Field>
+              <Field
+                label="Reason"
+                htmlFor="org-price-reason"
+                hint={`At least ${OVERRIDE_REASON_MIN} characters.`}
+              >
+                <Input
+                  id="org-price-reason"
+                  value={reason}
+                  onChange={(e) => setReason(e.target.value)}
+                />
+              </Field>
+              {/* Without a flat standard price (seat bands) there is nothing to compare with. */}
+              {negotiatedMinor > 0 && seatCount > 0 && plan.unitAmountMinor > 0 && (
+                <div className="md:col-span-2 xl:col-span-3">
+                  <PriceComparison
+                    currency={plan.currency}
+                    interval={plan.interval}
+                    negotiatedMinor={negotiatedMinor}
+                    seats={seatCount}
+                    standardMinor={plan.unitAmountMinor}
+                  />
+                </div>
+              )}
+            </>
+          )}
+        </FormSection>
       )}
 
       <FormActions>

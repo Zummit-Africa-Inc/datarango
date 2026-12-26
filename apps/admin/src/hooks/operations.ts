@@ -397,14 +397,22 @@ export const useMarkInvoicePaid = () =>
   });
 
 export const useSubscribeOrg = (options: { silent?: boolean } = {}) =>
-  useApi.mutation<{ orgId: string; planCode: string; seats: number }, unknown>(
-    (v) => `/staff/billing/orgs/${v.orgId}/subscription`,
+  useApi.mutation<
     {
-      method: "POST",
-      invalidates: [BILLING],
-      toast: options.silent ? undefined : { success: "Subscription started" },
+      orgId: string;
+      planCode: string;
+      seats: number;
+      /** A negotiated price per seat. Needs billing:pricing:override and a reason. */
+      overrideUnitAmountMinor?: number;
+      overrideReason?: string;
+      overrideEndsAt?: string | null;
     },
-  );
+    unknown
+  >((v) => `/staff/billing/orgs/${v.orgId}/subscription`, {
+    method: "POST",
+    invalidates: [BILLING],
+    toast: options.silent ? undefined : { success: "Subscription started" },
+  });
 
 // ── Price book (economy) ─────────────────────────────────────────────────────
 
