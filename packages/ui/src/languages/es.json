@@ -894,9 +894,7 @@
       "namePlaceholder": "Acme Academy",
       "workEmail": "Correo del trabajo",
       "workEmailPlaceholder": "tu@empresa.com",
-      "submit": "Crear organización",
-      "creating": "Creando la organización…",
-      "failed": "No se pudo crear la organización. Inténtalo de nuevo."
+      "submit": "Crear organización"
     },
     "signup": {
       "title": "Crea tu cuenta",
@@ -3336,11 +3334,7 @@
     },
     "createOrg": {
       "title": "Crea tu organización",
-      "body": "Las organizaciones te permiten invitar miembros, asignar cursos y administrar licencias.",
-      "name": "Nombre de la organización",
-      "placeholder": "Academia Acme",
-      "creating": "Creando…",
-      "create": "Crear organización"
+      "body": "Las organizaciones te permiten invitar miembros, asignar cursos y administrar licencias."
     },
     "suspended": {
       "banner": "La suscripción de {org} está suspendida. Los miembros no pueden usar la plataforma hasta que se pague la factura pendiente. Todo se conserva y vuelve tal como estaba.",
@@ -3605,7 +3599,6 @@
       "cancelled": "Cancelada: el acceso continúa hasta el final de este período.",
       "published": "Publicado para tus miembros",
       "unpublished": "Despublicado. El curso vuelve a ser un borrador y se avisó a su autor.",
-      "orgCreated": "Organización creada",
       "roleCreated": "Rol creado",
       "roleUpdated": "Rol actualizado",
       "roleDeleted": "Rol eliminado",
@@ -4521,7 +4514,10 @@
         "starting": "Iniciando…",
         "choose": "Elegir plan",
         "salesOnly": "Este plan se configura con nuestro equipo de ventas.",
-        "talkToSales": "Hablar con ventas"
+        "talkToSales": "Hablar con ventas",
+        "suggested": "Sugerido para tu tamaño",
+        "bySeats": "Precio según el número de licencias",
+        "addCountry": "Añade el país de tu organización en <link>Configuración</link> para ver solo los planes en tu moneda."
       },
       "seats": {
         "title": "Cambiar licencias",
@@ -6333,5 +6329,25 @@
       "warnFloor": "Este precio está por debajo del precio mínimo empresarial.",
       "savedWithWarnings": "Guardado. Comprueba que es lo acordado:"
     }
+  },
+  "orgOnboarding": {
+    "step": "Paso {step} de {total}",
+    "verifyTitle": "Confirma tu correo",
+    "verifyBody": "Enviaremos un código a {email}. Tienes que confirmarlo antes de crear una organización.",
+    "detailsTitle": "Sobre tu organización",
+    "detailsBody": "Usamos estos datos para mostrarte los planes adecuados.",
+    "countryHint": "Dónde está registrada tu organización. Determina la moneda en la que pagas.",
+    "sending": "Enviando…",
+    "confirm": "Confirmar",
+    "confirming": "Comprobando…",
+    "failed": "Algo salió mal. Inténtalo de nuevo.",
+    "sendCode": "Enviarme un código",
+    "resend": "Enviar otro código",
+    "codeSent": "Enviamos un código a {email}. Es válido durante 10 minutos.",
+    "code": "Código del correo",
+    "name": "Nombre de la organización",
+    "creating": "Creando…",
+    "create": "Crear organización",
+    "country": "País"
   }
 }

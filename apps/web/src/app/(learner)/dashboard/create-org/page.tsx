@@ -1,77 +1,75 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { useApi } from "@datarango/api";
-import { Button, Input, Label, PageLayout } from "@datarango/ui";
+import { useSearchParams } from "next/navigation";
+
+import { getApi, useApi } from "@datarango/api";
+import { useUser } from "@datarango/auth";
+import {
+  ORG_NAME_MAX,
+  ORG_NAME_MIN,
+  OrgOnboarding,
+  PageLayout,
+  Skeleton,
+  normalizeOrgName,
+  orgNameKey,
+  orgNameStatus,
+  useDebounce,
+  type EmailCodeState,
+  type OrgNameCheck,
+} from "@datarango/ui";
 
 import { consoleUrl } from "@/lib/console-url";
 
+const useNameStatus = (name: string) => {
+  const debounced = useDebounce(normalizeOrgName(name), 350);
+  const { data, isFetching } = useApi.query<OrgNameCheck>(
+    ["org-name-check", orgNameKey(debounced)],
+    "/orgs/name-check",
+    {
+      orgScoped: false,
+      enabled: debounced.length >= ORG_NAME_MIN && debounced.length <= ORG_NAME_MAX,
+      params: { name: debounced },
+    },
+  );
+  return orgNameStatus({
+    name,
+    checked: data,
+    checkedFor: data?.name ?? "",
+    loading: isFetching,
+  });
+};
+
 /**
- * Creates an organization owned by the signed-in person, then opens it in the
- * console. Organization signup lands here with `?name=…&auto=1` once the
- * account exists, so the name typed at signup is used without asking again;
- * if it's taken, the form stays up to pick another.
+ * Creates an organization owned by the signed-in person, then opens its plans
+ * in the console. Organization signup lands here with `?name=…` once the
+ * account exists, so the name typed at signup is filled in.
  */
 export default function CreateOrgPage() {
   const t = useTranslations("auth.org");
   const params = useSearchParams();
-  const router = useRouter();
-  const [name, setName] = useState(params.get("name") ?? "");
-  const [error, setError] = useState<string | null>(null);
-  const create = useApi.mutation<{ name: string }, unknown>("/orgs", {
-    toast: { error: false },
-  });
-  const autoRan = useRef(false);
-
-  const submit = async (value: string) => {
-    setError(null);
-    try {
-      await create.mutateAsync({ name: value.trim() });
-      window.location.assign(consoleUrl("/"));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t("failed"));
-    }
-  };
-
-  useEffect(() => {
-    if (autoRan.current || params.get("auto") !== "1" || !name.trim()) return;
-    autoRan.current = true;
-    // Drop `auto` first so a reload can't create a second organization.
-    router.replace(`/dashboard/create-org?name=${encodeURIComponent(name)}`);
-    void submit(name);
-  }, []);
+  const user = useUser();
 
   return (
     <PageLayout title={t("title")} subtitle={t("subtitle")}>
-      <form
-        className="max-w-md space-y-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void submit(name);
-        }}
-      >
-        <div className="space-y-1.5">
-          <Label htmlFor="org-name">{t("name")}</Label>
-          <Input
-            id="org-name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t("namePlaceholder")}
-            required
-            maxLength={120}
+      <div className="max-w-md">
+        {user ? (
+          <OrgOnboarding
+            email={user.email}
+            emailVerified={user.emailVerified}
+            initialName={params.get("name") ?? ""}
+            useNameStatus={useNameStatus}
+            onSendCode={() => getApi().post<EmailCodeState>("/auth/verify-email/code")}
+            onConfirmCode={(code) => getApi().post("/auth/verify-email/code/confirm", { code })}
+            onCreate={async (org) => {
+              const created = await getApi().post<{ id: string }>("/orgs", org);
+              window.location.assign(consoleUrl(`/billing?org=${created.id}`));
+            }}
           />
-        </div>
-        {error && (
-          <p role="alert" className="text-danger text-sm">
-            {error}
-          </p>
+        ) : (
+          <Skeleton skeleton="list" rows={3} />
         )}
-        <Button type="submit" disabled={create.isPending || !name.trim()}>
-          {create.isPending ? t("creating") : t("submit")}
-        </Button>
-      </form>
+      </div>
     </PageLayout>
   );
 }

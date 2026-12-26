@@ -1,5 +1,6 @@
 export * from "./string";
 export * from "./org-name";
+export * from "./org-profile";
 export * from "./utils";
 export * from "./pricing";
 export * from "./brand-theme";

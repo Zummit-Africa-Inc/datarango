@@ -50,7 +50,8 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
       // with an accounts session from another app (say the learner site),
       // authorize would sign the person in here without asking. The page
       // always asks, then hands over silently once they've signed in.
-      window.location.assign(`/signin?returnTo=${encodeURIComponent(pathname)}`);
+      const here = `${pathname}${window.location.search}`;
+      window.location.assign(`/signin?returnTo=${encodeURIComponent(here)}`);
     }
   }, [status, pathname]);
 
@@ -66,9 +67,21 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
     [orgs],
   );
 
-  // Land on the first org when nothing (or a stale org) is selected.
+  // Land on the org a link names (`?org=`, from creating one), or on the first
+  // when nothing (or a stale org) is selected.
   useEffect(() => {
     if (!orgs || orgs.length === 0) return;
+    const url = new URL(window.location.href);
+    const linked = url.searchParams.get("org");
+    if (linked) {
+      // Used once, so switching org afterwards and reloading keeps the switch.
+      url.searchParams.delete("org");
+      window.history.replaceState(window.history.state, "", url);
+      if (orgs.some((o) => o.id === linked)) {
+        setOrgContext(linked);
+        return;
+      }
+    }
     if (!activeOrgId || !orgs.some((o) => o.id === activeOrgId)) {
       setOrgContext(orgs[0]!.id);
     }

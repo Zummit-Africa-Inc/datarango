@@ -894,9 +894,7 @@
       "namePlaceholder": "Acme Akademie",
       "workEmail": "Geschäftliche E-Mail",
       "workEmailPlaceholder": "du@unternehmen.de",
-      "submit": "Organisation erstellen",
-      "creating": "Organisation wird erstellt…",
-      "failed": "Die Organisation konnte nicht erstellt werden. Bitte versuche es erneut."
+      "submit": "Organisation erstellen"
     },
     "signup": {
       "title": "Konto erstellen",
@@ -3336,11 +3334,7 @@
     },
     "createOrg": {
       "title": "Organisation erstellen",
-      "body": "Mit Organisationen kannst du Mitglieder einladen, Kurse zuweisen und Plätze verwalten.",
-      "name": "Name der Organisation",
-      "placeholder": "Acme Akademie",
-      "creating": "Wird erstellt…",
-      "create": "Organisation erstellen"
+      "body": "Mit Organisationen kannst du Mitglieder einladen, Kurse zuweisen und Plätze verwalten."
     },
     "suspended": {
       "banner": "Das Abonnement von {org} ist gesperrt. Mitglieder können die Plattform nicht nutzen, bis die offene Rechnung bezahlt ist. Alles bleibt erhalten und kehrt wie gehabt zurück.",
@@ -3605,7 +3599,6 @@
       "cancelled": "Gekündigt – der Zugriff läuft bis zum Ende dieses Zeitraums weiter.",
       "published": "Für deine Mitglieder veröffentlicht",
       "unpublished": "Zurückgezogen. Der Kurs ist wieder ein Entwurf und die Autorin bzw. der Autor wurde benachrichtigt.",
-      "orgCreated": "Organisation erstellt",
       "roleCreated": "Rolle erstellt",
       "roleUpdated": "Rolle aktualisiert",
       "roleDeleted": "Rolle gelöscht",
@@ -4521,7 +4514,10 @@
         "starting": "Wird gestartet…",
         "choose": "Tarif wählen",
         "salesOnly": "Dieser Tarif wird mit unserem Vertrieb eingerichtet.",
-        "talkToSales": "Vertrieb kontaktieren"
+        "talkToSales": "Vertrieb kontaktieren",
+        "suggested": "Empfohlen für eure Größe",
+        "bySeats": "Preis nach Anzahl der Plätze",
+        "addCountry": "Füge in den <link>Einstellungen</link> das Land deiner Organisation hinzu, um nur Tarife in deiner Währung zu sehen."
       },
       "seats": {
         "title": "Plätze ändern",
@@ -6333,5 +6329,25 @@
       "warnFloor": "Dieser Preis liegt unter dem Mindestpreis für Unternehmen.",
       "savedWithWarnings": "Gespeichert. Prüfe, ob das so vereinbart wurde:"
     }
+  },
+  "orgOnboarding": {
+    "step": "Schritt {step} von {total}",
+    "verifyTitle": "Bestätige deine E-Mail-Adresse",
+    "verifyBody": "Wir senden einen Code an {email}. Du musst sie bestätigen, bevor du eine Organisation erstellen kannst.",
+    "detailsTitle": "Über deine Organisation",
+    "detailsBody": "Damit zeigen wir dir die passenden Tarife.",
+    "countryHint": "Das Land, in dem deine Organisation registriert ist. Es bestimmt deine Zahlungswährung.",
+    "sending": "Wird gesendet…",
+    "confirm": "Bestätigen",
+    "confirming": "Wird geprüft…",
+    "failed": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "sendCode": "Code per E-Mail senden",
+    "resend": "Neuen Code senden",
+    "codeSent": "Wir haben einen Code an {email} gesendet. Er gilt 10 Minuten.",
+    "code": "Code aus der E-Mail",
+    "name": "Name der Organisation",
+    "creating": "Wird erstellt…",
+    "create": "Organisation erstellen",
+    "country": "Land"
   }
 }

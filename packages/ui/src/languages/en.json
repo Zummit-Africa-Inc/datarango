@@ -894,9 +894,7 @@
       "namePlaceholder": "Acme Academy",
       "workEmail": "Work email",
       "workEmailPlaceholder": "you@company.com",
-      "submit": "Create organization",
-      "creating": "Creating organization…",
-      "failed": "Couldn't create the organization. Try again."
+      "submit": "Create organization"
     },
     "signup": {
       "title": "Create your account",
@@ -3336,11 +3334,7 @@
     },
     "createOrg": {
       "title": "Create your organization",
-      "body": "Organizations let you invite members, assign courses, and manage seats.",
-      "name": "Organization name",
-      "placeholder": "Acme Academy",
-      "creating": "Creating…",
-      "create": "Create organization"
+      "body": "Organizations let you invite members, assign courses, and manage seats."
     },
     "suspended": {
       "banner": "{org}'s subscription is suspended. Members can't use the platform until the outstanding invoice is paid. Everything is kept and comes back as it was.",
@@ -3605,7 +3599,6 @@
       "cancelled": "Canceled — access continues to the end of this period.",
       "published": "Published to your members",
       "unpublished": "Unpublished. The course is a draft again and its author was told.",
-      "orgCreated": "Organization created",
       "roleCreated": "Role created",
       "roleUpdated": "Role updated",
       "roleDeleted": "Role deleted",
@@ -4521,7 +4514,10 @@
         "starting": "Starting…",
         "choose": "Choose plan",
         "salesOnly": "This plan is set up with our sales team.",
-        "talkToSales": "Talk to sales"
+        "talkToSales": "Talk to sales",
+        "suggested": "Suggested for your size",
+        "bySeats": "Priced by number of seats",
+        "addCountry": "Add your organization's country in <link>Settings</link> to see only the plans in your currency."
       },
       "seats": {
         "title": "Change seats",
@@ -6333,5 +6329,25 @@
       "warnFloor": "This is below the enterprise floor price.",
       "savedWithWarnings": "Saved. Check this is what was agreed:"
     }
+  },
+  "orgOnboarding": {
+    "step": "Step {step} of {total}",
+    "verifyTitle": "Confirm your email",
+    "verifyBody": "We'll email a code to {email}. You need to confirm it before you can create an organization.",
+    "detailsTitle": "About your organization",
+    "detailsBody": "We use this to show you the right plans.",
+    "countryHint": "Where your organization is registered. It sets the currency you pay in.",
+    "sending": "Sending…",
+    "confirm": "Confirm",
+    "confirming": "Checking…",
+    "failed": "Something went wrong. Try again.",
+    "sendCode": "Email me a code",
+    "resend": "Send another code",
+    "codeSent": "We sent a code to {email}. It works for 10 minutes.",
+    "code": "Code from the email",
+    "name": "Organization name",
+    "creating": "Creating…",
+    "create": "Create organization",
+    "country": "Country"
   }
 }
