@@ -1190,14 +1190,10 @@
       "resendCode": "Envoyer un autre code",
       "codeSent": "Nous avons envoyé un code à {email}.",
       "code": "Code reçu par e-mail",
-      "confirm": "Supprimer le compte",
-      "submitting": "Programmation…",
       "scheduled": "Votre compte sera supprimé le {date}.",
       "scheduledByStaff": "Le support Datarango a programmé la suppression de votre compte le {date}.",
       "cancel": "Annuler la suppression",
-      "cancelling": "Annulation…",
-      "typePhrase": "SUPPRIMER",
-      "typeLabel": "Tapez <strong>{phrase}</strong> pour confirmer"
+      "cancelling": "Annulation…"
     },
     "student": {
       "title": "Réduction étudiante",
@@ -1230,7 +1226,8 @@
       "withdrawBody": "Une offre étudiante reste inchangée jusqu'à son renouvellement, puis passe au tarif Individuel standard. Vous pourrez refaire la vérification plus tard.",
       "verifiedToast": "E-mail scolaire confirmé",
       "extendedToast": "Date de fin repoussée",
-      "withdrawnToast": "Vous n'êtes plus vérifié comme étudiant"
+      "withdrawnToast": "Vous n'êtes plus vérifié comme étudiant",
+      "withdrawHold": "Maintenir pour ne plus être vérifié"
     },
     "plan": {
       "title": "Votre offre",
@@ -1257,7 +1254,8 @@
       "cancel": "Annuler l'offre",
       "cancelTitle": "Annuler votre offre ?",
       "cancelBody": "Elle reste active jusqu'au {date} et ne sera pas renouvelée. Cette action est irréversible, mais vous pourrez vous réabonner ensuite.",
-      "cancelled": "Offre annulée"
+      "cancelled": "Offre annulée",
+      "cancelHold": "Maintenir pour annuler l'offre"
     }
   },
   "notifications": {
@@ -3563,7 +3561,8 @@
         "disableBody": "Les personnes ne sont plus redirigées vers votre fournisseur d'identité et se connectent avec un mot de passe. La connexion est conservée, vous pourrez la réactiver.",
         "disableHold": "Maintenir pour désactiver",
         "removeTitle": "Supprimer la connexion d'authentification unique ?",
-        "removeBody": "La connexion et son secret client enregistré sont supprimés, et les personnes se connectent avec un mot de passe. Cette action est irréversible."
+        "removeBody": "La connexion et son secret client enregistré sont supprimés, et les personnes se connectent avec un mot de passe. Cette action est irréversible.",
+        "removeHold": "Maintenir pour retirer"
       }
     },
     "toasts": {
@@ -4345,7 +4344,7 @@
         "remove": "Supprimer la clé {provider}",
         "removeTitle": "Retirer votre clé {provider} ?",
         "removeBody": "La clé enregistrée est supprimée et ne peut pas être récupérée. Pour utiliser à nouveau votre propre compte fournisseur, ajoutez-la de nouveau.",
-        "removeConfirm": "Retirer la clé"
+        "removeConfirm": "Maintenir pour retirer"
       },
       "form": {
         "apiKey": "Clé d'API",
@@ -5093,8 +5092,7 @@
       "description": "Le fichier sera supprimé définitivement.",
       "publicWarning": "Cette image sert de couverture, de photo ou de logo. La supprimer la retire aussi de là.",
       "attachedWarning": "Ce fichier est joint à une leçon. Le supprimer le retire aussi de la leçon.",
-      "cancel": "Annuler",
-      "confirm": "Supprimer"
+      "cancel": "Annuler"
     },
     "limits": {
       "title": "Ce que vous pouvez envoyer, et les tailles maximales",
@@ -5398,8 +5396,7 @@
         "libraryTitle": "Ajouter depuis votre médiathèque",
         "libraryConfirm": "Ajouter",
         "deleteTitle": "Supprimer {title} ?",
-        "deleteBody": "La leçon et son contenu sont supprimés définitivement.",
-        "deleteConfirm": "Supprimer la leçon"
+        "deleteBody": "La leçon et son contenu sont supprimés définitivement."
       },
       "deleteTitle": "Supprimer {title} ?",
       "deleteBody": "Le module et toutes ses leçons sont supprimés définitivement.",
@@ -5757,8 +5754,7 @@
         "title": "Supprimer {title} ?",
         "description": "Le quiz et ses questions sont supprimés définitivement. Un quiz ne peut plus être supprimé dès qu'un cours l'utilise ou que quelqu'un l'a soumis.",
         "cancel": "Annuler",
-        "deleting": "Suppression…",
-        "confirm": "Supprimer le quiz"
+        "deleting": "Suppression…"
       }
     },
     "courseActions": {
@@ -6270,9 +6266,6 @@
     "holdHint": "Maintenez ce bouton enfoncé, ou maintenez Espace ou Entrée, jusqu'à ce qu'il se remplisse. Relâcher annule.",
     "keepHolding": "Continuez à maintenir…",
     "working": "En cours…",
-    "typeWord": "SUPPRIMER",
-    "typeLabel": "Tapez <strong>{phrase}</strong> pour confirmer",
-    "delete": "Supprimer",
     "cancel": "Annuler"
   },
   "cookiePolicy": {

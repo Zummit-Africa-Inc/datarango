@@ -101,9 +101,6 @@ export default function PolicyPage() {
           onOpenChange={setConfirming}
           title={t("deleteTitle", { name: policy.name })}
           description={t("deleteBody", { count: policy.attachments.length })}
-          mode="type"
-          phrase={policy.name}
-          confirmLabel={t("deletePolicy")}
           pending={remove.isPending}
           onConfirm={() =>
             remove.mutate({ policyId: policy.id }, { onSuccess: () => router.push("/policies") })

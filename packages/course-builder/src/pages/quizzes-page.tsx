@@ -146,9 +146,6 @@ const DeleteQuizDialog = ({ quiz, onDone }: { quiz: Quiz; onDone: () => void }) 
       onOpenChange={(o) => !o && onDone()}
       title={t("title", { title: quiz.title })}
       description={t("description")}
-      mode="type"
-      phrase={quiz.title}
-      confirmLabel={t("confirm")}
       pending={remove.isPending}
       onConfirm={() => remove.mutate({ quizId: quiz.id }, { onSuccess: onDone })}
     />

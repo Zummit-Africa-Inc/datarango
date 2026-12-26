@@ -303,8 +303,6 @@ export default function CompetitionDetailPage() {
         <ConfirmDestructive
           open
           onOpenChange={(o) => !o && setDialog(null)}
-          mode="type"
-          phrase={competition.title}
           title={`Delete ${competition.title}?`}
           description={
             isDraft

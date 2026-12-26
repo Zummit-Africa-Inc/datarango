@@ -80,8 +80,8 @@ export const TakenDownNotice = ({ course }: { course: Course }) => {
 /**
  * Delete a course nobody has ever enrolled in or bought, draft or published.
  * Hidden otherwise: once anyone has, it's part of their record and can only
- * be unpublished. The server checks again on delete. Confirmed by typing
- * the course's title.
+ * be unpublished. The server checks again on delete. Confirmed by
+ * holding the button.
  */
 export const DeleteCourseButton = ({ course }: { course: Course }) => {
   const t = useTranslations("courseBuilder.courseActions.delete");
@@ -102,9 +102,6 @@ export const DeleteCourseButton = ({ course }: { course: Course }) => {
         onOpenChange={setOpen}
         title={t("title", { title: course.title })}
         description={t("description")}
-        mode="type"
-        phrase={course.title}
-        confirmLabel={t("button")}
         pending={remove.isPending}
         onConfirm={() => remove.mutate(undefined, { onSuccess: () => router.replace("/courses") })}
       />

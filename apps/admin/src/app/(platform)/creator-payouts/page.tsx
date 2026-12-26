@@ -16,6 +16,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  HoldToConfirmButton,
   Input,
   PageLayout,
   Skeleton,
@@ -291,15 +292,15 @@ const PayoutDialog = ({ payout: p, onDone }: { payout: CreatorPayout; onDone: ()
               <Button variant="ghost" onClick={() => setDeclining(false)}>
                 Back
               </Button>
-              <Button
-                variant="destructive"
+              <HoldToConfirmButton
                 disabled={busy || reason.trim().length < 3}
-                onClick={() =>
+                pending={reject.isPending}
+                onConfirm={() =>
                   reject.mutate({ payoutId: p.id, reason: reason.trim() }, { onSuccess: onDone })
                 }
               >
-                Decline
-              </Button>
+                Hold to decline
+              </HoldToConfirmButton>
             </>
           )}
           {p.status === "requested" && !declining && (

@@ -175,8 +175,6 @@ export const RoleForm = ({ role }: { role: StaffRole | null }) => {
         <ConfirmDestructive
           open
           onOpenChange={(o) => !o && setDeleting(false)}
-          mode="type"
-          phrase={role.name}
           title={`Delete ${role.name}?`}
           description="The role is removed for good. Nobody holds it, so nobody loses access."
           confirmLabel="Delete role"

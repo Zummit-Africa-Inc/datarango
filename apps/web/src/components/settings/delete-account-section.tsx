@@ -3,18 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 
-import {
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  Input,
-  Label,
-  Skeleton,
-} from "@datarango/ui";
+import { Button, ConfirmDestructive, Input, Label, Skeleton } from "@datarango/ui";
 
 import {
   useAccountDeletion,
@@ -31,7 +20,6 @@ import {
  */
 export const DeleteAccountSection = () => {
   const t = useTranslations("settings.deletion");
-  const tCommon = useTranslations("settings");
   const format = useFormatter();
   const { data: status, isLoading } = useAccountDeletion();
   const cancel = useCancelAccountDeletion();
@@ -103,7 +91,6 @@ export const DeleteAccountSection = () => {
           confirmation={status.confirmation}
           days={status.graceDays}
           onClose={() => setConfirming(false)}
-          cancelLabel={tCommon("cancel")}
         />
       )}
     </section>
@@ -114,108 +101,70 @@ const ConfirmDeletion = ({
   confirmation,
   days,
   onClose,
-  cancelLabel,
 }: {
   confirmation: "password" | "code";
   days: number;
   onClose: () => void;
-  cancelLabel: string;
 }) => {
   const t = useTranslations("settings.deletion");
   const request = useRequestAccountDeletion();
   const sendCode = useSendDeletionCode();
   const [secret, setSecret] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
-  const [typed, setTyped] = useState("");
 
   const byPassword = confirmation === "password";
-  // The word is shown in the reader's language; any letter case is accepted.
-  const phrase = t("typePhrase");
-  const typedMatches = typed.trim().toLocaleLowerCase() === phrase.toLocaleLowerCase();
-  const ready = secret.trim().length > 0 && typedMatches && !request.isPending;
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!typedMatches) return;
-    request.mutate(byPassword ? { password: secret } : { code: secret.trim() }, {
-      onSuccess: onClose,
-    });
-  };
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-md">
-        <form onSubmit={submit} className="space-y-4">
-          <DialogHeader>
-            <DialogTitle>{t("confirmTitle")}</DialogTitle>
-            <DialogDescription>{t("confirmBody", { days })}</DialogDescription>
-          </DialogHeader>
-
-          {byPassword ? (
-            <div className="space-y-1.5">
-              <Label htmlFor="delete-password">{t("password")}</Label>
-              <Input
-                id="delete-password"
-                type="password"
-                autoComplete="current-password"
-                value={secret}
-                onChange={(e) => setSecret(e.target.value)}
-              />
-            </div>
-          ) : (
-            <div className="space-y-2">
-              <Button
-                type="button"
-                variant="outline"
-                disabled={sendCode.isPending}
-                onClick={() =>
-                  sendCode.mutate(undefined, { onSuccess: (sent) => setSentTo(sent.maskedEmail) })
-                }
-              >
-                {sentTo ? t("resendCode") : t("sendCode")}
-              </Button>
-              {sentTo && (
-                <p className="text-muted-foreground text-sm">{t("codeSent", { email: sentTo })}</p>
-              )}
-              <Label htmlFor="delete-code">{t("code")}</Label>
-              <Input
-                id="delete-code"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
-                value={secret}
-                onChange={(e) => setSecret(e.target.value)}
-              />
-            </div>
+    <ConfirmDestructive
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t("confirmTitle")}
+      description={t("confirmBody", { days })}
+      confirmDisabled={secret.trim().length === 0}
+      pending={request.isPending}
+      onConfirm={() =>
+        request.mutate(byPassword ? { password: secret } : { code: secret.trim() }, {
+          onSuccess: onClose,
+        })
+      }
+    >
+      {byPassword ? (
+        <div className="space-y-1.5">
+          <Label htmlFor="delete-password">{t("password")}</Label>
+          <Input
+            id="delete-password"
+            type="password"
+            autoComplete="current-password"
+            value={secret}
+            onChange={(e) => setSecret(e.target.value)}
+          />
+        </div>
+      ) : (
+        <div className="space-y-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={sendCode.isPending}
+            onClick={() =>
+              sendCode.mutate(undefined, { onSuccess: (sent) => setSentTo(sent.maskedEmail) })
+            }
+          >
+            {sentTo ? t("resendCode") : t("sendCode")}
+          </Button>
+          {sentTo && (
+            <p className="text-muted-foreground text-sm">{t("codeSent", { email: sentTo })}</p>
           )}
-
-          <div className="space-y-1.5">
-            <Label htmlFor="delete-type-confirm">
-              {t.rich("typeLabel", {
-                phrase,
-                strong: (chunks) => <strong className="text-foreground font-mono">{chunks}</strong>,
-              })}
-            </Label>
-            <Input
-              id="delete-type-confirm"
-              autoComplete="off"
-              spellCheck={false}
-              value={typed}
-              onChange={(e) => setTyped(e.target.value)}
-              aria-invalid={typed.length > 0 && !typedMatches}
-            />
-          </div>
-
-          <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
-              {cancelLabel}
-            </Button>
-            <Button type="submit" variant="destructive" disabled={!ready}>
-              {request.isPending ? t("submitting") : t("confirm")}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+          <Label htmlFor="delete-code">{t("code")}</Label>
+          <Input
+            id="delete-code"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={6}
+            value={secret}
+            onChange={(e) => setSecret(e.target.value)}
+          />
+        </div>
+      )}
+    </ConfirmDestructive>
   );
 };

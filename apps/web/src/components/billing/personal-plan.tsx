@@ -3,18 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 
-import {
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  Skeleton,
-  studentOffers,
-  useFormatMoney,
-} from "@datarango/ui";
+import { Button, ConfirmDestructive, Skeleton, studentOffers, useFormatMoney } from "@datarango/ui";
 
 import {
   useCancelPersonalPlan,
@@ -74,7 +63,6 @@ const CurrentPlan = ({
   verified: boolean;
 }) => {
   const t = useTranslations("settings.plan");
-  const tCommon = useTranslations("settings");
   const formatMoney = useFormatMoney();
   const format = useFormatter();
   const cancel = useCancelPersonalPlan();
@@ -130,28 +118,15 @@ const CurrentPlan = ({
         )}
       </div>
 
-      {confirming && (
-        <Dialog open onOpenChange={(open) => !open && setConfirming(false)}>
-          <DialogContent className="sm:max-w-md">
-            <DialogHeader>
-              <DialogTitle>{t("cancelTitle")}</DialogTitle>
-              <DialogDescription>{t("cancelBody", { date: ends })}</DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button variant="ghost" onClick={() => setConfirming(false)}>
-                {tCommon("cancel")}
-              </Button>
-              <Button
-                variant="destructive"
-                disabled={cancel.isPending}
-                onClick={() => cancel.mutate(undefined, { onSuccess: () => setConfirming(false) })}
-              >
-                {t("cancel")}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      )}
+      <ConfirmDestructive
+        open={confirming}
+        onOpenChange={setConfirming}
+        title={t("cancelTitle")}
+        description={t("cancelBody", { date: ends })}
+        confirmLabel={t("cancelHold")}
+        pending={cancel.isPending}
+        onConfirm={() => cancel.mutate(undefined, { onSuccess: () => setConfirming(false) })}
+      />
     </div>
   );
 };

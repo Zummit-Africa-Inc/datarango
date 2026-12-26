@@ -1190,14 +1190,10 @@
       "resendCode": "Enviar outro código",
       "codeSent": "Enviamos um código para {email}.",
       "code": "Código do e-mail",
-      "confirm": "Excluir conta",
-      "submitting": "Agendando…",
       "scheduled": "Sua conta será excluída em {date}.",
       "scheduledByStaff": "O suporte da Datarango agendou a exclusão da sua conta para {date}.",
       "cancel": "Cancelar exclusão",
-      "cancelling": "Cancelando…",
-      "typePhrase": "EXCLUIR",
-      "typeLabel": "Digite <strong>{phrase}</strong> para confirmar"
+      "cancelling": "Cancelando…"
     },
     "student": {
       "title": "Desconto de estudante",
@@ -1230,7 +1226,8 @@
       "withdrawBody": "Um plano de estudante continua igual até a renovação e depois passa para o preço Individual padrão. Você pode se verificar de novo mais tarde.",
       "verifiedToast": "E-mail escolar confirmado",
       "extendedToast": "Data de conclusão adiada",
-      "withdrawnToast": "Você não está mais verificado como estudante"
+      "withdrawnToast": "Você não está mais verificado como estudante",
+      "withdrawHold": "Mantenha pressionado para deixar de ser verificado"
     },
     "plan": {
       "title": "Seu plano",
@@ -1257,7 +1254,8 @@
       "cancel": "Cancelar plano",
       "cancelTitle": "Cancelar seu plano?",
       "cancelBody": "Ele continua ativo até {date} e não será renovado. Isso não pode ser desfeito, mas você pode assinar de novo depois.",
-      "cancelled": "Plano cancelado"
+      "cancelled": "Plano cancelado",
+      "cancelHold": "Mantenha pressionado para cancelar o plano"
     }
   },
   "notifications": {
@@ -3563,7 +3561,8 @@
         "disableBody": "As pessoas deixam de ser enviadas ao seu provedor de identidade e entram com senha. A conexão é mantida, então você pode ativá-la novamente.",
         "disableHold": "Mantenha pressionado para desativar",
         "removeTitle": "Remover a conexão de login único?",
-        "removeBody": "A conexão e o segredo do cliente armazenado são excluídos, e as pessoas entram com senha. Isso não pode ser desfeito."
+        "removeBody": "A conexão e o segredo do cliente armazenado são excluídos, e as pessoas entram com senha. Isso não pode ser desfeito.",
+        "removeHold": "Mantenha pressionado para remover"
       }
     },
     "toasts": {
@@ -4345,7 +4344,7 @@
         "remove": "Remover a chave {provider}",
         "removeTitle": "Remover sua chave da {provider}?",
         "removeBody": "A chave armazenada é excluída e não pode ser recuperada. Para usar sua própria conta do provedor de novo, adicione a chave novamente.",
-        "removeConfirm": "Remover chave"
+        "removeConfirm": "Mantenha pressionado para remover"
       },
       "form": {
         "apiKey": "Chave de API",
@@ -5093,8 +5092,7 @@
       "description": "O arquivo será removido para sempre.",
       "publicWarning": "Esta imagem é usada como capa, foto ou logo. Excluí-la também a remove de lá.",
       "attachedWarning": "Este arquivo está anexado a uma aula. Excluí-lo também o remove da aula.",
-      "cancel": "Cancelar",
-      "confirm": "Excluir"
+      "cancel": "Cancelar"
     },
     "limits": {
       "title": "O que você pode enviar e os limites de tamanho",
@@ -5398,8 +5396,7 @@
         "libraryTitle": "Adicionar da sua biblioteca",
         "libraryConfirm": "Adicionar",
         "deleteTitle": "Excluir {title}?",
-        "deleteBody": "A aula e o conteúdo dela são removidos para sempre.",
-        "deleteConfirm": "Excluir aula"
+        "deleteBody": "A aula e o conteúdo dela são removidos para sempre."
       },
       "deleteTitle": "Excluir {title}?",
       "deleteBody": "O módulo e todas as aulas dele são removidos para sempre.",
@@ -5757,8 +5754,7 @@
         "title": "Excluir {title}?",
         "description": "O quiz e suas perguntas são removidos de vez. Um quiz não pode ser excluído depois que um curso o usa ou que alguém o envia.",
         "cancel": "Cancelar",
-        "deleting": "Excluindo…",
-        "confirm": "Excluir quiz"
+        "deleting": "Excluindo…"
       }
     },
     "courseActions": {
@@ -6270,9 +6266,6 @@
     "holdHint": "Mantenha este botão pressionado, ou segure Espaço ou Enter, até ele encher. Soltar cancela.",
     "keepHolding": "Continue segurando…",
     "working": "Processando…",
-    "typeWord": "EXCLUIR",
-    "typeLabel": "Digite <strong>{phrase}</strong> para confirmar",
-    "delete": "Excluir",
     "cancel": "Cancelar"
   },
   "cookiePolicy": {
