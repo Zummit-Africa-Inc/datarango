@@ -317,7 +317,7 @@ export const useOrgBilling = (orgId: string, enabled = true) =>
     enabled,
   });
 
-export type OrgInvoiceStatus = "open" | "paid" | "uncollectible" | "void" | "noCharge";
+export type OrgInvoiceStatus = "open" | "paid" | "uncollectible" | "void" | "noCharge" | "refunded";
 
 export interface OrgInvoice {
   id: string;
@@ -383,6 +383,17 @@ export const useSendInvoice = () =>
     method: "POST",
     invalidates: [BILLING],
     toast: { success: "Invoice sent" },
+  });
+
+/** Records a bank transfer that arrived for an invoice, in full. */
+export const useMarkInvoicePaid = () =>
+  useApi.mutation<
+    { orgId: string; invoiceId: string; paidOn: string; reference: string; note?: string },
+    { invoice: OrgInvoice }
+  >((v) => `/staff/billing/orgs/${v.orgId}/invoices/${v.invoiceId}/mark-paid`, {
+    method: "POST",
+    invalidates: [BILLING],
+    toast: { success: "Invoice marked as paid" },
   });
 
 export const useSubscribeOrg = (options: { silent?: boolean } = {}) =>

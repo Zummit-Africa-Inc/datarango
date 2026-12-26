@@ -3349,7 +3349,8 @@
       "paid": "Paga",
       "uncollectible": "Por pagar",
       "void": "Anulada",
-      "noCharge": "Sem custos"
+      "noCharge": "Sem custos",
+      "refunded": "Reembolsada"
     },
     "coursePurchase": {
       "owned": "A sua organização é proprietária deste curso.",
@@ -4443,7 +4444,9 @@
       "uncollectible": "Não foi possível cobrar esta fatura",
       "dueOn": "Vence a {date}",
       "payNow": "Use Pagar para a liquidar agora.",
-      "askOwner": "Um proprietário ou administrador com org.billing.manage pode pagá-la."
+      "askOwner": "Um proprietário ou administrador com org.billing.manage pode pagá-la.",
+      "transferTitle": "Pagar por transferência bancária",
+      "transferBody": "Envie o valor total para esta conta e indique <strong>{number}</strong> como referência. Marcamos a fatura como paga assim que o dinheiro chegar."
     },
     "billing": {
       "title": "Faturação",
@@ -4581,6 +4584,15 @@
         "talkToSales": "Isto é configurado pela nossa equipa comercial. Fale connosco e tratamos de tudo.",
         "paymentUnconfirmed": "Um pagamento anterior desta fatura ainda está a ser confirmado. Tente de novo dentro de alguns minutos.",
         "alreadyPaid": "O seu pagamento anterior foi aprovado, por isso esse plano já começou. Atualize a página para o ver."
+      },
+      "unseated": {
+        "title": "{count, plural, one {# membro sem lugar} other {# membros sem lugar}}",
+        "notEnough": "{count, plural, one {Sem lugar não há acesso ao plano. Adicione mais # lugar acima para incluir todos.} other {Sem lugar não há acesso ao plano. Adicione mais # lugares acima para incluir todos.}}",
+        "enough": "Sem lugar não há acesso ao plano. Tem {count, plural, one {# lugar livre já pago} other {# lugares livres já pagos}}.",
+        "giveAll": "Dar lugar a todos",
+        "give": "Dar lugar",
+        "giveTo": "Dar lugar a {name}",
+        "more": "{count, plural, one {E mais #} other {E mais #}}"
       }
     },
     "settings": {

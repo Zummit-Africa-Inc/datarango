@@ -3349,7 +3349,8 @@
       "paid": "Paid",
       "uncollectible": "Unpaid",
       "void": "Void",
-      "noCharge": "No charge"
+      "noCharge": "No charge",
+      "refunded": "Refunded"
     },
     "coursePurchase": {
       "owned": "Your organization owns this course.",
@@ -4443,7 +4444,9 @@
       "uncollectible": "This invoice couldn't be collected",
       "dueOn": "Due {date}",
       "payNow": "Use Pay to settle it now.",
-      "askOwner": "An owner or admin with org.billing.manage can pay it."
+      "askOwner": "An owner or admin with org.billing.manage can pay it.",
+      "transferTitle": "Pay by bank transfer",
+      "transferBody": "Send the full amount to this account and give <strong>{number}</strong> as the reference. We mark the invoice as paid once the money arrives."
     },
     "billing": {
       "title": "Billing",
@@ -4581,6 +4584,15 @@
         "talkToSales": "This is set up by our sales team. Talk to sales and we'll arrange it.",
         "paymentUnconfirmed": "An earlier payment for this invoice is still being confirmed. Try again in a few minutes.",
         "alreadyPaid": "Your earlier payment went through, so that plan has started. Refresh the page to see it."
+      },
+      "unseated": {
+        "title": "{count, plural, one {# member has no seat} other {# members have no seat}}",
+        "notEnough": "{count, plural, one {They don't have the plan's access. Add # more seat above to cover everyone.} other {They don't have the plan's access. Add # more seats above to cover everyone.}}",
+        "enough": "They don't have the plan's access. {count, plural, one {You have # free seat that's already paid for.} other {You have # free seats that are already paid for.}}",
+        "giveAll": "Give everyone a seat",
+        "give": "Give a seat",
+        "giveTo": "Give {name} a seat",
+        "more": "{count, plural, one {And # more} other {And # more}}"
       }
     },
     "settings": {

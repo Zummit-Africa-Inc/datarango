@@ -87,7 +87,7 @@ export default function InvoicePage() {
     );
   }
 
-  const { invoice, lines } = data;
+  const { invoice, lines, bankTransfer } = data;
   const due = invoice.status === "open" || invoice.status === "uncollectible";
 
   return (
@@ -122,6 +122,22 @@ export default function InvoicePage() {
         {t("all")}
       </Link>
       {due && <DueNotice invoice={invoice} canManage={canManage} />}
+      {due && !!bankTransfer?.length && (
+        <section className="border-border bg-card rounded-xs border px-4 py-3 text-sm">
+          <h2 className="text-foreground font-medium">{t("transferTitle")}</h2>
+          <p className="text-muted-foreground mt-1">
+            {t.rich("transferBody", {
+              number: formatInvoiceNumber(invoice.number),
+              strong: (chunks) => <strong className="text-foreground">{chunks}</strong>,
+            })}
+          </p>
+          <ul className="text-foreground mt-2 space-y-0.5">
+            {bankTransfer.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="border-border bg-card grid gap-px overflow-hidden rounded-xs border sm:grid-cols-2 lg:grid-cols-4">
         <Fact label={t("status")}>

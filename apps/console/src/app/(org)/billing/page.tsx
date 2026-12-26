@@ -34,6 +34,7 @@ import {
 } from "@datarango/ui";
 import { ExportButton } from "@/components/export-button";
 import { InvoiceBadge } from "@/components/invoice-badge";
+import { UnseatedMembers } from "@/components/unseated-members";
 import { useFormatDate } from "@/components/console-ui";
 import { useTabParam } from "@datarango/ui";
 import {
@@ -157,6 +158,7 @@ export default function BillingPage() {
                 invoices={invoices}
               />
               {seats && <SeatControl canManage={canManage} seats={seats} />}
+              {seats && <UnseatedMembers canManage={canManage} orgId={activeOrgId} seats={seats} />}
             </TabPanel>
 
             <TabPanel
