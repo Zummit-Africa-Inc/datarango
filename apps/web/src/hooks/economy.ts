@@ -36,6 +36,9 @@ export interface Balance {
  */
 export interface Statement {
   balance: number;
+  /** Of the balance, tokens that were bought, and tokens that were earned or given. */
+  paid?: number;
+  free?: number;
   entries: StatementLine[];
   total: number;
 }
@@ -84,7 +87,7 @@ export interface TokenPurchase {
   tokens: number;
   currency: string;
   amountMinor: number;
-  status: "pending" | "paid" | "declined";
+  status: "pending" | "paid" | "declined" | "refunded";
   failureMessage: string | null;
   createdAt: string;
   completedAt: string | null;

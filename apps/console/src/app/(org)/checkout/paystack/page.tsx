@@ -116,7 +116,7 @@ const TokenReturn = ({ reference }: { reference: string }) => {
           setState(
             purchase.status === "paid"
               ? "done"
-              : purchase.status === "declined"
+              : purchase.status === "declined" || purchase.status === "refunded"
                 ? "declined"
                 : "processing",
           );
@@ -180,7 +180,7 @@ const PaystackReturn = () => {
           setState(
             status === "granted" || status === "paid"
               ? "done"
-              : status === "declined"
+              : status === "declined" || status === "refunded"
                 ? "declined"
                 : "processing",
           );

@@ -37,6 +37,7 @@ export type StaffPermission =
   | "ai:organizations:manage"
   | "creator:courses:view"
   | "creator:courses:approve"
+  | "creator:payouts:pay"
   | "billing:organization:view"
   | "billing:organization:manage"
   | "billing:pricing:override"

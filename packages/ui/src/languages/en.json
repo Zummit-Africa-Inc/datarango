@@ -38,6 +38,56 @@
         "doneBody": "They're in your wallet, ready for competition prizes.",
         "toWallet": "Go to the wallet"
       }
+    },
+    "earnings": {
+      "title": "Earnings",
+      "subtitle": "Your share of course sales, and sending it to your bank.",
+      "available": "Ready to withdraw",
+      "availableHint": "Everything here goes in one withdrawal",
+      "held": "{amount} still in the {days}-day refund window",
+      "requested": "Being paid",
+      "requestedHint": "Asked for, not in your bank yet",
+      "owedBack": "{amount} was refunded to buyers after you withdrew it. It comes off your next earnings.",
+      "paidOut": "{amount} paid out so far",
+      "withdraw": "Withdraw",
+      "withdrawTitle": "Withdraw {amount}?",
+      "withdrawBody": "It goes to {bank}, account ending {ending}. Our team pays withdrawals by bank transfer, and you'll see here when it's done.",
+      "confirm": "Withdraw",
+      "cancel": "Not now",
+      "cancelRequest": "Cancel request",
+      "minimum": "The least you can withdraw is {amount}.",
+      "needAccount": "Add your bank details below first.",
+      "open": "You already have a withdrawal waiting.",
+      "accountTitle": "Where to send your money",
+      "accountBody": "Changing this doesn't affect a withdrawal you've already asked for.",
+      "accountFor": "Account for {currency}",
+      "accountName": "Account name",
+      "accountNumber": "Account number",
+      "bank": "Bank",
+      "pickBank": "Choose your bank",
+      "country": "Bank country",
+      "swift": "SWIFT/BIC",
+      "swiftHint": "Needed for banks outside Nigeria.",
+      "save": "Save bank details",
+      "saved": "Bank details saved",
+      "history": "Withdrawals",
+      "historyEmpty": "You haven't withdrawn anything yet.",
+      "date": "Date",
+      "amount": "Amount",
+      "status": "Status",
+      "ending": "Account ending {ending}",
+      "requestedToast": "Withdrawal requested",
+      "cancelledToast": "Withdrawal cancelled",
+      "how": "You earn {percent}% of what a course sells for. Tokens count only when the learner bought them.",
+      "refundNote": "Refunded sales are taken off.",
+      "states": {
+        "requested": "Requested",
+        "sending": "Being sent",
+        "paid": "Paid",
+        "rejected": "Declined",
+        "cancelled": "Cancelled",
+        "failed": "Failed"
+      }
     }
   },
   "shell": {
@@ -134,7 +184,8 @@
     "proctoring": "Proctoring",
     "arena": "Arena",
     "economy": "Economy",
-    "askAi": "Ask AI"
+    "askAi": "Ask AI",
+    "earnings": "Earnings"
   },
   "invite": {
     "back": "Back",
@@ -946,7 +997,8 @@
         "pending": "Pending",
         "paid": "Paid",
         "granted": "Paid",
-        "declined": "Declined"
+        "declined": "Declined",
+        "refunded": "Refunded"
       },
       "payout": {
         "title": "Prize payouts",
@@ -1825,7 +1877,7 @@
       },
       "tokens": {
         "title": "Set token rewards",
-        "body": "Decide how many tokens each exercise awards. Learners can spend tokens on your courses."
+        "body": "Decide how many tokens each exercise awards."
       },
       "competitions": {
         "title": "Host competitions",
@@ -1865,7 +1917,7 @@
       "lede": "Token rewards you set for exercises come from the platform pool: they cost you nothing and encourage learners to finish your course.",
       "price": {
         "title": "You set the price",
-        "body": "Price your course in naira. Learners pay with money, or with tokens they earned on the platform."
+        "body": "Price your course in naira. Learners pay by card or bank transfer."
       },
       "share": {
         "title": "Transparent revenue share",
@@ -2835,7 +2887,8 @@
       "prizePayout": "Prize",
       "prizeRefund": "Prize pool returned",
       "clawback": "Taken back",
-      "orgGift": "Gift from organization"
+      "orgGift": "Gift from organization",
+      "purchaseRefund": "Purchase refunded"
     },
     "unlockFailed": "Unlock did not complete",
     "unlocked": "Course unlocked",
@@ -2852,7 +2905,8 @@
       "date": "Date",
       "amount": "Amount",
       "balance": "Balance"
-    }
+    },
+    "split": "{paid} bought, {free} free"
   },
   "achievements": {
     "title": "Achievements",
@@ -4646,7 +4700,8 @@
       "status": {
         "pending": "Pending",
         "paid": "Paid",
-        "declined": "Declined"
+        "declined": "Declined",
+        "refunded": "Refunded"
       },
       "paystackReturn": {
         "doneTitle": "{count, plural, one {# token} other {# tokens}} added",
@@ -5613,7 +5668,9 @@
       "publishedNote": "This course is published, so free or paid is fixed. You can still change the price for future buyers; people who already bought it keep it.",
       "saving": "Saving…",
       "save": "Save pricing",
-      "onSale": "On sale"
+      "onSale": "On sale",
+      "paidCashHint": "Learners and organizations buy it with a card or bank transfer.",
+      "tokensOff": "This course also has a token price. Creators can't sell for tokens right now, so learners can only pay cash."
     },
     "quizzes": {
       "columns": {

@@ -38,6 +38,56 @@
         "doneBody": "Ya están en tu billetera, listos para los premios de tus competiciones.",
         "toWallet": "Ir a la billetera"
       }
+    },
+    "earnings": {
+      "title": "Ingresos",
+      "subtitle": "Tu parte de las ventas de cursos y su envío a tu banco.",
+      "available": "Listo para retirar",
+      "availableHint": "Todo va en un solo retiro",
+      "held": "{amount} aún en el plazo de reembolso de {days} días",
+      "requested": "En proceso de pago",
+      "requestedHint": "Solicitado, aún no está en tu banco",
+      "owedBack": "{amount} se reembolsaron a compradores después de tu retiro. Se descontará de tus próximos ingresos.",
+      "paidOut": "{amount} pagados hasta ahora",
+      "withdraw": "Retirar",
+      "withdrawTitle": "¿Retirar {amount}?",
+      "withdrawBody": "Irá a {bank}, cuenta terminada en {ending}. Nuestro equipo paga los retiros por transferencia bancaria y verás aquí cuando esté hecho.",
+      "confirm": "Retirar",
+      "cancel": "Ahora no",
+      "cancelRequest": "Cancelar solicitud",
+      "minimum": "Lo mínimo que puedes retirar es {amount}.",
+      "needAccount": "Primero añade tus datos bancarios abajo.",
+      "open": "Ya tienes un retiro en espera.",
+      "accountTitle": "Dónde enviar tu dinero",
+      "accountBody": "Cambiarlo no afecta a un retiro ya solicitado.",
+      "accountFor": "Cuenta para {currency}",
+      "accountName": "Nombre del titular",
+      "accountNumber": "Número de cuenta",
+      "bank": "Banco",
+      "pickBank": "Elige tu banco",
+      "country": "País del banco",
+      "swift": "SWIFT/BIC",
+      "swiftHint": "Necesario para bancos fuera de Nigeria.",
+      "save": "Guardar datos bancarios",
+      "saved": "Datos bancarios guardados",
+      "history": "Retiros",
+      "historyEmpty": "Aún no has retirado nada.",
+      "date": "Fecha",
+      "amount": "Importe",
+      "status": "Estado",
+      "ending": "Cuenta terminada en {ending}",
+      "requestedToast": "Retiro solicitado",
+      "cancelledToast": "Retiro cancelado",
+      "how": "Ganas el {percent} % del precio de venta de un curso. Los tokens solo cuentan si el alumno los compró.",
+      "refundNote": "Las ventas reembolsadas se descuentan.",
+      "states": {
+        "requested": "Solicitado",
+        "sending": "Enviándose",
+        "paid": "Pagado",
+        "rejected": "Rechazado",
+        "cancelled": "Cancelado",
+        "failed": "Fallido"
+      }
     }
   },
   "shell": {
@@ -134,7 +184,8 @@
     "proctoring": "Supervisión",
     "arena": "Arena",
     "economy": "Economía",
-    "askAi": "Preguntar a la IA"
+    "askAi": "Preguntar a la IA",
+    "earnings": "Ingresos"
   },
   "invite": {
     "back": "Atrás",
@@ -946,7 +997,8 @@
         "pending": "Pendiente",
         "paid": "Pagado",
         "granted": "Pagado",
-        "declined": "Rechazado"
+        "declined": "Rechazado",
+        "refunded": "Reembolsado"
       },
       "payout": {
         "title": "Cobro de premios",
@@ -1825,7 +1877,7 @@
       },
       "tokens": {
         "title": "Fija recompensas en tokens",
-        "body": "Decide cuántos tokens otorga cada ejercicio. Los estudiantes pueden gastar tokens en tus cursos."
+        "body": "Decide cuántos tokens otorga cada ejercicio."
       },
       "competitions": {
         "title": "Organiza competiciones",
@@ -1865,7 +1917,7 @@
       "lede": "Las recompensas en tokens que fijas para los ejercicios salen del fondo de la plataforma: no te cuestan nada y animan a los estudiantes a terminar tu curso.",
       "price": {
         "title": "Tú fijas el precio",
-        "body": "Pon precio a tu curso en naira. Los estudiantes pagan con dinero o con tokens que ganaron en la plataforma."
+        "body": "Pon precio a tu curso en naira. Los estudiantes pagan con tarjeta o transferencia bancaria."
       },
       "share": {
         "title": "Reparto de ingresos transparente",
@@ -2835,7 +2887,8 @@
       "prizePayout": "Premio",
       "prizeRefund": "Bolsa de premios devuelta",
       "clawback": "Retirado",
-      "orgGift": "Regalo de la organización"
+      "orgGift": "Regalo de la organización",
+      "purchaseRefund": "Compra reembolsada"
     },
     "unlockFailed": "El desbloqueo no se completó",
     "unlocked": "Curso desbloqueado",
@@ -2852,7 +2905,8 @@
       "date": "Fecha",
       "amount": "Importe",
       "balance": "Saldo"
-    }
+    },
+    "split": "{paid} comprados, {free} gratis"
   },
   "achievements": {
     "title": "Logros",
@@ -4646,7 +4700,8 @@
       "status": {
         "pending": "Pendiente",
         "paid": "Pagado",
-        "declined": "Rechazado"
+        "declined": "Rechazado",
+        "refunded": "Reembolsado"
       },
       "paystackReturn": {
         "doneTitle": "{count, plural, one {# token añadido} other {# tokens añadidos}}",
@@ -5613,7 +5668,9 @@
       "publishedNote": "Este curso está publicado, así que si es gratis o de pago ya no cambia. Aún puedes cambiar el precio para futuros compradores; quien ya lo compró lo conserva.",
       "saving": "Guardando…",
       "save": "Guardar precio",
-      "onSale": "A la venta"
+      "onSale": "A la venta",
+      "paidCashHint": "Los alumnos y las organizaciones lo compran con tarjeta o transferencia bancaria.",
+      "tokensOff": "Este curso también tiene un precio en tokens. Por ahora los creadores no pueden vender por tokens, así que los alumnos solo pueden pagar en dinero."
     },
     "quizzes": {
       "columns": {

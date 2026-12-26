@@ -58,7 +58,16 @@ export default function WalletPage() {
               label={t("balance")}
               value={format.number(balance)}
               icon={Coins}
-              description={balance === 0 ? t("balanceEmpty") : t("tokensWord", { count: balance })}
+              description={
+                balance === 0
+                  ? t("balanceEmpty")
+                  : statement?.paid !== undefined && statement.free !== undefined
+                    ? t("split", {
+                        paid: format.number(statement.paid),
+                        free: format.number(statement.free),
+                      })
+                    : t("tokensWord", { count: balance })
+              }
             />
             <Statistics
               label={t("earned")}
