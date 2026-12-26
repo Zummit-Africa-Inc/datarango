@@ -894,9 +894,7 @@
       "namePlaceholder": "Acme Academy",
       "workEmail": "Barua pepe ya kazini",
       "workEmailPlaceholder": "wewe@kampuni.com",
-      "submit": "Unda shirika",
-      "creating": "Inaunda shirika…",
-      "failed": "Imeshindwa kuunda shirika. Jaribu tena."
+      "submit": "Unda shirika"
     },
     "signup": {
       "title": "Fungua akaunti yako",
@@ -3336,11 +3334,7 @@
     },
     "createOrg": {
       "title": "Unda shirika lako",
-      "body": "Mashirika yanakuwezesha kualika wanachama, kugawa kozi na kusimamia nafasi.",
-      "name": "Jina la shirika",
-      "placeholder": "Chuo cha Acme",
-      "creating": "Inaunda…",
-      "create": "Unda shirika"
+      "body": "Mashirika yanakuwezesha kualika wanachama, kugawa kozi na kusimamia nafasi."
     },
     "suspended": {
       "banner": "Usajili wa {org} umesimamishwa. Wanachama hawawezi kutumia jukwaa hadi ankara inayodaiwa ilipwe. Kila kitu kinahifadhiwa na kitarudi kama kilivyokuwa.",
@@ -3605,7 +3599,6 @@
       "cancelled": "Imeghairiwa — ufikiaji unaendelea hadi mwisho wa kipindi hiki.",
       "published": "Imechapishwa kwa wanachama wako",
       "unpublished": "Imeondolewa kwenye uchapishaji. Kozi imekuwa rasimu tena na mwandishi wake ameambiwa.",
-      "orgCreated": "Shirika limeundwa",
       "roleCreated": "Jukumu limeundwa",
       "roleUpdated": "Jukumu limesasishwa",
       "roleDeleted": "Jukumu limefutwa",
@@ -4521,7 +4514,10 @@
         "starting": "Inaanzisha…",
         "choose": "Chagua mpango",
         "salesOnly": "Mpango huu huandaliwa pamoja na timu yetu ya mauzo.",
-        "talkToSales": "Wasiliana na timu ya mauzo"
+        "talkToSales": "Wasiliana na timu ya mauzo",
+        "suggested": "Unafaa ukubwa wenu",
+        "bySeats": "Bei kulingana na idadi ya nafasi",
+        "addCountry": "Ongeza nchi ya shirika lako kwenye <link>Mipangilio</link> ili uone mipango ya sarafu yako pekee."
       },
       "seats": {
         "title": "Badilisha nafasi",
@@ -6333,5 +6329,25 @@
       "warnFloor": "Bei hii iko chini ya bei ya chini kabisa ya mashirika.",
       "savedWithWarnings": "Imehifadhiwa. Hakikisha ndivyo ilivyokubaliwa:"
     }
+  },
+  "orgOnboarding": {
+    "step": "Hatua ya {step} kati ya {total}",
+    "verifyTitle": "Thibitisha barua pepe yako",
+    "verifyBody": "Tutatuma msimbo kwa {email}. Unahitaji kuithibitisha kabla ya kuunda shirika.",
+    "detailsTitle": "Kuhusu shirika lako",
+    "detailsBody": "Tunatumia taarifa hizi kukuonyesha mipango inayofaa.",
+    "countryHint": "Nchi ambako shirika lako limesajiliwa. Huamua sarafu ya malipo.",
+    "sending": "Inatuma…",
+    "confirm": "Thibitisha",
+    "confirming": "Inakagua…",
+    "failed": "Hitilafu imetokea. Jaribu tena.",
+    "sendCode": "Nitumie msimbo",
+    "resend": "Tuma msimbo mwingine",
+    "codeSent": "Tumetuma msimbo kwa {email}. Unafanya kazi kwa dakika 10.",
+    "code": "Msimbo kutoka kwenye barua pepe",
+    "name": "Jina la shirika",
+    "creating": "Inaunda…",
+    "create": "Unda shirika",
+    "country": "Nchi"
   }
 }

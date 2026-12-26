@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { AlertTriangle, Clock, CreditCard, Minus, Plus, Receipt, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
@@ -23,6 +24,8 @@ import {
   type Column,
   formatInvoiceNumber,
   isSelfServePlan,
+  orgTier,
+  plansForOrg,
   seatRangeProblem,
   subscriptionStatusTone,
   useAppOrigin,
@@ -51,6 +54,7 @@ import {
   type SeatLedger,
   type Subscription,
 } from "@/hooks/billing";
+import { useMyOrgs } from "@/hooks/orgs";
 
 /**
  * Billing.
@@ -114,7 +118,7 @@ export default function BillingPage() {
       {isLoading ? (
         <Skeleton skeleton="page" />
       ) : subscription === null ? (
-        <NoSubscription canManage={canManage} />
+        <NoSubscription canManage={canManage} orgId={activeOrgId} />
       ) : (
         <>
           <StatusBanner subscription={subscription} invoices={invoices} canManage={canManage} />
@@ -476,14 +480,18 @@ const StatusBanner = ({
   );
 };
 
-const NoSubscription = ({ canManage }: { canManage: boolean }) => {
+const NoSubscription = ({ canManage, orgId }: { canManage: boolean; orgId: string | null }) => {
   const t = useTranslations("console.billing.free");
   const ts = useTranslations("console.billing.seats");
   const { data } = usePlans("business");
   const subscribe = useSubscribe();
   const [seats, setSeats] = useState("5");
 
-  const plans = data?.plans ?? [];
+  // Shown in the currency of the org's country, the plan for its size first.
+  const { data: orgs, isLoading: loadingOrg } = useMyOrgs();
+  const org = orgs?.find((o) => o.id === orgId);
+  const plans = plansForOrg(data?.plans ?? [], org ?? {});
+  const suggested = orgTier(org?.size);
   const seatCount = Number(seats);
   // Each plan has its own seat range (Teams: 2 to 25), sent with the plan.
   const fits = (plan: Plan) =>
@@ -504,51 +512,65 @@ const NoSubscription = ({ canManage }: { canManage: boolean }) => {
           })}
         </p>
       ) : (
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {plans.map((plan) => (
-            <PlanCard
-              key={plan.code}
-              onSubscribe={() => subscribe.mutate({ planCode: plan.code, seats: seatCount })}
-              pending={subscribe.isPending}
-              plan={plan}
-              seatInput={
-                plan.kind === "perSeat" ? (
-                  <div className="space-y-1.5">
-                    <div className="w-24 space-y-1.5">
-                      <Label htmlFor={`seats-${plan.code}`}>{t("seats")}</Label>
-                      <Input
-                        id={`seats-${plan.code}`}
-                        max={plan.maxSeats ?? undefined}
-                        min={plan.minSeats ?? 1}
-                        onChange={(e) => setSeats(e.target.value)}
-                        type="number"
-                        value={seats}
-                      />
+        <>
+          {org && !org.country && (
+            <p className="border-border rounded-xs border px-4 py-3 text-sm">
+              {t.rich("addCountry", {
+                link: (chunks) => (
+                  <Link className="text-foreground underline underline-offset-2" href="/settings">
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </p>
+          )}
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {(loadingOrg ? [] : plans).map((plan) => (
+              <PlanCard
+                key={plan.code}
+                suggested={plan.tier === suggested}
+                onSubscribe={() => subscribe.mutate({ planCode: plan.code, seats: seatCount })}
+                pending={subscribe.isPending}
+                plan={plan}
+                seatInput={
+                  plan.kind === "perSeat" ? (
+                    <div className="space-y-1.5">
+                      <div className="w-24 space-y-1.5">
+                        <Label htmlFor={`seats-${plan.code}`}>{t("seats")}</Label>
+                        <Input
+                          id={`seats-${plan.code}`}
+                          max={plan.maxSeats ?? undefined}
+                          min={plan.minSeats ?? 1}
+                          onChange={(e) => setSeats(e.target.value)}
+                          type="number"
+                          value={seats}
+                        />
+                      </div>
+                      {plan.maxSeats != null ? (
+                        <p
+                          className={
+                            fits(plan) ? "text-muted-foreground text-xs" : "text-danger text-xs"
+                          }
+                        >
+                          {ts("range", { min: plan.minSeats ?? 1, max: plan.maxSeats })}
+                        </p>
+                      ) : (plan.minSeats ?? 1) > 1 ? (
+                        <p
+                          className={
+                            fits(plan) ? "text-muted-foreground text-xs" : "text-danger text-xs"
+                          }
+                        >
+                          {ts("atLeast", { min: plan.minSeats ?? 1 })}
+                        </p>
+                      ) : null}
                     </div>
-                    {plan.maxSeats != null ? (
-                      <p
-                        className={
-                          fits(plan) ? "text-muted-foreground text-xs" : "text-danger text-xs"
-                        }
-                      >
-                        {ts("range", { min: plan.minSeats ?? 1, max: plan.maxSeats })}
-                      </p>
-                    ) : (plan.minSeats ?? 1) > 1 ? (
-                      <p
-                        className={
-                          fits(plan) ? "text-muted-foreground text-xs" : "text-danger text-xs"
-                        }
-                      >
-                        {ts("atLeast", { min: plan.minSeats ?? 1 })}
-                      </p>
-                    ) : null}
-                  </div>
-                ) : null
-              }
-              valid={plan.kind !== "perSeat" || fits(plan)}
-            />
-          ))}
-        </div>
+                  ) : null
+                }
+                valid={plan.kind !== "perSeat" || fits(plan)}
+              />
+            ))}
+          </div>
+        </>
       )}
     </>
   );
@@ -556,12 +578,15 @@ const NoSubscription = ({ canManage }: { canManage: boolean }) => {
 
 const PlanCard = ({
   plan,
+  suggested,
   seatInput,
   valid,
   pending,
   onSubscribe,
 }: {
   plan: Plan;
+  /** The plan for an organization of this size. */
+  suggested: boolean;
   seatInput: React.ReactNode;
   valid: boolean;
   pending: boolean;
@@ -576,13 +601,21 @@ const PlanCard = ({
   return (
     <div className="border-border bg-card flex flex-col gap-3 rounded-xs border p-4">
       <div>
-        <h2 className="font-display text-foreground text-lg">{plan.name}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-display text-foreground text-lg">{plan.name}</h2>
+          {suggested && <Badge variant="success">{t("suggested")}</Badge>}
+        </div>
         <p className="text-muted-foreground mt-0.5 text-sm">{plan.description}</p>
       </div>
-      <p className="text-foreground mono-data text-xl">
-        {formatMoney(plan.unitAmountMinor, plan.currency)}
-        <span className="text-muted-foreground ms-1 text-sm">{perPeriod(plan)}</span>
-      </p>
+      {/* An Enterprise plan carries no price of its own: the seat bands do. */}
+      {selfServe ? (
+        <p className="text-foreground mono-data text-xl">
+          {formatMoney(plan.unitAmountMinor, plan.currency)}
+          <span className="text-muted-foreground ms-1 text-sm">{perPeriod(plan)}</span>
+        </p>
+      ) : (
+        <p className="text-foreground text-sm font-medium">{t("bySeats")}</p>
+      )}
       {selfServe ? (
         <>
           {seatInput}

@@ -1,32 +1,22 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 
-import { useActiveOrg } from "@datarango/auth";
-import { Button, Input, Logo, OrgNameHint, normalizeOrgName, orgNameOk } from "@datarango/ui";
+import { getApi } from "@datarango/api";
+import { useUser } from "@datarango/auth";
+import { Loader, Logo, OrgOnboarding, type EmailCodeState } from "@datarango/ui";
 
-import { useCreateOrg, useOrgNameCheck } from "@/hooks/orgs";
+import { useOrgNameCheck, type OrgSummary } from "@/hooks/orgs";
 
 /**
- * Shown when the signed-in user belongs to no organization: create the first one
- * and switch into its context. The backend makes the creator the owner.
+ * Shown when the signed-in user belongs to no organization: confirm the email,
+ * describe the organization, then open its plans. The backend makes the
+ * creator the owner.
  */
 export const CreateFirstOrg = () => {
   const t = useTranslations("console.createOrg");
-  const [name, setName] = useState("");
-  const { setOrgContext } = useActiveOrg();
-  const createOrg = useCreateOrg();
-  const status = useOrgNameCheck(name);
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!orgNameOk(status)) return;
-    createOrg.mutate(
-      { name: normalizeOrgName(name) },
-      { onSuccess: (org) => setOrgContext(org.id) },
-    );
-  };
+  const user = useUser();
+  if (!user) return <Loader />;
 
   return (
     <div className="grid min-h-screen w-full place-items-center p-4">
@@ -36,29 +26,18 @@ export const CreateFirstOrg = () => {
           <h1 className="font-display text-foreground text-2xl">{t("title")}</h1>
           <p className="text-muted-foreground text-sm">{t("body")}</p>
         </div>
-        <form className="space-y-4" onSubmit={submit}>
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium" htmlFor="org-name">
-              {t("name")}
-            </label>
-            <Input
-              id="org-name"
-              autoFocus
-              placeholder={t("placeholder")}
-              value={name}
-              aria-invalid={status.state === "taken" || status.state === "invalid"}
-              onChange={(e) => setName(e.target.value)}
-            />
-            <OrgNameHint name={name} status={status} />
-          </div>
-          <Button
-            className="w-full"
-            type="submit"
-            disabled={createOrg.isPending || !orgNameOk(status)}
-          >
-            {createOrg.isPending ? t("creating") : t("create")}
-          </Button>
-        </form>
+        <OrgOnboarding
+          email={user.email}
+          emailVerified={user.emailVerified}
+          useNameStatus={useOrgNameCheck}
+          onSendCode={() => getApi().post<EmailCodeState>("/auth/verify-email/code")}
+          onConfirmCode={(code) => getApi().post("/auth/verify-email/code/confirm", { code })}
+          onCreate={async (org) => {
+            const created = await getApi().post<OrgSummary>("/orgs", org);
+            // A full load: the session has to hear of the new membership.
+            window.location.assign(`/billing?org=${created.id}`);
+          }}
+        />
       </div>
     </div>
   );

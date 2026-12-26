@@ -894,9 +894,7 @@
       "namePlaceholder": "Acme Academy",
       "workEmail": "E-mail professionnel",
       "workEmailPlaceholder": "vous@entreprise.com",
-      "submit": "Créer l'organisation",
-      "creating": "Création de l'organisation…",
-      "failed": "Impossible de créer l'organisation. Réessayez."
+      "submit": "Créer l'organisation"
     },
     "signup": {
       "title": "Créez votre compte",
@@ -3336,11 +3334,7 @@
     },
     "createOrg": {
       "title": "Créez votre organisation",
-      "body": "Les organisations vous permettent d'inviter des membres, d'attribuer des cours et de gérer les places.",
-      "name": "Nom de l'organisation",
-      "placeholder": "Académie Acme",
-      "creating": "Création…",
-      "create": "Créer l'organisation"
+      "body": "Les organisations vous permettent d'inviter des membres, d'attribuer des cours et de gérer les places."
     },
     "suspended": {
       "banner": "L'abonnement de {org} est suspendu. Les membres ne peuvent pas utiliser la plateforme tant que la facture en attente n'est pas réglée. Tout est conservé et revient comme avant.",
@@ -3605,7 +3599,6 @@
       "cancelled": "Annulé — l'accès continue jusqu'à la fin de cette période.",
       "published": "Publié pour vos membres",
       "unpublished": "Dépublié. Le cours redevient un brouillon et son auteur a été prévenu.",
-      "orgCreated": "Organisation créée",
       "roleCreated": "Rôle créé",
       "roleUpdated": "Rôle mis à jour",
       "roleDeleted": "Rôle supprimé",
@@ -4521,7 +4514,10 @@
         "starting": "Démarrage…",
         "choose": "Choisir cette formule",
         "salesOnly": "Cette formule est mise en place avec notre équipe commerciale.",
-        "talkToSales": "Contacter l'équipe commerciale"
+        "talkToSales": "Contacter l'équipe commerciale",
+        "suggested": "Conseillé pour votre taille",
+        "bySeats": "Prix selon le nombre de places",
+        "addCountry": "Ajoutez le pays de votre organisation dans les <link>Paramètres</link> pour ne voir que les formules dans votre devise."
       },
       "seats": {
         "title": "Modifier les places",
@@ -6333,5 +6329,25 @@
       "warnFloor": "Ce prix est inférieur au prix plancher entreprise.",
       "savedWithWarnings": "Enregistré. Vérifiez que c'est bien ce qui a été convenu :"
     }
+  },
+  "orgOnboarding": {
+    "step": "Étape {step} sur {total}",
+    "verifyTitle": "Confirmez votre e-mail",
+    "verifyBody": "Nous enverrons un code à {email}. Vous devez le confirmer avant de créer une organisation.",
+    "detailsTitle": "À propos de votre organisation",
+    "detailsBody": "Ces informations nous permettent de vous présenter les bonnes formules.",
+    "countryHint": "Le pays où votre organisation est enregistrée. Il détermine votre devise de paiement.",
+    "sending": "Envoi…",
+    "confirm": "Confirmer",
+    "confirming": "Vérification…",
+    "failed": "Une erreur s'est produite. Réessayez.",
+    "sendCode": "M'envoyer un code",
+    "resend": "Envoyer un autre code",
+    "codeSent": "Nous avons envoyé un code à {email}. Il est valable 10 minutes.",
+    "code": "Code reçu par e-mail",
+    "name": "Nom de l'organisation",
+    "creating": "Création…",
+    "create": "Créer l'organisation",
+    "country": "Pays"
   }
 }

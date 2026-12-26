@@ -6,7 +6,7 @@ import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 import { useActiveOrg, usePermission } from "@datarango/auth";
-import { useTabParam } from "@datarango/ui";
+import { useTabParam, type OrgIndustryKey } from "@datarango/ui";
 import { DomainsAndSso } from "@/components/org-sso-settings";
 import {
   Badge,
@@ -27,6 +27,8 @@ import {
   TabPanel,
   Textarea,
   baseStepIndex,
+  ORG_INDUSTRIES,
+  ORG_SIZES,
   normalizeOrgName,
   orgNameOk,
   readableOn,
@@ -59,20 +61,6 @@ const TAB_VALUES = [
   "courses",
 ] as const;
 
-/** Saved as written, so the stored values stay English; only their labels are translated. */
-const SIZES = ["1–10", "11–50", "51–200", "201–1,000", "1,001–5,000", "5,000+"];
-const INDUSTRIES = {
-  education: "Education",
-  financial: "Financial services",
-  government: "Government",
-  healthcare: "Healthcare",
-  manufacturing: "Manufacturing",
-  nonProfit: "Non-profit",
-  retail: "Retail",
-  technology: "Technology",
-  telecoms: "Telecoms",
-  other: "Other",
-} as const;
 /** Example addresses and links, the same in every language. */
 const EXAMPLE = {
   website: "https://acme.com",
@@ -267,9 +255,9 @@ const GeneralTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings 
               <SelectValue placeholder={t("chooseOne")} />
             </SelectTrigger>
             <SelectContent>
-              {Object.entries(INDUSTRIES).map(([key, value]) => (
+              {Object.entries(ORG_INDUSTRIES).map(([key, value]) => (
                 <SelectItem key={key} value={value}>
-                  {t(`industries.${key as keyof typeof INDUSTRIES}`)}
+                  {t(`industries.${key as OrgIndustryKey}`)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -281,7 +269,7 @@ const GeneralTab = ({ orgId, settings }: { orgId: string; settings: OrgSettings 
               <SelectValue placeholder={t("sizePlaceholder")} />
             </SelectTrigger>
             <SelectContent>
-              {SIZES.map((i) => (
+              {ORG_SIZES.map((i) => (
                 <SelectItem key={i} value={i}>
                   {t("sizePeople", { size: i })}
                 </SelectItem>

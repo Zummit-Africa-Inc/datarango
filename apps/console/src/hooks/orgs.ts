@@ -23,6 +23,9 @@ export interface OrgSummary {
   logoUrl?: string | null;
   primaryColor?: string | null;
   secondaryColor?: string | null;
+  /** Where it is registered (ISO alpha-2) and its head count: they decide the plans it is shown. */
+  country?: string | null;
+  size?: string | null;
 }
 
 /**
@@ -120,14 +123,6 @@ export const useOrgNameCheck = (
     checked: data,
     checkedFor: data?.name ?? "",
     loading: isFetching,
-  });
-};
-
-export const useCreateOrg = () => {
-  const t = useTranslations("console.toasts");
-  return useApi.mutation<{ name: string }, OrgSummary>("/orgs", {
-    invalidates: [["orgs"]],
-    toast: { success: t("orgCreated") },
   });
 };
 

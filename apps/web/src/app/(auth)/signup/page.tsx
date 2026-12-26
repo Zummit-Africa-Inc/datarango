@@ -133,10 +133,10 @@ const Page = () => {
       return;
     }
 
-    // An organization signup finishes by creating the organization.
+    // An organization signup goes on to confirming the email and describing the organization.
     const orgName = String(form.get("orgName") ?? "").trim();
     const next = orgName
-      ? `/dashboard/create-org?auto=1&name=${encodeURIComponent(orgName)}`
+      ? `/dashboard/create-org?name=${encodeURIComponent(orgName)}`
       : (returnTo ?? "/dashboard");
     window.location.assign(`/api/auth/signin?returnTo=${encodeURIComponent(next)}`);
   };

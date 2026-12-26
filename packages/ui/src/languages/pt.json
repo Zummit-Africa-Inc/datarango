@@ -894,9 +894,7 @@
       "namePlaceholder": "Acme Academy",
       "workEmail": "E-mail profissional",
       "workEmailPlaceholder": "voce@empresa.com",
-      "submit": "Criar organização",
-      "creating": "Criando a organização…",
-      "failed": "Não foi possível criar a organização. Tente novamente."
+      "submit": "Criar organização"
     },
     "signup": {
       "title": "Crie a sua conta",
@@ -3336,11 +3334,7 @@
     },
     "createOrg": {
       "title": "Crie a sua organização",
-      "body": "As organizações permitem convidar membros, atribuir cursos e gerir lugares.",
-      "name": "Nome da organização",
-      "placeholder": "Academia Acme",
-      "creating": "A criar…",
-      "create": "Criar organização"
+      "body": "As organizações permitem convidar membros, atribuir cursos e gerir lugares."
     },
     "suspended": {
       "banner": "A subscrição de {org} está suspensa. Os membros não podem usar a plataforma até a fatura pendente ser paga. Tudo é mantido e volta a ficar como estava.",
@@ -3605,7 +3599,6 @@
       "cancelled": "Cancelada — o acesso mantém-se até ao fim deste período.",
       "published": "Publicado para os seus membros",
       "unpublished": "Despublicado. O curso voltou a ser rascunho e o autor foi avisado.",
-      "orgCreated": "Organização criada",
       "roleCreated": "Função criada",
       "roleUpdated": "Função atualizada",
       "roleDeleted": "Função eliminada",
@@ -4521,7 +4514,10 @@
         "starting": "A iniciar…",
         "choose": "Escolher plano",
         "salesOnly": "Este plano é configurado com a nossa equipa comercial.",
-        "talkToSales": "Falar com a equipa comercial"
+        "talkToSales": "Falar com a equipa comercial",
+        "suggested": "Sugerido para a sua dimensão",
+        "bySeats": "Preço conforme o número de lugares",
+        "addCountry": "Adicione o país da sua organização nas <link>Definições</link> para ver apenas os planos na sua moeda."
       },
       "seats": {
         "title": "Alterar lugares",
@@ -6333,5 +6329,25 @@
       "warnFloor": "Este preço está abaixo do preço mínimo empresarial.",
       "savedWithWarnings": "Guardado. Confirme que é o que foi acordado:"
     }
+  },
+  "orgOnboarding": {
+    "step": "Passo {step} de {total}",
+    "verifyTitle": "Confirme o seu e-mail",
+    "verifyBody": "Vamos enviar um código para {email}. É preciso confirmá-lo antes de criar uma organização.",
+    "detailsTitle": "Sobre a sua organização",
+    "detailsBody": "Usamos estes dados para mostrar os planos certos.",
+    "countryHint": "Onde a sua organização está registada. Define a moeda em que paga.",
+    "sending": "A enviar…",
+    "confirm": "Confirmar",
+    "confirming": "A verificar…",
+    "failed": "Algo correu mal. Tente novamente.",
+    "sendCode": "Enviar código por e-mail",
+    "resend": "Enviar outro código",
+    "codeSent": "Enviamos um código para {email}. Ele vale por 10 minutos.",
+    "code": "Código do e-mail",
+    "name": "Nome da organização",
+    "creating": "A criar…",
+    "create": "Criar organização",
+    "country": "País"
   }
 }
