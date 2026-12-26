@@ -62,12 +62,13 @@ export const seatRangeProblem = (
   max != null && seats > max ? "aboveMaximum" : seats < min ? "belowMinimum" : null;
 
 /** Billing error codes that have their own translated message. */
-export type BillingErrorKey = "noProvider" | "talkToSales" | "paymentUnconfirmed";
+export type BillingErrorKey = "noProvider" | "talkToSales" | "paymentUnconfirmed" | "alreadyPaid";
 
 const ERROR_KEYS: Record<string, BillingErrorKey> = {
   "billing.no_provider": "noProvider",
   "billing.talk_to_sales": "talkToSales",
   "billing.payment_unconfirmed": "paymentUnconfirmed",
+  "billing.already_paid": "alreadyPaid",
 };
 
 /**

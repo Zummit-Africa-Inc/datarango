@@ -1243,7 +1243,7 @@
       "notReadyYet": "We're still setting up your student price. Try again in a few seconds.",
       "renewsOn": "Renews on {date}.",
       "endsOn": "Cancelled. It stays active until {date}.",
-      "incomplete": "This plan starts once the first payment goes through.",
+      "incomplete": "You haven't paid for this plan, so it hasn't started. Pay to start it, or choose another plan below.",
       "pastDue": "Your last renewal payment didn't go through. Pay it to keep your plan.",
       "suspended": "This plan is on hold because of an unpaid invoice. Pay it to start the plan again.",
       "switch": "You're verified as a student, but this plan is at the standard price. To switch, cancel it, then get the student plan here once it ends.",
@@ -1256,7 +1256,8 @@
       "cancelHold": "Hold to cancel plan",
       "individualBody": "You're on the free plan. The Individual plan opens every premium course. It renews automatically until you cancel.",
       "buyIndividual": "Get the Individual plan",
-      "individualNotOnSale": "The Individual plan isn't on sale right now."
+      "individualNotOnSale": "The Individual plan isn't on sale right now.",
+      "chooseOther": "Choose a different plan"
     }
   },
   "notifications": {
@@ -4478,7 +4479,6 @@
         "unpaid": "{count, plural, one {# unpaid invoice} other {# unpaid invoices}}",
         "ends": "Ends {date}",
         "renews": "Renews {date}",
-        "startsWhenPaid": "Seats start once the first invoice is paid",
         "customPricing": "Custom pricing",
         "customUntil": "Agreed until {date}"
       },
@@ -4517,7 +4517,9 @@
         "talkToSales": "Talk to sales",
         "suggested": "Suggested for your size",
         "bySeats": "Priced by number of seats",
-        "addCountry": "Add your organization's country in <link>Settings</link> to see only the plans in your currency."
+        "addCountry": "Add your organization's country in <link>Settings</link> to see only the plans in your currency.",
+        "otherTitle": "Choose a different plan",
+        "otherBody": "Nothing is charged for the one you didn't pay for."
       },
       "seats": {
         "title": "Change seats",
@@ -4532,7 +4534,6 @@
         "rules": "Adding takes effect immediately and is prorated; reducing applies at renewal on {date}.",
         "needs": "Changing seats needs <code></code>.",
         "queued": "Queued: dropping to <strong>{count, number}</strong> seats on {date} — {amount} at renewal.",
-        "afterFirstPayment": "You can change seats once the first invoice is paid.",
         "salesNote": "Your plan doesn't cover that many seats. <link>Talk to sales</link> about a larger one.",
         "range": "This plan covers {min, number} to {max, number} seats.",
         "atLeast": "This plan needs at least {min, number} seats.",
@@ -4578,7 +4579,8 @@
       "errors": {
         "noProvider": "We can't take payment in this currency yet.",
         "talkToSales": "This is set up by our sales team. Talk to sales and we'll arrange it.",
-        "paymentUnconfirmed": "An earlier payment for this invoice is still being confirmed. Try again in a few minutes."
+        "paymentUnconfirmed": "An earlier payment for this invoice is still being confirmed. Try again in a few minutes.",
+        "alreadyPaid": "Your earlier payment went through, so that plan has started. Refresh the page to see it."
       }
     },
     "settings": {

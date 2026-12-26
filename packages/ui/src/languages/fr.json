@@ -1243,7 +1243,7 @@
       "notReadyYet": "Nous préparons encore votre tarif étudiant. Réessayez dans quelques secondes.",
       "renewsOn": "Renouvellement le {date}.",
       "endsOn": "Annulée. Elle reste active jusqu'au {date}.",
-      "incomplete": "Cette offre commence dès que le premier paiement est accepté.",
+      "incomplete": "Vous n'avez pas payé cette offre, elle n'a donc pas commencé. Payez pour la démarrer, ou choisissez une autre offre ci-dessous.",
       "pastDue": "Votre dernier paiement de renouvellement a échoué. Réglez-le pour conserver votre offre.",
       "suspended": "Cette offre est suspendue à cause d'une facture impayée. Réglez-la pour la réactiver.",
       "switch": "Vous êtes vérifié comme étudiant, mais cette offre est au tarif standard. Pour changer, annulez-la, puis prenez l'offre étudiante ici une fois qu'elle a pris fin.",
@@ -1256,7 +1256,8 @@
       "cancelHold": "Maintenir pour annuler l'offre",
       "individualBody": "Vous êtes sur l'offre gratuite. L'offre Individuel ouvre tous les cours premium. Elle se renouvelle automatiquement jusqu'à ce que vous l'annuliez.",
       "buyIndividual": "Prendre l'offre Individuel",
-      "individualNotOnSale": "L'offre Individuel n'est pas en vente pour le moment."
+      "individualNotOnSale": "L'offre Individuel n'est pas en vente pour le moment.",
+      "chooseOther": "Choisir une autre offre"
     }
   },
   "notifications": {
@@ -4478,7 +4479,6 @@
         "unpaid": "{count, plural, one {# facture impayée} other {# factures impayées}}",
         "ends": "Prend fin le {date}",
         "renews": "Renouvellement le {date}",
-        "startsWhenPaid": "Les places sont activées dès que la première facture est payée",
         "customPricing": "Tarif personnalisé",
         "customUntil": "Convenu jusqu'au {date}"
       },
@@ -4517,7 +4517,9 @@
         "talkToSales": "Contacter l'équipe commerciale",
         "suggested": "Conseillé pour votre taille",
         "bySeats": "Prix selon le nombre de places",
-        "addCountry": "Ajoutez le pays de votre organisation dans les <link>Paramètres</link> pour ne voir que les formules dans votre devise."
+        "addCountry": "Ajoutez le pays de votre organisation dans les <link>Paramètres</link> pour ne voir que les formules dans votre devise.",
+        "otherTitle": "Choisir une autre offre",
+        "otherBody": "Rien n'est facturé pour celle que vous n'avez pas payée."
       },
       "seats": {
         "title": "Modifier les places",
@@ -4532,7 +4534,6 @@
         "rules": "Les ajouts prennent effet immédiatement au prorata ; les réductions s'appliquent au renouvellement, le {date}.",
         "needs": "Modifier les places nécessite <code></code>.",
         "queued": "Prévu : passage à <strong>{count, number}</strong> places le {date} — {amount} au renouvellement.",
-        "afterFirstPayment": "Vous pourrez modifier les places une fois la première facture payée.",
         "salesNote": "Votre formule ne couvre pas autant de places. <link>Contactez l'équipe commerciale</link> pour une formule plus grande.",
         "range": "Cette formule couvre de {min, number} à {max, number} places.",
         "atLeast": "Cette formule exige au moins {min, number} places.",
@@ -4578,7 +4579,8 @@
       "errors": {
         "noProvider": "Nous ne pouvons pas encore accepter de paiement dans cette devise.",
         "talkToSales": "Ceci est mis en place par notre équipe commerciale. Contactez-la et nous nous en occupons.",
-        "paymentUnconfirmed": "Un paiement précédent pour cette facture est encore en cours de confirmation. Réessayez dans quelques minutes."
+        "paymentUnconfirmed": "Un paiement précédent pour cette facture est encore en cours de confirmation. Réessayez dans quelques minutes.",
+        "alreadyPaid": "Votre paiement précédent a été accepté, cette offre a donc commencé. Actualisez la page pour la voir."
       }
     },
     "settings": {

@@ -64,6 +64,7 @@ describe("billingErrorKey", () => {
     expect(billingErrorKey("billing.no_provider")).toBe("noProvider");
     expect(billingErrorKey("billing.talk_to_sales")).toBe("talkToSales");
     expect(billingErrorKey("billing.payment_unconfirmed")).toBe("paymentUnconfirmed");
+    expect(billingErrorKey("billing.already_paid")).toBe("alreadyPaid");
   });
 
   it("returns null for any other code, so the service's message is shown", () => {

@@ -1,0 +1,148 @@
+"use client";
+
+import { useApi } from "@datarango/api";
+
+/**
+ * One person's own plan and purchases (`/staff/users/{id}/billing`), answered
+ * by economy. Reading needs billing:people:view; restoring and ending a plan
+ * need :manage, and refunding needs :refund.
+ */
+
+export interface PersonSubscription {
+  id: string;
+  planName: string;
+  currency: string;
+  unitAmountMinor: number;
+  interval: "monthly" | "yearly";
+  /** "incomplete" is a checkout nobody paid: it gives no access. */
+  status: "incomplete" | "active" | "pastDue" | "suspended" | "cancelled";
+  currentPeriodEnd: string;
+  cancelAtPeriodEnd: boolean;
+}
+
+export interface PersonInvoice {
+  id: string;
+  number: number;
+  status: "open" | "paid" | "uncollectible" | "void" | "noCharge" | "refunded";
+  currency: string;
+  totalMinor: number;
+  issuedAt: string;
+}
+
+export interface PersonCoursePurchase {
+  id: string;
+  courseId: string;
+  currency: string;
+  amountMinor: number;
+  status: "pending" | "paid" | "granted" | "declined" | "refunded";
+  createdAt: string;
+}
+
+export interface PersonTokenPurchase {
+  id: string;
+  tokens: number;
+  currency: string;
+  amountMinor: number;
+  status: "pending" | "paid" | "declined" | "refunded";
+  createdAt: string;
+}
+
+export type PurchaseKind = "course" | "tokens" | "plan";
+
+export interface PersonBilling {
+  subscription: PersonSubscription | null;
+  invoices: PersonInvoice[];
+  courses: PersonCoursePurchase[];
+  tokens: PersonTokenPurchase[];
+  history: { action: string; kind: string; reason: string; actorId: string; at: string }[];
+}
+
+export interface Purchase {
+  /** The invoice, course purchase or token purchase; unique with `kind`. */
+  id: string;
+  kind: PurchaseKind;
+  name: string;
+  courseId?: string;
+  currency: string;
+  amountMinor: number;
+  status: string;
+  at: string;
+  canRestore: boolean;
+  canRefund: boolean;
+}
+
+/** Everything the person bought or was billed for, newest first. */
+export const purchasesOf = (billing: PersonBilling): Purchase[] =>
+  [
+    ...billing.invoices
+      .filter((i) => i.status !== "noCharge")
+      .map((i) => ({
+        id: i.id,
+        kind: "plan" as const,
+        name: `Plan invoice ${i.number}`,
+        currency: i.currency,
+        amountMinor: i.totalMinor,
+        status: i.status,
+        at: i.issuedAt,
+        // A plan is restored as a whole, from its own card.
+        canRestore: false,
+        canRefund: i.status === "paid",
+      })),
+    ...billing.courses.map((c) => ({
+      id: c.id,
+      kind: "course" as const,
+      name: "Course",
+      courseId: c.courseId,
+      currency: c.currency,
+      amountMinor: c.amountMinor,
+      status: c.status === "granted" ? "paid" : c.status,
+      at: c.createdAt,
+      canRestore: c.status !== "refunded",
+      canRefund: c.status === "paid" || c.status === "granted",
+    })),
+    ...billing.tokens.map((p) => ({
+      id: p.id,
+      kind: "tokens" as const,
+      name: `${p.tokens.toLocaleString()} tokens`,
+      currency: p.currency,
+      amountMinor: p.amountMinor,
+      status: p.status,
+      at: p.createdAt,
+      canRestore: p.status !== "refunded",
+      canRefund: p.status === "paid",
+    })),
+  ].sort((a, b) => b.at.localeCompare(a.at));
+
+const PERSON_BILLING = ["staff-person-billing"];
+/** A refund takes tokens back, so the wallet on the same page moves too. */
+const AFFECTED = [PERSON_BILLING, ["staff-user-wallet"], ["staff-learners"]];
+
+export const usePersonBilling = (userId: string, enabled: boolean) =>
+  useApi.query<PersonBilling>([...PERSON_BILLING, userId], `/staff/users/${userId}/billing`, {
+    orgScoped: false,
+    enabled,
+  });
+
+export const useRestorePurchase = () =>
+  useApi.mutation<
+    { userId: string; kind: PurchaseKind; id?: string; reason: string },
+    PersonBilling
+  >((v) => `/staff/users/${v.userId}/billing/restore`, {
+    invalidates: AFFECTED,
+    toast: { success: "Purchase restored" },
+  });
+
+export const useRefundPurchase = () =>
+  useApi.mutation<
+    { userId: string; kind: PurchaseKind; id: string; reason: string },
+    PersonBilling
+  >((v) => `/staff/users/${v.userId}/billing/refund`, {
+    invalidates: AFFECTED,
+    toast: { success: "Payment refunded" },
+  });
+
+export const useEndPersonPlan = () =>
+  useApi.mutation<{ userId: string; now: boolean; reason: string }, PersonBilling>(
+    (v) => `/staff/users/${v.userId}/billing/end-plan`,
+    { invalidates: AFFECTED, toast: { success: "Plan updated" } },
+  );

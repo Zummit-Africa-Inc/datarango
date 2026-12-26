@@ -3,13 +3,10 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
-  Button,
-  ConfirmDestructive,
   DataTable,
   PageLayout,
   PropertyList,
@@ -19,12 +16,15 @@ import {
 } from "@datarango/ui";
 
 import { Notice, formatDate, formatRelative } from "@/components/people-ui";
-import { signInMethods, usePlatformUser, useSetUserActive } from "@/hooks/people";
+import { UserActions, UserHistory, UserHoldNotice } from "@/components/user-actions";
+import { UserLearning, UserPayments } from "@/components/user-billing";
+import { accountState, signInMethods, usePlatformUser } from "@/hooks/people";
 
 /**
- * One user. Staff see what the account is and where it belongs; with
- * users:accounts:manage they can suspend or restore it. Creating users and
- * verifying emails are deliberately not here.
+ * One user: what the account is, where it belongs, what they paid for, and
+ * everything staff can do about it, each behind its own permission and with a
+ * reason. Creating users, setting passwords and marking an email verified are
+ * deliberately not here.
  */
 export default function UserPage() {
   const { userId } = useParams<{ userId: string }>();
@@ -52,18 +52,15 @@ export default function UserPage() {
 }
 
 const UserDetail = ({ userId }: { userId: string }) => {
-  const canManage = useStaffPermission("users:accounts:manage");
   const canSeeOrgs = useStaffPermission("orgs:organizations:view");
   const { data: user, isLoading, error } = usePlatformUser(userId);
-  const setActive = useSetUserActive();
-  const [confirming, setConfirming] = useState(false);
 
   if (isLoading) return <Skeleton skeleton="page" />;
   if (!user) {
     return <Notice title="User not found" body={error?.message ?? "No user has that id."} />;
   }
 
-  const suspended = !!user.deactivatedAt;
+  const state = accountState(user);
 
   return (
     <div className="space-y-6">
@@ -72,29 +69,17 @@ const UserDetail = ({ userId }: { userId: string }) => {
           <p className="font-display text-foreground text-xl">{user.displayName}</p>
           <p className="text-muted-foreground text-sm">{user.email}</p>
           <div className="mt-2 flex flex-wrap gap-1">
-            {suspended ? (
-              <Badge tone="danger">Suspended</Badge>
-            ) : (
-              <Badge tone="success">Active</Badge>
-            )}
+            <Badge tone={state === "Active" ? "success" : "danger"}>{state}</Badge>
             {!user.emailVerified && <Badge tone="warning">Email not verified</Badge>}
             <Badge appearance="outline" tone="neutral">
               {user.kind === "organisation" ? "Organization member" : "Individual"}
             </Badge>
           </div>
         </div>
-        {canManage && (
-          <Button
-            variant={suspended ? "secondary" : "destructive"}
-            disabled={setActive.isPending}
-            onClick={() =>
-              suspended ? setActive.mutate({ userId, active: true }) : setConfirming(true)
-            }
-          >
-            {suspended ? "Restore account" : "Suspend account"}
-          </Button>
-        )}
       </div>
+
+      <UserHoldNotice user={user} />
+      <UserActions user={user} />
 
       <section className="border-border bg-card rounded-xs border p-5">
         <h2 className="text-foreground mb-2 text-sm font-medium">Account</h2>
@@ -104,11 +89,13 @@ const UserDetail = ({ userId }: { userId: string }) => {
             { label: "Last sign-in", value: formatRelative(user.lastSignInAt) },
             { label: "Signs in with", value: signInMethods(user) },
             { label: "Two-factor", value: user.mfaEnabled ? "On" : "Off" },
-            { label: "Suspended", value: suspended ? formatDate(user.deactivatedAt) : "No" },
             { label: "User id", value: <span className="font-mono text-xs">{user.userId}</span> },
           ]}
         />
       </section>
+
+      {!user.deletedAt && <UserLearning userId={user.userId} name={user.displayName} />}
+      <UserPayments userId={user.userId} name={user.displayName} />
 
       <section className="space-y-2">
         <h2 className="text-foreground text-sm font-medium">Organizations</h2>
@@ -123,19 +110,7 @@ const UserDetail = ({ userId }: { userId: string }) => {
         />
       </section>
 
-      {confirming && (
-        <ConfirmDestructive
-          open
-          onOpenChange={(open) => !open && setConfirming(false)}
-          title={`Suspend ${user.displayName}?`}
-          description="They are signed out and can't sign in until restored. Their courses, progress and memberships are kept."
-          confirmLabel="Hold to suspend"
-          pending={setActive.isPending}
-          onConfirm={() =>
-            setActive.mutate({ userId, active: false }, { onSuccess: () => setConfirming(false) })
-          }
-        />
-      )}
+      <UserHistory user={user} />
     </div>
   );
 };

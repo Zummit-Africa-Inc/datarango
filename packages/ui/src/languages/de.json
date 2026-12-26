@@ -1243,7 +1243,7 @@
       "notReadyYet": "Wir richten deinen Studierendenpreis noch ein. Versuch es in ein paar Sekunden erneut.",
       "renewsOn": "Verlängert sich am {date}.",
       "endsOn": "Gekündigt. Er bleibt bis zum {date} aktiv.",
-      "incomplete": "Dieser Tarif beginnt, sobald die erste Zahlung eingegangen ist.",
+      "incomplete": "Du hast diesen Tarif nicht bezahlt, deshalb hat er nicht begonnen. Bezahle, um ihn zu starten, oder wähle unten einen anderen Tarif.",
       "pastDue": "Deine letzte Verlängerung konnte nicht abgebucht werden. Bezahle sie, um deinen Tarif zu behalten.",
       "suspended": "Dieser Tarif ruht wegen einer unbezahlten Rechnung. Bezahle sie, um ihn wieder zu starten.",
       "switch": "Du bist als Studierende/r verifiziert, aber dieser Tarif läuft zum normalen Preis. Kündige ihn zum Wechseln und hol dir hier den Studierendentarif, sobald er endet.",
@@ -1256,7 +1256,8 @@
       "cancelHold": "Zum Kündigen gedrückt halten",
       "individualBody": "Du nutzt den kostenlosen Tarif. Der Individual-Tarif öffnet alle Premium-Kurse. Er verlängert sich automatisch, bis du kündigst.",
       "buyIndividual": "Individual-Tarif holen",
-      "individualNotOnSale": "Der Individual-Tarif wird gerade nicht angeboten."
+      "individualNotOnSale": "Der Individual-Tarif wird gerade nicht angeboten.",
+      "chooseOther": "Anderen Tarif wählen"
     }
   },
   "notifications": {
@@ -4478,7 +4479,6 @@
         "unpaid": "{count, plural, one {# unbezahlte Rechnung} other {# unbezahlte Rechnungen}}",
         "ends": "Endet am {date}",
         "renews": "Verlängert sich am {date}",
-        "startsWhenPaid": "Plätze starten, sobald die erste Rechnung bezahlt ist",
         "customPricing": "Individueller Preis",
         "customUntil": "Vereinbart bis {date}"
       },
@@ -4517,7 +4517,9 @@
         "talkToSales": "Vertrieb kontaktieren",
         "suggested": "Empfohlen für eure Größe",
         "bySeats": "Preis nach Anzahl der Plätze",
-        "addCountry": "Füge in den <link>Einstellungen</link> das Land deiner Organisation hinzu, um nur Tarife in deiner Währung zu sehen."
+        "addCountry": "Füge in den <link>Einstellungen</link> das Land deiner Organisation hinzu, um nur Tarife in deiner Währung zu sehen.",
+        "otherTitle": "Anderen Tarif wählen",
+        "otherBody": "Für den nicht bezahlten Tarif wird nichts berechnet."
       },
       "seats": {
         "title": "Plätze ändern",
@@ -4532,7 +4534,6 @@
         "rules": "Hinzufügen wird sofort wirksam und anteilig berechnet; Reduzieren greift bei der Verlängerung am {date}.",
         "needs": "Zum Ändern von Plätzen wird <code></code> benötigt.",
         "queued": "Vorgemerkt: Reduzierung auf <strong>{count, number}</strong> Plätze am {date} – {amount} bei Verlängerung.",
-        "afterFirstPayment": "Du kannst die Plätze ändern, sobald die erste Rechnung bezahlt ist.",
         "salesNote": "Dein Tarif deckt so viele Plätze nicht ab. <link>Sprich mit dem Vertrieb</link> über einen größeren.",
         "range": "Dieser Tarif umfasst {min, number} bis {max, number} Plätze.",
         "atLeast": "Dieser Tarif braucht mindestens {min, number} Plätze.",
@@ -4578,7 +4579,8 @@
       "errors": {
         "noProvider": "In dieser Währung können wir noch keine Zahlungen annehmen.",
         "talkToSales": "Das richtet unser Vertrieb ein. Melde dich dort, und wir kümmern uns darum.",
-        "paymentUnconfirmed": "Eine frühere Zahlung für diese Rechnung wird noch bestätigt. Versuch es in ein paar Minuten erneut."
+        "paymentUnconfirmed": "Eine frühere Zahlung für diese Rechnung wird noch bestätigt. Versuch es in ein paar Minuten erneut.",
+        "alreadyPaid": "Deine frühere Zahlung ist eingegangen, der Tarif hat also begonnen. Lade die Seite neu, um ihn zu sehen."
       }
     },
     "settings": {
