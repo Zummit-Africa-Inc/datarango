@@ -618,6 +618,42 @@ export const formatMoney = (minor: number, currency: string) => {
   }
 };
 
+// ── Student discount domain lists ────────────────────────────────────────────
+
+export type StudentDomainList = "allow" | "block";
+
+/** One domain on the student discount lists. It covers its subdomains too. */
+export interface StudentDomain {
+  id: string;
+  domain: string;
+  list: StudentDomainList;
+  /** The institution's name (allow) or the reason (block). */
+  note: string;
+  addedAt: string;
+  addedBy: string | null;
+}
+
+const STUDENT_DOMAINS = ["staff-student-domains"];
+
+export const useStudentDomains = (enabled = true) =>
+  useApi.query<{ domains: StudentDomain[] }>(STUDENT_DOMAINS, "/staff/student-domains", {
+    orgScoped: false,
+    enabled,
+  });
+
+export const useAddStudentDomain = () =>
+  useApi.mutation<{ domain: string; list: StudentDomainList; note: string }, unknown>(
+    "/staff/student-domains",
+    { method: "POST", invalidates: [STUDENT_DOMAINS], toast: { success: "Domain added" } },
+  );
+
+export const useRemoveStudentDomain = () =>
+  useApi.mutation<{ id: string }, unknown>((v) => `/staff/student-domains/${v.id}`, {
+    method: "DELETE",
+    invalidates: [STUDENT_DOMAINS],
+    toast: { success: "Domain removed" },
+  });
+
 // ── Audit (platform) ─────────────────────────────────────────────────────────
 
 export const AUDIT_CATEGORIES = ["membership", "billing", "accountSecurity", "content"] as const;

@@ -253,6 +253,9 @@ const Subscriptions = () => {
           <Button asChild size="sm" variant="secondary">
             <Link href="/billing/plans">Plans and pricing</Link>
           </Button>
+          <Button asChild size="sm" variant="secondary">
+            <Link href="/billing/student-domains">Student domains</Link>
+          </Button>
         </div>
       </div>
 
