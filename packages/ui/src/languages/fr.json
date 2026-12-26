@@ -1255,7 +1255,10 @@
       "cancelTitle": "Annuler votre offre ?",
       "cancelBody": "Elle reste active jusqu'au {date} et ne sera pas renouvelée. Cette action est irréversible, mais vous pourrez vous réabonner ensuite.",
       "cancelled": "Offre annulée",
-      "cancelHold": "Maintenir pour annuler l'offre"
+      "cancelHold": "Maintenir pour annuler l'offre",
+      "individualBody": "Vous êtes sur l'offre gratuite. L'offre Individuel ouvre tous les cours premium. Elle se renouvelle automatiquement jusqu'à ce que vous l'annuliez.",
+      "buyIndividual": "Prendre l'offre Individuel",
+      "individualNotOnSale": "L'offre Individuel n'est pas en vente pour le moment."
     }
   },
   "notifications": {
@@ -1816,6 +1819,31 @@
       "eyebrow": "Tarifs",
       "lede": "Une offre gratuite qui n'expire jamais, puis à vous de choisir : abonnez-vous pour tout, achetez un cours ou dépensez les jetons que vous avez gagnés. Les organisations paient un tarif mensuel fixe par siège, et chaque membre avec un siège accède à tout le catalogue.",
       "title": "Commencez gratuitement. Évoluez comme vous voulez"
+    },
+    "prices": {
+      "billing": "Période de facturation",
+      "monthly": "Mensuel",
+      "yearly": "Annuel",
+      "currency": "Devise",
+      "from": "À partir de {price}",
+      "perMonth": "par mois",
+      "perSeat": "par siège, par mois",
+      "billedYearly": "Facturé annuellement",
+      "yearlyTotal": "{price} facturés une fois par an",
+      "yearlyTotalSeat": "{price} par siège, facturés une fois par an",
+      "inclVat": "TVA incluse",
+      "exclVat": "Hors TVA",
+      "student": "{price} par mois pour les étudiants vérifiés",
+      "subscribe": "S'abonner",
+      "currencyNote": "Vous choisissez la devise de paiement au moment de vous abonner.",
+      "bandsTitle": "Prix Entreprise selon la taille",
+      "bandsLede": "Contrats annuels à partir de 26 sièges. Le nombre de sièges fixe un tarif unique, appliqué à chaque siège.",
+      "seats": "Sièges",
+      "bandPrice": "Par siège, par mois",
+      "seatsRange": "{min, number} à {max, number}",
+      "seatsUp": "{min, number} et plus",
+      "talkToSales": "Parler à l'équipe commerciale",
+      "bandsNote": "Hors TVA, facturé annuellement. Un contrat ne coûte jamais moins que le plus grand de la tranche inférieure."
     }
   },
   "forTeams": {

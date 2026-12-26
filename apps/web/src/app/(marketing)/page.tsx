@@ -9,6 +9,7 @@ import {
   Teams,
   Testimonials,
 } from "@/components/marketing/sections";
+import { getPriceBook, guessCurrency } from "@/lib/price-book";
 import { getPublicCatalog } from "@/lib/public-catalog";
 
 // Rendered per request: prerendering at build time would bake in an empty
@@ -23,7 +24,11 @@ export const dynamic = "force-dynamic";
  */
 export default async function Home() {
   const t = await getTranslations("home.pricing");
-  const catalog = await getPublicCatalog(1);
+  const [catalog, book, currency] = await Promise.all([
+    getPublicCatalog(1),
+    getPriceBook(),
+    guessCurrency(),
+  ]);
 
   return (
     <main>
@@ -41,7 +46,7 @@ export default async function Home() {
           <p className="text-foreground-muted mt-4 text-lg">{t("lede")}</p>
         </div>
       </section>
-      <PricingPlans />
+      <PricingPlans book={book} initialCurrency={currency} />
       <FinalCta />
     </main>
   );
