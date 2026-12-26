@@ -3144,7 +3144,55 @@
       "added": "{title} hinzugefügt (Version {version})",
       "where": "In {path}: {files, plural, one {# Datei} other {# Dateien}}",
       "linksSkipped": "{count, plural, one {# Link wurde nicht kopiert} other {# Links wurden nicht kopiert}}. Öffne Links auf der Datensatzseite.",
-      "slow": "Große Datensätze können einige Minuten zum Kopieren brauchen."
+      "slow": "Große Datensätze können einige Minuten zum Kopieren brauchen.",
+      "help": {
+        "open": "So verwendest du einen Datensatz",
+        "title": "Einen Datensatz im Notebook verwenden",
+        "description": "Führe jeden Schritt in einer eigenen Zelle aus, von oben nach unten.",
+        "copy": "Kopieren",
+        "copied": "Kopiert",
+        "problemsTitle": "Wenn etwas nicht klappt",
+        "steps": {
+          "add": {
+            "title": "Datensatz hinzufügen",
+            "body": "Wähle über dem Notebook Datensatz hinzufügen und such dir einen aus. Seine Dateien werden in den Ordner <c>datasets/</c> kopiert."
+          },
+          "find": {
+            "title": "Datei finden",
+            "body": "Das listet alle hinzugefügten Dateien mit ihrem vollständigen Pfad auf."
+          },
+          "load": {
+            "title": "In eine Tabelle laden",
+            "body": "Ersetze den Pfad durch einen aus dem vorherigen Schritt. Für eine Datei mit der Endung <c>.json</c> nimm stattdessen <c>pd.read_json</c>. <c>df</c> ist jetzt deine Tabelle, und <c>df.head()</c> zeigt ihre ersten fünf Zeilen."
+          },
+          "check": {
+            "title": "Inhalt prüfen",
+            "body": "Sieh dir die Spaltennamen, ihre Typen, fehlende Werte und den Wertebereich jeder Zahlenspalte an."
+          },
+          "plot": {
+            "title": "Erstes Diagramm zeichnen",
+            "body": "Das zeichnet ein Histogramm für jede Zahlenspalte. Stelle danach eine Frage an die Daten und stelle die Spalten dar, die sie beantworten könnten."
+          }
+        },
+        "problems": {
+          "noOutput": {
+            "title": "Die Zelle lief, zeigt aber nichts an",
+            "body": "Ein Notebook zeigt nur das Ergebnis der letzten Zeile einer Zelle. Verschiebe die Zeile ans Ende oder setze sie in <c>print()</c>."
+          },
+          "notFound": {
+            "title": "<c>FileNotFoundError</c>",
+            "body": "Der Pfad passt zu keiner Datei. Führe Schritt 2 noch einmal aus und kopiere den Pfad genau."
+          },
+          "notDefined": {
+            "title": "<c>NameError: name 'df' is not defined</c>",
+            "body": "Der Kernel wurde neu gestartet oder eine frühere Zelle wurde nicht ausgeführt. Führe die Zellen noch einmal von oben aus."
+          },
+          "readOnly": {
+            "title": "Du kannst eine Datensatzdatei nicht überschreiben",
+            "body": "Datensatzdateien sind schreibgeschützt. Speichere eine eigene Kopie mit <c>df.to_csv(\"my_data.csv\", index=False)</c>."
+          }
+        }
+      }
     },
     "title": "Notebooks",
     "subtitle": "Ein eigener Jupyter-Kernel für die Arbeit mit Kursmaterial und Datensätzen.",
