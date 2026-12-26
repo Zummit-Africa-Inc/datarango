@@ -1795,7 +1795,7 @@
       },
       "q5": {
         "question": "How does billing work for organizations?",
-        "answer": "A per-seat monthly subscription. You license a number of seats and each active member consumes one. Seated members get unlimited access to the catalog, so assigning a course is how you direct and track their learning — it never adds to the bill. Adding people mid-cycle prorates the new seats; removing someone frees their seat straight away, and a reduction in seat count takes effect at your next renewal."
+        "answer": "A per-seat subscription. On Teams you pay for the people enrolled, not for the plan's limit: 20 members, 20 seats. Seated members get unlimited access to the catalog, so assigning a course is how you direct and track their learning — it never adds to the bill. Someone added mid-cycle is charged straight away for the days left, then joins everyone else on the next invoice. Removing someone frees their seat at once and lowers your next renewal."
       },
       "q6": {
         "question": "What happens if our organization stops paying?",
@@ -4511,7 +4511,7 @@
       },
       "free": {
         "title": "This organization is on the free tier",
-        "body": "Members can join and learn freely. A paid plan licenses seats — a seat is consumed per active membership, and joiners take a free one whenever the org has spare capacity.",
+        "body": "Members can join and learn freely. With a paid plan, everyone in your organization gets full access and you pay for the people enrolled.",
         "needs": "Starting a subscription needs <code></code>.",
         "seats": "Seats",
         "starting": "Starting…",
@@ -4542,7 +4542,7 @@
         "atLeast": "This plan needs at least {min, number} seats.",
         "atLimit": "You have all {max, number} seats this plan allows. <link>Talk to sales</link> about a larger one.",
         "aboveMaximum": "This plan stops at {max, number} seats. <link>Talk to sales</link> about a larger one.",
-        "preview": "Adding {count, plural, one {# seat} other {# seats}} now adds <strong>{amount}</strong> to your next invoice: {remaining, number} of {total, number} days are left in this period.",
+        "preview": "Adding {count, plural, one {# seat} other {# seats}} costs <strong>{amount}</strong>, billed right away: {remaining, number} of {total, number} days are left in this period.",
         "previewNoCharge": "Adding {count, plural, one {# seat} other {# seats}} now adds nothing to your next invoice for this period.",
         "previewLoading": "Working out the charge…"
       },
@@ -4593,6 +4593,23 @@
         "give": "Give a seat",
         "giveTo": "Give {name} a seat",
         "more": "{count, plural, one {And # more} other {And # more}}"
+      },
+      "people": {
+        "title": "People on this plan",
+        "count": "{count, plural, one {# person} other {# people}}",
+        "renewal": "You pay for the people in your organization. Your next invoice, on {date}, covers everyone: <strong>{amount}</strong>.",
+        "minimum": "This plan bills for at least {min, number} people.",
+        "adding": "Adding someone now costs <strong>{amount}</strong> for the days left. We charge it right away, and they get access once it's paid.",
+        "manage": "Manage members",
+        "full": "You have all {max, number} people this plan allows. <link>Talk to sales</link> about a larger one.",
+        "waiting": "{count, plural, one {# person is} other {# people are}} waiting for access until invoice {invoice} is paid.",
+        "pay": "Pay {amount}",
+        "forPeople": "{count, plural, one {# person} other {# people}}: <strong>{amount}</strong>",
+        "minimumNote": "You pay for the people in your organization, with a minimum of {min, number}. Anyone you add later is charged for the days left, then joins everyone on the next invoice.",
+        "tooMany": "Your organization has {count, number} people and this plan stops at {max, number}. <link>Talk to sales</link> about a larger one.",
+        "chargeAll": "Pay {amount} and add them",
+        "chargeNote": "They don't have the plan's access yet. New members are charged automatically within a minute or two.",
+        "overLimit": "This plan stops at {max, number} people. <link>Talk to sales</link> about a larger one."
       }
     },
     "settings": {

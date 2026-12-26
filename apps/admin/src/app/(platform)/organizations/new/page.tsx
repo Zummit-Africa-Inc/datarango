@@ -90,7 +90,10 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
 
   const plans = (planData?.plans ?? []).filter((p) => p.audience === "business");
   const plan = plans.find((p) => p.code === planCode);
-  const seatCount = Number.parseInt(seats, 10);
+  // Teams is billed for the people enrolled. A new organization has only its
+  // owner, so it starts at the plan's minimum of 2.
+  const byMember = plan?.tier === "teams";
+  const seatCount = byMember ? 2 : Number.parseInt(seats, 10);
   const billing = canBill && billNow;
   // Only a plan sold by the seat has a per-seat price to negotiate.
   const negotiating = billing && canNegotiate && negotiated && plan?.kind === "perSeat";
@@ -216,14 +219,22 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
                   </SelectContent>
                 </Select>
               </Field>
-              <Field label="Seats" htmlFor="org-seats">
-                <Input
-                  id="org-seats"
-                  inputMode="numeric"
-                  value={seats}
-                  onChange={(e) => setSeats(e.target.value.replace(/\D/g, ""))}
-                />
-              </Field>
+              {byMember ? (
+                <Field label="Seats">
+                  <p className="text-muted-foreground flex min-h-9 items-center text-sm">
+                    Billed for the people enrolled, at least 2. More are charged as they join.
+                  </p>
+                </Field>
+              ) : (
+                <Field label="Seats" htmlFor="org-seats">
+                  <Input
+                    id="org-seats"
+                    inputMode="numeric"
+                    value={seats}
+                    onChange={(e) => setSeats(e.target.value.replace(/\D/g, ""))}
+                  />
+                </Field>
+              )}
               <Field label="Estimated charge">
                 <p className="text-foreground flex h-9 items-center text-sm">
                   {plan && seatCount > 0 && unitMinor > 0

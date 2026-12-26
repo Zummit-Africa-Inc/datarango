@@ -1795,7 +1795,7 @@
       },
       "q5": {
         "question": "Malipo yanafanyaje kazi kwa mashirika?",
-        "answer": "Usajili wa kila mwezi kwa kila kiti. Unanunua idadi ya viti na kila mwanachama hai anatumia kimoja. Wanachama wenye viti wana ufikiaji usio na kikomo wa katalogi, kwa hiyo kukabidhi kozi ni njia ya kuelekeza na kufuatilia kujifunza kwao — haiongezi bili kamwe. Kuongeza watu katikati ya mzunguko hutozwa kwa uwiano; kuondoa mtu huachilia kiti chake mara moja, na kupunguza idadi ya viti kunaanza kutumika katika usasishaji unaofuata."
+        "answer": "Usajili kwa kila nafasi. Kwenye Teams unalipia watu waliosajiliwa, si kikomo cha mpango: wanachama 20, nafasi 20. Wanachama wenye nafasi wanapata katalogi yote bila kikomo, hivyo kupanga kozi ni njia ya kuongoza na kufuatilia kujifunza kwao — hakuongezi bili kamwe. Anayeongezwa katikati ya kipindi analipiwa mara moja kwa siku zilizobaki, kisha anajiunga na wengine kwenye ankara inayofuata. Kumwondoa mtu kunafungua nafasi yake mara moja na kupunguza malipo yako yajayo."
       },
       "q6": {
         "question": "Itakuwaje shirika letu likiacha kulipa?",
@@ -4511,7 +4511,7 @@
       },
       "free": {
         "title": "Shirika hili liko kwenye mpango wa bure",
-        "body": "Wanachama wanaweza kujiunga na kujifunza bure. Mpango wa kulipia unatoa leseni za nafasi — kila uanachama hai unachukua nafasi moja, na anayejiunga anapata nafasi wazi kila shirika linapokuwa na uwezo.",
+        "body": "Wanachama wanaweza kujiunga na kujifunza bure. Kwa mpango wa kulipia, kila mtu kwenye shirika lako anapata ufikiaji kamili na unalipia watu waliosajiliwa.",
         "needs": "Kuanzisha usajili kunahitaji <code></code>.",
         "seats": "Nafasi",
         "starting": "Inaanzisha…",
@@ -4542,7 +4542,7 @@
         "atLeast": "Mpango huu unahitaji angalau nafasi {min, number}.",
         "atLimit": "Una nafasi zote {max, number} zinazoruhusiwa na mpango huu. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi.",
         "aboveMaximum": "Mpango huu unaishia nafasi {max, number}. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi.",
-        "preview": "Kuongeza {count, plural, one {nafasi #} other {nafasi #}} sasa kunaongeza <strong>{amount}</strong> kwenye ankara yako ijayo: zimebaki siku {remaining, number} kati ya {total, number} katika kipindi hiki.",
+        "preview": "Kuongeza {count, plural, one {nafasi #} other {nafasi #}} kunagharimu <strong>{amount}</strong>, inayotozwa mara moja: zimebaki siku {remaining, number} kati ya {total, number} katika kipindi hiki.",
         "previewNoCharge": "Kuongeza {count, plural, one {nafasi #} other {nafasi #}} sasa hakuongezi chochote kwenye ankara yako ijayo kwa kipindi hiki.",
         "previewLoading": "Tunakokotoa gharama…"
       },
@@ -4593,6 +4593,23 @@
         "give": "Mpe nafasi",
         "giveTo": "Mpe {name} nafasi",
         "more": "{count, plural, one {Na # zaidi} other {Na # zaidi}}"
+      },
+      "people": {
+        "title": "Watu kwenye mpango huu",
+        "count": "{count, plural, one {Mtu #} other {Watu #}}",
+        "renewal": "Unalipia watu walio kwenye shirika lako. Ankara yako ijayo, tarehe {date}, inajumuisha kila mtu: <strong>{amount}</strong>.",
+        "minimum": "Mpango huu unatoza angalau watu {min, number}.",
+        "adding": "Kuongeza mtu sasa kunagharimu <strong>{amount}</strong> kwa siku zilizobaki. Tunatoza mara moja, na atapata ufikiaji baada ya malipo.",
+        "manage": "Simamia wanachama",
+        "full": "Una watu wote {max, number} wanaoruhusiwa na mpango huu. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi.",
+        "waiting": "{count, plural, one {Mtu # anasubiri} other {Watu # wanasubiri}} ufikiaji hadi ankara {invoice} ilipwe.",
+        "pay": "Lipa {amount}",
+        "forPeople": "{count, plural, one {Mtu #} other {Watu #}}: <strong>{amount}</strong>",
+        "minimumNote": "Unalipia watu walio kwenye shirika lako, angalau {min, number}. Utakayemwongeza baadaye atatozwa kwa siku zilizobaki, kisha atajiunga na wengine kwenye ankara inayofuata.",
+        "tooMany": "Shirika lako lina watu {count, number} na mpango huu unaishia {max, number}. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi.",
+        "chargeAll": "Lipa {amount} na uwaongeze",
+        "chargeNote": "Bado hawana ufikiaji wa mpango. Wanachama wapya hutozwa kiotomatiki ndani ya dakika moja au mbili.",
+        "overLimit": "Mpango huu unaishia watu {max, number}. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi."
       }
     },
     "settings": {

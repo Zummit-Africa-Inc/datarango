@@ -1795,7 +1795,7 @@
       },
       "q5": {
         "question": "Como funciona a faturação para organizações?",
-        "answer": "Uma subscrição mensal por lugar. Licencia um número de lugares e cada membro ativo ocupa um. Os membros com lugar têm acesso ilimitado ao catálogo, por isso atribuir um curso serve para orientar e acompanhar a aprendizagem — nunca aumenta a fatura. Pessoas adicionadas a meio do ciclo pagam proporcionalmente; remover alguém liberta o lugar de imediato, e uma redução no número de lugares aplica-se na renovação seguinte."
+        "answer": "Uma subscrição por lugar. No Teams paga pelas pessoas inscritas, não pelo limite do plano: 20 membros, 20 lugares. Os membros com lugar têm acesso ilimitado ao catálogo, por isso atribuir um curso serve para orientar e acompanhar a aprendizagem — nunca aumenta a fatura. Quem entra a meio do período é cobrado de imediato pelos dias restantes e depois junta-se a todos na fatura seguinte. Remover alguém liberta logo o lugar e reduz a próxima renovação."
       },
       "q6": {
         "question": "O que acontece se a nossa organização deixar de pagar?",
@@ -4511,7 +4511,7 @@
       },
       "free": {
         "title": "Esta organização está no plano gratuito",
-        "body": "Os membros podem entrar e aprender livremente. Um plano pago licencia lugares — cada adesão ativa ocupa um lugar, e quem entra fica com um livre sempre que a organização tiver capacidade.",
+        "body": "Os membros podem entrar e aprender livremente. Com um plano pago, todos na organização têm acesso completo e paga pelas pessoas inscritas.",
         "needs": "Iniciar uma subscrição requer <code></code>.",
         "seats": "Lugares",
         "starting": "A iniciar…",
@@ -4542,7 +4542,7 @@
         "atLeast": "Este plano exige pelo menos {min, number} lugares.",
         "atLimit": "Tem os {max, number} lugares que este plano permite. <link>Fale com a equipa comercial</link> sobre um plano maior.",
         "aboveMaximum": "Este plano vai até {max, number} lugares. <link>Fale com a equipa comercial</link> sobre um plano maior.",
-        "preview": "Acrescentar {count, plural, one {# lugar} other {# lugares}} agora soma <strong>{amount}</strong> à sua próxima fatura: restam {remaining, number} de {total, number} dias neste período.",
+        "preview": "Acrescentar {count, plural, one {# lugar} other {# lugares}} custa <strong>{amount}</strong>, cobrado de imediato: restam {remaining, number} de {total, number} dias neste período.",
         "previewNoCharge": "Acrescentar {count, plural, one {# lugar} other {# lugares}} agora não soma nada à sua próxima fatura neste período.",
         "previewLoading": "A calcular o valor…"
       },
@@ -4593,6 +4593,23 @@
         "give": "Dar lugar",
         "giveTo": "Dar lugar a {name}",
         "more": "{count, plural, one {E mais #} other {E mais #}}"
+      },
+      "people": {
+        "title": "Pessoas neste plano",
+        "count": "{count, plural, one {# pessoa} other {# pessoas}}",
+        "renewal": "Paga pelas pessoas da sua organização. A próxima fatura, em {date}, cobre todos: <strong>{amount}</strong>.",
+        "minimum": "Este plano cobra no mínimo {min, number} pessoas.",
+        "adding": "Adicionar alguém agora custa <strong>{amount}</strong> pelos dias restantes. Cobramos de imediato e a pessoa tem acesso assim que estiver pago.",
+        "manage": "Gerir membros",
+        "full": "Tem as {max, number} pessoas que este plano permite. <link>Fale com a equipa comercial</link> sobre um plano maior.",
+        "waiting": "{count, plural, one {# pessoa aguarda} other {# pessoas aguardam}} acesso até a fatura {invoice} ser paga.",
+        "pay": "Pagar {amount}",
+        "forPeople": "{count, plural, one {# pessoa} other {# pessoas}}: <strong>{amount}</strong>",
+        "minimumNote": "Paga pelas pessoas da sua organização, com um mínimo de {min, number}. Quem adicionar depois é cobrado pelos dias restantes e junta-se a todos na fatura seguinte.",
+        "tooMany": "A sua organização tem {count, number} pessoas e este plano vai até {max, number}. <link>Fale com a equipa comercial</link> sobre um plano maior.",
+        "chargeAll": "Pagar {amount} e adicionar",
+        "chargeNote": "Ainda não têm o acesso do plano. Os novos membros são cobrados automaticamente em um ou dois minutos.",
+        "overLimit": "Este plano vai até {max, number} pessoas. <link>Fale com a equipa comercial</link> sobre um plano maior."
       }
     },
     "settings": {

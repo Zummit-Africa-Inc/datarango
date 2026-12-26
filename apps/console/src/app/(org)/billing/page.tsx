@@ -28,12 +28,13 @@ import {
   plansForOrg,
   seatRangeProblem,
   subscriptionStatusTone,
-  useAppOrigin,
   useDebounce,
   useFormatMoney,
 } from "@datarango/ui";
 import { ExportButton } from "@/components/export-button";
 import { InvoiceBadge } from "@/components/invoice-badge";
+import { useSalesUrl } from "@/hooks/sales-url";
+import { MemberBilling, MemberPrice } from "@/components/member-billing";
 import { UnseatedMembers } from "@/components/unseated-members";
 import { useFormatDate } from "@/components/console-ui";
 import { useTabParam } from "@datarango/ui";
@@ -86,6 +87,7 @@ export default function BillingPage() {
 
   const subscription = subscriptionData?.subscription ?? null;
   const customPricing = subscriptionData?.customPricing ?? null;
+  const members = subscriptionData?.members ?? null;
   const seats = seatData?.seats ?? null;
   const invoices = invoiceData?.invoices ?? [];
 
@@ -119,12 +121,14 @@ export default function BillingPage() {
       {isLoading ? (
         <Skeleton skeleton="page" />
       ) : subscription === null ? (
-        <NoSubscription canManage={canManage} orgId={activeOrgId} />
+        <NoSubscription canManage={canManage} members={members} orgId={activeOrgId} />
       ) : subscription.status === "incomplete" ? (
         // Not paid for, so not a plan: pay for it, or pick another in its place.
         <>
           <StatusBanner subscription={subscription} invoices={invoices} canManage={canManage} />
-          {canManage && <NoSubscription canManage orgId={activeOrgId} replacing />}
+          {canManage && (
+            <NoSubscription canManage members={members} orgId={activeOrgId} replacing />
+          )}
         </>
       ) : (
         <>
@@ -157,7 +161,11 @@ export default function BillingPage() {
                 seats={seats}
                 invoices={invoices}
               />
-              {seats && <SeatControl canManage={canManage} seats={seats} />}
+              {seats?.billedByMember ? (
+                <MemberBilling canManage={canManage} seats={seats} />
+              ) : (
+                seats && <SeatControl canManage={canManage} seats={seats} />
+              )}
               {seats && <UnseatedMembers canManage={canManage} orgId={activeOrgId} seats={seats} />}
             </TabPanel>
 
@@ -181,9 +189,6 @@ export default function BillingPage() {
     </PageLayout>
   );
 }
-
-/** Where "Talk to sales" goes: the contact page on the public site. */
-const useSalesUrl = () => `${useAppOrigin("web")}/contact`;
 
 /** "per seat / month", "year" and so on, for a plan or the subscription made from one. */
 const usePerPeriod = () => {
@@ -381,7 +386,9 @@ const StatusBanner = ({
   const formatDate = useFormatDate();
   const formatMoney = useFormatMoney();
   const pay = usePayInvoice();
-  const unpaid = invoices.find((i) => i.status === "open" || i.status === "uncollectible");
+  const unpaid = invoices.find(
+    (i) => (i.status === "open" || i.status === "uncollectible") && !i.holdsSeats,
+  );
 
   if (subscription.status === "active" && !subscription.cancelAtPeriodEnd) {
     return null;
@@ -475,10 +482,13 @@ const StatusBanner = ({
 
 const NoSubscription = ({
   canManage,
+  members,
   orgId,
   replacing = false,
 }: {
   canManage: boolean;
+  /** People billing knows of; `null` from a service that doesn't say. */
+  members: number | null;
   orgId: string | null;
   /** There is an unpaid checkout, which choosing a plan here replaces. */
   replacing?: boolean;
@@ -494,11 +504,15 @@ const NoSubscription = ({
   const org = orgs?.find((o) => o.id === orgId);
   const plans = plansForOrg(data?.plans ?? [], org ?? {});
   const suggested = orgTier(org?.size);
-  const seatCount = Number(seats);
+  const typedSeats = Number(seats);
+  const byMember = (plan: Plan) => plan.tier === "teams" && members !== null;
+  // Teams is billed for whoever is enrolled; other plans for a number of seats.
+  const seatsFor = (plan: Plan) =>
+    byMember(plan) ? Math.max(members ?? 0, plan.minSeats ?? 1) : typedSeats;
   // Each plan has its own seat range (Teams: 2 to 25), sent with the plan.
   const fits = (plan: Plan) =>
-    Number.isInteger(seatCount) &&
-    seatRangeProblem(seatCount, plan.minSeats ?? 1, plan.maxSeats) === null;
+    Number.isInteger(seatsFor(plan)) &&
+    seatRangeProblem(seatsFor(plan), plan.minSeats ?? 1, plan.maxSeats) === null;
 
   return (
     <>
@@ -531,11 +545,13 @@ const NoSubscription = ({
               <PlanCard
                 key={plan.code}
                 suggested={plan.tier === suggested}
-                onSubscribe={() => subscribe.mutate({ planCode: plan.code, seats: seatCount })}
+                onSubscribe={() => subscribe.mutate({ planCode: plan.code, seats: seatsFor(plan) })}
                 pending={subscribe.isPending}
                 plan={plan}
                 seatInput={
-                  plan.kind === "perSeat" ? (
+                  byMember(plan) ? (
+                    <MemberPrice members={members ?? 0} plan={plan} />
+                  ) : plan.kind === "perSeat" ? (
                     <div className="space-y-1.5">
                       <div className="w-24 space-y-1.5">
                         <Label htmlFor={`seats-${plan.code}`}>{t("seats")}</Label>
