@@ -119,6 +119,12 @@ export default function BillingPage() {
         <Skeleton skeleton="page" />
       ) : subscription === null ? (
         <NoSubscription canManage={canManage} orgId={activeOrgId} />
+      ) : subscription.status === "incomplete" ? (
+        // Not paid for, so not a plan: pay for it, or pick another in its place.
+        <>
+          <StatusBanner subscription={subscription} invoices={invoices} canManage={canManage} />
+          {canManage && <NoSubscription canManage orgId={activeOrgId} replacing />}
+        </>
       ) : (
         <>
           <StatusBanner subscription={subscription} invoices={invoices} canManage={canManage} />
@@ -150,13 +156,7 @@ export default function BillingPage() {
                 seats={seats}
                 invoices={invoices}
               />
-              {seats && (
-                <SeatControl
-                  canManage={canManage}
-                  seats={seats}
-                  awaitingFirstPayment={subscription.status === "incomplete"}
-                />
-              )}
+              {seats && <SeatControl canManage={canManage} seats={seats} />}
             </TabPanel>
 
             <TabPanel
@@ -211,8 +211,6 @@ const Summary = ({
   const share = licensed > 0 ? Math.min(100, Math.round((used / licensed) * 100)) : 0;
   const due = invoices.filter((i) => i.status === "open" || i.status === "uncollectible");
   const dueTotal = due.reduce((sum, i) => sum + i.totalMinor, 0);
-  // Bought but not paid for yet: no seat is anybody's until the first invoice clears.
-  const awaitingFirstPayment = subscription.status === "incomplete";
 
   return (
     <div className="grid gap-4 lg:grid-cols-3">
@@ -240,12 +238,10 @@ const Summary = ({
           className="mt-3"
           appearance="soft"
           tone={
-            subscription.cancelAtPeriodEnd && !awaitingFirstPayment
-              ? "danger"
-              : subscriptionStatusTone(subscription.status)
+            subscription.cancelAtPeriodEnd ? "danger" : subscriptionStatusTone(subscription.status)
           }
         >
-          {subscription.cancelAtPeriodEnd && !awaitingFirstPayment
+          {subscription.cancelAtPeriodEnd
             ? t("endsAtPeriodEnd")
             : t(`status.${subscription.status}`)}
         </Badge>
@@ -276,13 +272,8 @@ const Summary = ({
           />
         </div>
         <p className="text-muted-foreground mt-2 text-xs">
-          {awaitingFirstPayment
-            ? t("startsWhenPaid")
-            : seats
-              ? t("free", { count: seats.available })
-              : ""}
-          {!awaitingFirstPayment &&
-            seats?.pendingLicensed != null &&
+          {seats ? t("free", { count: seats.available }) : ""}
+          {seats?.pendingLicensed != null &&
             ` · ${t("pendingFrom", { count: seats.pendingLicensed, date: formatDate(seats.renewsOn) })}`}
         </p>
       </section>
@@ -480,7 +471,16 @@ const StatusBanner = ({
   );
 };
 
-const NoSubscription = ({ canManage, orgId }: { canManage: boolean; orgId: string | null }) => {
+const NoSubscription = ({
+  canManage,
+  orgId,
+  replacing = false,
+}: {
+  canManage: boolean;
+  orgId: string | null;
+  /** There is an unpaid checkout, which choosing a plan here replaces. */
+  replacing?: boolean;
+}) => {
   const t = useTranslations("console.billing.free");
   const ts = useTranslations("console.billing.seats");
   const { data } = usePlans("business");
@@ -501,8 +501,8 @@ const NoSubscription = ({ canManage, orgId }: { canManage: boolean; orgId: strin
   return (
     <>
       <div className="border-border bg-muted/40 rounded-xs border px-4 py-3 text-sm">
-        <p className="text-foreground font-medium">{t("title")}</p>
-        <p className="text-muted-foreground mt-1">{t("body")}</p>
+        <p className="text-foreground font-medium">{t(replacing ? "otherTitle" : "title")}</p>
+        <p className="text-muted-foreground mt-1">{t(replacing ? "otherBody" : "body")}</p>
       </div>
 
       {!canManage ? (
@@ -646,16 +646,7 @@ const PlanCard = ({
  * and still usable, so taking it away early would mean either refunding it or
  * confiscating something bought.
  */
-const SeatControl = ({
-  seats,
-  canManage,
-  awaitingFirstPayment,
-}: {
-  seats: SeatLedger;
-  canManage: boolean;
-  /** The first invoice is unpaid, so there is no running period to add seats to. */
-  awaitingFirstPayment: boolean;
-}) => {
+const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boolean }) => {
   const t = useTranslations("console.billing.seats");
   const salesUrl = useSalesUrl();
   const tc = useTranslations("console.common");
@@ -679,8 +670,7 @@ const SeatControl = ({
   const atLimit = max != null && seats.licensed >= max;
   // What adding these seats would put on the next invoice, asked of the service
   // once the number has settled and only for a change it would accept.
-  const adding =
-    canManage && !awaitingFirstPayment && valid && !rangeProblem && next > seats.licensed;
+  const adding = canManage && valid && !rangeProblem && next > seats.licensed;
   const previewSeats = useDebounce(adding ? next : null, 300);
   const { data: previewData, isError: previewFailed } = useSeatPreview(
     adding ? previewSeats : null,
@@ -711,9 +701,7 @@ const SeatControl = ({
         </span>
       </div>
 
-      {awaitingFirstPayment ? (
-        <p className="text-muted-foreground text-xs">{t("afterFirstPayment")}</p>
-      ) : canManage ? (
+      {canManage ? (
         <>
           <div className="flex flex-wrap items-end gap-2">
             <Button

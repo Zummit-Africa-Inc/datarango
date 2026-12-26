@@ -1243,7 +1243,7 @@
       "notReadyYet": "Ainda estamos preparando seu preço de estudante. Tente de novo em alguns segundos.",
       "renewsOn": "Renova em {date}.",
       "endsOn": "Cancelado. Continua ativo até {date}.",
-      "incomplete": "Este plano começa assim que o primeiro pagamento for aprovado.",
+      "incomplete": "Ainda não pagou este plano, por isso não começou. Pague para o iniciar ou escolha outro plano abaixo.",
       "pastDue": "O pagamento da última renovação não foi aprovado. Pague para manter seu plano.",
       "suspended": "Este plano está suspenso por causa de uma fatura não paga. Pague para reativá-lo.",
       "switch": "Você está verificado como estudante, mas este plano está no preço padrão. Para trocar, cancele-o e assine o plano de estudante aqui quando ele terminar.",
@@ -1256,7 +1256,8 @@
       "cancelHold": "Mantenha pressionado para cancelar o plano",
       "individualBody": "Você está no plano gratuito. O plano Individual abre todos os cursos premium. Ele se renova automaticamente até você cancelar.",
       "buyIndividual": "Assinar o plano Individual",
-      "individualNotOnSale": "O plano Individual não está à venda no momento."
+      "individualNotOnSale": "O plano Individual não está à venda no momento.",
+      "chooseOther": "Escolher outro plano"
     }
   },
   "notifications": {
@@ -4478,7 +4479,6 @@
         "unpaid": "{count, plural, one {# fatura por pagar} other {# faturas por pagar}}",
         "ends": "Termina a {date}",
         "renews": "Renova a {date}",
-        "startsWhenPaid": "Os lugares ficam ativos assim que a primeira fatura for paga",
         "customPricing": "Preço personalizado",
         "customUntil": "Acordado até {date}"
       },
@@ -4517,7 +4517,9 @@
         "talkToSales": "Falar com a equipa comercial",
         "suggested": "Sugerido para a sua dimensão",
         "bySeats": "Preço conforme o número de lugares",
-        "addCountry": "Adicione o país da sua organização nas <link>Definições</link> para ver apenas os planos na sua moeda."
+        "addCountry": "Adicione o país da sua organização nas <link>Definições</link> para ver apenas os planos na sua moeda.",
+        "otherTitle": "Escolher outro plano",
+        "otherBody": "Nada é cobrado pelo que não pagou."
       },
       "seats": {
         "title": "Alterar lugares",
@@ -4532,7 +4534,6 @@
         "rules": "Acrescentar tem efeito imediato e é proporcional; reduzir aplica-se na renovação, a {date}.",
         "needs": "Alterar lugares requer <code></code>.",
         "queued": "Agendado: descer para <strong>{count, number}</strong> lugares a {date} — {amount} na renovação.",
-        "afterFirstPayment": "Pode alterar os lugares depois de a primeira fatura ser paga.",
         "salesNote": "O seu plano não cobre tantos lugares. <link>Fale com a equipa comercial</link> sobre um plano maior.",
         "range": "Este plano cobre de {min, number} a {max, number} lugares.",
         "atLeast": "Este plano exige pelo menos {min, number} lugares.",
@@ -4578,7 +4579,8 @@
       "errors": {
         "noProvider": "Ainda não podemos aceitar pagamentos nesta moeda.",
         "talkToSales": "Isto é configurado pela nossa equipa comercial. Fale connosco e tratamos de tudo.",
-        "paymentUnconfirmed": "Um pagamento anterior desta fatura ainda está a ser confirmado. Tente de novo dentro de alguns minutos."
+        "paymentUnconfirmed": "Um pagamento anterior desta fatura ainda está a ser confirmado. Tente de novo dentro de alguns minutos.",
+        "alreadyPaid": "O seu pagamento anterior foi aprovado, por isso esse plano já começou. Atualize a página para o ver."
       }
     },
     "settings": {

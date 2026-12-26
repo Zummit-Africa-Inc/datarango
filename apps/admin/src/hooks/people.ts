@@ -89,6 +89,38 @@ export interface PlatformUserOrg {
   orgSuspended: boolean;
 }
 
+/** Suspended is for a while, banned is until lifted, closed is a deletion that can be undone. */
+export type AccountHold = "suspended" | "banned" | "closed";
+
+/** What staff can do to an account. Each needs a reason, kept in its history. */
+export type UserAction =
+  | "suspend"
+  | "ban"
+  | "close"
+  | "restore"
+  | "sign_out"
+  | "password_reset"
+  | "verify_email"
+  | "reset_two_factor";
+
+export interface UserHistoryEntry {
+  action: UserAction | "suspension_ended";
+  reason: string | null;
+  actorId: string | null;
+  actorName: string | null;
+  at: string;
+}
+
+const HOLD_LABEL: Record<AccountHold, string> = {
+  suspended: "Suspended",
+  banned: "Banned",
+  closed: "Deleted",
+};
+
+/** "Active", or why the account is out of use. */
+export const accountState = (user: Pick<PlatformUser, "deactivatedAt" | "deletedAt" | "hold">) =>
+  user.deletedAt ? "Erased" : user.deactivatedAt ? HOLD_LABEL[user.hold ?? "suspended"] : "Active";
+
 export interface PlatformUser {
   userId: string;
   email: string;
@@ -101,6 +133,16 @@ export interface PlatformUser {
   /** Linked social sign-ins, e.g. "google". */
   socialLogins: string[];
   mfaEnabled: boolean;
+  /** Why a deactivated account is deactivated; null on an active one. */
+  hold?: AccountHold | null;
+  /** When a suspension ends by itself; null when it waits for staff. */
+  suspendedUntil?: string | null;
+  /** The account was erased; nothing personal is left. */
+  deletedAt?: string | null;
+  /** Permanent deletion is scheduled for then and can still be canceled. */
+  deletionScheduledFor?: string | null;
+  /** What staff did to this account, newest first. Only on the single-user read. */
+  history?: UserHistoryEntry[] | null;
   /** "organisation" when they hold an active membership in any org. */
   kind: "individual" | "organisation";
   orgs: PlatformUserOrg[];
@@ -289,12 +331,29 @@ export const usePlatformUser = (userId: string) =>
     orgScoped: false,
   });
 
-/** Suspend or restore. Staff can't create users or verify their email. */
-export const useSetUserActive = () =>
-  useApi.mutation<{ userId: string; active: boolean }, PlatformUser>(
-    (v) => `/staff/users/${v.userId}/active`,
-    { method: "PUT", invalidates: [USERS], toast: { success: "User updated" } },
+/** Staff can't create users, set a password or verify an email: those go to the person's inbox. */
+export const useUserAction = () =>
+  useApi.mutation<
+    { userId: string; action: UserAction; reason: string; until?: string },
+    PlatformUser
+  >((v) => `/staff/users/${v.userId}/actions`, {
+    invalidates: [USERS],
+    toast: { success: "Account updated" },
+  });
+
+/** Erases the person's data for good: after the grace period, or at the next sweep. */
+export const useRequestUserDeletion = () =>
+  useApi.mutation<{ userId: string; reason: string; immediate: boolean }, unknown>(
+    (v) => `/staff/users/${v.userId}/deletion`,
+    { invalidates: [USERS], toast: { success: "Permanent deletion scheduled" } },
   );
+
+export const useCancelUserDeletion = () =>
+  useApi.mutation<{ userId: string }, unknown>((v) => `/staff/users/${v.userId}/deletion`, {
+    method: "DELETE",
+    invalidates: [USERS],
+    toast: { success: "Permanent deletion canceled" },
+  });
 
 export const useStaffAccounts = (enabled = true) =>
   useApi.query<StaffAccount[]>(ACCOUNTS, "/staff/accounts", { orgScoped: false, enabled });

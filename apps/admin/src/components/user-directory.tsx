@@ -10,6 +10,7 @@ import { formatDate, formatRelative } from "@/components/people-ui";
 import { UserImport } from "@/components/user-import";
 import { useLearnerCounts, type LearnerCount } from "@/hooks/metrics";
 import {
+  accountState,
   platformUserParams,
   signInMethods,
   USERS_PATH,
@@ -112,7 +113,7 @@ const Directory = ({ type }: { type: UserType }) => {
         cell: ({ row }) => (
           <div className="flex flex-wrap gap-1">
             {row.original.deactivatedAt ? (
-              <Badge tone="danger">Suspended</Badge>
+              <Badge tone="danger">{accountState(row.original)}</Badge>
             ) : (
               <Badge tone="success">Active</Badge>
             )}

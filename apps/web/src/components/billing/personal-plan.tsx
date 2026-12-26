@@ -137,6 +137,14 @@ const CurrentPlan = ({
         pending={cancel.isPending}
         onConfirm={() => cancel.mutate(undefined, { onSuccess: () => setConfirming(false) })}
       />
+
+      {/* Not paid for, so not a plan yet: picking another one replaces it. */}
+      {s.status === "incomplete" && (
+        <div className="border-border space-y-3 border-t pt-4">
+          <h3 className="text-sm font-medium">{t("chooseOther")}</h3>
+          <PlanOffer verified={verified} />
+        </div>
+      )}
     </div>
   );
 };

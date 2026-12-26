@@ -1243,7 +1243,7 @@
       "notReadyYet": "Bado tunaandaa bei yako ya mwanafunzi. Jaribu tena baada ya sekunde chache.",
       "renewsOn": "Utasasishwa tarehe {date}.",
       "endsOn": "Umesitishwa. Utaendelea kufanya kazi hadi {date}.",
-      "incomplete": "Mpango huu utaanza malipo ya kwanza yakikamilika.",
+      "incomplete": "Hujalipia mpango huu, kwa hiyo haujaanza. Lipa ili uanze, au chagua mpango mwingine hapa chini.",
       "pastDue": "Malipo ya usasishaji wa mwisho hayakukamilika. Yalipe ili ubaki na mpango wako.",
       "suspended": "Mpango huu umesimamishwa kwa sababu ya ankara ambayo haijalipwa. Ilipe ili uanze tena.",
       "switch": "Umethibitishwa kama mwanafunzi, lakini mpango huu ni wa bei ya kawaida. Ili kubadilisha, usitishe, kisha chukua mpango wa mwanafunzi hapa utakapoisha.",
@@ -1256,7 +1256,8 @@
       "cancelHold": "Shikilia ili kusitisha mpango",
       "individualBody": "Uko kwenye mpango wa bure. Mpango wa Binafsi hufungua kozi zote za kulipia. Hujisasisha wenyewe hadi utakapousitisha.",
       "buyIndividual": "Chukua mpango wa Binafsi",
-      "individualNotOnSale": "Mpango wa Binafsi hauuzwi kwa sasa."
+      "individualNotOnSale": "Mpango wa Binafsi hauuzwi kwa sasa.",
+      "chooseOther": "Chagua mpango mwingine"
     }
   },
   "notifications": {
@@ -4478,7 +4479,6 @@
         "unpaid": "{count, plural, one {Ankara # haijalipwa} other {Ankara # hazijalipwa}}",
         "ends": "Unaisha {date}",
         "renews": "Unasasishwa {date}",
-        "startsWhenPaid": "Nafasi zinaanza mara ankara ya kwanza inapolipwa",
         "customPricing": "Bei maalum",
         "customUntil": "Imekubaliwa hadi {date}"
       },
@@ -4517,7 +4517,9 @@
         "talkToSales": "Wasiliana na timu ya mauzo",
         "suggested": "Unafaa ukubwa wenu",
         "bySeats": "Bei kulingana na idadi ya nafasi",
-        "addCountry": "Ongeza nchi ya shirika lako kwenye <link>Mipangilio</link> ili uone mipango ya sarafu yako pekee."
+        "addCountry": "Ongeza nchi ya shirika lako kwenye <link>Mipangilio</link> ili uone mipango ya sarafu yako pekee.",
+        "otherTitle": "Chagua mpango mwingine",
+        "otherBody": "Hutozwi chochote kwa ule ambao hukulipia."
       },
       "seats": {
         "title": "Badilisha nafasi",
@@ -4532,7 +4534,6 @@
         "rules": "Kuongeza kunaanza mara moja na kunatozwa kwa uwiano; kupunguza kunatumika wakati wa usasishaji, {date}.",
         "needs": "Kubadilisha nafasi kunahitaji <code></code>.",
         "queued": "Imepangwa: kushuka hadi nafasi <strong>{count, number}</strong> tarehe {date} — {amount} wakati wa usasishaji.",
-        "afterFirstPayment": "Unaweza kubadilisha nafasi baada ya ankara ya kwanza kulipwa.",
         "salesNote": "Mpango wako haujumuishi nafasi nyingi hivyo. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi.",
         "range": "Mpango huu unajumuisha nafasi {min, number} hadi {max, number}.",
         "atLeast": "Mpango huu unahitaji angalau nafasi {min, number}.",
@@ -4578,7 +4579,8 @@
       "errors": {
         "noProvider": "Bado hatuwezi kupokea malipo kwa sarafu hii.",
         "talkToSales": "Hili huandaliwa na timu yetu ya mauzo. Wasiliana nao nasi tutalishughulikia.",
-        "paymentUnconfirmed": "Malipo ya awali ya ankara hii bado yanathibitishwa. Jaribu tena baada ya dakika chache."
+        "paymentUnconfirmed": "Malipo ya awali ya ankara hii bado yanathibitishwa. Jaribu tena baada ya dakika chache.",
+        "alreadyPaid": "Malipo yako ya awali yamekamilika, kwa hiyo mpango huo umeanza. Onyesha upya ukurasa ili uuone."
       }
     },
     "settings": {

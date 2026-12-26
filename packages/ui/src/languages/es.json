@@ -1243,7 +1243,7 @@
       "notReadyYet": "Todavía estamos preparando tu precio de estudiante. Inténtalo de nuevo en unos segundos.",
       "renewsOn": "Se renueva el {date}.",
       "endsOn": "Cancelado. Sigue activo hasta el {date}.",
-      "incomplete": "Este plan empieza cuando se complete el primer pago.",
+      "incomplete": "No has pagado este plan, así que no ha empezado. Paga para activarlo o elige otro plan abajo.",
       "pastDue": "El último pago de renovación no se completó. Págalo para conservar tu plan.",
       "suspended": "Este plan está en pausa por una factura sin pagar. Págala para reactivarlo.",
       "switch": "Estás verificado como estudiante, pero este plan tiene el precio estándar. Para cambiar, cancélalo y obtén aquí el plan de estudiante cuando termine.",
@@ -1256,7 +1256,8 @@
       "cancelHold": "Mantén pulsado para cancelar el plan",
       "individualBody": "Estás en el plan gratuito. El plan Individual abre todos los cursos premium. Se renueva automáticamente hasta que lo canceles.",
       "buyIndividual": "Obtener el plan Individual",
-      "individualNotOnSale": "El plan Individual no está a la venta ahora mismo."
+      "individualNotOnSale": "El plan Individual no está a la venta ahora mismo.",
+      "chooseOther": "Elegir otro plan"
     }
   },
   "notifications": {
@@ -4478,7 +4479,6 @@
         "unpaid": "{count, plural, one {# factura impaga} other {# facturas impagas}}",
         "ends": "Termina el {date}",
         "renews": "Se renueva el {date}",
-        "startsWhenPaid": "Las licencias se activan cuando se paga la primera factura",
         "customPricing": "Precio personalizado",
         "customUntil": "Acordado hasta el {date}"
       },
@@ -4517,7 +4517,9 @@
         "talkToSales": "Hablar con ventas",
         "suggested": "Sugerido para tu tamaño",
         "bySeats": "Precio según el número de licencias",
-        "addCountry": "Añade el país de tu organización en <link>Configuración</link> para ver solo los planes en tu moneda."
+        "addCountry": "Añade el país de tu organización en <link>Configuración</link> para ver solo los planes en tu moneda.",
+        "otherTitle": "Elegir otro plan",
+        "otherBody": "No se cobra nada por el que no pagaste."
       },
       "seats": {
         "title": "Cambiar licencias",
@@ -4532,7 +4534,6 @@
         "rules": "Agregar tiene efecto inmediato y se prorratea; reducir se aplica en la renovación, el {date}.",
         "needs": "Para cambiar licencias se necesita <code></code>.",
         "queued": "Programado: bajar a <strong>{count, number}</strong> licencias el {date} — {amount} en la renovación.",
-        "afterFirstPayment": "Podrás cambiar las licencias cuando se pague la primera factura.",
         "salesNote": "Tu plan no cubre tantas licencias. <link>Habla con ventas</link> sobre uno más grande.",
         "range": "Este plan cubre de {min, number} a {max, number} licencias.",
         "atLeast": "Este plan necesita al menos {min, number} licencias.",
@@ -4578,7 +4579,8 @@
       "errors": {
         "noProvider": "Todavía no podemos aceptar pagos en esta moneda.",
         "talkToSales": "Esto lo configura nuestro equipo de ventas. Habla con ventas y lo organizamos.",
-        "paymentUnconfirmed": "Un pago anterior de esta factura aún se está confirmando. Inténtalo de nuevo en unos minutos."
+        "paymentUnconfirmed": "Un pago anterior de esta factura aún se está confirmando. Inténtalo de nuevo en unos minutos.",
+        "alreadyPaid": "Tu pago anterior se completó, así que ese plan ya ha empezado. Actualiza la página para verlo."
       }
     },
     "settings": {
