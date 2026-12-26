@@ -4196,7 +4196,12 @@
         "makePublic": "Hacer pública",
         "makePrivate": "Dejar en la organización",
         "hint": "Las competencias de una organización son privadas para sus miembros, salvo que las hagas públicas. Una competencia pública necesita un conjunto de datos público."
-      }
+      },
+      "created": "Creada",
+      "opened": "Abierta",
+      "closed": "Cerrada",
+      "resultsPublished": "Resultados publicados",
+      "notYet": "Todavía no"
     },
     "newCompetition": {
       "title": "Nueva competencia",

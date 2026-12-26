@@ -4196,7 +4196,12 @@
         "makePublic": "Öffentlich machen",
         "makePrivate": "In der Organisation behalten",
         "hint": "Wettbewerbe der Organisation sind privat, bis du sie öffentlich machst. Ein öffentlicher Wettbewerb braucht einen öffentlichen Datensatz."
-      }
+      },
+      "created": "Erstellt",
+      "opened": "Geöffnet",
+      "closed": "Geschlossen",
+      "resultsPublished": "Ergebnisse veröffentlicht",
+      "notYet": "Noch nicht"
     },
     "newCompetition": {
       "title": "Neuer Wettbewerb",

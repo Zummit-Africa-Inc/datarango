@@ -14,8 +14,11 @@ export interface PersonSubscription {
   currency: string;
   unitAmountMinor: number;
   interval: "monthly" | "yearly";
+  /** "override" when staff set a price for them. */
+  priceSource?: string;
   /** "incomplete" is a checkout nobody paid: it gives no access. */
   status: "incomplete" | "active" | "pastDue" | "suspended" | "cancelled";
+  currentPeriodStart?: string;
   currentPeriodEnd: string;
   cancelAtPeriodEnd: boolean;
 }
@@ -27,6 +30,10 @@ export interface PersonInvoice {
   currency: string;
   totalMinor: number;
   issuedAt: string;
+  periodStart?: string;
+  periodEnd?: string;
+  dueOn?: string;
+  paidAt?: string | null;
 }
 
 export interface PersonCoursePurchase {
@@ -36,6 +43,9 @@ export interface PersonCoursePurchase {
   amountMinor: number;
   status: "pending" | "paid" | "granted" | "declined" | "refunded";
   createdAt: string;
+  completedAt?: string | null;
+  receiptNumber?: string;
+  failureMessage?: string | null;
 }
 
 export interface PersonTokenPurchase {
@@ -45,7 +55,11 @@ export interface PersonTokenPurchase {
   amountMinor: number;
   status: "pending" | "paid" | "declined" | "refunded";
   createdAt: string;
+  completedAt?: string | null;
+  failureMessage?: string | null;
 }
+
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString();
 
 export type PurchaseKind = "course" | "tokens" | "plan";
 
@@ -67,6 +81,11 @@ export interface Purchase {
   amountMinor: number;
   status: string;
   at: string;
+  paidAt?: string | null;
+  /** The receipt number, or the period an invoice covers. */
+  detail?: string | null;
+  /** Why the payment was refused, from the provider. */
+  failure?: string | null;
   canRestore: boolean;
   canRefund: boolean;
 }
@@ -84,6 +103,11 @@ export const purchasesOf = (billing: PersonBilling): Purchase[] =>
         amountMinor: i.totalMinor,
         status: i.status,
         at: i.issuedAt,
+        paidAt: i.paidAt,
+        detail:
+          i.periodStart && i.periodEnd
+            ? `${shortDate(i.periodStart)} to ${shortDate(i.periodEnd)}`
+            : null,
         // A plan is restored as a whole, from its own card.
         canRestore: false,
         canRefund: i.status === "paid",
@@ -97,6 +121,9 @@ export const purchasesOf = (billing: PersonBilling): Purchase[] =>
       amountMinor: c.amountMinor,
       status: c.status === "granted" ? "paid" : c.status,
       at: c.createdAt,
+      paidAt: c.completedAt,
+      detail: c.receiptNumber,
+      failure: c.failureMessage,
       canRestore: c.status !== "refunded",
       canRefund: c.status === "paid" || c.status === "granted",
     })),
@@ -108,6 +135,8 @@ export const purchasesOf = (billing: PersonBilling): Purchase[] =>
       amountMinor: p.amountMinor,
       status: p.status,
       at: p.createdAt,
+      paidAt: p.completedAt,
+      failure: p.failureMessage,
       canRestore: p.status !== "refunded",
       canRefund: p.status === "paid",
     })),

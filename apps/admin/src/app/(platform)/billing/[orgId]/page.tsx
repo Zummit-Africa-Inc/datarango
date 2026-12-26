@@ -1,6 +1,14 @@
 "use client";
 
-import { ArrowLeft, ExternalLink, Send } from "lucide-react";
+import {
+  BadgePercent,
+  CreditCard,
+  ExternalLink,
+  History,
+  LayoutDashboard,
+  ReceiptText,
+  Send,
+} from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -14,10 +22,10 @@ import {
   ConfirmDestructive,
   createColumns,
   DataTable,
+  DetailTabs,
   formatInvoiceNumber,
   Input,
   Label,
-  PageLayout,
   PropertyList,
   Select,
   SelectContent,
@@ -31,6 +39,15 @@ import {
 } from "@datarango/ui";
 
 import { ChangeHistory } from "@/components/change-history";
+import {
+  DetailPage,
+  InfoCard,
+  Muted,
+  RecordHeader,
+  RecordMedia,
+  StatStrip,
+  humanize,
+} from "@/components/detail-ui";
 import { ExportButton } from "@/components/export-button";
 import { OVERRIDE_REASON_MIN, PriceComparison } from "@/components/price-comparison";
 import { InvoiceStatusBadge, SendInvoiceDialog } from "@/components/invoice-ui";
@@ -63,25 +80,19 @@ export default function OrgBillingPage() {
   const { orgId } = useParams<{ orgId: string }>();
   const canView = useStaffPermission("billing:organization:view");
 
-  return (
-    <PageLayout title="Organization billing" subtitle="Subscription, negotiated price and history.">
-      <Link
-        href="/billing"
-        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm"
-      >
-        <ArrowLeft className="size-4" /> Billing operations
-      </Link>
-      {canView ? (
-        <OrgBilling orgId={orgId} />
-      ) : (
-        <Notice
-          title="You can't see billing"
-          body="This needs the billing:organization:view permission."
-        />
-      )}
-    </PageLayout>
+  return canView ? (
+    <OrgBilling orgId={orgId} />
+  ) : (
+    <DetailPage parent={PARENT}>
+      <Notice
+        title="You can't see billing"
+        body="This needs the billing:organization:view permission."
+      />
+    </DetailPage>
   );
 }
+
+const PARENT = { label: "Billing operations", href: "/billing" };
 
 const OrgBilling = ({ orgId }: { orgId: string }) => {
   const canManage = useStaffPermission("billing:organization:manage");
@@ -90,80 +101,126 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
   const { data: org } = usePlatformOrg(orgId, canSeeOrg);
   const { data, isLoading, error } = useOrgBilling(orgId);
 
-  if (isLoading) return <Skeleton skeleton="page" />;
-  if (!data) {
-    return <Notice title="Couldn't load billing" body={error?.message ?? "Try again."} />;
+  if (isLoading || !data) {
+    return (
+      <DetailPage parent={PARENT} name={org?.org.name}>
+        {isLoading ? (
+          <Skeleton skeleton="page" />
+        ) : (
+          <Notice title="Couldn't load billing" body={error?.message ?? "Try again."} />
+        )}
+      </DetailPage>
+    );
   }
 
   const sub = data.subscription;
   const activeOverride = data.overrides.find((o) => o.active);
 
   return (
-    <div className="space-y-6">
-      <div className="border-border bg-card rounded-xs border p-5">
-        <p className="font-display text-foreground text-xl">{org?.org.name ?? "Organization"}</p>
-        <p className="text-muted-foreground font-mono text-xs">{orgId}</p>
-      </div>
-
-      {sub ? (
-        <Subscription sub={sub} />
-      ) : (
-        <section className="border-border bg-card rounded-xs border p-5">
-          <h2 className="text-foreground text-sm font-medium">No subscription</h2>
-          <p className="text-muted-foreground mt-1 text-sm">
-            This organization isn&apos;t subscribed to a plan.
-          </p>
-          {canManage && <SubscribeForm orgId={orgId} />}
-        </section>
-      )}
-
-      {sub && canPrice && (
-        <PriceOverrideForm
-          orgId={orgId}
-          currency={sub.currency}
-          hasOverride={!!activeOverride}
-          // What the organization would pay per seat without a negotiated
-          // price: the active override remembers it; otherwise it is the
-          // subscription's own rate.
-          standardUnitAmountMinor={activeOverride?.standardUnitAmountMinor ?? sub.unitAmountMinor}
-          seats={sub.licensedSeats}
-          interval={sub.interval}
-        />
-      )}
-
-      <section className="border-border bg-card overflow-x-auto rounded-xs border">
-        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Negotiated prices</h2>
-        {data.overrides.length === 0 ? (
-          <p className="text-muted-foreground px-4 pt-1 pb-4 text-sm">None ever set.</p>
-        ) : (
-          <div className="p-4 pt-3">
-            <OverrideTable overrides={data.overrides} />
-          </div>
-        )}
-      </section>
-
-      <Invoices orgId={orgId} canSend={canManage} />
-
-      <section className="border-border bg-card overflow-x-auto rounded-xs border">
-        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Billing history</h2>
-        {data.audit.length === 0 ? (
-          <p className="text-muted-foreground px-4 pt-1 pb-4 text-sm">Nothing recorded yet.</p>
-        ) : (
-          <div className="p-4 pt-3">
-            <ChangeHistory
-              subjectLabel="On"
-              entries={data.audit.map((a) => ({
-                id: a.id,
-                at: a.createdAt,
-                subject: a.entity,
-                summary: a.action,
-                reason: a.reason ?? "",
-              }))}
-            />
-          </div>
-        )}
-      </section>
-    </div>
+    <DetailPage parent={PARENT} name={org?.org.name ?? "Organization"}>
+      <RecordHeader
+        media={<RecordMedia src={org?.settings?.logoUrl} icon={CreditCard} />}
+        title={org?.org.name ?? "Organization"}
+        subtitle={sub ? sub.planName : "Not on a plan"}
+        badges={
+          sub && (
+            <>
+              <Badge tone={subscriptionStatusTone(sub.status)}>
+                {SUBSCRIPTION_STATUS_LABEL[sub.status as SubscriptionStatus] ?? sub.status}
+              </Badge>
+              {sub.priceSource === "override" && <Badge tone="primary">Negotiated price</Badge>}
+              {sub.cancelAtPeriodEnd && <Badge tone="warning">Cancels at period end</Badge>}
+            </>
+          )
+        }
+        actions={
+          canSeeOrg && (
+            <Button asChild size="sm" variant="outline">
+              <Link href={`/organizations/${orgId}`}>Open organization</Link>
+            </Button>
+          )
+        }
+      />
+      <DetailTabs
+        tabs={[
+          {
+            value: "overview",
+            label: "Overview",
+            icon: LayoutDashboard,
+            content: sub ? (
+              <Subscription sub={sub} />
+            ) : (
+              <InfoCard
+                title="No subscription"
+                description="This organization isn't subscribed to a plan."
+              >
+                {canManage && <SubscribeForm orgId={orgId} />}
+              </InfoCard>
+            ),
+          },
+          {
+            value: "invoices",
+            label: "Invoices",
+            icon: ReceiptText,
+            content: <Invoices orgId={orgId} canSend={canManage} />,
+          },
+          {
+            value: "price",
+            label: "Negotiated price",
+            icon: BadgePercent,
+            content: (
+              <>
+                {sub && canPrice && (
+                  <PriceOverrideForm
+                    orgId={orgId}
+                    currency={sub.currency}
+                    hasOverride={!!activeOverride}
+                    // What the organization would pay per seat without a negotiated
+                    // price: the active override remembers it; otherwise it is the
+                    // subscription's own rate.
+                    standardUnitAmountMinor={
+                      activeOverride?.standardUnitAmountMinor ?? sub.unitAmountMinor
+                    }
+                    seats={sub.licensedSeats}
+                    interval={sub.interval}
+                  />
+                )}
+                <InfoCard title="Every negotiated price">
+                  {data.overrides.length === 0 ? (
+                    <Muted>None ever set.</Muted>
+                  ) : (
+                    <OverrideTable overrides={data.overrides} />
+                  )}
+                </InfoCard>
+              </>
+            ),
+          },
+          {
+            value: "history",
+            label: "History",
+            icon: History,
+            content: (
+              <InfoCard title="Billing history" icon={History}>
+                {data.audit.length === 0 ? (
+                  <Muted>Nothing recorded yet.</Muted>
+                ) : (
+                  <ChangeHistory
+                    subjectLabel="On"
+                    entries={data.audit.map((a) => ({
+                      id: a.id,
+                      at: a.createdAt,
+                      subject: a.entity,
+                      summary: a.action,
+                      reason: a.reason ?? "",
+                    }))}
+                  />
+                )}
+              </InfoCard>
+            ),
+          },
+        ]}
+      />
+    </DetailPage>
   );
 };
 
@@ -198,6 +255,13 @@ const OverrideTable = ({ overrides }: { overrides: PriceOverride[] }) => {
             ),
           },
           {
+            id: "set",
+            header: "Set",
+            cell: ({ row: { original: o } }) => (
+              <span className="text-muted-foreground text-xs">{formatDate(o.createdAt)}</span>
+            ),
+          },
+          {
             id: "ends",
             header: "Ends",
             cell: ({ row: { original: o } }) => (
@@ -211,7 +275,9 @@ const OverrideTable = ({ overrides }: { overrides: PriceOverride[] }) => {
               o.active ? (
                 <Badge tone="success">Active</Badge>
               ) : (
-                <Badge tone="neutral">{o.revokedAt ? "Removed" : "Ended"}</Badge>
+                <Badge tone="neutral">
+                  {o.revokedAt ? `Removed ${formatDate(o.revokedAt)}` : "Ended"}
+                </Badge>
               ),
           },
         ] satisfies Column<PriceOverride>[],
@@ -222,29 +288,47 @@ const OverrideTable = ({ overrides }: { overrides: PriceOverride[] }) => {
 };
 
 const Subscription = ({ sub }: { sub: OrgSubscription }) => (
-  <section className="border-border bg-card rounded-xs border p-5">
-    <div className="mb-2 flex flex-wrap items-center gap-2">
-      <h2 className="text-foreground text-sm font-medium">{sub.planName}</h2>
-      <Badge tone={subscriptionStatusTone(sub.status)}>
-        {SUBSCRIPTION_STATUS_LABEL[sub.status as SubscriptionStatus] ?? sub.status}
-      </Badge>
-      {sub.priceSource === "override" && <Badge tone="primary">Negotiated price</Badge>}
-      {sub.cancelAtPeriodEnd && <Badge tone="warning">Cancels at period end</Badge>}
-    </div>
-    <PropertyList
-      items={[
+  <>
+    <StatStrip
+      stats={[
         {
           label: "Price per seat",
-          value: `${formatMoney(sub.unitAmountMinor, sub.currency)} / ${sub.interval}`,
+          value: formatMoney(sub.unitAmountMinor, sub.currency),
+          hint: humanize(sub.interval),
         },
-        { label: "Seats", value: `${sub.consumedSeats} used of ${sub.licensedSeats}` },
         {
-          label: "Current period",
-          value: `${formatDate(sub.currentPeriodStart)} – ${formatDate(sub.currentPeriodEnd)}`,
+          label: "Seats used",
+          value: `${sub.consumedSeats} of ${sub.licensedSeats}`,
+          hint:
+            sub.pendingLicensedSeats !== null
+              ? `${sub.pendingLicensedSeats} from the next period`
+              : undefined,
+        },
+        {
+          label: sub.cancelAtPeriodEnd ? "Ends on" : "Renews on",
+          value: formatDate(sub.currentPeriodEnd),
         },
       ]}
     />
-  </section>
+    <InfoCard title="Plan" icon={CreditCard}>
+      <PropertyList
+        items={[
+          { label: "Plan", value: sub.planName },
+          { label: "Plan code", value: <span className="mono-data text-xs">{sub.planCode}</span> },
+          { label: "Billed", value: humanize(sub.interval) },
+          {
+            label: "Price comes from",
+            value: sub.priceSource === "override" ? "A negotiated price" : "The price list",
+          },
+          { label: "Members have access", value: sub.grantsAccess ? "Yes" : "No" },
+          {
+            label: "Current period",
+            value: `${formatDate(sub.currentPeriodStart)} to ${formatDate(sub.currentPeriodEnd)}`,
+          },
+        ]}
+      />
+    </InfoCard>
+  </>
 );
 
 const SubscribeForm = ({ orgId }: { orgId: string }) => {

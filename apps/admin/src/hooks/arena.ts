@@ -110,6 +110,12 @@ export interface Competition {
   hasSolution?: boolean;
   publicSharePercent?: number;
   difficulty?: Difficulty;
+  openedAt?: string | null;
+  closedAt?: string | null;
+  finalizedAt?: string | null;
+  resultsPublishedAt?: string | null;
+  isPublic?: boolean;
+  requiresCode?: boolean;
   createdAt: string;
   updatedAt: string;
 }

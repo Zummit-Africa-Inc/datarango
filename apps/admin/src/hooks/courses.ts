@@ -43,6 +43,14 @@ export interface StaffCourse {
   createdAt: string;
   updatedAt: string;
   publishedAt: string | null;
+  /** Listed to everyone, or asked to be; an organization's own courses only. */
+  isPublic?: boolean;
+  publicRequested?: boolean;
+  unpublishedAt?: string | null;
+  unpublishedByRole?: string | null;
+  unpublishReason?: string | null;
+  /** Its organization has been deleted. */
+  orgDeletedAt?: string | null;
 }
 
 export interface StaffCoursePage {

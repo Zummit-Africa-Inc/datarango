@@ -4,7 +4,14 @@ import { Briefcase, Building2, GraduationCap, User } from "lucide-react";
 import Link from "next/link";
 import { useListExport } from "@datarango/api";
 import { useStaffPermission } from "@datarango/auth";
-import { Badge, createColumns, DataTable, Skeleton, useServerList } from "@datarango/ui";
+import {
+  Badge,
+  createColumns,
+  DataTable,
+  Skeleton,
+  useServerList,
+  UserAvatar,
+} from "@datarango/ui";
 
 import { formatDate, formatRelative } from "@/components/people-ui";
 import { UserImport } from "@/components/user-import";
@@ -90,12 +97,18 @@ const Directory = ({ type }: { type: UserType }) => {
         id: "name",
         header: "Name",
         cell: ({ row }) => (
-          <Link href={`/users/${row.original.userId}`} className="block min-w-56 hover:underline">
-            <span className="text-foreground block truncate font-medium">
-              {row.original.displayName}
-            </span>
-            <span className="text-muted-foreground block truncate text-xs">
-              {row.original.email}
+          <Link
+            href={`/${type === "learner" ? "learners" : "org-admins"}/${row.original.userId}`}
+            className="group flex min-w-56 items-center gap-3"
+          >
+            <UserAvatar name={row.original.displayName} src={row.original.avatarUrl} />
+            <span className="min-w-0">
+              <span className="text-foreground block truncate font-medium group-hover:underline">
+                {row.original.displayName}
+              </span>
+              <span className="text-muted-foreground block truncate text-xs">
+                {row.original.email}
+              </span>
             </span>
           </Link>
         ),

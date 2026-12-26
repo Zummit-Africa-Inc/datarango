@@ -1,9 +1,16 @@
 "use client";
 
-import { ArrowLeft, CheckCircle2, Clock, Users, XCircle } from "lucide-react";
-import Link from "next/link";
+import {
+  CheckCircle2,
+  ClipboardCheck,
+  Clock,
+  LayoutDashboard,
+  Trophy,
+  Users,
+  XCircle,
+} from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
@@ -14,6 +21,7 @@ import {
   ConfirmDestructive,
   createColumns,
   DataTable,
+  DetailTabs,
   Dialog,
   DialogClose,
   DialogContent,
@@ -27,7 +35,6 @@ import {
   GradingFields,
   GradingSummary,
   Input,
-  PageLayout,
   PrizeFields,
   PrizeSummary,
   PropertyList,
@@ -50,6 +57,13 @@ import {
 } from "@datarango/ui";
 
 import { AnswerKeyDialog, CloseDialog } from "@/components/competition-dialogs";
+import {
+  DetailPage,
+  InfoCard,
+  RecordHeader,
+  RecordMedia,
+  formatDateTime,
+} from "@/components/detail-ui";
 import { Field } from "@/components/form";
 import { Notice, formatDate } from "@/components/people-ui";
 import {
@@ -75,6 +89,8 @@ const STATUS: Record<Competition["status"], { label: string; tone: "success" | "
   open: { label: "Open", tone: "success" },
   closed: { label: "Closed", tone: "neutral" },
 };
+
+const PARENT = { label: "Competitions", href: "/competitions" };
 
 const toLocalInput = (iso: string | null) => {
   if (!iso) return "";
@@ -107,39 +123,30 @@ export default function CompetitionDetailPage() {
   const remove = useDeleteCompetition(competitionId);
   const [dialog, setDialog] = useState<"edit" | "delete" | "close" | "key" | null>(null);
 
-  const back = (
-    <Button key="back" variant="ghost" asChild>
-      <Link href="/competitions">
-        <ArrowLeft className="size-4" />
-        All competitions
-      </Link>
-    </Button>
-  );
-
   if (!canView) {
     return (
-      <PageLayout title="Competition">
+      <DetailPage parent={PARENT}>
         <Notice
           title="You can't see competitions"
           body="This needs the arena:competitions:view permission."
         />
-      </PageLayout>
+      </DetailPage>
     );
   }
 
   if (isLoading) {
     return (
-      <PageLayout title="Competition">
+      <DetailPage parent={PARENT}>
         <Skeleton skeleton="page" />
-      </PageLayout>
+      </DetailPage>
     );
   }
 
   if (!competition) {
     return (
-      <PageLayout title="Competition" actions={[back]}>
+      <DetailPage parent={PARENT}>
         <Notice title="Competition not found" body="It may have been deleted." />
-      </PageLayout>
+      </DetailPage>
     );
   }
 
@@ -149,24 +156,25 @@ export default function CompetitionDetailPage() {
     isDraft || (competition.status === "open" && !!entries && entries.submissionCount === 0);
   const canOpen = isDraft && !!competition.endsAt && new Date(competition.endsAt) > new Date();
 
-  const actions = [back];
+  const actions: ReactNode[] = [];
   if (canManage && changeable) {
     actions.push(
-      <Button key="edit" variant="outline" onClick={() => setDialog("edit")}>
+      <Button key="edit" size="sm" variant="outline" onClick={() => setDialog("edit")}>
         Edit
       </Button>,
-      <Button key="delete" variant="outline" onClick={() => setDialog("delete")}>
+      <Button key="delete" size="sm" variant="outline" onClick={() => setDialog("delete")}>
         Delete
       </Button>,
     );
   }
   if (canManage && isDraft) {
     actions.push(
-      <Button key="key" variant="outline" onClick={() => setDialog("key")}>
+      <Button key="key" size="sm" variant="outline" onClick={() => setDialog("key")}>
         {competition.hasSolution ? "Replace answer key" : "Upload answer key"}
       </Button>,
       <Button
         key="open"
+        size="sm"
         disabled={
           !canOpen ||
           !competition.hasSolution ||
@@ -190,18 +198,31 @@ export default function CompetitionDetailPage() {
   }
   if (canManage && competition.status === "open") {
     actions.push(
-      <Button key="close" variant="destructive" onClick={() => setDialog("close")}>
+      <Button key="close" size="sm" variant="destructive" onClick={() => setDialog("close")}>
         Close competition
       </Button>,
     );
   }
 
   return (
-    <PageLayout
-      title={competition.title}
-      subtitle={competition.summary || undefined}
-      actions={actions}
-    >
+    <DetailPage parent={PARENT} name={competition.title}>
+      <RecordHeader
+        media={<RecordMedia icon={Trophy} />}
+        title={competition.title}
+        subtitle={competition.summary || undefined}
+        badges={
+          <>
+            <Badge
+              appearance={competition.status === "closed" ? "outline" : "soft"}
+              tone={STATUS[competition.status].tone}
+            >
+              {STATUS[competition.status].label}
+            </Badge>
+            <DifficultyBadge value={competition.difficulty} />
+          </>
+        }
+        actions={actions.length > 0 && actions}
+      />
       {competition.prize?.kind === "cash" && isDraft && competition.prizeApproval && (
         <Notice
           title={
@@ -220,16 +241,6 @@ export default function CompetitionDetailPage() {
           }
         />
       )}
-      <div className="text-muted-foreground flex flex-wrap items-center gap-3 text-sm">
-        <Badge
-          appearance={competition.status === "closed" ? "outline" : "soft"}
-          tone={STATUS[competition.status].tone}
-        >
-          {STATUS[competition.status].label}
-        </Badge>
-        <span className="mono-data">{competition.slug}</span>
-      </div>
-
       {isDraft && !competition.hasSolution && (
         <Notice
           title="No answer key yet"
@@ -237,60 +248,52 @@ export default function CompetitionDetailPage() {
         />
       )}
 
-      <section className="border-border bg-card rounded-xs border p-5">
-        <h2 className="text-foreground mb-3 text-sm font-medium">Details</h2>
-        <PropertyList
-          items={[
-            {
-              label: "Scoring",
-              value: `${METRIC_LABEL[competition.metric]} · ${
-                HIGHER_IS_BETTER[competition.metric] ? "higher is better" : "lower is better"
-              }`,
-            },
-            {
-              label: "Starts",
-              value: competition.startsAt ? formatDate(competition.startsAt) : "When opened",
-            },
-            {
-              label: "Ends",
-              value: competition.endsAt ? formatDate(competition.endsAt) : undefined,
-            },
-            { label: "Submissions per day", value: String(competition.maxSubmissionsPerDay) },
-            { label: "Difficulty", value: <DifficultyBadge value={competition.difficulty} /> },
-            { label: "Prize", value: <PrizeSummary prize={competition.prize} /> },
-            { label: "Grading", value: <GradingSummary grading={competition.grading} /> },
-            { label: "Answer key", value: competition.hasSolution ? "Uploaded" : "Not uploaded" },
-            ...(competition.publicSharePercent != null
-              ? [
-                  {
-                    label: "Live leaderboard",
-                    value: `${competition.publicSharePercent}% of the answer key`,
-                  },
-                ]
-              : []),
-          ]}
-        />
-      </section>
-
-      {live && (
-        <Entries
-          entries={entries?.entries ?? []}
-          totals={entries}
-          loading={entriesLoading}
-          higherIsBetter={HIGHER_IS_BETTER[competition.metric]}
-        />
-      )}
-
-      {live && (
-        <section className="border-border bg-card rounded-xs border p-5">
-          <h2 className="text-foreground mb-3 text-sm font-medium">Leaderboard</h2>
-          <LeaderboardTable entries={board?.entries ?? []} empty="No scored submissions yet." />
-        </section>
-      )}
-
-      {competition.status === "closed" && (
-        <GradingSection competitionId={competition.id} canManage={canManage} />
-      )}
+      <DetailTabs
+        tabs={[
+          {
+            value: "overview",
+            label: "Overview",
+            icon: LayoutDashboard,
+            content: <CompetitionOverview competition={competition} />,
+          },
+          {
+            value: "entries",
+            label: "Entries",
+            icon: Users,
+            count: entries?.participantCount,
+            hidden: !live,
+            content: (
+              <Entries
+                entries={entries?.entries ?? []}
+                totals={entries}
+                loading={entriesLoading}
+                higherIsBetter={HIGHER_IS_BETTER[competition.metric]}
+              />
+            ),
+          },
+          {
+            value: "leaderboard",
+            label: "Leaderboard",
+            icon: Trophy,
+            hidden: !live,
+            content: (
+              <InfoCard title="Leaderboard" icon={Trophy}>
+                <LeaderboardTable
+                  entries={board?.entries ?? []}
+                  empty="No scored submissions yet."
+                />
+              </InfoCard>
+            ),
+          },
+          {
+            value: "grading",
+            label: "Grading",
+            icon: ClipboardCheck,
+            hidden: competition.status !== "closed",
+            content: <GradingSection competitionId={competition.id} canManage={canManage} />,
+          },
+        ]}
+      />
 
       {dialog === "edit" && <EditDialog competition={competition} onDone={() => setDialog(null)} />}
       {dialog === "key" && (
@@ -315,9 +318,65 @@ export default function CompetitionDetailPage() {
           }
         />
       )}
-    </PageLayout>
+    </DetailPage>
   );
 }
+
+/** How it is scored and rewarded, and every date it has passed. */
+const CompetitionOverview = ({ competition }: { competition: Competition }) => (
+  <div className="grid gap-6 lg:grid-cols-2">
+    <InfoCard title="Rules">
+      <PropertyList
+        items={[
+          {
+            label: "Scoring",
+            value: `${METRIC_LABEL[competition.metric]}, ${
+              HIGHER_IS_BETTER[competition.metric] ? "higher is better" : "lower is better"
+            }`,
+          },
+          { label: "Submissions per day", value: String(competition.maxSubmissionsPerDay) },
+          { label: "Prize", value: <PrizeSummary prize={competition.prize} /> },
+          { label: "Grading", value: <GradingSummary grading={competition.grading} /> },
+          { label: "Answer key", value: competition.hasSolution ? "Uploaded" : "Not uploaded" },
+          ...(competition.publicSharePercent != null
+            ? [
+                {
+                  label: "Live leaderboard",
+                  value: `${competition.publicSharePercent}% of the answer key`,
+                },
+              ]
+            : []),
+          ...(competition.requiresCode !== undefined
+            ? [{ label: "Needs a code to join", value: competition.requiresCode ? "Yes" : "No" }]
+            : []),
+          {
+            label: "Web address",
+            value: <span className="mono-data text-xs">{competition.slug}</span>,
+          },
+        ]}
+      />
+    </InfoCard>
+    <InfoCard title="Dates" className="self-start">
+      <PropertyList
+        items={[
+          { label: "Created", value: formatDateTime(competition.createdAt) },
+          {
+            label: "Starts",
+            value: formatDateTime(competition.startsAt) ?? "When opened",
+          },
+          { label: "Opened", value: formatDateTime(competition.openedAt) ?? "Not yet" },
+          { label: "Ends", value: formatDateTime(competition.endsAt) ?? "Not set" },
+          { label: "Closed", value: formatDateTime(competition.closedAt) ?? "Not yet" },
+          {
+            label: "Results published",
+            value: formatDateTime(competition.resultsPublishedAt) ?? "Not yet",
+          },
+          { label: "Last changed", value: formatDateTime(competition.updatedAt) },
+        ]}
+      />
+    </InfoCard>
+  </div>
+);
 
 const Entries = ({
   entries,
@@ -337,6 +396,8 @@ const Entries = ({
 }) => {
   const [page, setPage] = useState(1);
   const pageSize = 20;
+  const router = useRouter();
+  const canSeeUsers = useStaffPermission("users:accounts:view");
 
   const columns = useMemo(
     () =>
@@ -345,10 +406,10 @@ const Entries = ({
           {
             id: "participant",
             header: "Participant",
-            accessorFn: (e) => e.displayName || e.userId.slice(0, 8),
+            accessorFn: (e) => e.displayName || "Unknown user",
             cell: ({ row }) => (
               <span className="text-foreground font-medium">
-                {row.original.displayName || row.original.userId.slice(0, 8)}
+                {row.original.displayName || "Unknown user"}
               </span>
             ),
           },
@@ -405,8 +466,10 @@ const Entries = ({
             cell: ({ row }) => formatDate(row.original.joinedAt),
           },
         ] satisfies Column<CompetitionEntry>[],
+        // Their page needs users:accounts:view.
+        onRowClick: canSeeUsers ? (row) => router.push(`/users/${row.original.userId}`) : undefined,
       }),
-    [],
+    [canSeeUsers, router],
   );
 
   return (

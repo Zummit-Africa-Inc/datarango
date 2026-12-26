@@ -121,6 +121,28 @@ const HOLD_LABEL: Record<AccountHold, string> = {
 export const accountState = (user: Pick<PlatformUser, "deactivatedAt" | "deletedAt" | "hold">) =>
   user.deletedAt ? "Erased" : user.deactivatedAt ? HOLD_LABEL[user.hold ?? "suspended"] : "Active";
 
+export interface PlatformUserProfile {
+  phone: string | null;
+  location: string | null;
+  bio: string | null;
+  emailVerifiedAt: string | null;
+  termsVersion: string | null;
+  termsAcceptedAt: string | null;
+  sessionsRevokedAt: string | null;
+  /** Their latest student verification, withdrawn ones included. */
+  student: {
+    status: "pending" | "active" | "withdrawn" | string;
+    schoolEmail: string;
+    expectedCompletionOn: string;
+    completionExtended: boolean;
+    startedAt: string;
+    verifiedAt: string | null;
+    reconfirmedAt: string | null;
+    reverifyBy: string | null;
+    withdrawnAt: string | null;
+  } | null;
+}
+
 export interface PlatformUser {
   userId: string;
   email: string;
@@ -143,10 +165,19 @@ export interface PlatformUser {
   deletionScheduledFor?: string | null;
   /** What staff did to this account, newest first. Only on the single-user read. */
   history?: UserHistoryEntry[] | null;
+  avatarUrl?: string | null;
+  /** What they filled in or agreed to. Only on the single-user read. */
+  profile?: PlatformUserProfile | null;
   /** "organisation" when they hold an active membership in any org. */
   kind: "individual" | "organisation";
   orgs: PlatformUserOrg[];
 }
+
+const ADMIN_ROLES = new Set(["owner", "admin"]);
+
+/** The organizations they own or administer, current ones only. */
+export const orgsRunBy = (user: Pick<PlatformUser, "orgs">) =>
+  user.orgs.filter((o) => o.active && ADMIN_ROLES.has(o.role));
 
 export type UserStatusFilter = "" | "active" | "suspended" | "unverified";
 
@@ -329,6 +360,7 @@ export const usePlatformUsers = (options: PlatformUserFilters & { enabled?: bool
 export const usePlatformUser = (userId: string) =>
   useApi.query<PlatformUser>([...USERS, "one", userId], `/staff/users/${userId}`, {
     orgScoped: false,
+    enabled: !!userId,
   });
 
 /** Staff can't create users, set a password or verify an email: those go to the person's inbox. */

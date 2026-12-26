@@ -66,6 +66,9 @@ export interface Competition {
   difficulty?: Difficulty;
   createdAt: string;
   updatedAt: string;
+  openedAt?: string | null;
+  closedAt?: string | null;
+  resultsPublishedAt?: string | null;
 }
 
 export interface CompetitionList {

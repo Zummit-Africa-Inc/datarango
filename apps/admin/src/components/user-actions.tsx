@@ -131,8 +131,12 @@ export const UserHoldNotice = ({ user }: { user: PlatformUser }) => {
   );
 };
 
-/** What staff can do to this account, limited to what they are allowed and what applies. */
-export const UserActions = ({ user }: { user: PlatformUser }) => {
+/**
+ * What staff can do to this account, limited to what they are allowed and what
+ * applies: `access` shuts them out or lets them back in, `help` gets them
+ * signed in again.
+ */
+export const UserActions = ({ user, part }: { user: PlatformUser; part: "access" | "help" }) => {
   const canManage = useStaffPermission("users:accounts:manage");
   const canDelete = useStaffPermission("users:accounts:delete");
   const [open, setOpen] = useState<Open | null>(null);
@@ -154,29 +158,34 @@ export const UserActions = ({ user }: { user: PlatformUser }) => {
     if (user.mfaEnabled) help.push("reset_two_factor");
   }
 
+  const canErase = canDelete && !user.deletionScheduledFor;
+  if (part === "help" ? help.length === 0 : access.length === 0 && !canErase) return null;
+
   return (
     <section className="border-border bg-card space-y-4 rounded-xs border p-5">
-      <div>
-        <h2 className="text-foreground mb-2 text-sm font-medium">Access</h2>
-        <div className="flex flex-wrap gap-2">
-          {access.map((a) => (
-            <Button
-              key={a}
-              size="sm"
-              variant={a === "restore" ? "default" : "outline"}
-              onClick={() => setOpen(a)}
-            >
-              {COPY[a as UserAction].button}
-            </Button>
-          ))}
-          {canDelete && !user.deletionScheduledFor && (
-            <Button size="sm" variant="outline" onClick={() => setOpen("erase")}>
-              Erase for good
-            </Button>
-          )}
+      {part === "access" && (
+        <div>
+          <h2 className="text-foreground mb-2 text-sm font-medium">Access</h2>
+          <div className="flex flex-wrap gap-2">
+            {access.map((a) => (
+              <Button
+                key={a}
+                size="sm"
+                variant={a === "restore" ? "default" : "outline"}
+                onClick={() => setOpen(a)}
+              >
+                {COPY[a as UserAction].button}
+              </Button>
+            ))}
+            {canErase && (
+              <Button size="sm" variant="outline" onClick={() => setOpen("erase")}>
+                Erase for good
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
-      {help.length > 0 && (
+      )}
+      {part === "help" && (
         <div>
           <h2 className="text-foreground mb-2 text-sm font-medium">Help signing in</h2>
           <div className="flex flex-wrap gap-2">
@@ -292,8 +301,8 @@ const ActionDialog = ({
                 <span className="text-foreground block">Stop their plan from renewing</span>
                 <span className="text-muted-foreground block text-xs">
                   Otherwise their card is still charged on{" "}
-                  {formatDate(billing.subscription?.currentPeriodEnd)}. To refund them, use
-                  Payments.
+                  {formatDate(billing.subscription?.currentPeriodEnd)}. To refund them, use the
+                  Billing tab.
                 </span>
               </span>
             </Label>
@@ -370,10 +379,10 @@ const HISTORY_LABEL: Record<string, string> = {
 };
 
 /** What staff did to the account, and why. */
-export const UserHistory = ({ user }: { user: PlatformUser }) =>
-  user.history?.length ? (
-    <section className="border-border bg-card rounded-xs border p-5">
-      <h2 className="text-foreground mb-2 text-sm font-medium">History</h2>
+export const UserHistory = ({ user }: { user: PlatformUser }) => (
+  <section className="border-border bg-card rounded-xs border p-5">
+    <h2 className="text-foreground mb-2 text-sm font-medium">History</h2>
+    {user.history?.length ? (
       <ul className="divide-border divide-y text-sm">
         {user.history.map((h) => (
           <li key={`${h.at}-${h.action}`} className="py-2">
@@ -386,5 +395,8 @@ export const UserHistory = ({ user }: { user: PlatformUser }) =>
           </li>
         ))}
       </ul>
-    </section>
-  ) : null;
+    ) : (
+      <p className="text-muted-foreground text-sm">Staff haven&apos;t changed this account.</p>
+    )}
+  </section>
+);

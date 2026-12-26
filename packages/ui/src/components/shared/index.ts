@@ -26,6 +26,7 @@ export * from "./stepper";
 export * from "./qr-code";
 export * from "./tab-list";
 export * from "./tab-panel";
+export * from "./detail-tabs";
 export * from "./text-editor";
 export * from "./tree";
 export * from "./widget";

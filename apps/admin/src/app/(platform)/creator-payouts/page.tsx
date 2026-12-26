@@ -75,7 +75,7 @@ export default function CreatorPayoutsPage() {
             header: "Creator",
             cell: ({ row: { original: p } }) =>
               canSeeUsers ? (
-                <Link href={`/users/${p.creatorId}`} className="text-foreground hover:underline">
+                <Link href={`/creators/${p.creatorId}`} className="text-foreground hover:underline">
                   {p.accountName}
                 </Link>
               ) : (

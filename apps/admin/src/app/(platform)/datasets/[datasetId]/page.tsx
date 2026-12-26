@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowLeft, ExternalLink, FileUp, Link2 } from "lucide-react";
-import Link from "next/link";
+import { Database, ExternalLink, FileUp, Layers, LayoutDashboard, Link2 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
@@ -11,6 +10,8 @@ import {
   Button,
   ConfirmDestructive,
   DataTable,
+  DetailTabs,
+  DifficultyBadge,
   DifficultySelect,
   asDifficulty,
   type Difficulty,
@@ -23,7 +24,7 @@ import {
   DialogTitle,
   Input,
   Label,
-  PageLayout,
+  PropertyList,
   Skeleton,
   Textarea,
   createColumns,
@@ -31,6 +32,7 @@ import {
   type Column,
 } from "@datarango/ui";
 
+import { DetailPage, InfoCard, RecordHeader, RecordMedia } from "@/components/detail-ui";
 import { Field, FormSection } from "@/components/form";
 import { Notice, formatDate } from "@/components/people-ui";
 import {
@@ -52,6 +54,8 @@ import {
   type DatasetVersion,
 } from "@/hooks/arena";
 
+const PARENT = { label: "Datasets", href: "/datasets" };
+
 /**
  * One platform dataset: its versions and their files. A version is a draft
  * until published; published versions are immutable, so a change means a
@@ -68,31 +72,22 @@ export default function DatasetPage() {
   const [notes, setNotes] = useState("");
   const [dialog, setDialog] = useState<"edit" | "delete" | null>(null);
 
-  const back = (
-    <Button key="back" asChild variant="ghost">
-      <Link href="/datasets">
-        <ArrowLeft />
-        All datasets
-      </Link>
-    </Button>
-  );
-
   if (!canView) {
     return (
-      <PageLayout title="Dataset">
+      <DetailPage parent={PARENT}>
         <Notice
           title="You can't see datasets"
           body="This needs the arena:datasets:view permission."
         />
-      </PageLayout>
+      </DetailPage>
     );
   }
   if (isLoading) return <Skeleton skeleton="page" />;
   if (!data) {
     return (
-      <PageLayout title="Dataset" actions={[back]}>
+      <DetailPage parent={PARENT}>
         <Notice title="Dataset not found" body="It may have been deleted." />
-      </PageLayout>
+      </DetailPage>
     );
   }
 
@@ -106,7 +101,7 @@ export default function DatasetPage() {
   const lockedHint = usage?.inUse
     ? `${usage.competitions === 1 ? "A competition uses" : `${usage.competitions} competitions use`} this dataset. Publish a new version instead.`
     : undefined;
-  const actions = [back];
+  const actions: ReactNode[] = [];
   if (canManage) {
     actions.push(
       <Button
@@ -131,66 +126,120 @@ export default function DatasetPage() {
   }
 
   return (
-    <PageLayout title={dataset.title} subtitle={dataset.summary || undefined} actions={actions}>
+    <DetailPage parent={PARENT} name={dataset.title}>
+      <RecordHeader
+        media={<RecordMedia icon={Database} />}
+        title={dataset.title}
+        subtitle={dataset.summary || undefined}
+        badges={
+          <>
+            <Badge appearance="soft" tone={dataset.status === "published" ? "success" : "neutral"}>
+              {dataset.status === "published" ? "Published" : "Draft"}
+            </Badge>
+            <DifficultyBadge value={dataset.difficulty} />
+            {dataset.tags.map((t) => (
+              <Badge key={t} appearance="outline" tone="neutral">
+                {t}
+              </Badge>
+            ))}
+          </>
+        }
+        actions={actions.length > 0 && actions}
+      />
       {canManage && usage?.inUse && <Notice title="In use by competitions" body={lockedHint!} />}
       {dialog === "edit" && <EditDatasetDialog dataset={dataset} onDone={() => setDialog(null)} />}
       {dialog === "delete" && (
         <DeleteDatasetDialog dataset={dataset} onDone={() => setDialog(null)} />
       )}
-      <div className="text-muted-foreground flex flex-wrap items-center gap-3 text-sm">
-        <Badge appearance="soft" tone={dataset.status === "published" ? "success" : "neutral"}>
-          {dataset.status === "published" ? "Published" : "Draft"}
-        </Badge>
-        <span className="mono-data">{dataset.slug}</span>
-        <span>{dataset.license}</span>
-        {dataset.tags.length > 0 && <span>{dataset.tags.map((t) => `#${t}`).join(" ")}</span>}
-        <span>{dataset.downloadCount} downloads</span>
-      </div>
+      <DetailTabs
+        tabs={[
+          {
+            value: "overview",
+            label: "Overview",
+            icon: LayoutDashboard,
+            content: (
+              <InfoCard title="Details" icon={Database}>
+                <PropertyList
+                  items={[
+                    { label: "License", value: dataset.license },
+                    { label: "Tags", value: dataset.tags.join(", ") },
+                    { label: "Downloads", value: dataset.downloadCount.toLocaleString() },
+                    {
+                      label: "Current version",
+                      value:
+                        versions.find((v) => v.id === dataset.currentVersionId)?.number ?? "None",
+                    },
+                    { label: "Used by competitions", value: usage?.competitions },
+                    { label: "Created", value: formatDate(dataset.createdAt) },
+                    { label: "Last changed", value: formatDate(dataset.updatedAt) },
+                    {
+                      label: "Web address",
+                      value: <span className="mono-data text-xs">{dataset.slug}</span>,
+                    },
+                  ]}
+                />
+              </InfoCard>
+            ),
+          },
+          {
+            value: "versions",
+            label: "Versions and files",
+            icon: Layers,
+            count: versions.length,
+            content: (
+              <>
+                {canManage && !hasDraft && (
+                  <FormSection
+                    title="New version"
+                    description="Upload files or add links in a draft version, then publish it."
+                    cols={1}
+                  >
+                    <div className="flex flex-wrap gap-2">
+                      <Input
+                        aria-label="Version notes"
+                        className="max-w-md"
+                        placeholder="What changed (optional)"
+                        value={notes}
+                        onChange={(e) => setNotes(e.target.value)}
+                      />
+                      <Button
+                        disabled={createVersion.isPending}
+                        onClick={() =>
+                          createVersion.mutate(
+                            { notes: notes.trim() },
+                            { onSuccess: () => setNotes("") },
+                          )
+                        }
+                      >
+                        Create version
+                      </Button>
+                    </div>
+                  </FormSection>
+                )}
 
-      {canManage && !hasDraft && (
-        <FormSection
-          title="New version"
-          description="Upload files or add links in a draft version, then publish it."
-          cols={1}
-        >
-          <div className="flex flex-wrap gap-2">
-            <Input
-              aria-label="Version notes"
-              className="max-w-md"
-              placeholder="What changed (optional)"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
-            <Button
-              disabled={createVersion.isPending}
-              onClick={() =>
-                createVersion.mutate({ notes: notes.trim() }, { onSuccess: () => setNotes("") })
-              }
-            >
-              Create version
-            </Button>
-          </div>
-        </FormSection>
-      )}
-
-      {versions.length === 0 ? (
-        <Notice
-          title="No versions yet"
-          body="Create a version to upload the dataset's files or add links to them."
-        />
-      ) : (
-        versions.map((v) => (
-          <VersionCard
-            key={v.id}
-            datasetId={dataset.id}
-            version={v}
-            files={files.filter((f) => f.versionId === v.id)}
-            canManage={canManage}
-            current={dataset.currentVersionId === v.id}
-          />
-        ))
-      )}
-    </PageLayout>
+                {versions.length === 0 ? (
+                  <Notice
+                    title="No versions yet"
+                    body="Create a version to upload the dataset's files or add links to them."
+                  />
+                ) : (
+                  versions.map((v) => (
+                    <VersionCard
+                      key={v.id}
+                      datasetId={dataset.id}
+                      version={v}
+                      files={files.filter((f) => f.versionId === v.id)}
+                      canManage={canManage}
+                      current={dataset.currentVersionId === v.id}
+                    />
+                  ))
+                )}
+              </>
+            ),
+          },
+        ]}
+      />
+    </DetailPage>
   );
 }
 

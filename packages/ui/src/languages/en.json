@@ -4196,7 +4196,12 @@
         "makePublic": "Make public",
         "makePrivate": "Keep in organization",
         "hint": "Organization competitions are private to your members unless you make them public. A public competition needs a public dataset."
-      }
+      },
+      "created": "Created",
+      "opened": "Opened",
+      "closed": "Closed",
+      "resultsPublished": "Results published",
+      "notYet": "Not yet"
     },
     "newCompetition": {
       "title": "New competition",

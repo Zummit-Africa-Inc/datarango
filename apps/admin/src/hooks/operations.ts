@@ -115,6 +115,36 @@ export interface PlatformOrgDetail {
   members: PlatformOrgMember[];
   /** The configured grace period of a scheduled deletion (accounts `OrgDeletion:GraceDays`). */
   deletionGraceDays?: number;
+  /** What the org set for itself in the console. Missing from an older accounts. */
+  settings?: PlatformOrgSettings;
+  domains?: { domain: string; verified: boolean; createdAt: string; verifiedAt: string | null }[];
+  sso?: {
+    authority: string;
+    defaultRole: string;
+    enabled: boolean;
+    createdAt: string;
+    updatedAt: string | null;
+  } | null;
+  /** Sent and not accepted yet, newest first. */
+  invites?: { email: string; role: string; createdAt: string; expiresAt: string }[];
+}
+
+export interface PlatformOrgSettings {
+  logoUrl: string | null;
+  primaryColor: string | null;
+  secondaryColor: string | null;
+  invitesVerifiedDomainsOnly: boolean;
+  inviteExpiryDays: number;
+  requireSso: boolean;
+  sendInviteEmails: boolean;
+  notifyAdminsOnJoin: boolean;
+  notifyAdminsOnLeave: boolean;
+  notifyMemberOnRoleChange: boolean;
+  policyText: string | null;
+  policyUrl: string | null;
+  requirePolicyAcceptance: boolean;
+  policyUpdatedAt: string | null;
+  settingsUpdatedAt: string | null;
 }
 
 const ORGS = ["staff-orgs"];

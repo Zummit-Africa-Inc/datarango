@@ -4196,7 +4196,12 @@
         "makePublic": "Tornar pública",
         "makePrivate": "Manter na organização",
         "hint": "As competições da organização são privadas dos seus membros, a menos que as torne públicas. Uma competição pública precisa de um conjunto de dados público."
-      }
+      },
+      "created": "Criada",
+      "opened": "Aberta",
+      "closed": "Encerrada",
+      "resultsPublished": "Resultados publicados",
+      "notYet": "Ainda não"
     },
     "newCompetition": {
       "title": "Nova competição",

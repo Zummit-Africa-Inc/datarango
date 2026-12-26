@@ -549,10 +549,7 @@ const useCreatorColumns = (
               ]
             : []),
         ] satisfies Column<PlatformCreator>[],
-        // Their account page needs users:accounts:view.
-        onRowClick: canSeeAccounts
-          ? (row) => router.push(`/users/${row.original.creatorId}`)
-          : undefined,
+        onRowClick: (row) => router.push(`/creators/${row.original.creatorId}`),
       }),
     [canSeeAccounts, accounts, router, onShare],
   );
