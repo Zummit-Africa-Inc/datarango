@@ -16,6 +16,8 @@ import {
 import { EditorState } from "@codemirror/state";
 import { EditorView, keymap, placeholder as placeholderExt } from "@codemirror/view";
 
+import { CodeContextMenu } from "./code-context-menu";
+
 export interface CodeEditorProps {
   value: string;
   language: "python" | "markdown";
@@ -27,6 +29,8 @@ export interface CodeEditorProps {
   onFocus?: () => void;
   autoFocus?: boolean;
   placeholder?: string;
+  /** Replaces the browser's right-click menu with the notebook's own. */
+  menu?: { canRun: boolean };
 }
 
 const theme = EditorView.theme({
@@ -53,6 +57,7 @@ export const CodeEditor = ({
   onFocus,
   autoFocus,
   placeholder,
+  menu,
 }: CodeEditorProps) => {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
@@ -114,5 +119,11 @@ export const CodeEditor = ({
     }
   }, [value]);
 
-  return <div ref={host} className="min-h-9" />;
+  const editor = <div ref={host} className="min-h-9" />;
+  if (!menu) return editor;
+  return (
+    <CodeContextMenu view={view} canRun={menu.canRun} onRun={() => handlers.current.onRun?.()}>
+      {editor}
+    </CodeContextMenu>
+  );
 };

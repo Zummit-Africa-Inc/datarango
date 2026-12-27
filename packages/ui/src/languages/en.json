@@ -825,6 +825,14 @@
     "text": "Text",
     "addCode": "Add code",
     "addText": "Add text",
+    "menu": {
+      "ctrl": "Ctrl",
+      "cut": "Cut",
+      "copy": "Copy",
+      "paste": "Paste",
+      "selectAll": "Select all",
+      "blocked": "Your browser blocked the clipboard. Press {shortcut} instead."
+    },
     "runCell": "Run cell",
     "doubleClickToWrite": "Double-click to write text",
     "codePlaceholder": "Python — Shift+Enter to run",

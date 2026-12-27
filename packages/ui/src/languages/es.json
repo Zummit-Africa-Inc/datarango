@@ -825,6 +825,14 @@
     "text": "Texto",
     "addCode": "Añadir código",
     "addText": "Añadir texto",
+    "menu": {
+      "ctrl": "Ctrl",
+      "cut": "Cortar",
+      "copy": "Copiar",
+      "paste": "Pegar",
+      "selectAll": "Seleccionar todo",
+      "blocked": "El navegador bloqueó el portapapeles. Pulsa {shortcut}."
+    },
     "runCell": "Ejecutar celda",
     "doubleClickToWrite": "Haz doble clic para escribir texto",
     "codePlaceholder": "Python — Mayús+Intro para ejecutar",

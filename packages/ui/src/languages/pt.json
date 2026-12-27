@@ -825,6 +825,14 @@
     "text": "Texto",
     "addCode": "Adicionar código",
     "addText": "Adicionar texto",
+    "menu": {
+      "ctrl": "Ctrl",
+      "cut": "Cortar",
+      "copy": "Copiar",
+      "paste": "Colar",
+      "selectAll": "Selecionar tudo",
+      "blocked": "O navegador bloqueou a área de transferência. Prima {shortcut}."
+    },
     "runCell": "Executar célula",
     "doubleClickToWrite": "Clique duas vezes para escrever texto",
     "codePlaceholder": "Python — Shift+Enter para executar",

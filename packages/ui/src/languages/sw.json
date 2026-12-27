@@ -825,6 +825,14 @@
     "text": "Maandishi",
     "addCode": "Ongeza msimbo",
     "addText": "Ongeza maandishi",
+    "menu": {
+      "ctrl": "Ctrl",
+      "cut": "Kata",
+      "copy": "Nakili",
+      "paste": "Bandika",
+      "selectAll": "Chagua yote",
+      "blocked": "Kivinjari kimezuia ubao wa kunakili. Bonyeza {shortcut} badala yake."
+    },
     "runCell": "Endesha seli",
     "doubleClickToWrite": "Bofya mara mbili kuandika maandishi",
     "codePlaceholder": "Python — Shift+Enter kuendesha",

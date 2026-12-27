@@ -825,6 +825,14 @@
     "text": "نص",
     "addCode": "إضافة شيفرة",
     "addText": "إضافة نص",
+    "menu": {
+      "ctrl": "Ctrl",
+      "cut": "قص",
+      "copy": "نسخ",
+      "paste": "لصق",
+      "selectAll": "تحديد الكل",
+      "blocked": "منع المتصفح الوصول إلى الحافظة. اضغط {shortcut} بدلًا من ذلك."
+    },
     "runCell": "تشغيل الخلية",
     "doubleClickToWrite": "انقر نقرًا مزدوجًا لكتابة نص",
     "codePlaceholder": "Python — Shift+Enter للتشغيل",
