@@ -1,9 +1,9 @@
 "use client";
 
-import { Suspense, useMemo } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Trash2 } from "lucide-react";
 
 import {
   Badge,
@@ -21,6 +21,7 @@ import {
 import { ExportButton } from "../components/export-button";
 import { CourseStatusBadge } from "../components/course-status-badge";
 import { CreateCourseDialog } from "../components/create-course-dialog";
+import { DeleteCourseDialog } from "../components/unpublish-course";
 import { useMyCourses, useMyOrgs, type Course, type CourseStatus } from "../hooks/catalog";
 
 const PAGE_SIZE = 20;
@@ -61,6 +62,7 @@ const CourseList = () => {
   const { data: orgs } = useMyOrgs();
   const orgNames = useMemo(() => new Map((orgs ?? []).map((o) => [o.id, o.name])), [orgs]);
   const router = useRouter();
+  const [deleting, setDeleting] = useState<Course | null>(null);
 
   const columns = useMemo(
     () =>
@@ -111,6 +113,17 @@ const CourseList = () => {
         ] satisfies Column<Course>[],
         actions: (course) => [
           { label: t("open"), icon: ExternalLink, href: `/courses/${course.id}` },
+          // Published ones are deleted (or unpublished) from the course itself.
+          ...(course.status === "draft" || course.status === "review"
+            ? [
+                {
+                  label: t("delete"),
+                  icon: Trash2,
+                  variant: "destructive" as const,
+                  onClick: () => setDeleting(course),
+                },
+              ]
+            : []),
         ],
         onRowClick: (row) => router.push(`/courses/${row.original.id}`),
       }),
@@ -164,6 +177,14 @@ const CourseList = () => {
             title: status ? t("noMatch") : t("empty"),
             description: status ? t("noMatchHint") : t("emptyHint"),
           }}
+        />
+      )}
+
+      {deleting && (
+        <DeleteCourseDialog
+          course={deleting}
+          open
+          onOpenChange={(open) => !open && setDeleting(null)}
         />
       )}
     </PageLayout>

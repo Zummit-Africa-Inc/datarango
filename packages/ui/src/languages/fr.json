@@ -5295,7 +5295,8 @@
       "rewardRemoved": "Récompense retirée. Les jetons déjà gagnés sont conservés.",
       "priceSaved": "Prix enregistré.",
       "quizInUse": "Un cours utilise ce quiz. Retirez-le d'abord du cours.",
-      "quizHasAttempts": "Quelqu'un a déjà soumis ce quiz, il ne peut donc pas être supprimé."
+      "quizHasAttempts": "Quelqu'un a déjà soumis ce quiz, il ne peut donc pas être supprimé.",
+      "courseHasLearners": "Quelqu'un s'est inscrit à ce cours ou l'a acheté : il ne peut pas être supprimé."
     },
     "lesson": {
       "title": "Titre",
@@ -5906,9 +5907,11 @@
       "delete": {
         "button": "Supprimer le cours",
         "title": "Supprimer {title} ?",
-        "description": "Le cours, ses modules et ses leçons sont supprimés définitivement. Personne ne s'y est inscrit ni ne l'a acheté, donc aucun apprenant ne perd quoi que ce soit.",
+        "description": "Le cours, ses modules et ses leçons sont supprimés définitivement. C'est possible uniquement si personne ne s'y est inscrit ni ne l'a acheté.",
         "cancel": "Annuler",
-        "deleting": "Suppression…"
+        "deleting": "Suppression…",
+        "descriptionInReview": "Le cours, ses modules et ses leçons sont supprimés définitivement, et il quitte la file de révision. C'est possible uniquement si personne ne s'y est inscrit ni ne l'a acheté.",
+        "blocked": "Ce cours ne peut pas être supprimé, car quelqu'un s'y est inscrit ou l'a acheté."
       }
     },
     "proctoring": {
@@ -5977,7 +5980,8 @@
       "updated": "Mis à jour",
       "orgOnly": "{org} uniquement",
       "organization": "Organisation",
-      "open": "Ouvrir"
+      "open": "Ouvrir",
+      "delete": "Supprimer"
     },
     "attachments": {
       "cap": "{type} jusqu'à {size}",

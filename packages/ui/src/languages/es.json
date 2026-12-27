@@ -5295,7 +5295,8 @@
       "rewardRemoved": "Recompensa quitada. Los tokens ya ganados se conservan.",
       "priceSaved": "Precio guardado.",
       "quizInUse": "Un curso usa este cuestionario. Quítalo primero del curso.",
-      "quizHasAttempts": "Alguien ya envió este cuestionario, así que no se puede eliminar."
+      "quizHasAttempts": "Alguien ya envió este cuestionario, así que no se puede eliminar.",
+      "courseHasLearners": "Alguien se ha inscrito en este curso o lo ha comprado, así que no se puede eliminar."
     },
     "lesson": {
       "title": "Título",
@@ -5906,9 +5907,11 @@
       "delete": {
         "button": "Eliminar curso",
         "title": "¿Eliminar {title}?",
-        "description": "El curso, sus módulos y lecciones se eliminan para siempre. Nadie se ha inscrito ni lo ha comprado, así que ningún estudiante pierde nada.",
+        "description": "El curso, sus módulos y lecciones se eliminan para siempre. Solo es posible si nadie se ha inscrito ni lo ha comprado.",
         "cancel": "Cancelar",
-        "deleting": "Eliminando…"
+        "deleting": "Eliminando…",
+        "descriptionInReview": "El curso, sus módulos y sus lecciones se eliminan para siempre, y sale de la cola de revisión. Solo es posible si nadie se ha inscrito ni lo ha comprado.",
+        "blocked": "Este curso no se puede eliminar porque alguien se ha inscrito o lo ha comprado."
       }
     },
     "proctoring": {
@@ -5977,7 +5980,8 @@
       "updated": "Actualizado",
       "orgOnly": "Solo {org}",
       "organization": "Organización",
-      "open": "Abrir"
+      "open": "Abrir",
+      "delete": "Eliminar"
     },
     "attachments": {
       "cap": "{type} hasta {size}",

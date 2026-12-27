@@ -77,19 +77,53 @@ export const TakenDownNotice = ({ course }: { course: Course }) => {
   );
 };
 
+/** Confirms a delete by holding the button. Says so when the course is waiting for review. */
+export const DeleteCourseDialog = ({
+  course,
+  open,
+  onOpenChange,
+  onDeleted,
+}: {
+  course: Course;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onDeleted?: () => void;
+}) => {
+  const t = useTranslations("courseBuilder.courseActions.delete");
+  const remove = useDeleteCourse(course.id);
+
+  return (
+    <ConfirmDestructive
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("title", { title: course.title })}
+      description={course.status === "review" ? t("descriptionInReview") : t("description")}
+      pending={remove.isPending}
+      onConfirm={() =>
+        remove.mutate(undefined, {
+          onSuccess: () => {
+            onOpenChange(false);
+            onDeleted?.();
+          },
+        })
+      }
+    />
+  );
+};
+
 /**
- * Delete a course nobody has ever enrolled in or bought, draft or published.
- * Hidden otherwise: once anyone has, it's part of their record and can only
- * be unpublished. The server checks again on delete. Confirmed by
- * holding the button.
+ * Delete a course nobody has ever enrolled in or bought: draft, waiting for
+ * review or published. Once anyone has, it's part of their record, so a line
+ * saying so replaces the button. The server checks again on delete.
  */
 export const DeleteCourseButton = ({ course }: { course: Course }) => {
   const t = useTranslations("courseBuilder.courseActions.delete");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const usage = useCourseUsage(course.id);
-  const remove = useDeleteCourse(course.id);
-  if (!usage.data?.deletable) return null;
+  if (usage.data && !usage.data.deletable) {
+    return <p className="text-foreground-muted text-sm">{t("blocked")}</p>;
+  }
 
   return (
     <>
@@ -97,13 +131,11 @@ export const DeleteCourseButton = ({ course }: { course: Course }) => {
         <Trash2 className="size-4" />
         {t("button")}
       </Button>
-      <ConfirmDestructive
+      <DeleteCourseDialog
+        course={course}
         open={open}
         onOpenChange={setOpen}
-        title={t("title", { title: course.title })}
-        description={t("description")}
-        pending={remove.isPending}
-        onConfirm={() => remove.mutate(undefined, { onSuccess: () => router.replace("/courses") })}
+        onDeleted={() => router.replace("/courses")}
       />
     </>
   );

@@ -5295,7 +5295,8 @@
       "rewardRemoved": "Zawadi imeondolewa. Tokeni zilizokwisha kupatikana hazijaguswa.",
       "priceSaved": "Bei imehifadhiwa.",
       "quizInUse": "Kozi inatumia jaribio hili. Liondoe kwenye kozi kwanza.",
-      "quizHasAttempts": "Mtu ameshawasilisha jaribio hili, kwa hiyo haliwezi kufutwa."
+      "quizHasAttempts": "Mtu ameshawasilisha jaribio hili, kwa hiyo haliwezi kufutwa.",
+      "courseHasLearners": "Kuna mtu amejiandikisha au amenunua kozi hii, kwa hiyo haiwezi kufutwa."
     },
     "lesson": {
       "title": "Kichwa",
@@ -5906,9 +5907,11 @@
       "delete": {
         "button": "Futa kozi",
         "title": "Futa {title}?",
-        "description": "Kozi, moduli zake na masomo huondolewa kabisa. Hakuna aliyejiandikisha wala kuinunua, kwa hiyo hakuna mwanafunzi anayepoteza chochote.",
+        "description": "Kozi, moduli zake na masomo huondolewa kabisa. Hii inawezekana tu kama hakuna aliyejiandikisha wala kuinunua.",
         "cancel": "Ghairi",
-        "deleting": "Inafuta…"
+        "deleting": "Inafuta…",
+        "descriptionInReview": "Kozi, moduli na masomo yake vinafutwa kabisa, na inaondoka kwenye foleni ya ukaguzi. Hii inawezekana tu kama hakuna aliyejiandikisha wala kuinunua.",
+        "blocked": "Kozi hii haiwezi kufutwa kwa sababu kuna mtu amejiandikisha au ameinunua."
       }
     },
     "proctoring": {
@@ -5977,7 +5980,8 @@
       "updated": "Imesasishwa",
       "orgOnly": "{org} pekee",
       "organization": "Shirika",
-      "open": "Fungua"
+      "open": "Fungua",
+      "delete": "Futa"
     },
     "attachments": {
       "cap": "{type} hadi {size}",
