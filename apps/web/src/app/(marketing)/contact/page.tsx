@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { Button, Stagger, StaggerItem } from "@datarango/ui";
 
 import { PageHero } from "@/components/marketing/page-hero";
+import { BUSINESS } from "@/content/legal/business";
 import { PHOTOS } from "@/content/marketing";
 
 export const generateMetadata = async (): Promise<Metadata> => {
@@ -17,16 +18,21 @@ const CHANNELS = [
   {
     key: "teams",
     icon: Building2,
-    href: "mailto:sales@datarango.com?subject=Demo%20request",
+    href: `mailto:${BUSINESS.emails.sales}?subject=Demo%20request`,
     email: null,
   },
   {
     key: "support",
     icon: LifeBuoy,
-    href: "mailto:support@datarango.com",
-    email: "support@datarango.com",
+    href: `mailto:${BUSINESS.emails.support}`,
+    email: BUSINESS.emails.support,
   },
-  { key: "other", icon: Mail, href: "mailto:hello@datarango.com", email: "hello@datarango.com" },
+  {
+    key: "other",
+    icon: Mail,
+    href: `mailto:${BUSINESS.emails.support}`,
+    email: BUSINESS.emails.support,
+  },
 ] as const;
 
 export default function ContactPage() {

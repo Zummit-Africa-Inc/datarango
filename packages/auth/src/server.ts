@@ -5,7 +5,7 @@ import { createPkcePair, randomState } from "./pkce";
 
 export interface AuthHandlerConfig {
   /**
-   * Public issuer origin (OpenIddict, via the gateway), e.g. https://accounts.datarango.com.
+   * Public issuer origin (OpenIddict, via the gateway), e.g. https://accounts.datarango.zummitafrica.com.
    * This one is sent to the *browser* — it is the origin the user is redirected
    * to for /connect/authorize — so it must be reachable from the user's machine.
    */
@@ -37,7 +37,7 @@ export interface AuthHandlerConfig {
   appUrl: string;
   /** OAuth scopes (default: "openid profile email offline_access"). */
   scope?: string;
-  /** Cookie domain for the session marker, e.g. ".datarango.com". Every cookie is named per app, so a shared domain doesn't share sessions. */
+  /** Cookie domain for the session marker, e.g. ".datarango.zummitafrica.com". Every cookie is named per app, so a shared domain doesn't share sessions. */
   cookieDomain?: string;
   /** Session marker cookie the middleware checks (default `authCookieNames(clientId).session`). */
   sessionCookie?: string;

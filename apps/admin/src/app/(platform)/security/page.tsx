@@ -147,7 +147,7 @@ const Settings = ({ view, canManage }: { view: SecurityView; canManage: boolean 
               <div className="flex gap-2">
                 <Input
                   id="domain-input"
-                  placeholder="datarango.com"
+                  placeholder="zummitafrica.com"
                   className="font-mono"
                   value={domainInput}
                   onChange={(e) => setDomainInput(e.target.value)}
