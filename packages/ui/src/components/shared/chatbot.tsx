@@ -606,12 +606,6 @@ const ChatbotMessageList = ({
   // Follow the answer as it grows, unless the person scrolled up to read.
   const [following, setFollowing] = useState(true);
   const list = useRef<HTMLOListElement>(null);
-  /** The answer still being typed out, which can go on after the last of it arrived. */
-  const [typing, setTyping] = useState<string | null>(null);
-  const onTyping = useCallback((id: string, on: boolean) => {
-    setTyping((now) => (on ? id : now === id ? null : now));
-  }, []);
-  const last = messages[messages.length - 1];
 
   const toEnd = useCallback(() => {
     const element = scroller.current;
@@ -620,7 +614,7 @@ const ChatbotMessageList = ({
 
   useEffect(() => {
     if (following) toEnd();
-  }, [following, toEnd, messages, activity, error, typing]);
+  }, [following, toEnd, messages, activity, error]);
 
   // Typing makes the list taller without new messages.
   const filled = messages.length > 0;
@@ -664,7 +658,6 @@ const ChatbotMessageList = ({
                 key={message.id}
                 message={message}
                 onAction={(action) => onAction(message.id, action)}
-                onTyping={onTyping}
               />
             ))}
           </ol>
@@ -687,27 +680,24 @@ const ChatbotMessageList = ({
             )}
           </div>
         )}
-        {!loading &&
-          !answering &&
-          !typing &&
-          (messages.length === 0 || last?.role === "assistant") && (
-            <ul className="mt-5 flex flex-wrap justify-end gap-1.5">
-              {suggestions.map((suggestion, index) => (
-                <li key={suggestion}>
-                  <button
-                    className={cn(
-                      "focus-visible:ring-ring rounded-full px-3 py-1.5 text-start text-[0.6875rem] transition-transform focus-visible:ring-2 focus-visible:outline-none active:scale-[0.98]",
-                      shade(index),
-                    )}
-                    onClick={() => onSuggestion(suggestion)}
-                    type="button"
-                  >
-                    {suggestion}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+        {!loading && !answering && messages.length === 0 && (
+          <ul className="mt-5 flex flex-wrap justify-end gap-1.5">
+            {suggestions.map((suggestion, index) => (
+              <li key={suggestion}>
+                <button
+                  className={cn(
+                    "focus-visible:ring-ring rounded-full px-3 py-1.5 text-start text-[0.6875rem] transition-transform focus-visible:ring-2 focus-visible:outline-none active:scale-[0.98]",
+                    shade(index),
+                  )}
+                  onClick={() => onSuggestion(suggestion)}
+                  type="button"
+                >
+                  {suggestion}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
       <AnimatePresence>
         {!following && (
@@ -758,16 +748,14 @@ const ChatbotMessage = ({
   message,
   activity,
   onAction,
-  onTyping,
 }: {
   message: ChatbotMessageData;
   activity: ChatbotActivity | null;
   onAction: (action: ChatbotAction) => void;
-  onTyping: (id: string, typing: boolean) => void;
 }) => {
   const t = useTranslations("chatbot");
   const format = useFormatter();
-  const { id, status } = message;
+  const { status } = message;
   // Stopping an answer, or one breaking off, also stops the typing.
   const content = useMemo(() => tidyFormulas(message.content), [message.content]);
   const { typed, typing } = useTyped(
@@ -776,17 +764,13 @@ const ChatbotMessage = ({
     status === "stopped" || status === "failed",
   );
   const writing = status === "streaming" || typing;
-  useEffect(() => {
-    onTyping(id, typing);
-    return () => onTyping(id, false);
-  }, [id, typing, onTyping]);
   const time = format.dateTime(new Date(message.createdAt), { timeStyle: "short" });
 
   if (message.role === "user") {
     return (
       <li className="flex flex-col items-end gap-1 ps-10">
         <div className="bg-primary/20 text-primary-soft-foreground max-w-full rounded-2xl rounded-ee-none px-3 py-2 text-[0.8125rem]">
-          <p className="mb-0.5 font-medium">{t("you")}</p>
+          <p className="sr-only">{t("you")}</p>
           <p className="break-words whitespace-pre-wrap" dir="auto">
             {message.content}
           </p>
@@ -814,10 +798,7 @@ const ChatbotMessage = ({
   const waiting = status === "streaming" && !typing && (!message.content || activity);
   return (
     <li className="text-[0.8125rem]">
-      <div className="mb-1 flex h-7 items-center justify-between">
-        <p className="font-medium">{t("name")}</p>
-        {message.content && !writing && <CopyButton text={message.content} />}
-      </div>
+      <p className="sr-only">{t("name")}</p>
       {/* An answer can be in another language than the app around it. */}
       {typed && (
         <div dir="auto">
@@ -844,12 +825,12 @@ const ChatbotMessage = ({
         </ul>
       )}
       {!writing && (
-        <time
-          className="text-foreground-subtle mt-1 block text-end text-[0.6875rem]"
-          dateTime={message.createdAt}
-        >
-          {time}
-        </time>
+        <div className="mt-1 flex h-7 items-center justify-between">
+          {message.content ? <CopyButton text={message.content} /> : <span />}
+          <time className="text-foreground-subtle text-[0.6875rem]" dateTime={message.createdAt}>
+            {time}
+          </time>
+        </div>
       )}
     </li>
   );
