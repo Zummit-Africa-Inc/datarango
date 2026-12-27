@@ -39,11 +39,11 @@ import {
 } from "react";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { ChatbotRibbons, ChatbotSwirl } from "./chatbot-art";
 import { useSpeech } from "../../hooks/use-speech";
 import { Button } from "../ui/button";
 import { Markdown } from "./markdown";
+import { Logo } from "./logo";
 import { cn } from "../../lib/utils";
 import {
   CHATBOT_FILE_TYPES,
@@ -95,7 +95,6 @@ export type ChatbotActivity = "learning" | "practice" | "arena" | "rewards" | "o
 
 export interface ChatbotProps {
   app: ChatbotApp;
-  user: { name: string; avatarUrl?: string | null };
   chats: ChatbotChat[];
   chatsLoading?: boolean;
   /** The open chat, or null for one not started yet. */
@@ -298,10 +297,7 @@ export const Chatbot = (props: ChatbotProps) => {
           </>
         ) : (
           <>
-            <Avatar className="size-8">
-              {props.user.avatarUrl && <AvatarImage alt="" src={props.user.avatarUrl} />}
-              <AvatarFallback>{props.user.name.slice(0, 1).toUpperCase()}</AvatarFallback>
-            </Avatar>
+            <Logo className="h-5" />
             <h2 className="sr-only" id={titleId}>
               {t("name")}
             </h2>
