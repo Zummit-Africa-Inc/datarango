@@ -1,6 +1,6 @@
 "use client";
 
-import type { Difficulty } from "@datarango/ui";
+import { toast, type Difficulty } from "@datarango/ui";
 
 import { useTranslations } from "next-intl";
 
@@ -470,7 +470,11 @@ export const useDeleteCourse = (courseId: string) => {
   return useApi.mutation<void, { deleted: boolean }>(`/learning/catalog/courses/${courseId}`, {
     method: "DELETE",
     invalidates: [COURSES],
-    toast: { success: t("courseDeleted") },
+    toast: { success: t("courseDeleted"), error: false },
+    onError: (error) =>
+      toast.error(
+        error.problem.type === "catalog.course_in_use" ? t("courseHasLearners") : error.message,
+      ),
   });
 };
 

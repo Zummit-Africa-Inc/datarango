@@ -5295,7 +5295,8 @@
       "rewardRemoved": "Reward removed. Tokens already earned are untouched.",
       "priceSaved": "Price saved.",
       "quizInUse": "A course uses this quiz. Remove it from the course first.",
-      "quizHasAttempts": "Somebody has submitted this quiz, so it can't be deleted."
+      "quizHasAttempts": "Somebody has submitted this quiz, so it can't be deleted.",
+      "courseHasLearners": "Someone has enrolled in or bought this course, so it can't be deleted."
     },
     "lesson": {
       "title": "Title",
@@ -5906,9 +5907,11 @@
       "delete": {
         "button": "Delete course",
         "title": "Delete {title}?",
-        "description": "The course, its modules and lessons are removed for good. Nobody has enrolled in or bought it, so no learner loses anything.",
+        "description": "The course, its modules and lessons are removed for good. This only works while nobody has enrolled in or bought it.",
         "cancel": "Cancel",
-        "deleting": "Deleting…"
+        "deleting": "Deleting…",
+        "descriptionInReview": "The course, its modules and lessons are removed for good, and it leaves the review queue. This only works while nobody has enrolled in or bought it.",
+        "blocked": "This course can't be deleted because someone has enrolled in it or bought it."
       }
     },
     "proctoring": {
@@ -5977,7 +5980,8 @@
       "updated": "Updated",
       "orgOnly": "{org} only",
       "organization": "Organization",
-      "open": "Open"
+      "open": "Open",
+      "delete": "Delete"
     },
     "attachments": {
       "cap": "{type} up to {size}",
