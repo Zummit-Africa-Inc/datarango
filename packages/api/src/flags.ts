@@ -14,6 +14,8 @@ import { useApi } from "./use-api";
 export const FLAGS = {
   /** The AI helper on the lesson page (learners still opt in to AI themselves). */
   studyHelper: "ai.study-helper",
+  /** The assistant button and chats in every app (people still opt in to AI themselves). */
+  chatbot: "ai.chatbot",
   /** "Generate with AI" on quizzes and "Suggest a mark" when grading. */
   aiCreatorTools: "ai.creator-tools",
   /** The Ask AI copilots in console Insights and admin. */

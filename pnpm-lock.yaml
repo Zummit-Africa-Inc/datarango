@@ -203,6 +203,9 @@ importers:
       '@datarango/api':
         specifier: workspace:*
         version: link:../../packages/api
+      '@datarango/assistant':
+        specifier: workspace:*
+        version: link:../../packages/assistant
       '@datarango/auth':
         specifier: workspace:*
         version: link:../../packages/auth
@@ -285,6 +288,9 @@ importers:
       '@datarango/api':
         specifier: workspace:*
         version: link:../../packages/api
+      '@datarango/assistant':
+        specifier: workspace:*
+        version: link:../../packages/assistant
       '@datarango/auth':
         specifier: workspace:*
         version: link:../../packages/auth
@@ -367,6 +373,9 @@ importers:
       '@datarango/api':
         specifier: workspace:*
         version: link:../../packages/api
+      '@datarango/assistant':
+        specifier: workspace:*
+        version: link:../../packages/assistant
       '@datarango/auth':
         specifier: workspace:*
         version: link:../../packages/auth
@@ -479,6 +488,9 @@ importers:
       '@datarango/api':
         specifier: workspace:*
         version: link:../../packages/api
+      '@datarango/assistant':
+        specifier: workspace:*
+        version: link:../../packages/assistant
       '@datarango/auth':
         specifier: workspace:*
         version: link:../../packages/auth
@@ -586,6 +598,43 @@ importers:
       eslint:
         specifier: ^9.0.0
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.7(@types/debug@4.1.13)(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.32.0)(supports-color@7.2.0)
+
+  packages/assistant:
+    dependencies:
+      '@datarango/api':
+        specifier: workspace:*
+        version: link:../api
+      '@datarango/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@tanstack/react-query':
+        specifier: ^5.0.0
+        version: 5.101.2(react@19.2.7)
+      next-intl:
+        specifier: ^4.17.1
+        version: 4.17.1(@types/react@19.2.17)(next@16.2.11(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.62.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)
+    devDependencies:
+      '@datarango/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.2.17
+      eslint:
+        specifier: ^9.0.0
+        version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
+      next:
+        specifier: ^16.2.11
+        version: 16.2.11(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.62.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react:
+        specifier: ^19.2.0
+        version: 19.2.7
       typescript:
         specifier: ^5.9.0
         version: 5.9.3

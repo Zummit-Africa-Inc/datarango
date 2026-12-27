@@ -12,6 +12,7 @@
     "@datarango/api": "workspace:*",
     "@datarango/course-builder": "workspace:*",
     "@datarango/auth": "workspace:*",
+    "@datarango/assistant": "workspace:*",
     "@datarango/forum": "workspace:*",
     "@datarango/media": "workspace:*",
     "@datarango/realtime": "workspace:*",

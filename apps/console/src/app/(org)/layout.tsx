@@ -22,6 +22,7 @@ import {
   filterNav,
   type Tenant,
 } from "@datarango/ui";
+import { Assistant } from "@datarango/assistant";
 
 import { useRoleLabel } from "@/components/console-ui";
 import { CreateFirstOrg } from "@/components/create-first-org";
@@ -119,33 +120,40 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
   const activeTenant = tenants.find((t) => t.id === activeOrgId) ?? tenants[0]!;
 
   return (
-    <AppShell
-      nav={nav}
-      homeHref="/overview"
-      product={t("product")}
-      orgSwitcher={(collapsed) => (
-        <OrgSwitcher
-          collapsed={collapsed}
-          current={activeTenant}
-          tenants={tenants}
-          onChange={(t) => setOrgContext(t.id)}
-        />
-      )}
-      overviewPaths={["/overview"]}
-      greeting={{ title: activeTenant.name, subtitle: t("subtitle") }}
-      searchPlaceholder={t("search")}
-      user={{
-        name: user?.name ?? "…",
-        email: user?.email ?? "",
-        avatarUrl: user?.avatarUrl,
-        role: membership ? roleLabel(membership.role) : undefined,
-      }}
-      onSignOut={() => {
-        clearBrandTheme();
-        auth.signOut();
-      }}
-    >
-      <SuspendedOrgGate>{children}</SuspendedOrgGate>
-    </AppShell>
+    <>
+      <AppShell
+        nav={nav}
+        homeHref="/overview"
+        product={t("product")}
+        orgSwitcher={(collapsed) => (
+          <OrgSwitcher
+            collapsed={collapsed}
+            current={activeTenant}
+            tenants={tenants}
+            onChange={(t) => setOrgContext(t.id)}
+          />
+        )}
+        overviewPaths={["/overview"]}
+        greeting={{ title: activeTenant.name, subtitle: t("subtitle") }}
+        searchPlaceholder={t("search")}
+        user={{
+          name: user?.name ?? "…",
+          email: user?.email ?? "",
+          avatarUrl: user?.avatarUrl,
+          role: membership ? roleLabel(membership.role) : undefined,
+        }}
+        onSignOut={() => {
+          clearBrandTheme();
+          auth.signOut();
+        }}
+      >
+        <SuspendedOrgGate>{children}</SuspendedOrgGate>
+      </AppShell>
+      <Assistant
+        app="console"
+        canManageOrgAi={hasPermissionSomewhere(membership, "org.settings.manage")}
+        user={user}
+      />
+    </>
   );
 }

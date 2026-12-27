@@ -8,3 +8,4 @@ export * from "./use-server-list";
 export * from "./use-client-page";
 export * from "./use-app-origin";
 export * from "./use-tab-param";
+export * from "./use-speech";

@@ -108,7 +108,9 @@ const components: Components = {
     <td className="border-border border-b px-2.5 py-1.5 align-top last:border-b-0" {...props} />
   ),
   pre: ({ node: _node, ...props }: MdProps<"pre">) => (
+    // Code reads left to right in every language.
     <pre
+      dir="ltr"
       className="bg-band text-on-band overflow-x-auto rounded-sm px-3 py-2.5 text-xs leading-relaxed first:mt-0 last:mb-0 [&_code]:bg-transparent [&_code]:px-0 [&_code]:py-0"
       {...props}
     />
@@ -123,6 +125,7 @@ const components: Components = {
       </code>
     ) : (
       <code
+        dir="ltr"
         className="bg-muted text-foreground rounded-xs px-1 py-px font-mono text-[0.875em]"
         {...props}
       >

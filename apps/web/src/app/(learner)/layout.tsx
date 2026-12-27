@@ -8,6 +8,7 @@ import { Building2 } from "lucide-react";
 import { createAuthClient, useActiveOrg, useMemberships, useUser } from "@datarango/auth";
 import { AppShell, DropdownMenuCheckboxItem, LEARNER_NAV } from "@datarango/ui";
 import { NotificationBell, useNotificationToasts } from "@datarango/realtime";
+import { Assistant } from "@datarango/assistant";
 import { TokenBalance } from "@/components/token-balance";
 
 const auth = createAuthClient();
@@ -39,43 +40,46 @@ export default function LearnerLayout({ children }: { children: React.ReactNode 
   const primaryOrg = memberships[0];
 
   return (
-    <AppShell
-      nav={LEARNER_NAV}
-      homeHref="/dashboard"
-      overviewPaths={["/dashboard"]}
-      greeting={{
-        title: t(`greeting.${greeting}`, { name: session?.name?.split(" ")[0] ?? t("learner") }),
-        subtitle: t("subtitle"),
-      }}
-      searchPlaceholder={t("search")}
-      onSearch={(q) => router.push(`/dashboard/search?q=${encodeURIComponent(q)}`)}
-      topBarActions={
-        <>
-          <TokenBalance />
-          <NotificationBell />
-        </>
-      }
-      user={{
-        name: session?.name ?? "…",
-        email: session?.email ?? "",
-        avatarUrl: session?.avatarUrl,
-        role: activeOrgId && primaryOrg ? primaryOrg.orgName : t("role"),
-      }}
-      settingsHref="/dashboard/settings"
-      items={
-        primaryOrg ? (
-          <DropdownMenuCheckboxItem
-            checked={activeOrgId === primaryOrg.orgId}
-            onCheckedChange={(checked) => setOrgContext(checked ? primaryOrg.orgId : null)}
-          >
-            <Building2 />
-            {t("orgView", { org: primaryOrg.orgName })}
-          </DropdownMenuCheckboxItem>
-        ) : undefined
-      }
-      onSignOut={() => auth.signOut()}
-    >
-      {children}
-    </AppShell>
+    <>
+      <AppShell
+        nav={LEARNER_NAV}
+        homeHref="/dashboard"
+        overviewPaths={["/dashboard"]}
+        greeting={{
+          title: t(`greeting.${greeting}`, { name: session?.name?.split(" ")[0] ?? t("learner") }),
+          subtitle: t("subtitle"),
+        }}
+        searchPlaceholder={t("search")}
+        onSearch={(q) => router.push(`/dashboard/search?q=${encodeURIComponent(q)}`)}
+        topBarActions={
+          <>
+            <TokenBalance />
+            <NotificationBell />
+          </>
+        }
+        user={{
+          name: session?.name ?? "…",
+          email: session?.email ?? "",
+          avatarUrl: session?.avatarUrl,
+          role: activeOrgId && primaryOrg ? primaryOrg.orgName : t("role"),
+        }}
+        settingsHref="/dashboard/settings"
+        items={
+          primaryOrg ? (
+            <DropdownMenuCheckboxItem
+              checked={activeOrgId === primaryOrg.orgId}
+              onCheckedChange={(checked) => setOrgContext(checked ? primaryOrg.orgId : null)}
+            >
+              <Building2 />
+              {t("orgView", { org: primaryOrg.orgName })}
+            </DropdownMenuCheckboxItem>
+          ) : undefined
+        }
+        onSignOut={() => auth.signOut()}
+      >
+        {children}
+      </AppShell>
+      <Assistant app="web" user={session} />
+    </>
   );
 }

@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
     : {}),
 
   transpilePackages: [
+    "@datarango/assistant",
     "@datarango/forum",
     "@datarango/ui",
     "@datarango/media",

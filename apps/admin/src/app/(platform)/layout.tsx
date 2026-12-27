@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { useAuthStatus, useIsStaff, useUser } from "@datarango/auth";
 import { ADMIN_NAV, AppShell, Loader, filterNav, withNavBadges } from "@datarango/ui";
+import { Assistant } from "@datarango/assistant";
 
 import { AttentionBell } from "@/components/attention-bell";
 import { useStaffAttention } from "@/hooks/attention";
@@ -68,24 +69,27 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
   }
 
   return (
-    <AppShell
-      nav={nav}
-      homeHref="/overview"
-      product="Admin"
-      overviewPaths={["/overview"]}
-      greeting={{ title: "Platform overview", subtitle: "Everything across Datarango" }}
-      searchPlaceholder="Search admin…"
-      user={{
-        name: user?.name ?? "…",
-        email: user?.email ?? "",
-        avatarUrl: user?.avatarUrl,
-        role: "Staff",
-      }}
-      settingsHref="/settings/profile"
-      onSignOut={signOut}
-      topBarActions={<AttentionBell items={attention.items} total={attention.total} />}
-    >
-      {children}
-    </AppShell>
+    <>
+      <AppShell
+        nav={nav}
+        homeHref="/overview"
+        product="Admin"
+        overviewPaths={["/overview"]}
+        greeting={{ title: "Platform overview", subtitle: "Everything across Datarango" }}
+        searchPlaceholder="Search admin…"
+        user={{
+          name: user?.name ?? "…",
+          email: user?.email ?? "",
+          avatarUrl: user?.avatarUrl,
+          role: "Staff",
+        }}
+        settingsHref="/settings/profile"
+        onSignOut={signOut}
+        topBarActions={<AttentionBell items={attention.items} total={attention.total} />}
+      >
+        {children}
+      </AppShell>
+      <Assistant app="admin" user={user} />
+    </>
   );
 }

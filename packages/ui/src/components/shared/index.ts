@@ -55,6 +55,7 @@ export * from "./competition-prize";
 export * from "./competition-grades";
 export * from "./token-wallet";
 export * from "./leaderboard-table";
+export * from "./chatbot";
 export * from "./copilot";
 export * from "./cookie-consent";
 export * from "./skip-link";
