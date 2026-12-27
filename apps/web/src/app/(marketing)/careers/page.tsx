@@ -6,8 +6,9 @@ import { getTranslations } from "next-intl/server";
 import { Button, FadeIn } from "@datarango/ui";
 
 import { PageIntro } from "@/components/marketing/page-intro";
+import { BUSINESS } from "@/content/legal/business";
 
-const CAREERS_EMAIL = "careers@datarango.com";
+const CAREERS_EMAIL = BUSINESS.emails.support;
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const t = await getTranslations("meta.careers");

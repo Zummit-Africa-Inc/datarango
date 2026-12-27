@@ -6,12 +6,12 @@ Turborepo + pnpm monorepo for all Datarango frontend apps. Companion to `FRONTEN
 
 ## Apps
 
-| App       | Port (dev) | Domain                            | Persona                                                            |
-| --------- | ---------- | --------------------------------- | ------------------------------------------------------------------ |
-| `web`     | 4000       | datarango.com / app.datarango.com | visitors + learners (marketing lives in `(marketing)` route group) |
-| `console` | 4001       | console.datarango.com             | org owners/admins/managers/instructors                             |
-| `studio`  | 4002       | studio.datarango.com              | creators/instructors (content authors)                             |
-| `admin`   | 4003       | admin.datarango.com               | platform staff (IP-restricted)                                     |
+| App       | Port (dev) | Domain                                                      | Persona                                                            |
+| --------- | ---------- | ----------------------------------------------------------- | ------------------------------------------------------------------ |
+| `web`     | 4000       | datarango.zummitafrica.com / app.datarango.zummitafrica.com | visitors + learners (marketing lives in `(marketing)` route group) |
+| `console` | 4001       | console.datarango.zummitafrica.com                          | org owners/admins/managers/instructors                             |
+| `studio`  | 4002       | studio.datarango.zummitafrica.com                           | creators/instructors (content authors)                             |
+| `admin`   | 4003       | admin.datarango.zummitafrica.com                            | platform staff (IP-restricted)                                     |
 
 ## Packages
 

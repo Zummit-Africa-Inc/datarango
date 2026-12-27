@@ -19,10 +19,10 @@ export const BUSINESS = {
   /** The country whose law governs the terms and where the company is based. */
   country: "Nigeria",
   emails: {
-    support: "support@datarango.com",
-    privacy: "privacy@datarango.com",
-    legal: "legal@datarango.com",
-    sales: "sales@datarango.com",
+    support: "support@zummitafrica.com",
+    privacy: "support@zummitafrica.com",
+    legal: "support@zummitafrica.com",
+    sales: "support@zummitafrica.com",
   },
 } as const;
 
