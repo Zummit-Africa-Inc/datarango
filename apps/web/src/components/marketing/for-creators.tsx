@@ -30,7 +30,7 @@ export const CreatorsHero = () => {
       accent="violet"
       actions={
         <Button asChild shape="pill" size="lg">
-          <Link href="/contact">
+          <Link href="/for-creators/apply">
             {t("apply")}
             <ButtonArrow />
           </Link>
@@ -172,7 +172,7 @@ export const CreatorsCta = () => {
     <div className="pt-20 lg:pt-28">
       <JoinBand
         body={t("body")}
-        primary={{ href: "/contact", label: t("apply") }}
+        primary={{ href: "/for-creators/apply", label: t("apply") }}
         secondary={{ href: "/pricing", label: t("pricing") }}
         title={t("title")}
       />

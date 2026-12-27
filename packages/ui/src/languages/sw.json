@@ -2022,6 +2022,32 @@
       "apply": "Omba kuwa muundaji",
       "pricing": "Ona jinsi bei zinavyofanya kazi",
       "title": "Maarifa yako yana thamani kuliko makala ya blogu"
+    },
+    "application": {
+      "eyebrow": "Kuwa mtayarishi",
+      "title": "Omba kufundisha kwenye Datarango",
+      "lede": "Tuambie unachojua na unachotaka kufundisha. Tunasoma kila ombi wenyewe.",
+      "points": {
+        "review": "Timu yetu inakagua ombi lako.",
+        "invite": "Ukifaa, tunakutumia mwaliko wa kufungua Studio kwa barua pepe.",
+        "email": "Akaunti za watayarishi ni tofauti na za wanafunzi, kwa hiyo kila moja inahitaji barua pepe yake."
+      },
+      "emailHint": "Tumia anwani isiyo na akaunti ya Datarango. Tutatuma mwaliko wako huko.",
+      "topics": "Ungependa kufundisha nini?",
+      "topicsPlaceholder": "Kwa mfano: SQL kwa wachambuzi, kwa data halisi ya mauzo",
+      "experience": "Uzoefu wako",
+      "experiencePlaceholder": "Kazi, ufundishaji au miradi yako katika eneo hili",
+      "link": "Kazi zako, tovuti au wasifu (si lazima)",
+      "linkInvalid": "Weka kiungo kamili, kikianza na https://.",
+      "tooMany": "Majaribio ni mengi kwa sasa. Subiri dakika moja kisha ujaribu tena.",
+      "submit": "Tuma ombi",
+      "sending": "Inatuma…",
+      "privacy": "Tunatumia taarifa hizi kukagua ombi lako tu. Soma <link>sera yetu ya faragha</link>.",
+      "sent": {
+        "title": "Ombi limetumwa",
+        "body": "Asante. Tukitaka kufanya kazi nawe, mwaliko utafika kwenye barua pepe uliyotupa.",
+        "back": "Rudi kwenye ukurasa wa Watayarishi"
+      }
     }
   },
   "product": {

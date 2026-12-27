@@ -2022,6 +2022,32 @@
       "apply": "Als Ersteller:in bewerben",
       "pricing": "Sehen, wie die Preisgestaltung funktioniert",
       "title": "Dein Wissen ist mehr wert als ein Blogbeitrag"
+    },
+    "application": {
+      "eyebrow": "Creator werden",
+      "title": "Bewirb dich, um auf Datarango zu unterrichten",
+      "lede": "Erzähl uns, was du kannst und was du unterrichten möchtest. Wir lesen jede Bewerbung selbst.",
+      "points": {
+        "review": "Unser Team prüft deine Bewerbung.",
+        "invite": "Wenn es passt, schicken wir dir per E-Mail eine Einladung zu Studio.",
+        "email": "Creator-Konten sind von Lernkonten getrennt, daher braucht jedes eine eigene E-Mail-Adresse."
+      },
+      "emailHint": "Nimm eine Adresse ohne Datarango-Konto. Dorthin schicken wir deine Einladung.",
+      "topics": "Was möchtest du unterrichten?",
+      "topicsPlaceholder": "Zum Beispiel: SQL für die Analyse, mit echten Verkaufsdaten",
+      "experience": "Deine Erfahrung",
+      "experiencePlaceholder": "Deine Arbeit, dein Unterricht oder deine Projekte in diesem Bereich",
+      "link": "Portfolio, Website oder Profil (optional)",
+      "linkInvalid": "Gib den vollständigen Link ein, beginnend mit https://.",
+      "tooMany": "Gerade zu viele Versuche. Warte eine Minute und versuche es noch einmal.",
+      "submit": "Bewerbung senden",
+      "sending": "Wird gesendet…",
+      "privacy": "Wir nutzen diese Angaben nur, um deine Bewerbung zu prüfen. Lies unsere <link>Datenschutzerklärung</link>.",
+      "sent": {
+        "title": "Bewerbung gesendet",
+        "body": "Danke. Wenn wir mit dir arbeiten möchten, kommt eine Einladung an die angegebene E-Mail-Adresse.",
+        "back": "Zurück zu Für Creator"
+      }
     }
   },
   "product": {

@@ -500,6 +500,7 @@ export const useDeleteRole = () =>
 // ── Creator invitations ─────────────────────────────────────────────────────
 
 const CREATOR_INVITES = ["staff-creator-invites"];
+const CREATOR_APPLICATIONS = ["staff-creator-applications"];
 
 export type CreatorInviteStatus = "pending" | "accepted" | "expired" | "revoked";
 
@@ -540,7 +541,8 @@ export const useCreatorInvites = (options: {
 /** Invite someone to become a creator. Accepting the email activates them, with welcome tokens. */
 export const useInviteCreator = () =>
   useApi.mutation<{ email: string; name?: string }, CreatorInvite>("/staff/creators/invites", {
-    invalidates: [CREATOR_INVITES],
+    // Inviting an address also answers its application, if it sent one.
+    invalidates: [CREATOR_INVITES, CREATOR_APPLICATIONS],
     toast: { success: "Invitation sent" },
   });
 
@@ -554,4 +556,68 @@ export const useRevokeCreatorInvite = () =>
   useApi.mutation<{ inviteId: string }, CreatorInvite>(
     (v) => `/staff/creators/invites/${v.inviteId}/revoke`,
     { invalidates: [CREATOR_INVITES], toast: { success: "Invitation withdrawn" } },
+  );
+
+// ── Creator applications ────────────────────────────────────────────────────
+
+export type CreatorApplicationStatus = "pending" | "invited" | "declined";
+
+export interface CreatorApplication {
+  id: string;
+  name: string;
+  email: string;
+  topics: string;
+  experience: string;
+  link: string | null;
+  status: CreatorApplicationStatus;
+  createdAt: string;
+  reviewedAt: string | null;
+  reviewedByName: string | null;
+  declineReason: string | null;
+  /** The address already has an account, so it can't be invited. */
+  emailInUse: boolean;
+}
+
+export const useCreatorApplications = (options: {
+  status?: CreatorApplicationStatus;
+  query?: string;
+  page?: number;
+  pageSize?: number;
+  enabled?: boolean;
+}) =>
+  useApi.query<{ items: CreatorApplication[]; total: number; pending: number }>(
+    [
+      ...CREATOR_APPLICATIONS,
+      options.status ?? "all",
+      options.query ?? "",
+      options.page ?? 1,
+      options.pageSize ?? 25,
+    ],
+    "/staff/creators/applications",
+    {
+      orgScoped: false,
+      enabled: options.enabled,
+      params: {
+        status: options.status,
+        q: options.query || undefined,
+        page: options.page ?? 1,
+        pageSize: options.pageSize ?? 25,
+      },
+    },
+  );
+
+/** Accept: emails the applicant their creator invitation. */
+export const useInviteApplicant = () =>
+  useApi.mutation<{ applicationId: string }, CreatorInvite>(
+    (v) => `/staff/creators/applications/${v.applicationId}/invite`,
+    {
+      invalidates: [CREATOR_APPLICATIONS, CREATOR_INVITES],
+      toast: { success: "Invitation sent" },
+    },
+  );
+
+export const useDeclineApplication = () =>
+  useApi.mutation<{ applicationId: string; reason: string }, boolean>(
+    (v) => `/staff/creators/applications/${v.applicationId}/decline`,
+    { invalidates: [CREATOR_APPLICATIONS], toast: { success: "Application declined" } },
   );

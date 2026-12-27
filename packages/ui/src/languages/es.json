@@ -2022,6 +2022,32 @@
       "apply": "Postúlate como creador",
       "pricing": "Ver cómo funcionan los precios",
       "title": "Tu conocimiento vale más que una entrada de blog"
+    },
+    "application": {
+      "eyebrow": "Hazte creador",
+      "title": "Solicita enseñar en Datarango",
+      "lede": "Cuéntanos qué sabes y qué te gustaría enseñar. Leemos personalmente cada solicitud.",
+      "points": {
+        "review": "Nuestro equipo revisa tu solicitud.",
+        "invite": "Si encaja, te enviamos por correo una invitación para abrir Studio.",
+        "email": "Las cuentas de creador son independientes de las de estudiante, así que cada una necesita su propio correo."
+      },
+      "emailHint": "Usa una dirección que no tenga cuenta de Datarango. Enviaremos allí tu invitación.",
+      "topics": "¿Qué te gustaría enseñar?",
+      "topicsPlaceholder": "Por ejemplo: SQL para analistas, con datos de ventas reales",
+      "experience": "Tu experiencia",
+      "experiencePlaceholder": "Tu trabajo, docencia o proyectos en esta área",
+      "link": "Portafolio, sitio web o perfil (opcional)",
+      "linkInvalid": "Escribe el enlace completo, empezando por https://.",
+      "tooMany": "Demasiados intentos por ahora. Espera un minuto y vuelve a intentarlo.",
+      "submit": "Enviar solicitud",
+      "sending": "Enviando…",
+      "privacy": "Solo usamos estos datos para revisar tu solicitud. Lee nuestra <link>política de privacidad</link>.",
+      "sent": {
+        "title": "Solicitud enviada",
+        "body": "Gracias. Si queremos trabajar contigo, recibirás una invitación en el correo que nos diste.",
+        "back": "Volver a Para creadores"
+      }
     }
   },
   "product": {
