@@ -825,6 +825,14 @@
     "text": "Texte",
     "addCode": "Ajouter du code",
     "addText": "Ajouter du texte",
+    "menu": {
+      "ctrl": "Ctrl",
+      "cut": "Couper",
+      "copy": "Copier",
+      "paste": "Coller",
+      "selectAll": "Tout sélectionner",
+      "blocked": "Le navigateur a bloqué le presse-papiers. Utilisez {shortcut}."
+    },
     "runCell": "Exécuter la cellule",
     "doubleClickToWrite": "Double-cliquez pour écrire du texte",
     "codePlaceholder": "Python — Maj+Entrée pour exécuter",

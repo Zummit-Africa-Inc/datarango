@@ -194,7 +194,8 @@ export const NotebookEditor = ({
         setSaveState("saved");
       })
       .catch((err: unknown) => {
-        if (!cancelled) setLoadError(err instanceof Error ? err.message : t("openFailed"));
+        // A missing file answers without a message; empty would read as still opening.
+        if (!cancelled) setLoadError((err instanceof Error && err.message) || t("openFailed"));
       });
     return () => {
       cancelled = true;
@@ -641,6 +642,7 @@ const CellView = ({
                 onFocus={onSelect}
                 autoFocus={selected && cell.source === ""}
                 placeholder={isCode ? t("codePlaceholder") : t("markdownPlaceholder")}
+                menu={{ canRun: !isCode || canRun }}
               />
             </div>
           )}

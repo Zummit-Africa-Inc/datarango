@@ -825,6 +825,14 @@
     "text": "Text",
     "addCode": "Code hinzufügen",
     "addText": "Text hinzufügen",
+    "menu": {
+      "ctrl": "Strg",
+      "cut": "Ausschneiden",
+      "copy": "Kopieren",
+      "paste": "Einfügen",
+      "selectAll": "Alles auswählen",
+      "blocked": "Dein Browser hat die Zwischenablage blockiert. Drücke stattdessen {shortcut}."
+    },
     "runCell": "Zelle ausführen",
     "doubleClickToWrite": "Doppelklicken, um Text zu schreiben",
     "codePlaceholder": "Python – Umschalt+Eingabe zum Ausführen",

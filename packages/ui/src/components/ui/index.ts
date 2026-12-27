@@ -9,6 +9,7 @@ export * from "./checkbox";
 export * from "./combobox";
 export * from "./command";
 export * from "./dialog";
+export * from "./context-menu";
 export * from "./dropdown-menu";
 export * from "./hover-card";
 export * from "./input";
