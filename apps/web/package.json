@@ -7,12 +7,13 @@
     "start": "next start -p 4000",
     "test:e2e": "playwright test",
     "lint": "eslint .",
+    "test": "vitest run src",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@datarango/api": "workspace:*",
-    "@datarango/auth": "workspace:*",
     "@datarango/assistant": "workspace:*",
+    "@datarango/auth": "workspace:*",
     "@datarango/forum": "workspace:*",
     "@datarango/media": "workspace:*",
     "@datarango/notebook": "workspace:*",
@@ -41,6 +42,7 @@
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.0.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.7"
   }
 }

@@ -906,6 +906,18 @@
       "submitting": "Konto wird erstellt…",
       "submit": "Konto erstellen"
     },
+    "confirmSignUp": {
+      "title": "Prüfe deine E-Mails",
+      "subtitle": "Wir haben eine E-Mail an {email} gesendet. Gib den 6-stelligen Code daraus ein, um die Registrierung abzuschließen.",
+      "code": "6-stelliger Code",
+      "submit": "Bestätigen und weiter",
+      "submitting": "Wird geprüft…",
+      "hint": "Kein Code in der E-Mail? Darin steht, was du stattdessen tun kannst.",
+      "resend": "Erneut senden",
+      "resendIn": "Erneut senden in {seconds} s",
+      "resent": "Wir haben eine weitere E-Mail gesendet.",
+      "restart": "Andere E-Mail-Adresse verwenden"
+    },
     "forgot": {
       "sentTitle": "Prüfe deine E-Mails",
       "sentSubtitle": "Falls für diese Adresse ein Konto existiert, haben wir einen Link zum Zurücksetzen deines Passworts gesendet.",
@@ -1671,7 +1683,8 @@
       "terms": "Nutzungsbedingungen",
       "cookies": "Cookie-Richtlinie",
       "refunds": "Erstattungsrichtlinie",
-      "accessibility": "Barrierefreiheit"
+      "accessibility": "Barrierefreiheit",
+      "status": "Status"
     },
     "copyright": "© {year} {name}. Alle Rechte vorbehalten.",
     "madeFor": "Gemacht für Macher:innen, überall.",
@@ -6431,6 +6444,89 @@
       "retry": "Erneut versuchen"
     },
     "home": "Zurück zur Startseite"
+  },
+  "status": {
+    "title": "Status",
+    "description": "Wie es jedem Teil von Datarango gerade geht und was früher schiefging.",
+    "eyebrow": "API-Status",
+    "updated": "Zuletzt aktualisiert: {date}",
+    "loading": "Status wird geladen",
+    "overall": {
+      "normal": "Alles läuft normal",
+      "restarting": "Einige Dienste starten neu",
+      "partial": "Einige Dienste wurden zuletzt nicht geprüft",
+      "down": "Einige Dienste sind ausgefallen",
+      "unavailable": "Der Status ist gerade nicht abrufbar"
+    },
+    "state": {
+      "healthy": "Normal",
+      "restarting": "Startet neu",
+      "unhealthy": "Ausgefallen",
+      "unknown": "Unbekannt"
+    },
+    "uptime": "{percent} % verfügbar",
+    "noData": "Noch keine Daten",
+    "daysAgo": "Vor {count} Tagen",
+    "today": "Heute",
+    "barsLabel": "{service}: Probleme an {down} der letzten {days} Tage",
+    "day": {
+      "up": "Keine Probleme",
+      "down": "Ausgefallen für {duration}",
+      "none": "Nicht überwacht"
+    },
+    "minutes": "{minutes} Min.",
+    "hours": "{hours} Std. {minutes} Min.",
+    "incidents": {
+      "title": "Frühere Vorfälle",
+      "none": "Keine Vorfälle in den letzten drei Monaten.",
+      "ongoing": "Dauert an",
+      "resolved": "Behoben nach {duration}",
+      "more": "{count} weitere anzeigen"
+    },
+    "cause": {
+      "unreachable": "Der Dienst antwortete nicht mehr",
+      "database": "Der Dienst konnte seine Datenbank nicht erreichen",
+      "messaging": "Der Dienst verlor die Verbindung zu den anderen",
+      "degraded": "Der Dienst war nicht betriebsbereit"
+    },
+    "services": {
+      "gateway": {
+        "name": "API",
+        "about": "Der Zugangspunkt für alle Datarango-Apps"
+      },
+      "accounts": {
+        "name": "Konten",
+        "about": "Anmeldung, Profile und Organisationen"
+      },
+      "learning": {
+        "name": "Lernen",
+        "about": "Kurse, Lektionen, Quizze und Zertifikate"
+      },
+      "arena": {
+        "name": "Wettbewerbe und Datensätze",
+        "about": "Einreichungen, Bewertung, Ranglisten und Datensatzseiten"
+      },
+      "notebook": {
+        "name": "Notebooks",
+        "about": "Code im Browser ausführen"
+      },
+      "ai": {
+        "name": "KI-Assistent",
+        "about": "Chat, Hinweise und Schreibhilfe"
+      },
+      "economy": {
+        "name": "Zahlungen und Prämien",
+        "about": "Tarife, Bezahlung, Tokens und Abzeichen"
+      },
+      "platform": {
+        "name": "Benachrichtigungen und Dateien",
+        "about": "E-Mails, Suche, Uploads und Videos"
+      },
+      "proctoring": {
+        "name": "Prüfungsaufsicht",
+        "about": "Beaufsichtigte Quizze und Prüfungen"
+      }
+    }
   },
   "admin": {
     "priceOverride": {

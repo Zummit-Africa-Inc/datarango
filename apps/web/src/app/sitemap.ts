@@ -27,6 +27,7 @@ const PAGES: { path: string; priority: number; changeFrequency: "daily" | "weekl
     { path: "/blog", priority: 0.5, changeFrequency: "weekly" },
     { path: "/careers", priority: 0.4, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.5, changeFrequency: "monthly" },
+    { path: "/status", priority: 0.3, changeFrequency: "daily" },
     { path: "/signup", priority: 0.6, changeFrequency: "monthly" },
   ];
 

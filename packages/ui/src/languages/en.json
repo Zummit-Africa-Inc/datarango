@@ -906,6 +906,18 @@
       "submitting": "Creating account…",
       "submit": "Create account"
     },
+    "confirmSignUp": {
+      "title": "Check your email",
+      "subtitle": "We've emailed {email}. Enter the 6-digit code from that email to finish.",
+      "code": "6-digit code",
+      "submit": "Confirm and continue",
+      "submitting": "Checking…",
+      "hint": "No code in the email? It says what to do instead.",
+      "resend": "Send it again",
+      "resendIn": "Send it again in {seconds}s",
+      "resent": "We've sent another email.",
+      "restart": "Use a different email"
+    },
     "forgot": {
       "sentTitle": "Check your email",
       "sentSubtitle": "If an account exists for that address, we've sent a link to reset your password.",
@@ -1671,7 +1683,8 @@
       "terms": "Terms of use",
       "cookies": "Cookie policy",
       "refunds": "Refund policy",
-      "accessibility": "Accessibility"
+      "accessibility": "Accessibility",
+      "status": "Status"
     },
     "copyright": "© {year} {name}. All rights reserved.",
     "madeFor": "Made for builders, everywhere.",
@@ -6431,6 +6444,89 @@
       "retry": "Try again"
     },
     "home": "Back to home"
+  },
+  "status": {
+    "title": "Status",
+    "description": "How each part of Datarango is doing right now, and what went wrong before.",
+    "eyebrow": "api status",
+    "updated": "Last updated: {date}",
+    "loading": "Loading the status",
+    "overall": {
+      "normal": "Everything is running normally",
+      "restarting": "Some services are restarting",
+      "partial": "Some services haven't been checked lately",
+      "down": "Some services are down",
+      "unavailable": "We can't read the status right now"
+    },
+    "state": {
+      "healthy": "Normal",
+      "restarting": "Restarting",
+      "unhealthy": "Down",
+      "unknown": "Unknown"
+    },
+    "uptime": "{percent}% uptime",
+    "noData": "No data yet",
+    "daysAgo": "{count} days ago",
+    "today": "Today",
+    "barsLabel": "{service}: problems on {down} of the last {days} days",
+    "day": {
+      "up": "No problems",
+      "down": "Down for {duration}",
+      "none": "Not monitored"
+    },
+    "minutes": "{minutes} min",
+    "hours": "{hours} h {minutes} min",
+    "incidents": {
+      "title": "Past incidents",
+      "none": "No incidents in the last three months.",
+      "ongoing": "Ongoing",
+      "resolved": "Resolved in {duration}",
+      "more": "Show {count} more"
+    },
+    "cause": {
+      "unreachable": "The service stopped responding",
+      "database": "The service couldn't reach its database",
+      "messaging": "The service lost its connection to the others",
+      "degraded": "The service wasn't ready to work"
+    },
+    "services": {
+      "gateway": {
+        "name": "API",
+        "about": "The entry point every Datarango app talks to"
+      },
+      "accounts": {
+        "name": "Accounts",
+        "about": "Sign-in, profiles and organizations"
+      },
+      "learning": {
+        "name": "Learning",
+        "about": "Courses, lessons, quizzes and certificates"
+      },
+      "arena": {
+        "name": "Competitions and datasets",
+        "about": "Entries, scoring, leaderboards and dataset pages"
+      },
+      "notebook": {
+        "name": "Notebooks",
+        "about": "Running code in the browser"
+      },
+      "ai": {
+        "name": "AI assistant",
+        "about": "Chat, hints and writing help"
+      },
+      "economy": {
+        "name": "Payments and rewards",
+        "about": "Plans, checkout, tokens and badges"
+      },
+      "platform": {
+        "name": "Notifications and files",
+        "about": "Emails, search, uploads and videos"
+      },
+      "proctoring": {
+        "name": "Proctoring",
+        "about": "Supervised quizzes and exams"
+      }
+    }
   },
   "admin": {
     "priceOverride": {

@@ -34,6 +34,7 @@ const COLUMNS = [
       { href: "/blog", key: "blog" },
       { href: "/careers", key: "careers" },
       { href: "/contact", key: "contact" },
+      { href: "/status", key: "status" },
     ],
   },
   {

@@ -8,6 +8,7 @@ import React, { useState } from "react";
 import { Button, Input, Label, TUNNEL_HEADERS } from "@datarango/ui";
 
 import { AuthCard, AuthDivider } from "@/components/auth/auth-card";
+import { ConfirmSignUp, type PendingSignUp } from "@/components/auth/confirm-sign-up";
 import { SocialButtons } from "@/components/auth/social-buttons";
 import { TurnstileField } from "@/components/auth/turnstile-field";
 import { LEGAL_VERSION } from "@/content/legal/business";
@@ -80,6 +81,12 @@ const Page = () => {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const turnstile = useTurnstile("signup");
+  // Set once the form is in: the code step, and where to go after it.
+  const [pending, setPending] = useState<(PendingSignUp & { next: string }) | null>(null);
+
+  /** Picks up the accounts session in this app. */
+  const enter = (next: string) =>
+    window.location.assign(`/api/auth/signin?returnTo=${encodeURIComponent(next)}`);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -119,27 +126,52 @@ const Page = () => {
       return;
     }
 
+    // An organization signup goes on to describing the organization.
+    const orgName = String(form.get("orgName") ?? "").trim();
+    const next = orgName
+      ? `/dashboard/create-org?name=${encodeURIComponent(orgName)}`
+      : (returnTo ?? "/dashboard");
+
+    const started = await res.json().catch(() => null);
+    if (started?.signUpToken) {
+      setSubmitting(false);
+      setPending({
+        email: String(email).trim(),
+        signUpToken: started.signUpToken,
+        resendInSeconds: started.resendInSeconds ?? 30,
+        next,
+      });
+      return;
+    }
+
+    // A backend from before the code step makes the account at once. Remove
+    // when every environment answers /auth/register with a signUpToken.
     const login = await fetch(`${API_URL}/auth/login`, {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
       body: JSON.stringify({ email, password }),
     }).catch(() => null);
-
-    if (!login?.ok) {
+    if (login?.ok) enter(next);
+    else {
       window.location.assign(
         returnTo ? `/signin?returnTo=${encodeURIComponent(returnTo)}` : "/signin",
       );
-      return;
     }
-
-    // An organization signup goes on to confirming the email and describing the organization.
-    const orgName = String(form.get("orgName") ?? "").trim();
-    const next = orgName
-      ? `/dashboard/create-org?name=${encodeURIComponent(orgName)}`
-      : (returnTo ?? "/dashboard");
-    window.location.assign(`/api/auth/signin?returnTo=${encodeURIComponent(next)}`);
   };
+
+  if (pending) {
+    return (
+      <ConfirmSignUp
+        onConfirmed={() => enter(pending.next)}
+        onRestart={() => {
+          setPending(null);
+          turnstile.reset();
+        }}
+        pending={pending}
+      />
+    );
+  }
 
   if (intent === "org") {
     return (
