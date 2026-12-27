@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 
 import { expect, type APIRequestContext, type Page } from "@playwright/test";
@@ -34,12 +35,43 @@ export const studioUser = (label: string): StudioUser => {
   };
 };
 
-/** Registers the throwaway account straight against the gateway. */
+const CODE = "424242";
+
+/**
+ * Makes CODE the sign-up code for this address. The real one is emailed and
+ * kept only as a hash, so a test can't read it; the local database is where
+ * it can be replaced.
+ */
+const plantCode = (email: string) => {
+  // Goes into SQL below, so nothing but what studioUser() makes.
+  if (!/^gate-[a-z0-9-]+@datarango\.test$/.test(email))
+    throw new Error(`Not a test user: ${email}`);
+  const hash = createHash("sha256").update(CODE).digest("hex");
+  const sql = `update identity.email_codes set "CodeHash" = '${hash}' where "NormalizedEmail" = '${email.toUpperCase()}'`;
+  execFileSync("docker", [
+    "exec",
+    process.env.E2E_POSTGRES_CONTAINER ?? "datarango-postgres-1",
+    "sh",
+    "-c",
+    'psql -v ON_ERROR_STOP=1 -U "${POSTGRES_USER:-postgres}" -d accounts -c "$1"',
+    "sh",
+    sql,
+  ]);
+};
+
+/** Registers the throwaway account straight against the gateway, code step included. */
 export const register = async (request: APIRequestContext, user: StudioUser) => {
   const response = await request.post(`${GATEWAY}/auth/register`, {
     data: { email: user.email, displayName: user.displayName, password: user.password },
   });
   expect(response.ok(), `register failed: ${response.status()}`).toBe(true);
+  const { signUpToken } = await response.json();
+
+  plantCode(user.email);
+  const confirmed = await request.post(`${GATEWAY}/auth/register/confirm`, {
+    data: { signUpToken, code: CODE },
+  });
+  expect(confirmed.ok(), `confirm failed: ${confirmed.status()}`).toBe(true);
 };
 
 /**

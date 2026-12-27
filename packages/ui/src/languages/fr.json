@@ -906,6 +906,18 @@
       "submitting": "Création du compte…",
       "submit": "Créer un compte"
     },
+    "confirmSignUp": {
+      "title": "Consultez vos e-mails",
+      "subtitle": "Nous avons envoyé un e-mail à {email}. Saisissez le code à 6 chiffres qu'il contient pour terminer.",
+      "code": "Code à 6 chiffres",
+      "submit": "Confirmer et continuer",
+      "submitting": "Vérification…",
+      "hint": "Pas de code dans l'e-mail ? Il vous indique quoi faire.",
+      "resend": "Renvoyer l'e-mail",
+      "resendIn": "Renvoyer dans {seconds} s",
+      "resent": "Nous avons envoyé un autre e-mail.",
+      "restart": "Utiliser une autre adresse"
+    },
     "forgot": {
       "sentTitle": "Consultez vos e-mails",
       "sentSubtitle": "Si un compte existe pour cette adresse, nous avons envoyé un lien pour réinitialiser votre mot de passe.",
@@ -1671,7 +1683,8 @@
       "terms": "Conditions d'utilisation",
       "cookies": "Politique relative aux cookies",
       "refunds": "Politique de remboursement",
-      "accessibility": "Accessibilité"
+      "accessibility": "Accessibilité",
+      "status": "État des services"
     },
     "copyright": "© {year} {name}. Tous droits réservés.",
     "madeFor": "Conçu pour celles et ceux qui construisent, partout.",
@@ -6431,6 +6444,89 @@
       "retry": "Réessayer"
     },
     "home": "Retour à l'accueil"
+  },
+  "status": {
+    "title": "État des services",
+    "description": "L'état actuel de chaque partie de Datarango, et les incidents passés.",
+    "eyebrow": "état de l'API",
+    "updated": "Dernière mise à jour : {date}",
+    "loading": "Chargement de l'état des services",
+    "overall": {
+      "normal": "Tout fonctionne normalement",
+      "restarting": "Certains services redémarrent",
+      "partial": "Certains services n'ont pas été vérifiés récemment",
+      "down": "Certains services sont en panne",
+      "unavailable": "Impossible de lire l'état des services pour le moment"
+    },
+    "state": {
+      "healthy": "Normal",
+      "restarting": "Redémarrage",
+      "unhealthy": "En panne",
+      "unknown": "Inconnu"
+    },
+    "uptime": "{percent} % de disponibilité",
+    "noData": "Pas encore de données",
+    "daysAgo": "Il y a {count} jours",
+    "today": "Aujourd'hui",
+    "barsLabel": "{service} : problèmes sur {down} des {days} derniers jours",
+    "day": {
+      "up": "Aucun problème",
+      "down": "En panne pendant {duration}",
+      "none": "Non surveillé"
+    },
+    "minutes": "{minutes} min",
+    "hours": "{hours} h {minutes} min",
+    "incidents": {
+      "title": "Incidents passés",
+      "none": "Aucun incident au cours des trois derniers mois.",
+      "ongoing": "En cours",
+      "resolved": "Résolu en {duration}",
+      "more": "Afficher {count} de plus"
+    },
+    "cause": {
+      "unreachable": "Le service ne répondait plus",
+      "database": "Le service n'arrivait pas à joindre sa base de données",
+      "messaging": "Le service a perdu la connexion avec les autres",
+      "degraded": "Le service n'était pas prêt à fonctionner"
+    },
+    "services": {
+      "gateway": {
+        "name": "API",
+        "about": "Le point d'entrée de toutes les applications Datarango"
+      },
+      "accounts": {
+        "name": "Comptes",
+        "about": "Connexion, profils et organisations"
+      },
+      "learning": {
+        "name": "Apprentissage",
+        "about": "Cours, leçons, quiz et certificats"
+      },
+      "arena": {
+        "name": "Compétitions et jeux de données",
+        "about": "Soumissions, notation, classements et pages de données"
+      },
+      "notebook": {
+        "name": "Notebooks",
+        "about": "Exécution de code dans le navigateur"
+      },
+      "ai": {
+        "name": "Assistant IA",
+        "about": "Discussion, indices et aide à la rédaction"
+      },
+      "economy": {
+        "name": "Paiements et récompenses",
+        "about": "Abonnements, paiement, jetons et badges"
+      },
+      "platform": {
+        "name": "Notifications et fichiers",
+        "about": "E-mails, recherche, envois de fichiers et vidéos"
+      },
+      "proctoring": {
+        "name": "Surveillance",
+        "about": "Quiz et examens surveillés"
+      }
+    }
   },
   "admin": {
     "priceOverride": {

@@ -906,6 +906,18 @@
       "submitting": "A criar conta…",
       "submit": "Criar conta"
     },
+    "confirmSignUp": {
+      "title": "Verifique o seu e-mail",
+      "subtitle": "Enviámos um e-mail para {email}. Introduza o código de 6 dígitos desse e-mail para concluir.",
+      "code": "Código de 6 dígitos",
+      "submit": "Confirmar e continuar",
+      "submitting": "A verificar…",
+      "hint": "O e-mail não traz um código? Nele explicamos o que fazer.",
+      "resend": "Enviar novamente",
+      "resendIn": "Enviar novamente em {seconds} s",
+      "resent": "Enviámos outro e-mail.",
+      "restart": "Usar outro e-mail"
+    },
     "forgot": {
       "sentTitle": "Verifique o seu e-mail",
       "sentSubtitle": "Se existir uma conta com esse endereço, enviámos uma ligação para redefinir a palavra-passe.",
@@ -1671,7 +1683,8 @@
       "terms": "Termos de utilização",
       "cookies": "Política de cookies",
       "refunds": "Política de reembolso",
-      "accessibility": "Acessibilidade"
+      "accessibility": "Acessibilidade",
+      "status": "Estado"
     },
     "copyright": "© {year} {name}. Todos os direitos reservados.",
     "madeFor": "Feito para quem constrói, em todo o lado.",
@@ -6431,6 +6444,89 @@
       "retry": "Tentar novamente"
     },
     "home": "Voltar ao início"
+  },
+  "status": {
+    "title": "Estado",
+    "description": "Como está cada parte da Datarango neste momento, e o que correu mal antes.",
+    "eyebrow": "estado da API",
+    "updated": "Última atualização: {date}",
+    "loading": "A carregar o estado",
+    "overall": {
+      "normal": "Está tudo a funcionar normalmente",
+      "restarting": "Alguns serviços estão a reiniciar",
+      "partial": "Alguns serviços não foram verificados recentemente",
+      "down": "Alguns serviços estão em baixo",
+      "unavailable": "Não conseguimos ler o estado neste momento"
+    },
+    "state": {
+      "healthy": "Normal",
+      "restarting": "A reiniciar",
+      "unhealthy": "Em baixo",
+      "unknown": "Desconhecido"
+    },
+    "uptime": "{percent}% de disponibilidade",
+    "noData": "Ainda sem dados",
+    "daysAgo": "Há {count} dias",
+    "today": "Hoje",
+    "barsLabel": "{service}: problemas em {down} dos últimos {days} dias",
+    "day": {
+      "up": "Sem problemas",
+      "down": "Em baixo durante {duration}",
+      "none": "Não monitorizado"
+    },
+    "minutes": "{minutes} min",
+    "hours": "{hours} h {minutes} min",
+    "incidents": {
+      "title": "Incidentes anteriores",
+      "none": "Sem incidentes nos últimos três meses.",
+      "ongoing": "Em curso",
+      "resolved": "Resolvido em {duration}",
+      "more": "Mostrar mais {count}"
+    },
+    "cause": {
+      "unreachable": "O serviço deixou de responder",
+      "database": "O serviço não conseguiu aceder à base de dados",
+      "messaging": "O serviço perdeu a ligação aos outros",
+      "degraded": "O serviço não estava pronto para funcionar"
+    },
+    "services": {
+      "gateway": {
+        "name": "API",
+        "about": "O ponto de entrada de todas as aplicações Datarango"
+      },
+      "accounts": {
+        "name": "Contas",
+        "about": "Início de sessão, perfis e organizações"
+      },
+      "learning": {
+        "name": "Aprendizagem",
+        "about": "Cursos, lições, questionários e certificados"
+      },
+      "arena": {
+        "name": "Competições e conjuntos de dados",
+        "about": "Submissões, pontuação, classificações e páginas de dados"
+      },
+      "notebook": {
+        "name": "Notebooks",
+        "about": "Execução de código no navegador"
+      },
+      "ai": {
+        "name": "Assistente de IA",
+        "about": "Conversa, dicas e ajuda à escrita"
+      },
+      "economy": {
+        "name": "Pagamentos e recompensas",
+        "about": "Planos, pagamento, tokens e medalhas"
+      },
+      "platform": {
+        "name": "Notificações e ficheiros",
+        "about": "E-mails, pesquisa, envios e vídeos"
+      },
+      "proctoring": {
+        "name": "Vigilância",
+        "about": "Questionários e exames supervisionados"
+      }
+    }
   },
   "admin": {
     "priceOverride": {

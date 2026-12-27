@@ -906,6 +906,18 @@
       "submitting": "Inafungua akaunti…",
       "submit": "Fungua akaunti"
     },
+    "confirmSignUp": {
+      "title": "Angalia barua pepe yako",
+      "subtitle": "Tumetuma barua pepe kwa {email}. Weka msimbo wa tarakimu 6 ulio kwenye barua hiyo ili kumaliza.",
+      "code": "Msimbo wa tarakimu 6",
+      "submit": "Thibitisha na uendelee",
+      "submitting": "Inakagua…",
+      "hint": "Hakuna msimbo kwenye barua pepe? Inaeleza cha kufanya badala yake.",
+      "resend": "Tuma tena",
+      "resendIn": "Tuma tena baada ya sekunde {seconds}",
+      "resent": "Tumetuma barua pepe nyingine.",
+      "restart": "Tumia barua pepe nyingine"
+    },
     "forgot": {
       "sentTitle": "Angalia barua pepe yako",
       "sentSubtitle": "Ikiwa kuna akaunti ya anwani hiyo, tumetuma kiungo cha kuweka upya nenosiri lako.",
@@ -1671,7 +1683,8 @@
       "terms": "Masharti ya matumizi",
       "cookies": "Sera ya vidakuzi",
       "refunds": "Sera ya kurejesha pesa",
-      "accessibility": "Ufikivu"
+      "accessibility": "Ufikivu",
+      "status": "Hali ya huduma"
     },
     "copyright": "© {year} {name}. Haki zote zimehifadhiwa.",
     "madeFor": "Imetengenezwa kwa wajenzi, kila mahali.",
@@ -6431,6 +6444,89 @@
       "retry": "Jaribu tena"
     },
     "home": "Rudi mwanzo"
+  },
+  "status": {
+    "title": "Hali ya huduma",
+    "description": "Hali ya kila sehemu ya Datarango kwa sasa, na matatizo yaliyotokea awali.",
+    "eyebrow": "hali ya API",
+    "updated": "Ilisasishwa mwisho: {date}",
+    "loading": "Inapakia hali ya huduma",
+    "overall": {
+      "normal": "Kila kitu kinafanya kazi kama kawaida",
+      "restarting": "Baadhi ya huduma zinaanza upya",
+      "partial": "Baadhi ya huduma hazijakaguliwa hivi karibuni",
+      "down": "Baadhi ya huduma hazipatikani",
+      "unavailable": "Hatuwezi kusoma hali ya huduma kwa sasa"
+    },
+    "state": {
+      "healthy": "Kawaida",
+      "restarting": "Inaanza upya",
+      "unhealthy": "Haipatikani",
+      "unknown": "Haijulikani"
+    },
+    "uptime": "Ilipatikana {percent}%",
+    "noData": "Bado hakuna data",
+    "daysAgo": "Siku {count} zilizopita",
+    "today": "Leo",
+    "barsLabel": "{service}: matatizo katika siku {down} kati ya {days} zilizopita",
+    "day": {
+      "up": "Hakuna matatizo",
+      "down": "Haikupatikana kwa {duration}",
+      "none": "Haikufuatiliwa"
+    },
+    "minutes": "dakika {minutes}",
+    "hours": "saa {hours} dakika {minutes}",
+    "incidents": {
+      "title": "Matukio ya awali",
+      "none": "Hakuna matukio katika miezi mitatu iliyopita.",
+      "ongoing": "Linaendelea",
+      "resolved": "Lilitatuliwa ndani ya {duration}",
+      "more": "Onyesha {count} zaidi"
+    },
+    "cause": {
+      "unreachable": "Huduma iliacha kujibu",
+      "database": "Huduma haikuweza kufikia hifadhidata yake",
+      "messaging": "Huduma ilipoteza muunganisho na zingine",
+      "degraded": "Huduma haikuwa tayari kufanya kazi"
+    },
+    "services": {
+      "gateway": {
+        "name": "API",
+        "about": "Lango linalotumiwa na programu zote za Datarango"
+      },
+      "accounts": {
+        "name": "Akaunti",
+        "about": "Kuingia, wasifu na mashirika"
+      },
+      "learning": {
+        "name": "Mafunzo",
+        "about": "Kozi, masomo, maswali na vyeti"
+      },
+      "arena": {
+        "name": "Mashindano na seti za data",
+        "about": "Maingizo, alama, ubao wa viongozi na kurasa za data"
+      },
+      "notebook": {
+        "name": "Notebook",
+        "about": "Kuendesha msimbo kwenye kivinjari"
+      },
+      "ai": {
+        "name": "Msaidizi wa AI",
+        "about": "Mazungumzo, vidokezo na msaada wa kuandika"
+      },
+      "economy": {
+        "name": "Malipo na zawadi",
+        "about": "Mipango, malipo, tokeni na beji"
+      },
+      "platform": {
+        "name": "Arifa na faili",
+        "about": "Barua pepe, utafutaji, upakiaji na video"
+      },
+      "proctoring": {
+        "name": "Usimamizi wa mitihani",
+        "about": "Maswali na mitihani inayosimamiwa"
+      }
+    }
   },
   "admin": {
     "priceOverride": {

@@ -73,11 +73,11 @@ export const OtpInput = ({
 
   return (
     <div className="space-y-2 text-center">
-      <div className="flex items-center justify-center gap-3">
+      <div className="flex items-center justify-center gap-2 sm:gap-3">
         {values.map((value, index) => (
           <MemoizedInput
             autoComplete="one-time-code"
-            className="focus:border-ring focus:ring-ring/20 text-primary bg-surface read-only:border-border-strong disabled:border-border-strong flex size-14 items-center justify-center rounded-xs border px-3 py-2 text-center text-lg font-medium uppercase outline-none select-none focus:border-2 focus:ring-3"
+            className="focus:border-ring focus:ring-ring/20 text-primary bg-surface read-only:border-border-strong disabled:border-border-strong flex aspect-square w-full max-w-14 min-w-0 items-center justify-center rounded-xs border px-1 py-2 text-center text-lg font-medium uppercase outline-none select-none focus:border-2 focus:ring-3"
             disabled={disabled}
             key={index}
             maxLength={length}
