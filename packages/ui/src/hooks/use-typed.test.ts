@@ -33,6 +33,17 @@ describe("typedText", () => {
     expect(typedText("use `df[0]` now", 9)).toBe("use `df[0`");
   });
 
+  it("holds back a formula or a table until it can be drawn", () => {
+    expect(typedText("so $$x^2$$ is", 7)).toBe("so ");
+    expect(typedText("so $$x^2$$ is", 11)).toBe("so $$x^2$$ ");
+    expect(typedText("so\n$$\nx\n$$\nend", 8)).toBe("so\n");
+    const table = "see\n| a | b |\n|---|---|\n| 1 | 2 |\n";
+    expect(typedText(table, 9)).toBe("see\n");
+    expect(typedText(table, 20)).toBe("see\n");
+    expect(typedText(table, 27)).toBe("see\n| a | b |\n|---|---|\n| 1");
+    expect(typedText("costs $5 or $10", 14)).toBe("costs $5 or $1");
+  });
+
   it("leaves a code block's own text alone", () => {
     const code = "x\n```python\na ** b\n```\n";
     expect(typedText(code, 5)).toBe("x\n");

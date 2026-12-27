@@ -22,6 +22,13 @@ export const typedText = (text: string, length: number) => {
   const inFence = (before.match(/^\s*```/gm)?.length ?? 0) % 2 === 1;
   let line = typed.slice(start);
   if (inFence || /^\s*`{1,3}\w*$/.test(line)) return inFence ? typed : before;
+  // A formula or a table only makes sense from a point on, so it waits until then.
+  const formulas = [...before.matchAll(/^\s*\$\$\s*$/gm)];
+  if (formulas.length % 2 === 1) return before.slice(0, formulas.at(-1)?.index);
+  const table = /(?:^|\n)((?:[ \t]*\|[^\n]*(?:\n|$))+)$/.exec(typed)?.[1];
+  if (table && table.split("\n").length < 3) return typed.slice(0, -table.length);
+  line = line.replace(/\$+$/, "");
+  if ((line.match(/\$\$/g)?.length ?? 0) % 2 === 1) line = line.slice(0, line.lastIndexOf("$$"));
   line = line.replace(/[*`]+$/, "");
   // A link shows only its words until its address is complete.
   if ((line.match(/`/g)?.length ?? 0) % 2 === 0)

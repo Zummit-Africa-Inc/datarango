@@ -42,6 +42,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { ChatbotRibbons, ChatbotSwirl } from "./chatbot-art";
 import { useSpeech } from "../../hooks/use-speech";
 import { useTyped } from "../../hooks/use-typed";
+import { tidyFormulas } from "../../lib/formulas";
 import { Button } from "../ui/button";
 import { Markdown } from "./markdown";
 import { Logo } from "./logo";
@@ -264,7 +265,7 @@ export const Chatbot = (props: ChatbotProps) => {
     <motion.div
       animate={{ opacity: 1, y: 0, scale: 1 }}
       aria-labelledby={titleId}
-      className="bg-surface text-foreground sm:border-border fixed inset-0 z-40! flex origin-bottom-right flex-col overflow-hidden outline-none sm:inset-auto sm:end-4 sm:bottom-4 sm:h-[min(34rem,calc(100dvh-2rem))] sm:w-84 sm:rounded-2xl sm:border sm:shadow-xl print:hidden"
+      className="bg-surface text-foreground sm:border-border fixed inset-0 z-40! flex origin-bottom-right flex-col overflow-hidden outline-none sm:inset-auto sm:end-4 sm:bottom-4 sm:h-[min(34rem,calc(100dvh-2rem))] sm:w-84 sm:rounded-md sm:border sm:shadow-xl print:hidden"
       initial={reduce ? false : { opacity: 0, y: 16, scale: 0.97 }}
       onKeyDown={(event: KeyboardEvent) => {
         if (event.key === "Escape") hide();
@@ -768,8 +769,9 @@ const ChatbotMessage = ({
   const format = useFormatter();
   const { id, status } = message;
   // Stopping an answer, or one breaking off, also stops the typing.
+  const content = useMemo(() => tidyFormulas(message.content), [message.content]);
   const { typed, typing } = useTyped(
-    message.content,
+    content,
     message.role === "assistant" && status === "streaming",
     status === "stopped" || status === "failed",
   );
