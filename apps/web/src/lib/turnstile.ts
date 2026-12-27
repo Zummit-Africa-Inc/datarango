@@ -14,6 +14,6 @@ export const turnstileEnabledFor = (hostname: string) =>
   TURNSTILE_ENABLED &&
   (Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) || TURNSTILE_HOSTS.includes(hostname));
 
-export type TurnstileAction = "signup" | "forgot-password";
+export type TurnstileAction = "signup" | "forgot-password" | "creator-application";
 
 export const TURNSTILE_FAILED = "turnstile.failed";

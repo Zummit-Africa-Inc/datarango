@@ -7,9 +7,10 @@ import { AuthSplitLayout, Loader, SignInForm, useAppOrigin } from "@datarango/ui
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
 /**
- * Creator sign-in. One Datarango account works everywhere, so sign-up and
- * password reset stay on web; this page links there, on the same deployment
- * (the hosted studio links to the hosted web app, not to a local one).
+ * Creator sign-in. Creators can't sign themselves up: they apply on web and
+ * staff send an invitation. That form and password reset are on web, on the
+ * same deployment (the hosted studio links to the hosted web app, not to a
+ * local one).
  */
 const Page = () => {
   const webUrl = useAppOrigin("web");
@@ -29,16 +30,19 @@ const Page = () => {
           fallbackReturnTo="/dashboard"
           footer={
             <>
-              No account yet?{" "}
-              <a className="text-foreground font-medium hover:underline" href={`${webUrl}/signup`}>
-                Create one on Datarango
+              Not a creator yet?{" "}
+              <a
+                className="text-foreground font-medium hover:underline"
+                href={`${webUrl}/for-creators/apply`}
+              >
+                Apply to become one
               </a>
             </>
           }
           forgotPasswordHref={`${webUrl}/forgot-password`}
           heading={{
             title: "Sign in to Studio",
-            subtitle: "Use your Datarango account to build and manage your courses.",
+            subtitle: "Use your creator account to build and manage your courses.",
           }}
         />
       </Suspense>

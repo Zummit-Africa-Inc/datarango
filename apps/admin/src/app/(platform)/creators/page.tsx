@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, Mail, PenTool, RotateCcw, UserPlus } from "lucide-react";
+import { Ban, FileText, Mail, PenTool, RotateCcw, UserPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -26,6 +26,7 @@ import {
   useTabParam,
 } from "@datarango/ui";
 
+import { CreatorApplications } from "@/components/creator-applications";
 import { CreatorShareDialog } from "@/components/creator-share-dialog";
 import { ExportButton } from "@/components/export-button";
 import {
@@ -36,6 +37,7 @@ import {
   useDebounced,
 } from "@/components/people-ui";
 import {
+  useCreatorApplications,
   useCreatorInvites,
   useInviteCreator,
   usePlatformCreators,
@@ -48,7 +50,7 @@ import {
   type PlatformUser,
 } from "@/hooks/people";
 
-const CREATOR_TABS = ["creators", "invitations"] as const;
+const CREATOR_TABS = ["creators", "applications", "invitations"] as const;
 
 const PAGE_SIZE = 25;
 
@@ -64,6 +66,12 @@ export default function CreatorsPage() {
   const canInvite = useStaffPermission("users:accounts:manage");
   const [tab, setTab] = useTabParam(CREATOR_TABS, "creators");
   const [inviting, setInviting] = useState(false);
+  // Only for the number on the tab.
+  const { data: waiting } = useCreatorApplications({
+    status: "pending",
+    pageSize: 1,
+    enabled: canSeeInvites,
+  });
 
   return (
     <PageLayout
@@ -85,12 +93,24 @@ export default function CreatorsPage() {
           activeTab={tab}
           onTabChange={setTab}
           tabs={[
-            { value: "creators", label: "Creators" },
-            { value: "invitations", label: "Invitations" },
+            { value: "creators", label: "Creators", icon: PenTool },
+            {
+              value: "applications",
+              icon: FileText,
+              label: (
+                <>
+                  Applications
+                  {!!waiting?.pending && <Badge tone="warning">{waiting.pending}</Badge>}
+                </>
+              ),
+            },
+            { value: "invitations", label: "Invitations", icon: Mail },
           ]}
         />
       )}
-      {tab === "invitations" && canSeeInvites ? (
+      {tab === "applications" && canSeeInvites ? (
+        <CreatorApplications canManage={canInvite} />
+      ) : tab === "invitations" && canSeeInvites ? (
         <Invitations canManage={canInvite} />
       ) : canRead ? (
         <Directory />

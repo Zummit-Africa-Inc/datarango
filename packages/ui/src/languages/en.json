@@ -2022,6 +2022,32 @@
       "apply": "Apply to become a creator",
       "pricing": "See how pricing works",
       "title": "Your knowledge is worth more than a blog post"
+    },
+    "application": {
+      "eyebrow": "Become a creator",
+      "title": "Apply to teach on Datarango",
+      "lede": "Tell us what you know and what you'd like to teach. We read every application ourselves.",
+      "points": {
+        "review": "Our team reviews your application.",
+        "invite": "If it's a good fit, we email you an invitation to open Studio.",
+        "email": "Creator accounts are separate from learner accounts, so each needs its own email address."
+      },
+      "emailHint": "Use an address that doesn't have a Datarango account. We'll send your invitation there.",
+      "topics": "What would you like to teach?",
+      "topicsPlaceholder": "For example: SQL for analysts, with real sales data",
+      "experience": "Your experience",
+      "experiencePlaceholder": "Your work, teaching or projects in this area",
+      "link": "Portfolio, website or profile (optional)",
+      "linkInvalid": "Enter the full link, starting with https://.",
+      "tooMany": "Too many attempts just now. Wait a minute and try again.",
+      "submit": "Send application",
+      "sending": "Sending…",
+      "privacy": "We use this only to review your application. Read our <link>privacy policy</link>.",
+      "sent": {
+        "title": "Application sent",
+        "body": "Thank you. If we'd like to work with you, an invitation will arrive at the email address you gave us.",
+        "back": "Back to For creators"
+      }
     }
   },
   "product": {

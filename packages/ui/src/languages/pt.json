@@ -2022,6 +2022,32 @@
       "apply": "Candidatar-se como criador",
       "pricing": "Ver como funcionam os preços",
       "title": "O seu conhecimento vale mais do que um artigo de blog"
+    },
+    "application": {
+      "eyebrow": "Torne-se criador",
+      "title": "Candidate-se para ensinar na Datarango",
+      "lede": "Conte-nos o que você sabe e o que gostaria de ensinar. Lemos pessoalmente cada candidatura.",
+      "points": {
+        "review": "Nossa equipe analisa a sua candidatura.",
+        "invite": "Se for uma boa combinação, enviamos por e-mail um convite para abrir o Studio.",
+        "email": "As contas de criador são separadas das contas de aluno, por isso cada uma precisa do seu próprio e-mail."
+      },
+      "emailHint": "Use um endereço que não tenha conta na Datarango. Enviaremos o convite para ele.",
+      "topics": "O que você gostaria de ensinar?",
+      "topicsPlaceholder": "Por exemplo: SQL para analistas, com dados reais de vendas",
+      "experience": "Sua experiência",
+      "experiencePlaceholder": "Seu trabalho, aulas ou projetos nessa área",
+      "link": "Portfólio, site ou perfil (opcional)",
+      "linkInvalid": "Digite o link completo, começando com https://.",
+      "tooMany": "Muitas tentativas agora. Espere um minuto e tente de novo.",
+      "submit": "Enviar candidatura",
+      "sending": "Enviando…",
+      "privacy": "Usamos estes dados apenas para analisar a sua candidatura. Leia a nossa <link>política de privacidade</link>.",
+      "sent": {
+        "title": "Candidatura enviada",
+        "body": "Obrigado. Se quisermos trabalhar com você, um convite chegará ao e-mail que você informou.",
+        "back": "Voltar para Criadores"
+      }
     }
   },
   "product": {

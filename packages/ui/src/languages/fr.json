@@ -2022,6 +2022,32 @@
       "apply": "Postuler comme créateur",
       "pricing": "Voir comment fonctionnent les tarifs",
       "title": "Votre savoir vaut plus qu'un article de blog"
+    },
+    "application": {
+      "eyebrow": "Devenir créateur",
+      "title": "Postulez pour enseigner sur Datarango",
+      "lede": "Dites-nous ce que vous savez et ce que vous aimeriez enseigner. Nous lisons nous-mêmes chaque candidature.",
+      "points": {
+        "review": "Notre équipe examine votre candidature.",
+        "invite": "Si votre profil convient, nous vous envoyons par e-mail une invitation pour ouvrir Studio.",
+        "email": "Les comptes créateur sont distincts des comptes apprenant : chacun a besoin de sa propre adresse e-mail."
+      },
+      "emailHint": "Utilisez une adresse sans compte Datarango. Nous y enverrons votre invitation.",
+      "topics": "Qu'aimeriez-vous enseigner ?",
+      "topicsPlaceholder": "Par exemple : SQL pour analystes, avec de vraies données de vente",
+      "experience": "Votre expérience",
+      "experiencePlaceholder": "Votre travail, vos cours ou vos projets dans ce domaine",
+      "link": "Portfolio, site web ou profil (facultatif)",
+      "linkInvalid": "Saisissez le lien complet, en commençant par https://.",
+      "tooMany": "Trop de tentatives pour l'instant. Patientez une minute et réessayez.",
+      "submit": "Envoyer la candidature",
+      "sending": "Envoi…",
+      "privacy": "Nous utilisons ces informations uniquement pour examiner votre candidature. Lisez notre <link>politique de confidentialité</link>.",
+      "sent": {
+        "title": "Candidature envoyée",
+        "body": "Merci. Si nous souhaitons travailler avec vous, une invitation arrivera à l'adresse e-mail indiquée.",
+        "back": "Retour à la page Créateurs"
+      }
     }
   },
   "product": {

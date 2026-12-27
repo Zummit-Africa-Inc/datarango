@@ -9,11 +9,12 @@ const TUNNEL_HEADERS = { "ngrok-skip-browser-warning": "1" };
 /**
  * Signed-out forms a bot would abuse. The browser posts here with its
  * Turnstile token; once Cloudflare accepts it the request goes on to the
- * gateway unchanged. Neither endpoint sets cookies, so proxying loses nothing.
+ * gateway unchanged. None of these endpoints sets cookies, so proxying loses nothing.
  */
 const UPSTREAM: Record<string, { path: string; action: TurnstileAction }> = {
   register: { path: "/auth/register", action: "signup" },
   "forgot-password": { path: "/auth/password/forgot", action: "forgot-password" },
+  "creator-application": { path: "/creator-applications", action: "creator-application" },
 };
 
 const clientIp = (request: NextRequest) =>
