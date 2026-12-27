@@ -14,10 +14,11 @@ import {
 import {
   Badge,
   Button,
-  DataTable,
+  PagedTable,
   EmptyState,
   Skeleton,
   StatCard,
+  SubTabs,
   TabList,
   TabPanel,
   createColumns,
@@ -28,6 +29,8 @@ import type { CourseForumSummary, DashboardScope, ModerationLogEntry, RecentThre
 import { useForumDashboard, useModerationLog } from "./hooks";
 import { CourseForum } from "./course-forum";
 import { useAgo } from "./forum-ui";
+
+const LOG_PAGE_SIZE = 50;
 
 const DASHBOARD_TABS = ["overview", "log"] as const;
 
@@ -127,54 +130,49 @@ export const ForumDashboard = ({ scope }: { scope: DashboardScope }) => {
           />
         </div>
 
-        <section className="space-y-3">
-          <h2 className="font-display text-foreground font-semibold">{t("dashboard.courses")}</h2>
-          {data.courses.length === 0 ? (
-            <EmptyState
-              variant="inline"
-              icon={MessagesSquare}
-              title={t("dashboard.noDiscussions")}
-              hint={t("dashboard.noDiscussionsHint")}
-            />
-          ) : (
-            <DataTable
-              columns={courseColumns(t, ago, open)}
-              data={data.courses}
-              total={data.courses.length}
-              pageSize={Math.max(data.courses.length, 1)}
-              onPageChange={() => undefined}
-              showPageSizeChange={false}
-              onRowClick={(row) => open(row.original.courseId, row.original.courseTitle)}
-            />
-          )}
-        </section>
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          <section className="space-y-3">
-            <h2 className="font-display text-foreground font-semibold">
-              {t("dashboard.recentThreads")}
-            </h2>
-            <DataTable
-              columns={threadColumns(t, ago)}
-              data={data.recentThreads}
-              total={data.recentThreads.length}
-              pageSize={Math.max(data.recentThreads.length, 1)}
-              onPageChange={() => undefined}
-              showPageSizeChange={false}
-              onRowClick={(row) =>
-                open(row.original.courseId, row.original.courseTitle, row.original.id)
-              }
-              empty={{ title: t("dashboard.nothingYet") }}
-            />
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="font-display text-foreground font-semibold">
-              {t("dashboard.recentModeration")}
-            </h2>
-            <LogList entries={data.recentActions} />
-          </section>
-        </div>
+        <SubTabs
+          tabs={[
+            {
+              value: "courses",
+              label: t("dashboard.courses"),
+              count: data.courses.length,
+              content:
+                data.courses.length === 0 ? (
+                  <EmptyState
+                    variant="inline"
+                    icon={MessagesSquare}
+                    title={t("dashboard.noDiscussions")}
+                    hint={t("dashboard.noDiscussionsHint")}
+                  />
+                ) : (
+                  <PagedTable
+                    columns={courseColumns(t, ago, open)}
+                    data={data.courses}
+                    onRowClick={(row) => open(row.original.courseId, row.original.courseTitle)}
+                  />
+                ),
+            },
+            {
+              value: "threads",
+              label: t("dashboard.recentThreads"),
+              content: (
+                <PagedTable
+                  columns={threadColumns(t, ago)}
+                  data={data.recentThreads}
+                  onRowClick={(row) =>
+                    open(row.original.courseId, row.original.courseTitle, row.original.id)
+                  }
+                  empty={{ title: t("dashboard.nothingYet") }}
+                />
+              ),
+            },
+            {
+              value: "moderation",
+              label: t("dashboard.recentModeration"),
+              content: <LogList entries={data.recentActions} />,
+            },
+          ]}
+        />
       </TabPanel>
 
       <TabPanel selected={tab} value="log" className="pt-4" animated={false}>
@@ -191,7 +189,7 @@ const FullLog = ({ scope }: { scope: DashboardScope }) => {
   if (isLoading) return <Skeleton skeleton="list" />;
   return (
     <div className="space-y-3">
-      <LogList entries={data ?? []} />
+      <LogList entries={data ?? []} pageSize={LOG_PAGE_SIZE} />
       <div className="flex justify-between">
         <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
           {t("dashboard.newer")}
@@ -199,7 +197,7 @@ const FullLog = ({ scope }: { scope: DashboardScope }) => {
         <Button
           variant="outline"
           size="sm"
-          disabled={(data?.length ?? 0) < 50}
+          disabled={(data?.length ?? 0) < LOG_PAGE_SIZE}
           onClick={() => setPage(page + 1)}
         >
           {t("dashboard.older")}
@@ -209,7 +207,14 @@ const FullLog = ({ scope }: { scope: DashboardScope }) => {
   );
 };
 
-const LogList = ({ entries }: { entries: ModerationLogEntry[] }) => {
+const LogList = ({
+  entries,
+  pageSize,
+}: {
+  entries: ModerationLogEntry[];
+  /** The full log is paged by the server, so it shows a whole page at once. */
+  pageSize?: number;
+}) => {
   const t = useTranslations("forum");
   const ago = useAgo();
   const columns = useMemo(
@@ -286,16 +291,7 @@ const LogList = ({ entries }: { entries: ModerationLogEntry[] }) => {
       />
     );
   }
-  return (
-    <DataTable
-      columns={columns}
-      data={entries}
-      total={entries.length}
-      pageSize={Math.max(entries.length, 1)}
-      onPageChange={() => undefined}
-      showPageSizeChange={false}
-    />
-  );
+  return <PagedTable columns={columns} data={entries} pageSize={pageSize} />;
 };
 
 type Translate = ReturnType<typeof useTranslations<"forum">>;

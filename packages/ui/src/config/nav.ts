@@ -39,6 +39,9 @@ import {
   Users,
   Wallet,
   type LucideIcon,
+  Heart,
+  Award,
+  NotebookText,
 } from "lucide-react";
 
 export interface NavItem {
@@ -86,10 +89,16 @@ export const LEARNER_NAV: NavGroup[] = [
           {
             label: "My Courses",
             href: "/dashboard/my-courses",
+            icon: BookOpen,
             keywords: ["enrolled", "progress"],
           },
-          { label: "Favorites", href: "/dashboard/favorites", keywords: ["saved", "wishlist"] },
-          { label: "Certificates", href: "/dashboard/certificates" },
+          {
+            label: "Favorites",
+            href: "/dashboard/favorites",
+            icon: Heart,
+            keywords: ["saved", "wishlist"],
+          },
+          { label: "Certificates", href: "/dashboard/certificates", icon: Award },
         ],
       },
       {
@@ -97,9 +106,14 @@ export const LEARNER_NAV: NavGroup[] = [
         href: "/dashboard/practise",
         icon: NotebookPen,
         children: [
-          { label: "Notebooks", href: "/dashboard/notebooks", keywords: ["jupyter", "python"] },
-          { label: "Quizzes", href: "/dashboard/quizzes" },
-          { label: "Datasets", href: "/dashboard/datasets" },
+          {
+            label: "Notebooks",
+            href: "/dashboard/notebooks",
+            icon: NotebookText,
+            keywords: ["jupyter", "python"],
+          },
+          { label: "Quizzes", href: "/dashboard/quizzes", icon: FileQuestion },
+          { label: "Datasets", href: "/dashboard/datasets", icon: Database },
         ],
       },
       {
@@ -120,8 +134,18 @@ export const LEARNER_NAV: NavGroup[] = [
         href: "/dashboard/rewards",
         icon: Coins,
         children: [
-          { label: "Tokens", href: "/dashboard/wallet", keywords: ["wallet", "balance"] },
-          { label: "Badges", href: "/dashboard/achievements", keywords: ["achievements"] },
+          {
+            label: "Tokens",
+            href: "/dashboard/wallet",
+            icon: Wallet,
+            keywords: ["wallet", "balance"],
+          },
+          {
+            label: "Badges",
+            href: "/dashboard/achievements",
+            icon: BadgeCheck,
+            keywords: ["achievements"],
+          },
         ],
       },
       {
@@ -210,9 +234,14 @@ export const ORG_NAV: NavGroup[] = [
         href: "/people",
         icon: Users,
         children: [
-          { label: "Members", href: "/members", permission: "org.members.view" },
-          { label: "Roles", href: "/roles", permission: "org.roles.manage" },
-          { label: "Access Policies", href: "/policies", permission: "org.roles.manage" },
+          { label: "Members", href: "/members", icon: Users, permission: "org.members.view" },
+          { label: "Roles", href: "/roles", icon: KeyRound, permission: "org.roles.manage" },
+          {
+            label: "Access Policies",
+            href: "/policies",
+            icon: ShieldCheck,
+            permission: "org.roles.manage",
+          },
         ],
       },
       {
@@ -220,29 +249,43 @@ export const ORG_NAV: NavGroup[] = [
         href: "/learning",
         icon: BookOpen,
         children: [
-          { label: "Courses", href: "/courses", permission: "org.courses.manage" },
+          { label: "Courses", href: "/courses", icon: BookOpen, permission: "org.courses.manage" },
           {
             label: "Quizzes",
             href: "/quizzes",
+            icon: FileQuestion,
             permission: "org.courses.manage",
             keywords: ["exercises", "assessment"],
           },
           {
             label: "Media Library",
             href: "/media",
+            icon: Images,
             permission: "org.courses.manage",
             keywords: ["video", "upload", "images"],
           },
-          { label: "Assignments", href: "/assignments", permission: "org.courses.assign" },
+          {
+            label: "Assignments",
+            href: "/assignments",
+            icon: ListChecks,
+            permission: "org.courses.assign",
+          },
           {
             label: "Competitions",
             href: "/competitions",
+            icon: Trophy,
             permission: "org.competitions.manage",
           },
-          { label: "Grading", href: "/grading", permission: "org.grading.grade" },
+          {
+            label: "Grading",
+            href: "/grading",
+            icon: ClipboardCheck,
+            permission: "org.grading.grade",
+          },
           {
             label: "Proctoring",
             href: "/proctoring",
+            icon: ShieldCheck,
             permission: "org.grading.grade",
             flag: "proctoring.exams",
             keywords: ["appeals", "violations"],
@@ -250,6 +293,7 @@ export const ORG_NAV: NavGroup[] = [
           {
             label: "Discussions",
             href: "/discussions",
+            icon: MessagesSquare,
             permission: "org.courses.manage",
             flag: "forum.course-discussions",
             keywords: ["forum", "moderation"],
@@ -293,6 +337,7 @@ export const ORG_NAV: NavGroup[] = [
           {
             label: "Organization",
             href: "/settings",
+            icon: Building2,
             permission: "org.settings.manage",
             keywords: ["sso", "domains", "branding", "policy", "security", "notifications"],
           },

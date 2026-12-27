@@ -9,7 +9,7 @@ import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Button,
   ConfirmDestructive,
-  DataTable,
+  PagedTable,
   DetailTabs,
   PageLayout,
   Select,
@@ -166,7 +166,7 @@ const Attachments = ({
 
   return (
     <FormSection title={t("title")} cols={1} description={t("description")}>
-      <DataTable
+      <PagedTable
         columns={createColumns<(typeof policy.attachments)[number]>({
           columns: [
             {
@@ -210,10 +210,6 @@ const Attachments = ({
             : undefined,
         })}
         data={policy.attachments}
-        total={policy.attachments.length}
-        pageSize={Math.max(policy.attachments.length, 1)}
-        onPageChange={() => undefined}
-        showPageSizeChange={false}
         empty={{ title: t("none") }}
       />
 

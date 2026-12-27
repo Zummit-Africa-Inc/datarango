@@ -17,7 +17,7 @@ import {
   DialogTitle,
 } from "../ui/dialog";
 import { Skeleton } from "./skeleton";
-import { DataTable } from "./data-table";
+import { PagedTable } from "./paged";
 import { createColumns, type Column } from "../../config/table-helpers";
 
 /** A fixed token pack (PRICING.md §5.5). */
@@ -344,14 +344,7 @@ const StatementTable = ({ title, entries }: { title: string; entries: StatementL
   return (
     <section className="space-y-2">
       <h2 className="text-foreground text-sm font-medium">{title}</h2>
-      <DataTable
-        columns={columns}
-        data={entries}
-        total={entries.length}
-        pageSize={Math.max(entries.length, 1)}
-        onPageChange={() => undefined}
-        showPageSizeChange={false}
-      />
+      <PagedTable columns={columns} data={entries} />
     </section>
   );
 };

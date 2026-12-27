@@ -11,7 +11,7 @@ import { PurchaseStatus } from "@/components/billing/billing-settings";
 import { useMyCoursePurchases } from "@/hooks/creators";
 import { useCourseTree } from "@/hooks/learning";
 
-const BACK = "/dashboard/settings?tab=billing";
+const BACK = "/dashboard/settings?tab=billing&view=purchases";
 
 /** A receipt for one course bought with cash: printable, and billed as given at checkout. */
 export default function ReceiptPage() {

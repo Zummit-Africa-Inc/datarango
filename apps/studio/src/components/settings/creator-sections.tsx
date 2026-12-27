@@ -14,6 +14,7 @@ import {
   Input,
   Label,
   DataTable,
+  PagedTable,
   Select,
   SelectContent,
   SelectItem,
@@ -25,7 +26,7 @@ import {
   cn,
   createColumns,
   type Column,
-  TabList,
+  SubTabList,
   useTabParam,
 } from "@datarango/ui";
 
@@ -51,7 +52,7 @@ import {
 } from "@datarango/course-builder/hooks/creator";
 import { useTokenRates } from "@datarango/course-builder/hooks/economy";
 
-const AUDIENCE_TABS = ["followers", "following"] as const;
+const AUDIENCE_TABS = ["followers", "following", "favorites"] as const;
 
 const Panel = ({
   title,
@@ -262,7 +263,8 @@ export const AudiencePanel = () => {
   const [page, setPage] = useState(1);
   const followers = useMyFollowers(page);
   const following = useMyFollowing(page);
-  const current = tab === "followers" ? followers : following;
+  const list = tab === "following" ? "following" : "followers";
+  const current = list === "followers" ? followers : following;
   const follow = useFollow();
   const unfollow = useUnfollow();
   const remove = useRemoveFollower();
@@ -285,88 +287,89 @@ export const AudiencePanel = () => {
   const total = current.data?.total ?? 0;
 
   return (
-    <div className="grid gap-6 xl:grid-cols-3">
-      <Panel
-        title="People"
-        hint="Learners who follow you hear about your new courses. You can follow them back, remove them or block them."
-        className="xl:col-span-2"
-      >
-        <TabList
-          activeTab={tab}
-          onTabChange={(next) => {
-            setTab(next);
-            setPage(1);
-          }}
-          tabs={[
-            {
-              value: "followers",
-              label: followers.data ? `Followers (${followers.data.total})` : "Followers",
-            },
-            {
-              value: "following",
-              label: following.data ? `Following (${following.data.total})` : "Following",
-            },
-          ]}
-        />
-
-        {current.isLoading ? (
-          <Skeleton skeleton="table" rows={4} columns={2} />
-        ) : people.length === 0 ? (
-          <EmptyState
-            icon={Users}
-            title={tab === "followers" ? "No followers yet" : "You aren't following anyone"}
-            hint={
-              tab === "followers"
-                ? "Learners can follow you from your courses and your creator page."
-                : "Follow other creators from their pages."
-            }
+    <div className="space-y-5">
+      <SubTabList
+        activeTab={tab}
+        onTabChange={(next) => {
+          setTab(next);
+          setPage(1);
+        }}
+        tabs={[
+          { value: "followers", label: "Followers", icon: Users, count: followers.data?.total },
+          {
+            value: "following",
+            label: "Following",
+            icon: UserPlus,
+            count: following.data?.total,
+          },
+          {
+            value: "favorites",
+            label: "Favorited courses",
+            icon: Heart,
+            count: favorites?.courses.length,
+          },
+        ]}
+      />
+      {tab === "favorites" ? (
+        <Panel title="Favorited courses" hint="How many learners saved each of your courses.">
+          <PagedTable
+            columns={favoriteColumns}
+            data={favorites?.courses ?? []}
+            empty={{ icon: Heart, title: "No favorites yet." }}
           />
-        ) : (
-          <DataTable
-            columns={personColumns(tab, {
-              follow: (p) => follow.mutate({ creatorId: p.userId }),
-              unfollow: (p) => unfollow.mutate({ creatorId: p.userId }),
-              remove: (p) => setConfirming({ kind: "remove", person: p }),
-              block: (p) => setConfirming({ kind: "block", person: p }),
-            })}
-            data={people}
-            total={total}
-            page={page}
-            pageSize={20}
-            onPageChange={setPage}
-            showPageSizeChange={false}
-          />
-        )}
-        <ConfirmDestructive
-          open={!!confirming}
-          onOpenChange={(open) => !open && setConfirming(null)}
-          title={
-            confirming?.kind === "block"
-              ? `Block ${confirming.person.displayName}?`
-              : `Remove ${confirming?.person.displayName ?? ""} from your followers?`
-          }
-          description={
-            confirming?.kind === "block"
-              ? "They stop following you and can't follow you, comment or review. You can unblock them later."
-              : "They stop following you and won't hear about your new courses. They can follow you again."
-          }
-          confirmLabel={confirming?.kind === "block" ? "Hold to block" : "Hold to remove"}
-          pending={confirmPending}
-          onConfirm={confirmAction}
-        />
-      </Panel>
-
-      <Panel title="Favorited courses" hint="How many learners saved each of your courses.">
-        <DataTable
-          columns={favoriteColumns}
-          data={favorites?.courses ?? []}
-          total={favorites?.courses.length ?? 0}
-          pageSize={Math.max(favorites?.courses.length ?? 0, 1)}
-          onPageChange={() => undefined}
-          showPageSizeChange={false}
-          empty={{ icon: Heart, title: "No favorites yet." }}
-        />
-      </Panel>
+        </Panel>
+      ) : (
+        <Panel
+          title={list === "followers" ? "Followers" : "Following"}
+          hint="Learners who follow you hear about your new courses. You can follow them back, remove them or block them."
+        >
+          {current.isLoading ? (
+            <Skeleton skeleton="table" rows={4} columns={2} />
+          ) : people.length === 0 ? (
+            <EmptyState
+              icon={Users}
+              title={list === "followers" ? "No followers yet" : "You aren't following anyone"}
+              hint={
+                list === "followers"
+                  ? "Learners can follow you from your courses and your creator page."
+                  : "Follow other creators from their pages."
+              }
+            />
+          ) : (
+            <DataTable
+              columns={personColumns(list, {
+                follow: (p) => follow.mutate({ creatorId: p.userId }),
+                unfollow: (p) => unfollow.mutate({ creatorId: p.userId }),
+                remove: (p) => setConfirming({ kind: "remove", person: p }),
+                block: (p) => setConfirming({ kind: "block", person: p }),
+              })}
+              data={people}
+              total={total}
+              page={page}
+              pageSize={20}
+              onPageChange={setPage}
+              showPageSizeChange={false}
+            />
+          )}
+        </Panel>
+      )}
+      <ConfirmDestructive
+        open={!!confirming}
+        onOpenChange={(open) => !open && setConfirming(null)}
+        title={
+          confirming?.kind === "block"
+            ? `Block ${confirming.person.displayName}?`
+            : `Remove ${confirming?.person.displayName ?? ""} from your followers?`
+        }
+        description={
+          confirming?.kind === "block"
+            ? "They stop following you and can't follow you, comment or review. You can unblock them later."
+            : "They stop following you and won't hear about your new courses. They can follow you again."
+        }
+        confirmLabel={confirming?.kind === "block" ? "Hold to block" : "Hold to remove"}
+        pending={confirmPending}
+        onConfirm={confirmAction}
+      />
     </div>
   );
 };

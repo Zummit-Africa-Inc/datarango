@@ -124,10 +124,10 @@ const LeafLink = ({
         itemClass,
         active ? activeClass : idleClass,
         collapsed && "justify-center px-0",
-        nested && "h-8 pl-3",
+        nested && "h-8 gap-2.5 pl-3 [&_svg]:size-4",
       )}
     >
-      {Icon && !nested && <Icon aria-hidden="true" />}
+      {Icon && <Icon aria-hidden="true" />}
       {!collapsed && <span className="truncate">{item.label}</span>}
       <NavBadge count={item.badge} collapsed={collapsed} />
     </Link>
@@ -194,6 +194,7 @@ const ParentItem = ({
               className={cn(child.href === activeHref && activeClass)}
             >
               <Link href={child.href}>
+                {child.icon && <child.icon aria-hidden="true" />}
                 {child.label}
                 <NavBadge count={child.badge} />
               </Link>

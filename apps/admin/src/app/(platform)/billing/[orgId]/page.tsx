@@ -28,6 +28,7 @@ import {
   formatInvoiceNumber,
   Input,
   Label,
+  PagedList,
   PropertyList,
   Select,
   SelectContent,
@@ -36,6 +37,7 @@ import {
   SelectValue,
   Skeleton,
   subscriptionStatusTone,
+  SubTabs,
   useClientPage,
   type Column,
 } from "@datarango/ui";
@@ -172,30 +174,43 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
             label: "Negotiated price",
             icon: BadgePercent,
             content: (
-              <>
-                {sub && canPrice && (
-                  <PriceOverrideForm
-                    orgId={orgId}
-                    currency={sub.currency}
-                    hasOverride={!!activeOverride}
-                    // What the organization would pay per seat without a negotiated
-                    // price: the active override remembers it; otherwise it is the
-                    // subscription's own rate.
-                    standardUnitAmountMinor={
-                      activeOverride?.standardUnitAmountMinor ?? sub.unitAmountMinor
-                    }
-                    seats={sub.licensedSeats}
-                    interval={sub.interval}
-                  />
-                )}
-                <InfoCard title="Every negotiated price">
-                  {data.overrides.length === 0 ? (
-                    <Muted>None ever set.</Muted>
-                  ) : (
-                    <OverrideTable overrides={data.overrides} />
-                  )}
-                </InfoCard>
-              </>
+              <SubTabs
+                tabs={[
+                  {
+                    value: "set",
+                    label: activeOverride ? "Change the price" : "Set a price",
+                    icon: BadgePercent,
+                    hidden: !sub || !canPrice,
+                    content: sub && (
+                      <PriceOverrideForm
+                        orgId={orgId}
+                        currency={sub.currency}
+                        hasOverride={!!activeOverride}
+                        // What the organization would pay per seat without a negotiated
+                        // price: the active override remembers it; otherwise it is the
+                        // subscription's own rate.
+                        standardUnitAmountMinor={
+                          activeOverride?.standardUnitAmountMinor ?? sub.unitAmountMinor
+                        }
+                        seats={sub.licensedSeats}
+                        interval={sub.interval}
+                      />
+                    ),
+                  },
+                  {
+                    value: "past",
+                    label: "Every negotiated price",
+                    icon: History,
+                    count: data.overrides.length,
+                    content:
+                      data.overrides.length === 0 ? (
+                        <Muted>None ever set.</Muted>
+                      ) : (
+                        <OverrideTable overrides={data.overrides} />
+                      ),
+                  },
+                ]}
+              />
             ),
           },
           {
@@ -203,55 +218,72 @@ const OrgBilling = ({ orgId }: { orgId: string }) => {
             label: "History",
             icon: History,
             content: (
-              <>
-                {data.seatChanges && (
-                  <InfoCard title="Seat changes" icon={Armchair}>
-                    {data.seatChanges.length === 0 ? (
-                      <Muted>The seats haven&apos;t changed since the plan started.</Muted>
-                    ) : (
+              <SubTabs
+                tabs={[
+                  {
+                    value: "seats",
+                    label: "Seat changes",
+                    icon: Armchair,
+                    count: data.seatChanges?.length,
+                    hidden: !data.seatChanges,
+                    content: data.seatChanges?.length ? (
                       <SeatChangeTable changes={data.seatChanges} currency={sub?.currency} />
-                    )}
-                  </InfoCard>
-                )}
-                {!!data.partialRefunds?.length && (
-                  <InfoCard title="Partial refunds" icon={Undo2}>
-                    <ul className="divide-border divide-y text-sm">
-                      {data.partialRefunds.map((r) => (
-                        <li
-                          key={`${r.id}-${r.createdAt}`}
-                          className="flex justify-between gap-3 py-2"
+                    ) : (
+                      <Muted>The seats haven&apos;t changed since the plan started.</Muted>
+                    ),
+                  },
+                  {
+                    value: "refunds",
+                    label: "Partial refunds",
+                    icon: Undo2,
+                    count: data.partialRefunds?.length,
+                    hidden: !data.partialRefunds?.length,
+                    content: (
+                      <InfoCard title="Partial refunds" icon={Undo2}>
+                        <PagedList
+                          items={data.partialRefunds ?? []}
+                          itemKey={(r) => `${r.id}-${r.createdAt}`}
                         >
-                          <span>
-                            {REFUNDED_KIND[r.kind]}
-                            <span className="text-muted-foreground block text-xs">
-                              {formatDate(r.createdAt)}
-                            </span>
-                          </span>
-                          <span className="mono-data">
-                            {formatMoney(r.amountMinor, r.currency)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </InfoCard>
-                )}
-                <InfoCard title="Billing history" icon={History}>
-                  {data.audit.length === 0 ? (
-                    <Muted>Nothing recorded yet.</Muted>
-                  ) : (
-                    <ChangeHistory
-                      subjectLabel="On"
-                      entries={data.audit.map((a) => ({
-                        id: a.id,
-                        at: a.createdAt,
-                        subject: a.entity,
-                        summary: a.action,
-                        reason: a.reason ?? "",
-                      }))}
-                    />
-                  )}
-                </InfoCard>
-              </>
+                          {(r) => (
+                            <div className="flex justify-between gap-3">
+                              <span>
+                                {REFUNDED_KIND[r.kind]}
+                                <span className="text-muted-foreground block text-xs">
+                                  {formatDate(r.createdAt)}
+                                </span>
+                              </span>
+                              <span className="mono-data">
+                                {formatMoney(r.amountMinor, r.currency)}
+                              </span>
+                            </div>
+                          )}
+                        </PagedList>
+                      </InfoCard>
+                    ),
+                  },
+                  {
+                    value: "changes",
+                    label: "Billing changes",
+                    icon: History,
+                    count: data.audit.length,
+                    content:
+                      data.audit.length === 0 ? (
+                        <Muted>Nothing recorded yet.</Muted>
+                      ) : (
+                        <ChangeHistory
+                          subjectLabel="On"
+                          entries={data.audit.map((a) => ({
+                            id: a.id,
+                            at: a.createdAt,
+                            subject: a.entity,
+                            summary: a.action,
+                            reason: a.reason ?? "",
+                          }))}
+                        />
+                      ),
+                  },
+                ]}
+              />
             ),
           },
         ]}

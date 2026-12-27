@@ -4,7 +4,9 @@ import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  Bot,
   BookOpen,
+  Coins,
   Building2,
   CreditCard,
   KeyRound,
@@ -34,6 +36,7 @@ import {
   DetailTabs,
   PropertyList,
   Skeleton,
+  SubTabs,
   DataTable,
   createColumns,
   useClientPage,
@@ -206,10 +209,24 @@ const OrgDetail = ({ orgId }: { orgId: string }) => {
             icon: Wallet,
             hidden: !canSeeWallet && !canSeeAi,
             content: (
-              <>
-                <OrgWalletCard orgId={org.id} />
-                <OrgAiCard orgId={org.id} />
-              </>
+              <SubTabs
+                tabs={[
+                  {
+                    value: "tokens",
+                    label: "Token wallet",
+                    icon: Coins,
+                    hidden: !canSeeWallet,
+                    content: <OrgWalletCard orgId={org.id} />,
+                  },
+                  {
+                    value: "ai",
+                    label: "AI",
+                    icon: Bot,
+                    hidden: !canSeeAi,
+                    content: <OrgAiCard orgId={org.id} />,
+                  },
+                ]}
+              />
             ),
           },
           {

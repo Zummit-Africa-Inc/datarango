@@ -27,6 +27,7 @@ export * from "./qr-code";
 export * from "./tab-list";
 export * from "./tab-panel";
 export * from "./detail-tabs";
+export * from "./paged";
 export * from "./text-editor";
 export * from "./tree";
 export * from "./widget";

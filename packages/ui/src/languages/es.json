@@ -343,7 +343,11 @@
       "invalid_flow_state": "Ese inicio de sesión ha caducado. Vuelve a iniciar sesión.",
       "state_mismatch": "No pudimos verificar ese inicio de sesión. Vuelve a iniciar sesión.",
       "token_exchange_failed": "No pudimos terminar de iniciar tu sesión. Inténtalo de nuevo.",
-      "external_email_unverified": "El correo electrónico de esa cuenta no está verificado con el proveedor. Verifícalo allí o inicia sesión de otra forma."
+      "external_email_unverified": "El correo electrónico de esa cuenta no está verificado con el proveedor. Verifícalo allí o inicia sesión de otra forma.",
+      "creator_account": "Esta es una cuenta de creador, así que solo abre Studio. Usa otra dirección de correo aquí.",
+      "creators_only": "Studio es para creadores invitados. Inicia sesión con el correo al que se envió tu invitación.",
+      "email_reserved": "Esta dirección de correo no se puede usar para registrarse. Usa otra.",
+      "creator_invited": "Esta dirección tiene una invitación de creador pendiente. Abre el enlace de ese correo o usa otra dirección."
     },
     "continueWith": "Continuar con {provider}"
   },
@@ -6255,12 +6259,9 @@
     "welcome": {
       "title": "Ya eres creador",
       "body": "Hemos añadido {tokens} tokens a tu billetera. En Studio crearás tu primer curso.",
-      "passwordLabel": "Establecer una contraseña (opcional)",
-      "passwordHint": "Siempre puedes iniciar sesión con un código enviado a tu correo.",
-      "passwordSave": "Guardar contraseña",
-      "passwordSaved": "Contraseña guardada.",
-      "passwordFailed": "No se pudo guardar la contraseña. Inténtalo de nuevo.",
-      "openStudio": "Abrir Studio"
+      "passwordHint": "Todo listo. Añade una contraseña en Studio para iniciar sesión la próxima vez.",
+      "openStudio": "Abrir Studio",
+      "setPassword": "Crear una contraseña en Studio"
     }
   },
   "unsubscribe": {

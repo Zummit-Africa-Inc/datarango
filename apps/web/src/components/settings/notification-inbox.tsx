@@ -3,7 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { Bell, CheckCheck } from "lucide-react";
 
-import { Badge, Button, Skeleton } from "@datarango/ui";
+import { Badge, Button, PagedList, Skeleton } from "@datarango/ui";
 
 import { useInbox, useMarkAllRead, useMarkRead, type InboxEntry } from "@/hooks/notifications";
 
@@ -59,12 +59,13 @@ export const NotificationInbox = () => {
           <p className="text-muted-foreground mt-1 text-sm">{t("emptyBody")}</p>
         </div>
       ) : (
-        <ul className="border-border bg-card rounded-xs border">
-          {items.map((entry) => (
-            <li
-              className="border-border flex items-start gap-3 border-b px-4 py-3 text-sm last:border-b-0"
-              key={entry.id}
-            >
+        <PagedList
+          items={items}
+          itemKey={(entry) => entry.id}
+          className="border-border bg-card rounded-xs border"
+        >
+          {(entry) => (
+            <div className="flex items-start gap-3 px-4 py-0.5">
               <span
                 className={
                   entry.readAt
@@ -93,9 +94,9 @@ export const NotificationInbox = () => {
                   {t("markRead")}
                 </Button>
               )}
-            </li>
-          ))}
-        </ul>
+            </div>
+          )}
+        </PagedList>
       )}
 
       {data?.nextCursor && (

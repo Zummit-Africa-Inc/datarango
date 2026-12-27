@@ -767,7 +767,7 @@ const PayoutAccountPrompt = () => {
         {has ? t("payoutAccountSet") : t("payoutAccountNeeded")}
       </p>
       <Button size="sm" variant={has ? "outline" : "default"} asChild>
-        <Link href="/dashboard/settings?tab=billing#payout-account">
+        <Link href="/dashboard/settings?tab=billing&view=payout#payout-account">
           {has ? t("payoutAccountEdit") : t("payoutAccountAdd")}
         </Link>
       </Button>

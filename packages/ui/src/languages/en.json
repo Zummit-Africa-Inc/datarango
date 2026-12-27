@@ -343,7 +343,11 @@
       "invalid_flow_state": "That sign-in expired. Please sign in again.",
       "state_mismatch": "We couldn't verify that sign-in. Please sign in again.",
       "token_exchange_failed": "We couldn't finish signing you in. Please try again.",
-      "external_email_unverified": "That account's email address hasn't been verified with the provider. Verify it there, or sign in another way."
+      "external_email_unverified": "That account's email address hasn't been verified with the provider. Verify it there, or sign in another way.",
+      "creator_account": "This is a creator account, so it only opens Studio. Use a different email address here.",
+      "creators_only": "Studio is for invited creators. Sign in with the email address your invitation was sent to.",
+      "email_reserved": "This email address can't be used to sign up. Use a different one.",
+      "creator_invited": "This email address has a creator invitation waiting. Open the link in that email, or use a different address."
     },
     "continueWith": "Continue with {provider}"
   },
@@ -6255,12 +6259,9 @@
     "welcome": {
       "title": "You're a creator now",
       "body": "We've added {tokens} tokens to your wallet. Studio is where you build your first course.",
-      "passwordLabel": "Set a password (optional)",
-      "passwordHint": "You can always sign in with a code sent to your email instead.",
-      "passwordSave": "Save password",
-      "passwordSaved": "Password saved.",
-      "passwordFailed": "Couldn't save the password. Try again.",
-      "openStudio": "Open Studio"
+      "passwordHint": "You're all set. Add a password in Studio to sign in with next time.",
+      "openStudio": "Open Studio",
+      "setPassword": "Set a password in Studio"
     }
   },
   "unsubscribe": {

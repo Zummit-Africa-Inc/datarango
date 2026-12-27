@@ -2,14 +2,15 @@
 
 import { FLAGS, useFlag } from "@datarango/api";
 import { useFormatter, useTranslations } from "next-intl";
-import { Coins, Trophy } from "lucide-react";
+import { Coins, ReceiptText, ScrollText, Trophy } from "lucide-react";
 import { useMemo } from "react";
 
 import { usePermission } from "@datarango/auth";
 import {
   Badge,
   BuyTokensDialog,
-  DataTable,
+  DetailTabs,
+  PagedTable,
   PageLayout,
   Skeleton,
   Statistics,
@@ -70,6 +71,18 @@ export default function OrgWalletPage() {
     .filter((e) => e.kind === "prizeRefund" && e.amount > 0)
     .reduce((s, e) => s + e.amount, 0);
   const purchases = purchaseData?.purchases ?? [];
+  const statement =
+    entries.length === 0 ? (
+      <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
+        <Coins className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
+        <p className="font-display text-foreground mt-3 text-lg">{t("empty")}</p>
+        <p className="text-muted-foreground mt-1 text-sm">
+          {canBuy ? t("emptyHint") : t("emptyHintNoBuy")}
+        </p>
+      </div>
+    ) : (
+      <WalletStatement title={t("statement")} entries={entries} table />
+    );
 
   return (
     <PageLayout
@@ -118,19 +131,22 @@ export default function OrgWalletPage() {
             />
           </div>
 
-          {entries.length === 0 ? (
-            <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
-              <Coins className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-              <p className="font-display text-foreground mt-3 text-lg">{t("empty")}</p>
-              <p className="text-muted-foreground mt-1 text-sm">
-                {canBuy ? t("emptyHint") : t("emptyHintNoBuy")}
-              </p>
-            </div>
+          {purchases.length > 0 ? (
+            <DetailTabs
+              tabs={[
+                { value: "statement", label: t("statement"), icon: ScrollText, content: statement },
+                {
+                  value: "purchases",
+                  label: t("purchases"),
+                  icon: ReceiptText,
+                  count: purchases.length,
+                  content: <Purchases purchases={purchases} />,
+                },
+              ]}
+            />
           ) : (
-            <WalletStatement title={t("statement")} entries={entries} table />
+            statement
           )}
-
-          {purchases.length > 0 && <Purchases purchases={purchases} />}
         </>
       )}
     </PageLayout>
@@ -197,17 +213,5 @@ const Purchases = ({ purchases }: { purchases: Purchase[] }) => {
     [t, format, formatCash],
   );
 
-  return (
-    <section className="space-y-2">
-      <h2 className="text-foreground text-sm font-medium">{t("purchases")}</h2>
-      <DataTable
-        columns={columns}
-        data={purchases}
-        total={purchases.length}
-        pageSize={Math.max(purchases.length, 1)}
-        onPageChange={() => undefined}
-        showPageSizeChange={false}
-      />
-    </section>
-  );
+  return <PagedTable columns={columns} data={purchases} />;
 };

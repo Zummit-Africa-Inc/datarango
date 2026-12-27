@@ -343,7 +343,11 @@
       "invalid_flow_state": "Diese Anmeldung ist abgelaufen. Bitte melde dich erneut an.",
       "state_mismatch": "Diese Anmeldung konnte nicht verifiziert werden. Bitte melde dich erneut an.",
       "token_exchange_failed": "Deine Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
-      "external_email_unverified": "Die E-Mail-Adresse dieses Kontos wurde beim Anbieter nicht bestätigt. Bestätige sie dort oder melde dich auf andere Weise an."
+      "external_email_unverified": "Die E-Mail-Adresse dieses Kontos wurde beim Anbieter nicht bestätigt. Bestätige sie dort oder melde dich auf andere Weise an.",
+      "creator_account": "Das ist ein Creator-Konto und öffnet nur Studio. Verwende hier eine andere E-Mail-Adresse.",
+      "creators_only": "Studio ist für eingeladene Creator. Melde dich mit der E-Mail-Adresse an, an die deine Einladung ging.",
+      "email_reserved": "Mit dieser E-Mail-Adresse ist keine Registrierung möglich. Verwende eine andere.",
+      "creator_invited": "Für diese E-Mail-Adresse liegt eine Creator-Einladung vor. Öffne den Link in der E-Mail oder verwende eine andere Adresse."
     },
     "continueWith": "Weiter mit {provider}"
   },
@@ -6255,12 +6259,9 @@
     "welcome": {
       "title": "Du bist jetzt Creator",
       "body": "Wir haben deinem Wallet {tokens} Tokens gutgeschrieben. In Studio erstellst du deinen ersten Kurs.",
-      "passwordLabel": "Passwort festlegen (optional)",
-      "passwordHint": "Du kannst dich jederzeit auch mit einem Code per E-Mail anmelden.",
-      "passwordSave": "Passwort speichern",
-      "passwordSaved": "Passwort gespeichert.",
-      "passwordFailed": "Das Passwort konnte nicht gespeichert werden. Versuche es erneut.",
-      "openStudio": "Studio öffnen"
+      "passwordHint": "Alles bereit. Lege in Studio ein Passwort für die nächste Anmeldung fest.",
+      "openStudio": "Studio öffnen",
+      "setPassword": "Passwort in Studio festlegen"
     }
   },
   "unsubscribe": {

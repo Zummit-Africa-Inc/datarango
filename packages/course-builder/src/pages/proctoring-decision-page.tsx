@@ -9,7 +9,7 @@ import {
   Badge,
   Button,
   ConfirmDestructive,
-  DataTable,
+  PagedTable,
   Label,
   PageLayout,
   Skeleton,
@@ -189,13 +189,9 @@ export function ProctoringDecisionPage({
 
       <section className="space-y-2">
         <h2 className="text-muted-foreground text-xs font-medium uppercase">{t("timeline")}</h2>
-        <DataTable
+        <PagedTable
           columns={timelineColumns}
           data={data.timeline}
-          total={data.timeline.length}
-          pageSize={Math.max(data.timeline.length, 1)}
-          onPageChange={() => undefined}
-          showPageSizeChange={false}
           empty={{ title: t("nothingNoted") }}
         />
       </section>
@@ -203,14 +199,7 @@ export function ProctoringDecisionPage({
       {data.decisions.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-muted-foreground text-xs font-medium uppercase">{t("decisions")}</h2>
-          <DataTable
-            columns={decisionColumns}
-            data={data.decisions}
-            total={data.decisions.length}
-            pageSize={Math.max(data.decisions.length, 1)}
-            onPageChange={() => undefined}
-            showPageSizeChange={false}
-          />
+          <PagedTable columns={decisionColumns} data={data.decisions} />
         </section>
       )}
 

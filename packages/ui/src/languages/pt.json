@@ -343,7 +343,11 @@
       "invalid_flow_state": "Esse início de sessão expirou. Inicie sessão novamente.",
       "state_mismatch": "Não foi possível verificar esse início de sessão. Inicie sessão novamente.",
       "token_exchange_failed": "Não foi possível concluir o seu início de sessão. Tente novamente.",
-      "external_email_unverified": "O endereço de e-mail dessa conta não foi verificado junto do fornecedor. Verifique-o lá ou inicie sessão de outra forma."
+      "external_email_unverified": "O endereço de e-mail dessa conta não foi verificado junto do fornecedor. Verifique-o lá ou inicie sessão de outra forma.",
+      "creator_account": "Esta é uma conta de criador, por isso só abre o Studio. Use outro endereço de e-mail aqui.",
+      "creators_only": "O Studio é para criadores convidados. Inicie sessão com o e-mail para o qual o convite foi enviado.",
+      "email_reserved": "Este endereço de e-mail não pode ser usado para se registar. Use outro.",
+      "creator_invited": "Este endereço tem um convite de criador à espera. Abra a ligação nesse e-mail ou use outro endereço."
     },
     "continueWith": "Continuar com {provider}"
   },
@@ -6255,12 +6259,9 @@
     "welcome": {
       "title": "Agora você é criador",
       "body": "Adicionamos {tokens} tokens à sua carteira. É no Studio que você cria seu primeiro curso.",
-      "passwordLabel": "Definir uma senha (opcional)",
-      "passwordHint": "Você sempre pode entrar com um código enviado ao seu e-mail.",
-      "passwordSave": "Salvar senha",
-      "passwordSaved": "Senha salva.",
-      "passwordFailed": "Não foi possível salvar a senha. Tente novamente.",
-      "openStudio": "Abrir o Studio"
+      "passwordHint": "Está tudo pronto. Adicione uma palavra-passe no Studio para iniciar sessão da próxima vez.",
+      "openStudio": "Abrir o Studio",
+      "setPassword": "Definir uma palavra-passe no Studio"
     }
   },
   "unsubscribe": {

@@ -12,7 +12,7 @@ import {
 import {
   Button,
   ConfirmDestructive,
-  DataTable,
+  PagedTable,
   Loader,
   PageLayout,
   Skeleton,
@@ -181,7 +181,7 @@ const Section = ({
       <span className="text-muted-foreground font-sans text-xs">({courses.length})</span>
     </h2>
 
-    <DataTable
+    <PagedTable
       columns={createColumns<Course>({
         columns: [
           {
@@ -219,10 +219,6 @@ const Section = ({
         ] satisfies Column<Course>[],
       })}
       data={courses}
-      total={courses.length}
-      pageSize={Math.max(courses.length, 1)}
-      onPageChange={() => undefined}
-      showPageSizeChange={false}
       empty={{ title: empty }}
     />
   </section>

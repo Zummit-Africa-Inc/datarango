@@ -1,5 +1,6 @@
 "use client";
 
+import { History, ReceiptText } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -7,11 +8,13 @@ import { useStaffPermission } from "@datarango/auth";
 import {
   Badge,
   Button,
-  DataTable,
+  PagedList,
+  PagedTable,
   Label,
   RadioGroup,
   RadioGroupItem,
   Skeleton,
+  SubTabs,
   createColumns,
   type Column,
 } from "@datarango/ui";
@@ -124,39 +127,59 @@ export const UserPayments = ({ userId, name }: { userId: string; name: string })
         )}
       </section>
 
-      <section className="space-y-2">
-        <h2 className="text-foreground text-sm font-medium">Payments</h2>
-        <DataTable
-          columns={purchaseColumns({
-            onRestore: canManage
-              ? (purchase) => setDialog({ type: "restore", purchase })
-              : undefined,
-            onRefund: canRefund ? (purchase) => setDialog({ type: "refund", purchase }) : undefined,
-          })}
-          data={purchases}
-          total={purchases.length}
-          pageSize={Math.max(purchases.length, 1)}
-          onPageChange={() => undefined}
-          showPageSizeChange={false}
-          empty={{ title: "They haven't bought anything." }}
-        />
-      </section>
-
-      {data.history.length > 0 && (
-        <section className="border-border bg-card rounded-xs border p-5">
-          <h2 className="text-foreground mb-2 text-sm font-medium">Payment changes by staff</h2>
-          <ul className="divide-border divide-y text-sm">
-            {data.history.map((h) => (
-              <li key={`${h.at}-${h.action}`} className="py-2">
-                <p className="text-foreground">{BILLING_ACTION[h.action] ?? h.action}</p>
-                <p className="text-muted-foreground text-xs">
-                  {new Date(h.at).toLocaleString()}. {h.reason}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <SubTabs
+        tabs={[
+          {
+            value: "payments",
+            label: "Payments",
+            icon: ReceiptText,
+            count: purchases.length,
+            content: (
+              <PagedTable
+                columns={purchaseColumns({
+                  onRestore: canManage
+                    ? (purchase) => setDialog({ type: "restore", purchase })
+                    : undefined,
+                  onRefund: canRefund
+                    ? (purchase) => setDialog({ type: "refund", purchase })
+                    : undefined,
+                })}
+                data={purchases}
+                empty={{ title: "They haven't bought anything." }}
+              />
+            ),
+          },
+          {
+            value: "changes",
+            label: "Changes by staff",
+            icon: History,
+            count: data.history.length,
+            content: (
+              <section className="border-border bg-card rounded-xs border p-5">
+                <h2 className="text-foreground mb-2 text-sm font-medium">
+                  Payment changes by staff
+                </h2>
+                {data.history.length ? (
+                  <PagedList items={data.history} itemKey={(h) => `${h.at}-${h.action}`}>
+                    {(h) => (
+                      <>
+                        <p className="text-foreground">{BILLING_ACTION[h.action] ?? h.action}</p>
+                        <p className="text-muted-foreground text-xs">
+                          {new Date(h.at).toLocaleString()}. {h.reason}
+                        </p>
+                      </>
+                    )}
+                  </PagedList>
+                ) : (
+                  <p className="text-muted-foreground text-sm">
+                    Staff haven&apos;t changed anything.
+                  </p>
+                )}
+              </section>
+            ),
+          },
+        ]}
+      />
 
       {dialog && (
         <PaymentDialog

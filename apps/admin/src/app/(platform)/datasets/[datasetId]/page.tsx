@@ -9,7 +9,7 @@ import {
   Badge,
   Button,
   ConfirmDestructive,
-  DataTable,
+  PagedTable,
   DetailTabs,
   DifficultyBadge,
   DifficultySelect,
@@ -343,15 +343,7 @@ const VersionCard = ({
           onDone={() => setLinking(false)}
         />
       )}
-      <DataTable
-        columns={fileColumns}
-        data={files}
-        total={files.length}
-        pageSize={Math.max(files.length, 1)}
-        onPageChange={() => undefined}
-        showPageSizeChange={false}
-        empty={{ title: "No files or links yet." }}
-      />
+      <PagedTable columns={fileColumns} data={files} empty={{ title: "No files or links yet." }} />
     </FormSection>
   );
 };
