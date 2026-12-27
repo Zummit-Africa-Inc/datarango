@@ -3,7 +3,15 @@
 import { useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
-import { Button, Checkbox, Input, Label, RadioGroup, RadioGroupItem } from "@datarango/ui";
+import {
+  Button,
+  Checkbox,
+  Input,
+  Label,
+  PagedList,
+  RadioGroup,
+  RadioGroupItem,
+} from "@datarango/ui";
 
 import { Field } from "@/components/form";
 import { formatDate } from "@/components/people-ui";
@@ -383,18 +391,18 @@ export const UserHistory = ({ user }: { user: PlatformUser }) => (
   <section className="border-border bg-card rounded-xs border p-5">
     <h2 className="text-foreground mb-2 text-sm font-medium">History</h2>
     {user.history?.length ? (
-      <ul className="divide-border divide-y text-sm">
-        {user.history.map((h) => (
-          <li key={`${h.at}-${h.action}`} className="py-2">
+      <PagedList items={user.history} itemKey={(h) => `${h.at}-${h.action}`}>
+        {(h) => (
+          <>
             <p className="text-foreground">{HISTORY_LABEL[h.action] ?? h.action}</p>
             <p className="text-muted-foreground text-xs">
               {new Date(h.at).toLocaleString()}
               {h.actorId ? ` by ${h.actorName ?? "a former staff member"}` : ""}
               {h.reason ? `. ${h.reason}` : ""}
             </p>
-          </li>
-        ))}
-      </ul>
+          </>
+        )}
+      </PagedList>
     ) : (
       <p className="text-muted-foreground text-sm">Staff haven&apos;t changed this account.</p>
     )}

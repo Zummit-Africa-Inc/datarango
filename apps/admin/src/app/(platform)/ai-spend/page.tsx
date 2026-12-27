@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
 import {
-  DataTable,
+  PagedTable,
   PageLayout,
   Select,
   SelectContent,
@@ -101,19 +101,7 @@ const Spend = () => {
           </SelectContent>
         </Select>
       </div>
-      {isLoading ? (
-        <Skeleton skeleton="table" />
-      ) : (
-        <DataTable
-          columns={columns}
-          data={rows}
-          total={rows.length}
-          pageSize={Math.max(rows.length, 1)}
-          page={1}
-          onPageChange={() => undefined}
-          showPageSizeChange={false}
-        />
-      )}
+      {isLoading ? <Skeleton skeleton="table" /> : <PagedTable columns={columns} data={rows} />}
     </div>
   );
 };

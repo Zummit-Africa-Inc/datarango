@@ -8,6 +8,7 @@ import {
   Badge,
   Button,
   CountrySelect,
+  DetailTabs,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -16,6 +17,7 @@ import {
   DialogTitle,
   Input,
   Label,
+  PagedList,
   PageLayout,
   Select,
   SelectContent,
@@ -69,33 +71,56 @@ export default function EarningsPage() {
         />
       ))}
 
-      <section className="border-border bg-card space-y-6 rounded-xs border p-5">
-        <div>
-          <h2 className="text-base">{t("accountTitle")}</h2>
-          <p className="text-foreground-muted mt-1 text-sm">{t("accountBody")}</p>
-        </div>
-        {data.balances.map((b) => (
-          <AccountForm key={b.currency} currency={b.currency} saved={accountFor(b.currency)} />
-        ))}
-      </section>
-
-      <section className="border-border bg-card rounded-xs border">
-        <h2 className="border-border text-foreground border-b px-4 py-3 text-sm font-medium">
-          {t("history")}
-        </h2>
-        {data.payouts.length === 0 ? (
-          <div className="px-6 py-12 text-center">
-            <Banknote className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
-            <p className="text-foreground-muted mt-3 text-sm">{t("historyEmpty")}</p>
-          </div>
-        ) : (
-          <ul>
-            {data.payouts.map((p) => (
-              <WithdrawalRow key={p.id} payout={p} />
-            ))}
-          </ul>
-        )}
-      </section>
+      <DetailTabs
+        tabs={[
+          {
+            value: "withdrawals",
+            label: t("history"),
+            icon: Banknote,
+            count: data.payouts.length,
+            content: (
+              <section className="border-border bg-card rounded-xs border">
+                {data.payouts.length === 0 ? (
+                  <div className="px-6 py-12 text-center">
+                    <Banknote className="text-muted-foreground mx-auto size-8" strokeWidth={1.5} />
+                    <p className="text-foreground-muted mt-3 text-sm">{t("historyEmpty")}</p>
+                  </div>
+                ) : (
+                  <PagedList
+                    items={data.payouts}
+                    itemKey={(p) => p.id}
+                    className="px-4"
+                    pagerClassName="border-border border-t p-4"
+                  >
+                    {(p) => <WithdrawalRow payout={p} />}
+                  </PagedList>
+                )}
+              </section>
+            ),
+          },
+          {
+            value: "account",
+            label: t("accountTitle"),
+            icon: Landmark,
+            alert: data.balances.some((b) => !accountFor(b.currency)),
+            content: (
+              <section className="border-border bg-card space-y-6 rounded-xs border p-5">
+                <div>
+                  <h2 className="text-base">{t("accountTitle")}</h2>
+                  <p className="text-foreground-muted mt-1 text-sm">{t("accountBody")}</p>
+                </div>
+                {data.balances.map((b) => (
+                  <AccountForm
+                    key={b.currency}
+                    currency={b.currency}
+                    saved={accountFor(b.currency)}
+                  />
+                ))}
+              </section>
+            ),
+          },
+        ]}
+      />
 
       {withdrawing && (
         <WithdrawDialog
@@ -223,7 +248,7 @@ const WithdrawalRow = ({ payout: p }: { payout: Withdrawal }) => {
   const money = useFormatMoney();
   const cancel = useCancelWithdrawal();
   return (
-    <li className="border-border flex flex-wrap items-center gap-3 border-b px-4 py-3 text-sm last:border-b-0">
+    <div className="flex flex-wrap items-center gap-3 py-0.5">
       <div className="min-w-0 flex-1">
         <p className="text-foreground font-medium tabular-nums">
           {money(p.amountMinor, p.currency)}
@@ -248,7 +273,7 @@ const WithdrawalRow = ({ payout: p }: { payout: Withdrawal }) => {
           {t("cancelRequest")}
         </Button>
       )}
-    </li>
+    </div>
   );
 };
 

@@ -5,7 +5,7 @@ import { Receipt } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { Badge, Button, Skeleton, toast, useFormatMoney } from "@datarango/ui";
+import { Badge, Button, PagedList, Skeleton, SubTabs, toast, useFormatMoney } from "@datarango/ui";
 
 import { BillingDetailsForm, billingComplete } from "@/components/billing/billing-details-form";
 import { PayoutAccountForm } from "@/components/billing/payout-account-form";
@@ -22,18 +22,31 @@ import {
 import { useCourseTree } from "@/hooks/learning";
 
 /**
- * Settings › Billing: your plan, the student discount, the details checkout starts with, and every course
- * bought with cash, each with a receipt.
+ * Settings › Billing: your plan and the student discount, every course bought
+ * with cash, the details checkout starts with, and where prizes are paid.
  */
-export const BillingSettings = () => (
-  <div className="space-y-6">
-    <PersonalPlan />
-    <StudentDiscount />
-    <SavedDetails />
-    <Purchases />
-    <PayoutAccountForm />
-  </div>
-);
+export const BillingSettings = () => {
+  const t = useTranslations("settings");
+  return (
+    <SubTabs
+      tabs={[
+        {
+          value: "plan",
+          label: t("plan.title"),
+          content: (
+            <>
+              <PersonalPlan />
+              <StudentDiscount />
+            </>
+          ),
+        },
+        { value: "purchases", label: t("billing.purchasesTitle"), content: <Purchases /> },
+        { value: "details", label: t("billing.detailsTitle"), content: <SavedDetails /> },
+        { value: "payout", label: t("billing.payout.title"), content: <PayoutAccountForm /> },
+      ]}
+    />
+  );
+};
 
 const SavedDetails = () => {
   const t = useTranslations("settings.billing");
@@ -80,11 +93,9 @@ const Purchases = () => {
       ) : purchases.length === 0 ? (
         <p className="text-muted-foreground mt-1 text-sm">{t("noPurchases")}</p>
       ) : (
-        <ul className="divide-border mt-3 divide-y">
-          {purchases.map((p) => (
-            <PurchaseRow key={p.id} purchase={p} />
-          ))}
-        </ul>
+        <PagedList items={purchases} itemKey={(p) => p.id} className="mt-3">
+          {(p) => <PurchaseRow purchase={p} />}
+        </PagedList>
       )}
     </section>
   );
@@ -107,7 +118,7 @@ const PurchaseRow = ({ purchase }: { purchase: CoursePurchase }) => {
   const { data: tree } = useCourseTree(purchase.courseId);
 
   return (
-    <li className="flex flex-wrap items-center gap-3 py-3 text-sm">
+    <div className="flex flex-wrap items-center gap-3 py-0.5">
       <div className="min-w-0 flex-1">
         <p className="text-foreground truncate font-medium">{tree?.course.title ?? t("aCourse")}</p>
         <p className="text-muted-foreground text-xs">
@@ -124,6 +135,6 @@ const PurchaseRow = ({ purchase }: { purchase: CoursePurchase }) => {
           </Link>
         </Button>
       )}
-    </li>
+    </div>
   );
 };

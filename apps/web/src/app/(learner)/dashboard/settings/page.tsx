@@ -3,7 +3,7 @@
 import { FLAGS, useFlag } from "@datarango/api";
 import { useTranslations } from "next-intl";
 
-import { PageLayout, TabList, TabPanel, ThemeSelect, useTabParam } from "@datarango/ui";
+import { PageLayout, SubTabs, TabList, TabPanel, ThemeSelect, useTabParam } from "@datarango/ui";
 
 import { NotificationPreferences } from "@/components/settings/notification-preferences";
 import { NotificationInbox } from "@/components/settings/notification-inbox";
@@ -72,10 +72,17 @@ export default function SettingsPage() {
             <BillingSettings />
           </TabPanel>
           <TabPanel selected={activeTab} value="notifications">
-            <div className="space-y-6">
-              <NotificationPreferences />
-              <NotificationInbox />
-            </div>
+            {/* Preferences first: that is what the unsubscribe links promise. */}
+            <SubTabs
+              tabs={[
+                {
+                  value: "preferences",
+                  label: t("prefs.title"),
+                  content: <NotificationPreferences />,
+                },
+                { value: "inbox", label: t("inbox.title"), content: <NotificationInbox /> },
+              ]}
+            />
           </TabPanel>
           <TabPanel selected={activeTab} value="ai">
             <AiSettings />

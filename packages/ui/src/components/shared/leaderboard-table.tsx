@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 
 import { createColumns, type Column } from "../../config/table-helpers";
-import { DataTable } from "./data-table";
+import { PagedTable } from "./paged";
 
 export interface LeaderboardTableEntry {
   userId: string;
@@ -55,15 +55,5 @@ export const LeaderboardTable = ({
     [t],
   );
 
-  return (
-    <DataTable
-      columns={columns}
-      data={rows}
-      total={rows.length}
-      pageSize={Math.max(rows.length, 1)}
-      onPageChange={() => undefined}
-      showPageSizeChange={false}
-      empty={{ title: empty }}
-    />
-  );
+  return <PagedTable columns={columns} data={rows} pageSize={20} empty={{ title: empty }} />;
 };

@@ -8,7 +8,7 @@ import { useActiveOrg, usePermission, usePermissionSomewhere } from "@datarango/
 import {
   Badge,
   Button,
-  DataTable,
+  PagedTable,
   PageLayout,
   Skeleton,
   Statistics,
@@ -308,17 +308,7 @@ const ProgressTable = ({
       }),
     [t, byUserId, canViewMembers],
   );
-  return (
-    <DataTable
-      columns={columns}
-      data={rows}
-      total={rows.length}
-      pageSize={Math.max(rows.length, 1)}
-      onPageChange={() => undefined}
-      showPageSizeChange={false}
-      empty={{ title: t("emptyGroup") }}
-    />
-  );
+  return <PagedTable columns={columns} data={rows} empty={{ title: t("emptyGroup") }} />;
 };
 
 /** One cell of a member's progress row. */

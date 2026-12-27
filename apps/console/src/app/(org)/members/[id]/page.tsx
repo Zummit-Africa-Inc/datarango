@@ -19,7 +19,7 @@ import { memberLabel, memberStatus, useOrgMember, usePermissionLabel } from "@/h
 import {
   Badge,
   Button,
-  DataTable,
+  PagedTable,
   DetailTabs,
   PageLayout,
   PropertyList,
@@ -250,15 +250,7 @@ const AssignedCourses = ({ orgId, userId }: { orgId: string; userId: string }) =
         {isLoading ? (
           <Skeleton skeleton="table" rows={2} columns={2} />
         ) : (
-          <DataTable
-            columns={columns}
-            data={mine}
-            total={mine.length}
-            pageSize={Math.max(mine.length, 1)}
-            onPageChange={() => undefined}
-            showPageSizeChange={false}
-            empty={{ title: t("noneAssigned") }}
-          />
+          <PagedTable columns={columns} data={mine} empty={{ title: t("noneAssigned") }} />
         )}
       </div>
     </FormSection>

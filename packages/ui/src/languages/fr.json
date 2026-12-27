@@ -343,7 +343,11 @@
       "invalid_flow_state": "Cette connexion a expiré. Veuillez vous reconnecter.",
       "state_mismatch": "Impossible de vérifier cette connexion. Veuillez vous reconnecter.",
       "token_exchange_failed": "Impossible de finaliser votre connexion. Veuillez réessayer.",
-      "external_email_unverified": "L'adresse e-mail de ce compte n'a pas été vérifiée auprès du fournisseur. Vérifiez-la là-bas ou connectez-vous autrement."
+      "external_email_unverified": "L'adresse e-mail de ce compte n'a pas été vérifiée auprès du fournisseur. Vérifiez-la là-bas ou connectez-vous autrement.",
+      "creator_account": "C'est un compte de créateur : il n'ouvre que Studio. Utilisez une autre adresse e-mail ici.",
+      "creators_only": "Studio est réservé aux créateurs invités. Connectez-vous avec l'adresse e-mail à laquelle votre invitation a été envoyée.",
+      "email_reserved": "Cette adresse e-mail ne peut pas servir à s'inscrire. Utilisez-en une autre.",
+      "creator_invited": "Une invitation de créateur attend à cette adresse e-mail. Ouvrez le lien reçu ou utilisez une autre adresse."
     },
     "continueWith": "Continuer avec {provider}"
   },
@@ -6255,12 +6259,9 @@
     "welcome": {
       "title": "Vous êtes maintenant créateur",
       "body": "Nous avons ajouté {tokens} jetons à votre portefeuille. Studio est l'endroit où créer votre premier cours.",
-      "passwordLabel": "Définir un mot de passe (facultatif)",
-      "passwordHint": "Vous pourrez toujours vous connecter avec un code envoyé par e-mail.",
-      "passwordSave": "Enregistrer le mot de passe",
-      "passwordSaved": "Mot de passe enregistré.",
-      "passwordFailed": "Impossible d'enregistrer le mot de passe. Réessayez.",
-      "openStudio": "Ouvrir Studio"
+      "passwordHint": "Tout est prêt. Ajoutez un mot de passe dans Studio pour vos prochaines connexions.",
+      "openStudio": "Ouvrir Studio",
+      "setPassword": "Définir un mot de passe dans Studio"
     }
   },
   "unsubscribe": {

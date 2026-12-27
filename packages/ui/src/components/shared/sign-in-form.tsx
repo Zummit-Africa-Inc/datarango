@@ -32,6 +32,11 @@ export const SIGN_IN_ERROR_CODES = [
   "sso_no_email",
   "sso_domain_mismatch",
   "org_suspended",
+  // The account is for another app, or the address for another kind of account.
+  "creator_account",
+  "creators_only",
+  "email_reserved",
+  "creator_invited",
   // From the app's own /api/auth/callback.
   "missing_flow_state",
   "invalid_flow_state",

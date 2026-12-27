@@ -38,10 +38,8 @@ import {
   Input,
   Label,
   Skeleton,
-  TabList,
-  TabPanel,
+  SubTabs,
   cn,
-  useTabParam,
 } from "@datarango/ui";
 
 import {
@@ -72,8 +70,6 @@ import {
   type ThreadSummary,
   type Viewer,
 } from "./types";
-
-const FORUM_TABS = ["threads", "restrictions", "followers"] as const;
 
 export interface CourseForumProps {
   courseId: string;
@@ -128,8 +124,6 @@ const ForumHome = ({
   const [sort, setSort] = useState<"active" | "new">("active");
   const [page, setPage] = useState(1);
   const [composing, setComposing] = useState(false);
-  // The open tab lives in the URL (?forum=; the page around it may use ?tab=).
-  const [tab, setTab] = useTabParam(FORUM_TABS, "threads", "forum");
 
   const { data, isLoading, error } = useThreads(courseId, {
     filter: filter === "all" ? undefined : filter,
@@ -264,26 +258,23 @@ const ForumHome = ({
   if (!viewer.canModerate || !moderatorTools) return list;
 
   return (
-    <div>
-      <TabList
-        activeTab={tab}
-        onTabChange={setTab}
-        tabs={[
-          { value: "threads", label: t("tabs.threads") },
-          { value: "restrictions", label: t("tabs.restrictions") },
-          { value: "followers", label: t("tabs.followers") },
-        ]}
-      />
-      <TabPanel selected={tab} value="threads" className="pt-4" animated={false}>
-        {list}
-      </TabPanel>
-      <TabPanel selected={tab} value="restrictions" className="pt-4" animated={false}>
-        <Restrictions courseId={courseId} viewer={viewer} />
-      </TabPanel>
-      <TabPanel selected={tab} value="followers" className="pt-4" animated={false}>
-        <CourseFollowers courseId={courseId} />
-      </TabPanel>
-    </div>
+    // ?forum=, because the page around it uses ?tab=.
+    <SubTabs
+      param="forum"
+      tabs={[
+        { value: "threads", label: t("tabs.threads"), content: list },
+        {
+          value: "restrictions",
+          label: t("tabs.restrictions"),
+          content: <Restrictions courseId={courseId} viewer={viewer} />,
+        },
+        {
+          value: "followers",
+          label: t("tabs.followers"),
+          content: <CourseFollowers courseId={courseId} />,
+        },
+      ]}
+    />
   );
 };
 

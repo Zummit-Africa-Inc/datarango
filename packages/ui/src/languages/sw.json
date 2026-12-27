@@ -343,7 +343,11 @@
       "invalid_flow_state": "Muda wa kuingia huko umekwisha. Tafadhali ingia tena.",
       "state_mismatch": "Hatukuweza kuthibitisha kuingia huko. Tafadhali ingia tena.",
       "token_exchange_failed": "Hatukuweza kukamilisha kukuingiza. Tafadhali jaribu tena.",
-      "external_email_unverified": "Anwani ya barua pepe ya akaunti hiyo haijathibitishwa kwa mtoa huduma. Ithibitishe huko, au ingia kwa njia nyingine."
+      "external_email_unverified": "Anwani ya barua pepe ya akaunti hiyo haijathibitishwa kwa mtoa huduma. Ithibitishe huko, au ingia kwa njia nyingine.",
+      "creator_account": "Hii ni akaunti ya mtayarishi, kwa hiyo inafungua Studio pekee. Tumia barua pepe nyingine hapa.",
+      "creators_only": "Studio ni ya watayarishi walioalikwa. Ingia kwa barua pepe iliyotumiwa mwaliko wako.",
+      "email_reserved": "Barua pepe hii haiwezi kutumika kujisajili. Tumia nyingine.",
+      "creator_invited": "Barua pepe hii ina mwaliko wa mtayarishi unaosubiri. Fungua kiungo kilicho kwenye barua hiyo, au tumia anwani nyingine."
     },
     "continueWith": "Endelea na {provider}"
   },
@@ -6255,12 +6259,9 @@
     "welcome": {
       "title": "Sasa wewe ni mtayarishaji",
       "body": "Tumeongeza tokeni {tokens} kwenye pochi yako. Studio ndipo utatengeneza kozi yako ya kwanza.",
-      "passwordLabel": "Weka nenosiri (si lazima)",
-      "passwordHint": "Unaweza kuingia kila wakati kwa msimbo unaotumwa kwenye barua pepe yako.",
-      "passwordSave": "Hifadhi nenosiri",
-      "passwordSaved": "Nenosiri limehifadhiwa.",
-      "passwordFailed": "Imeshindwa kuhifadhi nenosiri. Jaribu tena.",
-      "openStudio": "Fungua Studio"
+      "passwordHint": "Uko tayari. Ongeza nenosiri kwenye Studio ili uingie wakati ujao.",
+      "openStudio": "Fungua Studio",
+      "setPassword": "Weka nenosiri kwenye Studio"
     }
   },
   "unsubscribe": {

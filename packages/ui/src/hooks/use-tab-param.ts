@@ -24,18 +24,32 @@ export const readTabParam = <T extends string>(
   return value && (tabs as readonly string[]).includes(value) ? (value as T) : fallback;
 };
 
-/** `href` with `key` set to `tab`; the default tab leaves the URL clean. */
+/** The search param the secondary tabs inside an open tab use. */
+export const SUB_TAB_PARAM = "view";
+
+/**
+ * `href` with `key` set to `tab`; the default tab leaves the URL clean. Opening
+ * another main tab also drops the secondary tab, which belonged to the old one.
+ */
 export const withTabParam = (href: string, tab: string, fallback: string, key = "tab"): string => {
   const url = new URL(href);
+  if (key !== SUB_TAB_PARAM && (url.searchParams.get(key) ?? fallback) !== tab) {
+    url.searchParams.delete(SUB_TAB_PARAM);
+  }
   if (tab === fallback) url.searchParams.delete(key);
   else url.searchParams.set(key, tab);
   return url.toString();
 };
 
-/** Opens a tab from outside its tab list, e.g. a card that links to the full version. */
-export const openTab = (tab: string, key = "tab") => {
+/**
+ * Opens a tab from outside its tab list, e.g. a card that links to the full
+ * version. `view` picks the secondary tab inside it; without it, the first.
+ */
+export const openTab = (tab: string, view?: string) => {
   const url = new URL(window.location.href);
-  url.searchParams.set(key, tab);
+  url.searchParams.set("tab", tab);
+  if (view) url.searchParams.set(SUB_TAB_PARAM, view);
+  else url.searchParams.delete(SUB_TAB_PARAM);
   window.history.replaceState(window.history.state, "", url.toString());
   window.dispatchEvent(new Event(CHANGE));
 };

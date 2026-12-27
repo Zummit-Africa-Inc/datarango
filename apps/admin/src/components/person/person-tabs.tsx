@@ -4,18 +4,29 @@ import {
   Award,
   Building2,
   Coins,
+  Flag,
   GraduationCap,
   KeyRound,
   ListChecks,
   ShieldCheck,
   Trophy,
+  Undo2,
   UserRound,
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 import { useStaffPermission } from "@datarango/auth";
-import { Badge, Button, Input, ProgressBar, PropertyList, Skeleton } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  Input,
+  PagedList,
+  ProgressBar,
+  PropertyList,
+  Skeleton,
+  SubTabs,
+} from "@datarango/ui";
 
 import { InfoCard, Muted, StatStrip, formatDateTime, humanize } from "@/components/detail-ui";
 import { Field } from "@/components/form";
@@ -64,7 +75,7 @@ export const LearnerOverview = ({
   onOpen,
 }: {
   user: PlatformUser;
-  onOpen: (tab: string) => void;
+  onOpen: (tab: string, view?: string) => void;
 }) => {
   const canSeeBilling = useStaffPermission("billing:people:view");
   const canSeeWallet = useStaffPermission("rewards:flags:view");
@@ -126,7 +137,7 @@ export const LearnerOverview = ({
         )}
       </InfoCard>
 
-      <InfoCard title="Certificates" icon={Award} onOpen={() => onOpen("learning")}>
+      <InfoCard title="Certificates" icon={Award} onOpen={() => onOpen("learning", "certificates")}>
         {certificates.length ? (
           <ul className="divide-border divide-y text-sm">
             {certificates.slice(0, 4).map((c) => (
@@ -141,7 +152,7 @@ export const LearnerOverview = ({
         )}
       </InfoCard>
 
-      <InfoCard title="Quizzes" icon={ListChecks} onOpen={() => onOpen("learning")}>
+      <InfoCard title="Quizzes" icon={ListChecks} onOpen={() => onOpen("learning", "quizzes")}>
         <PropertyList
           items={[
             { label: "Taken", value: (attempts.data?.total ?? 0).toLocaleString() },
@@ -215,55 +226,75 @@ export const LearningTab = ({ userId }: { userId: string }) => {
   const hidden = competitions.data?.hidden ?? 0;
 
   return (
-    <>
-      <InfoCard title="Courses" icon={GraduationCap}>
-        {learning.isLoading ? (
-          <Skeleton skeleton="table" rows={4} columns={5} />
-        ) : learning.data ? (
-          <EnrolmentTable enrolments={learning.data.enrolments} linkCourses={canSeeCourses} />
-        ) : (
-          <LoadFailed what="Their courses" onRetry={() => void learning.refetch()} />
-        )}
-      </InfoCard>
-      {learning.data && (
-        <InfoCard title="Certificates" icon={Award}>
-          <CertificateTable certificates={learning.data.certificates} />
-        </InfoCard>
-      )}
-      <InfoCard
-        title="Quizzes"
-        icon={ListChecks}
-        description={total > shown ? `The latest ${shown} of ${total} attempts.` : undefined}
-      >
-        {attempts.isLoading ? (
-          <Skeleton skeleton="table" rows={3} columns={4} />
-        ) : attempts.data ? (
-          <AttemptTable attempts={attempts.data.attempts} />
-        ) : (
-          <LoadFailed what="Their quizzes" onRetry={() => void attempts.refetch()} />
-        )}
-      </InfoCard>
-      <InfoCard
-        title="Competitions"
-        icon={Trophy}
-        description={
-          hidden > 0
-            ? `${hidden} more ${hidden === 1 ? "is" : "are"} private to an organization and not shown.`
-            : undefined
-        }
-      >
-        {competitions.isLoading ? (
-          <Skeleton skeleton="table" rows={3} columns={5} />
-        ) : competitions.data ? (
-          <PersonCompetitionTable
-            competitions={competitions.data.competitions}
-            linkCompetitions={canSeeCompetitions}
-          />
-        ) : (
-          <LoadFailed what="Their competitions" onRetry={() => void competitions.refetch()} />
-        )}
-      </InfoCard>
-    </>
+    <SubTabs
+      tabs={[
+        {
+          value: "courses",
+          label: "Courses",
+          icon: GraduationCap,
+          count: learning.data?.enrolments.length,
+          content: learning.isLoading ? (
+            <Skeleton skeleton="table" rows={4} columns={5} />
+          ) : learning.data ? (
+            <EnrolmentTable enrolments={learning.data.enrolments} linkCourses={canSeeCourses} />
+          ) : (
+            <LoadFailed what="Their courses" onRetry={() => void learning.refetch()} />
+          ),
+        },
+        {
+          value: "certificates",
+          label: "Certificates",
+          icon: Award,
+          count: learning.data?.certificates.length,
+          content: learning.isLoading ? (
+            <Skeleton skeleton="table" rows={3} columns={3} />
+          ) : learning.data ? (
+            <CertificateTable certificates={learning.data.certificates} />
+          ) : (
+            <LoadFailed what="Their certificates" onRetry={() => void learning.refetch()} />
+          ),
+        },
+        {
+          value: "quizzes",
+          label: "Quizzes",
+          icon: ListChecks,
+          count: attempts.data?.total,
+          content: attempts.isLoading ? (
+            <Skeleton skeleton="table" rows={3} columns={4} />
+          ) : attempts.data ? (
+            <>
+              {total > shown && <Muted>{`The latest ${shown} of ${total} attempts.`}</Muted>}
+              <AttemptTable attempts={attempts.data.attempts} />
+            </>
+          ) : (
+            <LoadFailed what="Their quizzes" onRetry={() => void attempts.refetch()} />
+          ),
+        },
+        {
+          value: "competitions",
+          label: "Competitions",
+          icon: Trophy,
+          count: competitions.data?.competitions.length,
+          content: competitions.isLoading ? (
+            <Skeleton skeleton="table" rows={3} columns={5} />
+          ) : competitions.data ? (
+            <>
+              {hidden > 0 && (
+                <Muted>
+                  {`${hidden} more ${hidden === 1 ? "is" : "are"} private to an organization and not shown.`}
+                </Muted>
+              )}
+              <PersonCompetitionTable
+                competitions={competitions.data.competitions}
+                linkCompetitions={canSeeCompetitions}
+              />
+            </>
+          ) : (
+            <LoadFailed what="Their competitions" onRetry={() => void competitions.refetch()} />
+          ),
+        },
+      ]}
+    />
   );
 };
 
@@ -296,61 +327,91 @@ export const TokensTab = ({ userId, name }: { userId: string; name: string }) =>
           { label: "Taken back by staff", value: wallet.clawbacks.length },
         ]}
       />
-      <InfoCard
-        title="In and out"
-        icon={Coins}
-        description={
-          wallet.totalEntries > wallet.entries.length
-            ? `The latest ${wallet.entries.length} of ${wallet.totalEntries} movements.`
-            : undefined
-        }
-        action={
-          canTake && wallet.balance > 0 ? (
-            <Button size="sm" variant="outline" onClick={() => setTaking(true)}>
-              Take back tokens
-            </Button>
-          ) : undefined
-        }
-      >
-        <WalletTable wallet={wallet} />
-      </InfoCard>
-      {wallet.flags.length > 0 && (
-        <InfoCard title="Flags" description="Token activity the system found unusual.">
-          <ul className="divide-border divide-y text-sm">
-            {wallet.flags.map((f) => (
-              <li key={f.id} className="py-2.5">
-                <p className="text-foreground flex flex-wrap items-center gap-2">
-                  {FLAG_KIND_LABEL[f.kind]}
-                  <Badge tone={f.status === "open" ? "warning" : "neutral"}>
-                    {humanize(f.status)}
-                  </Badge>
-                </p>
-                <p className="text-muted-foreground text-xs">
-                  {formatDateTime(f.createdAt)}. {f.detail}
-                  {f.resolution ? ` ${f.resolution}` : ""}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </InfoCard>
-      )}
-      {wallet.clawbacks.length > 0 && (
-        <InfoCard title="Taken back by staff">
-          <ul className="divide-border divide-y text-sm">
-            {wallet.clawbacks.map((c) => (
-              <li key={c.id} className="py-2.5">
-                <p className="text-foreground">
-                  {c.taken.toLocaleString()} tokens
-                  {c.shortfall > 0 && ` of ${c.requested.toLocaleString()} asked for`}
-                </p>
-                <p className="text-muted-foreground text-xs">
-                  {formatDateTime(c.createdAt)}. {c.reason}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </InfoCard>
-      )}
+      <SubTabs
+        tabs={[
+          {
+            value: "movements",
+            label: "In and out",
+            icon: Coins,
+            count: wallet.totalEntries,
+            content: (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <Muted>
+                    {wallet.totalEntries > wallet.entries.length
+                      ? `The latest ${wallet.entries.length} of ${wallet.totalEntries} movements.`
+                      : "Every token they earned, bought or spent."}
+                  </Muted>
+                  {canTake && wallet.balance > 0 && (
+                    <Button size="sm" variant="outline" onClick={() => setTaking(true)}>
+                      Take back tokens
+                    </Button>
+                  )}
+                </div>
+                <WalletTable wallet={wallet} />
+              </>
+            ),
+          },
+          {
+            value: "flags",
+            label: "Flags",
+            icon: Flag,
+            count: wallet.flags.length,
+            alert: wallet.flags.some((f) => f.status === "open"),
+            content: (
+              <InfoCard title="Flags" description="Token activity the system found unusual.">
+                {wallet.flags.length ? (
+                  <PagedList items={wallet.flags} itemKey={(f) => f.id}>
+                    {(f) => (
+                      <>
+                        <p className="text-foreground flex flex-wrap items-center gap-2">
+                          {FLAG_KIND_LABEL[f.kind]}
+                          <Badge tone={f.status === "open" ? "warning" : "neutral"}>
+                            {humanize(f.status)}
+                          </Badge>
+                        </p>
+                        <p className="text-muted-foreground text-xs">
+                          {formatDateTime(f.createdAt)}. {f.detail}
+                          {f.resolution ? ` ${f.resolution}` : ""}
+                        </p>
+                      </>
+                    )}
+                  </PagedList>
+                ) : (
+                  <Muted>Nothing flagged.</Muted>
+                )}
+              </InfoCard>
+            ),
+          },
+          {
+            value: "taken",
+            label: "Taken back",
+            icon: Undo2,
+            count: wallet.clawbacks.length,
+            content: (
+              <InfoCard title="Taken back by staff">
+                {wallet.clawbacks.length ? (
+                  <PagedList items={wallet.clawbacks} itemKey={(c) => c.id}>
+                    {(c) => (
+                      <>
+                        <p className="text-foreground">
+                          {c.taken.toLocaleString()} tokens
+                          {c.shortfall > 0 && ` of ${c.requested.toLocaleString()} asked for`}
+                        </p>
+                        <p className="text-muted-foreground text-xs">
+                          {formatDateTime(c.createdAt)}. {c.reason}
+                        </p>
+                      </>
+                    )}
+                  </PagedList>
+                ) : (
+                  <Muted>Nothing taken back.</Muted>
+                )}
+              </InfoCard>
+            ),
+          },
+        ]}
+      />
       {taking && (
         <ReasonDialog
           title={`Take tokens back from ${name}?`}

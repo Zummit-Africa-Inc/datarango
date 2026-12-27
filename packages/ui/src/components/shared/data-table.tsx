@@ -391,6 +391,7 @@ export const DataTable = <TData extends RowData>({
       {total > pageSize && (
         <div className="border-t">
           <Pagination
+            className="px-3 py-2"
             page={page}
             pageSize={pageSize}
             total={total}

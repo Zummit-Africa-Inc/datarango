@@ -156,7 +156,9 @@ export default function CreatorInvitePage() {
       setStep("mfa");
       return;
     }
-    finishSignIn(`${here}?welcome=1&pw=${body.offerPassword ? 1 : 0}`);
+    // Straight on: a creator account signs in to Studio, never to this app.
+    setBusy(false);
+    router.replace(`${here}?welcome=1&pw=${body.offerPassword ? 1 : 0}`);
   };
 
   const verifyMfa = async () => {
@@ -180,7 +182,7 @@ export default function CreatorInvitePage() {
   }, [code, step]);
 
   if (welcome) {
-    return <Welcome tokens={tokens} offerPassword={offerPassword && signedIn} />;
+    return <Welcome tokens={tokens} offerPassword={offerPassword} />;
   }
 
   if (status === "loading" || preview.isLoading) return <Loader />;
@@ -346,67 +348,29 @@ export default function CreatorInvitePage() {
   );
 }
 
-/** Accepted: say what happened, offer a password, open Studio. */
+/** Accepted: say what happened, then on to Studio, where a password can be set too. */
 const Welcome = ({ tokens, offerPassword }: { tokens: string; offerPassword: boolean }) => {
   const t = useTranslations("creatorInvite.welcome");
-  const [password, setPassword] = useState("");
-  const [saved, setSaved] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  const save = async () => {
-    setError(null);
-    setBusy(true);
-    try {
-      await getApi().post("/auth/password/set", { password });
-      setSaved(true);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t("passwordFailed"));
-    } finally {
-      setBusy(false);
-    }
-  };
+  const setPassword = `/api/auth/signin?returnTo=${encodeURIComponent("/settings?tab=security")}`;
 
   return (
     <AuthCard title={t("title")} subtitle={t("body", { tokens })}>
       <div className="space-y-4">
-        {offerPassword && !saved && (
-          <form
-            className="space-y-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void save();
-            }}
-          >
-            <Label htmlFor="password">{t("passwordLabel")}</Label>
-            <p className="text-muted-foreground text-xs">{t("passwordHint")}</p>
-            <Input
-              id="password"
-              type="password"
-              autoComplete="new-password"
-              minLength={8}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            {error && (
-              <p role="alert" className="text-danger text-sm">
-                {error}
-              </p>
-            )}
-            <Button
-              type="submit"
-              variant="outline"
-              className="w-full"
-              disabled={busy || password.length < 8}
-            >
-              {t("passwordSave")}
-            </Button>
-          </form>
-        )}
-        {saved && <p className="text-sm">{t("passwordSaved")}</p>}
         <Button className="w-full" onClick={() => window.location.assign(studioUrl("/"))}>
           {t("openStudio")}
         </Button>
+        {offerPassword && (
+          <div className="space-y-2">
+            <p className="text-muted-foreground text-sm">{t("passwordHint")}</p>
+            <Button
+              className="w-full"
+              variant="outline"
+              onClick={() => window.location.assign(studioUrl(setPassword))}
+            >
+              {t("setPassword")}
+            </Button>
+          </div>
+        )}
       </div>
     </AuthCard>
   );

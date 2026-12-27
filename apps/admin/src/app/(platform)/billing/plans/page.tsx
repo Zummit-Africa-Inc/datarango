@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Tag } from "lucide-react";
+import { Armchair, ArrowLeft, History, Tag } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -10,6 +10,7 @@ import {
   Badge,
   Button,
   DataTable,
+  DetailTabs,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -254,44 +255,53 @@ const PriceBookView = ({ canManage }: { canManage: boolean }) => {
         )}
       </div>
 
-      <section className="border-border bg-card overflow-x-auto rounded-xs border">
-        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Plans</h2>
-        <div className="p-4 pt-3">
-          <DataTable columns={planColumns} data={pagedPlans.rows} {...pagedPlans.table} />
-        </div>
-      </section>
-
-      <section className="border-border bg-card overflow-x-auto rounded-xs border">
-        <div className="px-4 pt-4">
-          <h2 className="text-foreground text-sm font-medium">Enterprise seat bands</h2>
-          <p className="text-muted-foreground text-sm">
-            Per-seat monthly prices by organization size. A band with no price is quoted by sales.
-          </p>
-        </div>
-        <div className="p-4 pt-3">
-          <DataTable columns={bandColumns} data={pagedBands.rows} {...pagedBands.table} />
-        </div>
-      </section>
-
-      <section className="border-border bg-card overflow-x-auto rounded-xs border">
-        <h2 className="text-foreground px-4 pt-4 text-sm font-medium">Price changes</h2>
-        {data.history.length === 0 ? (
-          <p className="text-muted-foreground px-4 pt-1 pb-4 text-sm">
-            No changes since prices became editable here.
-          </p>
-        ) : (
-          <div className="p-4 pt-3">
-            <ChangeHistory
-              entries={data.history.map((h) => ({
-                id: h.id,
-                at: h.createdAt,
-                summary: h.action,
-                reason: h.reason,
-              }))}
-            />
-          </div>
-        )}
-      </section>
+      <DetailTabs
+        tabs={[
+          {
+            value: "plans",
+            label: "Plans",
+            icon: Tag,
+            content: (
+              <DataTable columns={planColumns} data={pagedPlans.rows} {...pagedPlans.table} />
+            ),
+          },
+          {
+            value: "bands",
+            label: "Enterprise seat bands",
+            icon: Armchair,
+            content: (
+              <>
+                <p className="text-muted-foreground text-sm">
+                  Per-seat monthly prices by organization size. A band with no price is quoted by
+                  sales.
+                </p>
+                <DataTable columns={bandColumns} data={pagedBands.rows} {...pagedBands.table} />
+              </>
+            ),
+          },
+          {
+            value: "changes",
+            label: "Price changes",
+            icon: History,
+            count: data.history.length,
+            content:
+              data.history.length === 0 ? (
+                <p className="text-muted-foreground text-sm">
+                  No changes since prices became editable here.
+                </p>
+              ) : (
+                <ChangeHistory
+                  entries={data.history.map((h) => ({
+                    id: h.id,
+                    at: h.createdAt,
+                    summary: h.action,
+                    reason: h.reason,
+                  }))}
+                />
+              ),
+          },
+        ]}
+      />
 
       {band && <BandDialog band={band} onClose={() => setBand(null)} />}
     </div>

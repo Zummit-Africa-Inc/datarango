@@ -5,7 +5,15 @@ import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { useStaffPermission, useUser } from "@datarango/auth";
-import { Badge, Button, DetailTabs, PropertyList, Skeleton, UserAvatar } from "@datarango/ui";
+import {
+  Badge,
+  Button,
+  DetailTabs,
+  PropertyList,
+  Skeleton,
+  SubTabs,
+  UserAvatar,
+} from "@datarango/ui";
 
 import { DetailPage, InfoCard, Muted, RecordHeader, formatDateTime } from "@/components/detail-ui";
 import { Notice, formatDate, formatRelative } from "@/components/people-ui";
@@ -221,63 +229,82 @@ const Access = ({ account, onChange }: { account: StaffAccount; onChange?: () =>
   const permissions = (catalog?.permissions ?? []).filter((p) => held.has(p.key));
 
   return (
-    <>
-      <InfoCard
-        title="Roles"
-        icon={ShieldCheck}
-        action={
-          onChange && (
-            <Button size="sm" variant="outline" onClick={onChange}>
-              Change roles
-            </Button>
-          )
-        }
-      >
-        {account.roles.length ? (
-          <ul className="divide-border divide-y text-sm">
-            {account.roles.map((r) => (
-              <li key={r.id} className="py-2.5">
-                <p className="text-foreground font-medium">{r.name}</p>
-                <Muted>{roles?.find((x) => x.id === r.id)?.description}</Muted>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <Muted>No roles, so they can&apos;t do anything yet.</Muted>
-        )}
-        {account.conflicts.length > 0 && (
-          <p className="border-danger/40 bg-danger-soft text-foreground mt-3 rounded-xs border p-3 text-sm">
-            Their roles together let one person do both halves of something that should take two
-            people. Remove one of the roles.
-          </p>
-        )}
-      </InfoCard>
-      <InfoCard
-        title="What they can do"
-        description={
-          account.isSuperAdmin
-            ? "Everything: super admins have every permission."
-            : `${account.permissionCount} permission${account.permissionCount === 1 ? "" : "s"}`
-        }
-      >
-        {!account.isSuperAdmin &&
-          (permissions.length ? (
-            <ul className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-              {permissions.map((p) => (
-                <li key={p.key}>
-                  <span className="text-foreground block">{p.label}</span>
-                  <span className="mono-data text-muted-foreground text-xs">{p.key}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Muted>
-              {canSeeRoles
-                ? "Nothing yet."
-                : "Seeing each permission needs the staff:roles:view permission."}
-            </Muted>
-          ))}
-      </InfoCard>
-    </>
+    <SubTabs
+      tabs={[
+        {
+          value: "roles",
+          label: "Roles",
+          icon: ShieldCheck,
+          count: account.roles.length,
+          alert: account.conflicts.length > 0,
+          content: (
+            <InfoCard
+              title="Roles"
+              icon={ShieldCheck}
+              action={
+                onChange && (
+                  <Button size="sm" variant="outline" onClick={onChange}>
+                    Change roles
+                  </Button>
+                )
+              }
+            >
+              {account.roles.length ? (
+                <ul className="divide-border divide-y text-sm">
+                  {account.roles.map((r) => (
+                    <li key={r.id} className="py-2.5">
+                      <p className="text-foreground font-medium">{r.name}</p>
+                      <Muted>{roles?.find((x) => x.id === r.id)?.description}</Muted>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <Muted>No roles, so they can&apos;t do anything yet.</Muted>
+              )}
+              {account.conflicts.length > 0 && (
+                <p className="border-danger/40 bg-danger-soft text-foreground mt-3 rounded-xs border p-3 text-sm">
+                  Their roles together let one person do both halves of something that should take
+                  two people. Remove one of the roles.
+                </p>
+              )}
+            </InfoCard>
+          ),
+        },
+        {
+          value: "permissions",
+          label: "What they can do",
+          icon: KeyRound,
+          count: account.isSuperAdmin ? undefined : account.permissionCount,
+          content: (
+            <InfoCard
+              title="What they can do"
+              description={
+                account.isSuperAdmin
+                  ? "Everything: super admins have every permission."
+                  : `${account.permissionCount} permission${account.permissionCount === 1 ? "" : "s"}`
+              }
+            >
+              {!account.isSuperAdmin &&
+                (permissions.length ? (
+                  <ul className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+                    {permissions.map((p) => (
+                      <li key={p.key}>
+                        <span className="text-foreground block">{p.label}</span>
+                        <span className="mono-data text-muted-foreground text-xs">{p.key}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <Muted>
+                    {canSeeRoles
+                      ? "Nothing yet."
+                      : "Seeing each permission needs the staff:roles:view permission."}
+                  </Muted>
+                ))}
+            </InfoCard>
+          ),
+        },
+      ]}
+    />
   );
 };

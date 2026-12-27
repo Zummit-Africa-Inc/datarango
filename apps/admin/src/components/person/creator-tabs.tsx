@@ -14,6 +14,7 @@ import {
   ProgressBar,
   PropertyList,
   Skeleton,
+  SubTabs,
   useClientPage,
   type Column,
 } from "@datarango/ui";
@@ -365,92 +366,115 @@ export const EarningsTab = ({ creatorId, name }: { creatorId: string; name: stri
         ))
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <InfoCard
-          title="Sales"
-          description={`The last ${data.earnings.days} days, before our share.`}
-        >
-          <PropertyList
-            items={[
-              ...data.earnings.cash.map((c) => ({
-                label: `Sold in ${c.currency}`,
-                value: `${formatMoney(c.amountMinor, c.currency)} from ${c.sales} ${c.sales === 1 ? "sale" : "sales"}`,
-              })),
-              {
-                label: "Sold for tokens",
-                value: `${data.earnings.tokens.toLocaleString()} tokens from ${data.earnings.tokenSales} ${data.earnings.tokenSales === 1 ? "sale" : "sales"}`,
-              },
-            ]}
-          />
-        </InfoCard>
-        {canSeeShare && (
-          <InfoCard
-            title="Share of token sales"
-            className="self-start"
-            action={
-              <Button size="sm" variant="outline" onClick={() => setSharing(true)}>
-                View or change
-              </Button>
-            }
-          >
-            <PropertyList
-              items={[
-                {
-                  label: "Share",
-                  value:
-                    share &&
-                    `${share.sharePercent}%${share.isDefault ? " (platform default)" : ""}`,
-                },
-                {
-                  label: "Paid per bought token",
-                  value: share && formatMoney(share.payoutMinorPerToken, share.currency),
-                },
-              ]}
-            />
-          </InfoCard>
-        )}
-      </div>
-
-      <InfoCard
-        title="Withdrawals"
-        icon={Wallet}
-        action={
-          canPay ? (
-            <Button asChild size="sm" variant="outline">
-              <Link href="/creator-payouts">Open payouts</Link>
-            </Button>
-          ) : undefined
-        }
-      >
-        <PayoutTable payouts={data.payouts} />
-      </InfoCard>
-
-      <InfoCard title="Bank accounts" icon={Landmark}>
-        {data.accounts.length ? (
-          <ul className="divide-border divide-y text-sm">
-            {data.accounts.map((a) => (
-              <li
-                key={a.currency}
-                className="flex flex-wrap items-center justify-between gap-2 py-2.5"
-              >
-                <span>
-                  <span className="text-foreground block font-medium">
-                    {a.bankName}, ending {a.accountEnding}
-                  </span>
-                  <span className="text-muted-foreground text-xs">
-                    {a.accountName}, {countryName(a.bankCountry)}
-                  </span>
-                </span>
-                <span className="text-muted-foreground text-xs">
-                  {a.currency}, changed {formatDate(a.updatedAt)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <Muted>None added.</Muted>
-        )}
-      </InfoCard>
+      <SubTabs
+        tabs={[
+          {
+            value: "sales",
+            label: "Sales and share",
+            icon: BarChart3,
+            content: (
+              <div className="grid gap-6 lg:grid-cols-2">
+                <InfoCard
+                  title="Sales"
+                  description={`The last ${data.earnings.days} days, before our share.`}
+                >
+                  <PropertyList
+                    items={[
+                      ...data.earnings.cash.map((c) => ({
+                        label: `Sold in ${c.currency}`,
+                        value: `${formatMoney(c.amountMinor, c.currency)} from ${c.sales} ${c.sales === 1 ? "sale" : "sales"}`,
+                      })),
+                      {
+                        label: "Sold for tokens",
+                        value: `${data.earnings.tokens.toLocaleString()} tokens from ${data.earnings.tokenSales} ${data.earnings.tokenSales === 1 ? "sale" : "sales"}`,
+                      },
+                    ]}
+                  />
+                </InfoCard>
+                {canSeeShare && (
+                  <InfoCard
+                    title="Share of token sales"
+                    className="self-start"
+                    action={
+                      <Button size="sm" variant="outline" onClick={() => setSharing(true)}>
+                        View or change
+                      </Button>
+                    }
+                  >
+                    <PropertyList
+                      items={[
+                        {
+                          label: "Share",
+                          value:
+                            share &&
+                            `${share.sharePercent}%${share.isDefault ? " (platform default)" : ""}`,
+                        },
+                        {
+                          label: "Paid per bought token",
+                          value: share && formatMoney(share.payoutMinorPerToken, share.currency),
+                        },
+                      ]}
+                    />
+                  </InfoCard>
+                )}
+              </div>
+            ),
+          },
+          {
+            value: "withdrawals",
+            label: "Withdrawals",
+            icon: Wallet,
+            count: data.payouts.length,
+            alert: data.payouts.some((p) => p.status === "requested"),
+            content: (
+              <>
+                {canPay && (
+                  <div className="flex justify-end">
+                    <Button asChild size="sm" variant="outline">
+                      <Link href="/creator-payouts">Open payouts</Link>
+                    </Button>
+                  </div>
+                )}
+                <PayoutTable payouts={data.payouts} />
+              </>
+            ),
+          },
+          {
+            value: "banks",
+            label: "Bank accounts",
+            icon: Landmark,
+            count: data.accounts.length,
+            content: (
+              <InfoCard title="Bank accounts" icon={Landmark}>
+                {data.accounts.length ? (
+                  <ul className="divide-border divide-y text-sm">
+                    {data.accounts.map((a) => (
+                      <li
+                        key={a.currency}
+                        className="flex flex-wrap items-center justify-between gap-2 py-2.5"
+                      >
+                        <span>
+                          <span className="text-foreground block font-medium">
+                            {a.bankName}, ending {a.accountEnding}
+                          </span>
+                          <span className="text-muted-foreground text-xs">
+                            {a.accountName}, {countryName(a.bankCountry)}
+                          </span>
+                        </span>
+                        <span className="text-muted-foreground text-xs">
+                          {a.currency}, changed {formatDate(a.updatedAt)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <Muted>None added.</Muted>
+                )}
+              </InfoCard>
+            ),
+          },
+        ]}
+      />
 
       {sharing && (
         <CreatorShareDialog creatorId={creatorId} name={name} onClose={() => setSharing(false)} />

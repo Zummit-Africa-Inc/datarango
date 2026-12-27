@@ -6,7 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 
 import {
   Badge,
-  DataTable,
+  PagedTable,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -136,14 +136,7 @@ export const QuizAttempts = ({ quizId }: { quizId: string }) => {
           {flagged > 0 && ` · ${t("flagged", { count: flagged })}`}
         </span>
       </h2>
-      <DataTable
-        columns={columns}
-        data={attempts}
-        total={attempts.length}
-        pageSize={Math.max(attempts.length, 1)}
-        onPageChange={() => undefined}
-        showPageSizeChange={false}
-      />
+      <PagedTable columns={columns} data={attempts} />
 
       <Dialog open={!!report} onOpenChange={(open) => !open && setReport(null)}>
         <DialogContent>
