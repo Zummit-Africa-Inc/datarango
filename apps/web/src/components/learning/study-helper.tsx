@@ -53,7 +53,7 @@ export const StudyHelper = ({ courseId, lessonId }: { courseId: string; lessonId
     const update = (change: (turn: Turn) => Turn) =>
       setTurns((all) => [...all.slice(0, -1), change(all[all.length - 1]!)]);
     try {
-      session.current ??= (await createHelperSession(courseId)).session.sessionId;
+      session.current ??= (await createHelperSession(courseId)).session.id;
       await askHelper(
         session.current,
         { content: question, lessonId, language: locale },

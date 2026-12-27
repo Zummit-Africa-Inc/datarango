@@ -1,11 +1,12 @@
 "use client";
 
-import ReactMarkdown, { type Components, type ExtraProps } from "react-markdown";
+import ReactMarkdown, { type Components, type ExtraProps, type Options } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-import type { ComponentPropsWithoutRef, JSX } from "react";
+import { useEffect, useState, type ComponentPropsWithoutRef, type JSX } from "react";
 
 import { cn } from "../../lib/utils";
+import { CodeBlock } from "./code-block";
 
 /** Element props plus the hast `node` react-markdown adds — stripped on use so
  * it never reaches the DOM. */
@@ -105,30 +106,61 @@ const components: Components = {
     />
   ),
   td: ({ node: _node, ...props }: MdProps<"td">) => (
-    <td className="border-border border-b px-2.5 py-1.5 align-top last:border-b-0" {...props} />
-  ),
-  pre: ({ node: _node, ...props }: MdProps<"pre">) => (
-    <pre
-      className="bg-band text-on-band overflow-x-auto rounded-sm px-3 py-2.5 text-xs leading-relaxed first:mt-0 last:mb-0 [&_code]:bg-transparent [&_code]:px-0 [&_code]:py-0"
+    <td
+      className="border-border border-b px-2.5 py-1.5 align-top [tr:last-child>&]:border-b-0"
       {...props}
     />
   ),
-  code: ({ node: _node, className, children, ...props }: MdProps<"code">) =>
-    // A fenced block carries a language- class on its code element; anything
-    // else is inline. Inside our dark `pre` the chip styles are stripped again
-    // by the descendant reset above.
-    className?.includes("language-") ? (
-      <code className={cn("font-mono", className)} {...props}>
-        {children}
-      </code>
-    ) : (
-      <code
-        className="bg-muted text-foreground rounded-xs px-1 py-px font-mono text-[0.875em]"
-        {...props}
-      >
-        {children}
-      </code>
-    ),
+  pre: ({ node, children }: MdProps<"pre">) => {
+    const code = node?.children[0];
+    if (code?.type !== "element") return <pre>{children}</pre>;
+    const names = code.properties.className;
+    const language = (Array.isArray(names) ? names : [])
+      .map(String)
+      .find((name) => name.startsWith("language-"));
+    const text = code.children.map((part) => (part.type === "text" ? part.value : "")).join("");
+    return <CodeBlock code={text.replace(/\n$/, "")} language={language?.slice(9)} />;
+  },
+  // Only inline code gets here: `pre` draws the blocks itself.
+  code: ({ node: _node, className: _className, ...props }: MdProps<"code">) => (
+    <code
+      dir="ltr"
+      className="bg-muted text-foreground rounded-xs px-1 py-px font-mono text-[0.875em]"
+      {...props}
+    />
+  ),
+};
+
+type Plugins = Pick<Options, "remarkPlugins" | "rehypePlugins">;
+
+const PLAIN: Plugins = { remarkPlugins: [remarkGfm] };
+let withMath: Plugins | undefined;
+
+/**
+ * Formulas between `$$`, inline or on their own lines. A single `$` stays a
+ * dollar sign. The library is large, so only a text with a formula loads it;
+ * it writes MathML, which needs no stylesheet or fonts.
+ */
+const usePlugins = (needsMath: boolean) => {
+  const [plugins, setPlugins] = useState(withMath);
+  useEffect(() => {
+    if (!needsMath || plugins) return;
+    let here = true;
+    Promise.all([import("remark-math"), import("rehype-katex")]).then(
+      ([math, katex]) => {
+        withMath = {
+          remarkPlugins: [remarkGfm, [math.default, { singleDollarTextMath: false }]],
+          rehypePlugins: [[katex.default, { output: "mathml" }]],
+        };
+        if (here) setPlugins(withMath);
+      },
+      () => undefined,
+    );
+    return () => {
+      here = false;
+    };
+  }, [needsMath, plugins]);
+  return (needsMath && plugins) || PLAIN;
 };
 
 export interface MarkdownProps {
@@ -144,7 +176,7 @@ export const Markdown = ({ children, className }: MarkdownProps) => (
       className,
     )}
   >
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+    <ReactMarkdown {...usePlugins(children.includes("$$"))} components={components}>
       {children}
     </ReactMarkdown>
   </div>

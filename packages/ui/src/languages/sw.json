@@ -6465,5 +6465,207 @@
     "creating": "Inaunda…",
     "create": "Unda shirika",
     "country": "Nchi"
+  },
+  "chatbot": {
+    "name": "Msaidizi",
+    "open": "Fungua msaidizi",
+    "close": "Funga",
+    "back": "Rudi",
+    "greeting": "Naweza kukusaidiaje leo?",
+    "tabs": {
+      "home": "Mwanzo",
+      "messages": "Mazungumzo",
+      "help": "Msaada"
+    },
+    "tiles": {
+      "talk": "Ongea na msaidizi",
+      "chat": "Piga gumzo na msaidizi"
+    },
+    "newChat": "Anza mazungumzo mapya",
+    "untitled": "Mazungumzo mapya",
+    "recent": "Mazungumzo ya hivi karibuni",
+    "pinned": "Yaliyobandikwa",
+    "noChats": "Mazungumzo yako yataonekana hapa.",
+    "pin": "Bandika",
+    "unpin": "Bandua",
+    "delete": "Futa",
+    "deleteConfirm": "Futa mazungumzo haya kabisa?",
+    "cancel": "Ghairi",
+    "loading": "Inapakia…",
+    "latest": "Nenda kwa ya karibuni",
+    "you": "Wewe",
+    "copy": "Nakili",
+    "copied": "Imenakiliwa",
+    "thinking": "Inafikiri…",
+    "stopped": "Ulisimamisha jibu hili.",
+    "refused": "Msaidizi hawezi kusaidia na hilo.",
+    "retry": "Jaribu tena",
+    "placeholder": "Ujumbe wako…",
+    "send": "Tuma",
+    "stop": "Simamisha",
+    "usage": "Tokeni {used} kati ya {limit} za bure zimetumika leo",
+    "disclaimer": "AI inaweza kukosea. Hakiki mambo muhimu.",
+    "files": {
+      "attach": "Ambatisha faili",
+      "remove": "Ondoa {name}",
+      "notebook": "Inaona {name}",
+      "type": "Unaweza kuambatisha faili za maandishi, msimbo, CSV na notebook pekee.",
+      "size": "Faili hiyo inazidi MB 1.",
+      "count": "Unaweza kuambatisha hadi faili {count}.",
+      "unreadable": "{name} haikuweza kusomwa."
+    },
+    "voice": {
+      "listening": "Ninasikiliza…",
+      "paused": "Bonyeza maikrofoni kisha uongee.",
+      "blocked": "Maikrofoni imezuiwa. Iruhusu kwenye kivinjari, au andika.",
+      "failed": "Sikuweza kusikia. Jaribu tena, au andika.",
+      "privacy": "Kivinjari chako hubadilisha sauti kuwa maandishi na kinaweza kutumia huduma ya mtengenezaji wake.",
+      "keyboard": "Andika badala yake",
+      "cancel": "Ghairi",
+      "send": "Tuma nilichosema",
+      "start": "Anza kusikiliza",
+      "stop": "Acha kusikiliza"
+    },
+    "activity": {
+      "learning": "Inaangalia kozi…",
+      "practice": "Inaangalia maswali…",
+      "arena": "Inaangalia mashindano na seti za data…",
+      "rewards": "Inakagua tokeni na maendeleo yako…",
+      "org": "Inakagua shirika lako…",
+      "platform": "Inakagua jukwaa…"
+    },
+    "action": {
+      "done": "Imekamilika",
+      "failed": "Haikufanikiwa. Jaribu tena kutoka ukurasa wake.",
+      "enroll_course": {
+        "label": "Jiandikishe",
+        "hint": "Kozi ya bure"
+      },
+      "favorite_course": {
+        "label": "Hifadhi",
+        "hint": "Ongeza kwenye vipendwa"
+      },
+      "join_competition": {
+        "label": "Jiunge",
+        "hint": "Shindano"
+      },
+      "open_page": {
+        "label": "Fungua",
+        "hint": "Nenda kwenye ukurasa huu"
+      }
+    },
+    "off": {
+      "title": "Washa AI ili kuanza mazungumzo",
+      "body": "AI imezimwa hadi uiwashe. Ni bure hadi kikomo cha kila siku, na unaweza kuizima tena kwenye mipangilio.",
+      "orgAdmin": "AI imezimwa kwa shirika lako. Ukiiwasha, wanachama wake wataweza kuitumia.",
+      "orgMember": "AI imezimwa kwa shirika lako. Msimamizi mwenye ufikiaji wa mipangilio anaweza kuiwasha.",
+      "privacy": "Ujumbe wako, faili ulizoambatisha, msimbo wa notebook iliyo wazi na kile msaidizi anachotafuta hutumwa kwa mtoa huduma wa AI ili kuandika jibu. Havitumiki kufunza modeli.",
+      "enable": "Washa AI"
+    },
+    "errors": {
+      "quota": "Umetumia kiwango cha AI cha leo. Kitaanza tena kesho.",
+      "monthly": "Kiwango cha AI cha mwezi huu kimeisha. Kitaanza tena tarehe 1.",
+      "busy": "Ujumbe mwingi kwa wakati mmoja. Subiri kidogo ujaribu tena.",
+      "tooLong": "Ujumbe ni mrefu sana. Ufupishe au ambatisha faili chache.",
+      "failed": "Msaidizi hakuweza kujibu. Jaribu tena baada ya muda.",
+      "unavailable": "Msaidizi hapatikani kwa sasa."
+    },
+    "help": {
+      "title": "Msaidizi anaweza kufanya nini",
+      "learner": {
+        "title": "Kukusaidia kujifunza",
+        "body": "Kueleza dhana, kuangalia msimbo wa notebook yako iliyo wazi, kutoa vidokezo vya maswali ya maktaba, na kutafuta kozi, data na maendeleo yako."
+      },
+      "limits": {
+        "title": "Kisichosaidiwa",
+        "body": "Msimbo wa mashindano uliyojiunga nayo, maswali yanayosimamiwa, na mazoezi au mitihani yenye alama ndani ya kozi."
+      },
+      "studio": {
+        "title": "Kukusaidia kuunda",
+        "body": "Kuangalia kozi zako, jinsi wanafunzi wanavyoendelea na kinachosubiri alama, na kukusaidia kupanga na kuandika."
+      },
+      "org": {
+        "title": "Kukusaidia kuendesha shirika lako",
+        "body": "Kujibu maswali kuhusu kozi, ripoti na alama. Huona tu kile ambacho jukumu lako linaruhusu."
+      },
+      "admin": {
+        "title": "Kukusaidia kuendesha jukwaa",
+        "body": "Kuonyesha foleni ya ukaguzi na pochi zilizoalamishwa, na kukupeleka ukurasa sahihi. Huona tu kile ruhusa zako zinaruhusu."
+      },
+      "actions": {
+        "title": "Udhibiti ni wako",
+        "body": "Msaidizi anaweza kupendekeza hatua, lakini hakuna kinachotokea hadi ubonyeze kitufe. Hafuti, halipi wala hawasilishi chochote."
+      },
+      "privacy": {
+        "title": "Data yako",
+        "body": "Mazungumzo ni ya faragha na unaweza kuyafuta. Mtoa huduma wa AI huandika majibu na hafunzi kwa ujumbe wako."
+      }
+    },
+    "ask": {
+      "home": {
+        "a": "Nijifunze nini baadaye?",
+        "b": "Ninaendeleaje na kozi zangu?"
+      },
+      "course": {
+        "a": "Nisaidie kuchagua kozi",
+        "b": "Ninahitaji kujua nini kwanza?"
+      },
+      "lesson": {
+        "a": "Eleza mada hii kwa urahisi",
+        "b": "Nipe mfano wa kujaribu"
+      },
+      "notebook": {
+        "a": "Nisaidie kurekebisha kosa kwenye notebook yangu",
+        "b": "Eleza msimbo wangu unafanya nini"
+      },
+      "quiz": {
+        "a": "Nipe kidokezo cha maswali haya",
+        "b": "Nijaribu maswali gani?"
+      },
+      "competition": {
+        "a": "Mashindano hufanyaje kazi?",
+        "b": "Eleza kipimo cha alama"
+      },
+      "dataset": {
+        "a": "Tafuta seti ya data ya wanaoanza",
+        "b": "Ninaweza kuchambua nini hapa?"
+      },
+      "rewards": {
+        "a": "Ninapataje tokeni zaidi?",
+        "b": "Salio na kiwango changu ni kipi?"
+      },
+      "studio": {
+        "a": "Kozi zangu zinaendeleaje?",
+        "b": "Nisaidie kupanga kozi mpya"
+      },
+      "studioGrading": {
+        "a": "Nini kinasubiri alama?",
+        "b": "Ninaandikaje maoni yenye manufaa?"
+      },
+      "studioEarnings": {
+        "a": "Mapato ya waundaji hufanyaje kazi?",
+        "b": "Kozi zangu zipi zinafanya vizuri zaidi?"
+      },
+      "org": {
+        "a": "Shirika langu linaendeleaje?",
+        "b": "Tuna kozi gani?"
+      },
+      "orgPeople": {
+        "a": "Majukumu na sera hufanyaje kazi?",
+        "b": "Ninaalikaje watu?"
+      },
+      "orgReports": {
+        "a": "Nani anabaki nyuma?",
+        "b": "Fupisha maendeleo ya mwezi huu"
+      },
+      "admin": {
+        "a": "Nini kinahitaji kushughulikiwa leo?",
+        "b": "Ninasimamia wapi vipengele?"
+      },
+      "adminQueues": {
+        "a": "Nini kipo kwenye foleni ya ukaguzi?",
+        "b": "Pochi zipi zimealamishwa?"
+      }
+    }
   }
 }

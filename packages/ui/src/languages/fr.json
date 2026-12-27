@@ -6465,5 +6465,207 @@
     "creating": "Création…",
     "create": "Créer l'organisation",
     "country": "Pays"
+  },
+  "chatbot": {
+    "name": "Assistant",
+    "open": "Ouvrir l’assistant",
+    "close": "Fermer",
+    "back": "Retour",
+    "greeting": "Comment puis-je vous aider ?",
+    "tabs": {
+      "home": "Accueil",
+      "messages": "Discussions",
+      "help": "Aide"
+    },
+    "tiles": {
+      "talk": "Parler à l’assistant",
+      "chat": "Discuter avec l’assistant"
+    },
+    "newChat": "Nouvelle discussion",
+    "untitled": "Nouvelle discussion",
+    "recent": "Discussions récentes",
+    "pinned": "Épinglées",
+    "noChats": "Vos discussions apparaîtront ici.",
+    "pin": "Épingler",
+    "unpin": "Désépingler",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer définitivement ?",
+    "cancel": "Annuler",
+    "loading": "Chargement…",
+    "latest": "Aller au dernier message",
+    "you": "Vous",
+    "copy": "Copier",
+    "copied": "Copié",
+    "thinking": "Réflexion…",
+    "stopped": "Vous avez arrêté cette réponse.",
+    "refused": "L’assistant ne peut pas vous aider sur ce point.",
+    "retry": "Réessayer",
+    "placeholder": "Votre message…",
+    "send": "Envoyer",
+    "stop": "Arrêter",
+    "usage": "{used} jetons gratuits sur {limit} utilisés aujourd’hui",
+    "disclaimer": "L’IA peut se tromper. Vérifiez les détails importants.",
+    "files": {
+      "attach": "Joindre un fichier",
+      "remove": "Retirer {name}",
+      "notebook": "Voit {name}",
+      "type": "Seuls les fichiers texte, code, CSV et notebook sont acceptés.",
+      "size": "Ce fichier dépasse 1 Mo.",
+      "count": "Vous pouvez joindre jusqu’à {count} fichiers.",
+      "unreadable": "Impossible de lire {name}."
+    },
+    "voice": {
+      "listening": "Je vous écoute…",
+      "paused": "Appuyez sur le micro et parlez.",
+      "blocked": "Le micro est bloqué. Autorisez-le dans le navigateur ou écrivez.",
+      "failed": "Je n’ai pas entendu. Réessayez ou écrivez.",
+      "privacy": "Votre navigateur convertit la voix en texte et peut utiliser le service de son éditeur.",
+      "keyboard": "Écrire plutôt",
+      "cancel": "Annuler",
+      "send": "Envoyer",
+      "start": "Commencer l’écoute",
+      "stop": "Arrêter l’écoute"
+    },
+    "activity": {
+      "learning": "Consultation des cours…",
+      "practice": "Consultation des quiz…",
+      "arena": "Consultation des compétitions et jeux de données…",
+      "rewards": "Vérification de vos jetons et progrès…",
+      "org": "Consultation de votre organisation…",
+      "platform": "Consultation de la plateforme…"
+    },
+    "action": {
+      "done": "Terminé",
+      "failed": "Échec. Réessayez depuis sa page.",
+      "enroll_course": {
+        "label": "S’inscrire",
+        "hint": "Cours gratuit"
+      },
+      "favorite_course": {
+        "label": "Enregistrer",
+        "hint": "Ajouter à vos favoris"
+      },
+      "join_competition": {
+        "label": "Participer",
+        "hint": "Compétition"
+      },
+      "open_page": {
+        "label": "Ouvrir",
+        "hint": "Aller à cette page"
+      }
+    },
+    "off": {
+      "title": "Activez l’IA pour discuter",
+      "body": "L’IA est désactivée tant que vous ne l’activez pas. Elle est gratuite jusqu’à une limite quotidienne et peut être désactivée dans les paramètres.",
+      "orgAdmin": "L’IA est désactivée pour votre organisation. L’activer la rend accessible à ses membres.",
+      "orgMember": "L’IA est désactivée pour votre organisation. Un administrateur ayant accès aux paramètres peut l’activer.",
+      "privacy": "Vos messages, fichiers joints, le code du notebook ouvert et ce que l’assistant consulte sont envoyés à un fournisseur d’IA pour rédiger la réponse. Ils ne servent pas à entraîner des modèles.",
+      "enable": "Activer l’IA"
+    },
+    "errors": {
+      "quota": "Vous avez utilisé votre quota d’IA du jour. Il se renouvelle demain.",
+      "monthly": "Le quota d’IA de ce mois est épuisé. Il se renouvelle le 1er.",
+      "busy": "Trop de messages à la fois. Patientez un instant et réessayez.",
+      "tooLong": "Ce message est trop long. Raccourcissez-le ou joignez moins de fichiers.",
+      "failed": "L’assistant n’a pas pu répondre. Réessayez dans un instant.",
+      "unavailable": "L’assistant est indisponible pour le moment."
+    },
+    "help": {
+      "title": "Ce que l’assistant peut faire",
+      "learner": {
+        "title": "Vous aider à apprendre",
+        "body": "Expliquer des notions, examiner le code de votre notebook ouvert, donner des indices sur les quiz de la bibliothèque et trouver des cours, des données et vos progrès."
+      },
+      "limits": {
+        "title": "Ce qu’il ne fera pas",
+        "body": "Le code des compétitions auxquelles vous participez, les quiz surveillés et les exercices ou tests notés d’un cours."
+      },
+      "studio": {
+        "title": "Vous aider à créer",
+        "body": "Consulter vos cours, les résultats des apprenants et ce qui attend une note, et vous aider à planifier et rédiger."
+      },
+      "org": {
+        "title": "Vous aider à gérer votre organisation",
+        "body": "Répondre aux questions sur les cours, les rapports et la notation. Il ne voit que ce que votre rôle permet."
+      },
+      "admin": {
+        "title": "Vous aider à gérer la plateforme",
+        "body": "Afficher la file de modération et les portefeuilles signalés, et vous mener à la bonne page. Il ne voit que ce que vos autorisations permettent."
+      },
+      "actions": {
+        "title": "Vous gardez le contrôle",
+        "body": "L’assistant peut proposer une étape, mais rien ne se passe avant que vous n’appuyiez sur le bouton. Il ne supprime, ne paie et n’envoie jamais rien."
+      },
+      "privacy": {
+        "title": "Vos données",
+        "body": "Vos discussions sont privées et vous pouvez les supprimer. Un fournisseur d’IA rédige les réponses sans s’entraîner sur vos messages."
+      }
+    },
+    "ask": {
+      "home": {
+        "a": "Que devrais-je apprendre ensuite ?",
+        "b": "Où en suis-je dans mes cours ?"
+      },
+      "course": {
+        "a": "Aidez-moi à choisir un cours",
+        "b": "Que dois-je savoir avant ?"
+      },
+      "lesson": {
+        "a": "Expliquez ce sujet simplement",
+        "b": "Donnez-moi un exemple à essayer"
+      },
+      "notebook": {
+        "a": "Aidez-moi à corriger l’erreur de mon notebook",
+        "b": "Expliquez ce que fait mon code"
+      },
+      "quiz": {
+        "a": "Donnez-moi un indice pour ce quiz",
+        "b": "Quel quiz essayer ?"
+      },
+      "competition": {
+        "a": "Comment fonctionnent les compétitions ?",
+        "b": "Expliquez la métrique d’évaluation"
+      },
+      "dataset": {
+        "a": "Trouvez un jeu de données pour débutants",
+        "b": "Que pourrais-je analyser ici ?"
+      },
+      "rewards": {
+        "a": "Comment gagner plus de jetons ?",
+        "b": "Quels sont mon solde et mon niveau ?"
+      },
+      "studio": {
+        "a": "Comment se portent mes cours ?",
+        "b": "Aidez-moi à structurer un cours"
+      },
+      "studioGrading": {
+        "a": "Qu’est-ce qui attend une note ?",
+        "b": "Comment rédiger un retour utile ?"
+      },
+      "studioEarnings": {
+        "a": "Comment fonctionnent les revenus des créateurs ?",
+        "b": "Quels sont mes meilleurs cours ?"
+      },
+      "org": {
+        "a": "Où en est mon organisation ?",
+        "b": "Quels cours avons-nous ?"
+      },
+      "orgPeople": {
+        "a": "Comment fonctionnent les rôles et les règles ?",
+        "b": "Comment inviter des personnes ?"
+      },
+      "orgReports": {
+        "a": "Où prend-on du retard ?",
+        "b": "Résumez les progrès du mois"
+      },
+      "admin": {
+        "a": "Qu’est-ce qui demande mon attention ?",
+        "b": "Où gérer les fonctionnalités ?"
+      },
+      "adminQueues": {
+        "a": "Qu’y a-t-il à modérer ?",
+        "b": "Quels portefeuilles sont signalés ?"
+      }
+    }
   }
 }

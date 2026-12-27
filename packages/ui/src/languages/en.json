@@ -6465,5 +6465,207 @@
     "creating": "Creating…",
     "create": "Create organization",
     "country": "Country"
+  },
+  "chatbot": {
+    "name": "Assistant",
+    "open": "Open the assistant",
+    "close": "Close",
+    "back": "Back",
+    "greeting": "How can I help you today?",
+    "tabs": {
+      "home": "Home",
+      "messages": "Chats",
+      "help": "Help"
+    },
+    "tiles": {
+      "talk": "Talk to the assistant",
+      "chat": "Chat with the assistant"
+    },
+    "newChat": "Start new chat",
+    "untitled": "New chat",
+    "recent": "Recent chats",
+    "pinned": "Pinned",
+    "noChats": "Your chats will show up here.",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this chat for good?",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "latest": "Jump to latest",
+    "you": "You",
+    "copy": "Copy",
+    "copied": "Copied",
+    "thinking": "Thinking…",
+    "stopped": "You stopped this answer.",
+    "refused": "The assistant can’t help with that.",
+    "retry": "Try again",
+    "placeholder": "Your message…",
+    "send": "Send",
+    "stop": "Stop",
+    "usage": "{used} of {limit} free tokens used today",
+    "disclaimer": "AI can make mistakes. Check important details.",
+    "files": {
+      "attach": "Attach a file",
+      "remove": "Remove {name}",
+      "notebook": "Sees {name}",
+      "type": "Only text, code, CSV and notebook files can be attached.",
+      "size": "That file is over 1 MB.",
+      "count": "You can attach up to {count} files.",
+      "unreadable": "{name} couldn’t be read."
+    },
+    "voice": {
+      "listening": "I’m listening…",
+      "paused": "Press the microphone and speak.",
+      "blocked": "The microphone is blocked. Allow it in your browser, or type instead.",
+      "failed": "I couldn’t hear that. Try again, or type instead.",
+      "privacy": "Your browser turns speech into text and may use its maker’s service to do it.",
+      "keyboard": "Type instead",
+      "cancel": "Cancel",
+      "send": "Send what I said",
+      "start": "Start listening",
+      "stop": "Stop listening"
+    },
+    "activity": {
+      "learning": "Looking at courses…",
+      "practice": "Looking at quizzes…",
+      "arena": "Looking at competitions and datasets…",
+      "rewards": "Checking your tokens and progress…",
+      "org": "Checking your organization…",
+      "platform": "Checking the platform…"
+    },
+    "action": {
+      "done": "Done",
+      "failed": "That didn’t work. Try again from its page.",
+      "enroll_course": {
+        "label": "Enroll",
+        "hint": "Free course"
+      },
+      "favorite_course": {
+        "label": "Save",
+        "hint": "Add to your favorites"
+      },
+      "join_competition": {
+        "label": "Join",
+        "hint": "Competition"
+      },
+      "open_page": {
+        "label": "Open",
+        "hint": "Go to this page"
+      }
+    },
+    "off": {
+      "title": "Turn on AI to start chatting",
+      "body": "AI is off until you turn it on. It’s free up to a daily limit, and you can turn it off again in settings.",
+      "orgAdmin": "AI is off for your organization. Turning it on makes it available to its members.",
+      "orgMember": "AI is off for your organization. An admin with access to its settings can turn it on.",
+      "privacy": "Your messages, attached files, the open notebook’s code and what the assistant looks up are sent to an AI provider to write the answer. They are not used to train models.",
+      "enable": "Turn on AI"
+    },
+    "errors": {
+      "quota": "You’ve used today’s AI allowance. It starts again tomorrow.",
+      "monthly": "This month’s AI allowance is used up. It starts again on the 1st.",
+      "busy": "Too many messages at once. Wait a moment and try again.",
+      "tooLong": "That message is too long. Shorten it or attach fewer files.",
+      "failed": "The assistant couldn’t answer. Try again in a moment.",
+      "unavailable": "The assistant is unavailable right now."
+    },
+    "help": {
+      "title": "What the assistant can do",
+      "learner": {
+        "title": "Help you learn",
+        "body": "Explain ideas, look at the code in your open notebook, give hints on library quizzes, and find courses, datasets and your progress."
+      },
+      "limits": {
+        "title": "What it won’t help with",
+        "body": "Code for competitions you’ve joined, proctored quizzes, and graded exercises or tests inside a course."
+      },
+      "studio": {
+        "title": "Help you create",
+        "body": "Look up your courses, how learners are doing and what’s waiting for a grade, and help you plan and write material."
+      },
+      "org": {
+        "title": "Help you run your organization",
+        "body": "Answer questions about courses, reports and grading. It only sees what your role lets you see."
+      },
+      "admin": {
+        "title": "Help you run the platform",
+        "body": "Show the review queue and flagged wallets, and take you to the right page. It only sees what your staff permissions allow."
+      },
+      "actions": {
+        "title": "You stay in control",
+        "body": "The assistant can suggest a next step, but nothing happens until you press the button. It never deletes, pays or submits anything."
+      },
+      "privacy": {
+        "title": "Your data",
+        "body": "Chats are private to you and you can delete them. An AI provider writes the answers and doesn’t train on your messages."
+      }
+    },
+    "ask": {
+      "home": {
+        "a": "What should I learn next?",
+        "b": "How am I doing in my courses?"
+      },
+      "course": {
+        "a": "Help me pick a course",
+        "b": "What do I need to know first?"
+      },
+      "lesson": {
+        "a": "Explain this topic simply",
+        "b": "Give me an example to try"
+      },
+      "notebook": {
+        "a": "Help me fix the error in my notebook",
+        "b": "Explain what my code does"
+      },
+      "quiz": {
+        "a": "Give me a hint for this quiz",
+        "b": "Which quiz should I try?"
+      },
+      "competition": {
+        "a": "How do competitions work?",
+        "b": "Explain the scoring metric"
+      },
+      "dataset": {
+        "a": "Find a dataset for beginners",
+        "b": "What could I analyze here?"
+      },
+      "rewards": {
+        "a": "How do I earn more tokens?",
+        "b": "What’s my balance and level?"
+      },
+      "studio": {
+        "a": "How are my courses doing?",
+        "b": "Help me outline a new course"
+      },
+      "studioGrading": {
+        "a": "What’s waiting for a grade?",
+        "b": "How do I write useful feedback?"
+      },
+      "studioEarnings": {
+        "a": "How do creator earnings work?",
+        "b": "Which of my courses do best?"
+      },
+      "org": {
+        "a": "How is my organization doing?",
+        "b": "What courses do we have?"
+      },
+      "orgPeople": {
+        "a": "How do roles and policies work?",
+        "b": "How do I invite people?"
+      },
+      "orgReports": {
+        "a": "Who is falling behind?",
+        "b": "Summarize this month’s progress"
+      },
+      "admin": {
+        "a": "What needs attention today?",
+        "b": "Where do I manage feature flags?"
+      },
+      "adminQueues": {
+        "a": "What’s in the review queue?",
+        "b": "Which wallets are flagged?"
+      }
+    }
   }
 }

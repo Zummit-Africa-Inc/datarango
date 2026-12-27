@@ -12,6 +12,7 @@
   "dependencies": {
     "@datarango/api": "workspace:*",
     "@datarango/auth": "workspace:*",
+    "@datarango/assistant": "workspace:*",
     "@datarango/forum": "workspace:*",
     "@datarango/media": "workspace:*",
     "@datarango/notebook": "workspace:*",

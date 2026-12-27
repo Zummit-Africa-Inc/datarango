@@ -23,7 +23,7 @@ import {
   Type,
 } from "lucide-react";
 
-import { Badge, Button, ConfirmDestructive, Markdown, cn } from "@datarango/ui";
+import { Badge, Button, ConfirmDestructive, Markdown, cn, useChatbotContext } from "@datarango/ui";
 
 import { readNotebook, saveNotebook } from "../contents";
 import { type KernelClient } from "../kernel";
@@ -37,6 +37,7 @@ import {
 } from "../types";
 import { CodeEditor } from "./code-editor";
 import { OutputArea } from "./output-area";
+import { stripAnsi } from "../ansi";
 
 /** A cell as the editor holds it: source as one string, plus run state. */
 interface EditorCell {
@@ -48,6 +49,14 @@ interface EditorCell {
   executionCount: number | null;
   run: "idle" | "queued" | "running";
 }
+
+/** The last error shown in the notebook, as the assistant reads it. */
+const lastError = (cells: EditorCell[]): string | null => {
+  const errors = cells.flatMap((c) => c.outputs).filter((o) => o.output_type === "error");
+  const last = errors.at(-1);
+  if (!last || last.output_type !== "error") return null;
+  return stripAnsi([`${last.ename}: ${last.evalue}`, ...last.traceback].join("\n")).slice(-8000);
+};
 
 const newCellId = () => crypto.randomUUID().slice(0, 8);
 
@@ -147,6 +156,24 @@ export const NotebookEditor = ({
   const base = useRef<NotebookDocument | null>(null);
   const cellsRef = useRef<EditorCell[]>([]);
   cellsRef.current = cells ?? [];
+
+  // Lets the assistant read this notebook when it is asked something.
+  const setNotebookReader = useChatbotContext((s) => s.setNotebookReader);
+  useEffect(() => {
+    setNotebookReader(
+      () => ({
+        path,
+        code: cellsRef.current
+          .filter((c) => c.type === "code" && c.source.trim())
+          .map((c) => c.source)
+          .join("\n\n"),
+        error: lastError(cellsRef.current),
+      }),
+      path.split("/").pop(),
+    );
+    return () => setNotebookReader(null);
+  }, [path, setNotebookReader]);
+
   // Runs go through one promise chain so cells execute in the order queued.
   const queue = useRef<Promise<void>>(Promise.resolve());
   // Bumped by interrupt/restart: queued runs from an older generation are dropped.

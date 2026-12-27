@@ -7,6 +7,7 @@ import { Plus } from "lucide-react";
 import { useFlagCheck } from "@datarango/api";
 import { createAuthClient, useAuthStatus, useUser } from "@datarango/auth";
 import { AppShell, CREATOR_NAV, Loader, filterNav } from "@datarango/ui";
+import { Assistant } from "@datarango/assistant";
 
 import { CreateCourseDialog } from "@datarango/course-builder/components/create-course-dialog";
 
@@ -36,27 +37,30 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
   }
 
   return (
-    <AppShell
-      nav={filterNav(CREATOR_NAV, () => true, flagOn)}
-      homeHref="/dashboard"
-      product="Studio"
-      primaryAction={{
-        label: "New course",
-        icon: Plus,
-        wrap: (button) => <CreateCourseDialog trigger={button} />,
-      }}
-      overviewPaths={["/dashboard"]}
-      greeting={{ title: "Studio", subtitle: "Author courses, quizzes and exercises" }}
-      searchPlaceholder="Search studio…"
-      user={{
-        name: user?.name ?? "…",
-        email: user?.email ?? "",
-        avatarUrl: user?.avatarUrl,
-        role: "Creator",
-      }}
-      onSignOut={() => auth.signOut()}
-    >
-      {children}
-    </AppShell>
+    <>
+      <AppShell
+        nav={filterNav(CREATOR_NAV, () => true, flagOn)}
+        homeHref="/dashboard"
+        product="Studio"
+        primaryAction={{
+          label: "New course",
+          icon: Plus,
+          wrap: (button) => <CreateCourseDialog trigger={button} />,
+        }}
+        overviewPaths={["/dashboard"]}
+        greeting={{ title: "Studio", subtitle: "Author courses, quizzes and exercises" }}
+        searchPlaceholder="Search studio…"
+        user={{
+          name: user?.name ?? "…",
+          email: user?.email ?? "",
+          avatarUrl: user?.avatarUrl,
+          role: "Creator",
+        }}
+        onSignOut={() => auth.signOut()}
+      >
+        {children}
+      </AppShell>
+      <Assistant app="studio" user={user} />
+    </>
   );
 }

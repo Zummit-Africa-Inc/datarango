@@ -6465,5 +6465,207 @@
     "creating": "Wird erstellt…",
     "create": "Organisation erstellen",
     "country": "Land"
+  },
+  "chatbot": {
+    "name": "Assistent",
+    "open": "Assistenten öffnen",
+    "close": "Schließen",
+    "back": "Zurück",
+    "greeting": "Wie kann ich dir heute helfen?",
+    "tabs": {
+      "home": "Start",
+      "messages": "Chats",
+      "help": "Hilfe"
+    },
+    "tiles": {
+      "talk": "Mit dem Assistenten sprechen",
+      "chat": "Mit dem Assistenten chatten"
+    },
+    "newChat": "Neuen Chat starten",
+    "untitled": "Neuer Chat",
+    "recent": "Letzte Chats",
+    "pinned": "Angeheftet",
+    "noChats": "Deine Chats erscheinen hier.",
+    "pin": "Anheften",
+    "unpin": "Lösen",
+    "delete": "Löschen",
+    "deleteConfirm": "Diesen Chat endgültig löschen?",
+    "cancel": "Abbrechen",
+    "loading": "Wird geladen…",
+    "latest": "Zum Neuesten",
+    "you": "Du",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "thinking": "Denkt nach…",
+    "stopped": "Du hast diese Antwort gestoppt.",
+    "refused": "Dabei kann der Assistent nicht helfen.",
+    "retry": "Erneut versuchen",
+    "placeholder": "Deine Nachricht…",
+    "send": "Senden",
+    "stop": "Stopp",
+    "usage": "{used} von {limit} kostenlosen Tokens heute verbraucht",
+    "disclaimer": "KI kann Fehler machen. Prüfe wichtige Angaben.",
+    "files": {
+      "attach": "Datei anhängen",
+      "remove": "{name} entfernen",
+      "notebook": "Sieht {name}",
+      "type": "Nur Text-, Code-, CSV- und Notebook-Dateien können angehängt werden.",
+      "size": "Diese Datei ist größer als 1 MB.",
+      "count": "Du kannst bis zu {count} Dateien anhängen.",
+      "unreadable": "{name} konnte nicht gelesen werden."
+    },
+    "voice": {
+      "listening": "Ich höre zu…",
+      "paused": "Drück das Mikrofon und sprich.",
+      "blocked": "Das Mikrofon ist blockiert. Erlaube es im Browser oder tippe stattdessen.",
+      "failed": "Das konnte ich nicht hören. Versuch es noch mal oder tippe.",
+      "privacy": "Dein Browser wandelt Sprache in Text um und nutzt dafür eventuell den Dienst seines Herstellers.",
+      "keyboard": "Stattdessen tippen",
+      "cancel": "Abbrechen",
+      "send": "Gesagtes senden",
+      "start": "Zuhören starten",
+      "stop": "Zuhören beenden"
+    },
+    "activity": {
+      "learning": "Sieht sich Kurse an…",
+      "practice": "Sieht sich Quizze an…",
+      "arena": "Sieht sich Wettbewerbe und Datensätze an…",
+      "rewards": "Prüft deine Tokens und Fortschritte…",
+      "org": "Prüft deine Organisation…",
+      "platform": "Prüft die Plattform…"
+    },
+    "action": {
+      "done": "Erledigt",
+      "failed": "Das hat nicht geklappt. Versuch es auf der Seite selbst.",
+      "enroll_course": {
+        "label": "Einschreiben",
+        "hint": "Kostenloser Kurs"
+      },
+      "favorite_course": {
+        "label": "Merken",
+        "hint": "Zu deinen Favoriten hinzufügen"
+      },
+      "join_competition": {
+        "label": "Teilnehmen",
+        "hint": "Wettbewerb"
+      },
+      "open_page": {
+        "label": "Öffnen",
+        "hint": "Zu dieser Seite gehen"
+      }
+    },
+    "off": {
+      "title": "KI einschalten, um zu chatten",
+      "body": "KI ist aus, bis du sie einschaltest. Sie ist bis zu einem Tageslimit kostenlos und lässt sich in den Einstellungen wieder ausschalten.",
+      "orgAdmin": "KI ist für deine Organisation aus. Wenn du sie einschaltest, können alle Mitglieder sie nutzen.",
+      "orgMember": "KI ist für deine Organisation aus. Ein Admin mit Zugriff auf die Einstellungen kann sie einschalten.",
+      "privacy": "Deine Nachrichten, angehängte Dateien, der Code des geöffneten Notebooks und was der Assistent nachschlägt, gehen an einen KI-Anbieter, der die Antwort schreibt. Sie werden nicht zum Trainieren von Modellen verwendet.",
+      "enable": "KI einschalten"
+    },
+    "errors": {
+      "quota": "Dein heutiges KI-Kontingent ist aufgebraucht. Morgen geht es weiter.",
+      "monthly": "Das KI-Kontingent dieses Monats ist aufgebraucht. Am 1. geht es weiter.",
+      "busy": "Zu viele Nachrichten auf einmal. Warte kurz und versuch es erneut.",
+      "tooLong": "Die Nachricht ist zu lang. Kürze sie oder hänge weniger Dateien an.",
+      "failed": "Der Assistent konnte nicht antworten. Versuch es gleich noch mal.",
+      "unavailable": "Der Assistent ist gerade nicht verfügbar."
+    },
+    "help": {
+      "title": "Was der Assistent kann",
+      "learner": {
+        "title": "Dir beim Lernen helfen",
+        "body": "Ideen erklären, den Code in deinem offenen Notebook ansehen, Tipps zu Quizzen aus der Bibliothek geben und Kurse, Datensätze und deinen Fortschritt finden."
+      },
+      "limits": {
+        "title": "Wobei er nicht hilft",
+        "body": "Code für Wettbewerbe, an denen du teilnimmst, beaufsichtigte Quizze und benotete Übungen oder Tests in Kursen."
+      },
+      "studio": {
+        "title": "Dir beim Erstellen helfen",
+        "body": "Deine Kurse, den Stand der Lernenden und offene Bewertungen nachsehen und dir beim Planen und Schreiben helfen."
+      },
+      "org": {
+        "title": "Dir bei deiner Organisation helfen",
+        "body": "Fragen zu Kursen, Berichten und Bewertungen beantworten. Er sieht nur, was deine Rolle erlaubt."
+      },
+      "admin": {
+        "title": "Dir bei der Plattform helfen",
+        "body": "Die Prüfliste und markierte Wallets zeigen und dich zur richtigen Seite bringen. Er sieht nur, was deine Rechte erlauben."
+      },
+      "actions": {
+        "title": "Du behältst die Kontrolle",
+        "body": "Der Assistent kann einen Schritt vorschlagen, aber erst dein Klick löst ihn aus. Er löscht, bezahlt und reicht nie etwas ein."
+      },
+      "privacy": {
+        "title": "Deine Daten",
+        "body": "Chats sind privat und du kannst sie löschen. Ein KI-Anbieter schreibt die Antworten und trainiert nicht mit deinen Nachrichten."
+      }
+    },
+    "ask": {
+      "home": {
+        "a": "Was sollte ich als Nächstes lernen?",
+        "b": "Wie läuft es in meinen Kursen?"
+      },
+      "course": {
+        "a": "Hilf mir, einen Kurs zu wählen",
+        "b": "Was muss ich vorher wissen?"
+      },
+      "lesson": {
+        "a": "Erklär dieses Thema einfach",
+        "b": "Gib mir ein Beispiel zum Ausprobieren"
+      },
+      "notebook": {
+        "a": "Hilf mir, den Fehler in meinem Notebook zu beheben",
+        "b": "Erklär, was mein Code macht"
+      },
+      "quiz": {
+        "a": "Gib mir einen Tipp für dieses Quiz",
+        "b": "Welches Quiz soll ich probieren?"
+      },
+      "competition": {
+        "a": "Wie funktionieren Wettbewerbe?",
+        "b": "Erklär die Bewertungsmetrik"
+      },
+      "dataset": {
+        "a": "Finde einen Datensatz für Einsteiger",
+        "b": "Was könnte ich hier analysieren?"
+      },
+      "rewards": {
+        "a": "Wie verdiene ich mehr Tokens?",
+        "b": "Wie hoch sind mein Guthaben und Level?"
+      },
+      "studio": {
+        "a": "Wie laufen meine Kurse?",
+        "b": "Hilf mir, einen neuen Kurs zu gliedern"
+      },
+      "studioGrading": {
+        "a": "Was muss noch bewertet werden?",
+        "b": "Wie schreibe ich hilfreiches Feedback?"
+      },
+      "studioEarnings": {
+        "a": "Wie funktionieren Creator-Einnahmen?",
+        "b": "Welche meiner Kurse laufen am besten?"
+      },
+      "org": {
+        "a": "Wie läuft es in meiner Organisation?",
+        "b": "Welche Kurse haben wir?"
+      },
+      "orgPeople": {
+        "a": "Wie funktionieren Rollen und Richtlinien?",
+        "b": "Wie lade ich Personen ein?"
+      },
+      "orgReports": {
+        "a": "Wo gibt es Rückstände?",
+        "b": "Fass den Fortschritt dieses Monats zusammen"
+      },
+      "admin": {
+        "a": "Was braucht heute Aufmerksamkeit?",
+        "b": "Wo verwalte ich Feature-Flags?"
+      },
+      "adminQueues": {
+        "a": "Was steht in der Prüfliste?",
+        "b": "Welche Wallets sind markiert?"
+      }
+    }
   }
 }

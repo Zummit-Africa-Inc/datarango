@@ -446,6 +446,13 @@
     font-family: inherit;
   }
 
+  /* Only a maths font can draw roots and stretched brackets. */
+  math,
+  math * {
+    font-family: math;
+    letter-spacing: normal;
+  }
+
   a,
   button {
     cursor: pointer;
@@ -507,6 +514,47 @@
 .mono-data {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* Prism's tokens, always on the dark band. */
+.code-tokens {
+  & .comment,
+  & .prolog,
+  & .doctype {
+    color: var(--on-band-muted);
+    font-style: italic;
+  }
+  & .keyword,
+  & .atrule,
+  & .important,
+  & .tag {
+    color: color-mix(in oklab, var(--primary) 45%, var(--on-band));
+  }
+  & .string,
+  & .char,
+  & .attr-value,
+  & .regex,
+  & .inserted {
+    color: #6ee7b7;
+  }
+  & .number,
+  & .boolean,
+  & .constant {
+    color: #fcd34d;
+  }
+  & .function,
+  & .builtin,
+  & .class-name,
+  & .property,
+  & .attr-name {
+    color: #7dd3fc;
+  }
+  & .deleted {
+    color: #fca5a5;
+  }
+  & .string-interpolation .interpolation {
+    color: var(--on-band);
+  }
 }
 
 .caption-upper {

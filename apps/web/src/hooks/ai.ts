@@ -36,7 +36,7 @@ export interface HelperCitation {
 }
 
 interface HelperSession {
-  session: { sessionId: string };
+  session: { id: string };
 }
 
 export const createHelperSession = (courseId: string) =>

@@ -6465,5 +6465,207 @@
     "creating": "A criar…",
     "create": "Criar organização",
     "country": "País"
+  },
+  "chatbot": {
+    "name": "Assistente",
+    "open": "Abrir o assistente",
+    "close": "Fechar",
+    "back": "Voltar",
+    "greeting": "Como posso ajudar hoje?",
+    "tabs": {
+      "home": "Início",
+      "messages": "Conversas",
+      "help": "Ajuda"
+    },
+    "tiles": {
+      "talk": "Falar com o assistente",
+      "chat": "Conversar com o assistente"
+    },
+    "newChat": "Iniciar nova conversa",
+    "untitled": "Nova conversa",
+    "recent": "Conversas recentes",
+    "pinned": "Fixadas",
+    "noChats": "As suas conversas aparecerão aqui.",
+    "pin": "Fixar",
+    "unpin": "Desafixar",
+    "delete": "Eliminar",
+    "deleteConfirm": "Eliminar esta conversa de vez?",
+    "cancel": "Cancelar",
+    "loading": "A carregar…",
+    "latest": "Ir para a mais recente",
+    "you": "Você",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "thinking": "A pensar…",
+    "stopped": "Você interrompeu esta resposta.",
+    "refused": "O assistente não pode ajudar com isso.",
+    "retry": "Tentar novamente",
+    "placeholder": "A sua mensagem…",
+    "send": "Enviar",
+    "stop": "Parar",
+    "usage": "{used} de {limit} tokens gratuitos usados hoje",
+    "disclaimer": "A IA pode errar. Confirme os detalhes importantes.",
+    "files": {
+      "attach": "Anexar um ficheiro",
+      "remove": "Remover {name}",
+      "notebook": "Vê {name}",
+      "type": "Só pode anexar ficheiros de texto, código, CSV e notebooks.",
+      "size": "Esse ficheiro tem mais de 1 MB.",
+      "count": "Pode anexar até {count} ficheiros.",
+      "unreadable": "Não foi possível ler {name}."
+    },
+    "voice": {
+      "listening": "Estou a ouvir…",
+      "paused": "Prima o microfone e fale.",
+      "blocked": "O microfone está bloqueado. Permita-o no navegador ou escreva.",
+      "failed": "Não consegui ouvir. Tente de novo ou escreva.",
+      "privacy": "O navegador converte a voz em texto e pode usar o serviço do fabricante.",
+      "keyboard": "Escrever",
+      "cancel": "Cancelar",
+      "send": "Enviar o que disse",
+      "start": "Começar a ouvir",
+      "stop": "Parar de ouvir"
+    },
+    "activity": {
+      "learning": "A ver os cursos…",
+      "practice": "A ver os questionários…",
+      "arena": "A ver competições e conjuntos de dados…",
+      "rewards": "A verificar os seus tokens e progresso…",
+      "org": "A verificar a sua organização…",
+      "platform": "A verificar a plataforma…"
+    },
+    "action": {
+      "done": "Concluído",
+      "failed": "Não funcionou. Tente a partir da página.",
+      "enroll_course": {
+        "label": "Inscrever-me",
+        "hint": "Curso gratuito"
+      },
+      "favorite_course": {
+        "label": "Guardar",
+        "hint": "Adicionar aos favoritos"
+      },
+      "join_competition": {
+        "label": "Participar",
+        "hint": "Competição"
+      },
+      "open_page": {
+        "label": "Abrir",
+        "hint": "Ir para esta página"
+      }
+    },
+    "off": {
+      "title": "Ative a IA para conversar",
+      "body": "A IA está desligada até que a ative. É gratuita até um limite diário e pode desligá-la nas definições.",
+      "orgAdmin": "A IA está desligada na sua organização. Ao ativá-la, fica disponível para os membros.",
+      "orgMember": "A IA está desligada na sua organização. Um administrador com acesso às definições pode ativá-la.",
+      "privacy": "As suas mensagens, ficheiros anexados, o código do notebook aberto e o que o assistente consulta são enviados a um fornecedor de IA para escrever a resposta. Não são usados para treinar modelos.",
+      "enable": "Ativar IA"
+    },
+    "errors": {
+      "quota": "Já usou o limite de IA de hoje. Renova-se amanhã.",
+      "monthly": "O limite de IA deste mês acabou. Renova-se no dia 1.",
+      "busy": "Demasiadas mensagens de uma vez. Aguarde um momento e tente de novo.",
+      "tooLong": "A mensagem é demasiado longa. Encurte-a ou anexe menos ficheiros.",
+      "failed": "O assistente não conseguiu responder. Tente daqui a pouco.",
+      "unavailable": "O assistente está indisponível de momento."
+    },
+    "help": {
+      "title": "O que o assistente pode fazer",
+      "learner": {
+        "title": "Ajudar a aprender",
+        "body": "Explicar ideias, ver o código do notebook aberto, dar pistas nos questionários da biblioteca e encontrar cursos, dados e o seu progresso."
+      },
+      "limits": {
+        "title": "Com o que não ajuda",
+        "body": "Código de competições em que participa, questionários vigiados e exercícios ou testes avaliados de um curso."
+      },
+      "studio": {
+        "title": "Ajudar a criar",
+        "body": "Consultar os seus cursos, o desempenho dos alunos e o que falta avaliar, e ajudar a planear e escrever."
+      },
+      "org": {
+        "title": "Ajudar a gerir a sua organização",
+        "body": "Responder a perguntas sobre cursos, relatórios e avaliação. Só vê o que a sua função permite."
+      },
+      "admin": {
+        "title": "Ajudar a gerir a plataforma",
+        "body": "Mostrar a fila de revisão e as carteiras sinalizadas e levá-lo à página certa. Só vê o que as suas permissões permitem."
+      },
+      "actions": {
+        "title": "Você mantém o controlo",
+        "body": "O assistente pode sugerir um passo, mas nada acontece até premir o botão. Nunca elimina, paga ou submete nada."
+      },
+      "privacy": {
+        "title": "Os seus dados",
+        "body": "As conversas são privadas e pode eliminá-las. Um fornecedor de IA escreve as respostas e não treina com as suas mensagens."
+      }
+    },
+    "ask": {
+      "home": {
+        "a": "O que devo aprender a seguir?",
+        "b": "Como estou nos meus cursos?"
+      },
+      "course": {
+        "a": "Ajude-me a escolher um curso",
+        "b": "O que preciso saber antes?"
+      },
+      "lesson": {
+        "a": "Explique este tema de forma simples",
+        "b": "Dê-me um exemplo para tentar"
+      },
+      "notebook": {
+        "a": "Ajude-me a corrigir o erro no notebook",
+        "b": "Explique o que o meu código faz"
+      },
+      "quiz": {
+        "a": "Dê-me uma pista para este questionário",
+        "b": "Que questionário devo tentar?"
+      },
+      "competition": {
+        "a": "Como funcionam as competições?",
+        "b": "Explique a métrica de avaliação"
+      },
+      "dataset": {
+        "a": "Encontre dados para iniciantes",
+        "b": "O que posso analisar aqui?"
+      },
+      "rewards": {
+        "a": "Como ganho mais tokens?",
+        "b": "Qual é o meu saldo e nível?"
+      },
+      "studio": {
+        "a": "Como estão os meus cursos?",
+        "b": "Ajude-me a estruturar um curso novo"
+      },
+      "studioGrading": {
+        "a": "O que falta avaliar?",
+        "b": "Como escrevo feedback útil?"
+      },
+      "studioEarnings": {
+        "a": "Como funcionam os ganhos dos criadores?",
+        "b": "Quais dos meus cursos têm melhor desempenho?"
+      },
+      "org": {
+        "a": "Como está a minha organização?",
+        "b": "Que cursos temos?"
+      },
+      "orgPeople": {
+        "a": "Como funcionam as funções e políticas?",
+        "b": "Como convido pessoas?"
+      },
+      "orgReports": {
+        "a": "Onde há atrasos?",
+        "b": "Resuma o progresso deste mês"
+      },
+      "admin": {
+        "a": "O que precisa de atenção hoje?",
+        "b": "Onde faço a gestão das funcionalidades?"
+      },
+      "adminQueues": {
+        "a": "O que está na fila de revisão?",
+        "b": "Que carteiras estão sinalizadas?"
+      }
+    }
   }
 }
