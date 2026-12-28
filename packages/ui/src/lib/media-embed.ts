@@ -73,6 +73,9 @@ export const embedUrl = (platform: string, url: string): string | null => {
   }
 };
 
+/** canva.com and its subdomains, not a site whose name merely ends the same. */
+export const isCanvaHost = (host: string) => host === "canva.com" || host.endsWith(".canva.com");
+
 /** An embeddable address for a slide deck link (Google Slides, Canva, PDF). */
 export const slidesEmbedUrl = (url: string): string | null => {
   const u = parse(url);
@@ -81,7 +84,7 @@ export const slidesEmbedUrl = (url: string): string | null => {
     const id = u.pathname.split("/d/")[1]?.split("/")[0];
     return id ? `https://docs.google.com/presentation/d/${id}/embed` : null;
   }
-  if (u.hostname.endsWith("canva.com") && u.pathname.includes("/design/")) {
+  if (isCanvaHost(u.hostname) && u.pathname.includes("/design/")) {
     return `${u.origin}${u.pathname.replace(/\/(edit|view)\/?$/, "")}/view?embed`;
   }
   return u.toString();

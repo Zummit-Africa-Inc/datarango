@@ -47,6 +47,8 @@ describe("slidesEmbedUrl", () => {
       "https://www.canva.com/design/abc/xyz/edit",
       "https://www.canva.com/design/abc/xyz/view?embed",
     ],
+    ["https://canva.com/design/abc/xyz/view", "https://canva.com/design/abc/xyz/view?embed"],
+    ["https://notcanva.com/design/abc/edit", "https://notcanva.com/design/abc/edit"],
     ["https://cdn.test/deck.pdf", "https://cdn.test/deck.pdf"],
     ["javascript:alert(1)", null],
   ])("%s", (url, embed) => {
