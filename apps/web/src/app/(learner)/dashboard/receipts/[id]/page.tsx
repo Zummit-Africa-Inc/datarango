@@ -7,20 +7,25 @@ import { useParams } from "next/navigation";
 
 import { Button, PageLayout, Skeleton, findCountry, useFormatMoney } from "@datarango/ui";
 
-import { PurchaseStatus } from "@/components/billing/billing-settings";
-import { useMyCoursePurchases } from "@/hooks/creators";
-import { useCourseTree } from "@/hooks/learning";
+import { PaymentStatus, PaymentTitle } from "@/components/billing/payments";
+import { useBillingDetails } from "@/hooks/creators";
+import { usePayments } from "@/hooks/payments";
 
 const BACK = "/dashboard/settings?tab=billing&view=purchases";
 
-/** A receipt for one course bought with cash: printable, and billed as given at checkout. */
+/**
+ * A receipt for one payment, printable. A course is billed as given at
+ * checkout; a plan or tokens, which don't ask, to the saved billing details.
+ */
 export default function ReceiptPage() {
   const t = useTranslations("receipt");
   const formatMoney = useFormatMoney();
   const id = useParams<{ id: string }>().id;
-  const { data, isLoading } = useMyCoursePurchases();
-  const purchase = data?.purchases.find((p) => p.id === id);
-  const { data: tree } = useCourseTree(purchase?.courseId ?? "");
+  const { payments, seller, isLoading, isError, retry } = usePayments();
+  const saved = useBillingDetails();
+  const payment = payments.find(
+    (p) => p.id === id && (p.status === "paid" || p.status === "refunded"),
+  );
 
   const back = (
     <Link
@@ -32,7 +37,7 @@ export default function ReceiptPage() {
     </Link>
   );
 
-  if (isLoading) {
+  if (isLoading || saved.isLoading) {
     return (
       <PageLayout title={t("title")}>
         <Skeleton skeleton="page" />
@@ -40,22 +45,31 @@ export default function ReceiptPage() {
     );
   }
 
-  if (!purchase) {
+  if (!payment) {
     return (
       <PageLayout title={t("title")}>
         {back}
-        <p className="text-muted-foreground text-sm">{t("notFound")}</p>
+        {isError ? (
+          <div className="flex flex-wrap items-center gap-3 text-sm" role="alert">
+            <p>{t("loadFailed")}</p>
+            <Button variant="outline" size="sm" onClick={retry}>
+              {t("retry")}
+            </Button>
+          </div>
+        ) : (
+          <p className="text-muted-foreground text-sm">{t("notFound")}</p>
+        )}
       </PageLayout>
     );
   }
 
-  const b = purchase.billing;
-  const total = formatMoney(purchase.amountMinor, purchase.currency);
-  const date = new Date(purchase.completedAt ?? purchase.createdAt).toLocaleDateString();
+  const b = payment.kind === "course" ? payment.billing : saved.data?.details;
+  const money = (minor: number) => formatMoney(minor, payment.currency);
+  const date = new Date(payment.at).toLocaleDateString();
 
   return (
     <PageLayout
-      title={t("numbered", { number: purchase.receiptNumber ?? purchase.id.slice(0, 8) })}
+      title={t("numbered", { number: payment.receiptNumber })}
       subtitle={date}
       actions={[
         <Button key="print" variant="outline" onClick={() => window.print()}>
@@ -89,19 +103,36 @@ export default function ReceiptPage() {
           </div>
           <div className="space-y-1 text-end text-sm">
             <p className="caption-upper text-muted-foreground">{t("from")}</p>
-            <p className="text-foreground font-medium">Datarango</p>
-            <PurchaseStatus status={purchase.status} />
+            <p className="text-foreground font-medium">{seller.name}</p>
+            {seller.address && <p>{seller.address}</p>}
+            {seller.registrationNumber && (
+              <p className="text-muted-foreground">
+                {t("registration", { number: seller.registrationNumber })}
+              </p>
+            )}
+            {seller.taxId && (
+              <p className="text-muted-foreground">{t("taxId", { taxId: seller.taxId })}</p>
+            )}
+            <PaymentStatus status={payment.status} />
           </div>
         </div>
 
         <div className="border-border border-t pt-4 text-sm">
           <div className="flex items-start justify-between gap-4">
-            <span className="text-foreground">{tree?.course.title ?? t("course")}</span>
-            <span className="tabular-nums">{total}</span>
+            <span className="text-foreground">
+              <PaymentTitle payment={payment} />
+            </span>
+            <span className="tabular-nums">{money(payment.amountMinor - payment.vatMinor)}</span>
           </div>
+          {payment.vatMinor > 0 && (
+            <div className="text-muted-foreground mt-2 flex items-center justify-between gap-4">
+              <span>{t("vat", { percent: payment.vatPercent })}</span>
+              <span className="tabular-nums">{money(payment.vatMinor)}</span>
+            </div>
+          )}
           <div className="border-border mt-4 flex items-center justify-between border-t pt-4 font-semibold">
             <span>{t("total")}</span>
-            <span className="tabular-nums">{total}</span>
+            <span className="tabular-nums">{money(payment.amountMinor)}</span>
           </div>
         </div>
       </section>

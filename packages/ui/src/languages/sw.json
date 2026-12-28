@@ -1011,14 +1011,13 @@
       "save": "Hifadhi taarifa",
       "saving": "Inahifadhi…",
       "saved": "Taarifa za malipo zimehifadhiwa",
-      "purchasesTitle": "Manunuzi",
-      "noPurchases": "Bado hujanunua kozi kwa pesa.",
+      "purchasesTitle": "Malipo",
+      "noPurchases": "Bado hujalipia chochote.",
       "aCourse": "Kozi",
       "receipt": "Risiti",
       "status": {
         "pending": "Inasubiri",
         "paid": "Imelipwa",
-        "granted": "Imelipwa",
         "declined": "Imekataliwa",
         "refunded": "Imerejeshwa"
       },
@@ -1045,7 +1044,11 @@
         "otherBank": "Benki nyingine (iandike)",
         "swiftInvalid": "Msimbo wa SWIFT/BIC una herufi na tarakimu 8 au 11, kama GTBINGLA.",
         "swiftFilled": "Umejazwa kwa makao makuu ya benki yako. Uthibitishe na benki yako na uubadilishe ikiwa tawi lako linatumia mwingine."
-      }
+      },
+      "tokens": "{count, plural, one {tokeni #} other {tokeni #}}",
+      "plan": "Mpango, {from} hadi {to}",
+      "loadFailed": "Hatukuweza kupakia malipo yako yote.",
+      "retry": "Jaribu tena"
     },
     "toast": {
       "profileSaved": "Wasifu umehifadhiwa",
@@ -4554,7 +4557,13 @@
       "payNow": "Tumia Lipa ili kuilipa sasa.",
       "askOwner": "Mmiliki au msimamizi mwenye org.billing.manage anaweza kuilipa.",
       "transferTitle": "Lipa kwa uhamisho wa benki",
-      "transferBody": "Tuma kiasi chote kwenye akaunti hii na utaje <strong>{number}</strong> kama kumbukumbu. Tutaweka ankara kuwa imelipwa pesa zikifika."
+      "transferBody": "Tuma kiasi chote kwenye akaunti hii na utaje <strong>{number}</strong> kama kumbukumbu. Tutaweka ankara kuwa imelipwa pesa zikifika.",
+      "from": "Kutoka kwa",
+      "billedTo": "Imetozwa kwa",
+      "taxId": "Nambari ya mlipakodi: {taxId}",
+      "registration": "Nambari ya usajili {number}",
+      "subtotal": "Jumla ndogo",
+      "vat": "VAT ({percent}%)"
     },
     "billing": {
       "title": "Malipo",
@@ -4630,7 +4639,8 @@
         "bySeats": "Bei kulingana na idadi ya nafasi",
         "addCountry": "Ongeza nchi ya shirika lako kwenye <link>Mipangilio</link> ili uone mipango ya sarafu yako pekee.",
         "otherTitle": "Chagua mpango mwingine",
-        "otherBody": "Hutozwi chochote kwa ule ambao hukulipia."
+        "otherBody": "Hutozwi chochote kwa ule ambao hukulipia.",
+        "vatAdded": "Pamoja na VAT {percent}%"
       },
       "seats": {
         "title": "Badilisha nafasi",
@@ -4719,7 +4729,8 @@
         "chargeAll": "Lipa {amount} na uwaongeze",
         "chargeNote": "Bado hawana ufikiaji wa mpango. Wanachama wapya hutozwa kiotomatiki ndani ya dakika moja au mbili.",
         "overLimit": "Mpango huu unaishia watu {max, number}. <link>Wasiliana na timu ya mauzo</link> kuhusu mpango mkubwa zaidi."
-      }
+      },
+      "plusVat": "{amount} + VAT {percent}%"
     },
     "settings": {
       "title": "Mipangilio",
@@ -5112,13 +5123,16 @@
     "numbered": "Risiti {number}",
     "back": "Malipo",
     "print": "Chapa",
-    "notFound": "Hatukupata risiti hiyo miongoni mwa manunuzi yako.",
+    "notFound": "Hatukupata risiti hiyo kati ya malipo yako.",
     "billedTo": "Imetozwa kwa",
     "from": "Kutoka kwa",
-    "noDetails": "Hakuna taarifa za malipo zilizotolewa kwa ununuzi huu.",
+    "noDetails": "Hakuna maelezo ya bili yaliyotolewa kwa malipo haya.",
     "taxId": "Nambari ya mlipakodi: {taxId}",
-    "course": "Kozi",
-    "total": "Jumla iliyolipwa"
+    "total": "Jumla iliyolipwa",
+    "vat": "VAT ({percent}%)",
+    "registration": "Nambari ya usajili {number}",
+    "loadFailed": "Hatukuweza kupakia malipo yako yote.",
+    "retry": "Jaribu tena"
   },
   "certificateView": {
     "label": "Cheti cha {course}",

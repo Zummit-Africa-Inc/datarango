@@ -36,7 +36,7 @@ import { InvoiceBadge } from "@/components/invoice-badge";
 import { useSalesUrl } from "@/hooks/sales-url";
 import { MemberBilling, MemberPrice } from "@/components/member-billing";
 import { UnseatedMembers } from "@/components/unseated-members";
-import { useFormatDate } from "@/components/console-ui";
+import { useFormatDate, useFormatBeforeVat } from "@/components/console-ui";
 import { useTabParam } from "@datarango/ui";
 import {
   useCancelSubscription,
@@ -212,6 +212,7 @@ const Summary = ({
   const t = useTranslations("console.billing.summary");
   const formatDate = useFormatDate();
   const formatMoney = useFormatMoney();
+  const beforeVat = useFormatBeforeVat();
   const perPeriod = usePerPeriod();
   const licensed = seats?.licensed ?? subscription.licensedSeats;
   const used = seats?.consumed ?? subscription.consumedSeats;
@@ -293,7 +294,7 @@ const Summary = ({
           {due.length
             ? formatMoney(dueTotal, due[0]!.currency)
             : seats
-              ? formatMoney(seats.renewalAmountMinor, seats.currency)
+              ? beforeVat(seats.renewalAmountMinor, seats.currency, seats.vatPercent)
               : formatDate(subscription.currentPeriodEnd)}
         </p>
         <p className="text-muted-foreground mt-1 text-sm">
@@ -548,6 +549,7 @@ const NoSubscription = ({
                 onSubscribe={() => subscribe.mutate({ planCode: plan.code, seats: seatsFor(plan) })}
                 pending={subscribe.isPending}
                 plan={plan}
+                vatPercent={data?.vat?.[plan.currency] ?? 0}
                 seatInput={
                   byMember(plan) ? (
                     <MemberPrice members={members ?? 0} plan={plan} />
@@ -601,8 +603,10 @@ const PlanCard = ({
   valid,
   pending,
   onSubscribe,
+  vatPercent,
 }: {
   plan: Plan;
+  vatPercent: number;
   /** The plan for an organization of this size. */
   suggested: boolean;
   seatInput: React.ReactNode;
@@ -627,10 +631,17 @@ const PlanCard = ({
       </div>
       {/* An Enterprise plan carries no price of its own: the seat bands do. */}
       {selfServe ? (
-        <p className="text-foreground mono-data text-xl">
-          {formatMoney(plan.unitAmountMinor, plan.currency)}
-          <span className="text-muted-foreground ms-1 text-sm">{perPeriod(plan)}</span>
-        </p>
+        <div>
+          <p className="text-foreground mono-data text-xl">
+            {formatMoney(plan.unitAmountMinor, plan.currency)}
+            <span className="text-muted-foreground ms-1 text-sm">{perPeriod(plan)}</span>
+          </p>
+          {vatPercent > 0 && plan.unitAmountMinor > 0 && (
+            <p className="text-muted-foreground mt-0.5 text-xs">
+              {t("vatAdded", { percent: vatPercent })}
+            </p>
+          )}
+        </div>
       ) : (
         <p className="text-foreground text-sm font-medium">{t("bySeats")}</p>
       )}
@@ -669,7 +680,7 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
   const salesUrl = useSalesUrl();
   const tc = useTranslations("console.common");
   const formatDate = useFormatDate();
-  const formatMoney = useFormatMoney();
+  const beforeVat = useFormatBeforeVat();
   const setSeats = useSetSeats();
   const [value, setValue] = useState(String(seats.licensed));
 
@@ -774,7 +785,7 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
                 preview.prorationMinor > 0 ? (
                   t.rich("preview", {
                     count: next - seats.licensed,
-                    amount: formatMoney(preview.prorationMinor, preview.currency),
+                    amount: beforeVat(preview.prorationMinor, preview.currency, preview.vatPercent),
                     remaining: preview.daysRemaining,
                     total: preview.daysInPeriod,
                     strong: (chunks) => <strong className="text-foreground">{chunks}</strong>,
@@ -799,7 +810,11 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
           {preview?.repricedUnitAmountMinor != null && (
             <p className="text-success mt-1 text-xs">
               {t("repriced", {
-                amount: formatMoney(preview.repricedUnitAmountMinor, preview.currency),
+                amount: beforeVat(
+                  preview.repricedUnitAmountMinor,
+                  preview.currency,
+                  preview.vatPercent,
+                ),
               })}
             </p>
           )}
@@ -825,7 +840,7 @@ const SeatControl = ({ seats, canManage }: { seats: SeatLedger; canManage: boole
           {t.rich("queued", {
             count: seats.pendingLicensed,
             date: formatDate(seats.renewsOn),
-            amount: formatMoney(seats.renewalAmountMinor, seats.currency),
+            amount: beforeVat(seats.renewalAmountMinor, seats.currency, seats.vatPercent),
             strong: (chunks) => <strong className="text-foreground">{chunks}</strong>,
           })}
         </p>

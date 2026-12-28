@@ -3,8 +3,9 @@
 import { useTranslations } from "next-intl";
 
 import { usePermission } from "@datarango/auth";
-import { Button, useFormatMoney } from "@datarango/ui";
+import { Button } from "@datarango/ui";
 
+import { useFormatBeforeVat } from "@/components/console-ui";
 import { useAssignSeats, type SeatLedger } from "@/hooks/billing";
 import { useSalesUrl } from "@/hooks/sales-url";
 import { memberLabel, useOrgMembers } from "@/hooks/orgs";
@@ -29,7 +30,7 @@ export const UnseatedMembers = ({
 }) => {
   const t = useTranslations("console.billing.unseated");
   const tp = useTranslations("console.billing.people");
-  const formatMoney = useFormatMoney();
+  const beforeVat = useFormatBeforeVat();
   const salesUrl = useSalesUrl();
   const canViewMembers = usePermission("org.members.view");
   const { data: members } = useOrgMembers(canViewMembers ? orgId : null);
@@ -81,7 +82,7 @@ export const UnseatedMembers = ({
             onClick={() => assign.mutate({ userIds: unseated.map((m) => m.userId) })}
             size="sm"
           >
-            {tp("chargeAll", { amount: formatMoney(cost, seats.currency) })}
+            {tp("chargeAll", { amount: beforeVat(cost, seats.currency, seats.vatPercent) })}
           </Button>
         )}
         {canManage && missing <= 0 && unseated.length > 1 && unseated.length <= MAX_AT_ONCE && (

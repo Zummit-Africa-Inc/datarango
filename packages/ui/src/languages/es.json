@@ -1011,14 +1011,13 @@
       "save": "Guardar datos",
       "saving": "Guardando…",
       "saved": "Datos de facturación guardados",
-      "purchasesTitle": "Compras",
-      "noPurchases": "Aún no has comprado ningún curso con dinero.",
+      "purchasesTitle": "Pagos",
+      "noPurchases": "Todavía no has pagado nada.",
       "aCourse": "Un curso",
       "receipt": "Recibo",
       "status": {
         "pending": "Pendiente",
         "paid": "Pagado",
-        "granted": "Pagado",
         "declined": "Rechazado",
         "refunded": "Reembolsado"
       },
@@ -1045,7 +1044,11 @@
         "otherBank": "Otro banco (escríbelo)",
         "swiftInvalid": "Un código SWIFT/BIC tiene 8 u 11 letras y números, como GTBINGLA.",
         "swiftFilled": "Completado con la sede de tu banco. Confírmalo con tu banco y cámbialo si tu sucursal usa otro."
-      }
+      },
+      "tokens": "{count, plural, one {# token} other {# tokens}}",
+      "plan": "Plan, del {from} al {to}",
+      "loadFailed": "No pudimos cargar todos tus pagos.",
+      "retry": "Reintentar"
     },
     "toast": {
       "profileSaved": "Perfil guardado",
@@ -4554,7 +4557,13 @@
       "payNow": "Usa Pagar para saldarla ahora.",
       "askOwner": "Un propietario o administrador con org.billing.manage puede pagarla.",
       "transferTitle": "Pagar por transferencia bancaria",
-      "transferBody": "Envía el importe completo a esta cuenta e indica <strong>{number}</strong> como referencia. Marcaremos la factura como pagada cuando llegue el dinero."
+      "transferBody": "Envía el importe completo a esta cuenta e indica <strong>{number}</strong> como referencia. Marcaremos la factura como pagada cuando llegue el dinero.",
+      "from": "De",
+      "billedTo": "Facturado a",
+      "taxId": "Identificación fiscal: {taxId}",
+      "registration": "N.º de registro {number}",
+      "subtotal": "Subtotal",
+      "vat": "IVA ({percent} %)"
     },
     "billing": {
       "title": "Facturación",
@@ -4630,7 +4639,8 @@
         "bySeats": "Precio según el número de licencias",
         "addCountry": "Añade el país de tu organización en <link>Configuración</link> para ver solo los planes en tu moneda.",
         "otherTitle": "Elegir otro plan",
-        "otherBody": "No se cobra nada por el que no pagaste."
+        "otherBody": "No se cobra nada por el que no pagaste.",
+        "vatAdded": "Más {percent} % de IVA"
       },
       "seats": {
         "title": "Cambiar licencias",
@@ -4719,7 +4729,8 @@
         "chargeAll": "Pagar {amount} y agregarlas",
         "chargeNote": "Todavía no tienen el acceso del plan. A los miembros nuevos se les cobra automáticamente en uno o dos minutos.",
         "overLimit": "Este plan llega a {max, number} personas. <link>Habla con ventas</link> sobre uno más grande."
-      }
+      },
+      "plusVat": "{amount} + {percent} % de IVA"
     },
     "settings": {
       "title": "Configuración",
@@ -5112,13 +5123,16 @@
     "numbered": "Recibo {number}",
     "back": "Facturación",
     "print": "Imprimir",
-    "notFound": "No encontramos ese recibo entre tus compras.",
+    "notFound": "No encontramos ese recibo entre tus pagos.",
     "billedTo": "Facturado a",
     "from": "De",
-    "noDetails": "No se indicaron datos de facturación para esta compra.",
+    "noDetails": "No se dieron datos de facturación para este pago.",
     "taxId": "Identificación fiscal: {taxId}",
-    "course": "Curso",
-    "total": "Total pagado"
+    "total": "Total pagado",
+    "vat": "IVA ({percent} %)",
+    "registration": "N.º de registro {number}",
+    "loadFailed": "No pudimos cargar todos tus pagos.",
+    "retry": "Reintentar"
   },
   "certificateView": {
     "label": "Certificado de {course}",

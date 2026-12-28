@@ -5,7 +5,7 @@ import { ArrowLeft, Check, Copy } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
-import { Button, Label, cn } from "@datarango/ui";
+import { Button, Label, cn, useFormatMoney } from "@datarango/ui";
 
 /**
  * Shared pieces for the console's list and form screens, in the admin app's
@@ -238,3 +238,13 @@ export const BackButton = ({ href, label }: { href: string; label: string }) => 
     </Link>
   </Button>
 );
+
+/** An amount before VAT, saying so where VAT will be added to it: "₦10,000 + 7.5% VAT". */
+export const useFormatBeforeVat = () => {
+  const t = useTranslations("console.billing");
+  const formatMoney = useFormatMoney();
+  return (minor: number, currency: string, vatPercent = 0) => {
+    const amount = formatMoney(minor, currency);
+    return vatPercent > 0 && minor > 0 ? t("plusVat", { amount, percent: vatPercent }) : amount;
+  };
+};

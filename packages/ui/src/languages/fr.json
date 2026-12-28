@@ -1011,14 +1011,13 @@
       "save": "Enregistrer les informations",
       "saving": "Enregistrement…",
       "saved": "Informations de facturation enregistrées",
-      "purchasesTitle": "Achats",
-      "noPurchases": "Vous n'avez pas encore acheté de cours en argent.",
+      "purchasesTitle": "Paiements",
+      "noPurchases": "Vous n'avez encore rien payé.",
       "aCourse": "Un cours",
       "receipt": "Reçu",
       "status": {
         "pending": "En attente",
         "paid": "Payé",
-        "granted": "Payé",
         "declined": "Refusé",
         "refunded": "Remboursé"
       },
@@ -1045,7 +1044,11 @@
         "otherBank": "Autre banque (à saisir)",
         "swiftInvalid": "Un code SWIFT/BIC comporte 8 ou 11 lettres et chiffres, par exemple GTBINGLA.",
         "swiftFilled": "Rempli pour le siège de votre banque. Vérifiez-le auprès de votre banque et modifiez-le si votre agence en utilise un autre."
-      }
+      },
+      "tokens": "{count, plural, one {# jeton} other {# jetons}}",
+      "plan": "Abonnement, du {from} au {to}",
+      "loadFailed": "Impossible de charger tous vos paiements.",
+      "retry": "Réessayer"
     },
     "toast": {
       "profileSaved": "Profil enregistré",
@@ -4554,7 +4557,13 @@
       "payNow": "Utilisez Payer pour la régler maintenant.",
       "askOwner": "Un propriétaire ou un administrateur disposant de org.billing.manage peut la payer.",
       "transferTitle": "Payer par virement bancaire",
-      "transferBody": "Envoyez le montant total sur ce compte en indiquant <strong>{number}</strong> comme référence. Nous marquons la facture comme payée dès réception de l'argent."
+      "transferBody": "Envoyez le montant total sur ce compte en indiquant <strong>{number}</strong> comme référence. Nous marquons la facture comme payée dès réception de l'argent.",
+      "from": "Émis par",
+      "billedTo": "Facturé à",
+      "taxId": "Numéro fiscal : {taxId}",
+      "registration": "N° d'immatriculation {number}",
+      "subtotal": "Sous-total",
+      "vat": "TVA ({percent} %)"
     },
     "billing": {
       "title": "Facturation",
@@ -4630,7 +4639,8 @@
         "bySeats": "Prix selon le nombre de places",
         "addCountry": "Ajoutez le pays de votre organisation dans les <link>Paramètres</link> pour ne voir que les formules dans votre devise.",
         "otherTitle": "Choisir une autre offre",
-        "otherBody": "Rien n'est facturé pour celle que vous n'avez pas payée."
+        "otherBody": "Rien n'est facturé pour celle que vous n'avez pas payée.",
+        "vatAdded": "Plus {percent} % de TVA"
       },
       "seats": {
         "title": "Modifier les places",
@@ -4719,7 +4729,8 @@
         "chargeAll": "Payer {amount} et les ajouter",
         "chargeNote": "Ces personnes n'ont pas encore l'accès de la formule. Les nouveaux membres sont facturés automatiquement en une ou deux minutes.",
         "overLimit": "Cette formule s'arrête à {max, number} personnes. <link>Contactez l'équipe commerciale</link> pour une formule plus grande."
-      }
+      },
+      "plusVat": "{amount} + {percent} % de TVA"
     },
     "settings": {
       "title": "Paramètres",
@@ -5112,13 +5123,16 @@
     "numbered": "Reçu {number}",
     "back": "Facturation",
     "print": "Imprimer",
-    "notFound": "Nous n'avons pas trouvé ce reçu parmi vos achats.",
+    "notFound": "Ce reçu ne figure pas parmi vos paiements.",
     "billedTo": "Facturé à",
     "from": "Émis par",
-    "noDetails": "Aucune information de facturation n'a été fournie pour cet achat.",
+    "noDetails": "Aucune information de facturation n'a été fournie pour ce paiement.",
     "taxId": "Numéro fiscal : {taxId}",
-    "course": "Cours",
-    "total": "Total payé"
+    "total": "Total payé",
+    "vat": "TVA ({percent} %)",
+    "registration": "N° d'immatriculation {number}",
+    "loadFailed": "Impossible de charger tous vos paiements.",
+    "retry": "Réessayer"
   },
   "certificateView": {
     "label": "Certificat pour {course}",

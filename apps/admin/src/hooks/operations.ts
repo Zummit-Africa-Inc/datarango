@@ -372,7 +372,10 @@ export interface OrgInvoice {
   number: number;
   status: OrgInvoiceStatus;
   currency: string;
+  /** What is paid, VAT included. */
   totalMinor: number;
+  vatMinor?: number;
+  vatPercent?: number;
   periodStart: string;
   periodEnd: string;
   dueOn: string;
@@ -406,6 +409,13 @@ export interface OrgInvoiceSend {
 export interface OrgInvoiceDetail {
   invoice: OrgInvoice;
   lines: OrgInvoiceLine[];
+  /** The business that issued it. What isn't set in the settings is null. */
+  seller?: {
+    name: string;
+    taxId?: string | null;
+    registrationNumber?: string | null;
+    address?: string | null;
+  };
   sends: OrgInvoiceSend[];
 }
 

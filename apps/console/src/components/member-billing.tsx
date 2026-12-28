@@ -6,7 +6,7 @@ import { Users } from "lucide-react";
 
 import { Button, formatInvoiceNumber, useFormatMoney } from "@datarango/ui";
 
-import { useFormatDate } from "@/components/console-ui";
+import { useFormatDate, useFormatBeforeVat } from "@/components/console-ui";
 import { usePayInvoice, type Plan, type SeatLedger } from "@/hooks/billing";
 import { useSalesUrl } from "@/hooks/sales-url";
 
@@ -36,6 +36,7 @@ export const MemberBilling = ({ seats, canManage }: { seats: SeatLedger; canMana
   const t = useTranslations("console.billing.people");
   const formatDate = useFormatDate();
   const formatMoney = useFormatMoney();
+  const beforeVat = useFormatBeforeVat();
   const pay = usePayInvoice();
   const link = useSalesLink();
   const people = seats.members ?? seats.consumed;
@@ -54,7 +55,7 @@ export const MemberBilling = ({ seats, canManage }: { seats: SeatLedger; canMana
         <p>
           {t.rich("renewal", {
             date: formatDate(seats.renewsOn),
-            amount: formatMoney(seats.renewalAmountMinor, seats.currency),
+            amount: beforeVat(seats.renewalAmountMinor, seats.currency, seats.vatPercent),
             strong,
           })}{" "}
           {people < min && t("minimum", { min })}
@@ -63,7 +64,10 @@ export const MemberBilling = ({ seats, canManage }: { seats: SeatLedger; canMana
           {full
             ? t.rich("full", { max: max ?? 0, link })
             : seats.available === 0 && nextMemberMinor
-              ? t.rich("adding", { amount: formatMoney(nextMemberMinor, seats.currency), strong })
+              ? t.rich("adding", {
+                  amount: beforeVat(nextMemberMinor, seats.currency, seats.vatPercent),
+                  strong,
+                })
               : null}
         </p>
       </div>
