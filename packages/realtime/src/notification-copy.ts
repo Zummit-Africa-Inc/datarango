@@ -63,7 +63,8 @@ export const useCategoryLabel = () => {
       : t("general");
 };
 
-const notificationCopy = (entry: InboxEntry, t: Translate): NotificationCopy => {
+/** Exported for its tests; components use {@link useNotificationCopy}. */
+export const notificationCopy = (entry: InboxEntry, t: Translate): NotificationCopy => {
   const { payload } = entry;
 
   switch (entry.template) {
@@ -184,11 +185,9 @@ const notificationCopy = (entry: InboxEntry, t: Translate): NotificationCopy => 
       return {
         title: text(payload, "title") ?? t("broadcast"),
         body: text(payload, "body"),
-        // Only our own pages or https links: never javascript:, and "//host" is another site.
-        href:
-          link && ((link.startsWith("/") && !link.startsWith("//")) || link.startsWith("https://"))
-            ? link
-            : undefined,
+        // Only our own pages or https links: never javascript:, and "//host" is another
+        // site (browsers read "/\host" the same way).
+        href: link && (/^\/(?![/\\])/.test(link) || link.startsWith("https://")) ? link : undefined,
       };
     }
 

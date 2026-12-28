@@ -33,7 +33,8 @@ export const readNotebook = async (sessionId: string, path: string): Promise<Not
   return res.content;
 };
 
-// Keepalive bodies are capped at 64 KiB per page; leave room for anything else in flight.
+// Keepalive bodies are capped at 64 KiB per page, counted in bytes, not characters;
+// leave room for anything else in flight.
 const KEEPALIVE_MAX = 48 * 1024;
 
 /**
@@ -48,7 +49,8 @@ export const saveNotebook = (
   { unloading = false }: { unloading?: boolean } = {},
 ) => {
   const body = { type: "notebook", format: "json", content };
-  const keepalive = unloading && JSON.stringify(body).length <= KEEPALIVE_MAX;
+  const keepalive =
+    unloading && new TextEncoder().encode(JSON.stringify(body)).length <= KEEPALIVE_MAX;
   return getApi().put<ContentsEntry>(contentsUrl(sessionId, path), body, { keepalive });
 };
 

@@ -1,3 +1,7 @@
+import { embedUrl, youtubeId } from "@datarango/ui";
+
+export { embedUrl };
+
 /**
  * Where a video or audio lesson's media lives, and how a learner will see it.
  * Mirrors the server's MediaPlatforms: the platform is stored with the link,
@@ -98,10 +102,10 @@ export const detectPlatform = (kind: MediaKind, url: string): string | null => {
   return match?.id ?? "direct";
 };
 
-/** Why a link doesn't fit the chosen platform, or null when it does. */
 /** What's wrong with a media link: a key under courseBuilder.lesson.problems. */
 export type LinkProblem = "notUrl" | "wrongHost";
 
+/** Why a link doesn't fit the chosen platform, or null when it does. */
 export const linkProblem = (kind: MediaKind, platform: string, url: string): LinkProblem | null => {
   if (!url.trim()) return null;
   const u = parse(url);
@@ -111,57 +115,6 @@ export const linkProblem = (kind: MediaKind, platform: string, url: string): Lin
     return "wrongHost";
   }
   return null;
-};
-
-const youtubeId = (u: URL) => {
-  if (u.hostname.endsWith("youtu.be")) return u.pathname.slice(1).split("/")[0] || null;
-  if (
-    u.pathname.startsWith("/embed/") ||
-    u.pathname.startsWith("/shorts/") ||
-    u.pathname.startsWith("/live/")
-  ) {
-    return u.pathname.split("/")[2] || null;
-  }
-  return u.searchParams.get("v");
-};
-
-/**
- * The embeddable address for a link, so the editor can preview exactly what
- * learners will see. Null for uploads and direct files (those use a native
- * player) and for links that don't name a playable item.
- */
-export const embedUrl = (platform: string, url: string): string | null => {
-  const u = parse(url);
-  if (!u) return null;
-  switch (platform) {
-    case "youtube": {
-      const id = youtubeId(u);
-      return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
-    }
-    case "vimeo": {
-      const id = u.pathname.split("/").find((part) => /^\d+$/.test(part));
-      // dnt: Vimeo's "do not track", so the player sets no tracking cookies.
-      return id ? `https://player.vimeo.com/video/${id}?dnt=1` : null;
-    }
-    case "loom": {
-      const id = u.pathname.split("/").pop();
-      return id ? `https://www.loom.com/embed/${id}` : null;
-    }
-    case "wistia": {
-      const id = u.pathname.split("/").pop();
-      return id ? `https://fast.wistia.net/embed/iframe/${id}` : null;
-    }
-    case "soundcloud":
-      return `https://w.soundcloud.com/player/?url=${encodeURIComponent(u.toString())}`;
-    case "spotify":
-      return u.hostname.startsWith("open.") && !u.pathname.startsWith("/embed")
-        ? `https://open.spotify.com/embed${u.pathname}`
-        : u.toString();
-    case "apple_podcasts":
-      return `https://embed.podcasts.apple.com${u.pathname}${u.search}`;
-    default:
-      return null;
-  }
 };
 
 const OEMBED: Record<string, (url: string) => string> = {
