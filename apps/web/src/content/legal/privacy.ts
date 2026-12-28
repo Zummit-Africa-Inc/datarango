@@ -4,7 +4,7 @@ import type { LegalDoc } from "./types";
 const { privacy, support } = BUSINESS.emails;
 
 export const PRIVACY_POLICY: LegalDoc = {
-  updated: "2026-12-21",
+  updated: "2026-12-28",
   intro: `This policy explains what personal information Datarango collects when you use our website, web apps (learning, the organization console and the creator studio) and mobile apps, why we collect it, who we share it with, and the choices and rights you have. In short: we collect what the service needs to work, we do not sell your information, and you can see, correct or delete it.`,
   sections: [
     {
@@ -69,6 +69,10 @@ export const PRIVACY_POLICY: LegalDoc = {
                 "Your consent, given in cookie settings or on the embed itself",
               ],
               [
+                "Understand how our website and learning app are used, with Google Analytics",
+                "Your consent, given in cookie settings, which you can withdraw at any time",
+              ],
+              [
                 "Keep the service secure, prevent fraud, cheating and abuse, and enforce our terms",
                 "Legitimate interests in protecting you, other users and Datarango",
               ],
@@ -122,6 +126,10 @@ export const PRIVACY_POLICY: LegalDoc = {
                 "AI features, only when turned on; organizations that bring their own AI key use the provider they choose",
               ],
               ["Google and GitHub", "Sign-in, if you choose to use them"],
+              [
+                "Google Analytics",
+                "Measuring how our website and learning app are used, only after you allow it",
+              ],
               [
                 "Apple, Google (Firebase) and Expo; your browser's push service",
                 "Delivering push notifications to devices where you allowed them",

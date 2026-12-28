@@ -7,7 +7,7 @@ import type { LegalDoc } from "./types";
  * from the persisted stores. Add a row whenever something new is stored.
  */
 export const COOKIE_POLICY: LegalDoc = {
-  updated: "2026-12-21",
+  updated: "2026-12-28",
   intro: `This policy explains the cookies and similar technologies Datarango uses, what each one is for, and how you can control them. Cookies are small files a website stores in your browser. We also use your browser's local storage and session storage, which work in a similar way, and a service worker for push notifications. We call all of these "cookies" below.`,
   sections: [
     {
@@ -18,7 +18,7 @@ export const COOKIE_POLICY: LegalDoc = {
           list: [
             `Strictly necessary: needed to sign you in, keep your session secure, remember the choices you make (such as language, theme and your cookie settings) and run features you ask for. They are always on, because the service cannot work without them.`,
             `Embedded content: videos, audio and slides that course creators embed from other services, such as YouTube or Vimeo. Those services may set their own cookies. They load only after you allow them, either in cookie settings or by choosing to load a single item.`,
-            `Analytics: we do not use analytics or advertising cookies today. If we add analytics, they will stay off until you allow them, and we will update this policy first.`,
+            `Analytics: on our website and learning app, Google Analytics shows us which pages people use and where they came from. It stays off, and nothing is sent to Google, until you allow it. We do not use advertising cookies, and we do not let Google use this information for ads.`,
           ],
         },
         `We honor the Global Privacy Control signal: if your browser sends it, optional cookies stay off unless you turn them on yourself.`,
@@ -69,6 +69,12 @@ export const COOKIE_POLICY: LegalDoc = {
                 "Session",
               ],
               ["NEXT_LOCALE", "The language you chose.", "Strictly necessary cookie", "1 year"],
+              [
+                "_ga, _ga_*",
+                "Google Analytics: tells one visitor from another with a random number, and groups page views into visits.",
+                "Analytics cookie, only if you allow it",
+                "Up to 2 years, or until you turn analytics off",
+              ],
             ],
           },
         },

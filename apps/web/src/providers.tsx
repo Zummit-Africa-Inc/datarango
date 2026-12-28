@@ -12,6 +12,9 @@ import {
 } from "@datarango/auth";
 import { CookieConsent, ThemeProvider, Toaster } from "@datarango/ui";
 
+import { GoogleAnalytics } from "@/components/google-analytics";
+import { GA_ID } from "@/lib/analytics";
+
 const auth = createAuthClient();
 
 configureApi({
@@ -36,7 +39,8 @@ export const Providers = ({ children }: { children: ReactNode }) => {
       <ApiProvider orgId={activeOrgId}>
         <SessionProvider loadSession={loadSession}>
           {children}
-          <CookieConsent />
+          <CookieConsent categories={GA_ID ? ["embeds", "analytics"] : ["embeds"]} />
+          {GA_ID && <GoogleAnalytics id={GA_ID} />}
           <Toaster />
         </SessionProvider>
       </ApiProvider>

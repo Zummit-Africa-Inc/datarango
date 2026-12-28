@@ -90,7 +90,7 @@ jobs:
   # NEXT_PUBLIC_* are inlined into the client bundle at build time, so the
   # public URLs come from repository variables (Settings → Secrets and
   # variables → Actions → Variables): PUBLIC_API_URL, WEB_URL, CONSOLE_URL,
-  # STUDIO_URL, ADMIN_URL. The job is skipped until PUBLIC_API_URL is set,
+  # STUDIO_URL, ADMIN_URL, and GA_ID for analytics on web. The job is skipped until PUBLIC_API_URL is set,
   # rather than shipping images that point browsers at localhost.
   image:
     needs: [verify, smoke]
@@ -138,6 +138,7 @@ jobs:
             NEXT_PUBLIC_APP_URL=${{ vars[matrix.url_var] }}
             NEXT_PUBLIC_WEB_URL=${{ vars.WEB_URL }}
             NEXT_PUBLIC_VAPID_PUBLIC_KEY=${{ vars.VAPID_PUBLIC_KEY }}
+            NEXT_PUBLIC_GA_ID=${{ vars.GA_ID }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           # Per-app scope: the four builds share the install layers but would
