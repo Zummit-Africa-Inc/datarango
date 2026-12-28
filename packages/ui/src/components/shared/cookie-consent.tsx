@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState, type ReactNode } from "react";
 
+import { isCanvaHost } from "../../lib/media-embed";
 import { cn } from "../../lib/utils";
 import { globalPrivacyControl, useConsent, useCookiePreferences } from "../../store/cookies";
 import { Button } from "../ui/button";
@@ -256,7 +257,7 @@ export const embedProviderName = (platformOrUrl: string): string => {
   try {
     const host = new URL(platformOrUrl).hostname.replace(/^www\./, "");
     if (host === "docs.google.com") return "Google Slides";
-    if (host.endsWith("canva.com")) return "Canva";
+    if (isCanvaHost(host)) return "Canva";
     return host;
   } catch {
     return platformOrUrl;
