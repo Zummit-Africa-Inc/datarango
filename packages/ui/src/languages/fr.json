@@ -1714,6 +1714,7 @@
     "banner": {
       "title": "Cookies sur Datarango",
       "body": "Nous utilisons les cookies nécessaires au fonctionnement de Datarango, par exemple pour rester connecté. Avec votre accord, nous chargeons aussi des vidéos et des présentations de services comme YouTube, qui peuvent déposer leurs propres cookies. <link>Politique relative aux cookies</link>",
+      "bodyAnalytics": "Nous utilisons les cookies nécessaires au fonctionnement de Datarango, par exemple pour rester connecté. Avec votre accord, nous utilisons aussi Google Analytics pour voir comment le site est utilisé, et nous chargeons des vidéos et des présentations de services comme YouTube, qui peuvent déposer leurs propres cookies. <link>Politique relative aux cookies</link>",
       "customize": "Choisir les cookies"
     },
     "title": "Paramètres des cookies",
@@ -1728,7 +1729,7 @@
     },
     "analytics": {
       "label": "Mesure d’audience",
-      "description": "Nous aide à comprendre comment le site est utilisé."
+      "description": "Nous aide à comprendre comment le site est utilisé, avec Google Analytics. Jamais pour la publicité."
     },
     "rejectAll": "Refuser les facultatifs",
     "acceptAll": "Tout accepter",

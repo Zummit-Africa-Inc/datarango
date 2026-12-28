@@ -1714,6 +1714,7 @@
     "banner": {
       "title": "Vidakuzi kwenye Datarango",
       "body": "Tunatumia vidakuzi ambavyo Datarango inahitaji ili kufanya kazi, kama kukuweka umeingia. Kwa ruhusa yako, pia tunapakia video na slaidi kutoka huduma kama YouTube, ambazo zinaweza kuweka vidakuzi vyao. <link>Sera ya vidakuzi</link>",
+      "bodyAnalytics": "Tunatumia vidakuzi ambavyo Datarango inahitaji ili kufanya kazi, kama kukuweka umeingia. Kwa ruhusa yako, pia tunatumia Google Analytics kuona jinsi tovuti inavyotumika, na tunapakia video na slaidi kutoka huduma kama YouTube, ambazo zinaweza kuweka vidakuzi vyao. <link>Sera ya vidakuzi</link>",
       "customize": "Chagua vidakuzi"
     },
     "title": "Mipangilio ya vidakuzi",
@@ -1728,7 +1729,7 @@
     },
     "analytics": {
       "label": "Takwimu",
-      "description": "Hutusaidia kuelewa jinsi tovuti inavyotumika."
+      "description": "Hutusaidia kuelewa jinsi tovuti inavyotumika, kwa Google Analytics. Haitumiki kamwe kwa matangazo."
     },
     "rejectAll": "Kataa vya hiari",
     "acceptAll": "Kubali vyote",

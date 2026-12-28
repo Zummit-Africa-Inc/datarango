@@ -33,14 +33,14 @@ interface CookieConsentProps {
   /** Where the cookie policy lives; the web app serves it at /cookie-policy. */
   policyHref?: string;
   /**
-   * Optional categories offered in settings. Analytics is left out until
-   * something actually uses it: a switch for nothing would mislead.
+   * Optional categories offered in settings. Offer analytics only where
+   * something uses it: a switch for nothing would mislead.
    */
   categories?: ("embeds" | "analytics")[];
 }
 
 /**
- * The cookie banner, shown until the visitor makes a choice, and the settings
+ * The cookie banner, shown until the visitor has chosen for every category offered, and the settings
  * dialog behind it (also opened by `CookieSettingsButton`). Accepting and
  * rejecting are equally easy, nothing optional is on by default, and a
  * browser sending Global Privacy Control counts as rejecting.
@@ -51,7 +51,7 @@ export const CookieConsent = ({
 }: CookieConsentProps) => {
   const t = useTranslations("cookies");
   const mounted = useMounted();
-  const decidedAt = useCookiePreferences((state) => state.decidedAt);
+  const asked = useCookiePreferences((state) => state.asked);
   const preferences = useCookiePreferences((state) => state.preferences);
   const decide = useCookiePreferences((state) => state.decide);
   const settingsOpen = useCookiePreferences((state) => state.settingsOpen);
@@ -60,11 +60,14 @@ export const CookieConsent = ({
   const [draft, setDraft] = useState(preferences);
   const titleId = useId();
 
+  const unasked = categories.filter((category) => !asked.includes(category));
+  const unaskedKey = unasked.join();
+
   useEffect(() => {
-    if (mounted && decidedAt === null && globalPrivacyControl()) {
-      decide({ embeds: false, analytics: false });
+    if (mounted && unaskedKey && globalPrivacyControl()) {
+      decide(Object.fromEntries(unaskedKey.split(",").map((category) => [category, false])));
     }
-  }, [mounted, decidedAt, decide]);
+  }, [mounted, unaskedKey, decide]);
 
   useEffect(() => {
     if (settingsOpen) setDraft(preferences);
@@ -80,7 +83,7 @@ export const CookieConsent = ({
 
   return (
     <>
-      {decidedAt === null && !settingsOpen && (
+      {unasked.length > 0 && !settingsOpen && (
         <section
           aria-labelledby={titleId}
           className="bg-background border-border fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-xl border p-4 shadow-lg sm:p-5"
@@ -89,7 +92,7 @@ export const CookieConsent = ({
             {t("banner.title")}
           </h2>
           <p className="text-foreground-muted mt-1 text-sm leading-relaxed">
-            {t.rich("banner.body", {
+            {t.rich(categories.includes("analytics") ? "banner.bodyAnalytics" : "banner.body", {
               link: (chunks) => <PolicyLink href={policyHref}>{chunks}</PolicyLink>,
             })}
           </p>
