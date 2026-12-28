@@ -1,6 +1,6 @@
 "use client";
 
-import MuxPlayer from "@mux/mux-player-react";
+import { SignedPlayer } from "@datarango/media";
 import {
   AppWindow,
   Check,
@@ -134,7 +134,7 @@ export const kindOf = (kind: string) =>
   LESSON_KIND[kind as LessonKind] ?? { icon: FileText, label: kind || "Item" };
 
 /** Video or audio as a learner gets it: the media library's player, the platform's embed, or a native player. */
-const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {
+const MediaPlayer = ({ lesson, playback }: { lesson: ReviewLesson; playback: string }) => {
   const isVideo = lesson.kind === "video";
   const url = (isVideo ? lesson.videoUrl : lesson.audioUrl) ?? "";
   const platform = lesson.mediaPlatform ?? "direct";
@@ -142,9 +142,8 @@ const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {
   if (lesson.muxPlaybackId) {
     return (
       <div className="border-border overflow-hidden rounded-xs border bg-black">
-        <MuxPlayer
-          playbackId={lesson.muxPlaybackId}
-          streamType="on-demand"
+        <SignedPlayer
+          source={`${playback}/${lesson.id}/playback`}
           audio={!isVideo}
           metadata={{ video_id: lesson.id, video_title: lesson.title }}
           accentColor="var(--primary)"
@@ -190,7 +189,14 @@ const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {
 };
 
 /** The lesson's own content, played or rendered the way learners see it. */
-export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
+export const LessonContent = ({
+  lesson,
+  playback = "/staff/courses/lessons",
+}: {
+  lesson: ReviewLesson;
+  /** Where this screen's videos are signed: the review queue has its own permission. */
+  playback?: string;
+}) => {
   switch (lesson.kind) {
     case "text":
       return text(lesson.body) ? (
@@ -203,7 +209,7 @@ export const LessonContent = ({ lesson }: { lesson: ReviewLesson }) => {
       const url = lesson.kind === "video" ? lesson.videoUrl : lesson.audioUrl;
       return (
         <div className="space-y-3 text-sm">
-          <MediaPlayer lesson={lesson} />
+          <MediaPlayer lesson={lesson} playback={playback} />
           {lesson.muxPlaybackId ? (
             <p className="text-muted-foreground">Uploaded to the media library.</p>
           ) : (

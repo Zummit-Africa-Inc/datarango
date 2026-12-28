@@ -1,18 +1,26 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { signOut } from "./sign-out";
-
 const fetchMock = vi.fn();
 const assign = vi.fn();
 
 beforeEach(() => {
   vi.stubGlobal("fetch", fetchMock);
-  vi.stubGlobal("window", { location: { assign } });
+  vi.stubGlobal("window", {
+    location: { assign },
+    localStorage: { getItem: () => null, setItem: () => undefined, removeItem: () => undefined },
+    addEventListener: vi.fn(),
+    setTimeout,
+    clearTimeout,
+  });
+  // Signing out is once per page: each test gets its own.
+  vi.resetModules();
 });
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.resetAllMocks();
 });
+
+const signOut = async () => (await import("./sign-out")).signOut();
 
 const paths = () =>
   fetchMock.mock.calls.map(([url]) => String(url).replace(/^https?:\/\/[^/]+/, ""));
@@ -22,7 +30,7 @@ describe("signOut", () => {
     // An older accounts still answers with Trustaige's logout, which strands people there.
     fetchMock.mockResolvedValue(Response.json({ endSessionUrl: "https://id.test/end" }));
     await signOut();
-    expect(paths()).toEqual(["/auth/staff/logout", "/api/auth/signout"]);
+    expect(paths().sort()).toEqual(["/api/auth/signout", "/auth/staff/logout"]);
     expect(assign).toHaveBeenCalledWith("/signin");
   });
 

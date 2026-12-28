@@ -56,7 +56,7 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
           avatarUrl: user?.avatarUrl,
           role: "Creator",
         }}
-        onSignOut={() => auth.signOut()}
+        onSignOut={() => auth.signOut("/signin")}
       >
         {children}
       </AppShell>

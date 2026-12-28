@@ -1,18 +1,10 @@
-import { TUNNEL_HEADERS } from "@datarango/ui";
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+import { createAuthClient } from "@datarango/auth";
+
+const auth = createAuthClient({ logoutPath: "/auth/staff/logout" });
 
 /**
  * Ends the staff session on accounts and this app's tokens, then goes to this
  * app's sign-in page. Trustaige's own session can outlive it, so accounts makes
  * Trustaige ask for the passkey at every staff sign-in.
  */
-export const signOut = async () => {
-  await fetch(`${API_URL}/auth/staff/logout`, {
-    method: "POST",
-    credentials: "include",
-    headers: TUNNEL_HEADERS,
-  }).catch(() => undefined);
-  // Not auth.signOut(): it navigates to "/" itself, racing the redirect below.
-  await fetch("/api/auth/signout", { method: "POST" }).catch(() => undefined);
-  window.location.assign("/signin");
-};
+export const signOut = () => auth.signOut("/signin");

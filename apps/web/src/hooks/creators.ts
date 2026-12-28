@@ -174,6 +174,7 @@ export const useBuyCourse = (courseId: string) =>
     invalidates: [
       ["learning-enrollments"],
       ["learning-progress", courseId],
+      ["learning-course-tree", courseId],
       ["course-purchases"],
       BILLING_DETAILS,
     ],
@@ -187,7 +188,7 @@ export const useConfirmCoursePurchase = () =>
   useApi.mutation<{ reference: string }, PurchaseResult>(
     "/economy/billing/course-purchases/confirm",
     {
-      invalidates: [["learning-enrollments"], ["course-purchases"]],
+      invalidates: [["learning-enrollments"], ["learning-course-tree"], ["course-purchases"]],
       toast: { error: false },
     },
   );

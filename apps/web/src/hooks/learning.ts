@@ -191,7 +191,11 @@ export const useDiscoverCourses = (options: {
     },
   );
 
-/** Course syllabus. Readable for any published course, enrolled or not. */
+/**
+ * Course syllabus. Readable for any published course, enrolled or not; without
+ * enrolling, lessons that aren't previews carry their outline only (no text,
+ * media or files).
+ */
 export const useCourseTree = (courseId: string) =>
   useApi.query<CourseTree>(treeKey(courseId), `/learning/catalog/courses/${courseId}/tree`, {
     orgScoped: false,
@@ -208,7 +212,8 @@ export const useMyEnrollments = () =>
 export const useEnroll = (courseId: string) => {
   const t = useTranslations("toasts");
   return useApi.mutation<void, Enrollment>(`/learning/enrollment/courses/${courseId}`, {
-    invalidates: [ENROLLMENTS, progressKey(courseId)],
+    // The tree too: its lessons were closed until now.
+    invalidates: [ENROLLMENTS, progressKey(courseId), treeKey(courseId)],
     toast: { success: t("enrolled") },
   });
 };
