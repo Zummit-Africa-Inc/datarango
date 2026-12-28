@@ -72,6 +72,7 @@ import {
   type PriceOverride,
   type SeatChange,
   type SubscriptionStatus,
+  toMinor,
 } from "@/hooks/operations";
 
 /**
@@ -543,7 +544,7 @@ const PriceOverrideForm = ({
   const [reasonTouched, setReasonTouched] = useState(false);
   const t = useTranslations("admin.priceOverride");
   const reasonValid = reason.trim().length >= OVERRIDE_REASON_MIN;
-  const minor = Math.round(Number.parseFloat(amount) * 100);
+  const minor = toMinor(amount) ?? Number.NaN;
   const busy = set.isPending || remove.isPending;
   // What the service said about the override it just saved. Non-blocking: the
   // price is in force; these are for staff to check it against the deal.

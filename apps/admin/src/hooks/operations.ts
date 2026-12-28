@@ -654,11 +654,12 @@ export const useStaffSubscriptions = (filters: {
     },
   );
 
-/** Major units typed into a form → minor units, or null when it isn't a price. */
-export const toMinor = (major: string) => {
-  const value = Number.parseFloat(major);
-  return Number.isFinite(value) && value >= 0 ? Math.round(value * 100) : null;
-};
+/**
+ * Major units typed into a form → minor units, or null when it isn't a price.
+ * All of it has to be the number: "1.250.000" is refused, not read as 1.25.
+ */
+export const toMinor = (major: string) =>
+  /^(\d+\.?\d*|\.\d+)$/.test(major.trim()) ? Math.round(Number(major) * 100) : null;
 
 export const useSetPriceOverride = () =>
   useApi.mutation<

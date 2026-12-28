@@ -26,101 +26,27 @@ import { useCourseTitles } from "@/hooks/course-titles";
 import { useGroupTitle, usePermissionLabel } from "@/hooks/orgs";
 import {
   COURSE_PREFIX,
-  COURSE_SCOPED_ACTIONS,
   useCreatePolicy,
   useUpdatePolicy,
   type OrgPolicy,
   type PolicyEffect,
   type PolicyStatement,
 } from "@/hooks/policies";
-
-const MAX_STATEMENTS = 20;
-
-const blankStatement = (): PolicyStatement => ({ effect: "allow", actions: [], resources: ["*"] });
-
-/** `*` and `org.<area>.*` against the catalog, like the server does. */
-export const expandAction = (action: string, catalog: string[]) =>
-  action === "*"
-    ? catalog
-    : action.endsWith(".*")
-      ? catalog.filter((p) => p.startsWith(action.slice(0, -1)))
-      : catalog.includes(action)
-        ? [action]
-        : [];
-
-/** In the editor an empty list means "specific courses, none picked yet". */
-const isOrgWide = (s: PolicyStatement) => s.resources.includes("*");
-
-const canScopeToCourses = (s: PolicyStatement, catalog: string[]) => {
-  const expanded = s.actions.flatMap((a) => expandAction(a, catalog));
-  return expanded.length > 0 && expanded.every((a) => COURSE_SCOPED_ACTIONS.includes(a));
-};
-
-/** The first problem with the document, or null. Mirrors the server's checks. */
-/** What is wrong with a policy document: a dictionary key and its values. */
-type Problem = { key: string; values?: Record<string, string | number> };
-
-const problemWith = (statements: PolicyStatement[], catalog: string[]): Problem | null => {
-  if (statements.length === 0) return { key: "none" };
-  if (statements.length > MAX_STATEMENTS)
-    return { key: "tooMany", values: { max: MAX_STATEMENTS } };
-  for (const [i, s] of statements.entries()) {
-    const n = i + 1;
-    if (s.effect !== "allow" && s.effect !== "deny") return { key: "effect", values: { n } };
-    if (s.actions.length === 0) return { key: "noActions", values: { n } };
-    const unknown = s.actions.find((a) => expandAction(a, catalog).length === 0);
-    if (unknown) return { key: "unknownAction", values: { n, action: unknown } };
-    if (isOrgWide(s)) {
-      if (s.resources.length > 1) return { key: "starWithCourses", values: { n } };
-      continue;
-    }
-    if (s.resources.length === 0) return { key: "noCourses", values: { n } };
-    const bad = s.resources.find(
-      (r) =>
-        !r.startsWith(COURSE_PREFIX) || !/^[0-9a-f-]{36}$/i.test(r.slice(COURSE_PREFIX.length)),
-    );
-    if (bad) return { key: "badResource", values: { n, resource: bad } };
-    if (!canScopeToCourses(s, catalog)) return { key: "notScopable", values: { n } };
-  }
-  return null;
-};
-
-const isProblem = (value: PolicyStatement[] | Problem): value is Problem => !Array.isArray(value);
-
-const parseDocument = (text: string): PolicyStatement[] | Problem => {
-  let value: unknown;
-  try {
-    value = JSON.parse(text);
-  } catch (e) {
-    return { key: "invalidJson", values: { detail: (e as Error).message } };
-  }
-  const list = Array.isArray(value)
-    ? value
-    : (value as { statements?: unknown } | null)?.statements;
-  if (!Array.isArray(list)) return { key: "shape" };
-  const out: PolicyStatement[] = [];
-  for (const [i, raw] of list.entries()) {
-    const s = raw as Partial<Record<keyof PolicyStatement, unknown>>;
-    const strings = (v: unknown) =>
-      Array.isArray(v) && v.every((x) => typeof x === "string") ? (v as string[]) : null;
-    const actions = strings(s.actions);
-    const resources = s.resources === undefined ? ["*"] : strings(s.resources);
-    if (typeof s.effect !== "string" || !actions || !resources)
-      return { key: "statementShape", values: { n: i + 1 } };
-    out.push({
-      effect: s.effect.trim().toLowerCase() as PolicyEffect,
-      actions,
-      resources: resources.length === 0 ? ["*"] : resources,
-    });
-  }
-  return out;
-};
+import {
+  MAX_STATEMENTS,
+  blankStatement,
+  canScopeToCourses,
+  isOrgWide,
+  isProblem,
+  parseDocument,
+  problemWith,
+  toJson,
+  type Problem,
+} from "@/lib/policy-document";
 
 const EXAMPLE_PERMISSION = "org.reports.view";
 const EXAMPLE_AREA = "org.billing.*";
 const EXAMPLE_COURSE = "course:<id>";
-
-const toJson = (statements: PolicyStatement[]) => JSON.stringify({ statements }, null, 2);
 
 /**
  * Create or edit an access policy. The visual editor and the JSON view edit
