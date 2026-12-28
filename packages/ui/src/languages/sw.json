@@ -3251,11 +3251,14 @@
     "starting": "Inaanza…",
     "start": "Anzisha notebook",
     "empty": "Hakuna notebook inayoendeshwa",
-    "emptyHint": "Kuanzisha moja kunakupa kernel kwa hadi saa mbili. Inarudishwa baada ya dakika 15 bila shughuli — faili zako zinahifadhiwa, kernel haihifadhiwi.",
+    "emptyHint": "Kuanzisha moja kunakupa kernel kwa hadi saa mbili. Ukiacha kuitumia, inafungwa baada ya dakika chache: faili zako zinahifadhiwa, kernel haihifadhiwi.",
+    "idleWarning": "Bado upo? Notebook hii itafungwa baada ya {minutes, plural, one {dakika #} other {dakika #}}. Faili zako zinahifadhiwa, lakini vigezo vyako vitapotea.",
+    "keepOpen": "Iache wazi",
     "new": "Notebook mpya",
     "stopping": "Inasimamisha…",
     "stop": "Simamisha",
     "status": {
+      "queued": "Notebook zote zinatumika. Wewe ni nambari {position} kwenye foleni. Yako itaanza yenyewe, kwa hiyo acha ukurasa huu wazi.",
       "pending": {
         "label": "Kwenye foleni",
         "note": "Imekubaliwa — hakuna kinachoendeshwa bado."

@@ -104,9 +104,7 @@ export class KernelClient {
       onMessage: (data) => this.handle(data as Message),
       onStatusChange: (connected) => {
         if (connected) {
-          this.setStatus("idle");
-          // Ask rather than assume: a kernel we reattach to may be mid-run.
-          this.request("kernel_info_request", {});
+          void this.attach(`${base}/api/kernels/${kernel.id}`);
         } else {
           this.setStatus("disconnected");
           // Replies to anything in flight went with the old socket.
@@ -114,6 +112,23 @@ export class KernelClient {
         }
       },
     });
+  }
+
+  /**
+   * A kernel we reattach to may be mid-run, and says nothing until it is done,
+   * so its state is asked for. The request after it is answered once the kernel
+   * is free, which is what turns "busy" back to "idle".
+   */
+  private async attach(kernelPath: string): Promise<void> {
+    const channel = this.channel;
+    const state = await getApi()
+      .get<KernelModel>(kernelPath)
+      .then((model) => model.execution_state)
+      .catch(() => undefined);
+    // Disposed, or dropped again, while asking.
+    if (this.channel !== channel || this.current === "dead") return;
+    this.setStatus(state === "busy" ? "busy" : "idle");
+    this.request("kernel_info_request", {});
   }
 
   /** Runs code. Resolves once the kernel has replied and gone idle for it. */

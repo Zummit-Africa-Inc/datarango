@@ -3251,11 +3251,14 @@
     "starting": "Démarrage…",
     "start": "Lancer un notebook",
     "empty": "Aucun notebook en cours",
-    "emptyHint": "En lancer un vous donne un noyau pour deux heures maximum. Il est récupéré après 15 minutes d'inactivité — vos fichiers sont conservés, pas le noyau.",
+    "emptyHint": "En lancer un vous donne un noyau pour deux heures maximum. Si vous cessez de l'utiliser, il se ferme après quelques minutes : vos fichiers sont conservés, pas le noyau.",
+    "idleWarning": "Êtes-vous toujours là ? Ce notebook se ferme dans {minutes, plural, one {# minute} other {# minutes}}. Vos fichiers sont conservés, mais vos variables seront perdues.",
+    "keepOpen": "Le garder ouvert",
     "new": "Nouveau notebook",
     "stopping": "Arrêt…",
     "stop": "Arrêter",
     "status": {
+      "queued": "Tous les notebooks sont utilisés. Vous êtes numéro {position} dans la file. Le vôtre démarrera tout seul : gardez cette page ouverte.",
       "pending": {
         "label": "En file",
         "note": "Accepté — rien ne tourne encore."

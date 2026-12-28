@@ -13,11 +13,12 @@ import { DatasetHelpSheet } from "@/components/notebook/dataset-help-sheet";
 import {
   isLive,
   useCurrentSession,
-  useHeartbeat,
+  useKeepAlive,
   useRequestSession,
   useStopSession,
   type NotebookSession,
 } from "@/hooks/notebook";
+import { idleMinutesLeft } from "@/lib/notebook-idle";
 
 /**
  * The notebook session console.
@@ -68,11 +69,12 @@ const useOpenFile = () => {
 };
 
 const Notebooks = () => {
-  const { data, isLoading } = useCurrentSession();
+  const { data, isLoading, dataUpdatedAt } = useCurrentSession();
   const session = data?.session ?? null;
   const start = useRequestSession();
   const [file, openFile] = useOpenFile();
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
   const running = session?.status === "running";
   const t = useTranslations("notebooks");
   const tn = useTranslations("notebook");
@@ -118,7 +120,7 @@ const Notebooks = () => {
         <Skeleton skeleton="page" />
       ) : session ? (
         <>
-          <SessionCard session={session} />
+          <SessionCard session={session} fetchedAt={dataUpdatedAt} busy={busy} />
           {running && creator.error && (
             <p role="alert" className="text-destructive mt-3 text-sm">
               {tn("createFailed", { error: creator.error })}
@@ -131,6 +133,7 @@ const Notebooks = () => {
               onOpen={openFile}
               historyOpen={historyOpen}
               onHistoryOpenChange={setHistoryOpen}
+              onBusyChange={setBusy}
             />
           )}
         </>
@@ -189,52 +192,94 @@ const STATUS_VARIANT: Record<NotebookSession["status"], "success" | "outline" | 
   failed: "destructive",
 };
 
-const SessionCard = ({ session }: { session: NotebookSession }) => {
+interface SessionCardProps {
+  session: NotebookSession;
+  /** When `session` was fetched, on this browser's clock. */
+  fetchedAt: number;
+  /** Whether the kernel is running code. */
+  busy: boolean;
+}
+
+const SessionCard = ({ session, fetchedAt, busy }: SessionCardProps) => {
   const t = useTranslations("notebooks.status");
   const live = isLive(session);
-  const heartbeat = useHeartbeat(session.id);
-
-  // The client's half of the idle bargain: no heartbeat for 15 minutes and the
-  // reaper takes the kernel back. Sent on an interval rather than on activity so
-  // a long-running cell with nobody typing is not mistaken for an idle tab —
-  // closing the tab stops the beats, which is exactly the signal wanted.
-  const { mutate: beat } = heartbeat;
-  useEffect(() => {
-    if (!live) return;
-    const id = window.setInterval(() => beat(), 60_000);
-    return () => window.clearInterval(id);
-  }, [live, beat]);
+  const waiting = session.status === "pending";
+  const keepOpen = useKeepAlive(session, busy);
+  const closesAt =
+    session.status === "running" && typeof session.idleSecondsLeft === "number"
+      ? fetchedAt + session.idleSecondsLeft * 1000
+      : null;
 
   // One line: status, what it means, time left — the image off to the right.
   return (
-    <div className="border-border bg-card flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xs border px-4 py-2.5">
-      {session.status === "pending" || session.status === "starting" ? (
-        <Loader2 className="text-muted-foreground size-4 animate-spin" />
-      ) : session.status === "failed" ? (
-        <AlertTriangle className="text-destructive size-4" />
-      ) : (
-        <NotebookPen className="text-muted-foreground size-4" />
-      )}
-      <Badge variant={STATUS_VARIANT[session.status]}>{t(`${session.status}.label`)}</Badge>
-      <span className="text-muted-foreground text-sm">
-        {t(`${session.status}.note`)}
-        {live && (
-          <>
-            {" "}
-            (<Countdown expiresAt={session.expiresAt} />)
-          </>
+    <>
+      <IdleWarning closesAt={closesAt} onKeepOpen={() => keepOpen()} />
+      <div className="border-border bg-card flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xs border px-4 py-2.5">
+        {session.status === "pending" || session.status === "starting" ? (
+          <Loader2 className="text-muted-foreground size-4 animate-spin" />
+        ) : session.status === "failed" ? (
+          <AlertTriangle className="text-destructive size-4" />
+        ) : (
+          <NotebookPen className="text-muted-foreground size-4" />
         )}
-        {session.stoppedReason && (
-          <>
-            {" "}
-            {t.rich("reason", {
-              reason: session.stoppedReason,
-              b: (chunks) => <span className="text-foreground">{chunks}</span>,
-            })}
-          </>
-        )}
-      </span>
-      <code className="text-muted-foreground ms-auto font-mono text-xs">{session.image}</code>
+        <Badge variant={STATUS_VARIANT[session.status]}>{t(`${session.status}.label`)}</Badge>
+        <span className="text-muted-foreground text-sm">
+          {waiting && session.queuePosition
+            ? t("queued", { position: session.queuePosition })
+            : t(`${session.status}.note`)}
+          {live && !waiting && (
+            <>
+              {" "}
+              (<Countdown expiresAt={session.expiresAt} />)
+            </>
+          )}
+          {session.stoppedReason && (
+            <>
+              {" "}
+              {t.rich("reason", {
+                reason: session.stoppedReason,
+                b: (chunks) => <span className="text-foreground">{chunks}</span>,
+              })}
+            </>
+          )}
+        </span>
+        <code className="text-muted-foreground ms-auto font-mono text-xs">{session.image}</code>
+      </div>
+    </>
+  );
+};
+
+/** Asks before an unused notebook is closed. Any movement on the page answers it. */
+const IdleWarning = ({
+  closesAt,
+  onKeepOpen,
+}: {
+  closesAt: number | null;
+  onKeepOpen: () => void;
+}) => {
+  const t = useTranslations("notebooks");
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (closesAt === null) return;
+    setNow(Date.now());
+    const id = window.setInterval(() => setNow(Date.now()), 10_000);
+    return () => window.clearInterval(id);
+  }, [closesAt]);
+
+  const minutes = idleMinutesLeft(closesAt, now);
+  if (minutes === null) return null;
+
+  return (
+    <div
+      role="alert"
+      className="border-border bg-card mb-3 flex flex-wrap items-center gap-3 rounded-xs border px-4 py-3"
+    >
+      <AlertTriangle className="text-destructive size-4 shrink-0" />
+      <p className="text-foreground min-w-0 flex-1 text-sm">{t("idleWarning", { minutes })}</p>
+      <Button variant="outline" onClick={onKeepOpen}>
+        {t("keepOpen")}
+      </Button>
     </div>
   );
 };

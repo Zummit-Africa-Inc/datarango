@@ -1,7 +1,10 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { useApi } from "@datarango/api";
+
+import { BEAT_MS, shouldBeat } from "@/lib/notebook-idle";
 
 /**
  * Notebook sessions.
@@ -35,6 +38,10 @@ export interface NotebookSession {
   expiresAt: string;
   /** Why it ended. Set for `failed`, and for a `stopped` session the reaper claimed. */
   stoppedReason: string | null;
+  /** Place in line while every kernel is taken, 1 being next. */
+  queuePosition?: number | null;
+  /** Until the session is closed for want of a heartbeat, when it was fetched. */
+  idleSecondsLeft?: number | null;
 }
 
 /** Statuses that hold the quota — i.e. where "start a notebook" must not be offered. */
@@ -54,7 +61,8 @@ const CURRENT = ["notebook-session"];
  *
  * Polled while a session is coming up: `pending` → `starting` → `running` are
  * driven by the sandbox on its own schedule, so nothing pushes the transition to
- * the client. The interval is deliberately off once the session settles.
+ * the client. Slower in line, where the wait is minutes. Once running, a look a
+ * minute is what tells an idle tab that its session was closed.
  */
 export const useCurrentSession = () =>
   useApi.query<{ session: NotebookSession | null }>(CURRENT, "/notebook/sessions/current", {
@@ -62,6 +70,8 @@ export const useCurrentSession = () =>
     staleTime: 0,
     refetchInterval: (data) => {
       const status = data?.session?.status;
+      if (status === "running") return BEAT_MS;
+      if (status === "pending" && data?.session?.queuePosition) return 5000;
       return status === "pending" || status === "starting" || status === "stopping" ? 2000 : false;
     },
   });
@@ -85,6 +95,45 @@ export const useHeartbeat = (sessionId: string) =>
     invalidates: [CURRENT],
     toast: { success: undefined },
   });
+
+const ACTIVITY = ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"] as const;
+
+/**
+ * Sends the heartbeats: while somebody is using the page, while code is running,
+ * and while waiting in line. Returns a function that sends one now.
+ */
+export const useKeepAlive = (session: NotebookSession, busy: boolean) => {
+  const { mutate } = useHeartbeat(session.id);
+  const live = isLive(session);
+  const tab = useRef({ waiting: false, busy: false, lastActive: 0, lastBeat: 0 });
+  tab.current.waiting = session.status !== "running";
+  tab.current.busy = busy;
+
+  useEffect(() => {
+    if (!live) return;
+    const beat = () => {
+      tab.current.lastBeat = Date.now();
+      mutate();
+    };
+    // Opening the page is use.
+    beat();
+    const onActivity = () => {
+      tab.current.lastActive = Date.now();
+      // Coming back after a while should not wait for the next look.
+      if (tab.current.lastActive - tab.current.lastBeat >= BEAT_MS) beat();
+    };
+    const id = window.setInterval(() => {
+      if (shouldBeat(tab.current)) beat();
+    }, BEAT_MS);
+    for (const event of ACTIVITY) window.addEventListener(event, onActivity, { passive: true });
+    return () => {
+      window.clearInterval(id);
+      for (const event of ACTIVITY) window.removeEventListener(event, onActivity);
+    };
+  }, [live, mutate]);
+
+  return mutate;
+};
 
 export const useStopSession = (sessionId: string) => {
   const t = useTranslations("toasts");

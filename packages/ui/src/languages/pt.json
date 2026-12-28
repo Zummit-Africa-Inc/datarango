@@ -3251,11 +3251,14 @@
     "starting": "A iniciar…",
     "start": "Iniciar um notebook",
     "empty": "Nenhum notebook em execução",
-    "emptyHint": "Iniciar um dá-lhe um kernel durante até duas horas. É recuperado após 15 minutos de inatividade — os ficheiros ficam guardados, o kernel não.",
+    "emptyHint": "Iniciar um dá-lhe um kernel durante até duas horas. Se deixar de o usar, fecha ao fim de alguns minutos: os ficheiros ficam guardados, o kernel não.",
+    "idleWarning": "Ainda está aí? Este notebook fecha dentro de {minutes, plural, one {# minuto} other {# minutos}}. Os ficheiros ficam guardados, mas as variáveis perdem-se.",
+    "keepOpen": "Manter aberto",
     "new": "Novo notebook",
     "stopping": "A parar…",
     "stop": "Parar",
     "status": {
+      "queued": "Todos os notebooks estão em uso. É o número {position} na fila. O seu arranca sozinho, por isso mantenha esta página aberta.",
       "pending": {
         "label": "Em fila",
         "note": "Aceite — ainda nada está a correr."

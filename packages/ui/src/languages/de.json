@@ -3251,11 +3251,14 @@
     "starting": "Wird gestartet…",
     "start": "Notebook starten",
     "empty": "Kein Notebook aktiv",
-    "emptyHint": "Beim Starten erhältst du einen Kernel für bis zu zwei Stunden. Nach 15 Minuten Inaktivität wird er freigegeben – deine Dateien bleiben erhalten, der Kernel nicht.",
+    "emptyHint": "Beim Starten erhältst du einen Kernel für bis zu zwei Stunden. Wenn du ihn nicht mehr nutzt, wird er nach einigen Minuten geschlossen: Deine Dateien bleiben erhalten, der Kernel nicht.",
+    "idleWarning": "Bist du noch da? Dieses Notebook wird in {minutes, plural, one {# Minute} other {# Minuten}} geschlossen. Deine Dateien bleiben erhalten, deine Variablen gehen verloren.",
+    "keepOpen": "Geöffnet lassen",
     "new": "Neues Notebook",
     "stopping": "Wird gestoppt…",
     "stop": "Stoppen",
     "status": {
+      "queued": "Alle Notebooks sind belegt. Du bist Nummer {position} in der Warteschlange. Deins startet von selbst, lass diese Seite also geöffnet.",
       "pending": {
         "label": "In Warteschlange",
         "note": "Angenommen – es läuft noch nichts."

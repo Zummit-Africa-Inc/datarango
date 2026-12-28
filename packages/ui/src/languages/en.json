@@ -3251,11 +3251,14 @@
     "starting": "Starting…",
     "start": "Start a notebook",
     "empty": "No notebook running",
-    "emptyHint": "Starting one gives you a kernel for up to two hours. It's reclaimed after 15 minutes of inactivity — your files are kept, the kernel is not.",
+    "emptyHint": "Starting one gives you a kernel for up to two hours. If you stop using it, it closes after a few minutes: your files are kept, the kernel is not.",
+    "idleWarning": "Are you still there? This notebook closes in {minutes, plural, one {# minute} other {# minutes}}. Your files are kept, but your variables are lost.",
+    "keepOpen": "Keep it open",
     "new": "New notebook",
     "stopping": "Stopping…",
     "stop": "Stop",
     "status": {
+      "queued": "All notebooks are in use. You're number {position} in line. Yours starts by itself, so keep this page open.",
       "pending": {
         "label": "Queued",
         "note": "Accepted — nothing is running yet."

@@ -52,6 +52,8 @@ export interface NotebookWorkspaceProps {
   /** Whether the notebook history panel is open. Owned by the page, whose header has the button. */
   historyOpen: boolean;
   onHistoryOpenChange: (open: boolean) => void;
+  /** Told when the kernel starts and stops running code. */
+  onBusyChange?: (busy: boolean) => void;
 }
 
 /**
@@ -65,10 +67,17 @@ export const NotebookWorkspace = ({
   onOpen,
   historyOpen,
   onHistoryOpenChange,
+  onBusyChange,
 }: NotebookWorkspaceProps) => {
   const t = useTranslations("notebook");
   const { kernel, status, error } = useKernel(sessionId);
   const editor = useRef<NotebookEditorHandle | null>(null);
+
+  const busy = status === "busy";
+  useEffect(() => {
+    onBusyChange?.(busy);
+    return () => onBusyChange?.(false);
+  }, [busy, onBusyChange]);
 
   return (
     <section className="min-w-0">
