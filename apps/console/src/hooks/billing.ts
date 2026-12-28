@@ -106,6 +106,8 @@ export interface SeatLedger {
   renewsOn: string;
   renewalAmountMinor: number;
   currency: string;
+  /** Added on the invoice: the amounts here are before it. */
+  vatPercent?: number;
   holdings: SeatHolding[];
 }
 
@@ -116,6 +118,8 @@ export interface SeatChangePreview {
   /** What the change costs, billed right away. Zero for a reduction. */
   prorationMinor: number;
   currency: string;
+  /** Added on the invoice: the amounts here are before it. */
+  vatPercent?: number;
   daysRemaining: number;
   daysInPeriod: number;
   effectiveOn: string;
@@ -130,12 +134,23 @@ export interface Invoice {
   /** For people added part-way: unpaid, only they wait. The plan is not overdue. */
   holdsSeats?: boolean;
   currency: string;
+  /** What is paid, VAT included. */
   totalMinor: number;
+  vatMinor?: number;
+  vatPercent?: number;
   periodStart: string;
   periodEnd: string;
   dueOn: string;
   issuedAt: string;
   paidAt: string | null;
+}
+
+/** The business that issued it, as a VAT invoice must say. What isn't set is null. */
+export interface Seller {
+  name: string;
+  taxId?: string | null;
+  registrationNumber?: string | null;
+  address?: string | null;
 }
 
 export interface InvoiceLine {
@@ -149,7 +164,11 @@ export interface InvoiceLine {
 const BILLING = ["org-billing"];
 
 export const usePlans = (audience: PlanAudience = "business") =>
-  useApi.query<{ plans: Plan[] }>([...BILLING, "plans", audience], "/economy/billing/plans", {
+  useApi.query<{
+    plans: Plan[];
+    /** Percent by currency, added to the prices when they are invoiced. */
+    vat?: Record<string, number>;
+  }>([...BILLING, "plans", audience], "/economy/billing/plans", {
     // The price book is the same for everyone, so it is the one thing here that
     // does not vary by org.
     orgScoped: false,
@@ -189,6 +208,7 @@ export const useInvoice = (invoiceId: string | null) =>
   useApi.query<{
     invoice: Invoice;
     lines: InvoiceLine[];
+    seller?: Seller;
     /** Our account's details, line by line, when this can be paid by transfer. */
     bankTransfer?: string[] | null;
   }>([...BILLING, "invoice", invoiceId ?? ""], `/economy/billing/invoices/${invoiceId}`, {

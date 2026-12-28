@@ -37,10 +37,18 @@ export interface PersonalSubscription {
 
 export interface PersonalInvoice {
   id: string;
-  status: "open" | "paid" | "uncollectible" | "void" | "noCharge";
+  number: number;
+  status: "open" | "paid" | "uncollectible" | "void" | "noCharge" | "refunded";
   currency: string;
   totalMinor: number;
+  /** The VAT inside the amount, and its rate. Absent from a service that predates them. */
+  vatMinor?: number;
+  vatPercent?: number;
+  /** `yyyy-MM-dd`. */
+  periodStart: string;
+  periodEnd: string;
   issuedAt: string;
+  paidAt: string | null;
 }
 
 const PLAN = ["personal-plan"];

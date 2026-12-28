@@ -1011,14 +1011,13 @@
       "save": "Speichern",
       "saving": "Wird gespeichert…",
       "saved": "Rechnungsdaten gespeichert",
-      "purchasesTitle": "Käufe",
-      "noPurchases": "Du hast noch keinen Kurs mit Geld gekauft.",
+      "purchasesTitle": "Zahlungen",
+      "noPurchases": "Du hast noch nichts bezahlt.",
       "aCourse": "Ein Kurs",
       "receipt": "Beleg",
       "status": {
         "pending": "Ausstehend",
         "paid": "Bezahlt",
-        "granted": "Bezahlt",
         "declined": "Abgelehnt",
         "refunded": "Erstattet"
       },
@@ -1045,7 +1044,11 @@
         "otherBank": "Andere Bank (selbst eingeben)",
         "swiftInvalid": "Ein SWIFT/BIC-Code hat 8 oder 11 Buchstaben und Ziffern, z. B. GTBINGLA.",
         "swiftFilled": "Für die Zentrale deiner Bank ausgefüllt. Prüf ihn bei deiner Bank und ändere ihn, falls deine Filiale einen anderen nutzt."
-      }
+      },
+      "tokens": "{count, plural, one {# Token} other {# Tokens}}",
+      "plan": "Tarif, {from} bis {to}",
+      "loadFailed": "Wir konnten nicht alle deine Zahlungen laden.",
+      "retry": "Erneut versuchen"
     },
     "toast": {
       "profileSaved": "Profil gespeichert",
@@ -4554,7 +4557,13 @@
       "payNow": "Nutze „Zahlen“, um sie jetzt zu begleichen.",
       "askOwner": "Eine Eigentümerin bzw. ein Eigentümer oder Admin mit org.billing.manage kann sie bezahlen.",
       "transferTitle": "Per Überweisung bezahlen",
-      "transferBody": "Überweise den vollen Betrag auf dieses Konto und gib <strong>{number}</strong> als Verwendungszweck an. Wir markieren die Rechnung als bezahlt, sobald das Geld da ist."
+      "transferBody": "Überweise den vollen Betrag auf dieses Konto und gib <strong>{number}</strong> als Verwendungszweck an. Wir markieren die Rechnung als bezahlt, sobald das Geld da ist.",
+      "from": "Von",
+      "billedTo": "Rechnung an",
+      "taxId": "Steuernummer: {taxId}",
+      "registration": "Registernummer {number}",
+      "subtotal": "Zwischensumme",
+      "vat": "MwSt. ({percent} %)"
     },
     "billing": {
       "title": "Abrechnung",
@@ -4630,7 +4639,8 @@
         "bySeats": "Preis nach Anzahl der Plätze",
         "addCountry": "Füge in den <link>Einstellungen</link> das Land deiner Organisation hinzu, um nur Tarife in deiner Währung zu sehen.",
         "otherTitle": "Anderen Tarif wählen",
-        "otherBody": "Für den nicht bezahlten Tarif wird nichts berechnet."
+        "otherBody": "Für den nicht bezahlten Tarif wird nichts berechnet.",
+        "vatAdded": "Zzgl. {percent} % MwSt."
       },
       "seats": {
         "title": "Plätze ändern",
@@ -4719,7 +4729,8 @@
         "chargeAll": "{amount} zahlen und hinzufügen",
         "chargeNote": "Sie haben noch keinen Zugriff über den Tarif. Neue Mitglieder werden innerhalb von ein bis zwei Minuten automatisch berechnet.",
         "overLimit": "Dieser Tarif reicht bis {max, number} Personen. <link>Sprich mit dem Vertrieb</link> über einen größeren."
-      }
+      },
+      "plusVat": "{amount} + {percent} % MwSt."
     },
     "settings": {
       "title": "Einstellungen",
@@ -5112,13 +5123,16 @@
     "numbered": "Beleg {number}",
     "back": "Abrechnung",
     "print": "Drucken",
-    "notFound": "Wir konnten diesen Beleg unter deinen Käufen nicht finden.",
+    "notFound": "Wir konnten diese Quittung unter deinen Zahlungen nicht finden.",
     "billedTo": "Rechnung an",
     "from": "Von",
-    "noDetails": "Für diesen Kauf wurden keine Rechnungsdaten angegeben.",
+    "noDetails": "Für diese Zahlung wurden keine Rechnungsdaten angegeben.",
     "taxId": "Steuernummer: {taxId}",
-    "course": "Kurs",
-    "total": "Bezahlt"
+    "total": "Bezahlt",
+    "vat": "MwSt. ({percent} %)",
+    "registration": "Registernummer {number}",
+    "loadFailed": "Wir konnten nicht alle deine Zahlungen laden.",
+    "retry": "Erneut versuchen"
   },
   "certificateView": {
     "label": "Zertifikat für {course}",

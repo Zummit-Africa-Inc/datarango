@@ -99,6 +99,9 @@ export interface CoursePurchase {
   buyerOrgId: string | null;
   currency: string;
   amountMinor: number;
+  /** The VAT inside the amount, and its rate. Absent from a service that predates them. */
+  vatMinor?: number;
+  vatPercent?: number;
   status: "pending" | "paid" | "granted" | "declined" | "refunded";
   failureMessage: string | null;
   createdAt: string;
@@ -149,16 +152,6 @@ export const useSaveBillingDetails = () =>
   useApi.mutation<{ details: BillingDetails }, { details: BillingDetails }>(
     "/economy/billing/billing-details",
     { method: "PUT", invalidates: [BILLING_DETAILS] },
-  );
-
-/** The person's own course purchases, newest first. */
-export const useMyCoursePurchases = () =>
-  useApi.query<{ purchases: CoursePurchase[] }>(
-    ["course-purchases"],
-    "/economy/billing/course-purchases",
-    {
-      orgScoped: false,
-    },
   );
 
 export interface PurchaseResult {

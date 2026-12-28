@@ -22,6 +22,7 @@ import {
 } from "@datarango/ui";
 import { InvoiceBadge } from "@/components/invoice-badge";
 import { useFormatDate } from "@/components/console-ui";
+import { useMyOrgs } from "@/hooks/orgs";
 import { useInvoice, usePayInvoice, type Invoice, type InvoiceLine } from "@/hooks/billing";
 const KINDS: InvoiceLine["kind"][] = ["base", "seatProration", "adjustment"];
 
@@ -42,6 +43,8 @@ export default function InvoicePage() {
 
   const { data, isLoading, error } = useInvoice(activeOrgId && canView ? invoiceId : null);
   const pay = usePayInvoice();
+  const { data: orgs } = useMyOrgs();
+  const org = orgs?.find((o) => o.id === activeOrgId);
 
   if (!activeOrgId) {
     return (
@@ -87,7 +90,8 @@ export default function InvoicePage() {
     );
   }
 
-  const { invoice, lines, bankTransfer } = data;
+  const { invoice, lines, bankTransfer, seller } = data;
+  const vatMinor = invoice.vatMinor ?? 0;
   const due = invoice.status === "open" || invoice.status === "uncollectible";
 
   return (
@@ -154,6 +158,22 @@ export default function InvoicePage() {
         </Fact>
       </section>
 
+      {seller && (
+        <section className="border-border bg-card grid gap-px overflow-hidden rounded-xs border sm:grid-cols-2">
+          <Fact label={t("from")}>
+            <p className="text-foreground font-medium">{seller.name}</p>
+            {seller.address && <p>{seller.address}</p>}
+            {seller.registrationNumber && (
+              <p>{t("registration", { number: seller.registrationNumber })}</p>
+            )}
+            {seller.taxId && <p>{t("taxId", { taxId: seller.taxId })}</p>}
+          </Fact>
+          <Fact label={t("billedTo")}>
+            <p className="text-foreground font-medium">{org?.name}</p>
+          </Fact>
+        </section>
+      )}
+
       <section className="border-border bg-card overflow-x-auto rounded-xs border">
         {lines.length === 0 ? (
           <div className="px-6 py-10 text-center">
@@ -189,6 +209,26 @@ export default function InvoicePage() {
               ))}
             </TableBody>
             <TableFooter>
+              {vatMinor > 0 && (
+                <>
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-end">
+                      {t("subtotal")}
+                    </TableCell>
+                    <TableCell className="mono-data text-end whitespace-nowrap">
+                      {formatMoney(invoice.totalMinor - vatMinor, invoice.currency)}
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-end">
+                      {t("vat", { percent: invoice.vatPercent ?? 0 })}
+                    </TableCell>
+                    <TableCell className="mono-data text-end whitespace-nowrap">
+                      {formatMoney(vatMinor, invoice.currency)}
+                    </TableCell>
+                  </TableRow>
+                </>
+              )}
               <TableRow>
                 <TableCell colSpan={4} className="text-end font-medium">
                   {t("total")}

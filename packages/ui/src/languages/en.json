@@ -1011,14 +1011,13 @@
       "save": "Save details",
       "saving": "Saving…",
       "saved": "Billing details saved",
-      "purchasesTitle": "Purchases",
-      "noPurchases": "You haven't bought a course with cash yet.",
+      "purchasesTitle": "Payments",
+      "noPurchases": "You haven't paid for anything yet.",
       "aCourse": "A course",
       "receipt": "Receipt",
       "status": {
         "pending": "Pending",
         "paid": "Paid",
-        "granted": "Paid",
         "declined": "Declined",
         "refunded": "Refunded"
       },
@@ -1045,7 +1044,11 @@
         "otherBank": "Other bank (type it in)",
         "swiftInvalid": "A SWIFT/BIC code has 8 or 11 letters and digits, like GTBINGLA.",
         "swiftFilled": "Filled in for your bank's head office. Check it with your bank and change it if your branch uses another."
-      }
+      },
+      "tokens": "{count, plural, one {# token} other {# tokens}}",
+      "plan": "Plan, {from} to {to}",
+      "loadFailed": "We couldn't load all your payments.",
+      "retry": "Try again"
     },
     "toast": {
       "profileSaved": "Profile saved",
@@ -4554,7 +4557,13 @@
       "payNow": "Use Pay to settle it now.",
       "askOwner": "An owner or admin with org.billing.manage can pay it.",
       "transferTitle": "Pay by bank transfer",
-      "transferBody": "Send the full amount to this account and give <strong>{number}</strong> as the reference. We mark the invoice as paid once the money arrives."
+      "transferBody": "Send the full amount to this account and give <strong>{number}</strong> as the reference. We mark the invoice as paid once the money arrives.",
+      "from": "From",
+      "billedTo": "Billed to",
+      "taxId": "Tax ID: {taxId}",
+      "registration": "Registration no. {number}",
+      "subtotal": "Subtotal",
+      "vat": "VAT ({percent}%)"
     },
     "billing": {
       "title": "Billing",
@@ -4630,7 +4639,8 @@
         "bySeats": "Priced by number of seats",
         "addCountry": "Add your organization's country in <link>Settings</link> to see only the plans in your currency.",
         "otherTitle": "Choose a different plan",
-        "otherBody": "Nothing is charged for the one you didn't pay for."
+        "otherBody": "Nothing is charged for the one you didn't pay for.",
+        "vatAdded": "Plus {percent}% VAT"
       },
       "seats": {
         "title": "Change seats",
@@ -4719,7 +4729,8 @@
         "chargeAll": "Pay {amount} and add them",
         "chargeNote": "They don't have the plan's access yet. New members are charged automatically within a minute or two.",
         "overLimit": "This plan stops at {max, number} people. <link>Talk to sales</link> about a larger one."
-      }
+      },
+      "plusVat": "{amount} + {percent}% VAT"
     },
     "settings": {
       "title": "Settings",
@@ -5112,13 +5123,16 @@
     "numbered": "Receipt {number}",
     "back": "Billing",
     "print": "Print",
-    "notFound": "We couldn't find that receipt among your purchases.",
+    "notFound": "We couldn't find that receipt among your payments.",
     "billedTo": "Billed to",
     "from": "From",
-    "noDetails": "No billing details were given for this purchase.",
+    "noDetails": "No billing details were given for this payment.",
     "taxId": "Tax ID: {taxId}",
-    "course": "Course",
-    "total": "Total paid"
+    "total": "Total paid",
+    "vat": "VAT ({percent}%)",
+    "registration": "Registration no. {number}",
+    "loadFailed": "We couldn't load all your payments.",
+    "retry": "Try again"
   },
   "certificateView": {
     "label": "Certificate for {course}",

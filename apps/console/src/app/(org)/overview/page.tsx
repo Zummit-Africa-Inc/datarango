@@ -9,13 +9,12 @@ import { useActiveOrg, usePermission } from "@datarango/auth";
 import {
   Skeleton,
   Statistics,
-  useFormatMoney,
   WidgetRenderer,
   type ChartWidget,
   type TableWidget,
 } from "@datarango/ui";
 
-import { Notice, Permission, useFormatRelative } from "@/components/console-ui";
+import { Notice, Permission, useFormatRelative, useFormatBeforeVat } from "@/components/console-ui";
 import { useSeatLedger } from "@/hooks/billing";
 import { useCourseTitles } from "@/hooks/course-titles";
 import { memberLabel, useOrgInvites, useOrgMembers } from "@/hooks/orgs";
@@ -33,7 +32,7 @@ export default function OverviewPage() {
   const tc = useTranslations("console.common");
   const ts = useTranslations("console.progressStatus");
   const formatRelative = useFormatRelative();
-  const formatMoney = useFormatMoney();
+  const beforeVat = useFormatBeforeVat();
   const percent = usePercent();
   const reportWidgets = useReportWidgets();
   const canMembers = usePermission("org.members.view");
@@ -136,7 +135,7 @@ export default function OverviewPage() {
             value={`${seats.consumed} / ${seats.licensed}`}
             description={t("seatsDescription", {
               available: seats.available,
-              amount: formatMoney(seats.renewalAmountMinor, seats.currency),
+              amount: beforeVat(seats.renewalAmountMinor, seats.currency, seats.vatPercent),
             })}
           />
         ) : (

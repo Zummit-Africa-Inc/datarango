@@ -87,7 +87,8 @@ export default function OrgInvoicePage() {
     );
   }
 
-  const { invoice, lines, sends } = data;
+  const { invoice, lines, sends, seller } = data;
+  const vatMinor = invoice.vatMinor ?? 0;
 
   return (
     <PageLayout
@@ -133,6 +134,20 @@ export default function OrgInvoicePage() {
         </Fact>
       </section>
 
+      {seller && (
+        <section className="border-border bg-card grid gap-px overflow-hidden rounded-xs border sm:grid-cols-2">
+          <Fact label="From">
+            <p className="text-foreground font-medium">{seller.name}</p>
+            {seller.address && <p>{seller.address}</p>}
+            {seller.registrationNumber && <p>Registration no. {seller.registrationNumber}</p>}
+            {seller.taxId && <p>Tax ID: {seller.taxId}</p>}
+          </Fact>
+          <Fact label="Billed to">
+            <p className="text-foreground font-medium">{org?.org.name}</p>
+          </Fact>
+        </section>
+      )}
+
       <section className="border-border bg-card overflow-x-auto rounded-xs border">
         {lines.length === 0 ? (
           <div className="px-6 py-10 text-center">
@@ -168,6 +183,26 @@ export default function OrgInvoicePage() {
               ))}
             </TableBody>
             <TableFooter>
+              {vatMinor > 0 && (
+                <>
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-end">
+                      Subtotal
+                    </TableCell>
+                    <TableCell className="mono-data text-end whitespace-nowrap">
+                      {formatMoney(invoice.totalMinor - vatMinor, invoice.currency)}
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-end">
+                      VAT ({invoice.vatPercent}%)
+                    </TableCell>
+                    <TableCell className="mono-data text-end whitespace-nowrap">
+                      {formatMoney(vatMinor, invoice.currency)}
+                    </TableCell>
+                  </TableRow>
+                </>
+              )}
               <TableRow>
                 <TableCell colSpan={4} className="text-end font-medium">
                   Total

@@ -87,10 +87,14 @@ export interface TokenPurchase {
   tokens: number;
   currency: string;
   amountMinor: number;
+  /** The VAT inside the amount, and its rate. Absent from a service that predates them. */
+  vatMinor?: number;
+  vatPercent?: number;
   status: "pending" | "paid" | "declined" | "refunded";
   failureMessage: string | null;
   createdAt: string;
   completedAt: string | null;
+  receiptNumber?: string;
 }
 
 export const useTokenPacks = () =>
@@ -111,7 +115,7 @@ export const useConfirmTokenPurchase = () =>
   useApi.mutation<{ reference: string }, { purchase: TokenPurchase }>(
     "/economy/billing/token-purchases/confirm",
     {
-      invalidates: [["wallet"], ["wallet-balance"], ["wallet-statement"]],
+      invalidates: [["wallet"], ["wallet-balance"], ["wallet-statement"], ["token-purchases"]],
       toast: { error: false },
     },
   );
