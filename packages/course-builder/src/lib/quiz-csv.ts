@@ -133,6 +133,8 @@ export const questionsFromCsv = (text: string): ParsedQuiz => {
         .split("|")
         .map((a) => a.trim())
         .filter(Boolean);
+      // "|" alone would make a pattern that accepts a blank answer.
+      if (accepted.length === 0) return errors.push({ code: "answer", line });
       questions.push({
         kind,
         prompt,
@@ -148,10 +150,12 @@ export const questionsFromCsv = (text: string): ParsedQuiz => {
       .filter((o) => o.text);
     if (options.length < 2) return errors.push({ code: "twoOptions", line });
 
-    const correct = answer
+    const letters = answer
       .split(/[;,\s]+/)
       .map((a) => a.trim().toLowerCase())
       .filter(Boolean);
+    const correct = [...new Set(letters)];
+    if (correct.length === 0) return errors.push({ code: "answer", line });
     const unknown = correct.filter((id) => !options.some((o) => o.id === id));
     if (unknown.length > 0) {
       return errors.push({

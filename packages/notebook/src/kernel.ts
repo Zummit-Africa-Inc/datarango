@@ -197,6 +197,11 @@ export class KernelClient {
     if (type === "status") {
       const state = content.execution_state as KernelStatus;
       if (["idle", "busy", "starting", "restarting", "dead"].includes(state)) this.setStatus(state);
+      // Jupyter says this when the kernel died by itself (often out of memory).
+      // The run it was on never gets a reply, and the new kernel reports nothing
+      // after "starting" until it is asked something.
+      if (state === "restarting" || state === "dead") this.finishAll("aborted");
+      if (state === "restarting") this.request("kernel_info_request", {});
     }
 
     const parentId = message.parent_header?.msg_id;
