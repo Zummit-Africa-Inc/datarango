@@ -18,11 +18,12 @@ const paths = () =>
   fetchMock.mock.calls.map(([url]) => String(url).replace(/^https?:\/\/[^/]+/, ""));
 
 describe("signOut", () => {
-  it("ends the staff session and this app's, then Trustaige's", async () => {
+  it("ends the staff session and this app's, then shows this app's sign-in", async () => {
+    // An older accounts still answers with Trustaige's logout, which strands people there.
     fetchMock.mockResolvedValue(Response.json({ endSessionUrl: "https://id.test/end" }));
     await signOut();
     expect(paths()).toEqual(["/auth/staff/logout", "/api/auth/signout"]);
-    expect(assign).toHaveBeenCalledWith("https://id.test/end");
+    expect(assign).toHaveBeenCalledWith("/signin");
   });
 
   it("still signs out here when accounts can't be reached", async () => {
