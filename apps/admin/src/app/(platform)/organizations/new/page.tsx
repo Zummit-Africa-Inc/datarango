@@ -34,6 +34,7 @@ import {
   useOrgNameCheck,
   useSubscribeOrg,
   type OrgProfile,
+  toMinor,
 } from "@/hooks/operations";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -97,7 +98,7 @@ const NewOrgForm = ({ canBill }: { canBill: boolean }) => {
   const billing = canBill && billNow;
   // Only a plan sold by the seat has a per-seat price to negotiate.
   const negotiating = billing && canNegotiate && negotiated && plan?.kind === "perSeat";
-  const negotiatedMinor = Math.round(Number.parseFloat(amount) * 100);
+  const negotiatedMinor = toMinor(amount) ?? Number.NaN;
   const unitMinor = negotiating ? negotiatedMinor : (plan?.unitAmountMinor ?? 0);
 
   const nameStatus = useOrgNameCheck(name);

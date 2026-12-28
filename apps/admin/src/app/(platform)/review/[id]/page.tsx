@@ -20,7 +20,6 @@ import {
   cn,
   formatMoney,
   listParam,
-  parsePrices,
   pricingFromPrices,
   useListParams,
 } from "@datarango/ui";
@@ -36,7 +35,6 @@ import {
   Setting,
   formatDuration,
   kindOf,
-  missingContent,
 } from "@/components/course-content";
 import { Notice } from "@/components/people-ui";
 import {
@@ -44,11 +42,11 @@ import {
   useRejectCourse,
   useReviewCoursePrice,
   useReviewCourseTree,
-  type ReviewCoursePrice,
   type ReviewCourseTree,
   type ReviewLesson,
   type ReviewModule,
 } from "@/hooks/review";
+import { blockersOf, effectivePrices, isPaid, missingContent } from "@/lib/course-review";
 
 /**
  * Reviewing a submitted course, section by section in the order the creator
@@ -573,25 +571,6 @@ const LessonReview = ({ lesson }: { lesson: ReviewLesson }) => {
 
 /* --------------------------------- pricing ---------------------------------- */
 
-/**
- * The course's cash prices. The listing (`pricesJson`) is only written while
- * the course is unpublished, and studio keeps the price itself in the wallet,
- * so a course can be paid with an empty listing. Reading the listing alone
- * is what showed paid courses as free here.
- */
-const effectivePrices = (tree: ReviewCourseTree, wallet: ReviewCoursePrice | null | undefined) => {
-  const listed = parsePrices(tree.course.pricesJson) ?? [];
-  if (listed.length > 0) return listed;
-  if (wallet?.enabled && wallet.amountMinor && wallet.currency) {
-    return [{ currency: wallet.currency, amountMinor: wallet.amountMinor }];
-  }
-  return [];
-};
-
-/** Paid in cash, in tokens, or both. */
-const isPaid = (tree: ReviewCourseTree, wallet: ReviewCoursePrice | null | undefined) =>
-  effectivePrices(tree, wallet).length > 0 || (!!wallet?.enabled && wallet.tokenPrice > 0);
-
 const PricingSection = ({ tree }: { tree: ReviewCourseTree }) => {
   const { data } = useReviewCoursePrice(tree.course.id);
   const wallet = data?.price;
@@ -670,22 +649,6 @@ const MediaSection = ({ tree }: { tree: ReviewCourseTree }) => (
 );
 
 /* --------------------------------- decision --------------------------------- */
-
-/** Things that would make a learner's experience broken, gathered from every section. */
-const blockersOf = (tree: ReviewCourseTree) => {
-  const list: string[] = [];
-  if (!tree.course.summary.trim()) list.push("The course has no one-line summary.");
-  if (!tree.course.learningOutcomes?.length) list.push("No learning outcomes are listed.");
-  if (tree.modules.length === 0) list.push("There are no modules.");
-  tree.modules.forEach((m, i) => {
-    if (m.lessons.length === 0) list.push(`Module ${i + 1} (${m.title}) has no lessons.`);
-    m.lessons.forEach((l) => {
-      const missing = missingContent(l);
-      if (missing) list.push(`${l.title}: ${missing.toLowerCase()}.`);
-    });
-  });
-  return list;
-};
 
 const MIN_REASON = 10;
 

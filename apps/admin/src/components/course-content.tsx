@@ -35,6 +35,7 @@ import {
 
 import { useStaffQuiz, type QuestionKind, type StaffQuiz } from "@/hooks/courses";
 import type { LessonKind, ReviewLesson, ReviewModule } from "@/hooks/review";
+import { missingContent } from "@/lib/course-review";
 
 /* ---------------------------------- pieces ---------------------------------- */
 
@@ -131,28 +132,6 @@ export const LESSON_KIND: Record<LessonKind, { icon: LucideIcon; label: string }
 
 export const kindOf = (kind: string) =>
   LESSON_KIND[kind as LessonKind] ?? { icon: FileText, label: kind || "Item" };
-
-/** What a learner would find missing, if anything. Linked media counts as attached. */
-export const missingContent = (lesson: ReviewLesson): string | null => {
-  switch (lesson.kind) {
-    case "text":
-      return text(lesson.body) ? null : "Empty article";
-    case "video":
-      return lesson.muxPlaybackId || lesson.videoUrl ? null : "No video attached";
-    case "audio":
-      return lesson.muxPlaybackId || lesson.audioUrl ? null : "No audio attached";
-    case "quiz":
-      return lesson.quizId ? null : "No quiz chosen";
-    case "slides":
-      return lesson.slidesUrl ? null : "No slides linked";
-    case "external":
-      return lesson.externalUrl ? null : "No link";
-    case "notebook":
-      return lesson.notebookTemplateId ? null : "No notebook";
-    default:
-      return null;
-  }
-};
 
 /** Video or audio as a learner gets it: the media library's player, the platform's embed, or a native player. */
 const MediaPlayer = ({ lesson }: { lesson: ReviewLesson }) => {

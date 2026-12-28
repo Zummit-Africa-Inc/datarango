@@ -6,7 +6,8 @@
     "build": "next build",
     "start": "next start -p 4003",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src"
   },
   "dependencies": {
     "@datarango/api": "workspace:*",
@@ -37,6 +38,7 @@
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.0.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.7"
   }
 }
