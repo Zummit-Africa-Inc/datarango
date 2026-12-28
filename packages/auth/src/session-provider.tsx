@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 import type { SessionPayload } from "./types";
+import { SIGNED_OUT_CHANNEL, isSigningOut } from "./client";
 import { useSessionStore } from "./store";
 
 interface SessionProviderProps {
@@ -33,6 +34,18 @@ export const SessionProvider = ({ children, loadSession }: SessionProviderProps)
       .then((session) => (session ? setSession(session) : setGuest()))
       .catch(() => setGuest());
   }, [loadSession]);
+
+  // Signed out in another tab: start over, and the guards take it from there.
+  useEffect(() => {
+    if (typeof BroadcastChannel === "undefined") return;
+    const channel = new BroadcastChannel(SIGNED_OUT_CHANNEL);
+    channel.onmessage = () => {
+      if (!isSigningOut() && useSessionStore.getState().status === "authenticated") {
+        window.location.reload();
+      }
+    };
+    return () => channel.close();
+  }, []);
 
   return children;
 };

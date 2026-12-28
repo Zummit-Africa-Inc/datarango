@@ -144,7 +144,7 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
         }}
         onSignOut={() => {
           clearBrandTheme();
-          auth.signOut();
+          return auth.signOut("/signin");
         }}
       >
         <SuspendedOrgGate>{children}</SuspendedOrgGate>

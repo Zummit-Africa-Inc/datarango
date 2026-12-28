@@ -3,7 +3,7 @@
 import { FLAGS, useFlag } from "@datarango/api";
 import { useFormatter, useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
-import MuxPlayer from "@mux/mux-player-react";
+import { SignedPlayer } from "@datarango/media";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -614,9 +614,8 @@ const LessonBody = ({
     return (
       <div className="space-y-4">
         <div className="border-border overflow-hidden rounded-lg border bg-black">
-          <MuxPlayer
-            playbackId={lesson.muxPlaybackId}
-            streamType="on-demand"
+          <SignedPlayer
+            source={`/learning/catalog/lessons/${lesson.id}/playback`}
             // Audio-only chrome, with no black letterbox, for an audio lesson.
             audio={lesson.kind === "audio"}
             // Mux Data keys analytics off these; the lesson id lines watch data
@@ -651,6 +650,15 @@ const LessonBody = ({
       <Extras lesson={lesson} />
     </div>
   );
+};
+
+/**
+ * Takes the browser's download button and "save as" off a linked file. The
+ * file's own address is still public, so this only removes the easy way.
+ */
+const NO_SAVING = {
+  controlsList: "nodownload",
+  onContextMenu: (event: React.MouseEvent) => event.preventDefault(),
 };
 
 /** A video or audio lesson hosted elsewhere, in that platform's player. */
@@ -695,11 +703,12 @@ const LinkedMedia = ({ lesson }: { lesson: Lesson }) => {
         <video
           src={url}
           controls
+          {...NO_SAVING}
           preload="metadata"
           className="border-border aspect-video w-full rounded-lg border bg-black"
         />
       ) : (
-        <audio src={url} controls preload="metadata" className="w-full" />
+        <audio src={url} controls {...NO_SAVING} preload="metadata" className="w-full" />
       )}
       {lesson.body && (
         <Markdown className="text-foreground-muted max-w-prose text-sm leading-relaxed">

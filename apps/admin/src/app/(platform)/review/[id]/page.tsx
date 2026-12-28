@@ -561,7 +561,7 @@ const LessonReview = ({ lesson }: { lesson: ReviewLesson }) => {
       </button>
       {open && (
         <div className="bg-muted/20 border-border space-y-4 border-t px-4 py-4">
-          <LessonContent lesson={lesson} />
+          <LessonContent lesson={lesson} playback="/learning/review/lessons" />
           <LessonExtras lesson={lesson} />
         </div>
       )}

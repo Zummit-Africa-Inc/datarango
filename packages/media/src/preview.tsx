@@ -1,7 +1,6 @@
 "use client";
 
 import { useScopedApi } from "@datarango/api";
-import MuxPlayer from "@mux/mux-player-react";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AlertCircle, Download, Eye, File, LoaderCircle } from "lucide-react";
@@ -26,6 +25,7 @@ import {
   type MediaAsset,
   type MediaStatus,
 } from "./api";
+import { SignedPlayer } from "./signed-player";
 
 const STATUS_VARIANT: Record<MediaStatus, "outline" | "warning" | "success" | "destructive"> = {
   pending: "outline",
@@ -100,9 +100,8 @@ export const MediaPreview = ({
       // the Mux player plays them everywhere, audio included.
       const audio = isAudio(asset);
       return (
-        <MuxPlayer
-          playbackId={asset.muxPlaybackId}
-          streamType="on-demand"
+        <SignedPlayer
+          source={`/platform/media/${asset.id}/playback`}
           audio={audio}
           metadata={{ video_id: asset.id, video_title: asset.name }}
           accentColor="var(--primary)"
