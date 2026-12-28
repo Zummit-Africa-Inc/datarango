@@ -9,12 +9,20 @@ const TUNNEL_HEADERS = { "ngrok-skip-browser-warning": "1" };
 /**
  * Signed-out forms a bot would abuse. The browser posts here with its
  * Turnstile token; once Cloudflare accepts it the request goes on to the
- * gateway unchanged. None of these endpoints sets cookies, so proxying loses nothing.
+ * gateway unchanged, with WEB_FORMS_KEY: the gateway refuses these forms without
+ * it, so posting there directly does not get around the check. None of these
+ * endpoints sets cookies, so proxying loses nothing.
  */
 const UPSTREAM: Record<string, { path: string; action: TurnstileAction }> = {
   register: { path: "/auth/register", action: "signup" },
   "forgot-password": { path: "/auth/password/forgot", action: "forgot-password" },
   "creator-application": { path: "/creator-applications", action: "creator-application" },
+};
+
+/** Shared with the gateway only. Unset where the gateway has none either. */
+const formsKey = (): Record<string, string> => {
+  const key = process.env.WEB_FORMS_KEY?.trim();
+  return key ? { "X-Web-Forms-Key": key } : {};
 };
 
 const clientIp = (request: NextRequest) =>
@@ -41,7 +49,7 @@ export const POST = async (
 
   const upstream = await fetch(`${API_URL}${target.path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS },
+    headers: { "Content-Type": "application/json", ...TUNNEL_HEADERS, ...formsKey() },
     body: JSON.stringify(body),
     cache: "no-store",
   }).catch(() => null);

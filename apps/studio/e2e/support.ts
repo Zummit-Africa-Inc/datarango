@@ -63,6 +63,8 @@ const plantCode = (email: string) => {
 export const register = async (request: APIRequestContext, user: StudioUser) => {
   const response = await request.post(`${GATEWAY}/auth/register`, {
     data: { email: user.email, displayName: user.displayName, password: user.password },
+    // Only for a gateway that has a WEB_FORMS_KEY.
+    headers: { "X-Web-Forms-Key": process.env.WEB_FORMS_KEY ?? "" },
   });
   expect(response.ok(), `register failed: ${response.status()}`).toBe(true);
   const { signUpToken } = await response.json();
