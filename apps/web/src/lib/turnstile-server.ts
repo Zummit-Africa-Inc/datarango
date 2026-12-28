@@ -1,4 +1,4 @@
-import { TURNSTILE_ENABLED, TURNSTILE_HOSTS, type TurnstileAction } from "./turnstile";
+import type { TurnstileAction } from "./turnstile";
 
 const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
@@ -11,24 +11,30 @@ interface SiteverifyResult {
   "error-codes"?: string[];
 }
 
+/** The hosts whose pages may issue a token, from TURNSTILE_HOSTNAMES, separated by commas. */
+const allowedHostnames = () =>
+  (process.env.TURNSTILE_HOSTNAMES ?? "")
+    .split(",")
+    .map((host) => host.trim().toLowerCase())
+    .filter(Boolean);
+
 /**
- * Checks a widget token with Cloudflare. The secret is set for production only,
- * so previews and local runs, which have no widget either, skip the check.
+ * Checks a widget token with Cloudflare. TURNSTILE_SECRET and
+ * TURNSTILE_HOSTNAMES are set for production only, which refuses everything
+ * without them; previews and local runs have no widget and skip the check.
  */
 export const verifyTurnstile = async (
   token: unknown,
   action: TurnstileAction,
   remoteIp: string | null,
 ): Promise<TurnstileVerdict> => {
-  if (!TURNSTILE_ENABLED) return { ok: true };
-
   // Trimmed: a pasted secret with a trailing space or newline is refused by Cloudflare.
-  const secret = process.env.TURNSTILE_KEY?.trim();
+  const secret = process.env.TURNSTILE_SECRET?.trim();
   if (!secret) {
-    return process.env.VERCEL_ENV === "production"
-      ? { ok: false, codes: ["missing-input-secret"] }
-      : { ok: true };
+    return process.env.VERCEL_ENV === "production" ? fail(["missing-input-secret"]) : { ok: true };
   }
+  const hostnames = allowedHostnames();
+  if (hostnames.length === 0) return fail(["siteverify-no-hostnames"]);
   if (typeof token !== "string" || !token) return { ok: false, codes: ["missing-input-response"] };
   if (token.length > 2048) return { ok: false, codes: ["invalid-input-response"] };
 
@@ -48,14 +54,10 @@ export const verifyTurnstile = async (
   // missing or wrong, so the body is read whatever the status.
   const result = (await res.json().catch(() => null)) as SiteverifyResult | null;
   if (!result) return fail([`siteverify-http-${res.status}`]);
-  if (!result.success) return fail(result["error-codes"] ?? []);
+  if (result.success !== true) return fail(result["error-codes"] ?? []);
   if (result.action !== action) return fail(["action-mismatch"]);
-  // The token must have been issued on one of our pages. With another widget
-  // configured (NEXT_PUBLIC_TURNSTILE_SITE_KEY) its hosts are not known here.
-  if (
-    !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY &&
-    !TURNSTILE_HOSTS.includes(result.hostname ?? "")
-  ) {
+  // The token must have been issued on one of our pages.
+  if (!hostnames.includes((result.hostname ?? "").toLowerCase())) {
     return fail(["hostname-mismatch"]);
   }
   return { ok: true };
