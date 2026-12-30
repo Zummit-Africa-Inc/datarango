@@ -3115,7 +3115,7 @@
     "search": "Buscar cuestionarios…",
     "noMatch": "Nada coincide con esa búsqueda",
     "none": "Aún no hay cuestionarios publicados",
-    "noMatchHint": "Prueba con otro término.",
+    "noMatchHint": "Prueba con otro término u otra dificultad.",
     "noneHint": "Cuando un creador publique un cuestionario, aparecerá aquí.",
     "card": {
       "marking": "En revisión",

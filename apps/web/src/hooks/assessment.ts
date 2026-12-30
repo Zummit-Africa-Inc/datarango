@@ -174,10 +174,14 @@ export interface SubmitQuizInput {
  * serialising the quiz entity, so browsing the library does not hand out a set
  * of creator user ids.
  */
+export const QUIZ_DIFFICULTIES = ["beginner", "intermediate", "advanced"] as const;
+export type QuizDifficulty = (typeof QUIZ_DIFFICULTIES)[number];
+
 export interface QuizLibraryItem {
   quizId: string;
   title: string;
   description: string;
+  difficulty: QuizDifficulty;
   passThresholdPercent: number;
   /** 0 means unlimited. */
   maxAttempts: number;
@@ -308,16 +312,18 @@ const ATTEMPTS = ["assessment-attempts"];
  */
 export const useDiscoverQuizzes = (options: {
   search?: string;
+  difficulty?: QuizDifficulty;
   page?: number;
   pageSize?: number;
 }) =>
   useApi.query<QuizLibraryPage>(
-    [...LIBRARY, options.search ?? "", String(options.page ?? 1)],
+    [...LIBRARY, options.search ?? "", options.difficulty ?? "", String(options.page ?? 1)],
     "/learning/assessment/discover",
     {
       orgScoped: false,
       params: {
         search: options.search || undefined,
+        difficulty: options.difficulty,
         page: options.page,
         pageSize: options.pageSize,
       },
