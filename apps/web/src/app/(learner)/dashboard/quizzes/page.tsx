@@ -15,7 +15,7 @@ import {
   useListParams,
 } from "@datarango/ui";
 
-import { useDiscoverQuizzes, type QuizLibraryItem } from "@/hooks/assessment";
+import { QUIZ_DIFFICULTIES, useDiscoverQuizzes, type QuizLibraryItem } from "@/hooks/assessment";
 
 const PAGE_SIZE = 12;
 
@@ -29,11 +29,20 @@ export default function QuizzesPage() {
 
 const QuizzesList = () => {
   const t = useTranslations("quizzes");
-  const { params, set } = useListParams({ q: listParam.string(), page: listParam.number(1) });
+  const td = useTranslations("difficulty");
+  const { params, set, reset } = useListParams({
+    q: listParam.string(),
+    // The API takes one level, so this is single-select.
+    difficulty: listParam.manyOf(QUIZ_DIFFICULTIES),
+    page: listParam.number(1),
+  });
   const { q: submitted, page } = params;
+  const difficulty = params.difficulty.at(-1);
+  const filtered = Boolean(submitted || difficulty);
 
   const { data, isLoading } = useDiscoverQuizzes({
     search: submitted,
+    difficulty,
     page,
     pageSize: PAGE_SIZE,
   });
@@ -45,6 +54,17 @@ const QuizzesList = () => {
     <PageLayout title={t("title")} subtitle={t("subtitle")}>
       <ListToolbar
         search={{ value: submitted, onChange: (q) => set({ q }), placeholder: t("search") }}
+        filters={[
+          {
+            key: "difficulty",
+            label: td("label"),
+            options: QUIZ_DIFFICULTIES.map((value) => ({ value, label: td(value) })),
+            value: difficulty ? [difficulty] : [],
+            onChange: (value) =>
+              set({ difficulty: QUIZ_DIFFICULTIES.filter((d) => d === value.at(-1)) }),
+          },
+        ]}
+        onClearAll={reset}
       />
 
       {isLoading ? (
@@ -52,10 +72,10 @@ const QuizzesList = () => {
       ) : quizzes.length === 0 ? (
         <div className="border-border bg-card rounded-xs border px-6 py-16 text-center">
           <p className="font-display text-foreground text-lg">
-            {submitted ? t("noMatch") : t("none")}
+            {filtered ? t("noMatch") : t("none")}
           </p>
           <p className="text-muted-foreground mt-1 text-sm">
-            {submitted ? t("noMatchHint") : t("noneHint")}
+            {filtered ? t("noMatchHint") : t("noneHint")}
           </p>
         </div>
       ) : (
@@ -79,6 +99,7 @@ const QuizzesList = () => {
 
 const QuizCard = ({ quiz }: { quiz: QuizLibraryItem }) => {
   const t = useTranslations("quizzes.card");
+  const td = useTranslations("difficulty");
   const format = useFormatter();
   const exhausted = quiz.maxAttempts > 0 && quiz.attemptsUsed >= quiz.maxAttempts;
 
@@ -108,6 +129,7 @@ const QuizCard = ({ quiz }: { quiz: QuizLibraryItem }) => {
       </p>
 
       <div className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+        <span className="text-foreground font-medium">{td(quiz.difficulty)}</span>
         <span className="inline-flex items-center gap-1">
           <ListChecks className="size-3.5" />
           {t("questions", { count: quiz.questionCount })}

@@ -3115,7 +3115,7 @@
     "search": "Quizze durchsuchen…",
     "noMatch": "Nichts passt zu dieser Suche",
     "none": "Noch keine Quizze veröffentlicht",
-    "noMatchHint": "Versuche einen anderen Begriff.",
+    "noMatchHint": "Versuche einen anderen Begriff oder eine andere Schwierigkeit.",
     "noneHint": "Sobald Erstellende ein Quiz veröffentlichen, erscheint es hier.",
     "card": {
       "marking": "Wird bewertet",

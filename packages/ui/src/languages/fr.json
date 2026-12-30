@@ -3115,7 +3115,7 @@
     "search": "Rechercher des quiz…",
     "noMatch": "Aucun résultat pour cette recherche",
     "none": "Aucun quiz publié pour l'instant",
-    "noMatchHint": "Essayez un autre terme.",
+    "noMatchHint": "Essayez un autre terme ou une autre difficulté.",
     "noneHint": "Dès qu'un créateur publie un quiz, il apparaît ici.",
     "card": {
       "marking": "En correction",

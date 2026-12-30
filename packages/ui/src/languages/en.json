@@ -3115,7 +3115,7 @@
     "search": "Search quizzes…",
     "noMatch": "Nothing matches that search",
     "none": "No quizzes published yet",
-    "noMatchHint": "Try a different term.",
+    "noMatchHint": "Try a different term or difficulty.",
     "noneHint": "Once creators publish a quiz, it shows up here.",
     "card": {
       "marking": "Being marked",
