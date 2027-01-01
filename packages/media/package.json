@@ -8,10 +8,10 @@
   "dependencies": {
     "@datarango/api": "workspace:*",
     "@datarango/ui": "workspace:*",
-    "@mux/mux-player-react": "^3.13.2",
-    "@tanstack/react-query": "^5.0.0",
-    "lucide-react": "^0.545.0",
-    "next-intl": "^4.17.1"
+    "@mux/mux-player-react": "^3.14.1",
+    "@tanstack/react-query": "^5.108.10",
+    "lucide-react": "^0.577.0",
+    "next-intl": "^4.17.5"
   },
   "peerDependencies": {
     "next": "^16.5.3",
@@ -19,10 +19,10 @@
   },
   "devDependencies": {
     "@datarango/config": "workspace:*",
-    "@types/react": "^19.2.0",
+    "@types/react": "^19.3.4",
     "eslint": "^9.0.0",
     "next": "^16.5.3",
-    "react": "^19.2.0",
+    "react": "^19.3.1",
     "typescript": "^5.9.0",
     "vitest": "^3.0.0"
   },
